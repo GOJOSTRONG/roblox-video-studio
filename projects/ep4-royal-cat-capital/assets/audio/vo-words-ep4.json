@@ -1,0 +1,2345 @@
+{
+  "duration": 119.052,
+  "segments": [
+    {
+      "id": "e4_01",
+      "tag": "act1",
+      "text": "In this town, the Royal Cat Capital invited me to feed 100,000 cats, then immediately banned my Cosmic Cat at the gate!",
+      "start": 0.0,
+      "end": 7.428
+    },
+    {
+      "id": "e4_02",
+      "tag": "act1",
+      "text": "Marshal Sir Yellow Man laughed, No fishing rods, no cosmic magnets! Cook for 100,000 cats inside this plaza, or forfeit all 5 hats!",
+      "start": 7.608,
+      "end": 16.615
+    },
+    {
+      "id": "e4_03",
+      "tag": "act1",
+      "text": "Briggs strolled out beside Alchemist Zara, flexing a brand-new 50,000,000 CPS Void Mutation Cat sparking purple lightning!",
+      "start": 16.815,
+      "end": 24.243
+    },
+    {
+      "id": "e4_04",
+      "tag": "act1",
+      "text": "Chloe waved her scanner and laughed, 50 million CPS?! Without your Cosmic Cat, you're toast, farm boy!",
+      "start": 24.423,
+      "end": 30.511
+    },
+    {
+      "id": "e4_05",
+      "tag": "act1",
+      "text": "Even Baker Tom's legendary kitchen could only cook 50 Starfruit Nectar bowls a minute. That's 33 hours too slow!",
+      "start": 30.731,
+      "end": 37.449
+    },
+    {
+      "id": "e4_06",
+      "tag": "act1",
+      "text": "So I didn't touch a stove. I grabbed a Magic Shovel, dug up 1 Starfruit and 1 Goldenberry, and picked up a 10 CPS Barn Tabby.",
+      "start": 37.649,
+      "end": 44.939
+    },
+    {
+      "id": "e4_07",
+      "tag": "act1",
+      "text": "I walked straight onto Alchemist Zara's glowing Cat Fusion Machine, right past the sign screaming, NEVER ADD GOLDENBERRIES!",
+      "start": 45.139,
+      "end": 52.176
+    },
+    {
+      "id": "e4_08",
+      "tag": "act1",
+      "text": "Zara gasped, Stop! That's a Triple Mutation Overload! while retired Mayor Sterling snapped on welding goggles and yelled, DO IT, KID!",
+      "start": 52.356,
+      "end": 59.746
+    },
+    {
+      "id": "e4_09",
+      "tag": "reveal",
+      "text": "All 100,000 royal cats stormed the fountain with empty bowls as Sir Yellow Man shouted, 3... 2... 1!",
+      "start": 59.946,
+      "end": 66.95
+    },
+    {
+      "id": "drop",
+      "tag": "silence",
+      "text": "",
+      "start": 66.98985416666669,
+      "end": 67.53985416666669
+    },
+    {
+      "id": "e4_10",
+      "tag": "special",
+      "text": "BOOM! The Cat Fusion Machine exploded into pure rainbow lightning!",
+      "start": 67.54,
+      "end": 71.839
+    },
+    {
+      "id": "e4_11",
+      "tag": "special",
+      "text": "Out floated a 1,000,000,000 CPS Aurora Chef Cat spinning twin golden spatulas like jet turbines!",
+      "start": 71.999,
+      "end": 78.538
+    },
+    {
+      "id": "e4_12",
+      "tag": "special",
+      "text": "Turns out, fusing a 10 CPS Tabby with Starfruit and Goldenberries turns the entire plaza into an instant Auto-Bakery!",
+      "start": 78.718,
+      "end": 85.681
+    },
+    {
+      "id": "e4_13",
+      "tag": "special",
+      "text": "Huss! Huss! Huss!",
+      "start": 85.821,
+      "end": 87.528
+    },
+    {
+      "id": "e4_14",
+      "tag": "special",
+      "text": "Starfruit Nectar, Strawberry Cakes, and Gamma Smoothies rained down until all 100,000 royal cats glowed rainbow gold!",
+      "start": 87.668,
+      "end": 94.62
+    },
+    {
+      "id": "e4_15",
+      "tag": "special",
+      "text": "Briggs's 50,000,000 CPS Void Cat ditched him straight for my buffet, and Chloe's scanner blasted into orbit reading 1 BILLION CPS!",
+      "start": 94.8,
+      "end": 102.149
+    },
+    {
+      "id": "e4_16",
+      "tag": "reveal",
+      "text": "Marshal Sir Yellow Man dropped to one knee, slammed a giant Emperor Crown onto my 5 hats, slapped on black shades, and cheered, I'm finally retired!",
+      "start": 102.349,
+      "end": 111.207
+    },
+    {
+      "id": "e4_17",
+      "tag": "act1",
+      "text": "Now I wear 5 hats AND a crown, and the Moon Cat Space Station just beamed down a 1,000,000-cat invite, so grab a shovel, because...",
+      "start": 111.427,
+      "end": 118.972
+    }
+  ],
+  "words": [
+    {
+      "text": "In",
+      "start": 0.05,
+      "end": 0.145,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "this",
+      "start": 0.145,
+      "end": 0.315,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "town",
+      "start": 0.325,
+      "end": 0.686,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 0.696,
+      "end": 0.781,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Royal",
+      "start": 0.781,
+      "end": 1.099,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 1.099,
+      "end": 1.353,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Capital",
+      "start": 1.353,
+      "end": 1.713,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "invited",
+      "start": 1.713,
+      "end": 2.084,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "me",
+      "start": 2.094,
+      "end": 2.317,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "to",
+      "start": 2.444,
+      "end": 2.539,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "feed",
+      "start": 2.539,
+      "end": 2.942,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "100,000",
+      "start": 3.122,
+      "end": 3.969,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "cats",
+      "start": 3.969,
+      "end": 4.446,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "then",
+      "start": 4.669,
+      "end": 4.775,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "immediately",
+      "start": 4.785,
+      "end": 5.442,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "banned",
+      "start": 5.453,
+      "end": 5.908,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "my",
+      "start": 5.908,
+      "end": 6.067,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Cosmic",
+      "start": 6.078,
+      "end": 6.512,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 6.512,
+      "end": 6.755,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "at",
+      "start": 6.84,
+      "end": 6.904,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 6.904,
+      "end": 6.967,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "gate",
+      "start": 6.967,
+      "end": 7.338,
+      "seg": "e4_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Marshal",
+      "start": 7.658,
+      "end": 7.934,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Sir",
+      "start": 7.944,
+      "end": 8.103,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Yellow",
+      "start": 8.103,
+      "end": 8.347,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Man",
+      "start": 8.347,
+      "end": 8.622,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "laughed",
+      "start": 8.622,
+      "end": 9.035,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "No",
+      "start": 9.258,
+      "end": 9.491,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "fishing",
+      "start": 9.491,
+      "end": 9.851,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "rods",
+      "start": 9.851,
+      "end": 10.306,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "no",
+      "start": 10.508,
+      "end": 10.741,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "cosmic",
+      "start": 10.847,
+      "end": 11.239,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "magnets",
+      "start": 11.239,
+      "end": 11.8,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Cook",
+      "start": 12.15,
+      "end": 12.319,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "for",
+      "start": 12.319,
+      "end": 12.457,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "100,000",
+      "start": 12.457,
+      "end": 13.241,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "cats",
+      "start": 13.241,
+      "end": 13.559,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "inside",
+      "start": 13.569,
+      "end": 14.003,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "this",
+      "start": 14.003,
+      "end": 14.131,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "plaza",
+      "start": 14.141,
+      "end": 14.597,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "or",
+      "start": 14.957,
+      "end": 15.063,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "forfeit",
+      "start": 15.073,
+      "end": 15.497,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "all",
+      "start": 15.635,
+      "end": 15.815,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "5",
+      "start": 15.815,
+      "end": 16.069,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "hats",
+      "start": 16.069,
+      "end": 16.525,
+      "seg": "e4_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Briggs",
+      "start": 16.865,
+      "end": 17.129,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "strolled",
+      "start": 17.129,
+      "end": 17.532,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "out",
+      "start": 17.532,
+      "end": 17.744,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "beside",
+      "start": 17.744,
+      "end": 18.157,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Alchemist",
+      "start": 18.242,
+      "end": 18.613,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Zara",
+      "start": 18.613,
+      "end": 18.92,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "flexing",
+      "start": 19.248,
+      "end": 19.64,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 19.651,
+      "end": 19.704,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "brand-new",
+      "start": 19.714,
+      "end": 20.233,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "50,000,000",
+      "start": 20.339,
+      "end": 21.07,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "CPS",
+      "start": 21.07,
+      "end": 21.642,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Void",
+      "start": 21.653,
+      "end": 21.896,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Mutation",
+      "start": 21.896,
+      "end": 22.384,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 22.384,
+      "end": 22.68,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "sparking",
+      "start": 22.839,
+      "end": 23.39,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "purple",
+      "start": 23.401,
+      "end": 23.75,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "lightning",
+      "start": 23.75,
+      "end": 24.153,
+      "seg": "e4_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Chloe",
+      "start": 24.473,
+      "end": 24.712,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "waved",
+      "start": 24.712,
+      "end": 24.942,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "her",
+      "start": 24.942,
+      "end": 25.025,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "scanner",
+      "start": 25.035,
+      "end": 25.431,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 25.442,
+      "end": 25.567,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "laughed",
+      "start": 25.567,
+      "end": 26.025,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "50",
+      "start": 26.212,
+      "end": 26.504,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "million",
+      "start": 26.514,
+      "end": 26.879,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "CPS",
+      "start": 26.889,
+      "end": 27.639,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "Without",
+      "start": 27.983,
+      "end": 28.202,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "your",
+      "start": 28.212,
+      "end": 28.306,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "Cosmic",
+      "start": 28.306,
+      "end": 28.629,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 28.629,
+      "end": 28.91,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "you're",
+      "start": 29.119,
+      "end": 29.244,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "toast",
+      "start": 29.254,
+      "end": 29.639,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "farm",
+      "start": 29.827,
+      "end": 30.108,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "boy",
+      "start": 30.108,
+      "end": 30.421,
+      "seg": "e4_04",
+      "tag": "act1"
+    },
+    {
+      "text": "Even",
+      "start": 30.781,
+      "end": 30.971,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "Baker",
+      "start": 30.982,
+      "end": 31.3,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "Tom's",
+      "start": 31.3,
+      "end": 31.618,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "legendary",
+      "start": 31.618,
+      "end": 32.126,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "kitchen",
+      "start": 32.137,
+      "end": 32.507,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "could",
+      "start": 32.666,
+      "end": 32.793,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "only",
+      "start": 32.878,
+      "end": 33.164,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "cook",
+      "start": 33.164,
+      "end": 33.365,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "50",
+      "start": 33.365,
+      "end": 33.768,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "Starfruit",
+      "start": 33.768,
+      "end": 34.298,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "Nectar",
+      "start": 34.308,
+      "end": 34.626,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "bowls",
+      "start": 34.637,
+      "end": 34.827,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 34.827,
+      "end": 34.848,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "minute",
+      "start": 34.859,
+      "end": 35.187,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "That's",
+      "start": 35.526,
+      "end": 35.717,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "33 hours",
+      "start": 35.77,
+      "end": 36.681,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "too",
+      "start": 36.692,
+      "end": 36.893,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "slow",
+      "start": 36.893,
+      "end": 37.359,
+      "seg": "e4_05",
+      "tag": "act1"
+    },
+    {
+      "text": "So",
+      "start": 37.699,
+      "end": 37.773,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "I",
+      "start": 37.773,
+      "end": 37.794,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "didn't",
+      "start": 37.805,
+      "end": 37.964,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "touch",
+      "start": 37.964,
+      "end": 38.165,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 38.176,
+      "end": 38.208,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "stove",
+      "start": 38.208,
+      "end": 38.652,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "I",
+      "start": 39.002,
+      "end": 39.055,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "grabbed",
+      "start": 39.066,
+      "end": 39.299,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 39.309,
+      "end": 39.341,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Magic",
+      "start": 39.352,
+      "end": 39.775,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Shovel",
+      "start": 39.786,
+      "end": 40.199,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "dug",
+      "start": 40.369,
+      "end": 40.57,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "up",
+      "start": 40.57,
+      "end": 40.686,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "1",
+      "start": 40.697,
+      "end": 40.909,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Starfruit",
+      "start": 40.919,
+      "end": 41.534,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 41.735,
+      "end": 41.873,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "1",
+      "start": 41.883,
+      "end": 42.116,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Goldenberry",
+      "start": 42.127,
+      "end": 42.752,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 42.943,
+      "end": 43.049,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "picked",
+      "start": 43.059,
+      "end": 43.282,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "up",
+      "start": 43.282,
+      "end": 43.419,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 43.483,
+      "end": 43.525,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "10",
+      "start": 43.536,
+      "end": 43.801,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "CPS",
+      "start": 43.811,
+      "end": 44.246,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Barn",
+      "start": 44.246,
+      "end": 44.479,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Tabby",
+      "start": 44.489,
+      "end": 44.849,
+      "seg": "e4_06",
+      "tag": "act1"
+    },
+    {
+      "text": "I",
+      "start": 45.189,
+      "end": 45.232,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "walked",
+      "start": 45.242,
+      "end": 45.444,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "straight",
+      "start": 45.444,
+      "end": 45.846,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "onto",
+      "start": 45.931,
+      "end": 46.1,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Alchemist",
+      "start": 46.111,
+      "end": 46.567,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Zara's",
+      "start": 46.63,
+      "end": 47.064,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "glowing",
+      "start": 47.16,
+      "end": 47.573,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 47.573,
+      "end": 47.838,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Fusion",
+      "start": 47.838,
+      "end": 48.134,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Machine",
+      "start": 48.134,
+      "end": 48.526,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "right",
+      "start": 48.865,
+      "end": 49.045,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "past",
+      "start": 49.045,
+      "end": 49.321,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 49.321,
+      "end": 49.384,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "sign",
+      "start": 49.384,
+      "end": 49.681,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "screaming",
+      "start": 49.681,
+      "end": 50.126,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "NEVER",
+      "start": 50.465,
+      "end": 50.751,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "ADD",
+      "start": 50.836,
+      "end": 51.111,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "GOLDENBERRIES",
+      "start": 51.281,
+      "end": 52.086,
+      "seg": "e4_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Zara",
+      "start": 52.406,
+      "end": 52.604,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "gasped",
+      "start": 52.614,
+      "end": 52.979,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Stop",
+      "start": 52.979,
+      "end": 53.322,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "That's",
+      "start": 53.666,
+      "end": 53.781,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 53.781,
+      "end": 53.822,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Triple",
+      "start": 53.822,
+      "end": 54.124,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Mutation",
+      "start": 54.124,
+      "end": 54.635,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Overload",
+      "start": 54.749,
+      "end": 55.208,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "while",
+      "start": 55.551,
+      "end": 55.666,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "retired",
+      "start": 55.666,
+      "end": 56.072,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Mayor",
+      "start": 56.072,
+      "end": 56.468,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Sterling",
+      "start": 56.468,
+      "end": 56.864,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "snapped",
+      "start": 56.874,
+      "end": 57.291,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "on",
+      "start": 57.301,
+      "end": 57.426,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "welding",
+      "start": 57.426,
+      "end": 57.708,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "goggles",
+      "start": 57.718,
+      "end": 58.239,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 58.364,
+      "end": 58.51,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "yelled",
+      "start": 58.52,
+      "end": 58.926,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "DO",
+      "start": 59.124,
+      "end": 59.26,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "IT",
+      "start": 59.26,
+      "end": 59.343,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "KID",
+      "start": 59.343,
+      "end": 59.656,
+      "seg": "e4_08",
+      "tag": "act1"
+    },
+    {
+      "text": "All",
+      "start": 59.996,
+      "end": 60.093,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "100,000",
+      "start": 60.103,
+      "end": 60.836,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "royal",
+      "start": 60.836,
+      "end": 61.095,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "cats",
+      "start": 61.095,
+      "end": 61.547,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "stormed",
+      "start": 61.72,
+      "end": 62.086,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "the",
+      "start": 62.086,
+      "end": 62.129,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "fountain",
+      "start": 62.129,
+      "end": 62.56,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "with",
+      "start": 62.808,
+      "end": 62.937,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "empty",
+      "start": 63.034,
+      "end": 63.261,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "bowls",
+      "start": 63.261,
+      "end": 63.681,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "as",
+      "start": 63.886,
+      "end": 64.015,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "Sir",
+      "start": 64.026,
+      "end": 64.252,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "Yellow",
+      "start": 64.252,
+      "end": 64.608,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "Man",
+      "start": 64.608,
+      "end": 64.866,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "shouted",
+      "start": 64.877,
+      "end": 65.319,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "3",
+      "start": 65.491,
+      "end": 66.041,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "2",
+      "start": 66.386,
+      "end": 66.526,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "1",
+      "start": 66.537,
+      "end": 66.86,
+      "seg": "e4_09",
+      "tag": "reveal"
+    },
+    {
+      "text": "BOOM",
+      "start": 67.59,
+      "end": 67.902,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "The",
+      "start": 68.258,
+      "end": 68.312,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "Cat",
+      "start": 68.312,
+      "end": 68.527,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "Fusion",
+      "start": 68.538,
+      "end": 68.851,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "Machine",
+      "start": 68.861,
+      "end": 69.26,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "exploded",
+      "start": 69.271,
+      "end": 69.917,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "into",
+      "start": 69.993,
+      "end": 70.219,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "pure",
+      "start": 70.23,
+      "end": 70.693,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "rainbow",
+      "start": 70.909,
+      "end": 71.297,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "lightning",
+      "start": 71.297,
+      "end": 71.749,
+      "seg": "e4_10",
+      "tag": "special"
+    },
+    {
+      "text": "Out",
+      "start": 72.049,
+      "end": 72.176,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "floated",
+      "start": 72.187,
+      "end": 72.505,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "a",
+      "start": 72.6,
+      "end": 72.664,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "1,000,000,000",
+      "start": 72.664,
+      "end": 73.384,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "CPS",
+      "start": 73.384,
+      "end": 73.967,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "Aurora",
+      "start": 74.051,
+      "end": 74.475,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "Chef",
+      "start": 74.655,
+      "end": 75.015,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "Cat",
+      "start": 75.174,
+      "end": 75.429,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "spinning",
+      "start": 75.429,
+      "end": 75.821,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "twin",
+      "start": 75.831,
+      "end": 76.159,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "golden",
+      "start": 76.159,
+      "end": 76.467,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "spatulas",
+      "start": 76.467,
+      "end": 77.081,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "like",
+      "start": 77.272,
+      "end": 77.441,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "jet",
+      "start": 77.452,
+      "end": 77.706,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "turbines",
+      "start": 77.717,
+      "end": 78.448,
+      "seg": "e4_11",
+      "tag": "special"
+    },
+    {
+      "text": "Turns",
+      "start": 78.768,
+      "end": 79.059,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "out",
+      "start": 79.07,
+      "end": 79.33,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "fusing",
+      "start": 79.549,
+      "end": 79.872,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "a",
+      "start": 79.882,
+      "end": 79.945,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "10",
+      "start": 79.955,
+      "end": 80.268,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "CPS",
+      "start": 80.278,
+      "end": 80.726,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "Tabby",
+      "start": 80.726,
+      "end": 81.049,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "with",
+      "start": 81.049,
+      "end": 81.163,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "Starfruit",
+      "start": 81.163,
+      "end": 81.788,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "and",
+      "start": 81.799,
+      "end": 81.872,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "Goldenberries",
+      "start": 81.882,
+      "end": 82.601,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "turns",
+      "start": 82.736,
+      "end": 82.966,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "the",
+      "start": 82.966,
+      "end": 83.028,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "entire",
+      "start": 83.038,
+      "end": 83.497,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "plaza",
+      "start": 83.497,
+      "end": 84.007,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "into",
+      "start": 84.184,
+      "end": 84.393,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "an",
+      "start": 84.393,
+      "end": 84.507,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "instant",
+      "start": 84.58,
+      "end": 84.861,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "Auto-Bakery",
+      "start": 84.861,
+      "end": 85.591,
+      "seg": "e4_12",
+      "tag": "special"
+    },
+    {
+      "text": "Huss",
+      "start": 85.871,
+      "end": 86.168,
+      "seg": "e4_13",
+      "tag": "special"
+    },
+    {
+      "text": "Huss",
+      "start": 86.496,
+      "end": 86.803,
+      "seg": "e4_13",
+      "tag": "special"
+    },
+    {
+      "text": "Huss",
+      "start": 87.14,
+      "end": 87.438,
+      "seg": "e4_13",
+      "tag": "special"
+    },
+    {
+      "text": "Starfruit",
+      "start": 87.718,
+      "end": 88.197,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "Nectar",
+      "start": 88.197,
+      "end": 88.562,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "Strawberry",
+      "start": 88.76,
+      "end": 89.239,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "Cakes",
+      "start": 89.239,
+      "end": 89.687,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "and",
+      "start": 89.853,
+      "end": 89.958,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "Gamma",
+      "start": 89.968,
+      "end": 90.28,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "Smoothies",
+      "start": 90.291,
+      "end": 90.739,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "rained",
+      "start": 90.739,
+      "end": 91.01,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "down",
+      "start": 91.01,
+      "end": 91.385,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "until",
+      "start": 91.51,
+      "end": 91.76,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "all",
+      "start": 91.864,
+      "end": 92.051,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "100,000",
+      "start": 92.062,
+      "end": 92.801,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "royal",
+      "start": 92.812,
+      "end": 93.02,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "cats",
+      "start": 93.02,
+      "end": 93.374,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "glowed",
+      "start": 93.385,
+      "end": 93.77,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "rainbow",
+      "start": 93.77,
+      "end": 94.187,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "gold",
+      "start": 94.197,
+      "end": 94.53,
+      "seg": "e4_14",
+      "tag": "special"
+    },
+    {
+      "text": "Briggs's",
+      "start": 94.85,
+      "end": 95.215,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "50,000,000",
+      "start": 95.298,
+      "end": 95.965,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "CPS",
+      "start": 95.965,
+      "end": 96.465,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "Void",
+      "start": 96.465,
+      "end": 96.767,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "Cat",
+      "start": 96.778,
+      "end": 97.121,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "ditched",
+      "start": 97.184,
+      "end": 97.35,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "him",
+      "start": 97.35,
+      "end": 97.434,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "straight",
+      "start": 97.434,
+      "end": 97.746,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "for",
+      "start": 97.746,
+      "end": 97.84,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "my",
+      "start": 97.84,
+      "end": 97.965,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "buffet",
+      "start": 97.965,
+      "end": 98.423,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "and",
+      "start": 98.746,
+      "end": 98.85,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "Chloe's",
+      "start": 98.861,
+      "end": 99.225,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "scanner",
+      "start": 99.225,
+      "end": 99.507,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "blasted",
+      "start": 99.517,
+      "end": 99.913,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "into",
+      "start": 99.913,
+      "end": 100.048,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "orbit",
+      "start": 100.059,
+      "end": 100.413,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "reading",
+      "start": 100.423,
+      "end": 100.757,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "1",
+      "start": 100.903,
+      "end": 101.121,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "BILLION",
+      "start": 101.121,
+      "end": 101.403,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "CPS",
+      "start": 101.413,
+      "end": 102.059,
+      "seg": "e4_15",
+      "tag": "special"
+    },
+    {
+      "text": "Marshal",
+      "start": 102.399,
+      "end": 102.717,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "Sir",
+      "start": 102.717,
+      "end": 102.95,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "Yellow",
+      "start": 102.95,
+      "end": 103.214,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "Man",
+      "start": 103.225,
+      "end": 103.5,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "dropped",
+      "start": 103.5,
+      "end": 103.808,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "to",
+      "start": 103.808,
+      "end": 103.892,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "one",
+      "start": 103.892,
+      "end": 104.168,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "knee",
+      "start": 104.168,
+      "end": 104.454,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "slammed",
+      "start": 104.835,
+      "end": 105.217,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "a",
+      "start": 105.28,
+      "end": 105.344,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "giant",
+      "start": 105.354,
+      "end": 105.714,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "Emperor",
+      "start": 105.799,
+      "end": 106.011,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "Crown",
+      "start": 106.011,
+      "end": 106.329,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "onto",
+      "start": 106.339,
+      "end": 106.477,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "my",
+      "start": 106.488,
+      "end": 106.615,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "5",
+      "start": 106.625,
+      "end": 106.954,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "hats",
+      "start": 106.954,
+      "end": 107.399,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "slapped",
+      "start": 107.558,
+      "end": 107.939,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "on",
+      "start": 107.939,
+      "end": 108.056,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "black",
+      "start": 108.056,
+      "end": 108.384,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "shades",
+      "start": 108.395,
+      "end": 108.914,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "and",
+      "start": 109.231,
+      "end": 109.327,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "cheered",
+      "start": 109.327,
+      "end": 109.729,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "I'm",
+      "start": 109.962,
+      "end": 110.068,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "finally",
+      "start": 110.068,
+      "end": 110.598,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "retired",
+      "start": 110.609,
+      "end": 111.117,
+      "seg": "e4_16",
+      "tag": "reveal"
+    },
+    {
+      "text": "Now",
+      "start": 111.477,
+      "end": 111.646,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "I",
+      "start": 111.647,
+      "end": 111.742,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "wear",
+      "start": 111.742,
+      "end": 111.996,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "5",
+      "start": 112.091,
+      "end": 112.452,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "hats",
+      "start": 112.452,
+      "end": 112.844,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "AND",
+      "start": 112.854,
+      "end": 112.928,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 112.928,
+      "end": 112.96,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "crown",
+      "start": 112.971,
+      "end": 113.384,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 113.606,
+      "end": 113.649,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 113.659,
+      "end": 113.712,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "Moon",
+      "start": 113.712,
+      "end": 113.977,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 113.988,
+      "end": 114.21,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "Space",
+      "start": 114.21,
+      "end": 114.464,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "Station",
+      "start": 114.475,
+      "end": 114.824,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "just",
+      "start": 114.835,
+      "end": 114.994,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "beamed",
+      "start": 115.005,
+      "end": 115.227,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "down",
+      "start": 115.227,
+      "end": 115.555,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 115.651,
+      "end": 115.693,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "1,000,000-cat",
+      "start": 115.693,
+      "end": 116.721,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "invite",
+      "start": 116.721,
+      "end": 117.091,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "so",
+      "start": 117.43,
+      "end": 117.685,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "grab",
+      "start": 117.695,
+      "end": 117.96,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 117.96,
+      "end": 117.992,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "shovel",
+      "start": 117.992,
+      "end": 118.341,
+      "seg": "e4_17",
+      "tag": "act1"
+    },
+    {
+      "text": "because",
+      "start": 118.352,
+      "end": 118.882,
+      "seg": "e4_17",
+      "tag": "act1"
+    }
+  ]
+}

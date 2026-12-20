@@ -1,0 +1,140 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "defaults": {
+    "rate": "+18%",
+    "pitch": "+38Hz"
+  },
+  "segments": [
+    {
+      "id": "e4_01",
+      "text": "In this town, the Royal Cat Capital invited me to feed 100,000 cats, then immediately banned my Cosmic Cat at the gate!",
+      "pause": 0.18,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_02",
+      "text": "Marshal Sir Yellow Man laughed, No fishing rods, no cosmic magnets! Cook for 100,000 cats inside this plaza, or forfeit all 5 hats!",
+      "pitch": "+36Hz",
+      "pause": 0.20,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_03",
+      "text": "Briggs strolled out beside Alchemist Zara, flexing a brand-new 50,000,000 C.P.S. Void Mutation Cat sparking purple lightning!",
+      "pitch": "+40Hz",
+      "pause": 0.18,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_04",
+      "text": "Chloe waved her scanner and laughed, 50 million C.P.S.?! Without your Cosmic Cat, you're toast, farm boy!",
+      "rate": "+20%",
+      "pitch": "+44Hz",
+      "pause": 0.22,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_05",
+      "text": "Even Baker Tom's legendary kitchen could only cook 50 Starfruit Nectar bowls a minute. That's 33 hours too slow!",
+      "pause": 0.20,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_06",
+      "text": "So I didn't touch a stove. I grabbed a Magic Shovel, dug up 1 Starfruit and 1 Goldenberry, and picked up a 10 C.P.S. Barn Tabby.",
+      "pause": 0.20,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_07",
+      "text": "I walked straight onto Alchemist Zara's glowing Cat Fusion Machine, right past the sign screaming, NEVER ADD GOLDENBERRIES!",
+      "pitch": "+42Hz",
+      "pause": 0.18,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_08",
+      "text": "Zara gasped, Stop! That's a Triple Mutation Overload! while retired Mayor Sterling snapped on welding goggles and yelled, DO IT, KID!",
+      "rate": "+20%",
+      "pitch": "+44Hz",
+      "pause": 0.20,
+      "tag": "act1"
+    },
+    {
+      "id": "e4_09",
+      "text": "All 100,000 royal cats stormed the fountain with empty bowls as Sir Yellow Man shouted, 3... 2... 1!",
+      "rate": "+16%",
+      "pitch": "+40Hz",
+      "pause": 0.04,
+      "tag": "reveal"
+    },
+    {
+      "id": "drop",
+      "silence": 0.55
+    },
+    {
+      "id": "e4_10",
+      "text": "BOOM! The Cat Fusion Machine exploded into pure rainbow lightning!",
+      "rate": "+16%",
+      "pitch": "+46Hz",
+      "pause": 0.16,
+      "tag": "special"
+    },
+    {
+      "id": "e4_11",
+      "text": "Out floated a 1,000,000,000 C.P.S. Aurora Chef Cat spinning twin golden spatulas like jet turbines!",
+      "rate": "+18%",
+      "pitch": "+44Hz",
+      "pause": 0.18,
+      "tag": "special"
+    },
+    {
+      "id": "e4_12",
+      "text": "Turns out, fusing a 10 C.P.S. Tabby with Starfruit and Goldenberries turns the entire plaza into an instant Auto-Bakery!",
+      "rate": "+20%",
+      "pitch": "+42Hz",
+      "pause": 0.14,
+      "tag": "special"
+    },
+    {
+      "id": "e4_13",
+      "text": "Huss! Huss! Huss!",
+      "rate": "+26%",
+      "pitch": "+50Hz",
+      "pause": 0.14,
+      "tag": "special"
+    },
+    {
+      "id": "e4_14",
+      "text": "Starfruit Nectar, Strawberry Cakes, and Gamma Smoothies rained down until all 100,000 royal cats glowed rainbow gold!",
+      "rate": "+20%",
+      "pitch": "+44Hz",
+      "pause": 0.18,
+      "tag": "special"
+    },
+    {
+      "id": "e4_15",
+      "text": "Briggs's 50,000,000 C.P.S. Void Cat ditched him straight for my buffet, and Chloe's scanner blasted into orbit reading 1 BILLION C.P.S.!",
+      "rate": "+20%",
+      "pitch": "+46Hz",
+      "pause": 0.20,
+      "tag": "special"
+    },
+    {
+      "id": "e4_16",
+      "text": "Marshal Sir Yellow Man dropped to one knee, slammed a giant Emperor Crown onto my 5 hats, slapped on black shades, and cheered, I'm finally retired!",
+      "rate": "+18%",
+      "pitch": "+44Hz",
+      "pause": 0.22,
+      "tag": "reveal"
+    },
+    {
+      "id": "e4_17",
+      "text": "Now I wear 5 hats AND a crown, and the Moon Cat Space Station just beamed down a 1,000,000-cat invite, so grab a shovel, because...",
+      "rate": "+18%",
+      "pitch": "+42Hz",
+      "pause": 0.08,
+      "tag": "act1"
+    }
+  ]
+}

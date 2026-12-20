@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Episode 4 — Royal Cat Capital Fusion 3D Studio</title>
+  <style>
+    @font-face {
+      font-family: 'Lilita One';
+      src: url('/assets/fonts/LilitaOne-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    html, body {
+      margin: 0; padding: 0; background: #0a0b1a;
+      overflow: hidden; width: 1080px; height: 1920px;
+    }
+    #out { display: block; width: 1080px; height: 1920px; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="out" width="1080" height="1920"></canvas>
+  <script type="module" src="./scene_ep4.js"></script>
+</body>
+</html>
