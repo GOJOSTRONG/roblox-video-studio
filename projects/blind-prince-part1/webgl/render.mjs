@@ -221,8 +221,8 @@ async function main() {
     // Sheet 2: Close-Up Craft, Official Game Cats, Subscribe Click & Waterfall Slip Physics QA!
     await renderGrid3x3(page, ffmpegBin, [
       ['1. Blind & Mute Gary Face Close-Up', at('s02', 0.60), { pos: [0.35, 2.55, 5.8], look: [0.0, 2.35, 2.6], fov: 30 }, true],
-      ['2. Stepmother Sculpted 3D Hair + Tiara', at('s04', 0.65), { pos: [0.1, 2.85, -3.5], look: [0.25, 2.55, -6.2], fov: 30 }, true],
-      ['3. Official 3D Game Cats (Tabby/Ninja/Knight)', at('s03', 0.85), { pos: [0.0, 1.85, 7.6], look: [0.0, 0.85, 2.4], fov: 40 }, true],
+      ['2. Stepmother Sculpted 3D Hair + Tiara', at('s04', 0.65), { pos: [0.25, 2.95, -3.2], look: [0.25, 2.68, -6.2], fov: 36 }, true],
+      ['3. Official 3D Game Cats (Tabby/Ninja/Knight)', at('s03', 0.85), { pos: [0.15, 1.65, 9.2], look: [0.15, 0.72, 4.1], fov: 44 }, true],
       ['4. HTML Medieval Town Square & Fountain', at('s01', 0.45)],
       ['5. Official PNG Summon Circle + Subscribe Pre-Click', subStart + 0.95],
       ['6. Mid-Story Subscribe Clicked + Bell Ringing', subStart + 2.15],

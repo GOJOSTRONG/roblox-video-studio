@@ -618,15 +618,15 @@ async function init() {
       barnTabby.sit(t, -1.15, 0.12, 2.8, deg(15), 0.1);
 
       camPos = evalVec3([
-        [T.s01s, -13.5, 25.0, 50.0],
-        [lerp(T.s01s, T.s01e, 0.52), 5.5, 16.5, 31.0],
-        [T.s01e, 0.0, 8.2, 16.5],
+        [T.s01s, -5.5, 22.0, 54.0],
+        [lerp(T.s01s, T.s01e, 0.52), 2.5, 14.2, 33.0],
+        [T.s01e, 0.0, 8.0, 16.5],
       ], t, true);
       camLook = evalVec3([
-        [T.s01s, 0.0, 2.5, 22.0],
+        [T.s01s, 0.0, 2.5, 26.0],
         [T.s01e, 0.0, 3.5, -2.0],
       ], t);
-      camFov = 48;
+      camFov = 54;
 
     // =========================================================================
     // SCENE 2 (s02): DROP THE MC — MUTE & BLIND CROWN PRINCE GARY + BARN TABBY
@@ -666,12 +666,12 @@ async function init() {
       lockToSocket(oakStaff, gary.handSocketR, [0, 0.15, 0.12], [deg(74), 0, 0]);
       barnTabby.sit(t, -0.82, 0.12, 4.05, deg(48), 0.2);
 
-      // Soft Summoner Shimmer + Ninja Cat & Knight Cat peeking out loyally!
-      if (p > 0.48) {
-        vfx.showSummonCircle(rawT, lerp(T.s03s, T.s03e, 0.48), [0.15, 0.12, 3.6], 3.2);
-        const peek = ease('easeOutBack', clamp((p - 0.54) / 0.28));
-        ninjaCat.sit(t, lerp(-3.2, -1.75, peek), 0.12, 2.15, deg(32), 0.15);
-        knightCat.sit(t, lerp(3.2, 1.85, peek), 0.12, 2.15, deg(-32), 0.15);
+      // Soft Summoner Shimmer + Official 3D Barn Tabby, Ninja Cat & Knight Cat cleanly side-by-side!
+      if (p > 0.42) {
+        vfx.showSummonCircle(rawT, lerp(T.s03s, T.s03e, 0.42), [0.15, 0.12, 3.6], 3.5);
+        const peek = ease('easeOutBack', clamp((p - 0.48) / 0.28));
+        ninjaCat.sit(t, lerp(-2.8, 0.12, peek), 0.12, 4.35, deg(6), 0.15);
+        knightCat.sit(t, lerp(2.8, 1.25, peek), 0.12, 3.95, deg(-22), 0.15);
       }
 
       camPos = evalVec3([
@@ -773,147 +773,145 @@ async function init() {
       camFov = 48;
 
     // =========================================================================
-    // SCENE 7 (s07) + HARD SILENCE DROP (drop_ambush): 3 HIRED MERCENARIES SURROUND GARY!
+    // SCENE 7 (s07) + HARD SILENCE DROP (drop_ambush): 3 HOODED MERCENARIES FLANKING GARY (100% UNOBSTRUCTED!)
     // =========================================================================
     } else if (id === 's07' || id === 'drop_ambush') {
       const stepIn = id === 'drop_ambush' ? 1.0 : ease('easeOutCubic', clamp(p * 1.25));
       gary.pose(t, {
-        x: 180.0, y: 0.06, z: -1.8, yaw: 0,
+        x: 179.8, y: 0.06, z: -1.6, yaw: deg(12),
         crouch: id === 'drop_ambush' ? 0.14 : 0.0,
-        aRx: -0.95, aLx: -0.55, headY: deg(id === 'drop_ambush' ? 16 : Math.sin(t * 2.5) * 18), seed: 1,
+        aRx: -0.95, aLx: -0.55, headY: deg(id === 'drop_ambush' ? 18 : Math.sin(t * 2.5) * 20), seed: 1,
       });
       gary.setFace(id === 'drop_ambush' ? 'alert' : 'listen');
       lockToSocket(oakStaff, gary.handSocketR, [0, 0.15, 0.12], [deg(76), 0, 0]);
-      barnTabby.crouch(t, 178.95, 0.06, -1.25, deg(22), id === 'drop_ambush' ? 1.0 : 0.85);
+      barnTabby.crouch(t, 178.9, 0.06, -1.05, deg(28), id === 'drop_ambush' ? 1.0 : 0.85);
 
-      // 3 Hooded Forest Mercenaries physically step out from behind the towering pine trees!
+      // 3 Hooded Mercenaries step out cleanly into an open crescent (NEVER between Gary and the camera!)
       merc1.root.visible = true; merc2.root.visible = true; merc3.root.visible = true;
       mercSword1.visible = true; mercSword2.visible = true; mercSword3.visible = true;
 
-      const m1z = lerp(4.2, 1.2, stepIn);
-      merc1.pose(t, { x: 180.1, y: 0.06, z: m1z, yaw: deg(180), walkDist: Math.abs(m1z - 4.2), aRx: -1.25, seed: 4 });
+      const m1x = lerp(184.6, 182.0, stepIn);
+      merc1.pose(t, { x: m1x, y: 0.06, z: -1.4, yaw: deg(-82), walkDist: Math.abs(m1x - 184.6), aRx: -1.25, seed: 4 });
       merc1.setFace('glare');
       lockToSocket(mercSword1, merc1.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
-      const m2x = lerp(175.6, 178.1, stepIn);
-      merc2.pose(t, { x: m2x, y: 0.06, z: -0.4, yaw: deg(115), walkDist: Math.abs(m2x - 175.6), aRx: -1.20, seed: 5 });
+      const m2x = lerp(175.0, 177.6, stepIn);
+      merc2.pose(t, { x: m2x, y: 0.06, z: -3.2, yaw: deg(48), walkDist: Math.abs(m2x - 175.0), aRx: -1.20, seed: 5 });
       merc2.setFace('glare');
       lockToSocket(mercSword2, merc2.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
-      const m3x = lerp(184.4, 182.1, stepIn);
-      merc3.pose(t, { x: m3x, y: 0.06, z: -0.6, yaw: deg(-115), walkDist: Math.abs(m3x - 184.4), aRx: -1.20, seed: 6 });
+      const m3z = lerp(-7.2, -4.6, stepIn);
+      merc3.pose(t, { x: 181.2, y: 0.06, z: m3z, yaw: deg(-22), walkDist: Math.abs(m3z + 7.2), aRx: -1.20, seed: 6 });
       merc3.setFace('glare');
       lockToSocket(mercSword3, merc3.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
       if (id === 's07') {
         camPos = evalVec3([
-          [T.s07s, 180.5, 3.3, 8.2],
-          [T.s07e, 179.4, 2.8, 6.4],
+          [T.s07s, 179.6, 3.2, 7.6],
+          [T.s07e, 179.7, 2.8, 5.8],
         ], t);
-        camLook = [180.0, 1.85, -1.2];
+        camLook = [179.9, 1.85, -2.0];
         camFov = 48;
       } else {
-        // 0.55s Hard Silence Drop: dramatic tight push on blind Gary's calm listening eyes & crouched Barn Tabby!
+        // 0.55s Hard Silence Drop: 100% UNOBSTRUCTED dramatic push on blind Gary's calm listening silver eyes!
         camPos = evalVec3([
-          [T.drop_ambushs, 179.8, 2.35, 2.9],
-          [T.drop_ambushe, 179.85, 2.28, 2.25],
+          [T.drop_ambushs, 179.7, 2.38, 2.35],
+          [T.drop_ambushe, 179.75, 2.30, 1.75],
         ], t);
-        camLook = [179.95, 2.05, -1.8];
+        camLook = [179.8, 2.15, -1.6];
         camFov = 36;
       }
 
     // =========================================================================
-    // SCENE 8 (s08): BLIND DUCK + SUMMONER CIRCLE + NINJA CAT & KNIGHT CAT LEAP IN!
-    // (Subtle Animated Subscribe Pop-Up glides cleanly across top-center here!)
+    // SCENE 8 (s08): BLIND DUCK + SUMMONER CIRCLE + NINJA CAT & KNIGHT CAT LEAP IN! (100% UNOBSTRUCTED!)
     // =========================================================================
     } else if (id === 's08') {
       speedLines = p > 0.25 ? Math.sin(clamp((p - 0.25) / 0.75) * Math.PI) * 0.65 : 0;
       merc1.root.visible = true; merc2.root.visible = true; merc3.root.visible = true;
       mercSword1.visible = true; mercSword2.visible = true; mercSword3.visible = true;
 
-      // Merc 1 slashes horizontally -> Blind Gary hears steel & drops into low athletic duck -> SNAPS LEFT FINGERS!
+      // Merc 1 lunges from RIGHT side in clear 3/4 view -> Blind Gary hears steel, ducks cleanly, & SNAPS!
       const sw = merc1.evalSwingProfile(clamp(p / 0.45));
       merc1.pose(t, {
-        x: 180.2, y: 0.06, z: 0.35, yaw: deg(172),
+        x: 181.85, y: 0.06, z: -1.5, yaw: deg(-82),
         lean: sw.lean, twist: sw.twist, crouch: sw.crouch, aRx: sw.armX, aLx: -0.45, seed: 4,
       });
       merc1.setFace(p > 0.60 ? 'shock' : 'glare');
       lockToSocket(mercSword1, merc1.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
-      merc2.pose(t, { x: 177.9, y: 0.06, z: -0.25, yaw: deg(112), aRx: -1.25, seed: 5 });
+      merc2.pose(t, { x: 177.6, y: 0.06, z: -3.2, yaw: deg(48), aRx: -1.25, seed: 5 });
       merc2.setFace(p > 0.68 ? 'shock' : 'glare');
       lockToSocket(mercSword2, merc2.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
-      merc3.pose(t, { x: 182.2, y: 0.06, z: -1.1, yaw: deg(-110), aRx: -1.15, seed: 6 });
+      merc3.pose(t, { x: 181.2, y: 0.06, z: -4.6, yaw: deg(-22), aRx: -1.15, seed: 6 });
       merc3.setFace('glare');
       lockToSocket(mercSword3, merc3.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
       const duck = Math.sin(clamp((p - 0.10) / 0.34) * Math.PI);
       const snap = ease('easeOutCubic', clamp((p - 0.42) / 0.18));
       gary.pose(t, {
-        x: 180.0, y: 0.06, z: -2.05, yaw: 0,
-        crouch: duck * 0.88 + 0.16, lean: deg(duck * 30),
-        aRx: -0.95, aLx: lerp(-0.4, -1.72, snap), seed: 1,
+        x: 179.6, y: 0.06, z: -1.65, yaw: deg(24),
+        crouch: duck * 0.88 + 0.16, lean: deg(duck * 28),
+        aRx: -0.95, aLx: lerp(-0.4, -1.75, snap), seed: 1,
       });
       gary.setFace('alert');
       lockToSocket(oakStaff, gary.handSocketR, [0, 0.15, 0.12], [deg(76), 0, 0]);
-      barnTabby.crouch(t, 179.15, 0.06, -2.55, deg(18), 1.0);
+      barnTabby.crouch(t, 178.75, 0.06, -1.15, deg(38), 1.0);
 
-      // Glowing 3D Summoner Circle (with real official Ninja_Cat & Knight_Cat PNG emblems!) erupts on the moss!
-      const tSum = lerp(T.s08s, T.s08e, 0.44);
-      vfx.showSummonCircle(rawT, tSum, [180.0, 0.08, -2.05], 2.4);
+      // Glowing 3D Summoner Circle (with official Ninja_Cat & Knight_Cat PNG emblems!) right in open view!
+      const tSum = lerp(T.s08s, T.s08e, 0.42);
+      vfx.showSummonCircle(rawT, tSum, [179.6, 0.08, -1.65], 2.6);
 
       if (rawT >= tSum) {
         const dtS = t - tSum;
         const fly = 0.72;
         if (dtS < fly) {
-          knightCat.pounce(t, [180.6, 0.10, -1.6], [180.95, 0.08, -0.45], dtS, fly, 24.0, 0);
-          ninjaCat.pounce(t, [179.4, 0.10, -1.6], [178.55, 0.08, -1.15], dtS, fly, 24.0, 0);
+          knightCat.pounce(t, [180.0, 0.10, -1.3], [180.75, 0.08, -0.55], dtS, fly, 24.0, 0);
+          ninjaCat.pounce(t, [179.2, 0.10, -1.3], [178.35, 0.08, -0.65], dtS, fly, 24.0, 0);
         } else {
-          knightCat.crouch(t, 180.95, 0.08, -0.45, deg(-25), 1.0);
-          ninjaCat.crouch(t, 178.55, 0.08, -1.15, deg(55), 1.0);
+          knightCat.crouch(t, 180.75, 0.08, -0.55, deg(68), 1.0);
+          ninjaCat.crouch(t, 178.35, 0.08, -0.65, deg(-28), 1.0);
         }
-        vfx.emitDustBurst(t, tSum + 0.05, [180.0, 0.10, -1.8], 10, 2.8, '#a8e8d8', 0.75);
+        vfx.emitDustBurst(t, tSum + 0.05, [179.6, 0.10, -1.5], 10, 2.8, '#a8e8d8', 0.75);
       }
 
       camPos = evalVec3([
-        [T.s08s, 178.2, 2.75, 5.4],
-        [T.s08e, 181.6, 2.85, 5.8],
+        [T.s08s, 179.4, 2.95, 6.4],
+        [T.s08e, 180.1, 2.85, 5.8],
       ], t);
-      camLook = [180.0, 1.85, -1.0];
+      camLook = [179.9, 1.75, -1.8];
       camFov = 48;
 
     // =========================================================================
-    // SCENE 9 (s09): KNIGHT CAT STEEL HELM BASH + NINJA CAT BOULDER VAULT DISARM!
+    // SCENE 9 (s09): KNIGHT CAT STEEL HELM BASH + NINJA CAT BOULDER VAULT DISARM! (100% UNOBSTRUCTED!)
     // =========================================================================
     } else if (id === 's09') {
-      speedLines = 0.55;
+      speedLines = 0.52;
       merc1.root.visible = true; merc2.root.visible = true; merc3.root.visible = true;
       mercSword1.visible = true; mercSword2.visible = true; mercSword3.visible = true;
       knightCat.root.visible = true; ninjaCat.root.visible = true;
 
-      // Blind Gary holds calm protective stance beside Barn Tabby
-      gary.pose(t, { x: 180.0, y: 0.06, z: -3.2, yaw: 0, crouch: 0.18, aRx: -0.95, aLx: -1.45, seed: 1 });
+      gary.pose(t, { x: 179.6, y: 0.06, z: -2.2, yaw: deg(18), crouch: 0.18, aRx: -0.95, aLx: -1.45, seed: 1 });
       gary.setFace('alert');
       lockToSocket(oakStaff, gary.handSocketR, [0, 0.15, 0.12], [deg(76), 0, 0]);
-      barnTabby.crouch(t, 179.35, 0.06, -3.55, deg(15), 0.95);
+      barnTabby.crouch(t, 178.9, 0.06, -1.75, deg(32), 0.95);
 
       // (A) KNIGHT CAT Heavy Armored Charge -> Slams Steel Helm into Merc 1's Sword Arm -> Sword Flies Out!
       const kGo = lerp(T.s09s, T.s09e, 0.08);
       const kLand = lerp(T.s09s, T.s09e, 0.62);
       if (t < kGo) {
-        knightCat.crouch(t, 181.0, 0.08, -1.2, deg(-15), 1.0);
+        knightCat.crouch(t, 180.4, 0.08, -0.65, deg(76), 1.0);
       } else if (t < tKnightHit) {
-        knightCat.pounce(t, [181.0, 0.08, -1.2], [180.35, 1.85, 0.65], t - kGo, tKnightHit - kGo, 22.0, 0);
+        knightCat.pounce(t, [180.4, 0.08, -0.65], [181.65, 1.85, -1.45], t - kGo, tKnightHit - kGo, 22.0, 0);
       } else if (t < kLand) {
-        knightCat.pounce(t, [180.35, 1.85, 0.65], [181.35, 0.08, -0.8], t - tKnightHit, kLand - tKnightHit, 26.0, -1);
+        knightCat.pounce(t, [181.65, 1.85, -1.45], [180.55, 0.08, -0.85], t - tKnightHit, kLand - tKnightHit, 26.0, -1);
       } else {
-        knightCat.crouch(t, 181.35, 0.08, -0.8, deg(-25), 0.85);
+        knightCat.crouch(t, 180.55, 0.08, -0.85, deg(78), 0.85);
       }
 
       const m1Stag = ease('easeOutCubic', clamp((rawT - tKnightHit) / 0.55));
       merc1.pose(t, {
-        x: 180.4 + m1Stag * 0.8, y: 0.06, z: 0.95 + m1Stag * 1.4, yaw: deg(172),
+        x: 181.85 + m1Stag * 1.15, y: 0.06, z: -1.5, yaw: deg(-82),
         lean: deg(-26 * m1Stag), kneel: m1Stag * 0.55, aRx: lerp(-1.35, -2.2, m1Stag), aRz: 0.85 * m1Stag, seed: 4,
       });
       merc1.setFace(rawT >= tKnightHit ? 'shock' : 'glare');
@@ -921,36 +919,36 @@ async function init() {
         lockToSocket(mercSword1, merc1.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
       } else {
         const s1 = evalBallisticBounce({
-          p0: [180.5, 1.85, 0.75], v0: [3.2, 4.4, 2.2], dt: rawT - tKnightHit,
+          p0: [181.8, 1.85, -1.4], v0: [2.6, 4.4, 2.0], dt: rawT - tKnightHit,
           g: 26.0, floorY: 0.14, restitution: 0.36, friction: 0.55, omega: [7.5, 3.0, -8.5], maxBounces: 3,
         });
         mercSword1.position.set(s1.pos[0], s1.pos[1], s1.pos[2]);
         mercSword1.rotation.set(s1.rot[0], s1.rot[1], s1.rot[2]);
       }
-      vfx.showClawSlash(rawT, tKnightHit, [180.4, 1.9, 0.65], deg(15), 1.35, '#ffe458', 0.35);
-      vfx.emitSparkBurst(rawT, tKnightHit, [180.4, 1.9, 0.65], 16, 7.5, '#ffe458', 0.50);
+      vfx.showClawSlash(rawT, tKnightHit, [181.65, 1.9, -1.3], deg(15), 1.35, '#ffe458', 0.35);
+      vfx.emitSparkBurst(rawT, tKnightHit, [181.65, 1.9, -1.3], 16, 7.5, '#ffe458', 0.50);
 
-      // (B) NINJA CAT Vaults Physically Off Mossy Granite Boulder -> Slashes Merc 2's Arm -> Sword Flies Out!
+      // (B) NINJA CAT Vaults Physically Off Mossy Granite Boulder -> Slashes Merc 2's Sword Arm!
       const nBoul = lerp(T.s09s, T.s09e, 0.44);
       const nDive = lerp(T.s09s, T.s09e, 0.50);
       const nLand = lerp(T.s09s, T.s09e, 0.94);
       const bTop = forestSet.vaultBoulderTopWorld; // [177.15, 2.02, -1.8]
       if (t < nBoul) {
-        ninjaCat.pounce(t, [178.4, 0.08, -1.2], bTop, t - T.s09s, nBoul - T.s09s, 24.0, 0);
+        ninjaCat.pounce(t, [178.4, 0.08, -0.65], bTop, t - T.s09s, nBoul - T.s09s, 24.0, 0);
       } else if (t < nDive) {
-        ninjaCat.crouch(t, bTop[0], bTop[1], bTop[2], deg(78), 1.0);
+        ninjaCat.crouch(t, bTop[0], bTop[1], bTop[2], deg(148), 1.0);
       } else if (t < tNinjaHit) {
-        ninjaCat.pounce(t, bTop, [178.65, 1.85, -0.35], t - nDive, tNinjaHit - nDive, 20.0, 0);
+        ninjaCat.pounce(t, bTop, [177.75, 1.85, -3.05], t - nDive, tNinjaHit - nDive, 20.0, 0);
         vfx.emitDustBurst(t, nDive, bTop, 6, 1.4, '#a2b2a4', 0.45);
       } else if (t < nLand) {
-        ninjaCat.pounce(t, [178.65, 1.85, -0.35], [178.8, 0.08, -2.2], t - tNinjaHit, nLand - tNinjaHit, 26.0, -1);
+        ninjaCat.pounce(t, [177.75, 1.85, -3.05], [178.5, 0.08, -1.4], t - tNinjaHit, nLand - tNinjaHit, 26.0, -1);
       } else {
-        ninjaCat.crouch(t, 178.8, 0.08, -2.2, deg(20), 0.75);
+        ninjaCat.crouch(t, 178.5, 0.08, -1.4, deg(-35), 0.75);
       }
 
       const m2Stag = ease('easeOutCubic', clamp((rawT - tNinjaHit) / 0.45));
       merc2.pose(t, {
-        x: 178.4 - m2Stag * 0.95, y: 0.06, z: -0.35 + m2Stag * 0.75, yaw: deg(110),
+        x: 177.6 - m2Stag * 1.05, y: 0.06, z: -3.2 - m2Stag * 0.5, yaw: deg(48),
         lean: deg(-24 * m2Stag), aRx: lerp(-1.25, -2.1, m2Stag), seed: 5,
       });
       merc2.setFace(rawT >= tNinjaHit ? 'shock' : 'glare');
@@ -958,29 +956,28 @@ async function init() {
         lockToSocket(mercSword2, merc2.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
       } else {
         const s2 = evalBallisticBounce({
-          p0: [178.6, 1.85, -0.3], v0: [-3.4, 4.2, 1.8], dt: rawT - tNinjaHit,
+          p0: [177.7, 1.85, -3.0], v0: [-2.8, 4.2, 2.2], dt: rawT - tNinjaHit,
           g: 26.0, floorY: 0.14, restitution: 0.36, friction: 0.55, omega: [-7.0, 2.5, 8.0], maxBounces: 3,
         });
         mercSword2.position.set(s2.pos[0], s2.pos[1], s2.pos[2]);
         mercSword2.rotation.set(s2.rot[0], s2.rot[1], s2.rot[2]);
       }
-      vfx.showClawSlash(rawT, tNinjaHit, [178.65, 1.85, -0.3], deg(-25), 1.35, '#62f5ff', 0.35);
-      vfx.emitSparkBurst(rawT, tNinjaHit, [178.65, 1.85, -0.3], 14, 7.2, '#62f5ff', 0.48);
+      vfx.showClawSlash(rawT, tNinjaHit, [177.85, 1.85, -2.85], deg(-25), 1.35, '#62f5ff', 0.35);
+      vfx.emitSparkBurst(rawT, tNinjaHit, [177.85, 1.85, -2.85], 14, 7.2, '#62f5ff', 0.48);
 
-      // Merc 3 circles aggressively behind to flank toward the waterfall!
-      merc3.pose(t, { x: lerp(182.2, 180.6, p), y: 0.06, z: lerp(-1.2, -5.8, p), yaw: deg(-145), walkDist: p * 5.0, aRx: -1.35, seed: 6 });
+      merc3.pose(t, { x: lerp(181.2, 180.5, p), y: 0.06, z: lerp(-4.6, -6.4, p), yaw: deg(-14), walkDist: p * 3.0, aRx: -1.35, seed: 6 });
       merc3.setFace('glare');
       lockToSocket(mercSword3, merc3.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
       camPos = evalVec3([
-        [T.s09s, 179.8, 3.0, 6.2],
-        [T.s09e, 180.2, 3.1, 5.2],
+        [T.s09s, 179.9, 3.0, 6.4],
+        [T.s09e, 179.6, 3.1, 5.8],
       ], t);
-      camLook = [179.9, 1.75, -1.2];
+      camLook = [179.8, 1.75, -2.0];
       camFov = 48;
 
     // =========================================================================
-    // SCENE 10 (s10) + s11 + end_hold: WET-MOSS SLIP & THUNDER FALLS WATERFALL CLIFFHANGER!
+    // SCENE 10 (s10) + s11 + end_hold: WET-MOSS SLIP & OPEN-CANYON THUNDER FALLS CLIFFHANGER!
     // =========================================================================
     } else {
       merc3.root.visible = true; mercSword3.visible = true;
@@ -996,7 +993,6 @@ async function init() {
       lockToSocket(mercSword3, merc3.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
       if (id === 's10' && rawT < tSlip) {
-        // Blind Gary steps backward protecting Barn Tabby right onto the slick glistening wet moss (z = -9.95)!
         const bk = ease('easeOutCubic', clamp(p / 0.56));
         const gz = lerp(-8.2, -10.05, bk);
         gary.pose(t, {
@@ -1011,66 +1007,64 @@ async function init() {
         knightCat.gallop(t, lerp(182.6, 181.6, bk), 0.06, lerp(-4.5, -8.2, bk), deg(-165), bk * 4.5, true);
 
         camPos = evalVec3([
-          [T.s10s, 175.8, 3.2, -5.2],
-          [tSlip, 175.2, 3.0, -9.2],
+          [T.s10s, 175.0, 3.6, -6.5],
+          [tSlip, 174.6, 3.4, -8.6],
         ], t);
-        camLook = [180.0, 1.65, -9.8];
+        camLook = [179.8, 1.45, -10.0];
         camFov = 50;
       } else {
-        // REAL WET-MOSS SLIP -> CENTER-OF-MASS TILT -> NEWTONIAN WATERFALL PLUNGE -> SLOW-MOTION CLIFFHANGER!
+        // REAL WET-MOSS SLIP -> CENTER-OF-MASS TILT -> PLUNGING OUT IN FRONT OF THE ROARING 3-LAYER WATERFALL!
         const rawDtFall = rawT - tSlip;
-        // Dramatic cinematic slow-motion stretch once inside s11 & end_hold!
         const dtFall = rawDtFall < 1.85 ? rawDtFall : 1.85 + (rawDtFall - 1.85) * 0.22;
 
-        // Real slip heel kick + backward plunge trajectory over Thunder Falls!
-        const slipZ = -10.05 - dtFall * 2.55;
+        // Gary slides over the lip & plunges cleanly in front of the glowing waterfall sheet (z = -16.8)!
+        const slipZ = Math.max(-17.0, -10.05 - dtFall * 3.45);
         const fallY = dtFall < 0.28
           ? 0.06 - dtFall * 0.25
-          : 0.0 - 0.5 * 11.5 * Math.pow(dtFall - 0.28, 2);
-        const tiltBack = -clamp(dtFall * 1.25, 0, 1.35); // Tilts backward heels-up!
+          : 0.0 - 0.5 * 8.2 * Math.pow(dtFall - 0.28, 2);
+        const tiltBack = -clamp(dtFall * 1.25, 0, 1.25);
         const windmill = Math.sin(dtFall * 16) * 0.75;
 
         gary.pose(t, {
-          x: 180.0, y: fallY, z: slipZ, yaw: 0,
-          pitch: tiltBack,
+          x: 180.0, y: fallY, z: slipZ, yaw: deg(180), // Facing outward toward canyon camera so face & fall emotion read!
+          pitch: -tiltBack,
           aLx: -2.45 + windmill, aRx: -2.35 - windmill, aLz: 0.55, aRz: -0.55,
           lLx: -0.55 + windmill * 0.4, lRx: 0.35 - windmill * 0.4,
-          headX: deg(-18), seed: 1,
+          headX: deg(-14), seed: 1,
         });
         gary.setFace('fall');
 
-        // Oak Guide Staff slips physically from Gary's hand & clatters over the waterfall lip!
         const stFall = evalBallisticBounce({
-          p0: [180.6, 1.45, -10.1], v0: [1.4, 2.2, -3.2], dt: dtFall,
-          g: 16.0, floorY: -26.0, restitution: 0.3, friction: 0.6, omega: [6.5, 2.0, -5.0], maxBounces: 1,
+          p0: [180.8, 1.45, -10.4], v0: [1.2, 2.4, -3.8], dt: dtFall,
+          g: 13.5, floorY: -26.0, restitution: 0.3, friction: 0.6, omega: [6.5, 2.0, -5.0], maxBounces: 1,
         });
         oakStaff.position.set(stFall.pos[0], stFall.pos[1], stFall.pos[2]);
         oakStaff.rotation.set(stFall.rot[0], stFall.rot[1], stFall.rot[2]);
 
-        // Loose wet cliff pebbles kicking off into Thunder Falls gorge + splash mist!
         vfx.emitCliffPebbles(rawT, tSlip, [180.0, 0.12, -10.2]);
         vfx.emitDustBurst(rawT, tSlip, [180.0, 0.15, -10.1], 10, 2.4, '#c2f0ff', 0.90);
 
-        // Loyal Barn Tabby lunges desperately to the slick edge + Ninja Cat & Knight Cat rush to the cliff brink!
-        barnTabby.crouch(t, 179.45, 0.06, -10.15, deg(172), 1.0);
-        ninjaCat.crouch(t, 178.55, 0.06, -9.85, deg(155), 0.95);
-        knightCat.crouch(t, 181.35, 0.06, -9.85, deg(-155), 0.95);
+        // All 3 Official Game Cats rushing to the mossy cliff brink peering down after their prince!
+        barnTabby.crouch(t, 179.45, 0.08, -10.25, deg(175), 1.0);
+        ninjaCat.crouch(t, 178.45, 0.08, -10.05, deg(162), 0.95);
+        knightCat.crouch(t, 181.35, 0.08, -10.05, deg(-162), 0.95);
 
-        if (id === 's10') {
+        if (id === 's10' && rawDtFall < 0.75) {
+          // Beat 1: Wet-moss slip right at the cliff brink!
           camPos = evalVec3([
-            [tSlip, 175.2, 3.0, -9.2],
-            [T.s10e, 176.2, Math.max(-6.5, fallY + 2.8), -16.8],
+            [tSlip, 174.6, 3.4, -8.6],
+            [tSlip + 0.75, 175.4, 2.8, -12.8],
           ], rawT);
-          camLook = [180.0, fallY + 1.4, slipZ];
-          camFov = 52;
+          camLook = [179.8, 1.0, -10.5];
+          camFov = 50;
         } else {
-          // Dramatic Cliffhanger Slow-Motion Freeze framing plunging Prince Gary inside roaring waterfall mist + 3 loyal cats above!
+          // Beat 2 & Cliffhanger Freeze: Camera cleanly OUT IN OPEN CANYON AIR (z = -25..-27) looking BACK at the roaring 3-layer Waterfall, falling Gary, & 3 Cats on the cliff lip!
           camPos = evalVec3([
-            [T.s11s, 176.4, fallY + 1.2, -17.2],
-            [T.end_holde, 177.2, fallY - 0.8, -19.2],
+            [tSlip + 0.75, 178.2, Math.max(-5.5, fallY + 2.8), -25.2],
+            [T.end_holde, 180.4, Math.max(-7.5, fallY + 2.0), -27.2],
           ], rawT);
-          camLook = [180.0, fallY + 2.1, -13.2];
-          camFov = 54;
+          camLook = [180.0, Math.max(-6.5, fallY + 2.2), -15.2];
+          camFov = 52;
         }
       }
     }

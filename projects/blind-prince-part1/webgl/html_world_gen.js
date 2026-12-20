@@ -309,15 +309,15 @@ export function buildRoyalTownAndCastleSet(loadPBR, nature, kingPortraitTex) {
   const smokePuffs = [];
 
   const cottageSpecs = [
-    [-11.5, 36, 6.2, 5.4, 5.4, deg(8)], [11.5, 36, 6.4, 5.8, 5.4, deg(-8)],
-    [-12.8, 29, 6.0, 5.2, 5.2, deg(18)], [12.8, 29, 6.0, 5.6, 5.2, deg(-18)],
-    [-14.5, 21, 6.5, 6.0, 5.6, deg(85)], [14.5, 21, 6.5, 5.6, 5.6, deg(-85)],
-    [-12.2, 13.5, 6.2, 5.8, 5.4, deg(14)], [12.2, 13.5, 6.2, 6.2, 5.4, deg(-14)],
-    [-21.0, 32, 6.8, 6.4, 5.8, deg(22)], [21.0, 32, 6.8, 6.0, 5.8, deg(-22)],
-    [-22.5, 16, 6.4, 5.6, 5.4, deg(12)], [22.5, 16, 6.4, 5.8, 5.4, deg(-12)],
-    [-19.5, 42, 6.4, 5.4, 5.2, deg(-10)], [19.5, 42, 6.4, 5.6, 5.2, deg(10)],
-    [-9.5, 44, 5.8, 5.0, 5.0, deg(4)], [9.5, 44, 5.8, 5.2, 5.0, deg(-4)],
-    [-25.0, 24, 6.2, 5.6, 5.4, deg(90)], [25.0, 24, 6.2, 5.6, 5.4, deg(-90)],
+    [-8.6, 36, 5.8, 5.4, 5.2, deg(8)], [8.6, 36, 6.0, 5.8, 5.2, deg(-8)],
+    [-9.8, 29, 5.8, 5.2, 5.0, deg(16)], [9.8, 29, 5.8, 5.6, 5.0, deg(-16)],
+    [-11.8, 22, 6.2, 6.0, 5.4, deg(82)], [11.8, 22, 6.2, 5.6, 5.4, deg(-82)],
+    [-9.2, 14.5, 5.8, 5.8, 5.2, deg(12)], [9.2, 14.5, 5.8, 6.2, 5.2, deg(-12)],
+    [-16.2, 33, 6.4, 6.4, 5.6, deg(20)], [16.2, 33, 6.4, 6.0, 5.6, deg(-20)],
+    [-17.2, 18, 6.2, 5.6, 5.2, deg(12)], [17.2, 18, 6.2, 5.8, 5.2, deg(-12)],
+    [-15.5, 42, 6.2, 5.4, 5.0, deg(-10)], [15.5, 42, 6.2, 5.6, 5.0, deg(10)],
+    [-8.4, 44, 5.6, 5.0, 4.8, deg(4)], [8.4, 44, 5.6, 5.2, 4.8, deg(-4)],
+    [-19.5, 25, 6.0, 5.6, 5.2, deg(90)], [19.5, 25, 6.0, 5.6, 5.2, deg(-90)],
   ];
 
   cottageSpecs.forEach(([cx, cz, cw, ch, cd, rot], idx) => {
@@ -653,8 +653,8 @@ export function buildForestWaterfallSet(loadPBR, nature) {
   cliffWall.receiveShadow = true;
   grp.add(cliffWall);
 
-  // Flanking craggy rock walls framing the rushing waterfall chute!
-  for (const sx of [-9.5, 9.5]) {
+  // Flanking craggy rock walls set WIDE at x = +-12.8 so waterfall gorge camera has 100% panoramic clearance!
+  for (const sx of [-12.8, 12.8]) {
     const crag = new THREE.Mesh(new THREE.BoxGeometry(10, 32, 6.2), cliffMat);
     crag.position.set(sx, -13.5, -13.4);
     crag.rotation.y = sx > 0 ? deg(-12) : deg(12);
@@ -667,16 +667,16 @@ export function buildForestWaterfallSet(loadPBR, nature) {
   const wfFoamTex = bakeWaterfallTex(true);
   wfFoamTex.repeat.set(2.4, 3.2);
 
-  // Upper Rushing River Rapids feeding into the cliff brink!
+  // Upper Rushing River Rapids feeding cleanly behind the wet moss lip (z = -10.8..-15.4)!
   const riverTop = new THREE.Mesh(
-    new THREE.PlaneGeometry(11.5, 5.2),
+    new THREE.PlaneGeometry(13.0, 4.8),
     new THREE.MeshStandardMaterial({
       map: wfCoreTex, roughness: 0.18, metalness: 0.15,
       emissive: '#1e6e94', emissiveIntensity: 0.25,
     })
   );
   riverTop.rotation.x = -Math.PI / 2;
-  riverTop.position.set(0, 0.08, -12.6);
+  riverTop.position.set(0, 0.08, -13.2);
   grp.add(riverTop);
 
   // Layer 1: Main Curved 3D Waterfall Curtain plunging 28 units down!

@@ -96,13 +96,13 @@ export function createGroundedRig(glbScene, faceMap, baseScale = 0.56, opts = {}
     glbScene.traverse((o) => { if (!hit && re.test(o.name)) hit = o; });
     return hit;
   };
-  const torso = find(/Torso$/);
-  const head = find(/Head$/);
-  const armL = find(/Arm_L$/);
-  const armR = find(/Arm_R$/);
-  const legL = find(/Leg_L$/);
-  const legR = find(/Leg_R$/);
-  const headMesh = find(/HeadMesh$/);
+  const torso = find(/_v3_Torso$/i) || find(/Torso$/);
+  const head = find(/_v3_Head$/i) || find(/Head$/);
+  const armL = find(/_v3_Arm_L$/i) || find(/Arm_L$/);
+  const armR = find(/_v3_Arm_R$/i) || find(/Arm_R$/);
+  const legL = find(/_v3_Leg_L$/i) || find(/Leg_L$/);
+  const legR = find(/_v3_Leg_R$/i) || find(/Leg_R$/);
+  const headMesh = find(/_v3_HeadMesh$/i) || find(/HeadMesh$/);
 
   const handSocketR = new THREE.Group();
   handSocketR.position.set(0, -1.46, 0.22);
@@ -234,14 +234,14 @@ export function createGroundedRig(glbScene, faceMap, baseScale = 0.56, opts = {}
 export function upgradeStepmomQueen3D(rig) {
   if (!rig || !rig.head) return { updateHair() {} };
   rig.head.traverse((o) => {
-    if (o.isMesh && /Hair|Hat|Cap/i.test(o.name)) o.visible = false;
+    if (o.isMesh && /Wiz|Hair|Hat|Cap|Brim|Band|Cone/i.test(o.name)) o.visible = false;
   });
 
   const hairGrp = new THREE.Group();
   rig.head.add(hairGrp);
 
   const hairDark = new THREE.MeshStandardMaterial({ color: '#2b1428', roughness: 0.38, metalness: 0.14 });
-  const hairSheen = new THREE.MeshStandardMaterial({ color: '#4d2248', roughness: 0.32, metalness: 0.18 });
+  const hairSheen = new THREE.MeshStandardMaterial({ color: '#5a2854', roughness: 0.30, metalness: 0.20 });
   const goldMat = new THREE.MeshStandardMaterial({ color: '#f6c438', roughness: 0.22, metalness: 0.86 });
   const rubyMat = new THREE.MeshBasicMaterial({ color: '#ff2855' });
 
@@ -260,44 +260,44 @@ export function upgradeStepmomQueen3D(rig) {
     const m = new THREE.Mesh(geo, mat); m.castShadow = true; return m;
   };
 
-  // Sculpted volumetric royal crown hair + high regal chignon bun!
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.92, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), hairDark);
-  dome.position.set(0, 0.84, -0.04); dome.scale.set(1.06, 0.96, 1.04); dome.castShadow = true; hairGrp.add(dome);
+  // Sculpted volumetric royal crown hair (positioned high at y=1.10 so eyes & brows are 100% uncovered!)
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.86, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.44), hairDark);
+  dome.position.set(0, 1.08, -0.06); dome.scale.set(1.06, 0.92, 1.04); dome.castShadow = true; hairGrp.add(dome);
   const bun = new THREE.Mesh(new THREE.SphereGeometry(0.56, 14, 12), hairSheen);
-  bun.position.set(0, 1.56, -0.45); bun.castShadow = true; hairGrp.add(bun);
+  bun.position.set(0, 1.68, -0.45); bun.castShadow = true; hairGrp.add(bun);
 
-  // Swept regal bangs (sitting cleanly above her scheming eyes!)
-  hairGrp.add(buildLock([[0.18, 1.52, 0.42], [-0.14, 1.38, 0.78], [-0.52, 1.12, 0.78]], 0.18, 0.04, hairSheen));
-  hairGrp.add(buildLock([[0.32, 1.50, 0.40], [0.58, 1.28, 0.74], [0.76, 0.96, 0.68]], 0.18, 0.04, hairSheen));
+  // Swept regal bangs curving HIGH above her scheming eyes!
+  hairGrp.add(buildLock([[0.18, 1.62, 0.36], [-0.14, 1.48, 0.72], [-0.58, 1.24, 0.74]], 0.16, 0.04, hairSheen));
+  hairGrp.add(buildLock([[0.30, 1.60, 0.36], [0.58, 1.42, 0.70], [0.78, 1.16, 0.66]], 0.16, 0.04, hairSheen));
 
   // Long billowing side waves framing her shoulders with subtle sway physics!
   const wavePivots = [];
   for (const s of [-1, 1]) {
     const piv = new THREE.Group();
-    piv.position.set(s * 0.82, 1.18, 0.02);
-    piv.add(buildLock([[0, 0, 0], [s * 0.24, -0.48, 0.14], [s * 0.12, -1.18, 0.05], [s * 0.28, -1.78, -0.08]], 0.22, 0.06, hairDark, 14));
+    piv.position.set(s * 0.84, 1.22, -0.04);
+    piv.add(buildLock([[0, 0, 0], [s * 0.24, -0.48, 0.10], [s * 0.14, -1.18, 0.04], [s * 0.28, -1.78, -0.08]], 0.22, 0.06, hairDark, 14));
     piv.add(buildLock([[0, -0.05, -0.18], [s * 0.22, -0.58, -0.26], [s * 0.16, -1.35, -0.22]], 0.22, 0.06, hairSheen, 12));
     hairGrp.add(piv);
     wavePivots.push({ piv, side: s });
   }
   // Sculpted back hair curtain
   for (let i = -2; i <= 2; i++) {
-    hairGrp.add(buildLock([[i * 0.30, 1.30, -0.68], [i * 0.34, 0.45, -0.84], [i * 0.30, -0.45, -0.78]], 0.24, 0.10, hairDark, 10));
+    hairGrp.add(buildLock([[i * 0.30, 1.38, -0.68], [i * 0.34, 0.45, -0.84], [i * 0.30, -0.45, -0.78]], 0.24, 0.10, hairDark, 10));
   }
 
-  // Spiked Golden Queen Tiara with Ruby Center!
+  // Spiked Golden Queen Tiara with Ruby Center gleaming cleanly atop her crown!
   const tiara = new THREE.Group();
-  tiara.position.set(0, 1.46, 0.34);
-  const band = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.055, 8, 18, Math.PI), goldMat);
+  tiara.position.set(0, 1.56, 0.32);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 8, 18, Math.PI), goldMat);
   band.rotation.x = Math.PI / 2; band.rotation.z = Math.PI; tiara.add(band);
   for (let i = -2; i <= 2; i++) {
-    const h = i === 0 ? 0.46 : (Math.abs(i) === 1 ? 0.30 : 0.18);
-    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.08, h, 4), goldMat);
+    const h = i === 0 ? 0.52 : (Math.abs(i) === 1 ? 0.34 : 0.22);
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.085, h, 4), goldMat);
     sp.position.set(i * 0.22, h / 2, 0.22 - Math.abs(i) * 0.06);
     tiara.add(sp);
   }
-  const ruby = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), rubyMat);
-  ruby.position.set(0, 0.22, 0.28); tiara.add(ruby);
+  const ruby = new THREE.Mesh(new THREE.OctahedronGeometry(0.12, 0), rubyMat);
+  ruby.position.set(0, 0.24, 0.28); tiara.add(ruby);
   hairGrp.add(tiara);
 
   // Dark Royal Velvet Cape attached to torso back!
@@ -325,11 +325,11 @@ export function upgradeStepmomQueen3D(rig) {
 export function buildMercenaryHood3D(rig) {
   if (!rig || !rig.head) return;
   rig.head.traverse((o) => {
-    if (o.isMesh && /Hair|Hat|Cap|Crown|Rim/i.test(o.name)) o.visible = false;
+    if (o.isMesh && /MayorHat|Shades|Hair|Hat|Cap|Crown|Rim|Brim|Buckle|Ribbon/i.test(o.name)) o.visible = false;
   });
   const hoodMat = new THREE.MeshStandardMaterial({ color: '#242934', roughness: 0.88 });
-  const hood = new THREE.Mesh(new THREE.SphereGeometry(0.98, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hoodMat);
-  hood.position.set(0, 0.78, -0.08); hood.scale.set(1.08, 1.05, 1.14); hood.castShadow = true;
+  const hood = new THREE.Mesh(new THREE.SphereGeometry(0.94, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.48), hoodMat);
+  hood.position.set(0, 0.96, -0.10); hood.scale.set(1.08, 1.0, 1.14); hood.castShadow = true;
   rig.head.add(hood);
   if (rig.torso) {
     const cloak = new THREE.Mesh(new THREE.BoxGeometry(1.85, 2.35, 0.22), hoodMat);
