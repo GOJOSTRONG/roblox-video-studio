@@ -1,0 +1,105 @@
+{
+  "project": "blind-prince-part1",
+  "title": "In This Town: The Blind Cat Summoner Prince (Part 1)",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "segments": [
+    {
+      "id": "s01",
+      "tag": "intro",
+      "text": "In this town, the royal crown belongs to the strongest cat summoner, and every cottage looks up to the castle on the hill.",
+      "rate": "+18%",
+      "pitch": "+38Hz",
+      "pause_after": 0.45
+    },
+    {
+      "id": "s02",
+      "tag": "mc_intro",
+      "text": "Inside lived Crown Prince Gary. Born mute and blind, he never spoke a word or saw a face, guided by his oak staff and gentle Barn Tabby.",
+      "rate": "+17%",
+      "pitch": "+36Hz",
+      "pause_after": 0.48
+    },
+    {
+      "id": "s03",
+      "tag": "gift",
+      "text": "Everyone pitied the quiet prince, never knowing he held the rarest gift. With one soft touch and a silent snap, loyal cats answered his call.",
+      "rate": "+18%",
+      "pitch": "+38Hz",
+      "pause_after": 0.45
+    },
+    {
+      "id": "s04",
+      "tag": "betrayal",
+      "text": "When King Sterling passed away, Gary's cruel stepmother despised seeing a disabled prince inherit the throne. Beside her son Briggs, she vowed Briggs would take the crown.",
+      "rate": "+18%",
+      "pitch": "+36Hz",
+      "pause_after": 0.48
+    },
+    {
+      "id": "s05",
+      "tag": "trap",
+      "text": "Putting on her sweetest voice, she lied to trusting Gary, whispering that Briggs was lost deep inside Whispering Forest.",
+      "rate": "+17%",
+      "pitch": "+36Hz",
+      "pause_after": 0.42
+    },
+    {
+      "id": "s06",
+      "tag": "forest",
+      "text": "Trusting her voice, Gary stepped through the iron gate into the misty pines with only Barn Tabby beside his boots.",
+      "rate": "+18%",
+      "pitch": "+36Hz",
+      "pause_after": 0.40
+    },
+    {
+      "id": "s07",
+      "tag": "ambush",
+      "text": "Deep under the towering trees, branches snapped. Three ruthless mercenaries stepped from the shadows, hired to make sure Gary never walked back out.",
+      "rate": "+20%",
+      "pitch": "+38Hz",
+      "pause_after": 0.06
+    },
+    {
+      "id": "drop_ambush",
+      "tag": "silence",
+      "silence": 0.55
+    },
+    {
+      "id": "s08",
+      "tag": "climax",
+      "text": "Gary heard steel cut the fog, ducked low, and snapped his fingers. A glowing summoner circle lit the moss, and his Ninja Cat and armored Knight Cat leaped straight in!",
+      "rate": "+22%",
+      "pitch": "+42Hz",
+      "pause_after": 0.32
+    },
+    {
+      "id": "s09",
+      "tag": "climax",
+      "text": "Knight Cat slammed his steel helm into the leader's sword while Ninja Cat vaulted a mossy boulder to disarm the second ambush, fighting fiercely to protect their prince.",
+      "rate": "+22%",
+      "pitch": "+42Hz",
+      "pause_after": 0.35
+    },
+    {
+      "id": "s10",
+      "tag": "waterfall",
+      "text": "Stepping back to shield Barn Tabby from a final lunge, Gary never knew the clearing ended at Thunder Falls. His heel slid on wet moss, his staff clattered away, and he plunged straight over the roaring waterfall!",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s11",
+      "tag": "cliffhanger",
+      "text": "Subscribe now so you don't miss what waits beneath the falls in Part Two!",
+      "rate": "+18%",
+      "pitch": "+40Hz",
+      "pause_after": 0.10
+    },
+    {
+      "id": "end_hold",
+      "tag": "silence",
+      "silence": 1.60
+    }
+  ]
+}
