@@ -39,8 +39,8 @@ export class CatRig3D {
 
     this.furMat = new THREE.MeshStandardMaterial({
       map: furTex,
-      color: '#f5a152',
-      roughness: 0.78,
+      color: '#ffffff',
+      roughness: 0.76,
       metalness: 0.02,
     });
     this.creamMat = new THREE.MeshStandardMaterial({
@@ -53,8 +53,8 @@ export class CatRig3D {
     });
     this.scarfMat = new THREE.MeshStandardMaterial({
       map: scarfTex,
-      color: '#df3140',
-      roughness: 0.88,
+      color: '#ffffff',
+      roughness: 0.86,
       metalness: 0.0,
     });
     this.collarMat = new THREE.MeshStandardMaterial({ color: '#4c2c1d', roughness: 0.55 });

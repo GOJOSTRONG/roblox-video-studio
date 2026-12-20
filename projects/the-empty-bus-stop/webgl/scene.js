@@ -88,7 +88,7 @@ class SmoothRigChar {
     this.legL = this.find('Leg_L');
     this.legR = this.find('Leg_R');
     this.baseTorsoY = this.torso ? this.torso.position.y : 2.0;
-    this.baseScale = 1.0;
+    this.baseScale = 0.56; // Natural human-to-shelter scale (~3.0u tall inside 4.9u shelter!)
   }
 
   find(suffix) {
@@ -134,27 +134,27 @@ class SmoothRigChar {
     lLx = 0, lRx = 0, kneel = 0, seed = 0, breathAmp = 0.032,
   } = {}) {
     const br = breathe(t, 2.9, breathAmp, seed * 1.7);
-    const kneeDrop = kneel * 0.92;
+    const kneeDrop = kneel * 0.42;
     this.root.position.set(x, y - kneeDrop, z);
     this.root.rotation.set(0, yaw, 0);
     this.root.scale.setScalar(this.baseScale);
 
     if (this.torso) {
       this.torso.position.y = this.baseTorsoY + br;
-      this.torso.rotation.set(lean + kneel * deg(24), 0, 0);
+      this.torso.rotation.set(lean + kneel * deg(16), 0, 0);
     }
     if (this.head) {
       // Subtle delayed organic head micro-drift
       this.head.rotation.set(
-        headX - kneel * deg(10) + Math.sin((t - 0.1) * 1.1 + seed) * 0.025,
+        headX - kneel * deg(6) + Math.sin((t - 0.1) * 1.1 + seed) * 0.025,
         headY + Math.sin((t - 0.1) * 0.7 + seed) * 0.035,
         headZ
       );
     }
     if (this.armL) this.armL.rotation.set(aLx, 0, aLz);
     if (this.armR) this.armR.rotation.set(aRx, 0, aRz);
-    if (this.legL) this.legL.rotation.set(lLx + kneel * deg(-55), 0, 0);
-    if (this.legR) this.legR.rotation.set(lRx + kneel * deg(32), 0, 0);
+    if (this.legL) this.legL.rotation.set(lLx + kneel * deg(10), 0, 0);
+    if (this.legR) this.legR.rotation.set(lRx - kneel * deg(10), 0, 0);
   }
 }
 
@@ -294,8 +294,9 @@ async function init() {
   const chloeUmb = buildUmbrella3D('#26828e');
   const mountUmbrella = (charRig, umb) => {
     if (charRig.armR) {
-      umb.position.set(0.06, -0.82, 0.44);
-      umb.rotation.set(deg(55), 0, deg(-6));
+      umb.scale.setScalar(1.32); // Compensate 0.56x character scale so umbrella canopy generously shelters head!
+      umb.position.set(0.08, -0.75, 0.55);
+      umb.rotation.set(deg(72), 0, deg(-6));
       charRig.armR.add(umb);
     }
   };
@@ -501,126 +502,123 @@ async function init() {
     // SMOOTH CONTINUOUS BEAT-BY-BEAT CHOREOGRAPHY (30 FPS splines + 3 pauses!)
     // =========================================================================
     if (id === 'b01') {
-      // Opening smooth spline dolly from glowing streetlamp & wet puddles to Milo beside red scarf + Briggs laughing!
+      // Opening smooth spline dolly from glowing streetlamp & wet puddles to Milo + red scarf & laughing Briggs!
       milo.pose(t, {
-        x: 0.72, y: 1.32, z: -1.60, yaw: deg(12), scale: 0.95,
+        x: 0.72, y: 1.32, z: -1.60, yaw: deg(8), scale: 0.86,
         sitAmt: 1.0, earDroop: 0.35, headPitch: deg(-4), headYaw: deg(-8), tailMood: 0.25, tailLift: 0.2,
       });
       milo.setFace(miloBlink ? 'blink' : 'worried');
 
       briggs.root.visible = true;
-      const bx = lerp(-5.8, 3.8, ease('easeInOutSine', p));
-      const sw = Math.sin(t * 5.2) * 0.42;
+      const bx = lerp(-3.8, 2.2, ease('easeInOutSine', p));
+      const sw = Math.sin(t * 5.2) * 0.40;
       briggs.pose(t, {
-        x: bx, y: 0.28, z: 1.55, yaw: deg(72 - p * 38),
-        headY: deg(32), aLx: -sw * 0.7 - 0.15, aRx: -1.25, lLx: sw, lRx: -sw, seed: 2,
+        x: bx, y: 0.28, z: 1.45, yaw: deg(52 - p * 32),
+        headY: deg(35), aLx: -sw * 0.6 - 0.15, aRx: -1.28, lLx: sw, lRx: -sw, seed: 2,
       });
       briggs.setFace('laugh');
 
       camPos = evalVec3([
-        [T.b01s, -3.4, 2.3, 8.8],
-        [T.b01s + (T.b01e - T.b01s) * 0.55, -0.4, 2.9, 6.2],
-        [T.b01e, 0.8, 2.6, 4.6],
+        [T.b01s, -2.6, 2.6, 8.6],
+        [T.b01s + (T.b01e - T.b01s) * 0.55, -0.6, 2.7, 7.6],
+        [T.b01e, 0.4, 2.5, 6.8],
       ], t, true);
       camLook = evalVec3([
-        [T.b01s, -0.2, 1.6, -0.5],
-        [T.b01e, 0.5, 1.85, -1.5],
+        [T.b01s, -0.2, 1.85, -0.6],
+        [T.b01e, 0.35, 1.85, -1.2],
       ], t);
-      camFov = lerp(42, 36, ease('easeInOutSine', p));
+      camFov = lerp(42, 38, ease('easeInOutSine', p));
 
     } else if (id === 'b02') {
-      // Chloe stops under teal umbrella looking down at untouched snacks & dry folded scarf; Gary arrives softly behind!
+      // Chloe stops clearly to the RIGHT of bench looking at untouched snacks & dry scarf; Gary enters calmly on LEFT!
       milo.pose(t, {
-        x: 0.72, y: 1.32, z: -1.60, yaw: deg(-14), scale: 0.95,
-        sitAmt: 1.0, earDroop: 0.42, headPitch: deg(-6), tailMood: 0.2, tailLift: 0.18,
+        x: 0.55, y: 1.32, z: -1.60, yaw: deg(-10), scale: 0.86,
+        sitAmt: 1.0, earDroop: 0.42, headPitch: deg(-4), tailMood: 0.2, tailLift: 0.18,
       });
       milo.setFace(miloBlink ? 'blink' : 'worried');
 
       chloe.root.visible = true;
-      const cx = lerp(4.8, 2.3, ease('easeOutCubic', clamp(p * 1.4)));
+      const cx = lerp(3.8, 2.45, ease('easeOutCubic', clamp(p * 1.4)));
       const walkA = clamp(1 - p * 1.4);
       const sw = Math.sin(t * 5.0) * 0.35 * walkA;
       chloe.pose(t, {
-        x: cx, y: 0.28, z: 1.25, yaw: deg(-46),
-        headX: deg(18), headY: deg(12), aLx: -0.25, aRx: -1.25, lLx: sw, lRx: -sw, seed: 3,
+        x: cx, y: 0.28, z: -0.25, yaw: deg(-48),
+        headX: deg(18), headY: deg(10), aLx: -0.22, aRx: -1.28, lLx: sw, lRx: -sw, seed: 3,
       });
       chloe.setFace('confused');
 
       gary.root.visible = true;
-      const gx = lerp(-5.5, -2.9, ease('easeOutCubic', p));
-      const gsw = Math.sin(t * 4.5) * 0.28 * (1 - p * 0.6);
+      const gx = lerp(-4.2, -2.1, ease('easeOutCubic', p));
+      const gsw = Math.sin(t * 4.5) * 0.28 * (1 - p * 0.7);
       gary.pose(t, {
-        x: gx, y: 0.28, z: 1.85, yaw: deg(56),
-        headX: deg(8), aLx: -0.15, aRx: -1.22, lLx: gsw, lRx: -gsw, seed: 1,
+        x: gx, y: 0.28, z: 0.15, yaw: deg(42),
+        headX: deg(8), aLx: -0.15, aRx: -1.26, lLx: gsw, lRx: -gsw, seed: 1,
       });
       gary.setFace(garyBlink ? 'blink' : 'neutral');
 
       camPos = evalVec3([
-        [T.b02s, 1.4, 2.6, 5.2],
-        [T.b02e, 0.3, 2.7, 6.2],
+        [T.b02s, 0.6, 2.55, 6.8],
+        [T.b02e, 0.15, 2.55, 7.6],
       ], t);
-      camLook = evalVec3([
-        [T.b02s, 1.4, 1.4, -0.5],
-        [T.b02e, 0.2, 1.8, -0.9],
-      ], t);
-      camFov = 38;
+      camLook = [0.25, 1.80, -0.95];
+      camFov = 40;
 
     } else if (id === 'b03') {
-      // FLASHBACK 1: Retired Mayor Sterling in his thin dark coat kneeling gently beside shivering little Milo inside apartment entry!
+      // FLASHBACK 1: Retired Mayor Sterling kneeling cleanly on open entryway floor beside tiny shivering Milo!
       sterling.root.visible = true;
-      const kn = ease('easeOutQuart', clamp(p * 1.6));
+      const kn = ease('easeOutQuart', clamp(p * 1.4));
       sterling.pose(t, {
-        x: 82.8, y: 0.0, z: -2.0, yaw: deg(-58),
-        kneel: kn, headX: deg(18), aLx: -0.75 * kn, aRx: -0.75 * kn, seed: 4,
+        x: 85.1, y: 0.0, z: -2.4, yaw: deg(-48),
+        kneel: kn, headX: deg(16), aLx: -0.68 * kn, aRx: -0.68 * kn, seed: 4,
       });
       sterling.setFace(artBlink ? 'blink' : 'warm');
 
       milo.pose(t, {
-        x: 81.4, y: 0.0, z: -1.5, yaw: deg(62), scale: 0.80,
+        x: 83.7, y: 0.0, z: -1.9, yaw: deg(56), scale: 0.72,
         sitAmt: 0.65, earDroop: lerp(0.75, 0.15, ease('easeInOutSine', p)),
-        headPitch: deg(-18), tailMood: lerp(0.15, 0.65, p), tailLift: lerp(0.1, 0.5, p),
+        headPitch: deg(-14), tailMood: lerp(0.15, 0.65, p), tailLift: lerp(0.1, 0.5, p),
         shiver: Math.max(0, 1 - p * 1.4),
       });
       milo.setFace(p < 0.55 ? 'worried' : (miloBlink ? 'blink' : 'happy'));
 
       camPos = evalVec3([
-        [T.b03s, 80.2, 3.8, 4.8],
-        [T.b03e, 81.0, 2.5, 2.6],
+        [T.b03s, 83.2, 2.8, 3.6],
+        [T.b03e, 83.8, 2.2, 2.5],
       ], t);
-      camLook = [82.0, 1.6, -1.8];
-      camFov = 39;
+      camLook = [84.4, 1.35, -2.1];
+      camFov = 38;
 
     } else if (id === 'b04') {
-      // FLASHBACK 2: Glowing space heater + Milo eating last tuna happily -> Sterling grinning over dry bread + WARD 4 clinic slip (Clue 2)!
+      // FLASHBACK 2: Smooth glide from glowing heater + eating Milo (left) -> Sterling behind table with tuna tin, dry bread & WARD 4 slip!
       sterling.root.visible = true;
       sterling.pose(t, {
-        x: 81.8, y: 0.0, z: -3.2, yaw: deg(-12),
-        lean: deg(8), headX: deg(10), headY: deg(lerp(-18, 6, ease('easeInOutSine', p))),
-        aLx: -0.55, aRx: -0.68, seed: 4,
+        x: 80.55, y: 0.0, z: -3.85, yaw: deg(-6),
+        lean: deg(6), headX: deg(10), headY: deg(lerp(-18, 6, ease('easeInOutSine', p))),
+        aLx: -0.52, aRx: -0.62, seed: 4,
       });
       sterling.setFace(p > 0.55 ? 'closed_smile' : (artBlink ? 'blink' : 'warm'));
 
       milo.pose(t, {
-        x: 78.2, y: 0.08, z: -1.25, yaw: deg(82), scale: 0.90,
+        x: 76.7, y: 0.08, z: -1.75, yaw: deg(76), scale: 0.80,
         sitAmt: 0.35, earDroop: 0.05,
         headPitch: deg(24 + Math.sin(t * 7.5) * 8), tailMood: 0.85, tailLift: 0.72,
       });
       milo.setFace('eating');
 
       camPos = evalVec3([
-        [T.b04s, 77.6, 2.2, 2.5],
-        [T.b04s + (T.b04e - T.b04s) * 0.45, 79.6, 3.4, 3.6],
-        [T.b04e, 82.6, 3.6, 2.2],
+        [T.b04s, 76.4, 2.1, 2.6],
+        [T.b04s + (T.b04e - T.b04s) * 0.45, 78.8, 2.75, 3.4],
+        [T.b04e, 80.9, 2.85, 2.4],
       ], t, true);
       camLook = evalVec3([
-        [T.b04s, 78.0, 0.8, -1.6],
-        [T.b04s + (T.b04e - T.b04s) * 0.45, 80.5, 2.2, -2.0],
-        [T.b04e, 82.4, 2.45, -1.8],
+        [T.b04s, 76.4, 0.9, -2.1],
+        [T.b04s + (T.b04e - T.b04s) * 0.45, 79.4, 1.7, -2.5],
+        [T.b04e, 80.6, 1.95, -2.8],
       ], t, true);
-      camFov = lerp(38, 35, ease('easeInOutSine', p));
+      camFov = lerp(39, 36, ease('easeInOutSine', p));
 
     } else if (id === 'b05') {
-      // FLASHBACK 3: Sterling's chest tightens, pockets clinic slip, kneels by door & wraps his warm red scarf around Milo!
+      // FLASHBACK 3: Sterling's chest tightens, pockets clinic slip, kneels cleanly by open entryway door & wraps red scarf around Milo!
       sterling.root.visible = true;
       apt.clinicSlip.visible = p < 0.35;
       const wrapped = p >= 0.62;
@@ -629,62 +627,62 @@ async function init() {
       const kn = ease('easeInOutCubic', clamp((p - 0.32) / 0.42));
       const chestHold = p < 0.35 ? ease('easeInOutSine', clamp(p / 0.3)) : (1 - kn);
       sterling.pose(t, {
-        x: 83.2, y: 0.0, z: -2.9, yaw: deg(-45),
-        kneel: kn, lean: deg(10 * chestHold),
-        headX: deg(16),
-        aLx: lerp(-0.25, -0.95, kn),
-        aRx: lerp(-1.15 * chestHold, -0.95, kn),
-        aRz: deg(22 * chestHold), seed: 4,
+        x: 85.1, y: 0.0, z: -2.6, yaw: deg(-45),
+        kneel: kn, lean: deg(8 * chestHold),
+        headX: deg(14),
+        aLx: lerp(-0.22, -0.78, kn),
+        aRx: lerp(-1.05 * chestHold, -0.78, kn),
+        aRz: deg(20 * chestHold), seed: 4,
       });
       sterling.setFace(p < 0.45 ? 'tired' : 'gentle_sad');
 
       milo.pose(t, {
-        x: 81.9, y: 0.0, z: -2.2, yaw: deg(56), scale: 0.92,
-        sitAmt: 1.0, earDroop: lerp(0.2, 0.55, p),
-        headPitch: deg(-16), tailMood: 0.25, tailLift: 0.25,
+        x: 83.85, y: 0.0, z: -2.0, yaw: deg(56), scale: 0.84,
+        sitAmt: 1.0, earDroop: lerp(0.2, 0.52, p),
+        headPitch: deg(-14), tailMood: 0.25, tailLift: 0.25,
         neckScarf: wrapped,
       });
       milo.setFace(miloBlink ? 'blink' : 'worried');
 
       camPos = evalVec3([
-        [T.b05s, 81.8, 3.8, 2.2],
-        [T.b05e, 81.6, 2.35, 1.3],
+        [T.b05s, 83.2, 2.7, 2.9],
+        [T.b05e, 83.4, 2.05, 1.85],
       ], t);
       camLook = evalVec3([
-        [T.b05s, 82.8, 2.8, -2.6],
-        [T.b05e, 82.4, 1.65, -2.5],
+        [T.b05s, 84.5, 1.75, -2.4],
+        [T.b05e, 84.3, 1.25, -2.2],
       ], t);
-      camFov = lerp(38, 34, ease('easeInOutSine', p));
+      camFov = lerp(38, 35, ease('easeInOutSine', p));
 
     } else if (id === 'pause1') {
-      // PAUSE 1 (0.75s): Tender doorway stillness — Sterling's hand rests softly on Milo's head; Milo blinks closed into red wool!
+      // PAUSE 1 (0.75s): Unobstructed doorway close-up — Sterling's hand rests gently near Milo wrapped in warm red wool!
       bokehAmt = 0.55;
       sterling.root.visible = true;
       sterlingScarf.visible = false;
       apt.clinicSlip.visible = false;
 
       sterling.pose(t, {
-        x: 83.1, y: 0.0, z: -2.85, yaw: deg(-48),
-        kneel: 1.0, headX: deg(22), aLx: -0.7, aRx: -1.02 + Math.sin(t * 2.2) * 0.04, seed: 4,
+        x: 85.05, y: 0.0, z: -2.55, yaw: deg(-48),
+        kneel: 1.0, headX: deg(18), aLx: -0.62, aRx: -0.82 + Math.sin(t * 2.2) * 0.03, seed: 4,
       });
       sterling.setFace('gentle_sad');
 
       milo.pose(t, {
-        x: 81.9, y: 0.0, z: -2.2, yaw: deg(52), scale: 0.92,
-        sitAmt: 1.0, earDroop: 0.38, headPitch: deg(-10), headRoll: deg(8 * ease('easeInOutSine', p)),
+        x: 83.85, y: 0.0, z: -2.0, yaw: deg(48), scale: 0.84,
+        sitAmt: 1.0, earDroop: 0.36, headPitch: deg(-8), headRoll: deg(7 * ease('easeInOutSine', p)),
         tailMood: 0.18, tailLift: 0.2, neckScarf: true,
       });
       milo.setFace('peaceful');
 
       camPos = evalVec3([
-        [T.p1s, 81.6, 2.35, 1.3],
-        [T.p1e, 81.45, 2.15, 0.72],
+        [T.p1s, 83.4, 2.05, 1.85],
+        [T.p1e, 83.5, 1.90, 1.35],
       ], t);
-      camLook = [82.3, 1.48, -2.4];
-      camFov = 33;
+      camLook = [84.3, 1.18, -2.25];
+      camFov = 34;
 
     } else if (id === 'b06') {
-      // FLASHBACK 4: Sterling steps softly onto the glowing 6:00 PM Route 14 bus looking back with a gentle smile!
+      // FLASHBACK 4: Sterling pauses at the Route 14 bus step looking back toward Milo before boarding!
       busStop.benchScarf.visible = false;
       busStop.snackGrp.visible = false;
       cityBus.root.visible = true;
@@ -696,45 +694,44 @@ async function init() {
       sterlingScarf.visible = false;
       const stepP = ease('easeInOutSine', clamp(p * 1.15));
       sterling.pose(t, {
-        x: lerp(2.2, 2.45, stepP), y: lerp(0.28, 0.85, clamp((p - 0.45) / 0.35)), z: lerp(3.4, 5.5, stepP),
+        x: lerp(2.1, 2.4, stepP), y: lerp(0.28, 0.72, clamp((p - 0.45) / 0.35)), z: lerp(3.4, 5.4, stepP),
         yaw: lerp(deg(-155), deg(-175), stepP),
-        headY: deg(lerp(42, 18, stepP)), aLx: -0.25, aRx: -0.35, seed: 4,
+        headY: deg(lerp(42, 18, stepP)), aLx: -0.22, aRx: -0.28, seed: 4,
       });
       sterling.setFace('gentle_sad');
       if (p > 0.82) sterling.root.visible = false;
 
-      // Tiny Milo watching from shelter doorway wearing the warm red scarf!
       milo.pose(t, {
-        x: -0.8, y: 0.28, z: 0.8, yaw: deg(24), scale: 0.92,
-        sitAmt: 1.0, earDroop: 0.55, headPitch: deg(-8), tailMood: 0.18, tailLift: 0.2, neckScarf: true,
+        x: -0.8, y: 0.28, z: 0.8, yaw: deg(24), scale: 0.86,
+        sitAmt: 1.0, earDroop: 0.52, headPitch: deg(-8), tailMood: 0.18, tailLift: 0.2, neckScarf: true,
       });
       milo.setFace('worried');
 
       camPos = evalVec3([
-        [T.b06s, -2.4, 2.8, 3.6],
-        [T.b06e, -1.6, 3.1, 4.6],
+        [T.b06s, -2.2, 2.5, -1.0],
+        [T.b06e, -1.6, 2.7, -0.2],
       ], t);
-      camLook = [2.2, 2.6, 5.4];
-      camFov = 40;
+      camLook = [1.8, 2.2, 5.4];
+      camFov = 42;
 
     } else if (id === 'b07') {
-      // PRESENT RETURN (6:00 PM): Route 14 headlights sweep wet puddles; Milo's ears snap up & he lifts the red scarf in his mouth!
+      // PRESENT RETURN (6:00 PM): Sidewalk hero angle looking across perked-up Milo & red scarf straight at the arriving glowing Route 14 bus!
       cityBus.root.visible = true;
-      const busX = lerp(-26.0, -2.6, ease('easeOutQuart', clamp(p * 1.12)));
-      cityBus.root.position.set(busX, 0, 7.6);
+      const busX = lerp(-20.0, -2.4, ease('easeOutQuart', clamp(p * 1.08)));
+      cityBus.root.position.set(busX, 0, 7.8);
       cityBus.setWheelSpin(busX);
       cityBus.setDoors(ease('easeOutCubic', clamp((p - 0.72) / 0.28)));
 
-      const liftT = ease('easeInOutCubic', clamp((p - 0.38) / 0.32));
-      const trotT = ease('easeInOutSine', clamp((p - 0.52) / 0.48));
+      const liftT = ease('easeInOutCubic', clamp((p - 0.36) / 0.30));
+      const trotT = ease('easeInOutSine', clamp((p - 0.50) / 0.50));
       busStop.benchScarf.visible = liftT < 0.35;
 
       milo.pose(t, {
-        x: lerp(0.72, 1.85, trotT), y: lerp(1.32, 0.28, ease('easeOutCubic', clamp((p - 0.48) / 0.24))),
-        z: lerp(-1.60, 2.35, trotT), yaw: deg(lerp(10, 14, trotT)), scale: 0.96,
+        x: lerp(0.55, 1.55, trotT), y: lerp(1.32, 0.28, ease('easeOutCubic', clamp((p - 0.48) / 0.22))),
+        z: lerp(-1.55, 2.25, trotT), yaw: deg(lerp(8, 12, trotT)), scale: 0.88,
         sitAmt: 1 - clamp(trotT * 1.6),
-        earDroop: lerp(0.45, 0.0, ease('easeOutBack', clamp((p - 0.15) / 0.28))),
-        headPitch: deg(lerp(10, -14, trotT)),
+        earDroop: lerp(0.45, 0.0, ease('easeOutBack', clamp((p - 0.12) / 0.28))),
+        headPitch: deg(lerp(6, -12, trotT)),
         tailMood: 0.82, tailLift: 0.85,
         walkSpeed: trotT > 0.02 && trotT < 0.96 ? 1.0 : 0.0,
         walkPhase: t * 9.5,
@@ -742,201 +739,201 @@ async function init() {
       });
       milo.setFace(miloBlink ? 'blink' : 'happy');
 
+      // Positioned on the shelter side looking OUT across Milo toward the illuminated Route 14 Bus!
       camPos = evalVec3([
-        [T.b07s, 3.8, 2.5, 4.2],
-        [T.b07s + (T.b07e - T.b07s) * 0.55, 2.2, 2.3, 4.8],
-        [T.b07e, -1.6, 2.4, 5.2],
+        [T.b07s, -2.8, 2.35, -1.6],
+        [T.b07s + (T.b07e - T.b07s) * 0.55, -1.6, 2.25, -0.4],
+        [T.b07e, -0.8, 2.15, 0.2],
       ], t, true);
       camLook = evalVec3([
-        [T.b07s, -2.5, 1.8, 3.5],
-        [T.b07e, 1.8, 1.6, 3.2],
+        [T.b07s, -1.2, 2.3, 6.8],
+        [T.b07e, 1.5, 2.0, 6.2],
       ], t);
-      camFov = 40;
+      camFov = 44;
 
     } else if (id === 'b08') {
-      // Gary steps off Route 14 under his umbrella; empty aisle revealed; sliding doors shut & red tail lights vanish into mist!
+      // Gary steps cleanly off Route 14 under his navy umbrella; empty doorway revealed; bus glides away into blue mist!
       cityBus.root.visible = true;
       busStop.benchScarf.visible = false;
       const departP = ease('easeInCubic', clamp((p - 0.56) / 0.44));
-      const busX = lerp(-2.6, 28.0, departP);
-      cityBus.root.position.set(busX, 0, 7.6);
+      const busX = lerp(-2.4, 28.0, departP);
+      cityBus.root.position.set(busX, 0, 7.8);
       cityBus.setWheelSpin(busX);
       cityBus.setDoors(1.0 - ease('easeInOutCubic', clamp((p - 0.36) / 0.20)));
 
       gary.root.visible = true;
-      const gExit = ease('easeOutCubic', clamp(p / 0.50));
+      const gExit = ease('easeOutCubic', clamp(p / 0.52));
       const gsw = Math.sin(t * 5.2) * 0.36 * (1 - gExit);
       gary.pose(t, {
-        x: lerp(2.4, 0.35, gExit), y: 0.28, z: lerp(5.1, 2.2, gExit),
-        yaw: deg(lerp(-145, -18, ease('easeInOutSine', clamp((p - 0.38) / 0.45)))),
-        headX: deg(12), aLx: -0.2, aRx: -1.24, lLx: gsw, lRx: -gsw, seed: 1,
+        x: lerp(2.4, -0.4, gExit), y: 0.28, z: lerp(5.2, 2.2, gExit),
+        yaw: deg(lerp(-145, 58, ease('easeInOutSine', clamp((p - 0.38) / 0.45)))),
+        headX: deg(10), aLx: -0.18, aRx: -1.26, lLx: gsw, lRx: -gsw, seed: 1,
       });
       gary.setFace(garyBlink ? 'blink' : 'neutral');
 
       milo.pose(t, {
-        x: 1.85, y: 0.28, z: 2.35, yaw: deg(lerp(14, 48, departP)), scale: 0.96,
-        sitAmt: 0.75, earDroop: lerp(0.05, 0.58, departP),
-        headPitch: deg(-8), tailMood: lerp(0.65, 0.12, departP), tailLift: lerp(0.75, 0.12, departP),
+        x: 1.55, y: 0.28, z: 2.25, yaw: deg(lerp(12, 42, departP)), scale: 0.88,
+        sitAmt: 0.75, earDroop: lerp(0.05, 0.55, departP),
+        headPitch: deg(-6), tailMood: lerp(0.65, 0.12, departP), tailLift: lerp(0.75, 0.12, departP),
         mouthScarf: true,
       });
       milo.setFace(departP > 0.25 ? 'worried' : 'happy');
 
       camPos = evalVec3([
-        [T.b08s, -1.6, 2.4, 5.2],
-        [T.b08e, 0.2, 1.9, 5.0],
+        [T.b08s, -0.8, 2.15, 0.2],
+        [T.b08e, 0.1, 2.05, 5.4],
       ], t);
       camLook = evalVec3([
-        [T.b08s, 2.0, 2.2, 4.6],
-        [T.b08e, 1.85, 1.15, 2.35],
+        [T.b08s, 1.8, 2.1, 6.0],
+        [T.b08e, 1.55, 1.05, 2.25],
       ], t);
-      camFov = lerp(40, 34, ease('easeInOutSine', p));
+      camFov = lerp(42, 36, ease('easeInOutSine', p));
 
     } else if (id === 'pause2') {
-      // PAUSE 2 (0.95s HARD SILENCE DROP): Extreme tender close-up on Milo!
-      // Ears droop slowly from 0.58 -> 1.0, eyes glisten teary, he gently sets the red scarf down!
+      // PAUSE 2 (0.95s HARD SILENCE DROP): Crisp unobstructed cinema close-up of Milo's full head, drooping ears & teary eyes!
       const dropScarf = p > 0.62;
       busStop.benchScarf.visible = dropScarf;
-      if (dropScarf) busStop.benchScarf.position.set(1.85, 0.28, 3.05);
+      if (dropScarf) busStop.benchScarf.position.set(1.55, 0.28, 3.0);
 
       milo.pose(t, {
-        x: 1.85, y: 0.28, z: 2.35, yaw: deg(18), scale: 0.96,
+        x: 1.55, y: 0.28, z: 2.25, yaw: deg(8), scale: 0.88,
         sitAmt: 1.0,
-        earDroop: lerp(0.55, 1.0, ease('easeOutCubic', p)),
-        headPitch: deg(lerp(-4, 18, ease('easeInOutSine', p))),
+        earDroop: lerp(0.50, 1.0, ease('easeOutCubic', p)),
+        headPitch: deg(lerp(-4, 16, ease('easeInOutSine', p))),
         tailMood: 0.06, tailLift: 0.04,
         mouthScarf: !dropScarf,
       });
       milo.setFace('teary');
 
       camPos = evalVec3([
-        [T.p2s, 1.25, 1.55, 4.45],
-        [T.p2e, 1.48, 1.38, 3.85],
+        [T.p2s, 1.25, 1.55, 5.45],
+        [T.p2e, 1.42, 1.42, 4.95],
       ], t);
-      camLook = [1.85, 1.15, 2.42];
-      camFov = 32;
+      camLook = [1.55, 1.05, 2.35];
+      camFov = 35;
 
     } else if (id === 'b09') {
       // REVEAL ("Sterling never stepped off that bus again... Ward 4"):
-      // Slow pull-back: Briggs freezes in stunned remorse, Chloe bows her head, Gary kneels beside Milo!
+      // Unobstructed full-cast composition! Milo center on bench; Gary kneels gently to LEFT; Chloe & humbled Briggs to RIGHT!
       busStop.benchScarf.visible = true;
       busStop.benchScarf.position.set(-0.35, 1.30, -1.62);
 
       milo.pose(t, {
-        x: 0.65, y: 1.32, z: -1.60, yaw: deg(6), scale: 0.96,
-        sitAmt: 1.0, earDroop: 0.95, headPitch: deg(14), tailMood: 0.08, tailLift: 0.06,
+        x: 0.55, y: 1.32, z: -1.60, yaw: deg(4), scale: 0.88,
+        sitAmt: 1.0, earDroop: 0.95, headPitch: deg(12), tailMood: 0.08, tailLift: 0.06,
       });
       milo.setFace('teary');
 
       gary.root.visible = true;
       const gKn = ease('easeOutCubic', clamp(p * 1.3));
       gary.pose(t, {
-        x: -1.55, y: 0.28, z: -0.25, yaw: deg(56),
-        kneel: gKn * 0.85, headX: deg(14), aLx: -0.55 * gKn, aRx: -1.20, seed: 1,
+        x: -1.75, y: 0.28, z: -0.95, yaw: deg(48),
+        kneel: gKn * 0.65, headX: deg(14), aLx: -0.45 * gKn, aRx: -1.25, seed: 1,
       });
       gary.setFace('neutral');
 
-      briggs.root.visible = true;
-      briggs.pose(t, {
-        x: 3.15, y: 0.28, z: 0.95, yaw: deg(-58),
-        headX: deg(20), aLx: -0.15, aRx: -1.24, seed: 2,
-      });
-      briggs.setFace('shock');
-
       chloe.root.visible = true;
       chloe.pose(t, {
-        x: 2.05, y: 0.28, z: 1.75, yaw: deg(-44),
-        headX: deg(22), aLx: -0.65, aRx: -1.24, seed: 3,
+        x: 2.05, y: 0.28, z: -0.75, yaw: deg(-42),
+        headX: deg(20), aLx: -0.55, aRx: -1.26, seed: 3,
       });
       chloe.setFace('shock');
 
+      briggs.root.visible = true;
+      briggs.pose(t, {
+        x: 3.15, y: 0.28, z: -0.20, yaw: deg(-55),
+        headX: deg(20), aLx: -0.15, aRx: -1.26, seed: 2,
+      });
+      briggs.setFace('shock');
+
       camPos = evalVec3([
-        [T.b09s, 0.5, 2.3, 3.6],
-        [T.b09e, 0.2, 3.1, 6.8],
+        [T.b09s, 0.35, 2.35, 5.2],
+        [T.b09e, 0.35, 2.75, 7.6],
       ], t);
-      camLook = [0.55, 1.85, -0.7];
-      camFov = lerp(35, 40, ease('easeInOutSine', p));
+      camLook = [0.45, 1.80, -1.2];
+      camFov = lerp(37, 42, ease('easeInOutSine', p));
 
     } else if (id === 'b10') {
-      // TENDER CLIMAX: Gary steps softly beside the bench, tilting his umbrella over Milo curled on Sterling's red scarf!
+      // TENDER CLIMAX: Gary stands quietly to the LEFT tilting his umbrella to shelter Milo curled on Sterling's red scarf!
       bokehAmt = ease('easeInOutSine', p) * 0.65;
       busStop.benchScarf.visible = true;
       busStop.benchScarf.position.set(0.35, 1.30, -1.62);
 
       const curl = ease('easeInOutSine', clamp(p * 1.25));
       milo.pose(t, {
-        x: 0.35, y: 1.48, z: -1.60, yaw: deg(12), scale: 0.96,
+        x: 0.35, y: 1.48, z: -1.60, yaw: deg(8), scale: 0.88,
         sitAmt: 1 - curl, curlAmt: curl,
-        earDroop: lerp(0.85, 0.35, curl), headPitch: deg(10),
+        earDroop: lerp(0.85, 0.32, curl), headPitch: deg(10),
         tailMood: 0.12, tailLift: 0.1,
       });
       milo.setFace(curl > 0.65 ? 'peaceful' : 'teary');
 
       gary.root.visible = true;
       gary.pose(t, {
-        x: -1.25, y: 0.28, z: -0.55, yaw: deg(48),
-        lean: deg(8), headX: deg(18), aLx: -0.25, aRx: -1.48, aRz: deg(-18), seed: 1,
+        x: -1.45, y: 0.28, z: -1.10, yaw: deg(48),
+        lean: deg(6), headX: deg(16), aLx: -0.22, aRx: -1.42, aRz: deg(-18), seed: 1,
       });
       gary.setFace(garyBlink ? 'blink' : 'neutral');
 
-      briggs.root.visible = true;
-      briggs.pose(t, {
-        x: 3.1, y: 0.28, z: 0.95, yaw: deg(-64), headX: deg(22), aRx: -1.22, seed: 2,
-      });
-      briggs.setFace('shock');
-
       chloe.root.visible = true;
       chloe.pose(t, {
-        x: 2.05, y: 0.28, z: 1.65, yaw: deg(-48), headX: deg(22), aLx: -0.55, aRx: -1.22, seed: 3,
+        x: 2.15, y: 0.28, z: -0.75, yaw: deg(-46), headX: deg(20), aLx: -0.45, aRx: -1.26, seed: 3,
       });
       chloe.setFace('confused');
 
+      briggs.root.visible = true;
+      briggs.pose(t, {
+        x: 3.25, y: 0.28, z: -0.15, yaw: deg(-58), headX: deg(22), aRx: -1.26, seed: 2,
+      });
+      briggs.setFace('shock');
+
       camPos = evalVec3([
-        [T.b10s, 0.2, 3.1, 6.8],
-        [T.b10e, -0.35, 3.4, 5.4],
+        [T.b10s, 0.35, 2.75, 7.6],
+        [T.b10e, 0.15, 2.65, 6.2],
       ], t);
-      camLook = [0.25, 1.85, -1.2];
-      camFov = 39;
+      camLook = [0.35, 1.80, -1.3];
+      camFov = 41;
 
     } else {
-      // PAUSE 3 (2.20s LIVING STILLNESS HOLD): Captions clear. Smooth graceful crane-up over Milo curled on red scarf!
+      // PAUSE 3 (2.20s LIVING STILLNESS HOLD): Captions clear. Graceful wide crane-up over Milo curled peacefully under Gary's umbrella!
       bokehAmt = 0.85;
       busStop.benchScarf.visible = true;
       busStop.benchScarf.position.set(0.35, 1.30, -1.62);
 
       milo.pose(t, {
-        x: 0.35, y: 1.48, z: -1.60, yaw: deg(12), scale: 0.96,
-        sitAmt: 0.0, curlAmt: 1.0, earDroop: 0.30, tailMood: 0.08, tailLift: 0.08,
+        x: 0.35, y: 1.48, z: -1.60, yaw: deg(8), scale: 0.88,
+        sitAmt: 0.0, curlAmt: 1.0, earDroop: 0.28, tailMood: 0.08, tailLift: 0.08,
       });
       milo.setFace('peaceful');
 
       gary.root.visible = true;
       gary.pose(t, {
-        x: -1.25, y: 0.28, z: -0.55, yaw: deg(48),
-        lean: deg(8), headX: deg(18), aLx: -0.25, aRx: -1.48, aRz: deg(-18), seed: 1,
+        x: -1.45, y: 0.28, z: -1.10, yaw: deg(48),
+        lean: deg(6), headX: deg(16), aLx: -0.22, aRx: -1.42, aRz: deg(-18), seed: 1,
       });
       gary.setFace('neutral');
 
-      briggs.root.visible = true;
-      briggs.pose(t, {
-        x: 3.1, y: 0.28, z: 0.95, yaw: deg(-64), headX: deg(22), aRx: -1.22, seed: 2,
-      });
-      briggs.setFace('shock');
-
       chloe.root.visible = true;
       chloe.pose(t, {
-        x: 2.05, y: 0.28, z: 1.65, yaw: deg(-48), headX: deg(22), aLx: -0.55, aRx: -1.22, seed: 3,
+        x: 2.15, y: 0.28, z: -0.75, yaw: deg(-46), headX: deg(20), aLx: -0.45, aRx: -1.26, seed: 3,
       });
       chloe.setFace('confused');
 
+      briggs.root.visible = true;
+      briggs.pose(t, {
+        x: 3.25, y: 0.28, z: -0.15, yaw: deg(-58), headX: deg(22), aRx: -1.26, seed: 2,
+      });
+      briggs.setFace('shock');
+
       camPos = evalVec3([
-        [T.p3s, -0.35, 3.4, 5.4],
-        [T.p3e, -0.65, 5.6, 8.8],
+        [T.p3s, 0.15, 2.65, 6.2],
+        [T.p3e, -0.35, 4.95, 9.6],
       ], t);
       camLook = evalVec3([
-        [T.p3s, 0.25, 1.85, -1.2],
-        [T.p3e, 0.20, 2.15, -1.2],
+        [T.p3s, 0.35, 1.80, -1.3],
+        [T.p3e, 0.30, 2.05, -1.3],
       ], t);
-      camFov = lerp(39, 43, ease('easeInOutSine', p));
+      camFov = lerp(41, 44, ease('easeInOutSine', p));
     }
 
     // Apply gentle organic handheld cinema breathing sway (reduced on tight close-ups)

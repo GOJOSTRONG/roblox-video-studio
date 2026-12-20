@@ -41,7 +41,7 @@ export function makeCanvasSign(lines, {
 /** Wearable 3D Red Knit Scarf loop + fringed tails for Retired Mayor Sterling */
 export function buildNeckScarf3D(scarfTex) {
   const grp = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ map: scarfTex, color: '#df3140', roughness: 0.88 });
+  const mat = new THREE.MeshStandardMaterial({ map: scarfTex, color: '#ffffff', roughness: 0.86 });
   const fringeMat = new THREE.MeshStandardMaterial({ color: '#e6b865', roughness: 0.85 });
 
   const collar = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.16, 12, 28), mat);
@@ -72,7 +72,7 @@ export function buildNeckScarf3D(scarfTex) {
 /** Folded 3D Red Knit Scarf resting dry on the bus shelter bench */
 export function buildFoldedScarf3D(scarfTex) {
   const grp = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ map: scarfTex, color: '#df3140', roughness: 0.88 });
+  const mat = new THREE.MeshStandardMaterial({ map: scarfTex, color: '#ffffff', roughness: 0.86 });
   const fringeMat = new THREE.MeshStandardMaterial({ color: '#e6b865', roughness: 0.85 });
 
   const layer1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, 0.72), mat);
@@ -566,22 +566,22 @@ export function buildApartmentSet(loadPBR) {
     bar.position.set(fx, fy, -5.16); grp.add(bar);
   }
 
-  // Wooden Entryway Door + Brass Handle (Right Back Wall)
+  // Wooden Entryway Door + Brass Handle (Far Right Back Wall — open floor in front for Pause 1!)
   const doorMat = new THREE.MeshStandardMaterial({
     map: loadPBR('wood.jpg', 1, 2), color: '#6b472d', roughness: 0.74,
   });
   const door = new THREE.Mesh(new THREE.BoxGeometry(3.2, 6.4, 0.22), doorMat);
-  door.position.set(4.6, 3.2, -5.18); door.receiveShadow = true; grp.add(door);
+  door.position.set(5.4, 3.2, -5.18); door.receiveShadow = true; grp.add(door);
   const knob = new THREE.Mesh(
     new THREE.SphereGeometry(0.14, 12, 10),
     new THREE.MeshStandardMaterial({ color: '#eab64d', roughness: 0.25, metalness: 0.8 })
   );
-  knob.position.set(3.45, 3.0, -5.0); grp.add(knob);
+  knob.position.set(4.25, 3.0, -5.0); grp.add(knob);
 
-  // Glowing Coiled Space Heater (Hero Prop!) warming Milo's corner
+  // Glowing Coiled Space Heater (Hero Prop!) warming Milo's left corner
   const heaterGrp = new THREE.Group();
-  heaterGrp.position.set(-4.2, 0, -3.5);
-  heaterGrp.rotation.y = deg(26);
+  heaterGrp.position.set(-5.4, 0, -3.6);
+  heaterGrp.rotation.y = deg(28);
   const hBody = new THREE.Mesh(
     new THREE.BoxGeometry(1.55, 1.35, 0.65),
     new THREE.MeshStandardMaterial({ color: '#404652', roughness: 0.55, metalness: 0.45 })
@@ -596,75 +596,75 @@ export function buildApartmentSet(loadPBR) {
     heaterGrp.add(coil);
     coils.push(coil);
   }
-  const heaterLight = new THREE.PointLight('#ff8230', 5.2, 16, 1.5);
+  const heaterLight = new THREE.PointLight('#ff8230', 5.8, 18, 1.4);
   heaterLight.position.set(0, 0.9, 1.2);
   heaterGrp.add(heaterLight);
   grp.add(heaterGrp);
 
-  // Plush Cozy Corner Rug + Milo's Ceramic Tuna Bowl by the Heater
+  // Plush Cozy Corner Rug + Milo's Ceramic Tuna Bowl by the Heater (clear of table!)
   const rug = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.1, 2.15, 0.08, 28),
+    new THREE.CylinderGeometry(2.0, 2.05, 0.08, 28),
     new THREE.MeshStandardMaterial({ map: loadPBR('fabric.jpg', 2, 2), color: '#b8764a', roughness: 0.92 })
   );
-  rug.position.set(-2.3, 0.04, -1.6); rug.receiveShadow = true; grp.add(rug);
+  rug.position.set(-3.4, 0.04, -2.0); rug.receiveShadow = true; grp.add(rug);
 
   const miloBowl = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.46, 0.36, 0.22, 20),
+    new THREE.CylinderGeometry(0.42, 0.34, 0.20, 20),
     new THREE.MeshStandardMaterial({ color: '#eef4fa', roughness: 0.22 })
   );
-  miloBowl.position.set(-1.1, 0.11, -1.2); miloBowl.castShadow = true; grp.add(miloBowl);
+  miloBowl.position.set(-2.35, 0.10, -1.65); miloBowl.castShadow = true; grp.add(miloBowl);
   const tunaScoop = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.36, 0.34, 0.12, 16),
+    new THREE.CylinderGeometry(0.32, 0.30, 0.10, 16),
     new THREE.MeshStandardMaterial({ color: '#e69b8a', roughness: 0.65 })
   );
-  tunaScoop.position.set(-1.1, 0.20, -1.2); grp.add(tunaScoop);
+  tunaScoop.position.set(-2.35, 0.19, -1.65); grp.add(tunaScoop);
 
-  // Wooden Kitchen Table with Open Tuna Tin, Dry Bread Plate, Steaming Mug & WARD 4 Clinic Slip!
+  // Wooden Kitchen Table (Center — scaled cleanly to 0.56x characters!)
   const tbl = new THREE.Group();
-  tbl.position.set(1.8, 0, -1.8);
+  tbl.position.set(0.6, 0, -2.5);
   const tblMat = new THREE.MeshStandardMaterial({ map: loadPBR('wood.jpg', 2, 2), color: '#7a5234', roughness: 0.68 });
-  const top = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.18, 2.3), tblMat);
-  top.position.y = 2.15; top.castShadow = true; top.receiveShadow = true; tbl.add(top);
-  for (const [lx, lz] of [[-1.65, -0.92], [1.65, -0.92], [-1.65, 0.92], [1.65, 0.92]]) {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.1, 0.18), tblMat);
-    leg.position.set(lx, 1.05, lz); leg.castShadow = true; tbl.add(leg);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.15, 1.9), tblMat);
+  top.position.y = 1.48; top.castShadow = true; top.receiveShadow = true; tbl.add(top);
+  for (const [lx, lz] of [[-1.38, -0.76], [1.38, -0.76], [-1.38, 0.76], [1.38, 0.76]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.44, 0.15), tblMat);
+    leg.position.set(lx, 0.72, lz); leg.castShadow = true; tbl.add(leg);
   }
   // Open Metallic Tuna Tin
   const tinMat = new THREE.MeshStandardMaterial({ color: '#bcc6d4', roughness: 0.25, metalness: 0.85 });
-  const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.22, 18), tinMat);
-  tin.position.set(-1.15, 2.35, 0.15); tbl.add(tin);
-  const tinLid = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.03, 18), tinMat);
-  tinLid.position.set(-1.15, 2.55, -0.08); tinLid.rotation.x = deg(64); tbl.add(tinLid);
+  const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.20, 18), tinMat);
+  tin.position.set(-0.98, 1.66, 0.15); tbl.add(tin);
+  const tinLid = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.03, 18), tinMat);
+  tinLid.position.set(-0.98, 1.84, -0.06); tinLid.rotation.x = deg(64); tbl.add(tinLid);
 
-  // Arthur's / Sterling's Plain Dry Bread Plate
+  // Sterling's Plain Dry Bread Plate
   const plate = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.55, 0.46, 0.07, 20),
+    new THREE.CylinderGeometry(0.46, 0.38, 0.06, 20),
     new THREE.MeshStandardMaterial({ color: '#e6e2da', roughness: 0.32 })
   );
-  plate.position.set(-0.05, 2.27, 0.25); tbl.add(plate);
+  plate.position.set(-0.05, 1.59, 0.20); tbl.add(plate);
   const bread = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.14, 0.56),
+    new THREE.BoxGeometry(0.52, 0.12, 0.46),
     new THREE.MeshStandardMaterial({ color: '#d4a36a', roughness: 0.88 })
   );
-  bread.position.set(-0.05, 2.37, 0.25); bread.rotation.y = deg(12); tbl.add(bread);
+  bread.position.set(-0.05, 1.67, 0.20); bread.rotation.y = deg(12); tbl.add(bread);
 
   // Chipped Ceramic Mug
   const mug = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.19, 0.17, 0.36, 16),
+    new THREE.CylinderGeometry(0.16, 0.14, 0.30, 16),
     new THREE.MeshStandardMaterial({ color: '#58789c', roughness: 0.35 })
   );
-  mug.position.set(0.75, 2.42, -0.35); tbl.add(mug);
+  mug.position.set(0.62, 1.70, -0.32); tbl.add(mug);
 
   // CLUE 2: Crisp Diegetic WARD 4 — 6:00 PM Clinic Appointment Slip!
   const slipTex = makeCanvasSign(['CLINIC SLIP', 'WARD 4 • 6:00 PM'], {
     w: 512, h: 320, bg: '#f7f3e8', border: '#c43b46', colors: ['#b82c38', '#1d2738'], subline: 'PATIENT: STERLING',
   });
   const clinicSlip = new THREE.Mesh(
-    new THREE.BoxGeometry(1.18, 0.03, 0.78),
+    new THREE.BoxGeometry(1.06, 0.03, 0.70),
     new THREE.MeshStandardMaterial({ map: slipTex, roughness: 0.75 })
   );
-  clinicSlip.position.set(1.12, 2.26, 0.42);
-  clinicSlip.rotation.y = deg(-16);
+  clinicSlip.position.set(0.92, 1.58, 0.34);
+  clinicSlip.rotation.y = deg(-14);
   tbl.add(clinicSlip);
 
   grp.add(tbl);
