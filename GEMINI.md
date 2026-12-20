@@ -46,3 +46,5 @@ Load the relevant skill from `.agents/skills/` before running creative or engine
 - `whisper-transcription` — Whisper word-level transcription & rough-cut timing
 - `edge-tts-voiceover` — Edge TTS neural voiceover & subtitle generation
 - `video-cloud-workspace` — Optional `video-cloud` SSH/sync runbook
+- **Upgraded 3D Character, Face, Acting, Lighting & Voice Suite (5):** `roblox-character-rig-sculptor`, `modular-2d-face-lipsync`, `cartoon-acting-motion-principles`, `stylized-lighting-compositor`, `expressive-voice-director`
+- **Blender 5.x 3D Production Suite (11):** `blender-director`, `blender-modeler`, `rigging`, `animation`, `materials`, `uv-workflow`, `voxel-style`, `blender-lpm-skill`, `blender-roblox-pipeline`, `asset-optimization`, `export-pipeline`

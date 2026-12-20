@@ -1,0 +1,168 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "defaults": {
+    "rate": "+14%",
+    "pitch": "+38Hz"
+  },
+  "segments": [
+    {
+      "id": "e3_01",
+      "text": "In this town, 5 rival mayors invited me to feed 10,000 cats, just to steal my hat.",
+      "pause": 0.22,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_02",
+      "text": "Each mayor brought 2,000 hungry cats to the Grand Lake Pier, waving a golden scroll.",
+      "pause": 0.24,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_03",
+      "text": "Feed all 10,000 cats by 12:00 noon, the tallest mayor smirked, or forfeit your cosmic cat to us!",
+      "pitch": "+40Hz",
+      "pause": 0.28,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_04",
+      "text": "Nobody noticed the faded wooden sign nailed under the pier: 50,000 King Tuna swimming right below.",
+      "rate": "+12%",
+      "pitch": "+36Hz",
+      "pause": 0.26,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_05",
+      "text": "At 11:55, Briggs grinned with giant metal shears and snapped the supply bridge clean in half.",
+      "rate": "+16%",
+      "pitch": "+42Hz",
+      "pause": 0.24,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_06",
+      "text": "No tuna trucks, farm boy! Chloe laughed, zooming her scanner onto my empty hands.",
+      "rate": "+16%",
+      "pitch": "+44Hz",
+      "pause": 0.24,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_07",
+      "text": "All I carried onto the pier was a 1-coin bamboo fishing rod, and my calm Cosmic Kitten.",
+      "pause": 0.26,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_08",
+      "text": "Retired Mayor Sterling strolled up wearing a bright yellow raincoat and diving goggles in broad daylight.",
+      "pitch": "+40Hz",
+      "pause": 0.20,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_09",
+      "text": "He peeked over my shoulder and whispered, Wait, kid, did you actually read Page Two?",
+      "rate": "+10%",
+      "pitch": "+34Hz",
+      "pause": 0.26,
+      "tag": "act1"
+    },
+    {
+      "id": "e3_10",
+      "text": "The 5 mayors chuckled, reaching straight for my golden hat as the pier bell hit 12:00.",
+      "rate": "+16%",
+      "pitch": "+40Hz",
+      "pause": 0.04,
+      "tag": "reveal"
+    },
+    {
+      "id": "drop",
+      "silence": 0.55
+    },
+    {
+      "id": "e3_11",
+      "text": "Dong! Noon struck.",
+      "rate": "+6%",
+      "pitch": "+30Hz",
+      "pause": 0.22,
+      "tag": "reveal"
+    },
+    {
+      "id": "e3_12",
+      "text": "I didn't cast a hook. I dipped one glowing cosmic whisker straight into the lake.",
+      "pause": 0.22,
+      "tag": "reveal"
+    },
+    {
+      "id": "e3_13",
+      "text": "Turns out, a 1,000,000 C.P.S. purr underwater vibrates like a giant fish magnet!",
+      "rate": "+16%",
+      "pitch": "+42Hz",
+      "pause": 0.20,
+      "tag": "reveal"
+    },
+    {
+      "id": "e3_14",
+      "text": "Splash! A skyscraper geyser of 15,000 King Tuna blasted straight out of the water!",
+      "rate": "+18%",
+      "pitch": "+46Hz",
+      "pause": 0.16,
+      "tag": "special"
+    },
+    {
+      "id": "e3_15",
+      "text": "Huss! Huss! Huss!",
+      "rate": "+24%",
+      "pitch": "+50Hz",
+      "pause": 0.18,
+      "tag": "special"
+    },
+    {
+      "id": "e3_16",
+      "text": "Dual golden spatulas flashed in mid-air, slicing, searing, and plating fish faster than raindrops!",
+      "rate": "+16%",
+      "pitch": "+44Hz",
+      "pause": 0.22,
+      "tag": "special"
+    },
+    {
+      "id": "e3_17",
+      "text": "Sterling stayed bone-dry in his raincoat while flying King Tuna slapped Briggs and all 5 mayors straight off the V.I.P. stage!",
+      "rate": "+16%",
+      "pitch": "+44Hz",
+      "pause": 0.24,
+      "tag": "special"
+    },
+    {
+      "id": "e3_18",
+      "text": "Every single cat feasted until Chloe's scanner sparked past 10,000,000 C.P.S.!",
+      "rate": "+16%",
+      "pitch": "+42Hz",
+      "pause": 0.24,
+      "tag": "special"
+    },
+    {
+      "id": "e3_19",
+      "text": "Then all 5 soaking-wet mayors froze, remembered Page Two of their own charter, and stacked 5 golden top hats onto my head.",
+      "pause": 0.20,
+      "tag": "reveal"
+    },
+    {
+      "id": "e3_20",
+      "text": "Congratulations, Grand Mayor Gary! they cheered, tossing me 5 giant golden hoes and sprinting away in matching shades. We're finally retired!",
+      "rate": "+16%",
+      "pitch": "+44Hz",
+      "pause": 0.26,
+      "tag": "special"
+    },
+    {
+      "id": "e3_21",
+      "text": "Now I balance 5 hats, own 5 sanctuaries, and the Royal Cat Capital just sent a 100,000-cat invite, so grab a rod, because...",
+      "pitch": "+40Hz",
+      "pause": 0.08,
+      "tag": "act1"
+    }
+  ]
+}

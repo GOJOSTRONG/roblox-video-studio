@@ -1,0 +1,882 @@
+[
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Angel Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Astronaut Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Aurora Spirit Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Lucky Calico"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Candy Cane Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Celestial Frost Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Chef Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Christmas Angel Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Cyber Robot Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Detective Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Devil Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Eternal Christmas Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Farmer Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Frost Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Frost Guardian Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Gingerbread Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Knight Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Lava Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Solstice Seraph Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Lightning Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Community Like-Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Timber Maine Coon"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Ninja Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Marmalade Chonk"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Cloudfloof Persian"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Pirate Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Fairy Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Reindeer Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Royal King Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Samurai Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Santa Paws"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Royal Siamese"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Snowball Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Snowman Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Cyber Sphynx"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Astral Spirit Kitsune"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Steampunk Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Barn Tabby"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Singularity Void Cat"
+  },
+  {
+    "folder": "Cats",
+    "angle": 12,
+    "name": "Wizard Cat"
+  },
+  {
+    "folder": "Mutations",
+    "angle": 12,
+    "name": "Golden"
+  },
+  {
+    "folder": "Mutations",
+    "angle": 12,
+    "name": "Rainbow"
+  },
+  {
+    "folder": "Mutations",
+    "angle": 12,
+    "name": "Glitch"
+  },
+  {
+    "folder": "Mutations",
+    "angle": 12,
+    "name": "Void"
+  },
+  {
+    "folder": "Mutations",
+    "angle": 12,
+    "name": "Cosmic"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier1_Meadow"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier2_Orchard"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier3_Crystal"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier4_Celestial"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier5_Cosmic"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier_Community"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "EggTier_Random"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_Aurora"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_CandyCane"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_Eternal"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_Frostbite"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_Gingerbread"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_Santa"
+  },
+  {
+    "folder": "Eggs",
+    "angle": 14,
+    "name": "Egg_Xmas_Snowflake"
+  },
+  {
+    "folder": "Tools",
+    "angle": 24,
+    "name": "tool_shovel"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "BUYBooth"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "SELLBooth"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "TomsBakery"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "BackpackUpgradeStation"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "SantaEventHouse"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "FountainModel"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "CatFusionMachine"
+  },
+  {
+    "folder": "Shops",
+    "angle": 14,
+    "name": "TradingBooth"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "Bacon Lily"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "BaconBob"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_Alchemist Zara"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_Baker Tom"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_Captain Hooks"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_Farmer Hilda"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_Foreman Grit"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_Madam Pearl"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "NPC_SantaPaws"
+  },
+  {
+    "folder": "NPCs",
+    "angle": 9,
+    "name": "Sir Yellow Man"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Apple_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Blueberry_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Carrot_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "CocoaBean_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Corn_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Dragonfruit_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "GoldenBerry_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Lemon_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Pumpkin_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Starfruit_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Strawberry_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Tomato_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Watermelon_7"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_1"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_2"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_3"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_4"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_5"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_6"
+  },
+  {
+    "folder": "Growth",
+    "angle": 22,
+    "name": "Wheat_7"
+  }
+]

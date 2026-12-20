@@ -1,0 +1,2401 @@
+{
+  "duration": 123.176,
+  "segments": [
+    {
+      "id": "e3_01",
+      "tag": "act1",
+      "text": "In this town, 5 rival mayors invited me to feed 10,000 cats, just to steal my hat.",
+      "start": 0.0,
+      "end": 5.666
+    },
+    {
+      "id": "e3_02",
+      "tag": "act1",
+      "text": "Each mayor brought 2,000 hungry cats to the Grand Lake Pier, waving a golden scroll.",
+      "start": 5.886,
+      "end": 11.147
+    },
+    {
+      "id": "e3_03",
+      "tag": "act1",
+      "text": "Feed all 10,000 cats by 12:00 noon, the tallest mayor smirked, or forfeit your cosmic cat to us!",
+      "start": 11.387,
+      "end": 17.93
+    },
+    {
+      "id": "e3_04",
+      "tag": "act1",
+      "text": "Nobody noticed the faded wooden sign nailed under the pier: 50,000 King Tuna swimming right below.",
+      "start": 18.21,
+      "end": 24.946
+    },
+    {
+      "id": "e3_05",
+      "tag": "act1",
+      "text": "At 11:55, Briggs grinned with giant metal shears and snapped the supply bridge clean in half.",
+      "start": 25.206,
+      "end": 30.95
+    },
+    {
+      "id": "e3_06",
+      "tag": "act1",
+      "text": "No tuna trucks, farm boy! Chloe laughed, zooming her scanner onto my empty hands.",
+      "start": 31.19,
+      "end": 36.233
+    },
+    {
+      "id": "e3_07",
+      "tag": "act1",
+      "text": "All I carried onto the pier was a 1-coin bamboo fishing rod, and my calm Cosmic Kitten.",
+      "start": 36.473,
+      "end": 41.986
+    },
+    {
+      "id": "e3_08",
+      "tag": "act1",
+      "text": "Retired Mayor Sterling strolled up wearing a bright yellow raincoat and diving goggles in broad daylight.",
+      "start": 42.246,
+      "end": 47.671
+    },
+    {
+      "id": "e3_09",
+      "tag": "act1",
+      "text": "He peeked over my shoulder and whispered, Wait, kid, did you actually read Page Two?",
+      "start": 47.871,
+      "end": 52.29
+    },
+    {
+      "id": "e3_10",
+      "tag": "reveal",
+      "text": "The 5 mayors chuckled, reaching straight for my golden hat as the pier bell hit 12:00.",
+      "start": 52.55,
+      "end": 57.432
+    },
+    {
+      "id": "drop",
+      "tag": "silence",
+      "text": "",
+      "start": 57.47164583333333,
+      "end": 58.02164583333333
+    },
+    {
+      "id": "e3_11",
+      "tag": "reveal",
+      "text": "Dong! Noon struck.",
+      "start": 58.022,
+      "end": 59.589
+    },
+    {
+      "id": "e3_12",
+      "tag": "reveal",
+      "text": "I didn't cast a hook. I dipped one glowing cosmic whisker straight into the lake.",
+      "start": 59.809,
+      "end": 64.137
+    },
+    {
+      "id": "e3_13",
+      "tag": "reveal",
+      "text": "Turns out, a 1,000,000 CPS purr underwater vibrates like a giant fish magnet!",
+      "start": 64.357,
+      "end": 69.702
+    },
+    {
+      "id": "e3_14",
+      "tag": "special",
+      "text": "Splash! A skyscraper geyser of 15,000 King Tuna blasted straight out of the water!",
+      "start": 69.902,
+      "end": 76.186
+    },
+    {
+      "id": "e3_15",
+      "tag": "special",
+      "text": "Huss! Huss! Huss!",
+      "start": 76.346,
+      "end": 78.079
+    },
+    {
+      "id": "e3_16",
+      "tag": "special",
+      "text": "Dual golden spatulas flashed in mid-air, slicing, searing, and plating fish faster than raindrops!",
+      "start": 78.259,
+      "end": 85.015
+    },
+    {
+      "id": "e3_17",
+      "tag": "special",
+      "text": "Sterling stayed bone-dry in his raincoat while flying King Tuna slapped Briggs and all 5 mayors straight off the VIP stage!",
+      "start": 85.235,
+      "end": 92.972
+    },
+    {
+      "id": "e3_18",
+      "tag": "special",
+      "text": "Every single cat feasted until Chloe's scanner sparked past 10,000,000 CPS!",
+      "start": 93.212,
+      "end": 98.007
+    },
+    {
+      "id": "e3_19",
+      "tag": "reveal",
+      "text": "Then all 5 soaking-wet mayors froze, remembered Page Two of their own charter, and stacked 5 golden top hats onto my head.",
+      "start": 98.247,
+      "end": 105.613
+    },
+    {
+      "id": "e3_20",
+      "tag": "special",
+      "text": "Congratulations, Grand Mayor Gary! they cheered, tossing me 5 giant golden hoes and sprinting away in matching shades. We're finally retired!",
+      "start": 105.813,
+      "end": 114.746
+    },
+    {
+      "id": "e3_21",
+      "tag": "act1",
+      "text": "Now I balance 5 hats, own 5 sanctuaries, and the Royal Cat Capital just sent a 100,000-cat invite, so grab a rod, because...",
+      "start": 115.006,
+      "end": 123.096
+    }
+  ],
+  "words": [
+    {
+      "text": "In",
+      "start": 0.05,
+      "end": 0.138,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "this",
+      "start": 0.138,
+      "end": 0.291,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "town",
+      "start": 0.291,
+      "end": 0.675,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "5",
+      "start": 0.905,
+      "end": 1.212,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "rival",
+      "start": 1.212,
+      "end": 1.53,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "mayors",
+      "start": 1.541,
+      "end": 1.881,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "invited",
+      "start": 1.881,
+      "end": 2.276,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "me",
+      "start": 2.287,
+      "end": 2.473,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "to",
+      "start": 2.594,
+      "end": 2.693,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "feed",
+      "start": 2.693,
+      "end": 3.142,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "10,000",
+      "start": 3.263,
+      "end": 3.997,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "cats",
+      "start": 3.997,
+      "end": 4.458,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "just",
+      "start": 4.655,
+      "end": 4.798,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "to",
+      "start": 4.798,
+      "end": 4.842,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "steal",
+      "start": 4.842,
+      "end": 5.083,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "my",
+      "start": 5.094,
+      "end": 5.225,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "hat",
+      "start": 5.236,
+      "end": 5.576,
+      "seg": "e3_01",
+      "tag": "act1"
+    },
+    {
+      "text": "Each",
+      "start": 5.936,
+      "end": 6.134,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "mayor",
+      "start": 6.134,
+      "end": 6.397,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "brought",
+      "start": 6.408,
+      "end": 6.781,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "2,000",
+      "start": 6.857,
+      "end": 7.581,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "hungry",
+      "start": 7.581,
+      "end": 7.899,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "cats",
+      "start": 7.91,
+      "end": 8.327,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "to",
+      "start": 8.338,
+      "end": 8.414,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 8.414,
+      "end": 8.491,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Grand",
+      "start": 8.502,
+      "end": 8.798,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Lake",
+      "start": 8.809,
+      "end": 9.017,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Pier",
+      "start": 9.017,
+      "end": 9.379,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "waving",
+      "start": 9.818,
+      "end": 10.191,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 10.289,
+      "end": 10.333,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "golden",
+      "start": 10.344,
+      "end": 10.651,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "scroll",
+      "start": 10.651,
+      "end": 11.057,
+      "seg": "e3_02",
+      "tag": "act1"
+    },
+    {
+      "text": "Feed",
+      "start": 11.437,
+      "end": 11.645,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "all",
+      "start": 11.733,
+      "end": 11.919,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "10,000",
+      "start": 11.93,
+      "end": 12.698,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "cats",
+      "start": 12.698,
+      "end": 13.049,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "by",
+      "start": 13.06,
+      "end": 13.235,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "12:00 ",
+      "start": 13.378,
+      "end": 13.992,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "noon",
+      "start": 13.992,
+      "end": 14.288,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 14.65,
+      "end": 14.726,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "tallest",
+      "start": 14.726,
+      "end": 15.154,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "mayor",
+      "start": 15.165,
+      "end": 15.373,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "smirked",
+      "start": 15.373,
+      "end": 15.768,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "or",
+      "start": 16.174,
+      "end": 16.25,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "forfeit",
+      "start": 16.25,
+      "end": 16.601,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "your",
+      "start": 16.601,
+      "end": 16.7,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "cosmic",
+      "start": 16.7,
+      "end": 17.106,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "cat",
+      "start": 17.117,
+      "end": 17.325,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "to",
+      "start": 17.325,
+      "end": 17.446,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "us",
+      "start": 17.457,
+      "end": 17.84,
+      "seg": "e3_03",
+      "tag": "act1"
+    },
+    {
+      "text": "Nobody",
+      "start": 18.26,
+      "end": 18.562,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "noticed",
+      "start": 18.562,
+      "end": 18.986,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 18.986,
+      "end": 19.053,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "faded",
+      "start": 19.053,
+      "end": 19.488,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "wooden",
+      "start": 19.499,
+      "end": 19.778,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "sign",
+      "start": 19.778,
+      "end": 20.258,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "nailed",
+      "start": 20.481,
+      "end": 20.861,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "under",
+      "start": 20.939,
+      "end": 21.084,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 21.084,
+      "end": 21.151,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "pier",
+      "start": 21.151,
+      "end": 21.508,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "50,000",
+      "start": 21.955,
+      "end": 22.714,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "King",
+      "start": 22.714,
+      "end": 23.082,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "Tuna",
+      "start": 23.093,
+      "end": 23.562,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "swimming",
+      "start": 23.785,
+      "end": 24.265,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "right",
+      "start": 24.276,
+      "end": 24.432,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "below",
+      "start": 24.432,
+      "end": 24.856,
+      "seg": "e3_04",
+      "tag": "act1"
+    },
+    {
+      "text": "At",
+      "start": 25.256,
+      "end": 25.321,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "11:55",
+      "start": 25.321,
+      "end": 26.312,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "Briggs",
+      "start": 26.539,
+      "end": 26.884,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "grinned",
+      "start": 26.884,
+      "end": 27.325,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "with",
+      "start": 27.325,
+      "end": 27.455,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "giant",
+      "start": 27.465,
+      "end": 27.832,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "metal",
+      "start": 27.832,
+      "end": 28.08,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "shears",
+      "start": 28.08,
+      "end": 28.565,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 28.769,
+      "end": 28.931,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "snapped",
+      "start": 28.942,
+      "end": 29.33,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 29.33,
+      "end": 29.405,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "supply",
+      "start": 29.416,
+      "end": 29.804,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "bridge",
+      "start": 29.804,
+      "end": 30.138,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "clean",
+      "start": 30.138,
+      "end": 30.353,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "in",
+      "start": 30.364,
+      "end": 30.429,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "half",
+      "start": 30.429,
+      "end": 30.86,
+      "seg": "e3_05",
+      "tag": "act1"
+    },
+    {
+      "text": "No",
+      "start": 31.24,
+      "end": 31.348,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "tuna",
+      "start": 31.348,
+      "end": 31.498,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "trucks",
+      "start": 31.509,
+      "end": 31.897,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "farm",
+      "start": 31.908,
+      "end": 32.123,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "boy",
+      "start": 32.134,
+      "end": 32.436,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "Chloe",
+      "start": 32.792,
+      "end": 33.05,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "laughed",
+      "start": 33.05,
+      "end": 33.546,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "zooming",
+      "start": 33.934,
+      "end": 34.268,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "her",
+      "start": 34.268,
+      "end": 34.386,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "scanner",
+      "start": 34.386,
+      "end": 34.828,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "onto",
+      "start": 34.925,
+      "end": 35.13,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "my",
+      "start": 35.13,
+      "end": 35.324,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "empty",
+      "start": 35.335,
+      "end": 35.583,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "hands",
+      "start": 35.583,
+      "end": 36.143,
+      "seg": "e3_06",
+      "tag": "act1"
+    },
+    {
+      "text": "All",
+      "start": 36.523,
+      "end": 36.665,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "I",
+      "start": 36.665,
+      "end": 36.764,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "carried",
+      "start": 36.775,
+      "end": 37.071,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "onto",
+      "start": 37.071,
+      "end": 37.214,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 37.214,
+      "end": 37.29,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "pier",
+      "start": 37.29,
+      "end": 37.674,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "was",
+      "start": 37.828,
+      "end": 37.981,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 37.981,
+      "end": 38.036,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "1-coin",
+      "start": 38.036,
+      "end": 38.705,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "bamboo",
+      "start": 38.705,
+      "end": 39.22,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "fishing",
+      "start": 39.363,
+      "end": 39.736,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "rod",
+      "start": 39.747,
+      "end": 40.043,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 40.426,
+      "end": 40.514,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "my",
+      "start": 40.514,
+      "end": 40.679,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "calm",
+      "start": 40.679,
+      "end": 41.084,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Cosmic",
+      "start": 41.194,
+      "end": 41.589,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Kitten",
+      "start": 41.589,
+      "end": 41.896,
+      "seg": "e3_07",
+      "tag": "act1"
+    },
+    {
+      "text": "Retired",
+      "start": 42.296,
+      "end": 42.735,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Mayor",
+      "start": 42.735,
+      "end": 43.053,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "Sterling",
+      "start": 43.064,
+      "end": 43.48,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "strolled",
+      "start": 43.48,
+      "end": 43.875,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "up",
+      "start": 43.875,
+      "end": 44.083,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "wearing",
+      "start": 44.149,
+      "end": 44.401,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 44.401,
+      "end": 44.456,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "bright",
+      "start": 44.467,
+      "end": 44.862,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "yellow",
+      "start": 44.873,
+      "end": 45.213,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "raincoat",
+      "start": 45.213,
+      "end": 45.706,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 45.827,
+      "end": 45.915,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "diving",
+      "start": 45.991,
+      "end": 46.32,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "goggles",
+      "start": 46.331,
+      "end": 46.737,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "in",
+      "start": 46.748,
+      "end": 46.836,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "broad",
+      "start": 46.836,
+      "end": 47.11,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "daylight",
+      "start": 47.11,
+      "end": 47.581,
+      "seg": "e3_08",
+      "tag": "act1"
+    },
+    {
+      "text": "He",
+      "start": 47.921,
+      "end": 47.989,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "peeked",
+      "start": 47.989,
+      "end": 48.239,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "over",
+      "start": 48.239,
+      "end": 48.387,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "my",
+      "start": 48.387,
+      "end": 48.478,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "shoulder",
+      "start": 48.489,
+      "end": 49.046,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 49.217,
+      "end": 49.353,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "whispered",
+      "start": 49.364,
+      "end": 49.864,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "Wait",
+      "start": 50.103,
+      "end": 50.364,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "kid",
+      "start": 50.376,
+      "end": 50.648,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "did",
+      "start": 51.046,
+      "end": 51.148,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "you",
+      "start": 51.148,
+      "end": 51.217,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "actually",
+      "start": 51.217,
+      "end": 51.489,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "read",
+      "start": 51.501,
+      "end": 51.671,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "Page",
+      "start": 51.683,
+      "end": 51.955,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "Two",
+      "start": 51.955,
+      "end": 52.194,
+      "seg": "e3_09",
+      "tag": "act1"
+    },
+    {
+      "text": "The",
+      "start": 52.6,
+      "end": 52.676,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "5",
+      "start": 52.676,
+      "end": 53.031,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "mayors",
+      "start": 53.042,
+      "end": 53.376,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "chuckled",
+      "start": 53.387,
+      "end": 53.807,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "reaching",
+      "start": 54.152,
+      "end": 54.464,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "straight",
+      "start": 54.464,
+      "end": 54.766,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "for",
+      "start": 54.766,
+      "end": 54.852,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "my",
+      "start": 54.852,
+      "end": 54.982,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "golden",
+      "start": 54.982,
+      "end": 55.251,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "hat",
+      "start": 55.251,
+      "end": 55.542,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "as",
+      "start": 55.822,
+      "end": 55.908,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "the",
+      "start": 55.908,
+      "end": 55.984,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "pier",
+      "start": 55.984,
+      "end": 56.275,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "bell",
+      "start": 56.286,
+      "end": 56.512,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "hit",
+      "start": 56.512,
+      "end": 56.695,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "12:00",
+      "start": 56.695,
+      "end": 57.342,
+      "seg": "e3_10",
+      "tag": "reveal"
+    },
+    {
+      "text": "Dong",
+      "start": 58.072,
+      "end": 58.461,
+      "seg": "e3_11",
+      "tag": "reveal"
+    },
+    {
+      "text": "Noon",
+      "start": 58.838,
+      "end": 59.098,
+      "seg": "e3_11",
+      "tag": "reveal"
+    },
+    {
+      "text": "struck",
+      "start": 59.098,
+      "end": 59.499,
+      "seg": "e3_11",
+      "tag": "reveal"
+    },
+    {
+      "text": "I",
+      "start": 59.859,
+      "end": 59.902,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "didn't",
+      "start": 59.913,
+      "end": 60.078,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "cast",
+      "start": 60.078,
+      "end": 60.352,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "a",
+      "start": 60.352,
+      "end": 60.374,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "hook",
+      "start": 60.385,
+      "end": 60.692,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "I",
+      "start": 61.032,
+      "end": 61.087,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "dipped",
+      "start": 61.087,
+      "end": 61.372,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "one",
+      "start": 61.383,
+      "end": 61.723,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "glowing",
+      "start": 61.799,
+      "end": 62.238,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "cosmic",
+      "start": 62.249,
+      "end": 62.753,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "whisker",
+      "start": 62.753,
+      "end": 63.137,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "straight",
+      "start": 63.137,
+      "end": 63.51,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "into",
+      "start": 63.521,
+      "end": 63.641,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "the",
+      "start": 63.641,
+      "end": 63.718,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "lake",
+      "start": 63.718,
+      "end": 64.047,
+      "seg": "e3_12",
+      "tag": "reveal"
+    },
+    {
+      "text": "Turns",
+      "start": 64.407,
+      "end": 64.666,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "out",
+      "start": 64.666,
+      "end": 64.924,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "a",
+      "start": 65.151,
+      "end": 65.226,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "1,000,000",
+      "start": 65.237,
+      "end": 66.013,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "CPS",
+      "start": 66.013,
+      "end": 66.616,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "purr",
+      "start": 66.778,
+      "end": 67.144,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "underwater",
+      "start": 67.295,
+      "end": 67.715,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "vibrates",
+      "start": 67.726,
+      "end": 68.276,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "like",
+      "start": 68.287,
+      "end": 68.383,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "a",
+      "start": 68.383,
+      "end": 68.437,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "giant",
+      "start": 68.448,
+      "end": 68.825,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "fish",
+      "start": 68.836,
+      "end": 69.149,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "magnet",
+      "start": 69.149,
+      "end": 69.612,
+      "seg": "e3_13",
+      "tag": "reveal"
+    },
+    {
+      "text": "Splash",
+      "start": 69.952,
+      "end": 70.46,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "A",
+      "start": 70.789,
+      "end": 70.842,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "skyscraper",
+      "start": 70.842,
+      "end": 71.414,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "geyser",
+      "start": 71.414,
+      "end": 71.827,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "of",
+      "start": 72.081,
+      "end": 72.208,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "15,000",
+      "start": 72.293,
+      "end": 73.31,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "King",
+      "start": 73.321,
+      "end": 73.638,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "Tuna",
+      "start": 73.755,
+      "end": 74.157,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "blasted",
+      "start": 74.412,
+      "end": 74.835,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "straight",
+      "start": 74.835,
+      "end": 75.291,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "out",
+      "start": 75.482,
+      "end": 75.609,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "of",
+      "start": 75.609,
+      "end": 75.662,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "the",
+      "start": 75.662,
+      "end": 75.715,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "water",
+      "start": 75.715,
+      "end": 76.096,
+      "seg": "e3_14",
+      "tag": "special"
+    },
+    {
+      "text": "Huss",
+      "start": 76.396,
+      "end": 76.698,
+      "seg": "e3_15",
+      "tag": "special"
+    },
+    {
+      "text": "Huss",
+      "start": 77.041,
+      "end": 77.344,
+      "seg": "e3_15",
+      "tag": "special"
+    },
+    {
+      "text": "Huss",
+      "start": 77.686,
+      "end": 77.989,
+      "seg": "e3_15",
+      "tag": "special"
+    },
+    {
+      "text": "Dual",
+      "start": 78.309,
+      "end": 78.643,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "golden",
+      "start": 78.654,
+      "end": 79.009,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "spatulas",
+      "start": 79.02,
+      "end": 79.602,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "flashed",
+      "start": 79.613,
+      "end": 80.184,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "in",
+      "start": 80.195,
+      "end": 80.335,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "mid-air",
+      "start": 80.345,
+      "end": 80.798,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "slicing",
+      "start": 81.154,
+      "end": 81.746,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "searing",
+      "start": 81.962,
+      "end": 82.468,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "and",
+      "start": 82.845,
+      "end": 82.932,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "plating",
+      "start": 82.932,
+      "end": 83.287,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "fish",
+      "start": 83.287,
+      "end": 83.589,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "faster",
+      "start": 83.589,
+      "end": 84.117,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "than",
+      "start": 84.117,
+      "end": 84.236,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "raindrops",
+      "start": 84.246,
+      "end": 84.925,
+      "seg": "e3_16",
+      "tag": "special"
+    },
+    {
+      "text": "Sterling",
+      "start": 85.285,
+      "end": 85.662,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "stayed",
+      "start": 85.662,
+      "end": 85.996,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "bone-dry",
+      "start": 86.072,
+      "end": 86.6,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "in",
+      "start": 86.6,
+      "end": 86.654,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "his",
+      "start": 86.654,
+      "end": 86.761,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "raincoat",
+      "start": 86.761,
+      "end": 87.236,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "while",
+      "start": 87.462,
+      "end": 87.602,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "flying",
+      "start": 87.613,
+      "end": 88.065,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "King",
+      "start": 88.065,
+      "end": 88.378,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "Tuna",
+      "start": 88.421,
+      "end": 88.82,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "slapped",
+      "start": 88.992,
+      "end": 89.348,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "Briggs",
+      "start": 89.348,
+      "end": 89.779,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "and",
+      "start": 90.037,
+      "end": 90.177,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "all",
+      "start": 90.188,
+      "end": 90.371,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "5",
+      "start": 90.371,
+      "end": 90.63,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "mayors",
+      "start": 90.63,
+      "end": 90.889,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "straight",
+      "start": 90.899,
+      "end": 91.266,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "off",
+      "start": 91.535,
+      "end": 91.805,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "the",
+      "start": 91.815,
+      "end": 91.891,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "VIP",
+      "start": 91.902,
+      "end": 92.322,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "stage",
+      "start": 92.322,
+      "end": 92.882,
+      "seg": "e3_17",
+      "tag": "special"
+    },
+    {
+      "text": "Every",
+      "start": 93.262,
+      "end": 93.478,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "single",
+      "start": 93.478,
+      "end": 93.779,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "cat",
+      "start": 93.779,
+      "end": 94.006,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "feasted",
+      "start": 94.006,
+      "end": 94.437,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "until",
+      "start": 94.566,
+      "end": 94.792,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "Chloe's",
+      "start": 94.792,
+      "end": 95.202,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "scanner",
+      "start": 95.213,
+      "end": 95.525,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "sparked",
+      "start": 95.536,
+      "end": 95.902,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "past",
+      "start": 95.902,
+      "end": 96.376,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "10,000,000",
+      "start": 96.463,
+      "end": 97.098,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "CPS",
+      "start": 97.109,
+      "end": 97.917,
+      "seg": "e3_18",
+      "tag": "special"
+    },
+    {
+      "text": "Then",
+      "start": 98.297,
+      "end": 98.495,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "all",
+      "start": 98.593,
+      "end": 98.791,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "5",
+      "start": 98.791,
+      "end": 99.196,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "soaking-wet",
+      "start": 99.306,
+      "end": 99.931,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "mayors",
+      "start": 99.931,
+      "end": 100.37,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "froze",
+      "start": 100.37,
+      "end": 100.973,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "remembered",
+      "start": 101.181,
+      "end": 101.521,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "Page",
+      "start": 101.521,
+      "end": 101.949,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "Two",
+      "start": 101.96,
+      "end": 102.321,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "of",
+      "start": 102.321,
+      "end": 102.398,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "their",
+      "start": 102.398,
+      "end": 102.53,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "own",
+      "start": 102.53,
+      "end": 102.705,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "charter",
+      "start": 102.705,
+      "end": 103.089,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "and",
+      "start": 103.407,
+      "end": 103.462,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "stacked",
+      "start": 103.473,
+      "end": 103.769,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "5",
+      "start": 103.769,
+      "end": 104.12,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "golden",
+      "start": 104.131,
+      "end": 104.383,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "top",
+      "start": 104.383,
+      "end": 104.624,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "hats",
+      "start": 104.624,
+      "end": 104.942,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "onto",
+      "start": 104.953,
+      "end": 105.085,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "my",
+      "start": 105.085,
+      "end": 105.227,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "head",
+      "start": 105.227,
+      "end": 105.523,
+      "seg": "e3_19",
+      "tag": "reveal"
+    },
+    {
+      "text": "Congratulations",
+      "start": 105.863,
+      "end": 106.704,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "Grand",
+      "start": 106.779,
+      "end": 107.038,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "Mayor",
+      "start": 107.038,
+      "end": 107.264,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "Gary",
+      "start": 107.275,
+      "end": 107.663,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "they",
+      "start": 108.008,
+      "end": 108.126,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "cheered",
+      "start": 108.137,
+      "end": 108.557,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "tossing",
+      "start": 108.794,
+      "end": 109.128,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "me",
+      "start": 109.128,
+      "end": 109.225,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "5",
+      "start": 109.225,
+      "end": 109.699,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "giant",
+      "start": 109.883,
+      "end": 110.314,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "golden",
+      "start": 110.324,
+      "end": 110.605,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "hoes",
+      "start": 110.605,
+      "end": 111.079,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "and",
+      "start": 111.24,
+      "end": 111.424,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "sprinting",
+      "start": 111.424,
+      "end": 111.876,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "away",
+      "start": 111.876,
+      "end": 112.253,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "in",
+      "start": 112.264,
+      "end": 112.372,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "matching",
+      "start": 112.372,
+      "end": 112.781,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "shades",
+      "start": 112.792,
+      "end": 113.352,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "We're",
+      "start": 113.708,
+      "end": 113.783,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "finally",
+      "start": 113.794,
+      "end": 114.139,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "retired",
+      "start": 114.15,
+      "end": 114.656,
+      "seg": "e3_20",
+      "tag": "special"
+    },
+    {
+      "text": "Now",
+      "start": 115.056,
+      "end": 115.232,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "I",
+      "start": 115.319,
+      "end": 115.385,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "balance",
+      "start": 115.385,
+      "end": 115.736,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "5",
+      "start": 115.747,
+      "end": 115.977,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "hats",
+      "start": 115.977,
+      "end": 116.46,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "own",
+      "start": 116.657,
+      "end": 116.876,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "5",
+      "start": 116.887,
+      "end": 117.227,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "sanctuaries",
+      "start": 117.227,
+      "end": 118.094,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "and",
+      "start": 118.269,
+      "end": 118.346,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "the",
+      "start": 118.357,
+      "end": 118.412,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "Royal",
+      "start": 118.423,
+      "end": 118.708,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "Cat",
+      "start": 118.719,
+      "end": 118.949,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "Capital",
+      "start": 118.949,
+      "end": 119.333,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "just",
+      "start": 119.453,
+      "end": 119.596,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "sent",
+      "start": 119.596,
+      "end": 119.749,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 119.76,
+      "end": 119.826,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "100,000-cat",
+      "start": 119.837,
+      "end": 120.944,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "invite",
+      "start": 120.944,
+      "end": 121.328,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "so",
+      "start": 121.668,
+      "end": 121.909,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "grab",
+      "start": 121.909,
+      "end": 122.129,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "a",
+      "start": 122.129,
+      "end": 122.162,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "rod",
+      "start": 122.162,
+      "end": 122.436,
+      "seg": "e3_21",
+      "tag": "act1"
+    },
+    {
+      "text": "because",
+      "start": 122.436,
+      "end": 123.006,
+      "seg": "e3_21",
+      "tag": "act1"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "PurrfectHarvest_Montage",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "StreamingEnabled": false
+      },
+      "Map": {
+        "$path": "Map.rbxm"
+      },
+      "PlayerIslands": {
+        "$path": "Islands.rbxm"
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Art": {
+        "$path": "FilmArt.rbxm"
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "Lights": {
+        "$path": "FilmLights.rbxm"
+      }
+    }
+  }
+}
+

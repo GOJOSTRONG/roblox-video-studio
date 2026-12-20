@@ -1,0 +1,87 @@
+{
+  "title": "Purrfect Harvest — Extended 60s Multi-Voice Dialogue Short",
+  "cuts": [203, 385, 596, 844, 1049, 1232, 1412, 1601, 1819, 2010, 2189],
+  "voices": {
+    "Gary": { "voice": "en-US-AndrewMultilingualNeural", "rate": "+12%", "pitch": "+24Hz", "color": "#FFE64D" },
+    "Chloe": { "voice": "en-US-AvaMultilingualNeural", "rate": "+10%", "pitch": "+14Hz", "color": "#7DF3FF" },
+    "Tom": { "voice": "en-US-GuyNeural", "rate": "+4%", "pitch": "-4Hz", "color": "#FFAE66" }
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "min_dur": 5.8,
+      "lines": [
+        { "id": "s01a", "speaker": "Gary", "text": "Wait, my starter egg is cracking already!", "pause": 0.25 },
+        { "id": "s01b", "speaker": "Chloe", "text": "Whoa! Look at that tiny tabby!", "pause": 0.45 }
+      ]
+    },
+    {
+      "shot": 2,
+      "min_dur": 5.6,
+      "lines": [
+        { "id": "s02a", "speaker": "Gary", "text": "Welcome to Purrfect Harvest, where the whole town runs on gardens and adorable cats!", "pause": 0.45 }
+      ]
+    },
+    {
+      "shot": 3,
+      "min_dur": 6.4,
+      "lines": [
+        { "id": "s03a", "speaker": "Chloe", "text": "First step: plant your seeds and watch them sprout!", "pause": 0.22 },
+        { "id": "s03b", "speaker": "Gary", "text": "Golden wheat, juicy strawberries, and giant red apples in seconds!", "pause": 0.40 }
+      ]
+    },
+    {
+      "shot": 4,
+      "min_dur": 5.4,
+      "lines": [
+        { "id": "s04a", "speaker": "Gary", "text": "Grab your harvest! Every single golden crop powers up your kitchen!", "pause": 0.45 }
+      ]
+    },
+    {
+      "shot": 5,
+      "min_dur": 6.4,
+      "lines": [
+        { "id": "s05a", "speaker": "Tom", "text": "Step right up to Tom's Bakery! Two golden wheat and one thousand coins: boom, a five-star cat feast!", "pause": 0.40 }
+      ]
+    },
+    {
+      "shot": 6,
+      "min_dur": 5.4,
+      "lines": [
+        { "id": "s06a", "speaker": "Chloe", "text": "Aww, look how fast he devours that feast! Happy cats grow way stronger!", "pause": 0.45 }
+      ]
+    },
+    {
+      "shot": 7,
+      "min_dur": 6.2,
+      "lines": [
+        { "id": "s07a", "speaker": "Gary", "text": "Don't forget the secret buff: give them Purrfect Pats!", "pause": 0.22 },
+        { "id": "s07b", "speaker": "Chloe", "text": "Listen to that purr! Instant cuteness boost!", "pause": 0.40 }
+      ]
+    },
+    {
+      "shot": 8,
+      "min_dur": 6.8,
+      "lines": [
+        { "id": "s08a", "speaker": "Chloe", "text": "Hold on, is that a Wizard Cat?!", "pause": 0.22 },
+        { "id": "s08b", "speaker": "Gary", "text": "Even better: a Royal Crown Cat, and a gleaming Golden Mutation!", "pause": 0.45 }
+      ]
+    },
+    {
+      "shot": 9,
+      "min_dur": 6.6,
+      "lines": [
+        { "id": "s09a", "speaker": "Chloe", "text": "Wait, why is the whole sky glowing green?!", "pause": 0.22 },
+        { "id": "s09b", "speaker": "Gary", "text": "The Fairy Aurora event! Only the rarest mythic cats appear tonight!", "pause": 0.45 }
+      ]
+    },
+    {
+      "shot": 10,
+      "min_dur": 6.4,
+      "lines": [
+        { "id": "s10a", "speaker": "Gary", "text": "Grow your garden and raise your dream cat squad!", "pause": 0.22 },
+        { "id": "s10b", "speaker": "Chloe", "text": "Play Purrfect Harvest now on Roblox!", "pause": 0.90 }
+      ]
+    }
+  ]
+}
