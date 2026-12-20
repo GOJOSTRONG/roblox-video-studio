@@ -1,0 +1,89 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "defaults": {
+    "rate": "+20%",
+    "pitch": "+40Hz"
+  },
+  "segments": [
+    {
+      "id": "p01",
+      "text": "Everyone called Gary the weakest player in the server, until he learned one secret game technique.",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause": 0.16,
+      "tag": "betrayal"
+    },
+    {
+      "id": "p02",
+      "text": "After Mayor Sterling passed away, Briggs stole the crown while Chloe laughed: A rookie who can't lift a Golden Scythe gets banned!",
+      "rate": "+22%",
+      "pitch": "+42Hz",
+      "pause": 0.24,
+      "tag": "betrayal"
+    },
+    {
+      "id": "p03",
+      "text": "Exiled at dusk, Gary left with only one loyal friend: a tiny shadow cat who refused to leave his side.",
+      "rate": "+16%",
+      "pitch": "+36Hz",
+      "pause": 0.22,
+      "tag": "training"
+    },
+    {
+      "id": "p04",
+      "text": "Out in the bamboo orchard, Baker Tom tossed heavy mythic gear aside and handed Gary a tiny 1-coin starter trowel.",
+      "rate": "+18%",
+      "pitch": "+38Hz",
+      "pause": 0.20,
+      "tag": "training"
+    },
+    {
+      "id": "p05",
+      "text": "Heavy gear slows you down, Tom grinned: Never block a single swing, dodge everything, and tap the weak spot!",
+      "rate": "+20%",
+      "pitch": "+42Hz",
+      "pause": 0.08,
+      "tag": "training"
+    },
+    {
+      "id": "drop",
+      "silence": 0.50
+    },
+    {
+      "id": "p06",
+      "text": "Gary walked straight back into the plaza. Briggs smirked and sent his giant armored guardian swinging a massive Golden Scythe!",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause": 0.14,
+      "tag": "comeback"
+    },
+    {
+      "id": "p07",
+      "text": "Whoosh! Gary slipped past every swing by a millimeter, tapped one loose armor latch, and dropped the giant in one hit!",
+      "rate": "+22%",
+      "pitch": "+44Hz",
+      "pause": 0.16,
+      "tag": "comeback"
+    },
+    {
+      "id": "p08",
+      "text": "Briggs swung wildly and missed every strike, until Gary's tiny starter trowel flicked the stolen crown clean off his head!",
+      "rate": "+20%",
+      "pitch": "+42Hz",
+      "pause": 0.22,
+      "tag": "comeback"
+    },
+    {
+      "id": "p09",
+      "text": "Zero hits taken. Turns out, you can't beat the weakest player in the server if you can't even touch him.",
+      "rate": "+12%",
+      "pitch": "+34Hz",
+      "pause": 0.10,
+      "tag": "victory"
+    },
+    {
+      "id": "end_hold",
+      "silence": 0.90
+    }
+  ]
+}
