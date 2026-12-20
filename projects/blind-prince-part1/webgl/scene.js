@@ -477,38 +477,48 @@ async function init() {
     // Subtle Mid-Story Animated Subscribe Pop-Up RIGHT AT PEAK FOREST CAT-DEFENSE CLIMAX (~66-72%)!
     drawSubtleSubscribePopup(ctx, t, tSubStart, 5.4);
 
-    // Millisecond-Precise Karaoke Captions (Strictly BLANK during inter-scene pauses, ambush drop & end_hold!)
+    // Millisecond-Precise ALL-CAPS Lilita One Karaoke Captions (Matches Ep3/Ep4 signature style!)
+    // Pure white (#ffffff) when not highlighted, bright gold (#ffe640) on active word, generous 2.15x word spacing,
+    // and strictly BLANK during inter-scene pauses, ambush drop & end_hold!
     if (seg.tag !== 'silence') {
       const activeChunk = chunks.find((ch) => t >= ch[0].start - 0.03 && t <= ch[ch.length - 1].end + 0.08);
-      if (activeChunk) {
+      if (activeChunk && activeChunk.length) {
         ctx.save();
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-        const baseFs = 80;
+        const baseFs = 84;
         ctx.font = `900 ${baseFs}px "Lilita One", "Arial Black", sans-serif`;
-        const gap = 19;
-        const widths = activeChunk.map((w) => ctx.measureText(w.text).width);
-        const totalW = widths.reduce((a, b) => a + b, 0) + gap * (activeChunk.length - 1);
-        const sc = totalW > W - 140 ? (W - 140) / totalW : 1.0;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        const labels = activeChunk.map((w) => w.text.toUpperCase());
+        const spW = ctx.measureText(' ').width * 2.15;
+        const widths = labels.map((s) => ctx.measureText(s).width);
+        const totalW = widths.reduce((a, b) => a + b, 0) + spW * (labels.length - 1);
+        const scaleFit = totalW > 920 ? 920 / totalW : 1.0;
 
-        let cx0 = W / 2 - (totalW * sc) / 2;
-        const baseY = 1485;
+        let x = (W - totalW * scaleFit) / 2;
+        const y = H * 0.745;
         for (let i = 0; i < activeChunk.length; i++) {
           const w = activeChunk[i];
-          const isAct = t >= w.start - 0.025 && t <= w.end + 0.05;
-          const ww = widths[i] * sc;
-          const cx = cx0 + ww / 2;
-          const fs = Math.round(baseFs * sc * (isAct ? 1.11 : 1.0));
-          const wy = baseY - (isAct ? 6 : 0);
+          const isAct = t >= w.start - 0.025 && t <= w.end + 0.06;
+          const sc = scaleFit * (isAct ? 1.11 : 1.0);
+          const cx = x + (widths[i] * scaleFit) / 2;
+          const wy = y - (isAct ? 5 : 0);
 
-          ctx.font = `900 ${fs}px "Lilita One", "Arial Black", sans-serif`;
-          ctx.fillStyle = 'rgba(0,0,0,0.85)';
-          ctx.fillText(w.text, cx + 4, wy + 7);
-          ctx.lineWidth = Math.max(8, Math.round(fs * 0.16));
-          ctx.strokeStyle = '#090d16';
-          ctx.strokeText(w.text, cx, wy);
-          ctx.fillStyle = isAct ? (seg.tag === 'climax' || seg.tag === 'waterfall' ? '#62f5ff' : '#ffe24d') : '#ffffff';
-          ctx.fillText(w.text, cx, wy);
-          cx0 += ww + gap * sc;
+          ctx.save();
+          ctx.translate(cx, wy);
+          ctx.scale(sc, sc);
+          ctx.shadowColor = 'rgba(0,0,0,0.75)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 7;
+          ctx.lineWidth = 18;
+          ctx.strokeStyle = '#0d0b10';
+          ctx.strokeText(labels[i], -widths[i] / 2, 0);
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = isAct ? '#ffe640' : '#ffffff';
+          ctx.fillText(labels[i], -widths[i] / 2, 0);
+          ctx.restore();
+
+          x += widths[i] * scaleFit + spW * scaleFit;
         }
         ctx.restore();
       }
@@ -970,11 +980,11 @@ async function init() {
       lockToSocket(mercSword3, merc3.handSocketR, [0, -0.05, 0.10], [deg(78), 0, 0]);
 
       camPos = evalVec3([
-        [T.s09s, 179.9, 3.0, 6.4],
-        [T.s09e, 179.6, 3.1, 5.8],
+        [T.s09s, 179.9, 3.2, 8.6],
+        [T.s09e, 179.6, 3.3, 8.0],
       ], t);
       camLook = [179.8, 1.75, -2.0];
-      camFov = 48;
+      camFov = 50;
 
     // =========================================================================
     // SCENE 10 (s10) + s11 + end_hold: WET-MOSS SLIP & OPEN-CANYON THUNDER FALLS CLIFFHANGER!
@@ -1013,20 +1023,20 @@ async function init() {
         camLook = [179.8, 1.45, -10.0];
         camFov = 50;
       } else {
-        // REAL WET-MOSS SLIP -> CENTER-OF-MASS TILT -> PLUNGING OUT IN FRONT OF THE ROARING 3-LAYER WATERFALL!
+        // REAL WET-MOSS SLIP -> CENTER-OF-MASS TILT -> DRAMATIC SLOW-MOTION PLUNGE DEAD-CENTER IN FRONT OF ROARING WATERFALL!
         const rawDtFall = rawT - tSlip;
-        const dtFall = rawDtFall < 1.85 ? rawDtFall : 1.85 + (rawDtFall - 1.85) * 0.22;
+        const dtFall = rawDtFall < 1.35 ? rawDtFall : 1.35 + (rawDtFall - 1.35) * 0.14;
 
-        // Gary slides over the lip & plunges cleanly in front of the glowing waterfall sheet (z = -16.8)!
-        const slipZ = Math.max(-17.0, -10.05 - dtFall * 3.45);
-        const fallY = dtFall < 0.28
-          ? 0.06 - dtFall * 0.25
-          : 0.0 - 0.5 * 8.2 * Math.pow(dtFall - 0.28, 2);
-        const tiltBack = -clamp(dtFall * 1.25, 0, 1.25);
-        const windmill = Math.sin(dtFall * 16) * 0.75;
+        // Gary slides over the lip & suspends cleanly 2 units IN FRONT of the roaring 3-layer waterfall sheet (z = -17.6)!
+        const slipZ = lerp(-10.05, -17.6, ease('easeOutCubic', clamp(rawDtFall / 1.35)));
+        const fallY = dtFall < 0.25
+          ? 0.06 - dtFall * 0.28
+          : -0.01 - 3.9 * Math.pow(dtFall - 0.25, 1.55);
+        const tiltBack = -clamp(dtFall * 1.15, 0, 1.18);
+        const windmill = Math.sin(dtFall * 15) * 0.72;
 
         gary.pose(t, {
-          x: 180.0, y: fallY, z: slipZ, yaw: deg(180), // Facing outward toward canyon camera so face & fall emotion read!
+          x: 180.0, y: fallY, z: slipZ, yaw: deg(180),
           pitch: -tiltBack,
           aLx: -2.45 + windmill, aRx: -2.35 - windmill, aLz: 0.55, aRz: -0.55,
           lLx: -0.55 + windmill * 0.4, lRx: 0.35 - windmill * 0.4,
@@ -1034,37 +1044,38 @@ async function init() {
         });
         gary.setFace('fall');
 
-        const stFall = evalBallisticBounce({
-          p0: [180.8, 1.45, -10.4], v0: [1.2, 2.4, -3.8], dt: dtFall,
-          g: 13.5, floorY: -26.0, restitution: 0.3, friction: 0.6, omega: [6.5, 2.0, -5.0], maxBounces: 1,
-        });
-        oakStaff.position.set(stFall.pos[0], stFall.pos[1], stFall.pos[2]);
-        oakStaff.rotation.set(stFall.rot[0], stFall.rot[1], stFall.rot[2]);
+        // Carved Oak Guide Staff tumbles visibly right above/beside Gary in slow motion!
+        oakStaff.position.set(180.95 + Math.sin(dtFall * 1.6) * 0.35, fallY + 2.35, slipZ - 0.3);
+        oakStaff.rotation.set(dtFall * 4.2, dtFall * 1.8, -dtFall * 3.4);
+
+        // Soft dramatic hero rim light illuminating falling Prince Gary against the bright roaring waterfall!
+        accentLight.position.set(179.5, fallY + 2.2, slipZ - 2.4);
+        accentLight.color.set('#fff4d6');
+        accentLight.intensity = 6.5;
 
         vfx.emitCliffPebbles(rawT, tSlip, [180.0, 0.12, -10.2]);
         vfx.emitDustBurst(rawT, tSlip, [180.0, 0.15, -10.1], 10, 2.4, '#c2f0ff', 0.90);
 
-        // All 3 Official Game Cats rushing to the mossy cliff brink peering down after their prince!
+        // All 3 Official Game Cats rushing right up to the mossy cliff brink peering down after their prince!
         barnTabby.crouch(t, 179.45, 0.08, -10.25, deg(175), 1.0);
         ninjaCat.crouch(t, 178.45, 0.08, -10.05, deg(162), 0.95);
         knightCat.crouch(t, 181.35, 0.08, -10.05, deg(-162), 0.95);
 
-        if (id === 's10' && rawDtFall < 0.75) {
-          // Beat 1: Wet-moss slip right at the cliff brink!
+        if (id === 's10' && rawDtFall < 0.72) {
           camPos = evalVec3([
             [tSlip, 174.6, 3.4, -8.6],
-            [tSlip + 0.75, 175.4, 2.8, -12.8],
+            [tSlip + 0.72, 175.4, 2.8, -12.8],
           ], rawT);
           camLook = [179.8, 1.0, -10.5];
           camFov = 50;
         } else {
-          // Beat 2 & Cliffhanger Freeze: Camera cleanly OUT IN OPEN CANYON AIR (z = -25..-27) looking BACK at the roaring 3-layer Waterfall, falling Gary, & 3 Cats on the cliff lip!
+          // Open-Canyon Hero Shot (z = -26.8..-28.4) framing plunging Prince Gary dead-center against the roaring 3-layer waterfall + 3 cats above!
           camPos = evalVec3([
-            [tSlip + 0.75, 178.2, Math.max(-5.5, fallY + 2.8), -25.2],
-            [T.end_holde, 180.4, Math.max(-7.5, fallY + 2.0), -27.2],
+            [tSlip + 0.72, 178.8, fallY + 2.8, -26.8],
+            [T.end_holde, 180.6, fallY + 1.8, -28.4],
           ], rawT);
-          camLook = [180.0, Math.max(-6.5, fallY + 2.2), -15.2];
-          camFov = 52;
+          camLook = [180.0, fallY + 1.85, slipZ + 0.6];
+          camFov = 56;
         }
       }
     }
