@@ -295,8 +295,8 @@ async function init() {
   const mountUmbrella = (charRig, umb) => {
     if (charRig.armR) {
       umb.scale.setScalar(1.32); // Compensate 0.56x character scale so umbrella canopy generously shelters head!
-      umb.position.set(0.08, -0.75, 0.55);
-      umb.rotation.set(deg(72), 0, deg(-6));
+      umb.position.set(0.08, -0.45, 0.52);
+      umb.rotation.set(deg(74), 0, deg(-6));
       charRig.armR.add(umb);
     }
   };
@@ -502,7 +502,7 @@ async function init() {
     // SMOOTH CONTINUOUS BEAT-BY-BEAT CHOREOGRAPHY (30 FPS splines + 3 pauses!)
     // =========================================================================
     if (id === 'b01') {
-      // Opening smooth spline dolly from glowing streetlamp & wet puddles to Milo + red scarf & laughing Briggs!
+      // Opening smooth spline dolly framing Milo + folded red scarf + ROUTE 14 sign + laughing Briggs together!
       milo.pose(t, {
         x: 0.72, y: 1.32, z: -1.60, yaw: deg(8), scale: 0.86,
         sitAmt: 1.0, earDroop: 0.35, headPitch: deg(-4), headYaw: deg(-8), tailMood: 0.25, tailLift: 0.2,
@@ -510,24 +510,24 @@ async function init() {
       milo.setFace(miloBlink ? 'blink' : 'worried');
 
       briggs.root.visible = true;
-      const bx = lerp(-3.8, 2.2, ease('easeInOutSine', p));
-      const sw = Math.sin(t * 5.2) * 0.40;
+      const bx = lerp(-2.2, 2.5, ease('easeInOutSine', p));
+      const sw = Math.sin(t * 5.2) * 0.38;
       briggs.pose(t, {
-        x: bx, y: 0.28, z: 1.45, yaw: deg(52 - p * 32),
-        headY: deg(35), aLx: -sw * 0.6 - 0.15, aRx: -1.28, lLx: sw, lRx: -sw, seed: 2,
+        x: bx, y: 0.28, z: 0.95, yaw: deg(32 - p * 34),
+        headY: deg(24), aLx: -sw * 0.55 - 0.15, aRx: -1.28, lLx: sw, lRx: -sw, seed: 2,
       });
       briggs.setFace('laugh');
 
       camPos = evalVec3([
-        [T.b01s, -2.6, 2.6, 8.6],
-        [T.b01s + (T.b01e - T.b01s) * 0.55, -0.6, 2.7, 7.6],
-        [T.b01e, 0.4, 2.5, 6.8],
+        [T.b01s, -1.8, 2.75, 9.2],
+        [T.b01s + (T.b01e - T.b01s) * 0.55, -0.2, 2.70, 8.2],
+        [T.b01e, 0.45, 2.55, 7.6],
       ], t, true);
       camLook = evalVec3([
-        [T.b01s, -0.2, 1.85, -0.6],
-        [T.b01e, 0.35, 1.85, -1.2],
+        [T.b01s, -0.2, 1.95, -0.8],
+        [T.b01e, 0.35, 1.90, -1.1],
       ], t);
-      camFov = lerp(42, 38, ease('easeInOutSine', p));
+      camFov = lerp(43, 40, ease('easeInOutSine', p));
 
     } else if (id === 'b02') {
       // Chloe stops clearly to the RIGHT of bench looking at untouched snacks & dry scarf; Gary enters calmly on LEFT!
@@ -589,33 +589,33 @@ async function init() {
       camFov = 38;
 
     } else if (id === 'b04') {
-      // FLASHBACK 2: Smooth glide from glowing heater + eating Milo (left) -> Sterling behind table with tuna tin, dry bread & WARD 4 slip!
+      // FLASHBACK 2: Wide smooth glide from glowing space heater + eating Milo -> smiling Sterling behind table + tuna tin, dry bread & WARD 4 slip!
       sterling.root.visible = true;
       sterling.pose(t, {
-        x: 80.55, y: 0.0, z: -3.85, yaw: deg(-6),
-        lean: deg(6), headX: deg(10), headY: deg(lerp(-18, 6, ease('easeInOutSine', p))),
+        x: 80.55, y: 0.0, z: -3.75, yaw: deg(-4),
+        lean: deg(6), headX: deg(10), headY: deg(lerp(-14, 6, ease('easeInOutSine', p))),
         aLx: -0.52, aRx: -0.62, seed: 4,
       });
       sterling.setFace(p > 0.55 ? 'closed_smile' : (artBlink ? 'blink' : 'warm'));
 
       milo.pose(t, {
-        x: 76.7, y: 0.08, z: -1.75, yaw: deg(76), scale: 0.80,
+        x: 76.9, y: 0.08, z: -1.75, yaw: deg(70), scale: 0.80,
         sitAmt: 0.35, earDroop: 0.05,
         headPitch: deg(24 + Math.sin(t * 7.5) * 8), tailMood: 0.85, tailLift: 0.72,
       });
       milo.setFace('eating');
 
       camPos = evalVec3([
-        [T.b04s, 76.4, 2.1, 2.6],
-        [T.b04s + (T.b04e - T.b04s) * 0.45, 78.8, 2.75, 3.4],
-        [T.b04e, 80.9, 2.85, 2.4],
+        [T.b04s, 77.2, 2.35, 4.4],
+        [T.b04s + (T.b04e - T.b04s) * 0.42, 79.4, 2.75, 4.7],
+        [T.b04e, 80.7, 2.85, 3.6],
       ], t, true);
       camLook = evalVec3([
-        [T.b04s, 76.4, 0.9, -2.1],
-        [T.b04s + (T.b04e - T.b04s) * 0.45, 79.4, 1.7, -2.5],
-        [T.b04e, 80.6, 1.95, -2.8],
+        [T.b04s, 77.0, 1.15, -2.2],
+        [T.b04s + (T.b04e - T.b04s) * 0.42, 79.6, 1.65, -2.5],
+        [T.b04e, 80.6, 1.95, -2.6],
       ], t, true);
-      camFov = lerp(39, 36, ease('easeInOutSine', p));
+      camFov = lerp(42, 38, ease('easeInOutSine', p));
 
     } else if (id === 'b05') {
       // FLASHBACK 3: Sterling's chest tightens, pockets clinic slip, kneels cleanly by open entryway door & wraps red scarf around Milo!
@@ -715,9 +715,9 @@ async function init() {
       camFov = 42;
 
     } else if (id === 'b07') {
-      // PRESENT RETURN (6:00 PM): Sidewalk hero angle looking across perked-up Milo & red scarf straight at the arriving glowing Route 14 bus!
+      // PRESENT RETURN (6:00 PM): Clean 3/4 street angle framing BOTH perked-up Milo (carrying red scarf) AND the arriving glowing ROUTE 14 bus front/headlights!
       cityBus.root.visible = true;
-      const busX = lerp(-20.0, -2.4, ease('easeOutQuart', clamp(p * 1.08)));
+      const busX = lerp(-24.0, -3.2, ease('easeOutQuart', clamp(p * 1.06)));
       cityBus.root.position.set(busX, 0, 7.8);
       cityBus.setWheelSpin(busX);
       cityBus.setDoors(ease('easeOutCubic', clamp((p - 0.72) / 0.28)));
@@ -728,7 +728,7 @@ async function init() {
 
       milo.pose(t, {
         x: lerp(0.55, 1.55, trotT), y: lerp(1.32, 0.28, ease('easeOutCubic', clamp((p - 0.48) / 0.22))),
-        z: lerp(-1.55, 2.25, trotT), yaw: deg(lerp(8, 12, trotT)), scale: 0.88,
+        z: lerp(-1.55, 2.25, trotT), yaw: deg(lerp(8, -22, trotT)), scale: 0.88,
         sitAmt: 1 - clamp(trotT * 1.6),
         earDroop: lerp(0.45, 0.0, ease('easeOutBack', clamp((p - 0.12) / 0.28))),
         headPitch: deg(lerp(6, -12, trotT)),
@@ -739,17 +739,17 @@ async function init() {
       });
       milo.setFace(miloBlink ? 'blink' : 'happy');
 
-      // Positioned on the shelter side looking OUT across Milo toward the illuminated Route 14 Bus!
+      // 3/4 down-street framing from right sidewalk looking across Milo toward the illuminated front/LED of Route 14!
       camPos = evalVec3([
-        [T.b07s, -2.8, 2.35, -1.6],
-        [T.b07s + (T.b07e - T.b07s) * 0.55, -1.6, 2.25, -0.4],
-        [T.b07e, -0.8, 2.15, 0.2],
+        [T.b07s, 7.6, 2.9, 1.6],
+        [T.b07s + (T.b07e - T.b07s) * 0.55, 6.2, 2.6, 2.2],
+        [T.b07e, 4.8, 2.4, 2.8],
       ], t, true);
       camLook = evalVec3([
-        [T.b07s, -1.2, 2.3, 6.8],
-        [T.b07e, 1.5, 2.0, 6.2],
+        [T.b07s, -1.6, 2.2, 5.2],
+        [T.b07e, 0.2, 1.9, 4.4],
       ], t);
-      camFov = 44;
+      camFov = 46;
 
     } else if (id === 'b08') {
       // Gary steps cleanly off Route 14 under his navy umbrella; empty doorway revealed; bus glides away into blue mist!
@@ -847,11 +847,11 @@ async function init() {
       briggs.setFace('shock');
 
       camPos = evalVec3([
-        [T.b09s, 0.35, 2.35, 5.2],
-        [T.b09e, 0.35, 2.75, 7.6],
+        [T.b09s, 0.45, 2.55, 6.8],
+        [T.b09e, 0.45, 2.85, 8.8],
       ], t);
-      camLook = [0.45, 1.80, -1.2];
-      camFov = lerp(37, 42, ease('easeInOutSine', p));
+      camLook = [0.55, 1.85, -1.1];
+      camFov = lerp(40, 44, ease('easeInOutSine', p));
 
     } else if (id === 'b10') {
       // TENDER CLIMAX: Gary stands quietly to the LEFT tilting his umbrella to shelter Milo curled on Sterling's red scarf!
@@ -870,32 +870,32 @@ async function init() {
 
       gary.root.visible = true;
       gary.pose(t, {
-        x: -1.45, y: 0.28, z: -1.10, yaw: deg(48),
+        x: -1.35, y: 0.28, z: -1.10, yaw: deg(48),
         lean: deg(6), headX: deg(16), aLx: -0.22, aRx: -1.42, aRz: deg(-18), seed: 1,
       });
       gary.setFace(garyBlink ? 'blink' : 'neutral');
 
       chloe.root.visible = true;
       chloe.pose(t, {
-        x: 2.15, y: 0.28, z: -0.75, yaw: deg(-46), headX: deg(20), aLx: -0.45, aRx: -1.26, seed: 3,
+        x: 1.95, y: 0.28, z: -0.85, yaw: deg(-46), headX: deg(20), aLx: -0.45, aRx: -1.26, seed: 3,
       });
       chloe.setFace('confused');
 
       briggs.root.visible = true;
       briggs.pose(t, {
-        x: 3.25, y: 0.28, z: -0.15, yaw: deg(-58), headX: deg(22), aRx: -1.26, seed: 2,
+        x: 2.95, y: 0.28, z: -0.25, yaw: deg(-58), headX: deg(22), aRx: -1.26, seed: 2,
       });
       briggs.setFace('shock');
 
       camPos = evalVec3([
-        [T.b10s, 0.35, 2.75, 7.6],
-        [T.b10e, 0.15, 2.65, 6.2],
+        [T.b10s, 0.45, 2.85, 8.8],
+        [T.b10e, 0.35, 2.75, 7.6],
       ], t);
-      camLook = [0.35, 1.80, -1.3];
-      camFov = 41;
+      camLook = [0.45, 1.85, -1.2];
+      camFov = 43;
 
     } else {
-      // PAUSE 3 (2.20s LIVING STILLNESS HOLD): Captions clear. Graceful wide crane-up over Milo curled peacefully under Gary's umbrella!
+      // PAUSE 3 (2.20s LIVING STILLNESS HOLD): Captions clear. Graceful wide crane-up framing Gary, Milo, Chloe & Briggs together!
       bokehAmt = 0.85;
       busStop.benchScarf.visible = true;
       busStop.benchScarf.position.set(0.35, 1.30, -1.62);
@@ -908,32 +908,32 @@ async function init() {
 
       gary.root.visible = true;
       gary.pose(t, {
-        x: -1.45, y: 0.28, z: -1.10, yaw: deg(48),
+        x: -1.35, y: 0.28, z: -1.10, yaw: deg(48),
         lean: deg(6), headX: deg(16), aLx: -0.22, aRx: -1.42, aRz: deg(-18), seed: 1,
       });
       gary.setFace('neutral');
 
       chloe.root.visible = true;
       chloe.pose(t, {
-        x: 2.15, y: 0.28, z: -0.75, yaw: deg(-46), headX: deg(20), aLx: -0.45, aRx: -1.26, seed: 3,
+        x: 1.95, y: 0.28, z: -0.85, yaw: deg(-46), headX: deg(20), aLx: -0.45, aRx: -1.26, seed: 3,
       });
       chloe.setFace('confused');
 
       briggs.root.visible = true;
       briggs.pose(t, {
-        x: 3.25, y: 0.28, z: -0.15, yaw: deg(-58), headX: deg(22), aRx: -1.26, seed: 2,
+        x: 2.95, y: 0.28, z: -0.25, yaw: deg(-58), headX: deg(22), aRx: -1.26, seed: 2,
       });
       briggs.setFace('shock');
 
       camPos = evalVec3([
-        [T.p3s, 0.15, 2.65, 6.2],
-        [T.p3e, -0.35, 4.95, 9.6],
+        [T.p3s, 0.35, 2.75, 7.6],
+        [T.p3e, -0.15, 4.95, 10.6],
       ], t);
       camLook = evalVec3([
-        [T.p3s, 0.35, 1.80, -1.3],
-        [T.p3e, 0.30, 2.05, -1.3],
+        [T.p3s, 0.45, 1.85, -1.2],
+        [T.p3e, 0.40, 2.05, -1.2],
       ], t);
-      camFov = lerp(41, 44, ease('easeInOutSine', p));
+      camFov = lerp(43, 45, ease('easeInOutSine', p));
     }
 
     // Apply gentle organic handheld cinema breathing sway (reduced on tight close-ups)
