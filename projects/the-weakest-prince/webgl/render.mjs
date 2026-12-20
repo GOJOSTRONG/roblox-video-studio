@@ -180,7 +180,7 @@ async function main() {
       ['2. Briggs Crown Betrayal', byId.p02.start + 2.5],
       ['3. Exile With Shadow Cat', byId.p03.start + 2.2],
       ['4. Baker Tom 1-Coin Trowel', byId.p04.start + 2.6],
-      ['5. Dodge & Boulder Split', byId.p05.start + 3.0],
+      ['5. Dodge & Boulder Split', byId.p05.start + 4.4],
       ['6. 0.50s Silence Gates Open', byId.drop.start + 0.28],
       ['7. Giant Guardian Dodge & Tap', byId.p07.start + 2.2],
       ['8. Crown Flick Off Briggs', byId.p08.start + 2.8],

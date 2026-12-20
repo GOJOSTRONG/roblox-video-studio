@@ -232,8 +232,8 @@ async function init() {
   const heavyScytheGround = buildGoldenScythe3D(0.95);
   scene.add(heavyScytheGround);
   const discardedScythe = buildGoldenScythe3D(0.82);
-  discardedScythe.position.set(86.6, 0.28, -2.5);
-  discardedScythe.rotation.set(deg(84), deg(25), deg(18));
+  discardedScythe.position.set(90.0, 0.30, -2.5);
+  discardedScythe.rotation.set(deg(84), deg(18), deg(12));
   scene.add(discardedScythe);
 
   const impactRing = buildImpactRing3D('#5cf2ff');
@@ -308,18 +308,24 @@ async function init() {
   }
 
   // Glowing Cyan Weak-Spot Armor Latch on Giant Guardian's chest!
-  const weakSpotLatch = new THREE.Mesh(
-    new THREE.RingGeometry(0.24, 0.42, 20),
-    new THREE.MeshBasicMaterial({ color: '#5cf2ff', side: THREE.DoubleSide })
+  const weakSpotLatch = new THREE.Group();
+  const latchRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.28, 0.50, 24),
+    new THREE.MeshBasicMaterial({ color: '#5ef5ff', side: THREE.DoubleSide })
   );
+  const latchCore = new THREE.Mesh(
+    new THREE.CircleGeometry(0.16, 18),
+    new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide })
+  );
+  weakSpotLatch.add(latchRing, latchCore);
   if (guardian.torso) {
-    weakSpotLatch.position.set(0, 0.45, 0.78);
+    weakSpotLatch.position.set(0, 0.55, 0.88);
     guardian.torso.add(weakSpotLatch);
   }
 
   // Shadow Cat (Cosmic Cat re-styled obsidian-violet shadow glow + Sterling's crimson red scarf collar!)
   const shadowCat = SkeletonUtils.clone(catGLB.scene);
-  shadowCat.scale.setScalar(0.62);
+  shadowCat.scale.setScalar(0.72);
   shadowCat.traverse((o) => {
     if (o.isMesh) {
       o.castShadow = true;
@@ -403,12 +409,12 @@ async function init() {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.lineJoin = 'round';
-        const baseFs = 66;
+        const baseFs = 82;
         ctx.font = `900 ${baseFs}px "Lilita One", "Arial Black", sans-serif`;
-        const gap = 18;
+        const gap = 20;
         const widths = activeChunk.map((w) => ctx.measureText(w.text).width);
         const totalW = widths.reduce((a, b) => a + b, 0) + gap * (activeChunk.length - 1);
-        const sc = totalW > W - 160 ? (W - 160) / totalW : 1.0;
+        const sc = totalW > W - 140 ? (W - 140) / totalW : 1.0;
 
         let cx0 = W / 2 - (totalW * sc) / 2;
         const baseY = 1485;
@@ -466,6 +472,8 @@ async function init() {
     weakSpotLatch.visible = false;
     impactRing.visible = false;
     impactRing2.visible = false;
+    discardedScythe.visible = (id === 'p04');
+    orchard.logPivot.visible = (id === 'p05' && p < 0.52);
 
     orchard.updateBamboo(t);
     orchard.setBoulderSplit(0);
@@ -521,86 +529,91 @@ async function init() {
       const strain = Math.sin(t * 16) * 0.08 * (p < 0.65 ? 1 : 0);
       const dropP = ease('easeInCubic', clamp((p - 0.62) / 0.25));
       gary.pose(t, {
-        x: -0.6, y: 0, z: -0.6, yaw: deg(24),
+        x: -0.85, y: 0, z: -0.5, yaw: deg(26),
         lean: deg(lerp(18, 28, p < 0.62 ? p : 1 - dropP * 0.4)),
         aLx: -1.15 + strain, aRx: -1.15 - strain, headX: deg(12), seed: 1,
       });
       gary.setFace('shock');
 
       heavyScytheGround.visible = true;
-      heavyScytheGround.position.set(0.3, lerp(0.45, 0.22, dropP), -0.4);
-      heavyScytheGround.rotation.set(deg(lerp(56, 86, dropP)), deg(-12), deg(lerp(-14, 10, dropP)));
+      heavyScytheGround.position.set(0.25, lerp(0.42, 0.22, dropP), -0.45);
+      heavyScytheGround.rotation.set(deg(lerp(36, 78, dropP)), deg(-18), deg(lerp(-24, 6, dropP)));
 
       crown.visible = true;
-      crown.position.set(-2.2, 1.68, -2.5);
+      crown.position.set(-1.65, 1.68, -2.5);
 
-      shadowCat.position.set(-1.9, 0.08 + Math.sin(t * 4) * 0.06, 0.2);
-      shadowCat.rotation.set(0, deg(38), 0);
+      shadowCat.position.set(-1.55, 0.08 + Math.sin(t * 4) * 0.06, 0.55);
+      shadowCat.rotation.set(0, deg(32), 0);
 
       camPos = evalVec3([
-        [T.p01s, 1.8, 3.1, 6.8],
-        [T.p01e, -0.4, 2.6, 5.4],
+        [T.p01s, 0.9, 3.2, 9.2],
+        [T.p01e, -0.2, 2.8, 8.0],
       ], t);
-      camLook = [0.1, 1.65, -1.0];
-      camFov = 42;
+      camLook = [0.15, 1.75, -1.0];
+      camFov = 45;
 
     } else if (id === 'p02') {
-      // ACT 1 BETRAYAL: Briggs snatches Sterling's Crown onto his head; Chloe laughs with scanner; Giant Guardian looms!
-      gary.pose(t, { x: -2.1, y: 0, z: 0.4, yaw: deg(42), lean: deg(10), headX: deg(12), seed: 1 });
+      // ACT 1 BETRAYAL: Briggs snatches Sterling's Crown cleanly onto his head; Chloe laughs; Giant Guardian looms!
+      gary.pose(t, { x: -2.2, y: 0, z: 1.2, yaw: deg(42), lean: deg(10), headX: deg(12), seed: 1 });
       gary.setFace('shock');
 
       briggs.root.visible = true;
       briggs.pose(t, {
-        x: 0.1, y: 0.45, z: -4.2, yaw: deg(-8),
-        aRx: lerp(-1.55, -0.55, ease('easeOutCubic', clamp(p * 1.4))), aLx: -0.35, seed: 2,
+        x: 0.0, y: 0.45, z: -4.2, yaw: 0,
+        aRx: lerp(-1.55, -0.45, ease('easeOutCubic', clamp(p * 2.4))), aLx: -0.35, seed: 2,
       });
       briggs.setFace('laugh');
 
       crown.visible = true;
-      const grab = ease('easeInOutCubic', clamp(p * 1.5));
-      crown.position.set(lerp(-2.2, 0.1, grab), lerp(1.68, 3.42, grab) + Math.sin(grab * Math.PI) * 0.9, lerp(-2.5, -4.2, grab));
+      const grab = ease('easeOutCubic', clamp(p * 3.0));
+      crown.position.set(
+        lerp(-1.65, 0.0, grab),
+        lerp(1.68, 3.45, grab) + Math.sin(grab * Math.PI) * 0.85,
+        lerp(-2.5, -4.2, grab)
+      );
+      crown.rotation.set(0, lerp(deg(35), 0, grab), 0);
 
       chloe.root.visible = true;
-      chloe.pose(t, { x: 2.0, y: 0, z: -1.4, yaw: deg(-32), aRx: -1.15, aLx: -0.4, seed: 3 });
+      chloe.pose(t, { x: 1.62, y: 0, z: -2.9, yaw: deg(-26), aRx: -1.15, aLx: -0.4, seed: 3 });
       chloe.setFace('laugh');
 
       guardian.root.visible = true;
-      guardian.pose(t, { x: -2.5, y: 0.45, z: -4.8, yaw: deg(18), aRx: -0.45, seed: 5 });
+      guardian.pose(t, { x: -1.78, y: 0.45, z: -4.5, yaw: deg(16), aRx: -0.55, seed: 5 });
       guardian.setFace('smug');
 
-      shadowCat.position.set(-2.9, 0.08 + Math.sin(t * 4) * 0.06, 0.9);
+      shadowCat.position.set(-2.9, 0.08 + Math.sin(t * 4) * 0.06, 1.5);
       shadowCat.rotation.set(0, deg(45), 0);
 
       camPos = evalVec3([
-        [T.p02s, -0.4, 2.8, 5.6],
-        [T.p02e, 0.4, 3.0, 4.6],
+        [T.p02s, -0.1, 3.1, 7.6],
+        [T.p02e, 0.15, 2.9, 6.4],
       ], t);
-      camLook = [0.0, 2.2, -3.2];
-      camFov = 44;
+      camLook = [0.0, 2.25, -4.0];
+      camFov = 46;
 
     } else if (id === 'p03') {
-      // ACT 2 EXILE: Gary walks into the Misty Bamboo Orchard with his one loyal Shadow Cat trotting beside him!
-      const walkX = lerp(85.2, 88.8, ease('easeInOutSine', p));
+      // ACT 2 EXILE: Gary walks into the Misty Bamboo Orchard with his one loyal Shadow Cat trotting right beside him!
+      const walkX = lerp(85.8, 88.8, ease('easeInOutSine', p));
       const sw = Math.sin(t * 6.5) * 0.45;
       gary.pose(t, {
-        x: walkX, y: 0.16, z: 0.6, yaw: deg(76),
-        lean: deg(8), headX: deg(12), aLx: -sw * 0.6, aRx: sw * 0.6, lLx: sw, lRx: -sw, seed: 1,
+        x: walkX, y: 0.16, z: 0.4, yaw: deg(56),
+        lean: deg(8), headX: deg(10), aLx: -sw * 0.6, aRx: sw * 0.6, lLx: sw, lRx: -sw, seed: 1,
       });
       gary.setFace(gBlink ? 'blink' : 'neutral');
 
-      shadowCat.position.set(walkX - 1.15, 0.22 + Math.abs(Math.sin(t * 8)) * 0.18, 1.35);
-      shadowCat.rotation.set(0, deg(76), 0);
+      shadowCat.position.set(walkX + 0.92, 0.24 + Math.abs(Math.sin(t * 8)) * 0.18, 1.25);
+      shadowCat.rotation.set(0, deg(32), 0);
 
       tom.root.visible = true;
-      tom.pose(t, { x: 92.2, y: 0.16, z: -0.6, yaw: deg(-65), aLx: -0.35, aRx: -0.35, seed: 4 });
+      tom.pose(t, { x: 93.2, y: 0.16, z: -1.2, yaw: deg(-65), aLx: -0.35, aRx: -0.35, seed: 4 });
       tom.setFace('grin');
 
       camPos = evalVec3([
-        [T.p03s, 86.2, 2.5, 6.2],
-        [T.p03e, 89.2, 2.4, 5.8],
+        [T.p03s, 86.2, 2.55, 8.6],
+        [T.p03e, 89.2, 2.45, 8.0],
       ], t);
-      camLook = [walkX + 0.5, 1.65, 0.4];
-      camFov = 42;
+      camLook = [walkX + 0.35, 1.50, 0.5];
+      camFov = 44;
 
     } else if (id === 'p04') {
       // ACT 2 MENTOR: Baker Tom tosses heavy mythic blades aside & hands Gary the Tiny 1-Coin Starter Trowel!
@@ -609,31 +622,31 @@ async function init() {
       garyTrowel.root.visible = p >= 0.72;
 
       tom.pose(t, {
-        x: 91.2, y: 0.16, z: -0.4, yaw: deg(-68),
+        x: 91.15, y: 0.16, z: -0.2, yaw: deg(-62),
         aRx: lerp(-1.15, -1.35, ease('easeInOutSine', p)), aLx: -0.35, seed: 4,
       });
       tom.setFace('grin');
 
       gary.pose(t, {
-        x: 88.8, y: 0.16, z: 0.1, yaw: deg(68),
+        x: 88.85, y: 0.16, z: 0.0, yaw: deg(62),
         aRx: lerp(-0.35, -1.25, ease('easeOutCubic', clamp((p - 0.35) / 0.5))), seed: 1,
       });
       gary.setFace(p > 0.6 ? 'star' : 'neutral');
 
-      shadowCat.position.set(87.9, 0.22 + Math.sin(t * 5) * 0.08, 1.1);
-      shadowCat.rotation.set(0, deg(52), 0);
+      shadowCat.position.set(89.95, 0.24 + Math.sin(t * 5) * 0.08, 1.05);
+      shadowCat.rotation.set(0, deg(14), 0);
 
       camPos = evalVec3([
-        [T.p04s, 89.8, 2.35, 5.4],
-        [T.p04e, 90.0, 2.25, 4.4],
+        [T.p04s, 90.0, 2.45, 8.6],
+        [T.p04e, 90.0, 2.35, 7.6],
       ], t);
       camLook = [90.0, 1.75, -0.2];
-      camFov = 39;
+      camFov = 46;
 
     } else if (id === 'p05') {
       // ACT 2 TRAINING MONTAGE: Matrix-style lean dodge under swinging orchard log -> tap boulder weak spot -> CRACK!
       tom.root.visible = true;
-      tom.pose(t, { x: 87.2, y: 0.16, z: -2.4, yaw: deg(32), aLx: -0.45, aRx: -0.45, seed: 4 });
+      tom.pose(t, { x: 87.0, y: 0.16, z: -2.8, yaw: deg(32), aLx: -0.45, aRx: -0.45, seed: 4 });
       tom.setFace('grin');
       garyTrowel.root.visible = true;
 
@@ -647,60 +660,61 @@ async function init() {
           aLx: -0.8, aRx: -1.2, seed: 1,
         });
         gary.setFace('smirk');
-        camPos = evalVec3([[T.p05s, 88.4, 2.2, 3.8], [T.p05s + (T.p05e - T.p05s) * 0.52, 89.6, 2.1, 3.6]], t);
-        camLook = [89.0, 1.65, -1.4];
+        camPos = evalVec3([
+          [T.p05s, 88.6, 2.4, 7.6],
+          [T.p05s + (T.p05e - T.p05s) * 0.52, 89.2, 2.3, 7.2],
+        ], t);
+        camLook = [89.0, 1.70, -1.5];
       } else {
         const sp = (p - 0.52) / 0.48;
         const strike = ease('easeOutQuart', clamp(sp * 2.2));
-        const split = ease('easeOutCubic', clamp((sp - 0.35) / 0.55));
+        const split = ease('easeOutCubic', clamp((sp - 0.30) / 0.52));
         orchard.setBoulderSplit(split);
-        if (sp > 0.32 && sp < 0.52) flashAmt = (1 - (sp - 0.32) / 0.20) * 0.7;
+        if (sp > 0.28 && sp < 0.48) flashAmt = (1 - (sp - 0.28) / 0.20) * 0.72;
 
         gary.pose(t, {
-          x: lerp(89.6, 90.8, strike), y: 0.16, z: -1.1, yaw: deg(74),
-          lean: deg(14 * strike), aRx: -1.55, aLx: -0.4, seed: 1,
+          x: lerp(89.5, 90.85, strike), y: 0.16, z: -1.35, yaw: deg(76),
+          lean: deg(14 * strike), aRx: -1.58, aLx: -0.4, seed: 1,
         });
         gary.setFace('star');
 
         if (split > 0.02) {
           impactRing.visible = true;
-          impactRing.position.set(92.4, 1.25, -0.35);
-          impactRing.scale.setScalar(0.5 + split * 3.2);
-          impactRing.material.opacity = (1 - split) * 0.85;
+          impactRing.position.set(92.4, 1.25, -0.30);
+          impactRing.scale.setScalar(0.5 + split * 3.4);
+          impactRing.material.opacity = (1 - split) * 0.90;
         }
-        camPos = evalVec3([[T.p05s + (T.p05e - T.p05s) * 0.52, 90.2, 2.2, 3.9], [T.p05e, 91.6, 2.35, 4.4]], t);
-        camLook = [91.7, 1.5, -1.3];
+        camPos = evalVec3([
+          [T.p05s + (T.p05e - T.p05s) * 0.52, 90.8, 2.45, 8.2],
+          [T.p05e, 91.2, 2.50, 8.8],
+        ], t);
+        camLook = [91.1, 1.55, -1.5];
       }
-      shadowCat.position.set(88.2, 0.22 + Math.abs(Math.sin(t * 7)) * 0.15, 0.6);
-      shadowCat.rotation.set(0, deg(65), 0);
-      camFov = 40;
+      shadowCat.position.set(89.3, 0.24 + Math.abs(Math.sin(t * 7)) * 0.15, 0.75);
+      shadowCat.rotation.set(0, deg(45), 0);
+      camFov = 46;
 
     } else if (id === 'drop') {
-      // 0.50s HARD SILENCE DROP: Castle gates open — dramatic slow push on Gary's calm focused eyes & gleaming starter trowel!
+      // 0.50s HARD SILENCE DROP: Castle gates open — dramatic anime close-up on Gary's calm eyes & gleaming starter trowel!
       garyTrowel.root.visible = true;
-      gary.pose(t, {
-        x: 0.0, y: 0, z: 6.2, yaw: deg(180),
-        headY: deg(180), aRx: -1.32, aLx: -0.25, seed: 1,
-      });
-      // Face camera directly at the entrance arch!
-      gary.pose(t, { x: 0.0, y: 0, z: 6.2, yaw: 0, aRx: -1.35, aLx: -0.25, seed: 1 });
+      gary.pose(t, { x: 0.0, y: 0, z: 6.2, yaw: 0, aRx: -1.52, aLx: -0.25, seed: 1 });
       gary.setFace('smirk');
-      garyTrowel.glint.scale.setScalar(1.3 + p * 0.9);
+      garyTrowel.glint.scale.setScalar(1.4 + p * 0.9);
 
-      shadowCat.position.set(-1.35, 0.08 + Math.sin(t * 4) * 0.05, 6.4);
+      shadowCat.position.set(-1.05, 0.08 + Math.sin(t * 4) * 0.05, 6.45);
       shadowCat.rotation.set(0, deg(14), 0);
 
       camPos = evalVec3([
-        [T.drops, 0.2, 2.25, 10.2],
-        [T.drope, 0.1, 2.15, 9.4],
+        [T.drops, 0.15, 2.25, 11.2],
+        [T.drope, 0.05, 2.18, 10.3],
       ], t);
-      camLook = [0.0, 2.05, 6.2];
-      camFov = 34;
+      camLook = [0.0, 2.02, 6.2];
+      camFov = 36;
 
     } else if (id === 'p06') {
       // ACT 3 COMEBACK PT 1: Briggs smirks on throne & sends Towering Giant Guardian charging with colossal Golden Scythe!
       garyTrowel.root.visible = true;
-      gary.pose(t, { x: 0.0, y: 0, z: 2.8, yaw: deg(180), aRx: -1.15, seed: 1 });
+      gary.pose(t, { x: 0.8, y: 0, z: 2.6, yaw: deg(-145), aRx: -1.15, seed: 1 });
       gary.setFace('smirk');
 
       briggs.root.visible = true;
@@ -713,75 +727,75 @@ async function init() {
       weakSpotLatch.visible = true;
       const charge = ease('easeInCubic', p);
       guardian.pose(t, {
-        x: 0.15, y: 0, z: lerp(-3.2, 0.2, charge), yaw: 0,
+        x: -0.55, y: 0, z: lerp(-3.4, -0.5, charge), yaw: deg(18),
         lean: deg(12 * charge), aRx: lerp(-2.35, -1.85, charge), aLx: -0.6, seed: 5,
       });
       guardian.setFace('smug');
 
-      shadowCat.position.set(-2.2, 0.1, 3.2);
-      shadowCat.rotation.set(0, deg(150), 0);
+      shadowCat.position.set(1.9, 0.1, 3.0);
+      shadowCat.rotation.set(0, deg(-140), 0);
 
       camPos = evalVec3([
-        [T.p06s, 2.8, 3.1, 6.4],
-        [T.p06e, 3.6, 2.8, 4.6],
+        [T.p06s, 2.6, 3.2, 8.8],
+        [T.p06e, 2.2, 2.9, 7.6],
       ], t);
-      camLook = [0.0, 2.2, -0.5];
-      camFov = 44;
+      camLook = [0.0, 2.2, -0.8];
+      camFov = 46;
 
     } else if (id === 'p07') {
-      // ACT 3 COMEBACK PT 2: 30 FPS Untouchable Dodge Past Giant Scythe -> Tap Glowing Armor Latch -> Giant Drops!
+      // ACT 3 COMEBACK PT 2: Front-3/4 Action Shot! Gary slips past colossal Golden Scythe & taps glowing cyan armor latch!
       speedLines = p < 0.72 ? Math.sin(p * Math.PI) : 0;
       garyTrowel.root.visible = true;
       guardian.root.visible = true;
-      weakSpotLatch.visible = p < 0.62;
+      weakSpotLatch.visible = p < 0.66;
 
-      const swing1 = ease('easeOutCubic', clamp(p / 0.38));
+      const swing1 = ease('easeOutCubic', clamp(p / 0.40));
       const tapP = ease('easeInOutCubic', clamp((p - 0.36) / 0.28));
-      const dropP = ease('easeOutQuart', clamp((p - 0.62) / 0.38));
+      const dropP = ease('easeOutQuart', clamp((p - 0.64) / 0.36));
 
-      // Gary smoothly side-slips right by a millimeter, then darts forward to tap the chest weak-spot latch!
-      const gx = p < 0.38 ? lerp(0.0, 1.85, swing1) : lerp(1.85, 0.55, tapP);
-      const gz = p < 0.38 ? lerp(2.8, 1.5, swing1) : lerp(1.5, 0.85, tapP);
+      // Gary slips smoothly right-to-center in clean 3/4 view (NO back-of-head blocking!) then lunges into the chest latch!
+      const gx = p < 0.40 ? lerp(1.55, 1.30, swing1) : lerp(1.30, 0.55, tapP);
+      const gz = p < 0.40 ? lerp(0.9, 0.55, swing1) : lerp(0.55, 0.25, tapP);
       gary.pose(t, {
         x: gx, y: Math.sin(tapP * Math.PI) * 0.55, z: gz,
-        yaw: deg(-145), lean: deg(p < 0.38 ? -24 : 22), roll: deg(p < 0.38 ? -16 : 0),
-        aRx: -1.65, aLx: -0.7, seed: 1,
+        yaw: deg(-76), lean: deg(p < 0.40 ? -24 : 20), roll: deg(p < 0.40 ? -12 : 0),
+        aRx: -1.65, aLx: -0.65, seed: 1,
       });
       gary.setFace('star');
 
-      // Giant swings massively down & misses, then collapses to one knee on weak-spot tap!
+      // Towering Giant Guardian swings massive Golden Scythe down & misses, then collapses to one knee!
       guardian.pose(t, {
-        x: -0.25, y: 0, z: -0.4, yaw: deg(12),
+        x: -0.95, y: 0, z: -0.65, yaw: deg(28),
         kneel: dropP * 1.15,
-        lean: deg(lerp(18, 28, dropP)),
-        aRx: lerp(-2.2, 0.35, swing1),
+        lean: deg(lerp(16, 26, dropP)),
+        aRx: lerp(-2.25, 0.25, swing1),
         aLx: lerp(-0.5, -1.2, dropP),
-        headX: deg(dropP * 24), seed: 5,
+        headX: deg(dropP * 22), seed: 5,
       });
-      guardian.setFace(p >= 0.60 ? 'shock' : 'smug');
+      guardian.setFace(p >= 0.62 ? 'shock' : 'smug');
 
-      if (p >= 0.58 && p < 0.80) flashAmt = (1 - (p - 0.58) / 0.22) * 0.78;
+      if (p >= 0.60 && p < 0.82) flashAmt = (1 - (p - 0.60) / 0.22) * 0.78;
       if (dropP > 0.02) {
         impactRing.visible = true;
-        impactRing.position.set(-0.1, 2.0, 0.4);
+        impactRing.position.set(-0.55, 2.2, 0.35);
         impactRing.scale.setScalar(0.6 + dropP * 4.5);
-        impactRing.material.opacity = (1 - dropP) * 0.9;
+        impactRing.material.opacity = (1 - dropP) * 0.92;
         impactRing2.visible = true;
-        impactRing2.position.set(-0.1, 2.0, 0.45);
+        impactRing2.position.set(-0.55, 2.2, 0.40);
         impactRing2.scale.setScalar(0.4 + dropP * 3.4);
-        impactRing2.material.opacity = (1 - dropP) * 0.75;
+        impactRing2.material.opacity = (1 - dropP) * 0.78;
       }
 
-      shadowCat.position.set(-2.4, 0.15 + Math.abs(Math.sin(t * 9)) * 0.25, 2.2);
-      shadowCat.rotation.set(0, deg(120), 0);
+      shadowCat.position.set(1.75, 0.15 + Math.abs(Math.sin(t * 9)) * 0.22, 1.55);
+      shadowCat.rotation.set(0, deg(-48), 0);
 
       camPos = evalVec3([
-        [T.p07s, 4.2, 2.6, 4.6],
-        [T.p07s + (T.p07e - T.p07s) * 0.55, 2.4, 2.4, 5.2],
-        [T.p07e, -2.2, 2.8, 5.8],
+        [T.p07s, 1.1, 2.6, 8.8],
+        [T.p07s + (T.p07e - T.p07s) * 0.55, 0.4, 2.45, 7.8],
+        [T.p07e, -0.5, 2.65, 8.4],
       ], t, true);
-      camLook = [0.2, 1.9, 0.2];
-      camFov = 44;
+      camLook = [0.05, 2.10, -0.25];
+      camFov = 46;
 
     } else if (id === 'p08') {
       // ACT 3 COMEBACK PT 3: Panicked Briggs whiffs twice -> Gary ducks smoothly & flicks Royal Crown off Briggs's head onto his own!
@@ -795,7 +809,7 @@ async function init() {
       const flickP = ease('easeOutCubic', clamp((p - 0.52) / 0.44));
 
       briggs.pose(t, {
-        x: 1.15, y: 0, z: -2.4, yaw: deg(-78),
+        x: 1.12, y: 0, z: -2.4, yaw: deg(-76),
         lean: deg(whiff * 14), aRx: -1.4 + whiff * 1.1, aLx: -0.5,
         headX: deg(flickP * -16), seed: 2,
       });
@@ -803,29 +817,29 @@ async function init() {
 
       const duck = p < 0.52 ? Math.abs(whiff) * 0.65 : 0;
       gary.pose(t, {
-        x: -1.05, y: 0, z: -2.2, yaw: deg(82),
+        x: -1.08, y: 0, z: -2.2, yaw: deg(78),
         kneel: duck, lean: deg(p < 0.52 ? 16 * duck : -10 * flickP),
-        aRx: lerp(-0.9, -2.1, flickP), aLx: -0.4, seed: 1,
+        aRx: lerp(-0.9, -2.05, flickP), aLx: -0.4, seed: 1,
       });
       gary.setFace('star');
 
-      // Parabolic crown flight from Briggs (1.15, 2.98, -2.4) right onto Gary's head (-1.05, 2.98, -2.2)!
+      // Parabolic crown flight from Briggs (1.12, 2.98, -2.4) right onto Gary's head (-1.08, 2.98, -2.2)!
       crown.position.set(
-        lerp(1.15, -1.05, flickP),
-        2.98 + Math.sin(flickP * Math.PI) * 1.95,
+        lerp(1.12, -1.08, flickP),
+        2.98 + Math.sin(flickP * Math.PI) * 1.85,
         lerp(-2.4, -2.2, flickP)
       );
       crown.rotation.set(0, flickP * Math.PI * 4, Math.sin(flickP * Math.PI) * 0.35);
 
-      shadowCat.position.set(-2.5, 0.1 + Math.abs(Math.sin(t * 8)) * 0.2, -1.2);
-      shadowCat.rotation.set(0, deg(65), 0);
+      shadowCat.position.set(-1.65, 0.1 + Math.abs(Math.sin(t * 8)) * 0.18, -0.75);
+      shadowCat.rotation.set(0, deg(45), 0);
 
       camPos = evalVec3([
-        [T.p08s, 0.0, 2.5, 3.6],
-        [T.p08e, -0.3, 2.7, 3.0],
+        [T.p08s, 0.0, 2.65, 6.4],
+        [T.p08e, -0.1, 2.75, 5.8],
       ], t);
-      camLook = [0.0, 2.15, -2.3];
-      camFov = 42;
+      camLook = [0.02, 2.15, -2.3];
+      camFov = 46;
 
     } else {
       // p09 & end_hold: HEROIC VICTORY — Zero Hits Taken! Crowned Gary + Shadow Cat + stunned Chloe & humbled Briggs!
@@ -837,25 +851,25 @@ async function init() {
       crown.position.set(0.0, 3.88, -5.2);
       crown.rotation.set(0, Math.sin(t * 1.5) * 0.08, 0);
 
-      shadowCat.position.set(-1.35, 1.02 + Math.abs(Math.sin(t * 5)) * 0.16, -4.7);
-      shadowCat.rotation.set(0, deg(18), 0);
+      shadowCat.position.set(-0.96, 1.02 + Math.abs(Math.sin(t * 5)) * 0.16, -4.65);
+      shadowCat.rotation.set(0, deg(16), 0);
 
       briggs.root.visible = true;
-      briggs.pose(t, { x: 2.35, y: 0.0, z: -2.4, yaw: deg(-145), kneel: 0.65, headX: deg(18), seed: 2 });
+      briggs.pose(t, { x: 2.05, y: 0.0, z: -2.4, yaw: deg(-145), kneel: 0.65, headX: deg(18), seed: 2 });
       briggs.setFace('dizzy');
 
       chloe.root.visible = true;
-      chloe.pose(t, { x: -2.45, y: 0.0, z: -2.2, yaw: deg(140), aRx: -1.35, aLx: -0.9, seed: 3 });
+      chloe.pose(t, { x: -2.15, y: 0.0, z: -2.2, yaw: deg(140), aRx: -1.35, aLx: -0.9, seed: 3 });
       chloe.setFace('shock');
 
       if (id === 'p09') {
-        camPos = evalVec3([[T.p09s, 0.3, 2.8, 1.8], [T.p09e, 0.0, 2.6, 0.4]], t);
+        camPos = evalVec3([[T.p09s, 0.2, 2.8, 2.2], [T.p09e, 0.0, 2.65, 1.2]], t);
         camLook = [0.0, 2.55, -5.0];
-        camFov = 42;
+        camFov = 44;
       } else {
-        camPos = evalVec3([[T.end_holds, 0.0, 2.6, 0.4], [T.end_holde, 0.0, 3.6, 2.2]], t);
-        camLook = [0.0, 2.75, -5.0];
-        camFov = lerp(42, 45, ease('easeInOutSine', p));
+        camPos = evalVec3([[T.end_holds, 0.0, 2.65, 1.2], [T.end_holde, 0.0, 3.55, 3.0]], t);
+        camLook = [0.0, 2.72, -5.0];
+        camFov = lerp(44, 46, ease('easeInOutSine', p));
       }
     }
 

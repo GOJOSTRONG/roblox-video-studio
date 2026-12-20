@@ -176,24 +176,24 @@ export function buildRoyalPlazaSet(loadPBR) {
   arch.position.set(0, 7.6, 0); gateGrp.add(arch);
   grp.add(gateGrp);
 
-  // Velvet Crown Pedestal (center-left at x=-1.4, z=-2.8) + 100-TON SCYTHE Plaque!
-  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.80, 1.35, 16), stoneMat);
-  ped.position.set(-2.2, 0.675, -2.5); ped.castShadow = true; grp.add(ped);
-  const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.18, 0.95), velvetMat);
-  cushion.position.set(-2.2, 1.44, -2.5); grp.add(cushion);
+  // Velvet Crown Pedestal + 100-TON SCYTHE Plaque (framed cleanly in 9:16 portrait!)
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.72, 1.30, 16), stoneMat);
+  ped.position.set(-1.65, 0.65, -2.5); ped.castShadow = true; grp.add(ped);
+  const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.18, 0.88), velvetMat);
+  cushion.position.set(-1.65, 1.39, -2.5); grp.add(cushion);
 
   const plaque = new THREE.Mesh(
-    new THREE.BoxGeometry(2.6, 1.15, 0.14),
+    new THREE.BoxGeometry(2.35, 1.05, 0.14),
     new THREE.MeshStandardMaterial({
       map: makePlaqueTexture(['100-TON', 'GOLDEN SCYTHE'], '#3a1a2e', '#f8c42c', ['#ffe654', '#ffffff']),
       roughness: 0.45,
     })
   );
-  plaque.position.set(2.8, 0.85, -2.2);
-  plaque.rotation.y = deg(-18);
+  plaque.position.set(1.25, 0.90, -2.55);
+  plaque.rotation.y = deg(-10);
   grp.add(plaque);
 
-  return { group: grp, pedestalPos: [-2.2, 1.72, -2.5] };
+  return { group: grp, pedestalPos: [-1.65, 1.68, -2.5] };
 }
 
 /** SET 2: Misty Bamboo Orchard Training Grounds (x = 90) */
