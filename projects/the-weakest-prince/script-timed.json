@@ -1,88 +1,88 @@
 {
+  "project": "the-weakest-prince",
+  "title": "The Weakest Summoner In Purrfect Harvest",
   "voice": "en-US-AndrewMultilingualNeural",
-  "defaults": {
-    "rate": "+20%",
-    "pitch": "+40Hz"
-  },
   "segments": [
     {
       "id": "p01",
-      "text": "Everyone called Gary the weakest player in the server, until he learned one secret game technique.",
+      "tag": "hook",
+      "text": "After Mayor Sterling passed away, everyone called Gary the weakest summoner. He couldn't even lift the hundred-ton Titan Bell.",
       "rate": "+20%",
       "pitch": "+40Hz",
-      "pause": 0.16,
-      "tag": "betrayal"
+      "pause_after": 0.12
     },
     {
       "id": "p02",
-      "text": "After Mayor Sterling passed away, Briggs stole the crown while Chloe laughed: A rookie who can't lift a Golden Scythe gets banned!",
-      "rate": "+22%",
-      "pitch": "+42Hz",
-      "pause": 0.24,
-      "tag": "betrayal"
+      "tag": "betrayal",
+      "text": "Briggs marched up, snatched Sterling's crown onto his head, and exiled Gary while Chloe filmed and laughed.",
+      "rate": "+20%",
+      "pitch": "+38Hz",
+      "pause_after": 0.18
     },
     {
       "id": "p03",
-      "text": "Exiled at dusk, Gary left with only one loyal friend: a tiny shadow cat who refused to leave his side.",
+      "tag": "exile",
+      "text": "Banished to the Bamboo Orchard with just his one-coin Shadow Cat, Gary felt completely defeated.",
       "rate": "+16%",
-      "pitch": "+36Hz",
-      "pause": 0.22,
-      "tag": "training"
+      "pitch": "+34Hz",
+      "pause_after": 0.14
     },
     {
       "id": "p04",
-      "text": "Out in the bamboo orchard, Baker Tom tossed heavy mythic gear aside and handed Gary a tiny 1-coin starter trowel.",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "pause": 0.20,
-      "tag": "training"
+      "tag": "mentor",
+      "text": "Until Baker Tom tossed a mythic bell aside and said, dodge every blow, and command your cat at their weak spot.",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause_after": 0.14
     },
     {
       "id": "p05",
-      "text": "Heavy gear slows you down, Tom grinned: Never block a single swing, dodge everything, and tap the weak spot!",
+      "tag": "training",
+      "text": "Gary practiced ducking swinging logs, snapping his fingers, and launching Shadow Cat to shatter boulders in one leap.",
       "rate": "+20%",
       "pitch": "+42Hz",
-      "pause": 0.08,
-      "tag": "training"
+      "pause_after": 0.10
     },
     {
       "id": "drop",
+      "tag": "silence",
       "silence": 0.50
     },
     {
       "id": "p06",
-      "text": "Gary walked straight back into the plaza. Briggs smirked and sent his giant armored guardian swinging a massive Golden Scythe!",
+      "tag": "comeback",
+      "text": "One week later, Gary returned to Royal Plaza, and Briggs sent his Giant Guardian charging.",
       "rate": "+20%",
       "pitch": "+40Hz",
-      "pause": 0.14,
-      "tag": "comeback"
+      "pause_after": 0.10
     },
     {
       "id": "p07",
-      "text": "Whoosh! Gary slipped past every swing by a millimeter, tapped one loose armor latch, and dropped the giant in one hit!",
-      "rate": "+22%",
+      "tag": "comeback",
+      "text": "Gary sidestepped the crushing mace, snapped, and summoned his cats. Shadow Cat vaulted a pillar, slashed the armor latch, and dropped the giant flat!",
+      "rate": "+24%",
       "pitch": "+44Hz",
-      "pause": 0.16,
-      "tag": "comeback"
+      "pause_after": 0.12
     },
     {
       "id": "p08",
-      "text": "Briggs swung wildly and missed every strike, until Gary's tiny starter trowel flicked the stolen crown clean off his head!",
-      "rate": "+20%",
-      "pitch": "+42Hz",
-      "pause": 0.22,
-      "tag": "comeback"
+      "tag": "comeback",
+      "text": "Panicked Briggs swung wildly as the cats swarmed him. Then Shadow Cat leaped up and swatted the crown straight into Gary's hand!",
+      "rate": "+24%",
+      "pitch": "+44Hz",
+      "pause_after": 0.14
     },
     {
       "id": "p09",
-      "text": "Zero hits taken. Turns out, you can't beat the weakest player in the server if you can't even touch him.",
-      "rate": "+12%",
-      "pitch": "+34Hz",
-      "pause": 0.10,
-      "tag": "victory"
+      "tag": "victory",
+      "text": "Zero hits taken. Crowned beside his loyal cats, Gary proved the tiniest summon runs this server.",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause_after": 0.08
     },
     {
       "id": "end_hold",
+      "tag": "silence",
       "silence": 0.90
     }
   ]

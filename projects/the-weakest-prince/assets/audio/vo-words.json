@@ -1,1328 +1,1251 @@
 {
- "duration": 57.88,
+ "duration": 60.69,
  "segments": [
   {
    "id": "p01",
-   "tag": "betrayal",
-   "text": "Everyone called Gary the weakest player in the server, until he learned one secret game technique.",
+   "tag": "hook",
+   "text": "After Mayor Sterling passed away, everyone called Gary the weakest summoner. He couldn't even lift the hundred-ton Titan Bell.",
    "start": 0.0,
-   "end": 5.046
+   "end": 6.817
   },
   {
    "id": "p02",
    "tag": "betrayal",
-   "text": "After Mayor Sterling passed away, Briggs stole the crown while Chloe laughed: A rookie who can't lift a Golden Scythe gets banned!",
-   "start": 5.206,
-   "end": 11.443
+   "text": "Briggs marched up, snatched Sterling's crown onto his head, and exiled Gary while Chloe filmed and laughed.",
+   "start": 7.217,
+   "end": 12.867
   },
   {
    "id": "p03",
-   "tag": "training",
-   "text": "Exiled at dusk, Gary left with only one loyal friend: a tiny shadow cat who refused to leave his side.",
-   "start": 11.683,
-   "end": 17.76
+   "tag": "exile",
+   "text": "Banished to the Bamboo Orchard with just his one-coin Shadow Cat, Gary felt completely defeated.",
+   "start": 13.268,
+   "end": 18.106
   },
   {
    "id": "p04",
-   "tag": "training",
-   "text": "Out in the bamboo orchard, Baker Tom tossed heavy mythic gear aside and handed Gary a tiny 1-coin starter trowel.",
-   "start": 17.98,
-   "end": 24.434
+   "tag": "mentor",
+   "text": "Until Baker Tom tossed a mythic bell aside and said, dodge every blow, and command your cat at their weak spot.",
+   "start": 18.506,
+   "end": 24.708
   },
   {
    "id": "p05",
    "tag": "training",
-   "text": "Heavy gear slows you down, Tom grinned: Never block a single swing, dodge everything, and tap the weak spot!",
-   "start": 24.634,
-   "end": 30.617
+   "text": "Gary practiced ducking swinging logs, snapping his fingers, and launching Shadow Cat to shatter boulders in one leap.",
+   "start": 25.108,
+   "end": 31.842
   },
   {
    "id": "drop",
    "tag": "silence",
    "text": "",
-   "start": 30.697312499999995,
-   "end": 31.197312499999995
+   "start": 32.242041666666665,
+   "end": 32.742041666666665
   },
   {
    "id": "p06",
    "tag": "comeback",
-   "text": "Gary walked straight back into the plaza. Briggs smirked and sent his giant armored guardian swinging a massive Golden Scythe!",
-   "start": 31.197,
-   "end": 37.9
+   "text": "One week later, Gary returned to Royal Plaza, and Briggs sent his Giant Guardian charging.",
+   "start": 32.742,
+   "end": 37.288
   },
   {
    "id": "p07",
    "tag": "comeback",
-   "text": "Whoosh! Gary slipped past every swing by a millimeter, tapped one loose armor latch, and dropped the giant in one hit!",
-   "start": 38.04,
-   "end": 44.87
+   "text": "Gary sidestepped the crushing mace, snapped, and summoned his cats. Shadow Cat vaulted a pillar, slashed the armor latch, and dropped the giant flat!",
+   "start": 37.688,
+   "end": 45.994
   },
   {
    "id": "p08",
    "tag": "comeback",
-   "text": "Briggs swung wildly and missed every strike, until Gary's tiny starter trowel flicked the stolen crown clean off his head!",
-   "start": 45.03,
-   "end": 51.431
+   "text": "Panicked Briggs swung wildly as the cats swarmed him. Then Shadow Cat leaped up and swatted the crown straight into Gary's hand!",
+   "start": 46.394,
+   "end": 53.257
   },
   {
    "id": "p09",
    "tag": "victory",
-   "text": "Zero hits taken. Turns out, you can't beat the weakest player in the server if you can't even touch him.",
-   "start": 51.651,
-   "end": 56.88
+   "text": "Zero hits taken. Crowned beside his loyal cats, Gary proved the tiniest summon runs this server.",
+   "start": 53.657,
+   "end": 59.39
   },
   {
    "id": "end_hold",
    "tag": "silence",
    "text": "",
-   "start": 56.980125,
-   "end": 57.880125
+   "start": 59.79004166666666,
+   "end": 60.69004166666666
   }
  ],
  "words": [
   {
-   "text": "Everyone",
-   "start": 0.05,
-   "end": 0.467,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "called",
-   "start": 0.467,
-   "end": 0.81,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "Gary",
-   "start": 0.967,
-   "end": 1.31,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "the",
-   "start": 1.321,
-   "end": 1.435,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "weakest",
-   "start": 1.435,
-   "end": 1.81,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "player",
-   "start": 1.81,
-   "end": 2.092,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "in",
-   "start": 2.092,
-   "end": 2.154,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "the",
-   "start": 2.154,
-   "end": 2.206,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "server",
-   "start": 2.206,
-   "end": 2.623,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "until",
-   "start": 3.008,
-   "end": 3.154,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "he",
-   "start": 3.154,
-   "end": 3.217,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "learned",
-   "start": 3.217,
-   "end": 3.55,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "one",
-   "start": 3.55,
-   "end": 3.883,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "secret",
-   "start": 3.894,
-   "end": 4.258,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "game",
-   "start": 4.258,
-   "end": 4.456,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
-   "text": "technique",
-   "start": 4.456,
-   "end": 4.956,
-   "seg": "p01",
-   "tag": "betrayal"
-  },
-  {
    "text": "After",
-   "start": 5.256,
-   "end": 5.482,
-   "seg": "p02",
-   "tag": "betrayal"
+   "start": 0.05,
+   "end": 0.269,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
    "text": "Mayor",
-   "start": 5.492,
-   "end": 5.769,
-   "seg": "p02",
-   "tag": "betrayal"
+   "start": 0.279,
+   "end": 0.592,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
    "text": "Sterling",
-   "start": 5.769,
-   "end": 6.127,
-   "seg": "p02",
-   "tag": "betrayal"
+   "start": 0.592,
+   "end": 1.029,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
    "text": "passed",
-   "start": 6.127,
-   "end": 6.424,
-   "seg": "p02",
-   "tag": "betrayal"
+   "start": 1.04,
+   "end": 1.373,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
    "text": "away",
-   "start": 6.424,
-   "end": 6.742,
-   "seg": "p02",
-   "tag": "betrayal"
+   "start": 1.373,
+   "end": 1.706,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
-   "text": "Briggs",
-   "start": 6.916,
-   "end": 7.172,
-   "seg": "p02",
-   "tag": "betrayal"
+   "text": "everyone",
+   "start": 2.092,
+   "end": 2.498,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
-   "text": "stole",
-   "start": 7.172,
-   "end": 7.387,
-   "seg": "p02",
-   "tag": "betrayal"
+   "text": "called",
+   "start": 2.508,
+   "end": 2.821,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "Gary",
+   "start": 2.935,
+   "end": 3.269,
+   "seg": "p01",
+   "tag": "hook"
   },
   {
    "text": "the",
-   "start": 7.387,
-   "end": 7.439,
+   "start": 3.279,
+   "end": 3.383,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "weakest",
+   "start": 3.383,
+   "end": 3.748,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "summoner",
+   "start": 3.748,
+   "end": 4.123,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "He",
+   "start": 4.467,
+   "end": 4.508,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "couldn't",
+   "start": 4.508,
+   "end": 4.685,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "even",
+   "start": 4.685,
+   "end": 4.883,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "lift",
+   "start": 4.894,
+   "end": 5.185,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "the",
+   "start": 5.446,
+   "end": 5.508,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "hundred-ton",
+   "start": 5.519,
+   "end": 6.081,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "Titan",
+   "start": 6.081,
+   "end": 6.383,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "Bell",
+   "start": 6.394,
+   "end": 6.727,
+   "seg": "p01",
+   "tag": "hook"
+  },
+  {
+   "text": "Briggs",
+   "start": 7.267,
+   "end": 7.496,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "marched",
+   "start": 7.496,
+   "end": 7.83,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "up",
+   "start": 7.83,
+   "end": 8.007,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "snatched",
+   "start": 8.236,
+   "end": 8.59,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "Sterling's",
+   "start": 8.59,
+   "end": 9.028,
    "seg": "p02",
    "tag": "betrayal"
   },
   {
    "text": "crown",
-   "start": 7.449,
-   "end": 7.797,
+   "start": 9.038,
+   "end": 9.444,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "onto",
+   "start": 9.455,
+   "end": 9.663,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "his",
+   "start": 9.663,
+   "end": 9.757,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "head",
+   "start": 9.767,
+   "end": 10.028,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "and",
+   "start": 10.382,
+   "end": 10.538,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "exiled",
+   "start": 10.548,
+   "end": 10.955,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "Gary",
+   "start": 10.955,
+   "end": 11.246,
    "seg": "p02",
    "tag": "betrayal"
   },
   {
    "text": "while",
-   "start": 7.808,
-   "end": 7.961,
+   "start": 11.246,
+   "end": 11.413,
    "seg": "p02",
    "tag": "betrayal"
   },
   {
    "text": "Chloe",
-   "start": 7.961,
-   "end": 8.238,
+   "start": 11.413,
+   "end": 11.757,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "filmed",
+   "start": 11.767,
+   "end": 12.236,
+   "seg": "p02",
+   "tag": "betrayal"
+  },
+  {
+   "text": "and",
+   "start": 12.246,
+   "end": 12.35,
    "seg": "p02",
    "tag": "betrayal"
   },
   {
    "text": "laughed",
-   "start": 8.238,
-   "end": 8.648,
+   "start": 12.35,
+   "end": 12.778,
    "seg": "p02",
    "tag": "betrayal"
   },
   {
-   "text": "A",
-   "start": 9.047,
-   "end": 9.088,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "rookie",
-   "start": 9.088,
-   "end": 9.365,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "who",
-   "start": 9.375,
-   "end": 9.498,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "can't",
-   "start": 9.508,
-   "end": 9.775,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "lift",
-   "start": 9.775,
-   "end": 9.99,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "a",
-   "start": 10.0,
-   "end": 10.041,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "Golden",
-   "start": 10.051,
-   "end": 10.4,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "Scythe",
-   "start": 10.4,
-   "end": 10.758,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "gets",
-   "start": 10.769,
-   "end": 10.963,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "banned",
-   "start": 10.963,
-   "end": 11.353,
-   "seg": "p02",
-   "tag": "betrayal"
-  },
-  {
-   "text": "Exiled",
-   "start": 11.733,
-   "end": 12.185,
+   "text": "Banished",
+   "start": 13.318,
+   "end": 13.544,
    "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "at",
-   "start": 12.196,
-   "end": 12.304,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "dusk",
-   "start": 12.304,
-   "end": 12.735,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "Gary",
-   "start": 12.972,
-   "end": 13.198,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "left",
-   "start": 13.198,
-   "end": 13.457,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "with",
-   "start": 13.457,
-   "end": 13.586,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "only",
-   "start": 13.683,
-   "end": 13.963,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "one",
-   "start": 13.963,
-   "end": 14.265,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "loyal",
-   "start": 14.265,
-   "end": 14.534,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "friend",
-   "start": 14.534,
-   "end": 14.922,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "a",
-   "start": 15.396,
-   "end": 15.439,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "tiny",
-   "start": 15.439,
-   "end": 15.795,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "shadow",
-   "start": 15.806,
-   "end": 16.183,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "cat",
-   "start": 16.183,
-   "end": 16.452,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "who",
-   "start": 16.463,
-   "end": 16.539,
-   "seg": "p03",
-   "tag": "training"
-  },
-  {
-   "text": "refused",
-   "start": 16.539,
-   "end": 16.959,
-   "seg": "p03",
-   "tag": "training"
+   "tag": "exile"
   },
   {
    "text": "to",
-   "start": 16.959,
-   "end": 17.024,
+   "start": 13.544,
+   "end": 13.587,
    "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "the",
+   "start": 13.587,
+   "end": 13.673,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "Bamboo",
+   "start": 13.673,
+   "end": 14.083,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "Orchard",
+   "start": 14.083,
+   "end": 14.427,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "with",
+   "start": 14.438,
+   "end": 14.546,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "just",
+   "start": 14.546,
+   "end": 14.805,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "his",
+   "start": 14.815,
+   "end": 14.923,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "one-coin",
+   "start": 14.934,
+   "end": 15.505,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "Shadow",
+   "start": 15.516,
+   "end": 15.893,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "Cat",
+   "start": 15.893,
+   "end": 16.205,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "Gary",
+   "start": 16.443,
+   "end": 16.701,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "felt",
+   "start": 16.712,
+   "end": 16.949,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "completely",
+   "start": 16.949,
+   "end": 17.52,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "defeated",
+   "start": 17.52,
+   "end": 18.016,
+   "seg": "p03",
+   "tag": "exile"
+  },
+  {
+   "text": "Until",
+   "start": 18.556,
+   "end": 18.775,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "Baker",
+   "start": 18.785,
+   "end": 19.15,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "Tom",
+   "start": 19.15,
+   "end": 19.504,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "tossed",
+   "start": 19.65,
+   "end": 19.952,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "a",
+   "start": 19.962,
+   "end": 19.983,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "mythic",
+   "start": 19.983,
+   "end": 20.347,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "bell",
+   "start": 20.347,
+   "end": 20.525,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "aside",
+   "start": 20.525,
+   "end": 20.952,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "and",
+   "start": 21.077,
+   "end": 21.181,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "said",
+   "start": 21.191,
+   "end": 21.545,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "dodge",
+   "start": 21.785,
+   "end": 22.118,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "every",
+   "start": 22.243,
+   "end": 22.472,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "blow",
+   "start": 22.472,
+   "end": 22.847,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "and",
+   "start": 23.16,
+   "end": 23.233,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "command",
+   "start": 23.243,
+   "end": 23.545,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "your",
+   "start": 23.545,
+   "end": 23.618,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "cat",
+   "start": 23.618,
+   "end": 23.868,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "at",
+   "start": 23.879,
+   "end": 23.931,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "their",
+   "start": 23.941,
+   "end": 24.066,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "weak",
+   "start": 24.066,
+   "end": 24.202,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "spot",
+   "start": 24.212,
+   "end": 24.618,
+   "seg": "p04",
+   "tag": "mentor"
+  },
+  {
+   "text": "Gary",
+   "start": 25.158,
+   "end": 25.408,
+   "seg": "p05",
    "tag": "training"
   },
   {
-   "text": "leave",
-   "start": 17.034,
-   "end": 17.207,
-   "seg": "p03",
+   "text": "practiced",
+   "start": 25.408,
+   "end": 26.054,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "ducking",
+   "start": 26.117,
+   "end": 26.45,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "swinging",
+   "start": 26.46,
+   "end": 26.95,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "logs",
+   "start": 26.95,
+   "end": 27.419,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "snapping",
+   "start": 27.575,
+   "end": 27.95,
+   "seg": "p05",
    "tag": "training"
   },
   {
    "text": "his",
-   "start": 17.207,
-   "end": 17.293,
-   "seg": "p03",
+   "start": 27.95,
+   "end": 28.044,
+   "seg": "p05",
    "tag": "training"
   },
   {
-   "text": "side",
-   "start": 17.293,
-   "end": 17.67,
-   "seg": "p03",
+   "text": "fingers",
+   "start": 28.044,
+   "end": 28.585,
+   "seg": "p05",
    "tag": "training"
   },
   {
-   "text": "Out",
-   "start": 18.03,
-   "end": 18.2,
-   "seg": "p04",
+   "text": "and",
+   "start": 28.773,
+   "end": 28.919,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "launching",
+   "start": 28.919,
+   "end": 29.294,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "Shadow",
+   "start": 29.294,
+   "end": 29.648,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "Cat",
+   "start": 29.658,
+   "end": 29.95,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "to",
+   "start": 30.085,
+   "end": 30.158,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "shatter",
+   "start": 30.158,
+   "end": 30.512,
+   "seg": "p05",
+   "tag": "training"
+  },
+  {
+   "text": "boulders",
+   "start": 30.512,
+   "end": 30.981,
+   "seg": "p05",
    "tag": "training"
   },
   {
    "text": "in",
-   "start": 18.2,
-   "end": 18.252,
-   "seg": "p04",
+   "start": 31.075,
+   "end": 31.221,
+   "seg": "p05",
    "tag": "training"
   },
   {
-   "text": "the",
-   "start": 18.252,
-   "end": 18.327,
-   "seg": "p04",
+   "text": "one",
+   "start": 31.221,
+   "end": 31.471,
+   "seg": "p05",
    "tag": "training"
   },
   {
-   "text": "bamboo",
-   "start": 18.327,
-   "end": 18.719,
-   "seg": "p04",
+   "text": "leap",
+   "start": 31.481,
+   "end": 31.752,
+   "seg": "p05",
    "tag": "training"
   },
   {
-   "text": "orchard",
-   "start": 18.729,
-   "end": 19.121,
-   "seg": "p04",
-   "tag": "training"
+   "text": "One",
+   "start": 32.792,
+   "end": 32.927,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
-   "text": "Baker",
-   "start": 19.439,
-   "end": 19.714,
-   "seg": "p04",
-   "tag": "training"
+   "text": "week",
+   "start": 32.927,
+   "end": 33.094,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
-   "text": "Tom",
-   "start": 19.714,
-   "end": 19.99,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "tossed",
-   "start": 20.0,
-   "end": 20.329,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "heavy",
-   "start": 20.339,
-   "end": 20.53,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "mythic",
-   "start": 20.53,
-   "end": 20.848,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "gear",
-   "start": 20.858,
-   "end": 21.038,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "aside",
-   "start": 21.038,
-   "end": 21.505,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "and",
-   "start": 21.695,
-   "end": 21.78,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "handed",
-   "start": 21.78,
-   "end": 22.14,
-   "seg": "p04",
-   "tag": "training"
+   "text": "later",
+   "start": 33.094,
+   "end": 33.407,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
    "text": "Gary",
-   "start": 22.151,
-   "end": 22.49,
-   "seg": "p04",
-   "tag": "training"
+   "start": 33.646,
+   "end": 33.907,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
-   "text": "a",
-   "start": 22.596,
-   "end": 22.638,
-   "seg": "p04",
-   "tag": "training"
+   "text": "returned",
+   "start": 33.907,
+   "end": 34.292,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
-   "text": "tiny",
-   "start": 22.638,
-   "end": 23.03,
-   "seg": "p04",
-   "tag": "training"
+   "text": "to",
+   "start": 34.292,
+   "end": 34.396,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
-   "text": "1-coin",
-   "start": 23.03,
-   "end": 23.623,
-   "seg": "p04",
-   "tag": "training"
+   "text": "Royal",
+   "start": 34.407,
+   "end": 34.667,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
-   "text": "starter",
-   "start": 23.623,
-   "end": 23.92,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "trowel",
-   "start": 23.92,
-   "end": 24.344,
-   "seg": "p04",
-   "tag": "training"
-  },
-  {
-   "text": "Heavy",
-   "start": 24.684,
-   "end": 24.861,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "gear",
-   "start": 24.871,
-   "end": 25.079,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "slows",
-   "start": 25.079,
-   "end": 25.381,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "you",
-   "start": 25.392,
-   "end": 25.454,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "down",
-   "start": 25.454,
-   "end": 25.819,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "Tom",
-   "start": 26.006,
-   "end": 26.256,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "grinned",
-   "start": 26.256,
-   "end": 26.652,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "Never",
-   "start": 27.1,
-   "end": 27.277,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "block",
-   "start": 27.277,
-   "end": 27.538,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "a",
-   "start": 27.579,
-   "end": 27.621,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "single",
-   "start": 27.631,
-   "end": 27.944,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "swing",
-   "start": 27.954,
-   "end": 28.34,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "dodge",
-   "start": 28.559,
-   "end": 28.829,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "everything",
-   "start": 28.902,
-   "end": 29.392,
-   "seg": "p05",
-   "tag": "training"
+   "text": "Plaza",
+   "start": 34.667,
+   "end": 35.125,
+   "seg": "p06",
+   "tag": "comeback"
   },
   {
    "text": "and",
-   "start": 29.579,
-   "end": 29.652,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "tap",
-   "start": 29.652,
-   "end": 29.871,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "the",
-   "start": 29.871,
-   "end": 29.944,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "weak",
-   "start": 29.954,
-   "end": 30.121,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "spot",
-   "start": 30.121,
-   "end": 30.527,
-   "seg": "p05",
-   "tag": "training"
-  },
-  {
-   "text": "Gary",
-   "start": 31.247,
-   "end": 31.393,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "walked",
-   "start": 31.393,
-   "end": 31.633,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "straight",
-   "start": 31.633,
-   "end": 31.976,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "back",
-   "start": 31.976,
-   "end": 32.216,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "into",
-   "start": 32.216,
-   "end": 32.32,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "the",
-   "start": 32.331,
-   "end": 32.393,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "plaza",
-   "start": 32.393,
-   "end": 32.851,
+   "start": 35.417,
+   "end": 35.521,
    "seg": "p06",
    "tag": "comeback"
   },
   {
    "text": "Briggs",
-   "start": 33.195,
-   "end": 33.424,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "smirked",
-   "start": 33.435,
-   "end": 33.893,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "and",
-   "start": 34.049,
-   "end": 34.133,
+   "start": 35.532,
+   "end": 35.813,
    "seg": "p06",
    "tag": "comeback"
   },
   {
    "text": "sent",
-   "start": 34.133,
-   "end": 34.435,
+   "start": 35.813,
+   "end": 36.032,
    "seg": "p06",
    "tag": "comeback"
   },
   {
    "text": "his",
-   "start": 34.435,
-   "end": 34.56,
+   "start": 36.032,
+   "end": 36.136,
    "seg": "p06",
    "tag": "comeback"
   },
   {
-   "text": "giant",
-   "start": 34.57,
-   "end": 34.914,
+   "text": "Giant",
+   "start": 36.146,
+   "end": 36.469,
    "seg": "p06",
    "tag": "comeback"
   },
   {
-   "text": "armored",
-   "start": 34.924,
-   "end": 35.174,
+   "text": "Guardian",
+   "start": 36.469,
+   "end": 36.761,
    "seg": "p06",
    "tag": "comeback"
   },
   {
-   "text": "guardian",
-   "start": 35.185,
-   "end": 35.56,
+   "text": "charging",
+   "start": 36.761,
+   "end": 37.198,
    "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "swinging",
-   "start": 35.758,
-   "end": 36.31,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "a",
-   "start": 36.445,
-   "end": 36.476,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "massive",
-   "start": 36.476,
-   "end": 37.039,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "Golden",
-   "start": 37.039,
-   "end": 37.341,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "Scythe",
-   "start": 37.341,
-   "end": 37.81,
-   "seg": "p06",
-   "tag": "comeback"
-  },
-  {
-   "text": "Whoosh",
-   "start": 38.09,
-   "end": 38.53,
-   "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "Gary",
-   "start": 38.858,
-   "end": 39.084,
+   "start": 37.738,
+   "end": 37.98,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "slipped",
-   "start": 39.084,
-   "end": 39.36,
+   "text": "sidestepped",
+   "start": 37.98,
+   "end": 38.545,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "past",
-   "start": 39.36,
-   "end": 39.811,
+   "text": "the",
+   "start": 38.555,
+   "end": 38.605,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "every",
-   "start": 39.934,
-   "end": 40.139,
+   "text": "crushing",
+   "start": 38.615,
+   "end": 38.978,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "swing",
-   "start": 40.139,
-   "end": 40.498,
+   "text": "mace",
+   "start": 38.978,
+   "end": 39.371,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "by",
-   "start": 40.498,
-   "end": 40.641,
+   "text": "snapped",
+   "start": 39.553,
+   "end": 40.077,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "and",
+   "start": 40.279,
+   "end": 40.339,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "summoned",
+   "start": 40.349,
+   "end": 40.581,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "his",
+   "start": 40.581,
+   "end": 40.652,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "cats",
+   "start": 40.662,
+   "end": 41.125,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "Shadow",
+   "start": 41.448,
+   "end": 41.74,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "Cat",
+   "start": 41.74,
+   "end": 42.012,
+   "seg": "p07",
+   "tag": "comeback"
+  },
+  {
+   "text": "vaulted",
+   "start": 42.023,
+   "end": 42.446,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "a",
-   "start": 40.641,
-   "end": 40.662,
+   "start": 42.446,
+   "end": 42.486,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "millimeter",
-   "start": 40.672,
-   "end": 41.225,
+   "text": "pillar",
+   "start": 42.486,
+   "end": 42.859,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "tapped",
-   "start": 41.44,
-   "end": 41.758,
+   "text": "slashed",
+   "start": 43.162,
+   "end": 43.555,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "one",
-   "start": 41.768,
-   "end": 42.014,
-   "seg": "p07",
-   "tag": "comeback"
-  },
-  {
-   "text": "loose",
-   "start": 42.014,
-   "end": 42.25,
+   "text": "the",
+   "start": 43.555,
+   "end": 43.646,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "armor",
-   "start": 42.26,
-   "end": 42.496,
+   "start": 43.656,
+   "end": 43.908,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "latch",
-   "start": 42.496,
-   "end": 42.895,
+   "start": 43.918,
+   "end": 44.331,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "and",
-   "start": 43.213,
-   "end": 43.284,
+   "start": 44.644,
+   "end": 44.704,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "dropped",
-   "start": 43.285,
-   "end": 43.551,
+   "start": 44.704,
+   "end": 45.087,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "the",
-   "start": 43.561,
-   "end": 43.643,
+   "start": 45.087,
+   "end": 45.188,
    "seg": "p07",
    "tag": "comeback"
   },
   {
    "text": "giant",
-   "start": 43.643,
-   "end": 44.032,
+   "start": 45.188,
+   "end": 45.51,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "in",
-   "start": 44.104,
-   "end": 44.248,
+   "text": "flat",
+   "start": 45.51,
+   "end": 45.904,
    "seg": "p07",
    "tag": "comeback"
   },
   {
-   "text": "one",
-   "start": 44.258,
-   "end": 44.463,
-   "seg": "p07",
-   "tag": "comeback"
-  },
-  {
-   "text": "hit",
-   "start": 44.463,
-   "end": 44.78,
-   "seg": "p07",
+   "text": "Panicked",
+   "start": 46.444,
+   "end": 46.746,
+   "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "Briggs",
-   "start": 45.08,
-   "end": 45.351,
+   "start": 46.756,
+   "end": 47.099,
    "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "swung",
-   "start": 45.351,
-   "end": 45.643,
+   "start": 47.099,
+   "end": 47.401,
    "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "wildly",
-   "start": 45.653,
-   "end": 46.226,
+   "start": 47.401,
+   "end": 47.875,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "as",
+   "start": 47.875,
+   "end": 47.956,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "the",
+   "start": 47.956,
+   "end": 48.016,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "cats",
+   "start": 48.026,
+   "end": 48.349,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "swarmed",
+   "start": 48.359,
+   "end": 48.752,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "him",
+   "start": 48.762,
+   "end": 48.893,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "Then",
+   "start": 49.226,
+   "end": 49.377,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "Shadow",
+   "start": 49.377,
+   "end": 49.68,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "Cat",
+   "start": 49.68,
+   "end": 49.972,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "leaped",
+   "start": 49.982,
+   "end": 50.224,
+   "seg": "p08",
+   "tag": "comeback"
+  },
+  {
+   "text": "up",
+   "start": 50.234,
+   "end": 50.395,
    "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "and",
-   "start": 46.289,
-   "end": 46.445,
+   "start": 50.728,
+   "end": 50.809,
    "seg": "p08",
    "tag": "comeback"
   },
   {
-   "text": "missed",
-   "start": 46.455,
-   "end": 46.82,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "every",
-   "start": 46.955,
-   "end": 47.185,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "strike",
-   "start": 47.195,
-   "end": 47.591,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "until",
-   "start": 47.914,
-   "end": 48.132,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "Gary's",
-   "start": 48.143,
-   "end": 48.435,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "tiny",
-   "start": 48.445,
-   "end": 48.81,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "starter",
-   "start": 48.82,
-   "end": 49.112,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "trowel",
-   "start": 49.122,
-   "end": 49.435,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "flicked",
-   "start": 49.435,
-   "end": 49.716,
+   "text": "swatted",
+   "start": 50.819,
+   "end": 51.192,
    "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "the",
-   "start": 49.716,
-   "end": 49.778,
-   "seg": "p08",
-   "tag": "comeback"
-  },
-  {
-   "text": "stolen",
-   "start": 49.778,
-   "end": 50.122,
+   "start": 51.202,
+   "end": 51.242,
    "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "crown",
-   "start": 50.132,
-   "end": 50.476,
+   "start": 51.242,
+   "end": 51.645,
    "seg": "p08",
    "tag": "comeback"
   },
   {
-   "text": "clean",
-   "start": 50.487,
-   "end": 50.789,
+   "text": "straight",
+   "start": 51.796,
+   "end": 52.29,
    "seg": "p08",
    "tag": "comeback"
   },
   {
-   "text": "off",
-   "start": 50.789,
-   "end": 50.945,
+   "text": "into",
+   "start": 52.391,
+   "end": 52.563,
    "seg": "p08",
    "tag": "comeback"
   },
   {
-   "text": "his",
-   "start": 50.945,
-   "end": 51.049,
+   "text": "Gary's",
+   "start": 52.563,
+   "end": 52.855,
    "seg": "p08",
    "tag": "comeback"
   },
   {
-   "text": "head",
-   "start": 51.06,
-   "end": 51.341,
+   "text": "hand",
+   "start": 52.855,
+   "end": 53.167,
    "seg": "p08",
    "tag": "comeback"
   },
   {
    "text": "Zero",
-   "start": 51.701,
-   "end": 51.958,
+   "start": 53.707,
+   "end": 53.998,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "hits",
-   "start": 51.958,
-   "end": 52.17,
+   "start": 53.998,
+   "end": 54.203,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "taken",
-   "start": 52.17,
-   "end": 52.504,
+   "start": 54.203,
+   "end": 54.537,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "Turns",
-   "start": 52.873,
-   "end": 53.096,
+   "text": "Crowned",
+   "start": 54.893,
+   "end": 55.151,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "out",
-   "start": 53.096,
-   "end": 53.341,
+   "text": "beside",
+   "start": 55.151,
+   "end": 55.496,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "you",
-   "start": 53.565,
-   "end": 53.665,
+   "text": "his",
+   "start": 55.496,
+   "end": 55.593,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "can't",
-   "start": 53.665,
-   "end": 53.933,
+   "text": "loyal",
+   "start": 55.593,
+   "end": 55.863,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "beat",
-   "start": 53.944,
-   "end": 54.201,
+   "text": "cats",
+   "start": 55.863,
+   "end": 56.358,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "the",
-   "start": 54.212,
-   "end": 54.335,
+   "text": "Gary",
+   "start": 56.552,
+   "end": 56.832,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "weakest",
-   "start": 54.335,
-   "end": 54.748,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "player",
-   "start": 54.759,
-   "end": 55.027,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "in",
-   "start": 55.027,
-   "end": 55.083,
+   "text": "proved",
+   "start": 56.832,
+   "end": 57.231,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "the",
-   "start": 55.094,
-   "end": 55.149,
+   "start": 57.231,
+   "end": 57.307,
+   "seg": "p09",
+   "tag": "victory"
+  },
+  {
+   "text": "tiniest",
+   "start": 57.317,
+   "end": 57.867,
+   "seg": "p09",
+   "tag": "victory"
+  },
+  {
+   "text": "summon",
+   "start": 57.878,
+   "end": 58.309,
+   "seg": "p09",
+   "tag": "victory"
+  },
+  {
+   "text": "runs",
+   "start": 58.449,
+   "end": 58.707,
+   "seg": "p09",
+   "tag": "victory"
+  },
+  {
+   "text": "this",
+   "start": 58.707,
+   "end": 58.847,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "server",
-   "start": 55.15,
-   "end": 55.629,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "if",
-   "start": 55.696,
-   "end": 55.775,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "you",
-   "start": 55.775,
-   "end": 55.864,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "can't",
-   "start": 55.875,
-   "end": 56.165,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "even",
-   "start": 56.176,
-   "end": 56.344,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "touch",
-   "start": 56.355,
-   "end": 56.6,
-   "seg": "p09",
-   "tag": "victory"
-  },
-  {
-   "text": "him",
-   "start": 56.6,
-   "end": 56.79,
+   "start": 58.858,
+   "end": 59.3,
    "seg": "p09",
    "tag": "victory"
   }

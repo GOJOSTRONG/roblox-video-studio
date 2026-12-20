@@ -1,5 +1,6 @@
-// Cross-Platform Parallel Three.js Renderer for 'The Weakest Player In Purrfect Harvest'
-// Supports --gate2, --shard=k/N (for 6-VM GitHub Actions matrix), --video, and --serve!
+// Cross-Platform Parallel Three.js Renderer for 'The Weakest Summoner In Purrfect Harvest'
+// Supports --gate2 (renders BOTH 9-shot Story Sheet + 9-frame Physics Motion & Chloe 3D Hair QA Sheet!),
+// --shard=k/N (for 6-VM GitHub Actions matrix), --video, and --serve!
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -15,7 +16,6 @@ const LOCAL_NM = path.join(__dirname, 'node_modules');
 const FALLBACK_NM = path.join(STUDIO_DIR, 'projects', 'ep3-five-town-mega-gala', 'webgl', 'node_modules');
 const SHARED_NM = fs.existsSync(path.join(LOCAL_NM, 'three')) ? LOCAL_NM : FALLBACK_NM;
 const SUITE_TEX = path.join(STUDIO_DIR, '.agents', 'skills', 'roblox-shorts-skill-suite', 'template', 'textures');
-const AUDIO_MIX = path.join(PROJ_DIR, 'assets', 'audio', 'master-mix.wav');
 const OUT_MP4 = path.join(STUDIO_DIR, 'export', 'shorts-9x16', 'the-weakest-prince.mp4');
 const QC_DIR = path.join(PROJ_DIR, 'qc');
 fs.mkdirSync(QC_DIR, { recursive: true });
@@ -84,6 +84,35 @@ async function openScenePage(browser, port, query = '') {
   const err = await page.evaluate(() => window.SCENE_ERROR);
   if (err) throw new Error('Scene init failed:\n' + err);
   return page;
+}
+
+async function renderGrid3x3(page, ffmpegBin, picks, outSheet) {
+  const tmpFiles = [];
+  for (let i = 0; i < picks.length; i++) {
+    const [lbl, ts, overrideCam] = picks[i];
+    const b64 = await page.evaluate((t, cam) => window.renderFrameJpg(t, 0.92, cam), ts, overrideCam || null);
+    const f = path.join(QC_DIR, `_g2_${path.basename(outSheet)}_${i}.jpg`);
+    fs.writeFileSync(f, Buffer.from(b64, 'base64'));
+    tmpFiles.push(f);
+    console.log(`  [QA] ${i + 1}/9 @ ${ts.toFixed(2)}s (${lbl})`);
+  }
+  const ffArgs = ['-y', '-loglevel', 'error'];
+  for (const f of tmpFiles) ffArgs.push('-i', f);
+  ffArgs.push(
+    '-filter_complex',
+    '[0:v]scale=360:640[v0];[1:v]scale=360:640[v1];[2:v]scale=360:640[v2];' +
+    '[3:v]scale=360:640[v3];[4:v]scale=360:640[v4];[5:v]scale=360:640[v5];' +
+    '[6:v]scale=360:640[v6];[7:v]scale=360:640[v7];[8:v]scale=360:640[v8];' +
+    '[v0][v1][v2]hstack=inputs=3[r0];[v3][v4][v5]hstack=inputs=3[r1];[v6][v7][v8]hstack=inputs=3[r2];' +
+    '[r0][r1][r2]vstack=inputs=3[out]',
+    '-map', '[out]', '-frames:v', '1', outSheet
+  );
+  await new Promise((res, rej) => {
+    const p = spawn(ffmpegBin, ffArgs, { stdio: 'inherit' });
+    p.on('exit', (c) => (c === 0 ? res() : rej(new Error('ffmpeg sheet failed ' + c))));
+  });
+  for (const f of tmpFiles) fs.unlinkSync(f);
+  console.log(`[DONE] QA Sheet -> ${outSheet}`);
 }
 
 async function renderChunk(puppeteer, chromePath, port, ffmpegBin, fps, startFrame, endFrame, outPath, workerIdx, query = '') {
@@ -173,46 +202,37 @@ async function main() {
     const page = await openScenePage(browser, port, sceneQuery);
     const { dur, segs } = await page.evaluate(() => ({ dur: window.SCENE_DUR, segs: window.SCENE_SEGS }));
     const byId = Object.fromEntries(segs.map((s) => [s.id, s]));
+    const at = (id, frac) => byId[id].start + (byId[id].end - byId[id].start) * frac;
     console.log(`[Scene] Ready! Duration=${dur.toFixed(2)}s, ${segs.length} segments`);
 
-    const picks = [
-      ['1. 100-Ton Scythe Fail', byId.p01.start + 1.8],
-      ['2. Briggs Crown Betrayal', byId.p02.start + 2.5],
-      ['3. Exile With Shadow Cat', byId.p03.start + 2.2],
-      ['4. Baker Tom 1-Coin Trowel', byId.p04.start + 2.6],
-      ['5. Dodge & Boulder Split', byId.p05.start + 4.4],
-      ['6. 0.50s Silence Gates Open', byId.drop.start + 0.28],
-      ['7. Giant Guardian Dodge & Tap', byId.p07.start + 2.2],
-      ['8. Crown Flick Off Briggs', byId.p08.start + 2.8],
-      ['9. Zero Hits Victory Crown', byId.end_hold.start + 0.45],
-    ];
-    const tmpFiles = [];
-    for (let i = 0; i < picks.length; i++) {
-      const [lbl, ts] = picks[i];
-      const b64 = await page.evaluate((t) => window.renderFrameJpg(t, 0.92), ts);
-      const f = path.join(QC_DIR, `_g2_${i}.jpg`);
-      fs.writeFileSync(f, Buffer.from(b64, 'base64'));
-      tmpFiles.push(f);
-      console.log(`  [Gate2] ${i + 1}/9 @ ${ts.toFixed(2)}s (${lbl})`);
-    }
-    const outSheet = path.join(QC_DIR, 'gate2-prince-sheet.png');
-    const ffArgs = ['-y', '-loglevel', 'error'];
-    for (const f of tmpFiles) ffArgs.push('-i', f);
-    ffArgs.push(
-      '-filter_complex',
-      '[0:v]scale=360:640[v0];[1:v]scale=360:640[v1];[2:v]scale=360:640[v2];' +
-      '[3:v]scale=360:640[v3];[4:v]scale=360:640[v4];[5:v]scale=360:640[v5];' +
-      '[6:v]scale=360:640[v6];[7:v]scale=360:640[v7];[8:v]scale=360:640[v8];' +
-      '[v0][v1][v2]hstack=inputs=3[r0];[v3][v4][v5]hstack=inputs=3[r1];[v6][v7][v8]hstack=inputs=3[r2];' +
-      '[r0][r1][r2]vstack=inputs=3[out]',
-      '-map', '[out]', '-frames:v', '1', outSheet
-    );
-    await new Promise((res, rej) => {
-      const p = spawn(ffmpegBin, ffArgs, { stdio: 'inherit' });
-      p.on('exit', (c) => (c === 0 ? res() : rej(new Error('ffmpeg sheet failed ' + c))));
-    });
-    for (const f of tmpFiles) fs.unlinkSync(f);
-    console.log(`[DONE] Gate 2 QA Sheet -> ${outSheet}`);
+    // Sheet 1: 9-Shot Story Overview QA
+    await renderGrid3x3(page, ffmpegBin, [
+      ['1. 100-Ton Bell Grip', at('p01', 0.42)],
+      ['2. Briggs Crown Grab + Chloe 3D Hair', at('p02', 0.80)],
+      ['3. Exile Gallop w/ Shadow Cat', at('p03', 0.50)],
+      ['4. Baker Tom Bell Toss Bounce', at('p04', 0.56)],
+      ['5. Shadow Cat 14-Chunk Boulder Shatter', at('p05', 0.78)],
+      ['6. 0.50s Silence Drop Close-Up', at('drop', 0.55)],
+      ['7. 3-Cat Squad Attack + Pillar Dive', at('p07', 0.66)],
+      ['8. Cats Swarm Briggs + Crown Swat', at('p08', 0.72)],
+      ['9. Zero Hits Victory w/ 3 Cats', at('end_hold', 0.50)],
+    ], path.join(QC_DIR, 'gate2-prince-sheet.png'));
+
+    // Sheet 2: Physics Motion & Chloe 3D Hair Verification Sheet!
+    await renderGrid3x3(page, ffmpegBin, [
+      // Row 1: Chloe's BRAND-NEW Sculpted 3D Hair Closeups (Front + 3/4) + Briggs Physical Hand-Socket Crown Grab!
+      ['1. Chloe Sculpted 3D Hair (Front)', at('p02', 0.75), { pos: [0.55, 2.25, 0.25], look: [1.55, 1.95, -2.15], fov: 32 }],
+      ['2. Chloe Sculpted 3D Hair (Side 3/4)', at('p02', 0.75), { pos: [3.25, 2.35, -0.55], look: [1.55, 1.95, -2.15], fov: 32 }],
+      ['3. Briggs Hand-Socket Crown Lift', at('p02', 0.48)],
+      // Row 2: Real Pendulum Log Duck Clearance + Shadow Cat Mid-Leap + Boulder Shatter Bouncing Chunks!
+      ['4. Real Pendulum Log Duck Gap', at('p05', 0.23)],
+      ['5. Shadow Cat Parabolic Leap', at('p05', 0.66)],
+      ['6. 14 Stone Chunks Flying & Bouncing', at('p05', 0.84)],
+      // Row 3: Guardian Mace Ground-Slam Crater + Pillar Vault Dive + Crown Caught In Gary Hand!
+      ['7. Mace Slam Crater + Gary Dodge', at('p07', 0.24)],
+      ['8. Shadow Cat Pillar Vault Dive', at('p07', 0.58)],
+      ['9. Crown Caught In Gary Hand', at('p08', 0.92)],
+    ], path.join(QC_DIR, 'gate2-physics-motion.png'));
   } finally {
     await browser.close();
     server.close();

@@ -1,9 +1,11 @@
-// Rich True-3D Purrfect Harvest Game Props & Arenas for 'The Weakest Player In Purrfect Harvest'
-// Zero flat PNG billboards — Royal Town Plaza, Misty Bamboo Orchard, 100-Ton Golden Harvest Scythe,
-// Tiny 1-Coin Starter Trowel, Swinging Training Log, 2-Half Splitting Boulder, Weak-Spot Latch & Shockwaves!
+// Physics-Ready True-3D Purrfect Harvest Cat Summoner Props & Arenas
+// Features: 100-Ton Golden Titan Bell with real dual grip handles, Overhead Timber Frame for Pendulum Log
+// (zero floating ropes!), 14-Chunk Rigid-Body Shattering Boulder, Guardian War Mace, Impact Crater,
+// Parkour Vault Pillars, and Clean Common-Sense Act-Based Staging (no signs photobombing boss fights!).
 
 import * as THREE from 'three';
 import { deg, hash01 } from './anim_engine.js';
+import { evalBallisticBounce } from './physics_anim.js';
 
 export function makePlaqueTexture(lines, bg = '#271a38', border = '#f4c438', colors = ['#ffe566', '#ffffff']) {
   const c = document.createElement('canvas');
@@ -27,79 +29,114 @@ export function makePlaqueTexture(lines, bg = '#271a38', border = '#f4c438', col
   return tex;
 }
 
-/** Colossal 100-Ton Golden Harvest Scythe (heavy mythic game weapon that Gary can't lift!) */
-export function buildGoldenScythe3D(scale = 1.0) {
+/**
+ * Colossal 100-Ton Golden Titan Summon Bell (heavy brute-cat summoning bell!)
+ * Origin sits at base center (y=0); sturdy steel-gold crossbar handle at y=1.68 so hands grip it cleanly!
+ */
+export function buildTitanBell3D(scale = 1.0) {
   const grp = new THREE.Group();
-  const goldMat = new THREE.MeshStandardMaterial({ color: '#f8c42c', roughness: 0.22, metalness: 0.84 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: '#7a2540', roughness: 0.45, metalness: 0.25 });
-  const glowMat = new THREE.MeshBasicMaterial({ color: '#ffea75' });
+  const goldMat = new THREE.MeshStandardMaterial({ color: '#f5be2e', roughness: 0.24, metalness: 0.85 });
+  const darkGold = new THREE.MeshStandardMaterial({ color: '#b57b14', roughness: 0.36, metalness: 0.78 });
+  const ironMat = new THREE.MeshStandardMaterial({ color: '#2b3040', roughness: 0.45, metalness: 0.75 });
+  const gemMat = new THREE.MeshBasicMaterial({ color: '#ff5268' });
 
-  // Heavy gilded shaft
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 5.2, 12), trimMat);
-  shaft.position.y = 2.6; shaft.castShadow = true; grp.add(shaft);
+  // Heavy flared bell skirt + upper dome
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 1.06, 1.15, 20), goldMat);
+  skirt.position.y = 0.62; skirt.castShadow = true; skirt.receiveShadow = true; grp.add(skirt);
 
-  // Ornate gold pommel & hilt rings
-  const pommel = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), goldMat);
-  pommel.position.y = 0.05; grp.add(pommel);
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 0.55, 12), goldMat);
-  collar.position.y = 4.95; grp.add(collar);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.11, 10, 24), darkGold);
+  rim.rotation.x = Math.PI / 2; rim.position.y = 0.08; rim.castShadow = true; grp.add(rim);
 
-  // Massive curved Golden Crescent Scythe Blade!
-  const bladeShape = new THREE.Shape();
-  bladeShape.moveTo(0, 0.28);
-  bladeShape.quadraticCurveTo(1.7, 0.55, 2.75, -0.85);
-  bladeShape.quadraticCurveTo(1.65, -0.05, 0, -0.22);
-  bladeShape.closePath();
-  const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, {
-    depth: 0.14, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2,
-  });
-  bladeGeo.center();
-  const blade = new THREE.Mesh(bladeGeo, goldMat);
-  blade.position.set(1.18, 4.92, 0);
-  blade.castShadow = true;
-  grp.add(blade);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.62, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), goldMat);
+  dome.position.y = 1.16; dome.castShadow = true; grp.add(dome);
 
-  // Glowing golden power gem in scythe collar
-  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.20, 0), glowMat);
-  gem.position.set(0.0, 5.10, 0.20);
+  // Cute-yet-colossal sculpted golden Cat Ears on bell crown!
+  for (const sx of [-0.42, 0.42]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.46, 4), darkGold);
+    ear.position.set(sx, 1.72, 0);
+    ear.rotation.z = -sx * 0.45;
+    ear.castShadow = true;
+    grp.add(ear);
+  }
+
+  // Heavy iron clapper peeking out bottom
+  const clapper = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), ironMat);
+  clapper.position.y = 0.14; grp.add(clapper);
+
+  // Solid dual-hand crossbar yoke handle at top (so Gary physically grips it with BOTH hands!)
+  for (const sx of [-0.36, 0.36]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.44, 8), ironMat);
+    post.position.set(sx, 1.88, 0); grp.add(post);
+  }
+  const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.92, 10), ironMat);
+  handleBar.rotation.z = Math.PI / 2;
+  handleBar.position.y = 2.08;
+  handleBar.castShadow = true;
+  grp.add(handleBar);
+
+  // Engraved "100T" red power ruby emblem on front belly
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.20, 0), gemMat);
+  gem.scale.set(1.1, 1.1, 0.45);
+  gem.position.set(0, 0.72, 0.88);
   grp.add(gem);
 
   grp.scale.setScalar(scale);
   return grp;
 }
 
-/** Tiny 1-Coin Purrfect Harvest Starter Garden Trowel (ultra-light, nimble weak-spot weapon!) */
-export function buildStarterTrowel3D(scale = 1.0) {
+/** Tiny 1-Coin Cat Summoner Hand Bell (nimble glowing silver-cyan cat charm!) */
+export function buildTinySummonBell3D(scale = 1.0) {
   const grp = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ color: '#9c6638', roughness: 0.78 });
-  const steelMat = new THREE.MeshStandardMaterial({ color: '#d8e4f0', roughness: 0.22, metalness: 0.82 });
-  const sparkMat = new THREE.MeshBasicMaterial({ color: '#68f2ff' });
+  const handleMat = new THREE.MeshStandardMaterial({ color: '#8f582c', roughness: 0.72 });
+  const silverMat = new THREE.MeshStandardMaterial({ color: '#d8eeff', roughness: 0.20, metalness: 0.86 });
+  const glowMat = new THREE.MeshBasicMaterial({ color: '#62f5ff' });
 
-  // Small wooden grip handle
-  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, 0.52, 10), woodMat);
-  grip.position.y = 0.26; grp.add(grip);
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, 0.42, 10), handleMat);
+  grip.position.y = 0.21; grp.add(grip);
 
-  // Brass ferrule collar
-  const fer = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.066, 0.066, 0.09, 10),
-    new THREE.MeshStandardMaterial({ color: '#e5b842', roughness: 0.3, metalness: 0.8 })
-  );
-  fer.position.y = 0.54; grp.add(fer);
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.24, 0.34, 14), silverMat);
+  cup.position.y = 0.56; cup.castShadow = true; grp.add(cup);
 
-  // Sleek pointed miniature steel garden trowel scoop blade
-  const scoop = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.62, 6), steelMat);
-  scoop.scale.set(1.0, 1.0, 0.38);
-  scoop.position.y = 0.88;
-  scoop.castShadow = true;
-  grp.add(scoop);
-
-  // Crisp cyan weak-spot glint star at tip (visible on strikes & pause!)
-  const glint = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), sparkMat);
-  glint.position.y = 1.20;
-  grp.add(glint);
+  const glint = new THREE.Mesh(new THREE.OctahedronGeometry(0.10, 0), glowMat);
+  glint.position.y = 0.82; grp.add(glint);
 
   grp.scale.setScalar(scale);
   return { root: grp, glint };
+}
+
+/** Towering Giant Guardian's Heavy Golden War Mace (real hand-gripped shaft + spiked octagonal head!) */
+export function buildGuardianMace3D(scale = 1.0) {
+  const grp = new THREE.Group();
+  const shaftMat = new THREE.MeshStandardMaterial({ color: '#3b2434', roughness: 0.55, metalness: 0.35 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: '#f5be2c', roughness: 0.22, metalness: 0.86 });
+  const steelMat = new THREE.MeshStandardMaterial({ color: '#9ca8ba', roughness: 0.28, metalness: 0.84 });
+
+  // Origin at hand grip (y=0), extending forward along +Y up to heavy mace head at y=3.6!
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 3.8, 10), shaftMat);
+  shaft.position.y = 1.45; shaft.castShadow = true; grp.add(shaft);
+
+  const pommel = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), goldMat);
+  pommel.position.y = -0.45; grp.add(pommel);
+
+  const headCore = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68, 0), goldMat);
+  headCore.position.y = 3.55; headCore.castShadow = true; grp.add(headCore);
+
+  // Bold 3D spikes around mace head
+  const spikeDirs = [
+    [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1],
+    [0.7, 0.7, 0], [-0.7, 0.7, 0], [0, 0.7, 0.7], [0, 0.7, -0.7], [0, 1, 0],
+  ];
+  for (const d of spikeDirs) {
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.56, 6), steelMat);
+    const v = new THREE.Vector3(d[0], d[1], d[2]).normalize();
+    sp.position.set(v.x * 0.72, 3.55 + v.y * 0.72, v.z * 0.72);
+    sp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v);
+    sp.castShadow = true;
+    grp.add(sp);
+  }
+
+  grp.scale.setScalar(scale);
+  return grp;
 }
 
 /** SET 1 & 3: Purrfect Harvest Royal Plaza & Mayor's Throne Arena */
@@ -121,14 +158,13 @@ export function buildRoyalPlazaSet(loadPBR) {
   );
   outerGround.rotation.x = -Math.PI / 2; outerGround.position.y = -0.52; grp.add(outerGround);
 
-  // Red-velvet Royal Carpet leading up to the Mayor's Throne Dais!
   const velvetMat = new THREE.MeshStandardMaterial({ map: loadPBR('fabric.jpg', 2, 8), color: '#a81d34', roughness: 0.82 });
   const goldMat = new THREE.MeshStandardMaterial({ color: '#f4c034', roughness: 0.24, metalness: 0.82 });
   const stoneMat = new THREE.MeshStandardMaterial({ map: loadPBR('stone.jpg', 3, 2), color: '#c4cad6', roughness: 0.68 });
 
-  const carpet = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.04, 15.0), velvetMat);
+  const carpet = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.04, 15.0), velvetMat);
   carpet.position.set(0, 0.02, 1.5); carpet.receiveShadow = true; grp.add(carpet);
-  for (const sx of [-1.72, 1.72]) {
+  for (const sx of [-1.82, 1.82]) {
     const trim = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 15.0), goldMat);
     trim.position.set(sx, 0.025, 1.5); grp.add(trim);
   }
@@ -149,7 +185,7 @@ export function buildRoyalPlazaSet(loadPBR) {
   tVelv.position.set(0, 2.1, -0.48); throne.add(tVelv);
   grp.add(throne);
 
-  // Flanking Tall Fluted Castle Pillars + Torch Sconces
+  // Flanking Tall Castle Pillars + Closer Parkour Pillars (Shadow Cat physically vaults off left pillar at x=-2.7, z=0.4!)
   for (let i = 0; i < 6; i++) {
     const side = i < 3 ? -1 : 1;
     const pz = -6.8 + (i % 3) * 5.4;
@@ -159,7 +195,15 @@ export function buildRoyalPlazaSet(loadPBR) {
     cap.position.set(side * 6.8, 9.6, pz); grp.add(cap);
   }
 
-  // Grand Castle Gate Archway (behind arena entrance at z = 11.0)
+  // Parkour Vault Pillars flanking combat lane (clean architectural columns, NEVER blocking center!)
+  for (const sx of [-2.85, 2.85]) {
+    const vPil = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.56, 2.4, 12), stoneMat);
+    vPil.position.set(sx, 1.2, 0.4); vPil.castShadow = true; vPil.receiveShadow = true; grp.add(vPil);
+    const vTop = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.22, 1.15), goldMat);
+    vTop.position.set(sx, 2.45, 0.4); vTop.castShadow = true; vTop.receiveShadow = true; grp.add(vTop);
+  }
+
+  // Grand Castle Gate Archway (z = 10.5)
   const gateGrp = new THREE.Group();
   gateGrp.position.set(0, 0, 10.5);
   for (const sx of [-4.2, 4.2]) {
@@ -176,27 +220,57 @@ export function buildRoyalPlazaSet(loadPBR) {
   arch.position.set(0, 7.6, 0); gateGrp.add(arch);
   grp.add(gateGrp);
 
-  // Velvet Crown Pedestal + 100-TON SCYTHE Plaque (framed cleanly in 9:16 portrait!)
-  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.72, 1.30, 16), stoneMat);
-  ped.position.set(-1.65, 0.65, -2.5); ped.castShadow = true; grp.add(ped);
-  const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.18, 0.88), velvetMat);
-  cushion.position.set(-1.65, 1.39, -2.5); grp.add(cushion);
+  // ACT 1 CEREMONY PROPS (Common-sense staging: HIDDEN during Act 3 boss battle!)
+  const ceremonyProps = new THREE.Group();
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.68, 1.25, 16), stoneMat);
+  ped.position.set(-1.75, 0.625, -2.6); ped.castShadow = true; ceremonyProps.add(ped);
+  const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.16, 0.84), velvetMat);
+  cushion.position.set(-1.75, 1.33, -2.6); ceremonyProps.add(cushion);
 
   const plaque = new THREE.Mesh(
     new THREE.BoxGeometry(2.35, 1.05, 0.14),
     new THREE.MeshStandardMaterial({
-      map: makePlaqueTexture(['100-TON', 'GOLDEN SCYTHE'], '#3a1a2e', '#f8c42c', ['#ffe654', '#ffffff']),
+      map: makePlaqueTexture(['100-TON', 'TITAN BELL'], '#3a1a2e', '#f8c42c', ['#ffe654', '#ffffff']),
       roughness: 0.45,
     })
   );
-  plaque.position.set(1.25, 0.90, -2.55);
-  plaque.rotation.y = deg(-10);
-  grp.add(plaque);
+  plaque.position.set(1.55, 0.85, -2.4);
+  plaque.rotation.y = deg(-14);
+  ceremonyProps.add(plaque);
+  grp.add(ceremonyProps);
 
-  return { group: grp, pedestalPos: [-1.65, 1.68, -2.5] };
+  // 3D Mace Ground-Slam Impact Crater Decal (appears at exact mace strike point!)
+  const craterGrp = new THREE.Group();
+  const craterDisk = new THREE.Mesh(
+    new THREE.RingGeometry(0.25, 1.45, 10),
+    new THREE.MeshBasicMaterial({ color: '#181c28', transparent: true, opacity: 0.85, side: THREE.DoubleSide })
+  );
+  craterDisk.rotation.x = -Math.PI / 2;
+  craterGrp.add(craterDisk);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const crack = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 0.03, 1.1 + hash01(i * 9) * 0.6),
+      new THREE.MeshBasicMaterial({ color: '#0d1018' })
+    );
+    crack.position.set(Math.cos(a) * 1.15, 0.02, Math.sin(a) * 1.15);
+    crack.rotation.y = -a + Math.PI / 2;
+    craterGrp.add(crack);
+  }
+  craterGrp.position.set(0, 0.04, 1.2);
+  craterGrp.visible = false;
+  grp.add(craterGrp);
+
+  return {
+    group: grp,
+    ceremonyProps,
+    craterGrp,
+    pedestalPos: [-1.75, 1.56, -2.6],
+    vaultPillarTopL: [-2.85, 2.58, 0.4],
+  };
 }
 
-/** SET 2: Misty Bamboo Orchard Training Grounds (x = 90) */
+/** SET 2: Misty Bamboo Orchard Training Grounds (x = 90) with True Timber Pendulum Frame & 14-Chunk Physics Boulder! */
 export function buildBambooOrchardSet(loadPBR) {
   const grp = new THREE.Group();
   grp.position.set(90, 0, 0);
@@ -210,21 +284,20 @@ export function buildBambooOrchardSet(loadPBR) {
   );
   ground.position.y = -0.25; ground.receiveShadow = true; grp.add(ground);
 
-  // Stone dojo training circle pad
   const pad = new THREE.Mesh(
-    new THREE.CylinderGeometry(5.6, 5.9, 0.16, 28),
+    new THREE.CylinderGeometry(5.8, 6.1, 0.16, 28),
     new THREE.MeshStandardMaterial({ map: loadPBR('cobble.jpg', 4, 4), color: '#b8c4bc', roughness: 0.72 })
   );
   pad.position.y = 0.08; pad.receiveShadow = true; grp.add(pad);
 
-  // 28 Tall Segmented 3D Emerald Bamboo Stalks framing the misty orchard!
+  // 28 Tall Segmented Emerald Bamboo Stalks
   const bamMat = new THREE.MeshStandardMaterial({ color: '#3b8c4e', roughness: 0.52 });
   const nodeMat = new THREE.MeshStandardMaterial({ color: '#6ec476', roughness: 0.48 });
   const stalks = [];
   for (let i = 0; i < 28; i++) {
     const a = (i / 28) * Math.PI * 2;
-    if (Math.sin(a) > 0.68 && Math.abs(Math.cos(a)) < 0.55) continue; // Keep camera sightline open!
-    const rad = 7.4 + hash01(i * 7 + 1) * 8.5;
+    if (Math.sin(a) > 0.65 && Math.abs(Math.cos(a)) < 0.58) continue;
+    const rad = 7.6 + hash01(i * 7 + 1) * 8.5;
     const h = 10 + hash01(i * 11 + 3) * 7;
     const st = new THREE.Group();
     st.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
@@ -239,57 +312,111 @@ export function buildBambooOrchardSet(loadPBR) {
     stalks.push(st);
   }
 
-  // Swinging Suspended Orchard Training Log (for Gary's Matrix-style dodge!)
-  const logPivot = new THREE.Group();
-  logPivot.position.set(-1.2, 6.2, -1.6);
-  const ropeMat = new THREE.MeshStandardMaterial({ color: '#b59460', roughness: 0.9 });
-  const logMat = new THREE.MeshStandardMaterial({ map: loadPBR('wood.jpg', 2, 1), color: '#7c5334', roughness: 0.78 });
-  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.4, 8), ropeMat);
-  rope.position.y = -2.2; logPivot.add(rope);
-  const logMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.45, 2.8, 12), logMat);
-  logMesh.rotation.z = Math.PI / 2; logMesh.position.y = -4.4; logMesh.castShadow = true; logPivot.add(logMesh);
-  grp.add(logPivot);
+  // Real Wooden A-Frame Overhead Beam Supporting the Swinging Training Log (NO floating rope in empty sky!)
+  const rigGrp = new THREE.Group();
+  rigGrp.position.set(-0.6, 0.16, -1.4);
+  const woodMat = new THREE.MeshStandardMaterial({ map: loadPBR('wood.jpg', 2, 1), color: '#7a5233', roughness: 0.78 });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: '#c2a068', roughness: 0.9 });
 
-  // 2-Half Splitting Iron-Shelled Training Boulder (with glowing weak-spot seam!)
+  for (const sx of [-2.8, 2.8]) {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 6.2, 8), woodMat);
+    post.position.set(sx, 3.1, 0); post.castShadow = true; rigGrp.add(post);
+  }
+  const topBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 6.2, 8), woodMat);
+  topBeam.rotation.z = Math.PI / 2; topBeam.position.set(0, 6.1, 0); topBeam.castShadow = true; rigGrp.add(topBeam);
+
+  // Physical Pendulum Log Pivot hanging squarely from topBeam at y = 6.1!
+  const logPivot = new THREE.Group();
+  logPivot.position.set(0, 6.1, 0);
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 4.15, 8), ropeMat);
+  rope.position.y = -2.075; logPivot.add(rope);
+  // Log rests at local y = -4.15 -> world y = 0.16 + 6.1 - 4.15 = 2.11 (clears crouching Gary cleanly at y < 1.65!)
+  const logMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 2.5, 12), woodMat);
+  logMesh.rotation.x = Math.PI / 2; logMesh.position.y = -4.15; logMesh.castShadow = true; logPivot.add(logMesh);
+  rigGrp.add(logPivot);
+  grp.add(rigGrp);
+
+  // Intact Training Boulder + 14 REAL Rigid-Body Shattering Stone Chunks!
   const boulderGrp = new THREE.Group();
-  boulderGrp.position.set(2.4, 0.16, -1.5);
+  boulderGrp.position.set(2.2, 0.16, -1.2);
   const rockMat = new THREE.MeshStandardMaterial({ map: loadPBR('stone.jpg', 2, 2), color: '#6b7582', roughness: 0.82 });
-  const halfGeoL = new THREE.SphereGeometry(1.18, 12, 10, 0, Math.PI);
-  const halfGeoR = new THREE.SphereGeometry(1.18, 12, 10, Math.PI, Math.PI);
-  const boulderL = new THREE.Mesh(halfGeoL, rockMat);
-  const boulderR = new THREE.Mesh(halfGeoR, rockMat);
-  boulderL.position.y = 1.05; boulderR.position.y = 1.05;
-  boulderL.castShadow = true; boulderR.castShadow = true;
+  const rockDark = new THREE.MeshStandardMaterial({ map: loadPBR('stone.jpg', 1, 1), color: '#4d5662', roughness: 0.88 });
+
+  const intactBoulder = new THREE.Group();
+  const mainRock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.18, 1), rockMat);
+  mainRock.position.y = 1.08; mainRock.castShadow = true; mainRock.receiveShadow = true; intactBoulder.add(mainRock);
+  // Glowing cyan structural weak-spot crack facing Shadow Cat's leap!
   const crackGlow = new THREE.Mesh(
-    new THREE.RingGeometry(0.18, 0.30, 20),
+    new THREE.RingGeometry(0.18, 0.34, 20),
     new THREE.MeshBasicMaterial({ color: '#64f5ff', side: THREE.DoubleSide })
   );
-  crackGlow.position.set(0, 1.05, 1.22);
-  boulderGrp.add(boulderL, boulderR, crackGlow);
+  crackGlow.position.set(-1.05, 1.10, 0.48);
+  crackGlow.rotation.y = deg(-66);
+  intactBoulder.add(crackGlow);
+  boulderGrp.add(intactBoulder);
+
+  // 14 Deterministic Rigid-Body Shatter Chunks (fly, spin, bounce off cobblestones with gravity!)
+  const chunks = [];
+  for (let i = 0; i < 14; i++) {
+    const r = 0.24 + hash01(i * 19 + 3) * 0.30;
+    const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), i % 2 === 0 ? rockMat : rockDark);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.visible = false;
+    boulderGrp.add(m);
+    const ang = (i / 14) * Math.PI * 2 + hash01(i * 7) * 0.5;
+    const hSpd = 2.8 + hash01(i * 13 + 5) * 5.2;
+    const vSpd = 4.5 + hash01(i * 17 + 1) * 5.5;
+    chunks.push({
+      mesh: m,
+      r,
+      p0: [Math.cos(ang) * 0.45, 0.75 + hash01(i * 23) * 0.75, Math.sin(ang) * 0.45],
+      // Bias blast direction slightly rightward (+X) matching Shadow Cat's impact momentum!
+      v0: [Math.cos(ang) * hSpd + 2.4, vSpd, Math.sin(ang) * hSpd],
+      omega: [(hash01(i * 31) - 0.5) * 14, (hash01(i * 37) - 0.5) * 12, (hash01(i * 41) - 0.5) * 14],
+    });
+  }
   grp.add(boulderGrp);
 
   return {
     group: grp,
+    rigGrp,
     logPivot,
-    boulderL,
-    boulderR,
-    crackGlow,
+    boulderGrp,
     updateBamboo(t) {
       for (const s of stalks) {
         s.rotation.z = Math.sin(t * 1.1 + s.userData.seed) * 0.032;
       }
     },
-    setBoulderSplit(amt) {
-      boulderL.position.x = -amt * 0.95;
-      boulderL.rotation.z = amt * deg(28);
-      boulderR.position.x = amt * 0.95;
-      boulderR.rotation.z = -amt * deg(28);
-      crackGlow.visible = amt < 0.05;
+    updateBoulderPhysics(t, tImpact) {
+      if (tImpact === null || t < tImpact) {
+        intactBoulder.visible = true;
+        for (const ch of chunks) ch.mesh.visible = false;
+        return;
+      }
+      intactBoulder.visible = false;
+      const dt = t - tImpact;
+      for (const ch of chunks) {
+        ch.mesh.visible = true;
+        const st = evalBallisticBounce({
+          p0: ch.p0,
+          v0: ch.v0,
+          dt,
+          g: 26.0,
+          floorY: ch.r * 0.85,
+          restitution: 0.40,
+          friction: 0.65,
+          omega: ch.omega,
+          maxBounces: 4,
+        });
+        ch.mesh.position.set(st.pos[0], st.pos[1], st.pos[2]);
+        ch.mesh.rotation.set(st.rot[0], st.rot[1], st.rot[2]);
+      }
     },
   };
 }
 
-/** Shockwave Ring + Weak-Spot Impact Burst */
+/** Shockwave Ring */
 export function buildImpactRing3D(colorHex = '#5cf2ff') {
   const mat = new THREE.MeshBasicMaterial({
     color: colorHex, transparent: true, opacity: 0.0,

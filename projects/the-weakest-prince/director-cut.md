@@ -1,21 +1,28 @@
-# Director Cut: *The Weakest Player In Purrfect Harvest* (45–50s Smooth 30 FPS Action Short)
+# Director Cut — The Weakest Summoner In Purrfect Harvest (v2 — Physics & Cat Attack Overhaul)
 
-## 1. 3-Act Color & Lighting Arc
-- **Act 1 — The Betrayal (`p01–p02`, Purrfect Harvest Royal Plaza):** Cool twilight slate-indigo (`#1a243b`) over stone cobblestones & royal pillars, highlighting the heavy gleaming **100-Ton Golden Scythe** and stolen Mayor Crown (`#ffd454`).
-- **Act 2 — Secret Bamboo Orchard Training (`p03–p05`, Misty Bamboo Orchard):** Emerald-jade orchard mist (`#183834` → sunlit warm bamboo gold) with crisp sunbeams glinting off Gary's **Tiny 1-Coin Starter Trowel** and the splitting training boulder!
-- **Silence Drop (`drop`, `0.50s`):** High-contrast spotlight at the open town gates on Gary's calm focused eyes, Sterling's red scarf tied on his wrist, and the tiny starter trowel. Zero BGM, zero captions.
-- **Act 3 — Untouchable Comeback (`p06–end_hold`, Royal Plaza Arena):** Electric cyan dodge trails (`#5cf2ff`) + warm golden sunrise triumph (`#ffcf4d`) as Gary effortlessly slips past the Giant Guardian's massive Golden Scythe and flicks the crown cleanly off Briggs!
+## Physical Ground Rules (Enforced Every Frame)
+1. **Zero Telekinesis:** Every prop transfer is physically attached to an actual hand socket (`handSocketR/L`) before release into Newtonian rigid-body ballistic physics (`y = y0 + vy*t - 0.5*g*t^2`, floor bounce restitution, angular velocity).
+2. **Grounded Bipedal Locomotion:** Foot stride phase integrates ground travel distance `ds`, lifting the swing leg, bobbing the pelvis, rotating hips/shoulders in opposition, and emitting footstep dust puffs on foot plants.
+3. **Articulated Quadruped Cat Combat (`CatFighterRig`):** Shadow Cat, Golden Tabby, and Midnight Tuxedo use real 4-paw gallop cycles, stalk crouches with pinned ears, parabolic pounce leaps pitched along their velocity vector, 3D claw-slash VFX at exact contact, 3-frame hit-stop freeze, and crouched landings with dust bursts.
+4. **Sculpted 3D Hair on Chloe:** Replaces the flat cap/barcode bangs of `chloe_v3.glb` with volumetric 3D crown waves, curved side-swept bangs, cheek-framing locks, and physics-swinging high twin-tails + pink star clip.
+5. **Common-Sense Staging:** The 100-Ton Golden Titan Bell test pedestal is ONLY in Act 1 (`p01–p02`); Act 3 clears the Royal Plaza combat lane completely so no display signs photobomb the fight.
 
-## 2. True-3D Purrfect Harvest Game Props (`props_3d.js`)
-- **Royal Town Plaza:** Cobblestone arena (`cobble.jpg` + `cobble_n.jpg`), stepped royal dais & red-velvet Mayor's Throne, tall fluted stone pillars, iron town archway gates, crown pedestal, and the massive **100-Ton Golden Harvest Scythe** (`100-TON SCYTHE` diegetic pedestal plaque!).
-- **Misty Bamboo Orchard:** Mossy grass clearing (`grass.jpg`), 28 tall segmented emerald 3D bamboo stalks swaying gently, suspended swinging **orchard training log** (which Gary Matrix-dodges!), **cracked training boulder** (2 halves that physically split apart with glowing sparks when Gary taps the seam!), and tossed-aside heavy mythic scythe.
-- **Hero Game Tools & Combat VFX:**
-  - **Tiny 1-Coin Starter Trowel:** Nimble wood-handled miniature steel garden trowel with sparkling cyan weak-spot edge glint + smooth curved dodge ribbons!
-  - **Colossal Golden Harvest Scythe:** Heavy curved mythic gold scythe blade carried by the Giant Armored Guardian (`sir_yellow_man_v3.glb` scaled 1.45×) & Briggs!
-  - **Glowing Armor Latch & Shockwave Ring:** Faint cyan weak-spot latch on the Giant Guardian's chestplate that flashes & bursts concentric shockwave rings when tapped!
-  - **Stolen Mayor Crown (`emperor_crown_v3.glb`):** Physically arcs off Briggs's head onto Gary's head!
-
-## 3. Smooth 30 FPS Animation & YPP Compliance
-- Continuous smooth splines (`anim_engine.js`), zero stepped-on-twos stutter, all GLB characters properly scaled (`0.56×` for normal cast, `0.82×` for Giant Guardian — calibrated from our Gate 2 learnings!).
-- Container-less bold karaoke captions (`Lilita One`), completely hidden during `drop` (`0.50s`) and `end_hold` (`0.90s`).
-- Passes both `lint_onscreen_text.py` and `audit_ypp_compliance.py --strict` with zero warnings.
+## Shot List & Physical Beat Map
+- **p01 (Act 1 — 100-Ton Titan Bell Fail):** Gary grips the heavy Golden Titan Bell handle with BOTH hands, squats and strains with trembling forearms, slips backward as the bell drops under gravity (`g=26`), slams onto the stone carpet with a heavy bounce, stone dust ring, and camera trauma shake!
+- **p02 (Act 1 — Physical Crown Theft):** Briggs physically marches (`grounded stride`) up to the velvet pedestal, grabs Sterling's crown in his right hand (`handSocketR`), lifts it triumphantly, and sets it squarely onto his own head. Chloe (with her new 3D sculpted twin-tails bouncing!) laughs holding her tablet; Giant Guardian Sir Yellow Man stomps forward shaking the camera!
+- **p03 (Act 2 — Exile With Shadow Cat):** Gary walks with a heavy, slumped grounded stride across the Misty Bamboo Orchard while tiny 1-coin Shadow Cat trots eagerly on 4 animated paws right beside him, ears perked and tail swaying.
+- **p04 (Act 2 — Baker Tom's Lesson):** Baker Tom holds a heavy mythic bell in his right hand, physically tosses it backward on a ballistic gravity parabola (bounces twice onto the grass with dust puffs!), then kneels/points warmly toward tiny Shadow Cat as Gary's eyes light up.
+- **p05 (Act 2 — Log Dodge & Cat Boulder Shatter):**
+  - *First half:* Orchard training log swings on a true physical pendulum (`θ = θ_max cos(ωt)`). Gary steps, crouches low, and ducks cleanly UNDER the log with real clearance and dust puffs.
+  - *Second half:* Gary plants his stance and snaps/points at the training boulder's glowing crack. Shadow Cat crouches low, launches on a parabolic leap pitched along velocity, strikes the crack with glowing cyan claws → **3-frame hit-stop + slash arc + camera shake + 14 ballistic stone chunks flying, bouncing, and scattering across the dojo pad** while Shadow Cat backflips cleanly onto all four paws!
+- **drop (0.50s Hard Silence):** Plaza gates open; cool cyan lighting pushes in on Gary's calm focused eyes while Shadow Cat crouches right beside his boot, ears pinned back and violet-cyan aura flaring. Zero captions.
+- **p06 (Act 3 — Giant Guardian Charge):** Briggs sits laughing on the throne and points down the clear plaza; towering Sir Yellow Man charges forward with heavy camera-shaking footsteps, winding up his colossal Golden War Mace overhead.
+- **p07 (Act 3 — Sidestep + Cat Squad Attack + Weak-Spot Drop!):**
+  - Guardian swings his heavy mace straight down with anticipation → **ground slam crater shockwave + flying pebbles + camera shake!**
+  - Gary physically springs sideways out of the impact path (zero hits taken!), snaps his fingers → **3D glowing Summoner Circle** erupts around him!
+  - **Cats Attack!** Golden Tabby leaps onto the Guardian's mace arm; Midnight Tuxedo dashes between his boots; **Shadow Cat** vaults off a stone pillar on a steep ballistic dive, slashes right across the glowing cyan chest armor latch → **3-frame hit-stop + cyan X-slash + sparks + camera shake!** Sir Yellow Man staggers back off-balance, drops his mace (bounces on stone!), and crashes heavily onto one knee!
+- **p08 (Act 3 — Cats Swarm Briggs & Crown Swat Catch):**
+  - Panicked Briggs swings wildly twice (full torso wind-up + stumble recoil) while Gary cleanly ducks underneath!
+  - Gary snaps → **Golden Tabby & Midnight Tuxedo pounce onto Briggs's shoulders and legs**, sending him stumbling back flailing (Chloe gasps, twin-tails whipping back!).
+  - **Shadow Cat** launches in a crisp arc right past Briggs's face, **physically swats Sterling's crown off Briggs's head** → spinning rigid-body crown flies on an exact gravity parabola straight into **Gary's raised right hand** (`handSocketR`)!
+- **p09 & end_hold (Act 3 — Zero Hits Crowned Summoner):** Gary smoothly places Sterling's golden crown from his hand onto his own head atop the royal dais as **Shadow Cat, Golden Tabby, and Midnight Tuxedo** perch triumphantly beside him; dizzy Briggs sits crumpled below and Chloe stares wide-eyed. Final `0.90s` silent hold with zero captions.
