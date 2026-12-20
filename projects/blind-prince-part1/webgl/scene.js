@@ -342,7 +342,8 @@ async function init() {
     texLoader.loadAsync('/PurrfectHarvest_Promo/Assets/Individual_PNGs/Cats/Barn_Tabby.png').then((t) => { t.colorSpace = THREE.SRGBColorSpace; return t; }),
   ]);
 
-  if (nature.sky) scene.environment = nature.sky;
+  // Keep Poly Haven day.hdr for crisp sky dome background; skip expensive CPU SwiftShader IBL environment on --fastshadow!
+  if (nature.sky && !FAST_SHADOW) scene.environment = nature.sky;
 
   // Build Both Ultra-Detailed Worlds!
   const townSet = buildRoyalTownAndCastleSet(loadPBR, nature, kingPortraitTex);
@@ -548,6 +549,8 @@ async function init() {
       dissolvePulse(rawT, T.s06s, 0.26)
     );
     const inForest = rawT >= T.s06s;
+    townSet.group.visible = !inForest;
+    forestSet.group.visible = inForest;
 
     vfx.resetFrame();
     gary.root.visible = true;
