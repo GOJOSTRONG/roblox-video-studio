@@ -1,0 +1,64 @@
+{
+  "workspace": "video-studio",
+  "folders": {
+    "raw_videos": "raw-videos",
+    "style_reference": "style-reference",
+    "export": "export",
+    "export_youtube": "export/youtube-16x9",
+    "export_shorts": "export/shorts-9x16",
+    "export_square": "export/square-1x1",
+    "export_subtitles": "export/subtitles",
+    "audio_voiceover": "audio/voiceover",
+    "audio_bgm": "audio/bgm",
+    "audio_sfx": "audio/sfx",
+    "projects": "projects"
+  },
+  "engines": {
+    "hyperframes": {
+      "cli": "npx hyperframes",
+      "default_fps": 30,
+      "presets": {
+        "youtube_16x9": { "width": 1920, "height": 1080, "fps": 30 },
+        "shorts_9x16": { "width": 1080, "height": 1920, "fps": 30 },
+        "square_1x1": { "width": 1080, "height": 1080, "fps": 30 }
+      }
+    },
+    "ffmpeg": {
+      "video_codec": "libx264",
+      "pixel_format": "yuv420p",
+      "crf": 18,
+      "preset": "medium",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "audio_sample_rate": 48000,
+      "loudness_lufs": -14,
+      "true_peak_db": -1.5
+    },
+    "whisper": {
+      "default_model": "base",
+      "high_accuracy_model": "large-v3-turbo",
+      "word_timestamps": true,
+      "output_formats": ["json", "srt", "vtt"]
+    },
+    "edge_tts": {
+      "default_voice": "en-US-AndrewMultilingualNeural",
+      "alt_voices": [
+        "en-US-AriaNeural",
+        "en-US-GuyNeural",
+        "en-US-EmmaMultilingualNeural",
+        "en-PH-RosaNeural",
+        "en-PH-JamesNeural"
+      ],
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "volume": "+0%"
+    }
+  },
+  "cloud": {
+    "ssh_config": "video-cloud.conf",
+    "host": "video-cloud",
+    "remote_workspace": "/workspace",
+    "expected_fingerprint": "<set-from-video-cloud.conf>",
+    "requires_codex_cli_for_ssh_tunnel": true
+  }
+}

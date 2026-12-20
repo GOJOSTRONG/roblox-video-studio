@@ -1,0 +1,197 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "defaults": {
+    "rate": "+14%",
+    "pitch": "+38Hz"
+  },
+  "segments": [
+    {
+      "id": "e01a",
+      "text": "In this town, everybody goes out partying on Cat Gala Night, except me.",
+      "pause": 0.16,
+      "tag": "act1"
+    },
+    {
+      "id": "e01b",
+      "text": "Huss! Huss! Huss!",
+      "rate": "+22%",
+      "pitch": "+48Hz",
+      "pause": 0.24,
+      "tag": "special"
+    },
+    {
+      "id": "e02",
+      "text": "All 500 citizens are dancing under neon lights while I'm locked inside my barn at midnight.",
+      "pause": 0.28,
+      "tag": "act1"
+    },
+    {
+      "id": "e03",
+      "text": "Nobody remembers Rule Number 1 of the Gala: when the Midnight Bell rings, the Mayor feeds every cat that shows up.",
+      "pitch": "+36Hz",
+      "pause": 0.30,
+      "tag": "act1"
+    },
+    {
+      "id": "e04",
+      "text": "Last year, retired Mayor Sterling spent 90,000 gold just surviving 500 hungry cats.",
+      "pause": 0.26,
+      "tag": "act1"
+    },
+    {
+      "id": "e05",
+      "text": "Tonight, he's chilling in black shades sipping lemonade while I'm wrapping mega tuna bowls at lightspeed.",
+      "pitch": "+40Hz",
+      "pause": 0.16,
+      "tag": "act1"
+    },
+    {
+      "id": "e06",
+      "text": "Huss! Huss! Huss!",
+      "rate": "+24%",
+      "pitch": "+48Hz",
+      "pause": 0.26,
+      "tag": "special"
+    },
+    {
+      "id": "e07",
+      "text": "Rich kid Briggs struts onto the glowing stage in a purple tux, flexing his 25,000 C.P.S. Diamond Cat.",
+      "pause": 0.26,
+      "tag": "act1"
+    },
+    {
+      "id": "e08a",
+      "text": "Chloe aims her live scanner straight through my barn window and laughs to the whole square.",
+      "pitch": "+40Hz",
+      "pause": 0.18,
+      "tag": "act1"
+    },
+    {
+      "id": "e08b",
+      "text": "Look at Mayor Gary doing weird ninja moves in the mud!",
+      "rate": "+16%",
+      "pitch": "+44Hz",
+      "pause": 0.28,
+      "tag": "act1"
+    },
+    {
+      "id": "e09a",
+      "text": "Briggs grabs the microphone and smirks.",
+      "rate": "+10%",
+      "pitch": "+36Hz",
+      "pause": 0.18,
+      "tag": "act1"
+    },
+    {
+      "id": "e09b",
+      "text": "Since Gary skipped the Gala, I'm taking the Mayor Hat, and I'm paying for tonight's feast!",
+      "pitch": "+40Hz",
+      "pause": 0.26,
+      "tag": "act1"
+    },
+    {
+      "id": "e10",
+      "text": "Sterling spits out his lemonade and yells, Wait, kid, you didn't count the cats!",
+      "rate": "+18%",
+      "pitch": "+44Hz",
+      "pause": 0.04,
+      "tag": "reveal"
+    },
+    {
+      "id": "drop",
+      "silence": 0.55
+    },
+    {
+      "id": "e11",
+      "text": "Dong! Midnight hits.",
+      "rate": "+6%",
+      "pitch": "+30Hz",
+      "pause": 0.22,
+      "tag": "reveal"
+    },
+    {
+      "id": "e12a",
+      "text": "Turns out, my 1,000,000 C.P.S. Cosmic Cat didn't just bring our town's 500 cats.",
+      "pause": 0.20,
+      "tag": "reveal"
+    },
+    {
+      "id": "e12b",
+      "text": "It summoned 2,500 hungry stray cats from 3 neighboring towns straight onto Briggs's V.I.P. stage!",
+      "rate": "+16%",
+      "pitch": "+44Hz",
+      "pause": 0.28,
+      "tag": "reveal"
+    },
+    {
+      "id": "e13",
+      "text": "His fancy platter vanishes in 1 second, his 50,000 gold wallet hits zero, and 2,500 cats start meowing like jet engines.",
+      "rate": "+18%",
+      "pitch": "+44Hz",
+      "pause": 0.26,
+      "tag": "reveal"
+    },
+    {
+      "id": "e14a",
+      "text": "Then my barn doors blast open.",
+      "rate": "+10%",
+      "pitch": "+34Hz",
+      "pause": 0.18,
+      "tag": "special"
+    },
+    {
+      "id": "e14b",
+      "text": "I slide across the plaza with a golden tower of 2,500 speed-wrapped tuna feasts.",
+      "rate": "+16%",
+      "pitch": "+42Hz",
+      "pause": 0.16,
+      "tag": "special"
+    },
+    {
+      "id": "e15",
+      "text": "Huss! Huss! Huss!",
+      "rate": "+24%",
+      "pitch": "+50Hz",
+      "pause": 0.22,
+      "tag": "special"
+    },
+    {
+      "id": "e16",
+      "text": "Bowls fly left, right, and center until every single cat glows golden and purrs in sync.",
+      "pitch": "+42Hz",
+      "pause": 0.24,
+      "tag": "special"
+    },
+    {
+      "id": "e17a",
+      "text": "Chloe's scanner explodes at 5,000,000 C.P.S., Briggs faints into empty tuna cans, and Sterling grins.",
+      "rate": "+16%",
+      "pitch": "+42Hz",
+      "pause": 0.20,
+      "tag": "special"
+    },
+    {
+      "id": "e17b",
+      "text": "That boy really hussed.",
+      "rate": "+6%",
+      "pitch": "+32Hz",
+      "pause": 0.30,
+      "tag": "reveal"
+    },
+    {
+      "id": "e18a",
+      "text": "Next Friday, 5 neighboring towns invited me to feed 10,000 cats, so grab your headphones.",
+      "pitch": "+40Hz",
+      "pause": 0.16,
+      "tag": "act1"
+    },
+    {
+      "id": "e18b",
+      "text": "Huss! Huss! Huss! Because...",
+      "rate": "+22%",
+      "pitch": "+48Hz",
+      "pause": 0.08,
+      "tag": "special"
+    }
+  ]
+}

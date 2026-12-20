@@ -1,0 +1,2254 @@
+{
+ "duration": 113.632,
+ "segments": [
+  {
+   "id": "e01a",
+   "tag": "act1",
+   "text": "In this town, everybody goes out partying on Cat Gala Night, except me.",
+   "start": 0.0,
+   "end": 3.769
+  },
+  {
+   "id": "e01b",
+   "tag": "special",
+   "text": "Huss! Huss! Huss!",
+   "start": 3.929,
+   "end": 5.709
+  },
+  {
+   "id": "e02",
+   "tag": "act1",
+   "text": "All 500 citizens are dancing under neon lights while I'm locked inside my barn at midnight.",
+   "start": 5.949,
+   "end": 10.793
+  },
+  {
+   "id": "e03",
+   "tag": "act1",
+   "text": "Nobody remembers Rule Number 1 of the Gala: when the Midnight Bell rings, the Mayor feeds every cat that shows up.",
+   "start": 11.073,
+   "end": 17.441
+  },
+  {
+   "id": "e04",
+   "tag": "act1",
+   "text": "Last year, retired Mayor Sterling spent 90,000 gold just surviving 500 hungry cats.",
+   "start": 17.741,
+   "end": 23.21
+  },
+  {
+   "id": "e05",
+   "tag": "act1",
+   "text": "Tonight, he's chilling in black shades sipping lemonade while I'm wrapping mega tuna bowls at lightspeed.",
+   "start": 23.47,
+   "end": 28.632
+  },
+  {
+   "id": "e06",
+   "tag": "special",
+   "text": "Huss! Huss! Huss!",
+   "start": 28.792,
+   "end": 30.544
+  },
+  {
+   "id": "e07",
+   "tag": "act1",
+   "text": "Rich kid Briggs struts onto the glowing stage in a purple tux, flexing his 25,000 C.P.S. Diamond Cat.",
+   "start": 30.805,
+   "end": 37.852
+  },
+  {
+   "id": "e08a",
+   "tag": "act1",
+   "text": "Chloe aims her live scanner straight through my barn window and laughs to the whole square.",
+   "start": 38.112,
+   "end": 42.649
+  },
+  {
+   "id": "e08b",
+   "tag": "act1",
+   "text": "Look at Mayor Gary doing weird ninja moves in the mud!",
+   "start": 42.829,
+   "end": 46.202
+  },
+  {
+   "id": "e09a",
+   "tag": "act1",
+   "text": "Briggs grabs the microphone and smirks.",
+   "start": 46.482,
+   "end": 48.793
+  },
+  {
+   "id": "e09b",
+   "tag": "act1",
+   "text": "Since Gary skipped the Gala, I'm taking the Mayor Hat, and I'm paying for tonight's feast!",
+   "start": 48.973,
+   "end": 53.729
+  },
+  {
+   "id": "e10",
+   "tag": "reveal",
+   "text": "Sterling spits out his lemonade and yells, Wait, kid, you didn't count the cats!",
+   "start": 53.989,
+   "end": 58.165
+  },
+  {
+   "id": "drop",
+   "tag": "silence",
+   "text": "",
+   "start": 58.20483333333333,
+   "end": 58.75483333333333
+  },
+  {
+   "id": "e11",
+   "tag": "reveal",
+   "text": "Dong! Midnight hits.",
+   "start": 58.755,
+   "end": 60.44
+  },
+  {
+   "id": "e12a",
+   "tag": "reveal",
+   "text": "Turns out, my 1,000,000 C.P.S. Cosmic Cat didn't just bring our town's 500 cats.",
+   "start": 60.66,
+   "end": 65.898
+  },
+  {
+   "id": "e12b",
+   "tag": "reveal",
+   "text": "It summoned 2,500 hungry stray cats from 3 neighboring towns straight onto Briggs's V.I.P. stage!",
+   "start": 66.098,
+   "end": 72.478
+  },
+  {
+   "id": "e13",
+   "tag": "reveal",
+   "text": "His fancy platter vanishes in 1 second, his 50,000 gold wallet hits zero, and 2,500 cats start meowing like jet engines.",
+   "start": 72.758,
+   "end": 80.631
+  },
+  {
+   "id": "e14a",
+   "tag": "special",
+   "text": "Then my barn doors blast open.",
+   "start": 80.891,
+   "end": 82.599
+  },
+  {
+   "id": "e14b",
+   "tag": "special",
+   "text": "I slide across the plaza with a golden tower of 2,500 speed-wrapped tuna feasts.",
+   "start": 82.779,
+   "end": 88.307
+  },
+  {
+   "id": "e15",
+   "tag": "special",
+   "text": "Huss! Huss! Huss!",
+   "start": 88.467,
+   "end": 90.2
+  },
+  {
+   "id": "e16",
+   "tag": "special",
+   "text": "Bowls fly left, right, and center until every single cat glows golden and purrs in sync.",
+   "start": 90.42,
+   "end": 96.733
+  },
+  {
+   "id": "e17a",
+   "tag": "special",
+   "text": "Chloe's scanner explodes at 5,000,000 C.P.S., Briggs faints into empty tuna cans, and Sterling grins.",
+   "start": 96.973,
+   "end": 103.277
+  },
+  {
+   "id": "e17b",
+   "tag": "reveal",
+   "text": "That boy really hussed.",
+   "start": 103.477,
+   "end": 104.584
+  },
+  {
+   "id": "e18a",
+   "tag": "act1",
+   "text": "Next Friday, 5 neighboring towns invited me to feed 10,000 cats, so grab your headphones.",
+   "start": 104.884,
+   "end": 110.813
+  },
+  {
+   "id": "e18b",
+   "tag": "special",
+   "text": "Huss! Huss! Huss! Because...",
+   "start": 110.973,
+   "end": 113.552
+  }
+ ],
+ "words": [
+  {
+   "text": "In",
+   "start": 0.05,
+   "end": 0.127,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "this",
+   "start": 0.127,
+   "end": 0.269,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "town",
+   "start": 0.269,
+   "end": 0.62,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "everybody",
+   "start": 0.861,
+   "end": 1.179,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "goes",
+   "start": 1.19,
+   "end": 1.388,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "out",
+   "start": 1.388,
+   "end": 1.53,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "partying",
+   "start": 1.53,
+   "end": 1.892,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "on",
+   "start": 1.892,
+   "end": 2.057,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "Cat",
+   "start": 2.068,
+   "end": 2.364,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "Gala",
+   "start": 2.375,
+   "end": 2.616,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "Night",
+   "start": 2.627,
+   "end": 2.901,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "except",
+   "start": 3.087,
+   "end": 3.471,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "me",
+   "start": 3.471,
+   "end": 3.679,
+   "seg": "e01a",
+   "tag": "act1"
+  },
+  {
+   "text": "Huss",
+   "start": 3.979,
+   "end": 4.287,
+   "seg": "e01b",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 4.615,
+   "end": 4.942,
+   "seg": "e01b",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 5.281,
+   "end": 5.619,
+   "seg": "e01b",
+   "tag": "special"
+  },
+  {
+   "text": "All",
+   "start": 5.999,
+   "end": 6.13,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "500",
+   "start": 6.141,
+   "end": 6.591,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "citizens",
+   "start": 6.591,
+   "end": 7.106,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "are",
+   "start": 7.161,
+   "end": 7.38,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "dancing",
+   "start": 7.479,
+   "end": 8.005,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "under",
+   "start": 8.005,
+   "end": 8.181,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "neon",
+   "start": 8.192,
+   "end": 8.521,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "lights",
+   "start": 8.532,
+   "end": 8.85,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "while",
+   "start": 8.861,
+   "end": 8.981,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "I'm",
+   "start": 8.981,
+   "end": 9.113,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "locked",
+   "start": 9.124,
+   "end": 9.42,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "inside",
+   "start": 9.42,
+   "end": 9.749,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "my",
+   "start": 9.76,
+   "end": 9.88,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "barn",
+   "start": 9.88,
+   "end": 10.143,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "at",
+   "start": 10.143,
+   "end": 10.198,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "midnight",
+   "start": 10.209,
+   "end": 10.703,
+   "seg": "e02",
+   "tag": "act1"
+  },
+  {
+   "text": "Nobody",
+   "start": 11.123,
+   "end": 11.441,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "remembers",
+   "start": 11.441,
+   "end": 11.857,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Rule",
+   "start": 11.868,
+   "end": 12.274,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Number",
+   "start": 12.384,
+   "end": 12.702,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "1",
+   "start": 12.702,
+   "end": 12.822,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "of",
+   "start": 12.822,
+   "end": 12.855,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 12.855,
+   "end": 12.91,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Gala",
+   "start": 12.91,
+   "end": 13.217,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "when",
+   "start": 13.678,
+   "end": 13.754,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 13.754,
+   "end": 13.787,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Midnight",
+   "start": 13.787,
+   "end": 14.16,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Bell",
+   "start": 14.16,
+   "end": 14.368,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "rings",
+   "start": 14.368,
+   "end": 14.818,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 14.982,
+   "end": 15.07,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Mayor",
+   "start": 15.07,
+   "end": 15.377,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "feeds",
+   "start": 15.377,
+   "end": 15.914,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "every",
+   "start": 16.035,
+   "end": 16.287,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "cat",
+   "start": 16.287,
+   "end": 16.638,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "that",
+   "start": 16.715,
+   "end": 16.824,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "shows",
+   "start": 16.824,
+   "end": 17.131,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "up",
+   "start": 17.131,
+   "end": 17.351,
+   "seg": "e03",
+   "tag": "act1"
+  },
+  {
+   "text": "Last",
+   "start": 17.791,
+   "end": 18.054,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "year",
+   "start": 18.054,
+   "end": 18.372,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "retired",
+   "start": 18.591,
+   "end": 19.063,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "Mayor",
+   "start": 19.063,
+   "end": 19.37,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "Sterling",
+   "start": 19.37,
+   "end": 19.775,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "spent",
+   "start": 19.786,
+   "end": 20.06,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "90,000",
+   "start": 20.06,
+   "end": 20.795,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "gold",
+   "start": 20.795,
+   "end": 21.102,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "just",
+   "start": 21.201,
+   "end": 21.387,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "surviving",
+   "start": 21.398,
+   "end": 21.848,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "500",
+   "start": 21.848,
+   "end": 22.374,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "hungry",
+   "start": 22.385,
+   "end": 22.626,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "cats",
+   "start": 22.626,
+   "end": 23.12,
+   "seg": "e04",
+   "tag": "act1"
+  },
+  {
+   "text": "Tonight",
+   "start": 23.52,
+   "end": 23.86,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "he's",
+   "start": 24.068,
+   "end": 24.21,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "chilling",
+   "start": 24.21,
+   "end": 24.605,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "in",
+   "start": 24.616,
+   "end": 24.715,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "black",
+   "start": 24.726,
+   "end": 25.077,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "shades",
+   "start": 25.088,
+   "end": 25.46,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "sipping",
+   "start": 25.636,
+   "end": 25.987,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "lemonade",
+   "start": 25.987,
+   "end": 26.371,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "while",
+   "start": 26.568,
+   "end": 26.743,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "I'm",
+   "start": 26.743,
+   "end": 26.886,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "wrapping",
+   "start": 26.897,
+   "end": 27.226,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "mega",
+   "start": 27.226,
+   "end": 27.434,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "tuna",
+   "start": 27.434,
+   "end": 27.686,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "bowls",
+   "start": 27.686,
+   "end": 27.971,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "at",
+   "start": 27.982,
+   "end": 28.048,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "lightspeed",
+   "start": 28.048,
+   "end": 28.542,
+   "seg": "e05",
+   "tag": "act1"
+  },
+  {
+   "text": "Huss",
+   "start": 28.842,
+   "end": 29.164,
+   "seg": "e06",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 29.507,
+   "end": 29.809,
+   "seg": "e06",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 30.152,
+   "end": 30.455,
+   "seg": "e06",
+   "tag": "special"
+  },
+  {
+   "text": "Rich",
+   "start": 30.855,
+   "end": 31.074,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "kid",
+   "start": 31.085,
+   "end": 31.381,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "Briggs",
+   "start": 31.392,
+   "end": 31.841,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "struts",
+   "start": 31.962,
+   "end": 32.423,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "onto",
+   "start": 32.51,
+   "end": 32.653,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 32.653,
+   "end": 32.74,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "glowing",
+   "start": 32.74,
+   "end": 33.168,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "stage",
+   "start": 33.179,
+   "end": 33.672,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "in",
+   "start": 33.673,
+   "end": 33.749,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "a",
+   "start": 33.749,
+   "end": 33.793,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "purple",
+   "start": 33.793,
+   "end": 34.155,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "tux",
+   "start": 34.155,
+   "end": 34.626,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "flexing",
+   "start": 34.857,
+   "end": 35.284,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "his",
+   "start": 35.284,
+   "end": 35.394,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "25,000",
+   "start": 35.405,
+   "end": 36.458,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "C.P.S.",
+   "start": 36.458,
+   "end": 37.115,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "Diamond",
+   "start": 37.115,
+   "end": 37.412,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "Cat",
+   "start": 37.423,
+   "end": 37.762,
+   "seg": "e07",
+   "tag": "act1"
+  },
+  {
+   "text": "Chloe",
+   "start": 38.162,
+   "end": 38.426,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "aims",
+   "start": 38.437,
+   "end": 38.612,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "her",
+   "start": 38.623,
+   "end": 38.733,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "live",
+   "start": 38.733,
+   "end": 39.083,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "scanner",
+   "start": 39.094,
+   "end": 39.434,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "straight",
+   "start": 39.445,
+   "end": 39.829,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "through",
+   "start": 39.873,
+   "end": 40.005,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "my",
+   "start": 40.005,
+   "end": 40.136,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "barn",
+   "start": 40.136,
+   "end": 40.399,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "window",
+   "start": 40.41,
+   "end": 40.849,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "and",
+   "start": 40.991,
+   "end": 41.167,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "laughs",
+   "start": 41.167,
+   "end": 41.693,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "to",
+   "start": 41.759,
+   "end": 41.836,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 41.836,
+   "end": 41.901,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "whole",
+   "start": 41.912,
+   "end": 42.11,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "square",
+   "start": 42.11,
+   "end": 42.559,
+   "seg": "e08a",
+   "tag": "act1"
+  },
+  {
+   "text": "Look",
+   "start": 42.879,
+   "end": 42.987,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "at",
+   "start": 42.987,
+   "end": 43.041,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "Mayor",
+   "start": 43.041,
+   "end": 43.353,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "Gary",
+   "start": 43.353,
+   "end": 43.785,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "doing",
+   "start": 43.903,
+   "end": 44.194,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "weird",
+   "start": 44.194,
+   "end": 44.485,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "ninja",
+   "start": 44.485,
+   "end": 45.002,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "moves",
+   "start": 45.347,
+   "end": 45.692,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "in",
+   "start": 45.692,
+   "end": 45.746,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 45.746,
+   "end": 45.8,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "mud",
+   "start": 45.8,
+   "end": 46.112,
+   "seg": "e08b",
+   "tag": "act1"
+  },
+  {
+   "text": "Briggs",
+   "start": 46.532,
+   "end": 46.759,
+   "seg": "e09a",
+   "tag": "act1"
+  },
+  {
+   "text": "grabs",
+   "start": 46.759,
+   "end": 47.089,
+   "seg": "e09a",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 47.089,
+   "end": 47.157,
+   "seg": "e09a",
+   "tag": "act1"
+  },
+  {
+   "text": "microphone",
+   "start": 47.157,
+   "end": 47.828,
+   "seg": "e09a",
+   "tag": "act1"
+  },
+  {
+   "text": "and",
+   "start": 47.987,
+   "end": 48.089,
+   "seg": "e09a",
+   "tag": "act1"
+  },
+  {
+   "text": "smirks",
+   "start": 48.1,
+   "end": 48.703,
+   "seg": "e09a",
+   "tag": "act1"
+  },
+  {
+   "text": "Since",
+   "start": 49.023,
+   "end": 49.297,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "Gary",
+   "start": 49.308,
+   "end": 49.582,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "skipped",
+   "start": 49.582,
+   "end": 49.867,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 49.867,
+   "end": 49.944,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "Gala",
+   "start": 49.944,
+   "end": 50.316,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "I'm",
+   "start": 50.7,
+   "end": 50.843,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "taking",
+   "start": 50.854,
+   "end": 51.117,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "the",
+   "start": 51.117,
+   "end": 51.172,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "Mayor",
+   "start": 51.183,
+   "end": 51.413,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "Hat",
+   "start": 51.413,
+   "end": 51.72,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "and",
+   "start": 52.082,
+   "end": 52.159,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "I'm",
+   "start": 52.159,
+   "end": 52.279,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "paying",
+   "start": 52.279,
+   "end": 52.652,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "for",
+   "start": 52.663,
+   "end": 52.805,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "tonight's",
+   "start": 52.806,
+   "end": 53.145,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "feast",
+   "start": 53.145,
+   "end": 53.639,
+   "seg": "e09b",
+   "tag": "act1"
+  },
+  {
+   "text": "Sterling",
+   "start": 54.039,
+   "end": 54.41,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "spits",
+   "start": 54.42,
+   "end": 54.706,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "out",
+   "start": 54.717,
+   "end": 54.833,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "his",
+   "start": 54.844,
+   "end": 54.95,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "lemonade",
+   "start": 54.95,
+   "end": 55.395,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "and",
+   "start": 55.501,
+   "end": 55.649,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "yells",
+   "start": 55.66,
+   "end": 56.041,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "Wait",
+   "start": 56.189,
+   "end": 56.486,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "kid",
+   "start": 56.624,
+   "end": 56.899,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "you",
+   "start": 57.121,
+   "end": 57.174,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "didn't",
+   "start": 57.185,
+   "end": 57.365,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "count",
+   "start": 57.376,
+   "end": 57.545,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "the",
+   "start": 57.545,
+   "end": 57.598,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "cats",
+   "start": 57.598,
+   "end": 58.075,
+   "seg": "e10",
+   "tag": "reveal"
+  },
+  {
+   "text": "Dong",
+   "start": 58.805,
+   "end": 59.218,
+   "seg": "e11",
+   "tag": "reveal"
+  },
+  {
+   "text": "Midnight",
+   "start": 59.607,
+   "end": 59.902,
+   "seg": "e11",
+   "tag": "reveal"
+  },
+  {
+   "text": "hits",
+   "start": 59.902,
+   "end": 60.35,
+   "seg": "e11",
+   "tag": "reveal"
+  },
+  {
+   "text": "Turns",
+   "start": 60.71,
+   "end": 60.951,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "out",
+   "start": 60.962,
+   "end": 61.236,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "my",
+   "start": 61.4,
+   "end": 61.543,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "1,000,000",
+   "start": 61.554,
+   "end": 62.289,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "C.P.S.",
+   "start": 62.289,
+   "end": 62.749,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "Cosmic",
+   "start": 62.749,
+   "end": 63.111,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "Cat",
+   "start": 63.111,
+   "end": 63.396,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "didn't",
+   "start": 63.593,
+   "end": 63.802,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "just",
+   "start": 63.802,
+   "end": 63.955,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "bring",
+   "start": 63.966,
+   "end": 64.142,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "our",
+   "start": 64.142,
+   "end": 64.273,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "town's",
+   "start": 64.273,
+   "end": 64.668,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "500",
+   "start": 64.679,
+   "end": 65.315,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "cats",
+   "start": 65.326,
+   "end": 65.808,
+   "seg": "e12a",
+   "tag": "reveal"
+  },
+  {
+   "text": "It",
+   "start": 66.148,
+   "end": 66.213,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "summoned",
+   "start": 66.224,
+   "end": 66.526,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "2,500",
+   "start": 66.536,
+   "end": 67.776,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "hungry",
+   "start": 67.776,
+   "end": 68.142,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "stray",
+   "start": 68.142,
+   "end": 68.498,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "cats",
+   "start": 68.498,
+   "end": 68.864,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "from",
+   "start": 68.875,
+   "end": 69.047,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "3",
+   "start": 69.047,
+   "end": 69.413,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "neighboring",
+   "start": 69.413,
+   "end": 69.748,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "towns",
+   "start": 69.758,
+   "end": 70.092,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "straight",
+   "start": 70.092,
+   "end": 70.47,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "onto",
+   "start": 70.599,
+   "end": 70.804,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "Briggs's",
+   "start": 70.814,
+   "end": 71.364,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "V.I.P.",
+   "start": 71.364,
+   "end": 71.806,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "stage",
+   "start": 71.816,
+   "end": 72.388,
+   "seg": "e12b",
+   "tag": "reveal"
+  },
+  {
+   "text": "His",
+   "start": 72.808,
+   "end": 72.924,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "fancy",
+   "start": 72.935,
+   "end": 73.358,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "platter",
+   "start": 73.358,
+   "end": 73.676,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "vanishes",
+   "start": 73.676,
+   "end": 74.121,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "in",
+   "start": 74.121,
+   "end": 74.238,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "1 second",
+   "start": 74.238,
+   "end": 74.863,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "his",
+   "start": 75.043,
+   "end": 75.149,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "50,000",
+   "start": 75.159,
+   "end": 75.858,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "gold",
+   "start": 75.869,
+   "end": 76.092,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "wallet",
+   "start": 76.092,
+   "end": 76.462,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "hits",
+   "start": 76.462,
+   "end": 76.78,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "zero",
+   "start": 76.791,
+   "end": 77.214,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "and",
+   "start": 77.5,
+   "end": 77.596,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "2,500",
+   "start": 77.596,
+   "end": 78.454,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "cats",
+   "start": 78.454,
+   "end": 78.825,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "start",
+   "start": 78.994,
+   "end": 79.259,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "meowing",
+   "start": 79.259,
+   "end": 79.683,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "like",
+   "start": 79.683,
+   "end": 79.82,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "jet",
+   "start": 79.831,
+   "end": 80.053,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "engines",
+   "start": 80.064,
+   "end": 80.541,
+   "seg": "e13",
+   "tag": "reveal"
+  },
+  {
+   "text": "Then",
+   "start": 80.941,
+   "end": 81.009,
+   "seg": "e14a",
+   "tag": "special"
+  },
+  {
+   "text": "my",
+   "start": 81.009,
+   "end": 81.122,
+   "seg": "e14a",
+   "tag": "special"
+  },
+  {
+   "text": "barn",
+   "start": 81.122,
+   "end": 81.452,
+   "seg": "e14a",
+   "tag": "special"
+  },
+  {
+   "text": "doors",
+   "start": 81.452,
+   "end": 81.804,
+   "seg": "e14a",
+   "tag": "special"
+  },
+  {
+   "text": "blast",
+   "start": 81.816,
+   "end": 82.225,
+   "seg": "e14a",
+   "tag": "special"
+  },
+  {
+   "text": "open",
+   "start": 82.225,
+   "end": 82.509,
+   "seg": "e14a",
+   "tag": "special"
+  },
+  {
+   "text": "I",
+   "start": 82.829,
+   "end": 82.883,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "slide",
+   "start": 82.883,
+   "end": 83.206,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "across",
+   "start": 83.206,
+   "end": 83.529,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "the",
+   "start": 83.529,
+   "end": 83.605,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "plaza",
+   "start": 83.605,
+   "end": 84.1,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "with",
+   "start": 84.133,
+   "end": 84.284,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "a",
+   "start": 84.284,
+   "end": 84.327,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "golden",
+   "start": 84.337,
+   "end": 84.769,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "tower",
+   "start": 84.769,
+   "end": 85.21,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "of",
+   "start": 85.35,
+   "end": 85.426,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "2,500",
+   "start": 85.426,
+   "end": 86.633,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "speed-wrapped",
+   "start": 86.644,
+   "end": 87.409,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "tuna",
+   "start": 87.473,
+   "end": 87.689,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "feasts",
+   "start": 87.7,
+   "end": 88.217,
+   "seg": "e14b",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 88.517,
+   "end": 88.819,
+   "seg": "e15",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 89.162,
+   "end": 89.464,
+   "seg": "e15",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 89.807,
+   "end": 90.11,
+   "seg": "e15",
+   "tag": "special"
+  },
+  {
+   "text": "Bowls",
+   "start": 90.47,
+   "end": 90.722,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "fly",
+   "start": 90.722,
+   "end": 90.963,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "left",
+   "start": 90.963,
+   "end": 91.413,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "right",
+   "start": 91.763,
+   "end": 92.125,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "and",
+   "start": 92.356,
+   "end": 92.432,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "center",
+   "start": 92.443,
+   "end": 93.013,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "until",
+   "start": 93.134,
+   "end": 93.43,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "every",
+   "start": 93.551,
+   "end": 93.913,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "single",
+   "start": 93.924,
+   "end": 94.263,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "cat",
+   "start": 94.263,
+   "end": 94.625,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "glows",
+   "start": 94.636,
+   "end": 94.987,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "golden",
+   "start": 94.998,
+   "end": 95.47,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "and",
+   "start": 95.623,
+   "end": 95.722,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "purrs",
+   "start": 95.722,
+   "end": 96.117,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "in",
+   "start": 96.127,
+   "end": 96.204,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "sync",
+   "start": 96.204,
+   "end": 96.643,
+   "seg": "e16",
+   "tag": "special"
+  },
+  {
+   "text": "Chloe's",
+   "start": 97.023,
+   "end": 97.335,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "scanner",
+   "start": 97.346,
+   "end": 97.637,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "explodes",
+   "start": 97.648,
+   "end": 98.09,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "at",
+   "start": 98.09,
+   "end": 98.154,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "5,000,000",
+   "start": 98.165,
+   "end": 98.973,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "C.P.S.",
+   "start": 98.973,
+   "end": 99.728,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "Briggs",
+   "start": 99.965,
+   "end": 100.309,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "faints",
+   "start": 100.32,
+   "end": 100.697,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "into",
+   "start": 100.708,
+   "end": 100.902,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "empty",
+   "start": 101.01,
+   "end": 101.225,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "tuna",
+   "start": 101.236,
+   "end": 101.484,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "cans",
+   "start": 101.495,
+   "end": 102.001,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "and",
+   "start": 102.174,
+   "end": 102.303,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "Sterling",
+   "start": 102.303,
+   "end": 102.659,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "grins",
+   "start": 102.669,
+   "end": 103.187,
+   "seg": "e17a",
+   "tag": "special"
+  },
+  {
+   "text": "That",
+   "start": 103.527,
+   "end": 103.645,
+   "seg": "e17b",
+   "tag": "reveal"
+  },
+  {
+   "text": "boy",
+   "start": 103.645,
+   "end": 103.798,
+   "seg": "e17b",
+   "tag": "reveal"
+  },
+  {
+   "text": "really",
+   "start": 103.798,
+   "end": 103.987,
+   "seg": "e17b",
+   "tag": "reveal"
+  },
+  {
+   "text": "hussed",
+   "start": 103.987,
+   "end": 104.494,
+   "seg": "e17b",
+   "tag": "reveal"
+  },
+  {
+   "text": "Next",
+   "start": 104.934,
+   "end": 105.109,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "Friday",
+   "start": 105.109,
+   "end": 105.57,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "5",
+   "start": 105.745,
+   "end": 106.063,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "neighboring",
+   "start": 106.074,
+   "end": 106.359,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "towns",
+   "start": 106.359,
+   "end": 106.787,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "invited",
+   "start": 106.787,
+   "end": 107.236,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "me",
+   "start": 107.236,
+   "end": 107.445,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "to",
+   "start": 107.598,
+   "end": 107.697,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "feed",
+   "start": 107.697,
+   "end": 108.179,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "10,000",
+   "start": 108.311,
+   "end": 109.045,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "cats",
+   "start": 109.045,
+   "end": 109.451,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "so",
+   "start": 109.638,
+   "end": 109.813,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "grab",
+   "start": 109.824,
+   "end": 110.021,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "your",
+   "start": 110.021,
+   "end": 110.098,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "headphones",
+   "start": 110.098,
+   "end": 110.723,
+   "seg": "e18a",
+   "tag": "act1"
+  },
+  {
+   "text": "Huss",
+   "start": 111.023,
+   "end": 111.33,
+   "seg": "e18b",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 111.679,
+   "end": 111.996,
+   "seg": "e18b",
+   "tag": "special"
+  },
+  {
+   "text": "Huss",
+   "start": 112.345,
+   "end": 112.683,
+   "seg": "e18b",
+   "tag": "special"
+  },
+  {
+   "text": "Because",
+   "start": 113.011,
+   "end": 113.462,
+   "seg": "e18b",
+   "tag": "special"
+  }
+ ]
+}

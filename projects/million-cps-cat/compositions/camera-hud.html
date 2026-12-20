@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .cam-corner {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-color: rgba(255, 255, 255, 0.72);
+      border-style: solid;
+      border-width: 0;
+    }
+    #hud-tl { left: 48px; top: 96px; border-top-width: 6px; border-left-width: 6px; }
+    #hud-tr { right: 48px; top: 96px; border-top-width: 6px; border-right-width: 6px; }
+    #hud-bl { left: 48px; bottom: 140px; border-bottom-width: 6px; border-left-width: 6px; }
+    #hud-br { right: 48px; bottom: 140px; border-bottom-width: 6px; border-right-width: 6px; }
+
+    #hud-rec-bar {
+      position: absolute;
+      left: 120px;
+      top: 104px;
+      right: 120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      font-size: 23px;
+      font-weight: 700;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.85);
+    }
+    .hud-rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.76);
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      padding: 6px 14px;
+    }
+    #hud-zoom-box {
+      position: relative;
+      min-width: 280px;
+      height: 44px;
+      background: rgba(15, 23, 42, 0.76);
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+    }
+    .hud-zoom-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #hud-rec-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ef4444;
+      display: inline-block;
+    }
+
+    /* LIVE MC REACTION FACE CAM PiP using REAL VIDEO_ASSETS_REFERRENCES MC Portraits! */
+    #hud-mc-cam {
+      position: absolute;
+      left: 120px;
+      top: 176px;
+      width: 222px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 5px solid #38bdf8;
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+    #hud-mc-cam-danger {
+      position: absolute;
+      inset: -5px;
+      border: 5px solid #ef4444;
+      border-radius: 18px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #hud-mc-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: #7dd3fc;
+      text-align: center;
+      margin-bottom: 6px;
+      letter-spacing: 0.8px;
+    }
+    #hud-mc-face-box {
+      position: relative;
+      width: 192px;
+      height: 180px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .mc-expr {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 192px;
+      height: 180px;
+      object-fit: contain;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #hud-mc-mood-wrap {
+      position: relative;
+      height: 28px;
+      margin-top: 6px;
+    }
+    .mc-mood-lbl {
+      position: absolute;
+      inset: 0;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+      font-size: 18px;
+      color: #ffffff;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+
+  <div id="root" data-composition-id="camera-hud" data-width="1080" data-height="1920">
+    <div id="hud-tl" class="cam-corner"></div>
+    <div id="hud-tr" class="cam-corner"></div>
+    <div id="hud-bl" class="cam-corner"></div>
+    <div id="hud-br" class="cam-corner"></div>
+
+    <div id="hud-rec-bar">
+      <span class="hud-rec-pill"><span id="hud-rec-dot"></span> CAMERAMAN POV</span>
+      <div id="hud-zoom-box">
+        <span id="zoom-0" class="hud-zoom-item">ZOOM 1.0x | AF-LOCK</span>
+        <span id="zoom-1" class="hud-zoom-item">ZOOM 1.4x | FOCUS: EGG</span>
+        <span id="zoom-2" class="hud-zoom-item" style="color:#fde047">ZOOM 1.8x | SHAKE</span>
+        <span id="zoom-3" class="hud-zoom-item" style="color:#fde047">ZOOM 2.2x | 1M CPS!</span>
+        <span id="zoom-4" class="hud-zoom-item" style="color:#86efac">ZOOM 1.5x | BULLIES</span>
+        <span id="zoom-5" class="hud-zoom-item" style="color:#fdba74">ZOOM 2.4x | MAYOR</span>
+        <span id="zoom-6" class="hud-zoom-item" style="color:#f87171">ZOOM 2.8x | RUN!!</span>
+      </div>
+    </div>
+
+    <!-- Real MC Character Portraits (Sandy Hair, White Headphones, Blue Checkered Cardigan) -->
+    <div id="hud-mc-cam">
+      <div id="hud-mc-cam-danger"></div>
+      <div id="hud-mc-header">MC REACTION CAM</div>
+      <div id="hud-mc-face-box">
+        <img id="expr-0" class="mc-expr" src="assets/sprites/mc-expr-0.png" alt="MC Chill" />
+        <img id="expr-1" class="mc-expr" src="assets/sprites/mc-expr-1.png" alt="MC Humiliated" />
+        <img id="expr-2" class="mc-expr" src="assets/sprites/mc-expr-2.png" alt="MC Nervous" />
+        <img id="expr-3" class="mc-expr" src="assets/sprites/mc-expr-3.png" alt="MC Shocked Hype" />
+        <img id="expr-4" class="mc-expr" src="assets/sprites/mc-expr-4.png" alt="MC Smug Victory" />
+        <img id="expr-5" class="mc-expr" src="assets/sprites/mc-expr-5.png" alt="MC Confused Unease" />
+        <img id="expr-6" class="mc-expr" src="assets/sprites/mc-expr-6.png" alt="MC Pure Dread" />
+      </div>
+      <div id="hud-mc-mood-wrap">
+        <div id="mood-0" class="mc-mood-lbl">CHILL</div>
+        <div id="mood-1" class="mc-mood-lbl" style="color:#d8b4fe">HUMILIATED</div>
+        <div id="mood-2" class="mc-mood-lbl" style="color:#fde047">NERVOUS...</div>
+        <div id="mood-3" class="mc-mood-lbl" style="color:#fde047">1M CPS?!</div>
+        <div id="mood-4" class="mc-mood-lbl" style="color:#86efac">SMUG WIN</div>
+        <div id="mood-5" class="mc-mood-lbl" style="color:#fdba74">WAIT... WHAT?</div>
+        <div id="mood-6" class="mc-mood-lbl" style="color:#f87171">PURE DREAD</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Deterministic 1Hz REC dot blink
+    for (let s = 0; s < 66; s++) {
+      tl.set("#hud-rec-dot", { opacity: s % 2 === 0 ? 1 : 0.2 }, s);
+    }
+
+    const windows = [
+      [0, 0.0, 16.39],
+      [1, 16.39, 28.50],
+      [2, 28.50, 33.88],
+      [3, 33.88, 39.50],
+      [4, 39.50, 43.00],
+      [5, 43.00, 46.63],
+      [6, 46.63, 65.85]
+    ];
+
+    windows.forEach(([idx, start, end]) => {
+      const sels = [`#expr-${idx}`, `#mood-${idx}`, `#zoom-${idx}`];
+      tl.set(sels, { autoAlpha: idx === 0 ? 1 : 0 }, 0);
+      if (start > 0) {
+        tl.set(sels, { autoAlpha: 1 }, start);
+        tl.fromTo("#hud-mc-cam", { scale: 1.12 }, { scale: 1.0, duration: 0.24, ease: "back.out(2)" }, start);
+      }
+      if (end < 65.85) {
+        tl.set(sels, { autoAlpha: 0 }, end);
+      }
+    });
+
+    tl.set("#hud-mc-cam-danger", { autoAlpha: 0 }, 0);
+    tl.set("#hud-mc-cam-danger", { autoAlpha: 1 }, 46.63);
+
+    for (let k = 0; k < 30; k++) {
+      tl.to("#hud-mc-cam", { x: (k % 2 === 0 ? 4 : -4), duration: 0.16, ease: "none" }, 55.1 + k * 0.16);
+    }
+
+    window.__timelines["camera-hud"] = tl;
+  </script>
+</template>

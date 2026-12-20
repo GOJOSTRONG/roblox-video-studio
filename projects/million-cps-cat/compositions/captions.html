@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "Archivo Black", "Outfit", sans-serif;
+    }
+    /* Strictly inside 9:16 TikTok/Reels/Shorts safe band: x=120..780px, y=1020..1235px */
+    .cap-wrap {
+      position: absolute;
+      left: 120px;
+      top: 1030px;
+      width: 660px;
+      text-align: center;
+    }
+    .cap-box {
+      display: inline-block;
+      background: rgba(10, 12, 20, 0.86);
+      border: 5px solid #ffffff;
+      border-radius: 20px;
+      padding: 16px 24px;
+      font-size: 40px;
+      line-height: 1.22;
+      color: #ffffff;
+      text-shadow: 0 4px 0 #000000;
+      box-shadow: 0 10px 0 rgba(0, 0, 0, 0.45);
+    }
+    .cap-gold { color: #fde047; }
+    .cap-red { color: #f87171; border-color: #ef4444; background: rgba(18, 6, 9, 0.94); }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <!-- Synced to exact Edge TTS SRT cues (Act 1: 0..46.03s | Silence: 46.03..46.63s | Reveal: 46.63..65.77s) -->
+    <div id="cap-01" class="clip cap-wrap" data-start="0.05" data-duration="5.43"><div class="cap-box">In this town, you farm to feed your cats — respect is <span class="cap-gold">Cuteness Per Second.</span></div></div>
+    <div id="cap-02" class="clip cap-wrap" data-start="5.49" data-duration="3.90"><div class="cap-box">Every <span class="cap-gold">10 CPS</span> costs 1 crop a day to keep them purring.</div></div>
+    <div id="cap-03" class="clip cap-wrap" data-start="9.40" data-duration="6.98"><div class="cap-box">The Mayor has <span class="cap-gold">100,000 CPS</span> — everyone bows, even with dirty shaking hands.</div></div>
+    <div id="cap-04" class="clip cap-wrap" data-start="16.39" data-duration="2.99"><div class="cap-box">On your <span class="cap-gold">10th birthday</span>, gold coins buy your Cat Egg.</div></div>
+    <div id="cap-05" class="clip cap-wrap" data-start="19.39" data-duration="7.26"><div class="cap-box">Rich bullies flexed <span class="cap-gold">Rare Eggs</span> and humiliated my 1-coin Common Egg.</div></div>
+    <div id="cap-06" class="clip cap-wrap" data-start="26.66" data-duration="7.21"><div class="cap-box">Theirs hatched 5,000 CPS... unaware of the <span class="cap-gold">1-in-1-trillion</span> roll.</div></div>
+    <div id="cap-07" class="clip cap-wrap" data-start="33.88" data-duration="7.11"><div class="cap-box">Mine blasted past 100k — straight to <span class="cap-gold">1,000,000 CPS!!</span></div></div>
+    <div id="cap-08" class="clip cap-wrap" data-start="41.00" data-duration="1.65"><div class="cap-box">The bullies dropped silent.</div></div>
+    <div id="cap-09" class="clip cap-wrap" data-start="42.65" data-duration="3.37"><div class="cap-box">I smiled — until the Mayor fell to his knees <span class="cap-gold">crying.</span></div></div>
+
+    <!-- 46.03s -> 46.63s: ZERO CAPTIONS DURING HARD SILENCE DROP -->
+
+    <div id="cap-10" class="clip cap-wrap" data-start="46.68" data-duration="5.14"><div class="cap-box cap-red">"My 100,000 CPS cat eats EVERY farm in this town..."</div></div>
+    <div id="cap-11" class="clip cap-wrap" data-start="51.83" data-duration="3.21"><div class="cap-box cap-red">"Yours needs 100,000 crops before sundown."</div></div>
+    <div id="cap-12" class="clip cap-wrap" data-start="55.04" data-duration="6.87"><div class="cap-box cap-red">My 1M CPS kitten stopped purring, looked at the bullies... and SMILED.</div></div>
+    <div id="cap-13" class="clip cap-wrap" data-start="61.92" data-duration="2.71"><div class="cap-box cap-red">Run out of crops — they feed on the town.</div></div>
+    <div id="cap-14" class="clip cap-wrap" data-start="64.64" data-duration="1.15"><div class="cap-box cap-red">AND THAT IS WHY—</div></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Subtle snappy pop on each caption box (never tweening autoAlpha on .clip!)
+    const starts = [0.05, 5.49, 9.40, 16.39, 19.39, 26.66, 33.88, 41.00, 42.65, 46.68, 51.83, 55.04, 61.92, 64.64];
+    starts.forEach((t, idx) => {
+      const id = `#cap-${String(idx + 1).padStart(2, "0")} .cap-box`;
+      tl.fromTo(id, { scale: 0.88, y: 14 }, { scale: 1.0, y: 0, duration: 0.16, ease: "back.out(2)" }, t);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

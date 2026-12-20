@@ -1,0 +1,200 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Nunito", sans-serif;
+    }
+    #s3-world {
+      position: absolute;
+      inset: 0;
+      background: #1a1230;
+    }
+    #s3-bg-img {
+      position: absolute;
+      left: -300px;
+      top: 0;
+      width: 2000px;
+      height: 1920px;
+      object-fit: cover;
+      opacity: 0.25;
+    }
+    #s3-banner {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 840px;
+      text-align: center;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+      border: 6px solid #fffbeb;
+      border-radius: 18px;
+      padding: 12px 20px;
+      color: #451a03;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 32px;
+      box-shadow: 0 10px 0 rgba(0, 0, 0, 0.45);
+    }
+    #s3-split-top {
+      position: absolute;
+      left: 90px;
+      top: 425px;
+      width: 900px;
+      height: 415px;
+      background: linear-gradient(135deg, #4c1d95 0%, #7e22ce 100%);
+      border: 7px solid #e9d5ff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+    #s3-split-bot {
+      position: absolute;
+      left: 90px;
+      top: 875px;
+      width: 900px;
+      height: 415px;
+      background: linear-gradient(135deg, #292524 0%, #44403c 100%);
+      border: 7px solid #a8a29e;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+    .s3-coin-pill {
+      position: absolute;
+      right: 22px;
+      top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 4px solid #fbbf24;
+      border-radius: 14px;
+      padding: 6px 16px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 28px;
+      color: #fde047;
+    }
+    .s3-label {
+      position: absolute;
+      left: 24px;
+      top: 22px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      color: #ffffff;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+    }
+    #s3-bully-cat-pop {
+      position: absolute;
+      right: 26px;
+      bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      border: 5px solid #c084fc;
+      border-radius: 16px;
+      padding: 8px 18px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 32px;
+      color: #e9d5ff;
+    }
+    #s3-odds-overlay {
+      position: absolute;
+      left: 120px;
+      top: 650px;
+      width: 840px;
+      background: rgba(10, 12, 20, 0.95);
+      border: 6px solid #fbbf24;
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 0 85px rgba(251, 191, 36, 0.7);
+    }
+    .s3-odds-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 25px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .s3-odds-big {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 50px;
+      color: #ffffff;
+      margin-top: 6px;
+      text-shadow: 0 5px 0 #b45309;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-03-plaza" data-width="1080" data-height="1920">
+    <div id="s3-world" data-layout-allow-overflow>
+      <img id="s3-bg-img" src="assets/sprites/town-bg.png" alt="Plaza" />
+
+      <div id="s3-banner">10TH BIRTHDAY CAT EGG CEREMONY</div>
+
+      <!-- TOP PANEL: Rich Bully Classmate + Real Paw Coins + Purple Rare Egg -->
+      <div id="s3-split-top">
+        <div class="s3-label">BULLY CLASSMATES — RARE EGG</div>
+        <div class="s3-coin-pill">
+          <img src="assets/sprites/coins.png" style="width:42px;height:auto" alt="Gold Coins" />
+          50,000G
+        </div>
+
+        <svg id="s3-bully-rig" viewBox="0 0 360 320" width="340" height="305" style="position:absolute;left:28px;bottom:0">
+          <rect x="85" y="165" width="165" height="155" rx="12" fill="#9333ea" stroke="#1e1b4b" stroke-width="8"/>
+          <rect x="110" y="45" width="115" height="110" rx="20" fill="#f5ca9e" stroke="#1e1b4b" stroke-width="8"/>
+          <polygon points="105,62 128,15 152,48 176,12 200,48 228,22 232,68" fill="#1e1b4b"/>
+          <line x1="126" y1="78" x2="154" y2="88" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="208" y1="78" x2="180" y2="88" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="144" cy="98" r="8" fill="#0f172a"/>
+          <circle cx="192" cy="98" r="8" fill="#0f172a"/>
+          <path d="M 136 122 Q 168 148 202 120 Z" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+        </svg>
+
+        <!-- Real Purrfect Harvest Egg tinted Royal Purple + Sparkles -->
+        <img id="s3-rare-egg" src="assets/sprites/egg-rare-purple.png" style="position:absolute;left:435px;top:110px;width:195px;height:auto;filter:drop-shadow(0 0 28px rgba(192,132,252,0.85))" alt="Rare Egg" />
+        <img src="assets/sprites/sparkles.png" style="position:absolute;left:595px;top:95px;width:120px;height:auto" alt="Sparkles" />
+
+        <div id="s3-bully-cat-pop">
+          <img src="assets/sprites/cat-pink.png" style="width:68px;height:auto" alt="5k Cat" />
+          5,000 CPS! HAHA!
+        </div>
+      </div>
+
+      <!-- BOTTOM PANEL: REAL MC Sprite (Humiliated Face!) + 1-Coin Muddy Cracked Common Egg -->
+      <div id="s3-split-bot">
+        <div class="s3-label" style="color:#d6d3d1">MC — COMMON EGG</div>
+        <div class="s3-coin-pill" style="border-color:#a8a29e;color:#e7e5e4">
+          <img src="assets/sprites/coins.png" style="width:36px;height:auto;opacity:0.65" alt="1 Coin" />
+          1 GOLD
+        </div>
+
+        <img id="s3-mc-rig" src="assets/sprites/mc-full-humiliated.png" style="position:absolute;left:60px;top:66px;width:270px;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.5))" alt="MC Humiliated" />
+
+        <img id="s3-common-egg" src="assets/sprites/egg-common-muddy.png" style="position:absolute;left:465px;top:115px;width:190px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,0.55))" alt="1-Coin Common Egg" />
+      </div>
+
+      <!-- 1-in-1-Trillion Hidden Luck Roll Banner -->
+      <div id="s3-odds-overlay">
+        <div class="s3-odds-sub">COMMON EGG HIDDEN LUCK ROLL</div>
+        <div class="s3-odds-big" data-var-text="oddsText">1 IN 1,000,000,000,000</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-banner", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#s3-split-top", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.2);
+    tl.fromTo("#s3-split-bot", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 2.6);
+    tl.fromTo("#s3-bully-cat-pop", { scale: 0.2, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 10.3);
+    tl.fromTo("#s3-odds-overlay", { scale: 0.65, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 13.0);
+
+    for (let k = 0; k < 26; k++) {
+      const t = 13.2 + k * 0.15;
+      const amp = 4 + k * 0.9;
+      tl.to("#s3-common-egg", { rotation: (k % 2 === 0 ? amp : -amp), scale: 1 + k * 0.012, duration: 0.14, ease: "none" }, t);
+    }
+
+    window.__timelines["scene-03-plaza"] = tl;
+  </script>
+</template>

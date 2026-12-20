@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1,000,000 CPS Cat — Roblox Interactive Preview Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0d14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 14px;
+      gap: 12px;
+    }
+    .stage-shell {
+      position: relative;
+      width: min(380px, 92vw);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #334155;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      background: #07080c;
+    }
+    #viewport {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: top left;
+      overflow: hidden;
+    }
+    .controls {
+      width: min(380px, 92vw);
+      background: #141824;
+      border: 1px solid #2a3245;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row { display: flex; align-items: center; gap: 10px; }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.sec { background: #334155; }
+    input[type="range"] { flex: 1; accent-color: #f59e0b; }
+    .meta { font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; }
+    .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <div class="stage-shell" id="shell">
+    <div id="viewport"></div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <button id="btn-play">▶ Play (VO + Suspense BGM)</button>
+      <button id="btn-restart" class="sec">↺ 0:00</button>
+    </div>
+    <div class="row">
+      <input id="scrub" type="range" min="0" max="65.85" step="0.05" value="0" />
+    </div>
+    <div class="meta">
+      <span id="time-read">00.00s / 65.85s</span>
+      <span id="scene-read">Scene 1: Roblox Farmtown</span>
+    </div>
+    <div class="meta">
+      <span>Tip: Serve via <code>./scripts/preview-server.sh</code> so audio loads cleanly.</span>
+    </div>
+  </div>
+
+  <!-- Real Project Audio Elements -->
+  <audio id="a-act1" src="assets/audio/vo-act1.mp3" preload="auto"></audio>
+  <audio id="a-rev" src="assets/audio/vo-reveal.mp3" preload="auto"></audio>
+  <audio id="a-bgm" src="assets/audio/suspense-bgm.wav" preload="auto"></audio>
+
+  <script>
+    // Lightweight offline GSAP-compatible seek shim so HyperFrames compositions play directly in any browser!
+    function createOfflineGsap() {
+      const eases = {
+        none: (p) => p,
+        "power1.out": (p) => 1 - Math.pow(1 - p, 1.6),
+        "power1.inOut": (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2),
+        "power2.out": (p) => 1 - (1 - p) * (1 - p),
+        "power3.out": (p) => 1 - Math.pow(1 - p, 3),
+        "sine.inOut": (p) => -(Math.cos(Math.PI * p) - 1) / 2,
+        "bounce.out": (p) => (p < 0.7 ? (p / 0.7) * (p / 0.7) : 1 - 0.12 * Math.sin(((p - 0.7) / 0.3) * Math.PI)),
+        "back.out(1.6)": (p) => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+        "back.out(1.8)": (p) => { const c = 1.8; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+        "back.out(1.9)": (p) => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+        "back.out(2)": (p) => { const c = 2.0; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); }
+      };
+
+      function applyState(el, st) {
+        if (!el) return;
+        const x = st.x || 0, y = st.y || 0, sc = st.scale ?? 1, sx = st.scaleX ?? sc, sy = st.scaleY ?? sc, rot = st.rotation || 0;
+        if (x || y || sx !== 1 || sy !== 1 || rot) {
+          el.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${sx}, ${sy})`;
+        } else {
+          el.style.transform = "";
+        }
+        if (st.autoAlpha !== undefined) {
+          el.style.opacity = st.autoAlpha;
+          el.style.visibility = st.autoAlpha <= 0.001 ? "hidden" : "visible";
+        } else if (st.opacity !== undefined) {
+          el.style.opacity = st.opacity;
+        }
+      }
+
+      return {
+        timeline() {
+          const ops = [];
+          const api = {
+            _ops: ops,
+            set(sel, vars, at = 0) { ops.push({ type: "set", sel, to: { ...vars }, start: at, dur: 0 }); return api; },
+            fromTo(sel, fromV, toV, at = 0) {
+              const dur = toV.duration || 0;
+              const ease = toV.ease || "power1.out";
+              const cleanTo = { ...toV }; delete cleanTo.duration; delete cleanTo.ease;
+              ops.push({ type: "fromTo", sel, from: { ...fromV }, to: cleanTo, start: at, dur, ease });
+              return api;
+            },
+            to(sel, toV, at = 0) {
+              const dur = toV.duration || 0;
+              const ease = toV.ease || "power1.out";
+              const cleanTo = { ...toV }; delete cleanTo.duration; delete cleanTo.ease;
+              ops.push({ type: "to", sel, to: cleanTo, start: at, dur, ease });
+              return api;
+            },
+            seek(t, rootEl) {
+              const states = new Map();
+              const sorted = [...ops].sort((a, b) => a.start - b.start);
+              for (const op of sorted) {
+                const selector = Array.isArray(op.sel) ? op.sel.join(",") : op.sel;
+                const els = rootEl.querySelectorAll(selector);
+                els.forEach((el) => {
+                  if (!states.has(el)) states.set(el, {});
+                  const st = states.get(el);
+                  if (op.type === "fromTo" && t < op.start) {
+                    // Immediate render initial state only if not already set later
+                    for (const k in op.from) if (st[k] === undefined) st[k] = op.from[k];
+                    return;
+                  }
+                  if (t < op.start) return;
+                  if (op.type === "set" || op.dur <= 0) {
+                    Object.assign(st, op.to);
+                    return;
+                  }
+                  const rawP = Math.min(1, Math.max(0, (t - op.start) / op.dur));
+                  const fn = eases[op.ease] || eases["power1.out"];
+                  const p = fn(rawP);
+                  for (const k in op.to) {
+                    const startVal = op.type === "fromTo" && op.from[k] !== undefined
+                      ? op.from[k]
+                      : (st[k] !== undefined ? st[k] : (k.startsWith("scale") || k === "opacity" || k === "autoAlpha" ? 1 : 0));
+                    st[k] = startVal + (op.to[k] - startVal) * p;
+                  }
+                });
+              }
+              states.forEach((st, el) => applyState(el, st));
+            }
+          };
+          return api;
+        }
+      };
+    }
+
+    window.gsap = createOfflineGsap();
+    window.__timelines = {};
+
+    const SCENES = [
+      { id: "scene-01-town", src: "compositions/scene-01-town.html", start: 0, dur: 9.40, z: 1, name: "Scene 1: Roblox Farmtown (Clue 1)" },
+      { id: "scene-02-mayor", src: "compositions/scene-02-mayor.html", start: 9.40, dur: 6.99, z: 2, name: "Scene 2: 100,000 CPS Mayor (Clue 2)" },
+      { id: "scene-03-plaza", src: "compositions/scene-03-plaza.html", start: 16.39, dur: 17.49, z: 3, name: "Scene 3: 10th Birthday Plaza & Bullies" },
+      { id: "scene-04-million", src: "compositions/scene-04-million.html", start: 33.88, dur: 12.15, z: 4, name: "Scene 4: 1M CPS Decoy -> Mayor Cries" },
+      { id: "scene-05-silence", src: "compositions/scene-05-silence.html", start: 46.03, dur: 0.60, z: 5, name: "Scene 5: 0.60s HARD SILENCE DROP" },
+      { id: "scene-06-twist", src: "compositions/scene-06-twist.html", start: 46.63, dur: 19.22, z: 6, name: "Scene 6: TRUE HORROR TWIST & Callbacks" },
+      { id: "camera-hud", src: "compositions/camera-hud.html", start: 0, dur: 65.85, z: 20, name: "" },
+      { id: "captions", src: "compositions/captions.html", start: 0, dur: 65.85, z: 30, name: "" }
+    ];
+
+    const mounted = [];
+    const viewport = document.getElementById("viewport");
+    const shell = document.getElementById("shell");
+
+    function fitViewport() {
+      const scale = shell.clientWidth / 1080;
+      viewport.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitViewport);
+    fitViewport();
+
+    async function boot() {
+      for (const sc of SCENES) {
+        const html = await (await fetch(sc.src)).text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const tpl = doc.querySelector("template");
+        const host = document.createElement("div");
+        host.className = "layer";
+        host.style.zIndex = sc.z;
+        const shadow = host.attachShadow({ mode: "open" });
+        const frag = tpl.content.cloneNode(true);
+        const scriptEl = frag.querySelector("script");
+        const code = scriptEl ? scriptEl.textContent : "";
+        if (scriptEl) scriptEl.remove();
+        shadow.appendChild(frag);
+        viewport.appendChild(host);
+        if (code) {
+          const fn = new Function("gsap", "window", code);
+          fn(window.gsap, window);
+        }
+        mounted.push({ ...sc, host, shadow, tl: window.__timelines[sc.id] });
+      }
+      renderAt(0);
+    }
+
+    function renderAt(t) {
+      let label = "";
+      for (const m of mounted) {
+        const active = t >= m.start && t < m.start + m.dur;
+        m.host.style.display = active ? "block" : "none";
+        if (active) {
+          if (m.name) label = m.name;
+          const localT = t - m.start;
+          // Toggle nested .clip elements (captions)
+          m.shadow.querySelectorAll(".clip[data-start]").forEach((el) => {
+            const cs = parseFloat(el.dataset.start);
+            const cd = parseFloat(el.dataset.duration || "999");
+            el.style.display = (localT >= cs && localT < cs + cd) ? "block" : "none";
+          });
+          if (m.tl) m.tl.seek(localT, m.shadow);
+        }
+      }
+      document.getElementById("time-read").textContent = `${t.toFixed(2)}s / 65.85s`;
+      document.getElementById("scene-read").textContent = label;
+      document.getElementById("scrub").value = t;
+    }
+
+    const aAct1 = document.getElementById("a-act1");
+    const aRev = document.getElementById("a-rev");
+    const aBgm = document.getElementById("a-bgm");
+    aBgm.volume = 0.36;
+
+    let playing = false;
+    let curT = 0;
+    let lastTs = 0;
+
+    function syncAudio(t, isPlay) {
+      if (!isPlay) { aAct1.pause(); aRev.pause(); aBgm.pause(); return; }
+      if (Math.abs(aBgm.currentTime - t) > 0.25) aBgm.currentTime = Math.min(t, 65.8);
+      if (aBgm.paused) aBgm.play().catch(() => {});
+      if (t < 46.03) {
+        aRev.pause();
+        if (Math.abs(aAct1.currentTime - t) > 0.25) aAct1.currentTime = t;
+        if (aAct1.paused) aAct1.play().catch(() => {});
+      } else if (t >= 46.63 && t < 65.85) {
+        aAct1.pause();
+        const rt = t - 46.63;
+        if (Math.abs(aRev.currentTime - rt) > 0.25) aRev.currentTime = rt;
+        if (aRev.paused) aRev.play().catch(() => {});
+      } else {
+        aAct1.pause();
+        aRev.pause();
+      }
+    }
+
+    function tick(ts) {
+      if (!playing) return;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      curT += dt;
+      if (curT >= 65.85) {
+        curT = 0; // Seamless Ouroboros Loop!
+        aAct1.currentTime = 0;
+        aRev.currentTime = 0;
+        aBgm.currentTime = 0;
+      }
+      renderAt(curT);
+      syncAudio(curT, true);
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById("btn-play").addEventListener("click", () => {
+      playing = !playing;
+      document.getElementById("btn-play").textContent = playing ? "⏸ Pause" : "▶ Play (VO + Suspense BGM)";
+      if (playing) {
+        lastTs = performance.now();
+        syncAudio(curT, true);
+        requestAnimationFrame(tick);
+      } else {
+        syncAudio(curT, false);
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      curT = 0;
+      renderAt(0);
+      if (playing) syncAudio(0, true);
+    });
+
+    document.getElementById("scrub").addEventListener("input", (e) => {
+      curT = parseFloat(e.target.value);
+      renderAt(curT);
+      if (playing) syncAudio(curT, true);
+    });
+
+    boot();
+  </script>
+</body>
+</html>

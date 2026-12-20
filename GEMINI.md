@@ -1,0 +1,48 @@
+# Video Studio Workspace Rules
+
+This workspace (`~/video-studio`) is configured for **HyperFrames**, **FFmpeg**, **Whisper**, and **Edge TTS** with standardized folders for **raw videos**, **style references**, and **exports**.
+
+## Canonical Folders
+
+- `raw-videos/` — Original camera footage, screen recordings, B-roll, and talking-head clips (treat as read-only inputs; never overwrite originals).
+- `style-reference/` — Reference videos, screenshots, pacing breakdowns, and style notes used by HyperFrames (`reverse-any-video`, `style-sampling`, and look analysis).
+- `export/` — Final rendered deliverables:
+  - `export/youtube-16x9/` (`1920x1080`, 16:9)
+  - `export/shorts-9x16/` (`1080x1920`, 9:16)
+  - `export/square-1x1/` (`1080x1080`, 1:1)
+  - `export/subtitles/` (`.srt`, `.vtt`, word-level `.json`)
+- `audio/` — Generated/imported `voiceover/`, `bgm/`, and `sfx/`.
+- `projects/<slug>/` — Active HyperFrames/FFmpeg composition projects (`brief.md`, `script.md`, `storyboard.md`, HTML/CSS/JS scenes, build scripts).
+
+## Video Engine Roles
+
+1. **Edge TTS (`edge-tts`)** — Generate neural voiceovers (`.mp3`/`.wav`) and initial `.srt`/`.vtt` subtitles from `script.md` into `audio/voiceover/`.
+2. **Whisper (`whisper` / `faster-whisper`)** — Transcribe `raw-videos/` or `audio/voiceover/` with word-level timestamps (`--word_timestamps True`) into `export/subtitles/` for exact caption sync and rough-cut editing.
+3. **HyperFrames (`npx hyperframes`)** — Build HTML/CSS/JS video compositions, kinetic captions, style-referenced remakes, and deterministic headless-browser renders.
+4. **FFmpeg / FFprobe (`ffmpeg`, `ffprobe`)** — Inspect media, trim/cut silence, scale/reframe aspect ratios, mix & loudness-normalize audio (`-14 LUFS`, `-1.5 dBTP`), burn subtitles, and verify final MP4 specs (`libx264`, `yuv420p`, `aac 192k 48kHz`, `+faststart`).
+
+## Quality Gate (Mandatory Before Exporting)
+
+- Verify every output in `export/` with `ffprobe` (duration, resolution, FPS, `yuv420p`, audio stream present, non-zero size).
+- For 9:16 Shorts/Reels/TikTok, keep captions and HUD elements inside safe zones (top >= 150px, bottom >= 320px, right >= 120px).
+- Never mutate originals inside `raw-videos/` or `style-reference/`.
+
+## Skills
+
+Load the relevant skill from `.agents/skills/` before running creative or engine workflows:
+- `plottwist-screenwriter` — Double-ledger plot-twist scripting, hooks, 3-clue fair play, and spoken TTS scripts
+- `video-director` — Creative treatment, visual misdirection, pacing, camera/motion grammar, silence drops, and rough-cut screening
+- `onscreen-text-hygiene` — Prevents leaking clue spoilers, prompt/role jargon (`MC`, `Bully`, `POV`, `ZOOM`), emotion labels, or TTS cues onto video frames
+- `3d-scene-architect` — Intelligent 3D staging, camera choreography, 3-point lighting, distance fog, and deterministic animation (Three.js/HyperFrames & Python 3D)
+- `intelligent-3d-backgrounds` — Multi-layered 3D parallax worlds, sky domes, volumetric light beams, seamless horizon fog, and mood-morphing presets
+- `suspense-bgm-sfx` — Procedural suspense BGM synthesis, silence drops, horror booms, risers, and plot-twist SFX mixing
+- `roblox-3d-graphics-sfx` — Official Roblox Studio PBR materials, Lighting/Bloom/ColorCorrection/SunRays VFX, R6 proportions, and event-synced Roblox SFX
+- `roblox-shorts-skill-suite` — Installed GitHub Roblox Shorts suite (`script.md`, `look.md`, `api.md`, `examples.md`, real PBR textures, photo trees, studio SFX kit, 2-Gate QA workflow)
+- `roblox-in-this-town` — Viral Roblox "In This Town" story structure, directing toolbox, and pitfall reference library
+- `karaoke-captions` — Container-less big bold display subtitles with millisecond-synced active-word color highlights
+- `video-engine-pipeline` — End-to-end orchestration across all 4 engines + folders
+- `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `slideshow` — Official HyperFrames agent skills
+- `ffmpeg-video-editing` — FFmpeg/FFprobe recipes & helper scripts
+- `whisper-transcription` — Whisper word-level transcription & rough-cut timing
+- `edge-tts-voiceover` — Edge TTS neural voiceover & subtitle generation
+- `video-cloud-workspace` — Optional `video-cloud` SSH/sync runbook

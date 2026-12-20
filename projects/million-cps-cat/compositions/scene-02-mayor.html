@@ -1,0 +1,169 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Nunito", sans-serif;
+    }
+    #s2-world {
+      position: absolute;
+      inset: 0;
+      background: #141824;
+    }
+    #s2-bg-img {
+      position: absolute;
+      left: -380px;
+      top: 0;
+      width: 2100px;
+      height: 1920px;
+      object-fit: cover;
+      opacity: 0.34;
+    }
+    #s2-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(251, 191, 36, 0.28) 0%, rgba(15, 23, 42, 0.85) 68%, rgba(7, 8, 12, 0.96) 100%);
+    }
+    #s2-mayor-badge {
+      position: absolute;
+      left: 170px;
+      top: 340px;
+      width: 740px;
+      text-align: center;
+    }
+    .s2-badge-box {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.92);
+      border: 6px solid #fbbf24;
+      border-radius: 20px;
+      padding: 14px 32px;
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.45), 0 0 42px rgba(251, 191, 36, 0.48);
+    }
+    .s2-badge-role {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 28px;
+      color: #fde68a;
+      letter-spacing: 2px;
+    }
+    .s2-badge-num {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+      color: #ffffff;
+      text-shadow: 0 5px 0 #b45309;
+    }
+    #s2-mayor-wrap {
+      position: absolute;
+      left: 290px;
+      top: 560px;
+      width: 500px;
+    }
+    #s2-mayor-cat {
+      position: absolute;
+      right: 65px;
+      top: 660px;
+      width: 230px;
+      text-align: center;
+    }
+    #s2-bow-left {
+      position: absolute;
+      left: 40px;
+      top: 1120px;
+      width: 230px;
+    }
+    #s2-bow-right {
+      position: absolute;
+      right: 40px;
+      top: 1120px;
+      width: 230px;
+    }
+    #s2-clue2-focus {
+      position: absolute;
+      left: 295px;
+      top: 930px;
+      width: 490px;
+      height: 150px;
+      border: 4px dashed rgba(251, 191, 36, 0.65);
+      border-radius: 16px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-02-mayor" data-width="1080" data-height="1920">
+    <div id="s2-world" data-layout-allow-overflow>
+      <img id="s2-bg-img" src="assets/sprites/town-bg.png" alt="Town Plaza" />
+      <div id="s2-vignette"></div>
+
+      <div id="s2-mayor-badge">
+        <div class="s2-badge-box">
+          <div class="s2-badge-role">★ TOWN MAYOR ★</div>
+          <div class="s2-badge-num" data-var-text="mayorCps">100,000 CPS</div>
+        </div>
+      </div>
+
+      <!-- Mayor's Giant Golden Tabby Cat (from VIDEO_ASSETS_REFERRENCES!) -->
+      <div id="s2-mayor-cat">
+        <img src="assets/sprites/cat-gold.png" style="width:210px;height:auto;filter:drop-shadow(0 0 28px rgba(251,191,36,0.75))" alt="Mayor 100k Cat" />
+      </div>
+
+      <!-- Blocky Roblox Mayor matching Purrfect Harvest outline style + Muddy Shaking Hands (CLUE 2!) -->
+      <div id="s2-mayor-wrap">
+        <svg viewBox="0 0 500 720" width="500" height="720">
+          <rect x="145" y="470" width="95" height="210" rx="10" fill="#0f172a" stroke="#020617" stroke-width="9"/>
+          <rect x="260" y="470" width="95" height="210" rx="10" fill="#0f172a" stroke="#020617" stroke-width="9"/>
+          <rect x="135" y="245" width="230" height="230" rx="14" fill="#1e293b" stroke="#020617" stroke-width="9"/>
+          <polygon points="215,250 285,250 262,380 238,380" fill="#f59e0b" stroke="#78350f" stroke-width="6"/>
+          <rect x="165" y="88" width="170" height="152" rx="24" fill="#f5ca9e" stroke="#020617" stroke-width="9"/>
+          <rect x="125" y="72" width="250" height="28" rx="8" fill="#fbbf24" stroke="#78350f" stroke-width="8"/>
+          <rect x="172" y="8" width="156" height="70" rx="8" fill="#f59e0b" stroke="#78350f" stroke-width="8"/>
+          <rect x="172" y="54" width="156" height="18" fill="#dc2626"/>
+          <path d="M 192 162 Q 214 174 236 162" fill="none" stroke="#7c2d12" stroke-width="5" opacity="0.6"/>
+          <path d="M 264 162 Q 286 174 308 162" fill="none" stroke="#7c2d12" stroke-width="5" opacity="0.6"/>
+          <ellipse cx="214" cy="148" rx="10" ry="11" fill="#0f172a"/>
+          <ellipse cx="286" cy="148" rx="10" ry="11" fill="#0f172a"/>
+          <line x1="214" y1="196" x2="286" y2="196" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 316 122 C 324 134 324 144 316 144 C 308 144 308 134 316 122 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+
+          <!-- SHAKING MUDDY BLOCKY HANDS + FARM HOE -->
+          <g id="s2-shaking-hands">
+            <rect x="46" y="255" width="84" height="185" rx="12" fill="#1e293b" stroke="#020617" stroke-width="8"/>
+            <rect x="370" y="255" width="84" height="185" rx="12" fill="#1e293b" stroke="#020617" stroke-width="8"/>
+            <rect x="46" y="395" width="84" height="58" rx="10" fill="#f5ca9e" stroke="#020617" stroke-width="8"/>
+            <rect x="370" y="395" width="84" height="58" rx="10" fill="#f5ca9e" stroke="#020617" stroke-width="8"/>
+            <rect x="52" y="426" width="72" height="22" rx="6" fill="#6b4226" opacity="0.92"/>
+            <rect x="376" y="426" width="72" height="22" rx="6" fill="#6b4226" opacity="0.92"/>
+            <rect x="404" y="220" width="22" height="390" rx="6" fill="#854d0e" stroke="#422006" stroke-width="6"/>
+            <polygon points="415,215 485,240 472,272 415,250" fill="#94a3b8" stroke="#1e293b" stroke-width="6"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="s2-bow-left">
+        <svg viewBox="0 0 220 260" width="210" height="250">
+          <rect x="50" y="135" width="88" height="110" rx="10" fill="#10b981" stroke="#020617" stroke-width="7"/>
+          <rect x="108" y="88" width="76" height="74" rx="14" fill="#f5ca9e" stroke="#020617" stroke-width="7"/>
+        </svg>
+      </div>
+      <div id="s2-bow-right">
+        <svg viewBox="0 0 220 260" width="210" height="250">
+          <rect x="82" y="135" width="88" height="110" rx="10" fill="#0ea5e9" stroke="#020617" stroke-width="7"/>
+          <rect x="36" y="88" width="76" height="74" rx="14" fill="#f5ca9e" stroke="#020617" stroke-width="7"/>
+        </svg>
+      </div>
+
+      <div id="s2-clue2-focus"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-world", { y: 38, scale: 1.0 }, { y: -32, scale: 1.12, duration: 6.9, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s2-mayor-cat", { y: 12 }, { y: -18, duration: 6.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s2-bow-left", { rotation: 0 }, { rotation: 16, duration: 1.2, ease: "power2.out" }, 1.0);
+    tl.fromTo("#s2-bow-right", { rotation: 0 }, { rotation: -16, duration: 1.2, ease: "power2.out" }, 1.0);
+    for (let k = 0; k < 28; k++) {
+      tl.to("#s2-shaking-hands", { x: (k % 2 === 0 ? 4 : -4), duration: 0.12, ease: "none" }, 3.0 + k * 0.12);
+    }
+    tl.fromTo("#s2-clue2-focus", { opacity: 0, scale: 1.15 }, { opacity: 0.78, scale: 1.0, duration: 0.5 }, 4.2);
+    window.__timelines["scene-02-mayor"] = tl;
+  </script>
+</template>

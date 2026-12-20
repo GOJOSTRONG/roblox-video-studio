@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Nunito", sans-serif;
+    }
+    #s6-void {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #2b080c 0%, #090b10 62%, #030306 100%);
+    }
+    #s6-math-panel {
+      position: absolute;
+      left: 110px;
+      top: 380px;
+      width: 860px;
+    }
+    .s6-alert-card {
+      background: rgba(15, 10, 14, 0.94);
+      border: 6px solid #ef4444;
+      border-radius: 22px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 0 60px rgba(239, 68, 68, 0.35);
+    }
+    .s6-mono-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fca5a5;
+      letter-spacing: 2px;
+    }
+    .s6-big-red {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 50px;
+      color: #ffffff;
+      margin-top: 8px;
+      text-shadow: 0 5px 0 #991b1b;
+    }
+    #s6-countdown {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 48px;
+      font-weight: 700;
+      color: #ef4444;
+      margin-top: 10px;
+      letter-spacing: 3px;
+    }
+    #s6-kitten-stage {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      background: radial-gradient(circle at 50% 46%, #24070d 0%, #06070b 75%);
+    }
+    #s6-purr-pill {
+      position: absolute;
+      left: 200px;
+      top: 330px;
+      width: 680px;
+      text-align: center;
+      background: #14090c;
+      border: 5px solid #ef4444;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f87171;
+    }
+    #s6-horror-kitten {
+      position: absolute;
+      left: 265px;
+      top: 470px;
+      width: 550px;
+      height: 620px;
+    }
+    #s6-cat-cute-img, #s6-cat-horror-img {
+      position: absolute;
+      left: 35px;
+      top: 20px;
+      width: 480px;
+      height: auto;
+    }
+    #s6-cat-horror-img {
+      opacity: 0;
+      visibility: hidden;
+      filter: drop-shadow(0 0 48px rgba(239, 68, 68, 0.85));
+    }
+    #s6-mc-dread-corner {
+      position: absolute;
+      left: 55px;
+      top: 1250px;
+      width: 280px;
+      opacity: 0.92;
+    }
+    .s6-cb-card {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      background: #07080c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px;
+    }
+    .s6-cb-ring {
+      border: 10px solid #ef4444;
+      border-radius: 26px;
+      padding: 36px 42px;
+      background: #180b0e;
+      text-align: center;
+      box-shadow: 0 0 90px rgba(239, 68, 68, 0.7);
+      max-width: 780px;
+    }
+    .s6-cb-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+    .s6-cb-main {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 50px;
+      color: #ffffff;
+      margin-top: 12px;
+    }
+    #s6-red-flash {
+      position: absolute;
+      inset: 0;
+      background: #dc2626;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-06-twist" data-width="1080" data-height="1920">
+    <div id="s6-void" data-layout-allow-overflow>
+      <!-- PHASE 1: CRIMSON CROP QUOTA MATH -->
+      <div id="s6-math-panel">
+        <div id="s6-card-1" class="s6-alert-card">
+          <div class="s6-mono-tag">MAYOR'S 100,000 CPS CAT</div>
+          <div class="s6-big-red">EATS EVERY FARM IN TOWN</div>
+        </div>
+        <div id="s6-card-2" class="s6-alert-card">
+          <div class="s6-mono-tag">YOUR 1,000,000 CPS GALAXY CAT</div>
+          <div class="s6-big-red" style="color:#fca5a5">100,000 CROPS NEEDED</div>
+          <div id="s6-countdown">SUNDOWN: 00:59:58</div>
+        </div>
+      </div>
+
+      <!-- PHASE 2: REAL GALAXY CAT FLIPS INTO BLOOD-CRIMSON SMILING PREDATOR! -->
+      <div id="s6-kitten-stage">
+        <div id="s6-purr-pill">⚠ PURR STATUS: STOPPED | HUNGER: 100%</div>
+        <div id="s6-horror-kitten">
+          <img id="s6-cat-cute-img" src="assets/sprites/cat-galaxy.png" alt="Galaxy Cat" />
+          <img id="s6-cat-horror-img" src="assets/sprites/cat-galaxy-horror.png" alt="Crimson Horror Galaxy Cat" />
+        </div>
+        <div id="s6-mc-dread-corner">
+          <img src="assets/sprites/mc-full-dread.png" style="width:260px;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,0.8))" alt="MC Pure Dread" />
+        </div>
+      </div>
+
+      <!-- PHASE 3: 3x CRIMSON CLUE CALLBACK FLASHES -->
+      <div id="s6-cb-1" class="s6-cb-card">
+        <div class="s6-cb-ring">
+          <div class="s6-cb-kicker">CLUE #1 — 0:05</div>
+          <div class="s6-cb-main">"10 CPS = 1 CROP — KEEP THEM PURRING"</div>
+        </div>
+      </div>
+      <div id="s6-cb-2" class="s6-cb-card">
+        <div class="s6-cb-ring">
+          <div class="s6-cb-kicker">CLUE #2 — 0:09</div>
+          <div class="s6-cb-main">DIRT UNDER NAILS &amp; SHAKING HANDS</div>
+        </div>
+      </div>
+      <div id="s6-cb-3" class="s6-cb-card">
+        <div class="s6-cb-ring">
+          <div class="s6-cb-kicker">CLUE #3 — 1,000,000 CPS</div>
+          <div class="s6-cb-main" style="color:#ef4444">FEED ON THE TOWN.</div>
+        </div>
+      </div>
+
+      <div id="s6-red-flash"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-red-flash", { opacity: 0.72 }, { opacity: 0, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#s6-card-1", { scale: 1.15, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s6-card-2", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.15);
+
+    // Phase 2: Cute Galaxy Cat stops purring -> tilts head 11 deg -> snaps to Crimson Horror Smile!
+    tl.fromTo("#s6-kitten-stage", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 8.45);
+    tl.fromTo("#s6-horror-kitten", { scale: 0.90, rotation: 0 }, { scale: 1.18, rotation: 11, duration: 5.5, ease: "power1.inOut" }, 8.5);
+    tl.fromTo("#s6-cat-cute-img", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4 }, 12.2);
+    tl.fromTo("#s6-cat-horror-img", { autoAlpha: 0, scale: 0.96 }, { autoAlpha: 1, scale: 1.04, duration: 0.45, ease: "power2.out" }, 12.25);
+
+    // Phase 3: 3x Crimson Clue Callback Flashes
+    tl.fromTo("#s6-cb-1", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, 15.45);
+    tl.to("#s6-cb-1", { autoAlpha: 0, duration: 0.04 }, 15.95);
+    tl.fromTo("#s6-cb-2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, 16.00);
+    tl.to("#s6-cb-2", { autoAlpha: 0, duration: 0.04 }, 16.50);
+    tl.fromTo("#s6-cb-3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.04 }, 16.55);
+    tl.to("#s6-cb-3", { autoAlpha: 0, duration: 0.04 }, 17.50);
+
+    // Shaky-cam terror recoil
+    for (let k = 0; k < 24; k++) {
+      tl.to("#s6-horror-kitten", { x: (k % 2 === 0 ? 5 : -5), duration: 0.14, ease: "none" }, 12.5 + k * 0.14);
+    }
+
+    window.__timelines["scene-06-twist"] = tl;
+  </script>
+</template>

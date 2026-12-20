@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"title","type":"string","label":"Video Title","default":"1,000,000 CPS CAT"},
+    {"id":"mayorCps","type":"string","label":"Mayor CPS","default":"100,000 CPS"},
+    {"id":"mcCps","type":"string","label":"MC Cat CPS","default":"1,000,000 CPS"},
+    {"id":"oddsText","type":"string","label":"Hatch Odds","default":"1 IN 1,000,000,000,000"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1,000,000 CPS Cat — Roblox Plot-Twist Short</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #07080c;
+        font-family: "Outfit", "Nunito", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .scene-layer {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="65.85"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Lane 1: Sequential Roblox Story Scenes -->
+      <div
+        id="scene-01-town"
+        class="clip scene-layer"
+        style="z-index: 1"
+        data-composition-id="scene-01-town"
+        data-composition-src="compositions/scene-01-town.html"
+        data-start="0"
+        data-duration="9.40"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="scene-02-mayor"
+        class="clip scene-layer"
+        style="z-index: 2"
+        data-composition-id="scene-02-mayor"
+        data-composition-src="compositions/scene-02-mayor.html"
+        data-start="9.40"
+        data-duration="6.99"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="scene-03-plaza"
+        class="clip scene-layer"
+        style="z-index: 3"
+        data-composition-id="scene-03-plaza"
+        data-composition-src="compositions/scene-03-plaza.html"
+        data-start="16.39"
+        data-duration="17.49"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="scene-04-million"
+        class="clip scene-layer"
+        style="z-index: 4"
+        data-composition-id="scene-04-million"
+        data-composition-src="compositions/scene-04-million.html"
+        data-start="33.88"
+        data-duration="12.15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="scene-05-silence"
+        class="clip scene-layer"
+        style="z-index: 5"
+        data-composition-id="scene-05-silence"
+        data-composition-src="compositions/scene-05-silence.html"
+        data-start="46.03"
+        data-duration="0.60"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="scene-06-twist"
+        class="clip scene-layer"
+        style="z-index: 6"
+        data-composition-id="scene-06-twist"
+        data-composition-src="compositions/scene-06-twist.html"
+        data-start="46.63"
+        data-duration="19.22"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Lane 2: Persistent Cameraman Viewfinder & Live MC Facial Reaction Cam -->
+      <div
+        id="camera-hud"
+        class="clip scene-layer"
+        style="z-index: 20"
+        data-composition-id="camera-hud"
+        data-composition-src="compositions/camera-hud.html"
+        data-start="0"
+        data-duration="65.85"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Lane 3: Kinetic Roblox Captions (9:16 Safe Zone) -->
+      <div
+        id="captions"
+        class="clip scene-layer"
+        style="z-index: 30"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="65.85"
+        data-track-index="3"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Lane 4: Directed Edge TTS Voiceover (Act 1 -> 0.60s Silence -> Cold Reveal) -->
+      <audio
+        id="vo-act1"
+        class="clip"
+        src="assets/audio/vo-act1.mp3"
+        data-start="0"
+        data-duration="46.03"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+
+      <audio
+        id="vo-reveal"
+        class="clip"
+        src="assets/audio/vo-reveal.mp3"
+        data-start="46.63"
+        data-duration="19.22"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+
+      <!-- Lane 5: Beat-Synced Suspense BGM & SFX (Cozy -> Riser -> 0.60s Silence -> Horror Boom & Drone) -->
+      <audio
+        id="suspense-bgm"
+        class="clip"
+        src="assets/audio/suspense-bgm.wav"
+        data-start="0"
+        data-duration="65.85"
+        data-volume="0.34"
+        data-track-index="5"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

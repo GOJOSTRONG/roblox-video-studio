@@ -1,0 +1,263 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", "Nunito", sans-serif;
+    }
+    #s1-world {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #48c6f7 0%, #8de5ff 44%, #44b54a 66%, #318a36 100%);
+    }
+    /* Real Purrfect Harvest Town Panorama Backdrop */
+    #s1-town-img {
+      position: absolute;
+      left: -460px;
+      top: 0;
+      width: 2150px;
+      height: 1260px;
+      object-fit: cover;
+    }
+    #s1-baseplate {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1180px;
+      bottom: 0;
+      background-color: #3da343;
+      background-image:
+        radial-gradient(circle at 24px 24px, #52c258 0, #52c258 10px, #2f8534 11px, transparent 13px);
+      background-size: 48px 48px;
+      border-top: 10px solid #2b752f;
+    }
+    #s1-logo {
+      position: absolute;
+      left: 350px;
+      top: 230px;
+      width: 470px;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+    }
+    /* CLUE 1 Wooden Town Rule Signboard (honestly visible in background!) */
+    #s1-clue1-sign {
+      position: absolute;
+      left: 110px;
+      top: 660px;
+      width: 315px;
+      opacity: 0.90;
+    }
+    .s1-sign-board {
+      background: #9c6638;
+      border: 7px solid #5c381a;
+      border-radius: 14px;
+      padding: 14px 12px;
+      color: #fff6dc;
+      text-align: center;
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.30);
+    }
+    .s1-sign-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 22px;
+      color: #ffe066;
+    }
+    .s1-sign-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .s1-sign-warn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 5px;
+      color: #ffb4a2;
+    }
+    .s1-sign-post {
+      width: 28px;
+      height: 150px;
+      margin: 0 auto;
+      background: #6e4420;
+      border-left: 5px solid #4d2e14;
+      border-right: 5px solid #4d2e14;
+    }
+    .rbx-tag {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.88);
+      border: 4px solid #ffffff;
+      border-radius: 14px;
+      padding: 7px 16px;
+      color: #ffffff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 24px;
+      text-align: center;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+    }
+    .rbx-cps {
+      color: #fde047;
+      display: block;
+      font-size: 30px;
+    }
+    #s1-mc-wrap {
+      position: absolute;
+      left: 140px;
+      top: 930px;
+      width: 340px;
+      text-align: center;
+    }
+    #s1-cat-pink-wrap {
+      position: absolute;
+      left: 515px;
+      top: 960px;
+      width: 245px;
+      text-align: center;
+    }
+    #s1-cat-gold-wrap {
+      position: absolute;
+      left: 730px;
+      top: 1000px;
+      width: 230px;
+      text-align: center;
+    }
+    #s1-camman-wrap {
+      position: absolute;
+      right: 26px;
+      top: 1220px;
+      width: 220px;
+      text-align: center;
+    }
+    #s1-bar-wrap {
+      position: absolute;
+      left: 140px;
+      top: 1480px;
+      width: 800px;
+      height: 98px;
+    }
+    #s1-bar-fill {
+      position: absolute;
+      left: 24px;
+      top: 20px;
+      width: 440px;
+      height: 58px;
+      object-fit: fill;
+      border-radius: 26px;
+    }
+    #s1-bar-frame {
+      position: absolute;
+      inset: 0;
+      width: 800px;
+      height: 98px;
+      object-fit: fill;
+    }
+    #s1-float-1, #s1-float-2 {
+      position: absolute;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 38px;
+      color: #ffdf5d;
+      text-shadow: 0 5px 0 #7c2d12;
+    }
+    #s1-float-1 { left: 575px; top: 910px; }
+    #s1-float-2 { left: 740px; top: 960px; color: #ff85c0; }
+    #s1-petals {
+      position: absolute;
+      right: 110px;
+      top: 480px;
+      width: 200px;
+      opacity: 0.9;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-town" data-width="1080" data-height="1920">
+    <div id="s1-world" data-layout-allow-overflow>
+      <img id="s1-town-img" src="assets/sprites/town-bg.png" alt="Purrfect Harvest Town" />
+      <div id="s1-baseplate"></div>
+
+      <img id="s1-logo" src="assets/sprites/logo.png" alt="Purrfect Harvest" />
+      <img id="s1-petals" src="assets/sprites/petals.png" alt="Cherry Blossom Petals" />
+
+      <!-- CLUE 1: Wooden Town Farm Signboard -->
+      <div id="s1-clue1-sign">
+        <div class="s1-sign-board">
+          <div class="s1-sign-title">TOWN FARM RULE</div>
+          <div class="s1-sign-sub">10 CPS = 1 CROP / DAY</div>
+          <div class="s1-sign-warn">KEEP THEM PURRING.</div>
+        </div>
+        <div class="s1-sign-post"></div>
+      </div>
+
+      <!-- REAL MC Sprite from VIDEO_ASSETS_REFERRENCES -->
+      <div id="s1-mc-wrap">
+        <div style="margin-bottom:8px"><span class="rbx-tag">MC (FARMER)</span></div>
+        <img src="assets/sprites/mc-full.png" style="width:320px;height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,0.45))" alt="MC" />
+      </div>
+
+      <!-- REAL Pink & Gold Blocky Cats from VIDEO_ASSETS_REFERRENCES -->
+      <div id="s1-cat-pink-wrap">
+        <div style="margin-bottom:8px"><span class="rbx-tag">PINK CAT <span class="rbx-cps">+10 CPS</span></span></div>
+        <img src="assets/sprites/cat-pink.png" style="width:225px;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,0.4))" alt="Pink Cat" />
+      </div>
+
+      <div id="s1-cat-gold-wrap">
+        <div style="margin-bottom:8px"><span class="rbx-tag">TABBY <span class="rbx-cps">+25 CPS</span></span></div>
+        <img src="assets/sprites/cat-gold.png" style="width:210px;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,0.4))" alt="Gold Cat" />
+      </div>
+
+      <!-- In-World Roblox Cameraman Filming the Town -->
+      <div id="s1-camman-wrap">
+        <div style="margin-bottom:6px"><span class="rbx-tag" style="font-size:18px;padding:4px 10px;border-color:#ef4444">CAMERAMAN ●</span></div>
+        <svg viewBox="0 0 220 290" width="205" height="270">
+          <rect x="68" y="190" width="40" height="86" rx="6" fill="#1e293b" stroke="#020617" stroke-width="6"/>
+          <rect x="116" y="190" width="40" height="86" rx="6" fill="#1e293b" stroke="#020617" stroke-width="6"/>
+          <rect x="64" y="98" width="96" height="96" rx="8" fill="#334155" stroke="#020617" stroke-width="6"/>
+          <rect x="74" y="24" width="76" height="70" rx="14" fill="#f5ca9e" stroke="#020617" stroke-width="6"/>
+          <rect x="70" y="14" width="96" height="20" rx="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="5"/>
+          <circle cx="96" cy="56" r="6" fill="#0f172a"/>
+          <circle cx="122" cy="56" r="6" fill="#0f172a"/>
+          <path d="M 96 74 Q 108 82 122 74" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+          <rect x="14" y="68" width="112" height="58" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="5"/>
+          <rect x="0" y="78" width="22" height="38" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="5"/>
+          <circle cx="98" cy="86" r="7" fill="#ef4444"/>
+        </svg>
+      </div>
+
+      <!-- Real Purrfect Harvest Studded Purple & Gold CPS Bar -->
+      <div id="s1-bar-wrap">
+        <img id="s1-bar-fill" src="assets/sprites/bar-gold.png" alt="CPS Fill" />
+        <img id="s1-bar-frame" src="assets/sprites/bar-purple.png" alt="CPS Bar Frame" />
+      </div>
+
+      <div id="s1-float-1">+10 CPS!</div>
+      <div id="s1-float-2">PURR ♥</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Smooth establishing Ken Burns pan across Purrfect Harvest town panorama
+    tl.fromTo("#s1-town-img", { x: 0, scale: 1.0 }, { x: -160, scale: 1.07, duration: 9.3, ease: "none" }, 0);
+    tl.fromTo("#s1-logo", { scale: 0.78, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 0.05);
+    tl.fromTo("#s1-petals", { y: -30, rotation: -8 }, { y: 120, rotation: 18, duration: 9.2, ease: "none" }, 0);
+
+    // Deterministic playful bouncing cycles for Pink & Gold cats
+    for (let k = 0; k < 10; k++) {
+      const t0 = k * 0.9;
+      tl.fromTo("#s1-cat-pink-wrap", { y: 0, scaleY: 1.0 }, { y: -30, scaleY: 1.06, duration: 0.42, ease: "power2.out" }, t0);
+      tl.to("#s1-cat-pink-wrap", { y: 0, scaleY: 0.96, duration: 0.42, ease: "bounce.out" }, t0 + 0.42);
+      tl.fromTo("#s1-cat-gold-wrap", { y: 0 }, { y: -24, duration: 0.42, ease: "power2.out" }, t0 + 0.25);
+      tl.to("#s1-cat-gold-wrap", { y: 0, duration: 0.42, ease: "bounce.out" }, t0 + 0.67);
+    }
+
+    // Floating +10 CPS & PURR text
+    tl.fromTo("#s1-float-1", { y: 30, opacity: 0 }, { y: -90, opacity: 1, duration: 1.3, ease: "power2.out" }, 0.8);
+    tl.to("#s1-float-1", { opacity: 0, duration: 0.5 }, 2.6);
+    tl.fromTo("#s1-float-2", { y: 20, opacity: 0 }, { y: -110, opacity: 1, duration: 1.4, ease: "power2.out" }, 5.4);
+    tl.to("#s1-float-2", { opacity: 0, duration: 0.5 }, 7.5);
+
+    // Subtle zoom onto Clue 1 signboard when narration hits "Every ten C.P.S. costs one crop a day..."
+    tl.fromTo("#s1-clue1-sign", { scale: 0.96 }, { scale: 1.08, duration: 3.6, ease: "power1.out" }, 5.4);
+    tl.fromTo("#s1-camman-wrap", { x: 26 }, { x: -16, duration: 8.8, ease: "sine.inOut" }, 0.2);
+
+    window.__timelines["scene-01-town"] = tl;
+  </script>
+</template>

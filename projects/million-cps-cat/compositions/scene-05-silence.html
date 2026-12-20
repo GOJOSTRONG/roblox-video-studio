@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #040508;
+    }
+    #s5-void {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #11131b 0%, #040508 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s5-eyes {
+      width: 620px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-silence" data-width="1080" data-height="1920">
+    <div id="s5-void">
+      <!-- Dead-Still Tight Close-Up on Mayor's Horrified Trembling Pupils during 0.60s Hard Silence -->
+      <svg id="s5-eyes" viewBox="0 0 600 220" width="600" height="220">
+        <ellipse cx="165" cy="110" rx="108" ry="62" fill="#f1f5f9" stroke="#000000" stroke-width="10"/>
+        <circle cx="165" cy="112" r="14" fill="#020617"/>
+        <ellipse cx="435" cy="110" rx="108" ry="62" fill="#f1f5f9" stroke="#000000" stroke-width="10"/>
+        <circle cx="435" cy="112" r="14" fill="#020617"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Near-frozen stillness for maximum psychological contrast before the twist boom
+    tl.fromTo("#s5-eyes", { scale: 1.0 }, { scale: 1.03, duration: 0.58, ease: "none" }, 0);
+    window.__timelines["scene-05-silence"] = tl;
+  </script>
+</template>
