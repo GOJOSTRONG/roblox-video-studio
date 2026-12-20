@@ -1,4 +1,4 @@
-# Raw footage and large rendered exports (regenerate via scripts/build-episodes.sh)
+# Raw footage and large rendered exports (tracked via Git LFS where explicitly enabled below)
 raw-videos/*
 !raw-videos/.gitkeep
 style-reference/*
@@ -11,17 +11,16 @@ export/**/*
 !export/**/.gitkeep
 !export/subtitles/
 !export/subtitles/*.srt
+!export/shorts-9x16/
+!export/shorts-9x16/*.mp4
 
 audio/**/*
 !audio/**/.gitkeep
 
-*.mp4
 *.mov
 *.mkv
 *.webm
 *.avi
-*.wav
-*.mp3
 *.m4a
 *.flac
 
@@ -38,10 +37,10 @@ projects/million-cps-cat/qc/final_[1-6].png
 projects/million-cps-cat/qc/qc-*.png
 projects/purrfect-harvest-promo-60s/work/
 
-# Vendored binaries, duplicate archives & raw dumps in PurrfectHarvest_Promo
+# Vendored binaries & lock files only (keep PurrfectHarvest_Studio_and_Assets.zip, MP4s, WAVs tracked via Git LFS!)
 PurrfectHarvest_Promo/Tools/.packages/
-PurrfectHarvest_Promo/PurrfectHarvest_Studio_and_Assets.zip
 PurrfectHarvest_Promo/QA/*.rgb
+*.rbxl.lock
 
 # Dependencies & build artifacts
 node_modules/

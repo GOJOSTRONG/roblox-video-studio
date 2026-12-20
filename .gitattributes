@@ -1,0 +1,5 @@
+export/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+PurrfectHarvest_Promo/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+PurrfectHarvest_Promo/**/*.wav filter=lfs diff=lfs merge=lfs -text
+PurrfectHarvest_Promo/**/*.zip filter=lfs diff=lfs merge=lfs -text
+projects/**/*.wav filter=lfs diff=lfs merge=lfs -text
