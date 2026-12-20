@@ -956,6 +956,10 @@ async function init() {
     updateWorld(clamp(t, 0, DUR - 0.001));
     return true;
   };
+  window.renderFrameJpg = (t, quality = 0.90) => {
+    updateWorld(clamp(t, 0, DUR - 0.001));
+    return outCanvas.toDataURL('image/jpeg', quality).slice(23);
+  };
 
   updateWorld(0.6);
   window.SCENE_READY = true;

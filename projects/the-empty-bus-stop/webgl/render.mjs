@@ -108,8 +108,14 @@ async function openScenePage(browser, port) {
   return page;
 }
 
-async function renderChunk(browser, port, ffmpegBin, fps, startFrame, endFrame, outPath, workerIdx) {
-  const page = await openScenePage(browser, port);
+async function renderChunk(puppeteer, chromePath, port, ffmpegBin, fps, startFrame, endFrame, outPath, workerIdx) {
+  const browser = await puppeteer.launch({
+    executablePath: chromePath,
+    headless: 'new',
+    protocolTimeout: 600000,
+    defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 },
+    args: buildChromeArgs(),
+  });
   const count = endFrame - startFrame;
   const ff = spawn(ffmpegBin, [
     '-y', '-loglevel', 'error',
@@ -121,21 +127,22 @@ async function renderChunk(browser, port, ffmpegBin, fps, startFrame, endFrame, 
 
   const t0 = Date.now();
   try {
+    const page = await openScenePage(browser, port);
     for (let f = startFrame; f < endFrame; f++) {
-      await page.evaluate((ts) => window.renderFrame(ts), f / fps);
-      const jpg = await page.screenshot({ type: 'jpeg', quality: 92 });
+      const b64 = await page.evaluate((ts) => window.renderFrameJpg(ts, 0.90), f / fps);
+      const jpg = Buffer.from(b64, 'base64');
       if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
       const done = f - startFrame + 1;
-      if (done % 90 === 0 || f === endFrame - 1) {
+      if (done % 45 === 0 || f === endFrame - 1) {
         const el = (Date.now() - t0) / 1000;
         const rate = done / Math.max(0.1, el);
-        console.log(`  [W${workerIdx}] ${done}/${count} (${(done * 100 / count).toFixed(1)}%) | ${rate.toFixed(1)} fps`);
+        console.log(`  [W${workerIdx}] ${done}/${count} (${(done * 100 / count).toFixed(1)}%) | ${rate.toFixed(2)} fps`);
       }
     }
     ff.stdin.end();
     await new Promise((res, rej) => ff.on('exit', (c) => (c === 0 ? res() : rej(new Error(`chunk W${workerIdx} ffmpeg exit ${c}`)))));
   } finally {
-    await page.close();
+    await browser.close();
   }
 }
 
@@ -166,10 +173,12 @@ async function main() {
   const browser = await puppeteer.launch({
     executablePath: chromePath,
     headless: 'new',
+    protocolTimeout: 600000,
     defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 },
     args: buildChromeArgs(),
   });
 
+  let closedProbe = false;
   try {
     const probePage = await openScenePage(browser, port);
     const { dur, segs } = await probePage.evaluate(() => ({ dur: window.SCENE_DUR, segs: window.SCENE_SEGS }));
@@ -191,9 +200,9 @@ async function main() {
       const tmpFiles = [];
       for (let i = 0; i < picks.length; i++) {
         const [lbl, ts] = picks[i];
-        await probePage.evaluate((t) => window.renderFrame(t), ts);
+        const b64 = await probePage.evaluate((t) => window.renderFrameJpg(t, 0.92), ts);
         const f = path.join(QC_DIR, `_g2_${i}.jpg`);
-        fs.writeFileSync(f, await probePage.screenshot({ type: 'jpeg', quality: 92 }));
+        fs.writeFileSync(f, Buffer.from(b64, 'base64'));
         tmpFiles.push(f);
         console.log(`  [Gate2] ${i + 1}/9 @ ${ts.toFixed(2)}s (${lbl})`);
       }
@@ -216,13 +225,14 @@ async function main() {
       for (const f of tmpFiles) fs.unlinkSync(f);
       console.log(`[DONE] Gate 2 QA Sheet -> ${outSheet}`);
     } else {
-      await probePage.close();
+      await browser.close();
+      closedProbe = true;
       const totalFrames = Math.ceil(dur * FPS);
       const chunkLen = Math.ceil(totalFrames / WORKERS);
       const chunkPaths = [];
       const jobs = [];
       const tStart = Date.now();
-      console.log(`[Video] Rendering ${totalFrames} frames @ ${FPS} FPS across ${WORKERS} parallel workers...`);
+      console.log(`[Video] Rendering ${totalFrames} frames @ ${FPS} FPS across ${WORKERS} isolated Chrome workers...`);
 
       for (let w = 0; w < WORKERS; w++) {
         const f0 = w * chunkLen;
@@ -230,7 +240,7 @@ async function main() {
         if (f0 >= f1) continue;
         const cp = path.join(QC_DIR, `_chunk_w${w}.mp4`);
         chunkPaths.push(cp);
-        jobs.push(renderChunk(browser, port, ffmpegBin, FPS, f0, f1, cp, w + 1));
+        jobs.push(renderChunk(puppeteer, chromePath, port, ffmpegBin, FPS, f0, f1, cp, w + 1));
       }
       await Promise.all(jobs);
 
@@ -257,7 +267,7 @@ async function main() {
       console.log(`[DONE] Final MP4 -> ${OUT_MP4} (${fs.statSync(OUT_MP4).size.toLocaleString()} bytes in ${sec}s)`);
     }
   } finally {
-    await browser.close();
+    if (!closedProbe) await browser.close();
     server.close();
   }
 }
