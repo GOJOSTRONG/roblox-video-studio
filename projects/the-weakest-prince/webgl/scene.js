@@ -818,7 +818,7 @@ async function init() {
         twist: p < 0.66 ? sw.twist - tabStagger * 0.35 : deg(lerp(18, -28, dropP)),
         crouch: p < 0.66 ? sw.crouch : 0,
         aRx: p < 0.66 ? lerp(sw.armX, -1.25, tabStagger) : lerp(-1.25, -0.5, dropP),
-        aRz: -0.95 * tabStagger, // Mace arm knocked wide open so chest weak-spot latch is 100% UNOBSTRUCTED for Shadow Cat!
+        aRz: 0.95 * tabStagger, // +Z flings Guardian's right mace arm WIDE OUTWARD so chest latch is 100% unobstructed!
         aLx: lerp(-0.5, -1.25, dropP),
         headX: deg(dropP * 26), seed: 5,
       });
