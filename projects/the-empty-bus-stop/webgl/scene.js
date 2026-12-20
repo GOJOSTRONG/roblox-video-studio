@@ -191,14 +191,20 @@ async function init() {
     if (cur.length) chunks.push(cur);
   }
 
-  // Three.js WebGL renderer (SwiftShader & GPU friendly, crisp ACES filmic look)
+  const urlParams = new URLSearchParams(window.location.search);
+  const glScale = clamp(Number(urlParams.get('glscale') || 1.0), 0.5, 1.0);
+  const fastShadow = urlParams.get('fastshadow') === '1';
+  const glW = Math.round(W * glScale);
+  const glH = Math.round(H * glScale);
+
+  // Three.js WebGL renderer (supports crisp full-res GPU or fast SwiftShader CI scale while captions stay native 1080x1920!)
   const glCanvas = document.createElement('canvas');
-  glCanvas.width = W; glCanvas.height = H;
-  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+  glCanvas.width = glW; glCanvas.height = glH;
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: !fastShadow, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
-  renderer.setSize(W, H, false);
+  renderer.setSize(glW, glH, false);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = fastShadow ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
 
@@ -214,7 +220,8 @@ async function init() {
   const keyLight = new THREE.DirectionalLight('#ffd594', 1.25);
   keyLight.position.set(-8, 18, 12);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
+  const shSize = fastShadow ? 512 : 1024;
+  keyLight.shadow.mapSize.set(shSize, shSize);
   keyLight.shadow.camera.left = -22; keyLight.shadow.camera.right = 22;
   keyLight.shadow.camera.top = 22; keyLight.shadow.camera.bottom = -22;
   keyLight.shadow.bias = -0.0008;
@@ -280,6 +287,7 @@ async function init() {
     '#2c3648', 0.84
   );
   chloe.hideNodes(['Chloe_v3_Tablet', 'Tab_Body', 'Tab_Glow']);
+  briggs.hideNodes(['Briggs_v3_Shears', 'Shears_BladeL', 'Shears_BladeR', 'Shears_GripL', 'Shears_GripR']);
 
   // Attach Sterling's signature wearable 3D Red Knit Scarf (comes off when wrapped around Milo!)
   const sterlingScarf = buildNeckScarf3D(scarfTex);

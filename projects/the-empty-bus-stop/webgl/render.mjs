@@ -98,17 +98,17 @@ function buildChromeArgs() {
   ];
 }
 
-async function openScenePage(browser, port) {
+async function openScenePage(browser, port, query = '') {
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('[pageerror]', e));
-  await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'networkidle0', timeout: 120000 });
+  await page.goto(`http://127.0.0.1:${port}/index.html${query}`, { waitUntil: 'networkidle0', timeout: 120000 });
   await page.waitForFunction(() => window.SCENE_READY || window.SCENE_ERROR, { timeout: 120000 });
   const err = await page.evaluate(() => window.SCENE_ERROR);
   if (err) throw new Error('Scene init failed:\n' + err);
   return page;
 }
 
-async function renderChunk(puppeteer, chromePath, port, ffmpegBin, fps, startFrame, endFrame, outPath, workerIdx) {
+async function renderChunk(puppeteer, chromePath, port, ffmpegBin, fps, startFrame, endFrame, outPath, workerIdx, query = '') {
   const browser = await puppeteer.launch({
     executablePath: chromePath,
     headless: 'new',
@@ -121,13 +121,13 @@ async function renderChunk(puppeteer, chromePath, port, ffmpegBin, fps, startFra
     '-y', '-loglevel', 'error',
     '-f', 'image2pipe', '-vcodec', 'mjpeg', '-r', String(fps), '-i', '-',
     '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
     outPath,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });
 
   const t0 = Date.now();
   try {
-    const page = await openScenePage(browser, port);
+    const page = await openScenePage(browser, port, query);
     for (let f = startFrame; f < endFrame; f++) {
       const b64 = await page.evaluate((ts) => window.renderFrameJpg(ts, 0.90), f / fps);
       const jpg = Buffer.from(b64, 'base64');
@@ -136,7 +136,8 @@ async function renderChunk(puppeteer, chromePath, port, ffmpegBin, fps, startFra
       if (done % 45 === 0 || f === endFrame - 1) {
         const el = (Date.now() - t0) / 1000;
         const rate = done / Math.max(0.1, el);
-        console.log(`  [W${workerIdx}] ${done}/${count} (${(done * 100 / count).toFixed(1)}%) | ${rate.toFixed(2)} fps`);
+        const eta = (count - done) / Math.max(0.05, rate);
+        console.log(`  [W${workerIdx}] ${done}/${count} (${(done * 100 / count).toFixed(1)}%) | ${rate.toFixed(2)} fps | ETA ${eta.toFixed(0)}s`);
       }
     }
     ff.stdin.end();
@@ -155,11 +156,19 @@ async function main() {
     return;
   }
 
-  const mode = process.argv.includes('--video') ? 'video' : 'gate2';
+  const shardArg = process.argv.find((a) => a.startsWith('--shard='));
+  const mode = shardArg ? 'shard' : (process.argv.includes('--video') ? 'video' : 'gate2');
   const fpsArg = process.argv.find((a) => a.startsWith('--fps='));
   const wArg = process.argv.find((a) => a.startsWith('--workers='));
+  const glArg = process.argv.find((a) => a.startsWith('--glscale='));
+  const outArg = process.argv.find((a) => a.startsWith('--out='));
+  const fastShadow = process.argv.includes('--fastshadow');
   const FPS = fpsArg ? Number(fpsArg.split('=')[1]) : 30;
   const WORKERS = Math.max(1, Math.min(8, wArg ? Number(wArg.split('=')[1]) : 4));
+  const qParts = [];
+  if (glArg) qParts.push(`glscale=${glArg.split('=')[1]}`);
+  if (fastShadow) qParts.push('fastshadow=1');
+  const sceneQuery = qParts.length ? `?${qParts.join('&')}` : '';
 
   const { default: puppeteer } = await import(
     pathToFileURL(path.join(SHARED_NM, 'puppeteer-core', 'lib', 'esm', 'puppeteer', 'puppeteer-core.js')).href
@@ -168,7 +177,27 @@ async function main() {
   const { server, port } = await startServer(0);
   const chromePath = findChrome();
   const ffmpegBin = findFFmpeg();
-  console.log(`[Renderer] Chrome=${chromePath} | Mode=${mode} | FPS=${FPS} | Workers=${WORKERS}`);
+  console.log(`[Renderer] Chrome=${chromePath} | Mode=${mode} | FPS=${FPS} | Query=${sceneQuery || '(full)'}`);
+
+  if (mode === 'shard') {
+    const [sIdx, sTot] = shardArg.split('=')[1].split('/').map(Number);
+    const voPath = path.join(PROJ_DIR, 'assets', 'audio', 'vo-words.json');
+    const dur = Number(JSON.parse(fs.readFileSync(voPath, 'utf8')).duration);
+    const totalFrames = Math.ceil(dur * FPS);
+    const chunkLen = Math.ceil(totalFrames / sTot);
+    const f0 = sIdx * chunkLen;
+    const f1 = Math.min(totalFrames, f0 + chunkLen);
+    const outPath = outArg ? path.resolve(PROJ_DIR, outArg.split('=')[1]) : path.join(QC_DIR, `shard-${sIdx}.mp4`);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    console.log(`[Shard ${sIdx}/${sTot}] Frames ${f0}..${f1} (${f1 - f0}/${totalFrames}) -> ${outPath}`);
+    try {
+      await renderChunk(puppeteer, chromePath, port, ffmpegBin, FPS, f0, f1, outPath, sIdx + 1, sceneQuery);
+      console.log(`[DONE] Shard ${sIdx} -> ${outPath} (${fs.statSync(outPath).size.toLocaleString()} bytes)`);
+    } finally {
+      server.close();
+    }
+    return;
+  }
 
   const browser = await puppeteer.launch({
     executablePath: chromePath,
@@ -180,7 +209,7 @@ async function main() {
 
   let closedProbe = false;
   try {
-    const probePage = await openScenePage(browser, port);
+    const probePage = await openScenePage(browser, port, sceneQuery);
     const { dur, segs } = await probePage.evaluate(() => ({ dur: window.SCENE_DUR, segs: window.SCENE_SEGS }));
     const byId = Object.fromEntries(segs.map((s) => [s.id, s]));
     console.log(`[Scene] Ready! Duration=${dur.toFixed(2)}s, ${segs.length} segments`);
