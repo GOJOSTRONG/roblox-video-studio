@@ -31,6 +31,7 @@ This workspace (`~/video-studio`) is configured for **HyperFrames**, **FFmpeg**,
 
 Load the relevant skill from `.agents/skills/` before running creative or engine workflows:
 - `plottwist-screenwriter` — Double-ledger plot-twist scripting, hooks, 3-clue fair play, and spoken TTS scripts
+- `ypp-quality-story-compliance` — YouTube Terms & YPP monetization compliance (Inauthentic Content prevention, Synthetic disclosure rules, Green-Icon brand safety, "YPP Witty Moves" craft, and `audit_ypp_compliance.py` CI gate)
 - `video-director` — Creative treatment, visual misdirection, pacing, camera/motion grammar, silence drops, and rough-cut screening
 - `onscreen-text-hygiene` — Prevents leaking clue spoilers, prompt/role jargon (`MC`, `Bully`, `POV`, `ZOOM`), emotion labels, or TTS cues onto video frames
 - `3d-scene-architect` — Intelligent 3D staging, camera choreography, 3-point lighting, distance fog, and deterministic animation (Three.js/HyperFrames & Python 3D)

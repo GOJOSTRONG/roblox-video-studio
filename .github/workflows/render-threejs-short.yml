@@ -1,0 +1,115 @@
+name: Render Three.js Roblox Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_slug:
+        description: "Project folder inside projects/ (default: the-empty-bus-stop)"
+        required: true
+        default: "the-empty-bus-stop"
+      mode:
+        description: "Render mode: both (Gate 2 + MP4), gate2 (9-shot sheet only), or video (MP4 only)"
+        required: true
+        type: choice
+        options:
+          - both
+          - gate2
+          - video
+        default: "both"
+      fps:
+        description: "Target framerate (30 recommended for smooth pauses, 24 or 60 optional)"
+        required: true
+        default: "30"
+      workers:
+        description: "Parallel headless Chrome workers (4 recommended on ubuntu-latest)"
+        required: true
+        default: "4"
+
+jobs:
+  render-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository (fast, skip unrelated LFS blobs)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system FFmpeg & verify Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          which google-chrome || which chromium-browser || (sudo apt-get install -y -qq chromium-browser)
+          ffmpeg -version | head -n 2
+          (google-chrome --version || chromium-browser --version)
+
+      - name: Install Python audio & texture dependencies
+        run: |
+          python3 -m pip install --upgrade pip -q
+          pip install -q edge-tts pillow
+
+      - name: Install WebGL Three.js + Puppeteer dependencies
+        working-directory: projects/${{ inputs.project_slug }}/webgl
+        run: npm install --no-audit --no-fund
+
+      - name: Gate 1A — On-Screen Text Hygiene Lint
+        run: |
+          python3 .agents/skills/onscreen-text-hygiene/scripts/lint_onscreen_text.py "projects/${{ inputs.project_slug }}"
+
+      - name: Gate 1B — YPP Quality & Brand-Safety Audit
+        run: |
+          python3 .agents/skills/ypp-quality-story-compliance/scripts/audit_ypp_compliance.py \
+            "projects/${{ inputs.project_slug }}" \
+            --json-out "projects/${{ inputs.project_slug }}/qc/ypp-audit-report.json"
+
+      - name: Build expressive faces & -14 LUFS master audio
+        run: |
+          if [ -f "projects/${{ inputs.project_slug }}/build_sad_faces.py" ]; then
+            python3 "projects/${{ inputs.project_slug }}/build_sad_faces.py"
+          fi
+          python3 "projects/${{ inputs.project_slug }}/build_audio.py"
+
+      - name: Gate 2 — Render 9-Shot Visual QA Contact Sheet
+        if: ${{ inputs.mode == 'both' || inputs.mode == 'gate2' }}
+        working-directory: projects/${{ inputs.project_slug }}/webgl
+        run: node render.mjs --gate2
+
+      - name: Render Smooth Parallel Three.js WebGL MP4 (${{ inputs.fps }} FPS)
+        if: ${{ inputs.mode == 'both' || inputs.mode == 'video' }}
+        working-directory: projects/${{ inputs.project_slug }}/webgl
+        run: node render.mjs --video --fps=${{ inputs.fps }} --workers=${{ inputs.workers }}
+
+      - name: Verify Exported MP4 Specs with FFprobe
+        if: ${{ inputs.mode == 'both' || inputs.mode == 'video' }}
+        run: |
+          MP4="export/shorts-9x16/${{ inputs.project_slug }}.mp4"
+          test -s "$MP4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate -of default=noprint_wrappers=1 "$MP4"
+          PIX=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=noprint_wrappers=1:nokey=1 "$MP4")
+          RES=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$MP4")
+          echo "Verified: $MP4 ($RES, $PIX)"
+          test "$PIX" = "yuv420p"
+          test "$RES" = "1080x1920"
+
+      - name: Upload Rendered Video, QA Sheet, SRT & YPP Report Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.project_slug }}-${{ inputs.fps }}fps
+          retention-days: 30
+          path: |
+            export/shorts-9x16/${{ inputs.project_slug }}.mp4
+            export/subtitles/${{ inputs.project_slug }}.srt
+            projects/${{ inputs.project_slug }}/qc/gate2-*.png
+            projects/${{ inputs.project_slug }}/qc/textures-qa-sheet.png
+            projects/${{ inputs.project_slug }}/qc/ypp-audit-report.json
