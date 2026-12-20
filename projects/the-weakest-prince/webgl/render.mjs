@@ -221,8 +221,8 @@ async function main() {
     // Sheet 2: Physics Motion & Chloe 3D Hair Verification Sheet!
     await renderGrid3x3(page, ffmpegBin, [
       // Row 1: Chloe's BRAND-NEW Sculpted 3D Hair Closeups (Front + 3/4) + Briggs Physical Hand-Socket Crown Grab!
-      ['1. Chloe Sculpted 3D Hair (Front)', at('p02', 0.75), { pos: [0.55, 2.25, 0.25], look: [1.55, 1.95, -2.15], fov: 32 }],
-      ['2. Chloe Sculpted 3D Hair (Side 3/4)', at('p02', 0.75), { pos: [3.25, 2.35, -0.55], look: [1.55, 1.95, -2.15], fov: 32 }],
+      ['1. Chloe Sculpted 3D Hair (Front)', at('p02', 0.75), { pos: [0.85, 2.75, 0.35], look: [1.55, 2.55, -2.15], fov: 36 }],
+      ['2. Chloe Sculpted 3D Hair (Side 3/4)', at('p02', 0.75), { pos: [3.45, 2.80, -0.35], look: [1.55, 2.55, -2.15], fov: 36 }],
       ['3. Briggs Hand-Socket Crown Lift', at('p02', 0.48)],
       // Row 2: Real Pendulum Log Duck Clearance + Shadow Cat Mid-Leap + Boulder Shatter Bouncing Chunks!
       ['4. Real Pendulum Log Duck Gap', at('p05', 0.23)],

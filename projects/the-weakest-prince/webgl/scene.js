@@ -254,7 +254,7 @@ async function init() {
 
   const guardian = createGroundedRig(SkeletonUtils.clone(knightGLB.scene), {
     smug: faceImgCache.get('mayor_face_smug'), shock: faceImgCache.get('mayor_face_shock'),
-  }, 0.84);
+  }, 0.84, { skinColor: '#f5cb52' });
   scene.add(guardian.root);
 
   // Glowing Cyan Weak-Spot Armor Latch on Giant Guardian's Chest!
@@ -440,11 +440,11 @@ async function init() {
         const strain = Math.sin(t * 28) * 0.045 * ease('easeInCubic', sp);
         const lift = ease('easeOutCubic', Math.sin(sp * Math.PI * 0.85)) * 0.24;
         gary.pose(t, {
-          x: -0.05 + strain, y: 0, z: -0.58, yaw: 0,
-          crouch: lerp(0.58, 0.36, lift / 0.24),
-          lean: deg(lerp(30, 18, lift / 0.24)),
-          aLx: -1.18 + strain * 2, aRx: -1.18 - strain * 2,
-          aLz: -0.22, aRz: 0.22,
+          x: -0.05 + strain, y: 0, z: -0.52, yaw: 0,
+          crouch: lerp(0.42, 0.24, lift / 0.24),
+          lean: deg(lerp(28, 16, lift / 0.24)),
+          aLx: -1.16 + strain * 2, aRx: -1.16 - strain * 2,
+          aLz: 0.34, aRz: -0.34,
           headX: deg(12), seed: 1,
         });
         gary.setFace('shock');
@@ -533,10 +533,10 @@ async function init() {
         const sp = ease('easeOutCubic', (p - 0.66) / 0.34);
         briggs.pose(t, {
           x: 0.0, y: 0.0, z: -3.2, yaw: 0,
-          aRx: lerp(-2.55, -0.55, sp), aLx: -0.35, seed: 2,
+          aRx: lerp(-2.45, -0.45, sp), aRz: -0.28, aLx: -0.35, seed: 2,
         });
         briggs.setFace('laugh');
-        if (sp < 0.32) {
+        if (sp < 0.28) {
           lockToSocket(crown, briggs.handSocketR, [0, -0.15, 0.22], [deg(85), 0, 0]);
         } else {
           lockToSocket(crown, briggs.crownSocket, [0, 0.02, 0], [0, 0, 0]);
@@ -665,10 +665,10 @@ async function init() {
         const dp = p / 0.46;
         orchard.logPivot.rotation.z = deg(58) * Math.cos(dp * Math.PI);
         const duckBell = Math.sin(clamp((dp - 0.18) / 0.64) * Math.PI);
-        // Deep athletic knee crouch lowers Gary's top-of-head below y=1.65 so log (y=2.11, r=0.38 -> bottom 1.73) clears cleanly!
+        // Deep athletic knee crouch lowers Gary's top-of-head to ~1.88u so log bottom (2.43u) clears with a crisp visible air gap!
         gary.pose(t, {
           x: 89.4, y: 0.16, z: -1.4, yaw: deg(16),
-          crouch: duckBell * 0.92, lean: deg(duckBell * 26), twist: deg(-18 * duckBell),
+          crouch: duckBell * 0.88, lean: deg(duckBell * 36), twist: deg(-18 * duckBell),
           aLx: -0.85, aRx: -1.15, seed: 1,
         });
         gary.setFace('smirk');
@@ -808,15 +808,17 @@ async function init() {
       const slamU = clamp(p / 0.34);
       const sw = guardian.evalSwingProfile(slamU);
       const dropP = ease('easeOutQuart', clamp((p - 0.66) / 0.24));
+      const tabStagger = ease('easeOutCubic', clamp((p - 0.48) / 0.16)); // Golden Tabby knocks Guardian's mace arm wide right!
       const hitJitter = hs.activeId === 'latch' ? Math.sin(rawT * 95) * 0.12 : 0;
 
       guardian.pose(t, {
         x: -0.25 + hitJitter, y: 0, z: lerp(-0.35, -1.35, dropP), yaw: deg(20),
         kneel: dropP * 1.12,
         lean: p < 0.66 ? sw.lean : deg(lerp(8, 30, dropP)),
-        twist: p < 0.66 ? sw.twist : deg(lerp(18, -28, dropP)),
+        twist: p < 0.66 ? sw.twist - tabStagger * 0.35 : deg(lerp(18, -28, dropP)),
         crouch: p < 0.66 ? sw.crouch : 0,
-        aRx: p < 0.66 ? sw.armX : lerp(-0.4, -1.35, dropP),
+        aRx: p < 0.66 ? lerp(sw.armX, -1.25, tabStagger) : lerp(-1.25, -0.5, dropP),
+        aRz: -0.95 * tabStagger, // Mace arm knocked wide open so chest weak-spot latch is 100% UNOBSTRUCTED for Shadow Cat!
         aLx: lerp(-0.5, -1.25, dropP),
         headX: deg(dropP * 26), seed: 5,
       });

@@ -63,12 +63,12 @@ export function buildTitanBell3D(scale = 1.0) {
   const clapper = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), ironMat);
   clapper.position.y = 0.14; grp.add(clapper);
 
-  // Solid dual-hand crossbar yoke handle at top (so Gary physically grips it with BOTH hands!)
-  for (const sx of [-0.36, 0.36]) {
+  // Solid dual-hand crossbar yoke handle at top (wide enough for both palms to grip cleanly!)
+  for (const sx of [-0.46, 0.46]) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.44, 8), ironMat);
     post.position.set(sx, 1.88, 0); grp.add(post);
   }
-  const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.92, 10), ironMat);
+  const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 1.38, 10), ironMat);
   handleBar.rotation.z = Math.PI / 2;
   handleBar.position.y = 2.08;
   handleBar.castShadow = true;
@@ -328,11 +328,11 @@ export function buildBambooOrchardSet(loadPBR) {
   // Physical Pendulum Log Pivot hanging squarely from topBeam at y = 6.1!
   const logPivot = new THREE.Group();
   logPivot.position.set(0, 6.1, 0);
-  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 4.15, 8), ropeMat);
-  rope.position.y = -2.075; logPivot.add(rope);
-  // Log rests at local y = -4.15 -> world y = 0.16 + 6.1 - 4.15 = 2.11 (clears crouching Gary cleanly at y < 1.65!)
-  const logMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 2.5, 12), woodMat);
-  logMesh.rotation.x = Math.PI / 2; logMesh.position.y = -4.15; logMesh.castShadow = true; logPivot.add(logMesh);
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 3.45, 8), ropeMat);
+  rope.position.y = -1.725; logPivot.add(rope);
+  // Log rests at local y = -3.45 -> world center y = 2.81, bottom y = 2.43 (clears ducking Gary with a crisp 0.5u gap!)
+  const logMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 2.5, 12), woodMat);
+  logMesh.rotation.x = Math.PI / 2; logMesh.position.y = -3.45; logMesh.castShadow = true; logPivot.add(logMesh);
   rigGrp.add(logPivot);
   grp.add(rigGrp);
 

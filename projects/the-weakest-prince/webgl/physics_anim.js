@@ -184,7 +184,8 @@ export function createGroundedRig(glbScene, faceMap, baseScale = 0.56, opts = {}
     if (opts.hideShears && /Shears/i.test(o.name)) o.visible = false;
   });
 
-  // Dynamic crisp face canvas texture
+  // Dynamic crisp face canvas texture (MUST fill warm Roblox skin tone beneath transparent face PNG!)
+  const skinColor = opts.skinColor || '#f7cfa8';
   let faceMat = null;
   if (headMesh && faceMap) {
     const c = document.createElement('canvas');
@@ -205,7 +206,8 @@ export function createGroundedRig(glbScene, faceMap, baseScale = 0.56, opts = {}
     const img = faceMap[expr] || faceMap.neutral || Object.values(faceMap)[0];
     if (!img || faceMat.userData.current === expr) return;
     const { ctx, tex } = faceMat.userData;
-    ctx.clearRect(0, 0, 512, 512);
+    ctx.fillStyle = skinColor;
+    ctx.fillRect(0, 0, 512, 512);
     ctx.drawImage(img, 0, 0, 512, 512);
     tex.needsUpdate = true;
     faceMat.userData.current = expr;
@@ -252,14 +254,14 @@ export function createGroundedRig(glbScene, faceMap, baseScale = 0.56, opts = {}
     }
 
     const br = breathe(t, 2.3 + (seed % 3) * 0.3, 0.032, seed);
-    const dropY = crouch * 0.52 + kneel * 0.85;
+    const dropY = crouch * 1.15 + kneel * 0.92;
 
     root.position.set(x, y + walkBob - dropY * baseScale, z);
     root.rotation.set(0, yaw, roll);
 
     if (torso) {
       torso.position.y = baseTorsoY + br;
-      torso.rotation.set(lean + crouch * 0.28 + kneel * 0.18, twist + walkTwist, 0);
+      torso.rotation.set(lean + crouch * 0.36 + kneel * 0.18, twist + walkTwist, 0);
     }
     if (head) {
       head.rotation.set(headX - crouch * 0.18 + br * 0.4, headY - (twist + walkTwist) * 0.45, headZ);
@@ -389,14 +391,13 @@ export function upgradeChloeHair3D(chloeRig) {
   hairGrp.add(buildHairLock([[-0.08, 1.56, 0.10], [-0.46, 1.52, 0.08], [-0.84, 1.18, 0.02]], 0.22, 0.16, hairHighlight));
   hairGrp.add(buildHairLock([[0.06, 1.58, 0.12], [0.48, 1.54, 0.10], [0.85, 1.18, 0.02]], 0.24, 0.17, hairHighlight));
 
-  // 2. Sculpted Swept 3D Side-Part Bangs (real extruded depth, curving off forehead!)
+  // 2. Sculpted Swept 3D Side-Part Bangs (curved cleanly above her eyebrows/glasses!)
   const bangConfigs = [
-    // Swept right-to-left main bangs framing eyebrows without covering eyes
-    [[0.22, 1.48, 0.45], [-0.08, 1.30, 0.78], [-0.36, 1.00, 0.82], [-0.52, 0.82, 0.76]],
-    [[0.36, 1.44, 0.42], [0.16, 1.26, 0.80], [0.02, 1.00, 0.83], [-0.08, 0.86, 0.79]],
-    [[0.46, 1.40, 0.36], [0.42, 1.22, 0.78], [0.34, 0.98, 0.82], [0.28, 0.84, 0.78]],
-    [[-0.28, 1.42, 0.40], [-0.54, 1.22, 0.74], [-0.68, 0.96, 0.75], [-0.74, 0.74, 0.68]],
-    [[0.58, 1.36, 0.26], [0.72, 1.14, 0.66], [0.76, 0.88, 0.68], [0.74, 0.66, 0.60]],
+    [[0.22, 1.54, 0.45], [-0.08, 1.38, 0.78], [-0.36, 1.12, 0.82], [-0.54, 0.95, 0.76]],
+    [[0.36, 1.50, 0.42], [0.16, 1.34, 0.80], [0.02, 1.12, 0.83], [-0.08, 0.98, 0.79]],
+    [[0.46, 1.46, 0.36], [0.42, 1.30, 0.78], [0.34, 1.10, 0.82], [0.28, 0.96, 0.78]],
+    [[-0.28, 1.48, 0.40], [-0.54, 1.28, 0.74], [-0.68, 1.04, 0.75], [-0.74, 0.82, 0.68]],
+    [[0.58, 1.42, 0.26], [0.72, 1.22, 0.66], [0.76, 0.96, 0.68], [0.74, 0.74, 0.60]],
   ];
   bangConfigs.forEach((pts, idx) => {
     hairGrp.add(buildHairLock(pts, 0.16, 0.035, idx % 2 === 0 ? hairHighlight : hairMain, 10, 6));
@@ -517,21 +518,28 @@ export function createCatFighterRig(catGLBScene, style = 'shadow', baseScale = 0
         if (/Bell/i.test(nm)) {
           o.material.color.set('#5ef5ff');
           o.material.emissive = new THREE.Color('#30c8ff');
-          o.material.emissiveIntensity = 0.4;
+          o.material.emissiveIntensity = 0.5;
         } else if (/Body|Ear|Tail|Paw/i.test(nm)) {
-          o.material.color.set('#f29c38');
-          o.material.emissive = new THREE.Color('#5a2600');
-          o.material.emissiveIntensity = 0.18;
+          o.material.map = null;
+          o.material.color.set('#ff9e38'); // Bright vibrant ginger tabby!
+          o.material.emissive = new THREE.Color('#7a3200');
+          o.material.emissiveIntensity = 0.25;
+          o.material.roughness = 0.55;
         }
       } else if (style === 'tuxedo') {
         if (/Bell/i.test(nm)) {
-          o.material.color.set('#ffd94d');
+          o.material.color.set('#ff66aa');
+          o.material.emissive = new THREE.Color('#ff3388');
+          o.material.emissiveIntensity = 0.45;
         } else if (/Paw/i.test(nm)) {
-          o.material.color.set('#f4f6fa'); // cute white tuxedo mittens!
+          o.material.map = null;
+          o.material.color.set('#ffffff'); // Crisp snow-white tuxedo mittens!
         } else if (/Body|Ear|Tail/i.test(nm)) {
-          o.material.color.set('#1f2638');
-          o.material.emissive = new THREE.Color('#0c1224');
-          o.material.emissiveIntensity = 0.25;
+          o.material.map = null;
+          o.material.color.set('#2c4482'); // Crisp royal midnight-blue cat!
+          o.material.emissive = new THREE.Color('#16244a');
+          o.material.emissiveIntensity = 0.32;
+          o.material.roughness = 0.52;
         }
       }
     }
