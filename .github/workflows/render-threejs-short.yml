@@ -169,12 +169,14 @@ jobs:
 
           echo "=== FFPROBE FINAL VERIFICATION ==="
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate -of default=noprint_wrappers=1 "$MP4"
-          PIX=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=noprint_wrappers=1:nokey=1 "$MP4")
-          RES=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$MP4")
+          PIX=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=noprint_wrappers=1:nokey=1 "$MP4" | tr -d '[:space:]')
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 "$MP4" | tr -d '[:space:]')
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 "$MP4" | tr -d '[:space:]')
+          echo "Checking MP4=$MP4 RES=${W}x${H} PIX=${PIX}"
           test -s "$MP4"
           test "$PIX" = "yuv420p"
-          test "$RES" = "1080x1920"
-          echo "VERIFIED OK: $MP4 ($RES, $PIX)"
+          test "${W}x${H}" = "1080x1920"
+          echo "VERIFIED OK: $MP4 (${W}x${H}, $PIX)"
 
       - name: Upload Final Verified MP4, Gate 2 Sheet, SRT & YPP Report
         uses: actions/upload-artifact@v4
