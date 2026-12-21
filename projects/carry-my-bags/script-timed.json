@@ -1,0 +1,190 @@
+{
+  "project": "carry-my-bags",
+  "title": "Carry My Bags (Part 1)",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "target_max_sec": 178.0,
+  "segments": [
+    {
+      "id": "s01_line",
+      "scene": 1,
+      "rate": "-6%",
+      "text": "Stay in the back, trash. Carry the bags and try not to die.",
+      "pause": 1.05
+    },
+    {
+      "id": "s01_nar",
+      "scene": 1,
+      "rate": "-4%",
+      "text": "The others laughed as he bent to lift their packs. He was a hunter, the same as them, but of the lowest rank.",
+      "pause": 0.90
+    },
+    {
+      "id": "s02_nar",
+      "scene": 2,
+      "rate": "-5%",
+      "text": "For years he had swallowed every insult because he needed the money. They ate first while he waited. They claimed the monster cores while he scrubbed blood from their weapons.",
+      "pause": 1.15
+    },
+    {
+      "id": "s03_nar1",
+      "scene": 3,
+      "rate": "-4%",
+      "text": "One day, his employer threw him out in front of everyone.",
+      "pause": 0.65
+    },
+    {
+      "id": "s03_line",
+      "scene": 3,
+      "rate": "-8%",
+      "text": "Even a dog would be more useful, the man said.",
+      "pause": 0.75
+    },
+    {
+      "id": "s03_nar2",
+      "scene": 3,
+      "rate": "-10%",
+      "text": "Nobody defended him.",
+      "pause": 1.10
+    },
+    {
+      "id": "s04_nar",
+      "scene": 4,
+      "rate": "-5%",
+      "text": "That evening, with empty pockets, he found a battered game capsule. He meant to sell it, but first he lay down inside.",
+      "pause": 1.05
+    },
+    {
+      "id": "s05_slam",
+      "scene": 5,
+      "rate": "-6%",
+      "text": "The lid slammed shut.",
+      "pause": 0.70
+    },
+    {
+      "id": "s05_pull",
+      "scene": 5,
+      "rate": "-8%",
+      "text": "A cold voice echoed in his ears, and the world went black.",
+      "pause": 0.12
+    },
+    {
+      "id": "drop_pull",
+      "scene": 5,
+      "text": "",
+      "silence": 0.75,
+      "silence_drop": true
+    },
+    {
+      "id": "s06_nar",
+      "scene": 6,
+      "rate": "-6%",
+      "text": "He woke in silk bedding, in the body of a noble family's third son. For one brief moment, he thought his luck had changed.",
+      "pause": 1.15
+    },
+    {
+      "id": "s07_nar",
+      "scene": 7,
+      "rate": "-5%",
+      "text": "Then he saw how the servants looked at him. Guards sneered when he passed. Strangers called him a drunkard, a coward, the shame of his bloodline.",
+      "pause": 1.05
+    },
+    {
+      "id": "s08_nar",
+      "scene": 8,
+      "rate": "-6%",
+      "text": "He had escaped one world that despised him only to land in another. Worse, he could not leave, and death here was real.",
+      "pause": 1.35
+    },
+    {
+      "id": "s09_snap",
+      "scene": 9,
+      "rate": "-6%",
+      "text": "Something inside him finally snapped. He was done lowering his head.",
+      "pause": 0.85
+    },
+    {
+      "id": "s09_train",
+      "scene": 9,
+      "rate": "-4%",
+      "text": "He trained until his legs gave out and his hands bled, then got up and trained again.",
+      "pause": 1.55
+    },
+    {
+      "id": "s10_nar",
+      "scene": 10,
+      "rate": "-4%",
+      "text": "When war reached his family's gates, the men who mocked him expected him to run. Instead, he stepped forward.",
+      "pause": 1.15
+    },
+    {
+      "id": "s11_nar1",
+      "scene": 11,
+      "rate": "-5%",
+      "text": "An enemy warrior laughed and raised his blade.",
+      "pause": 0.15
+    },
+    {
+      "id": "drop_blade",
+      "scene": 11,
+      "text": "",
+      "silence": 0.65,
+      "silence_drop": true
+    },
+    {
+      "id": "s11_nar2",
+      "scene": 11,
+      "rate": "-6%",
+      "text": "A heartbeat later, that blade lay shattered on the ground, and the laughter stopped.",
+      "pause": 1.25
+    },
+    {
+      "id": "s12_nar",
+      "scene": 12,
+      "rate": "-5%",
+      "text": "At last, he returned to his own world. Soon after, a monster broke through a gate, and his old companions fled screaming.",
+      "pause": 1.10
+    },
+    {
+      "id": "s13_nar1",
+      "scene": 13,
+      "rate": "-5%",
+      "text": "The leader who had called him trash lay trapped beneath its shadow. Our man walked forward, calm, as heat gathered around his fist.",
+      "pause": 0.15
+    },
+    {
+      "id": "drop_strike",
+      "scene": 13,
+      "text": "",
+      "silence": 0.60,
+      "silence_drop": true
+    },
+    {
+      "id": "s13_nar2",
+      "scene": 13,
+      "rate": "-6%",
+      "text": "One strike shook the street. The beast fell and did not rise.",
+      "pause": 1.30
+    },
+    {
+      "id": "s14_leader",
+      "scene": 14,
+      "rate": "-10%",
+      "text": "The leader stared up at him, trembling. You... how?",
+      "pause": 0.95
+    },
+    {
+      "id": "s14_nar",
+      "scene": 14,
+      "rate": "-6%",
+      "text": "He could have repeated every insult he had ever received. Instead, he picked up the monster's core, worth more than he once earned in a year, and smiled.",
+      "pause": 0.85
+    },
+    {
+      "id": "s14_payback",
+      "scene": 14,
+      "rate": "-10%",
+      "text": "Carry my bags, he said, and try not to die.",
+      "pause": 3.20
+    }
+  ]
+}

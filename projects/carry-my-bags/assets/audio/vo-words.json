@@ -1,0 +1,3420 @@
+{
+  "duration": 156.076,
+  "segments": [
+    {
+      "id": "s01_line",
+      "tag": "vo",
+      "text": "Stay in the back, trash. Carry the bags and try not to die.",
+      "start": 0.0,
+      "end": 3.89
+    },
+    {
+      "id": "s01_nar",
+      "tag": "vo",
+      "text": "The others laughed as he bent to lift their packs. He was a hunter, the same as them, but of the lowest rank.",
+      "start": 4.94,
+      "end": 12.242
+    },
+    {
+      "id": "s02_nar",
+      "tag": "vo",
+      "text": "For years he had swallowed every insult because he needed the money. They ate first while he waited. They claimed the monster cores while he scrubbed blood from their weapons.",
+      "start": 13.142,
+      "end": 22.926
+    },
+    {
+      "id": "s03_nar1",
+      "tag": "vo",
+      "text": "One day, his employer threw him out in front of everyone.",
+      "start": 24.076,
+      "end": 27.172
+    },
+    {
+      "id": "s03_line",
+      "tag": "vo",
+      "text": "Even a dog would be more useful, the man said.",
+      "start": 27.822,
+      "end": 30.951
+    },
+    {
+      "id": "s03_nar2",
+      "tag": "vo",
+      "text": "Nobody defended him.",
+      "start": 31.701,
+      "end": 33.188
+    },
+    {
+      "id": "s04_nar",
+      "tag": "vo",
+      "text": "That evening, with empty pockets, he found a battered game capsule. He meant to sell it, but first he lay down inside.",
+      "start": 34.288,
+      "end": 42.152
+    },
+    {
+      "id": "s05_slam",
+      "tag": "vo",
+      "text": "The lid slammed shut.",
+      "start": 43.202,
+      "end": 44.512
+    },
+    {
+      "id": "s05_pull",
+      "tag": "vo",
+      "text": "A cold voice echoed in his ears, and the world went black.",
+      "start": 45.212,
+      "end": 49.673
+    },
+    {
+      "id": "drop_pull",
+      "tag": "silence",
+      "text": "",
+      "start": 49.792916666666656,
+      "end": 50.542916666666656
+    },
+    {
+      "id": "s06_nar",
+      "tag": "vo",
+      "text": "He woke in silk bedding, in the body of a noble family's third son. For one brief moment, he thought his luck had changed.",
+      "start": 50.543,
+      "end": 58.874
+    },
+    {
+      "id": "s07_nar",
+      "tag": "vo",
+      "text": "Then he saw how the servants looked at him. Guards sneered when he passed. Strangers called him a drunkard, a coward, the shame of his bloodline.",
+      "start": 60.024,
+      "end": 69.125
+    },
+    {
+      "id": "s08_nar",
+      "tag": "vo",
+      "text": "He had escaped one world that despised him only to land in another. Worse, he could not leave, and death here was real.",
+      "start": 70.175,
+      "end": 78.599
+    },
+    {
+      "id": "s09_snap",
+      "tag": "vo",
+      "text": "Something inside him finally snapped. He was done lowering his head.",
+      "start": 79.949,
+      "end": 84.345
+    },
+    {
+      "id": "s09_train",
+      "tag": "vo",
+      "text": "He trained until his legs gave out and his hands bled, then got up and trained again.",
+      "start": 85.195,
+      "end": 90.491
+    },
+    {
+      "id": "s10_nar",
+      "tag": "vo",
+      "text": "When war reached his family's gates, the men who mocked him expected him to run. Instead, he stepped forward.",
+      "start": 92.041,
+      "end": 98.952
+    },
+    {
+      "id": "s11_nar1",
+      "tag": "vo",
+      "text": "An enemy warrior laughed and raised his blade.",
+      "start": 100.102,
+      "end": 103.031
+    },
+    {
+      "id": "drop_blade",
+      "tag": "silence",
+      "text": "",
+      "start": 103.18129166666667,
+      "end": 103.83129166666667
+    },
+    {
+      "id": "s11_nar2",
+      "tag": "vo",
+      "text": "A heartbeat later, that blade lay shattered on the ground, and the laughter stopped.",
+      "start": 103.831,
+      "end": 109.344
+    },
+    {
+      "id": "s12_nar",
+      "tag": "vo",
+      "text": "At last, he returned to his own world. Soon after, a monster broke through a gate, and his old companions fled screaming.",
+      "start": 110.594,
+      "end": 118.984
+    },
+    {
+      "id": "s13_nar1",
+      "tag": "vo",
+      "text": "The leader who had called him trash lay trapped beneath its shadow. Our man walked forward, calm, as heat gathered around his fist.",
+      "start": 120.084,
+      "end": 128.987
+    },
+    {
+      "id": "drop_strike",
+      "tag": "silence",
+      "text": "",
+      "start": 129.13675,
+      "end": 129.73675
+    },
+    {
+      "id": "s13_nar2",
+      "tag": "vo",
+      "text": "One strike shook the street. The beast fell and did not rise.",
+      "start": 129.737,
+      "end": 133.773
+    },
+    {
+      "id": "s14_leader",
+      "tag": "vo",
+      "text": "The leader stared up at him, trembling. You... how?",
+      "start": 135.073,
+      "end": 138.199
+    },
+    {
+      "id": "s14_nar",
+      "tag": "vo",
+      "text": "He could have repeated every insult he had ever received. Instead, he picked up the monster's core, worth more than he once earned in a year, and smiled.",
+      "start": 139.149,
+      "end": 148.664
+    },
+    {
+      "id": "s14_payback",
+      "tag": "vo",
+      "text": "Carry my bags, he said, and try not to die.",
+      "start": 149.514,
+      "end": 152.876
+    }
+  ],
+  "words": [
+    {
+      "text": "Stay",
+      "start": 0.05,
+      "end": 0.249,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 0.249,
+      "end": 0.303,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 0.303,
+      "end": 0.369,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "back",
+      "start": 0.369,
+      "end": 0.715,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "trash",
+      "start": 0.728,
+      "end": 1.446,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "Carry",
+      "start": 1.872,
+      "end": 2.111,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 2.111,
+      "end": 2.191,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "bags",
+      "start": 2.191,
+      "end": 2.643,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 2.643,
+      "end": 2.736,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "try",
+      "start": 2.749,
+      "end": 3.042,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "not",
+      "start": 3.042,
+      "end": 3.295,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 3.295,
+      "end": 3.374,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "die",
+      "start": 3.388,
+      "end": 3.8,
+      "seg": "s01_line",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 4.99,
+      "end": 5.094,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "others",
+      "start": 5.094,
+      "end": 5.394,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "laughed",
+      "start": 5.394,
+      "end": 5.967,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "as",
+      "start": 6.045,
+      "end": 6.162,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 6.162,
+      "end": 6.279,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "bent",
+      "start": 6.292,
+      "end": 6.605,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 6.618,
+      "end": 6.722,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "lift",
+      "start": 6.735,
+      "end": 7.073,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "their",
+      "start": 7.073,
+      "end": 7.23,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "packs",
+      "start": 7.23,
+      "end": 7.855,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 8.258,
+      "end": 8.31,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 8.31,
+      "end": 8.441,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 8.441,
+      "end": 8.48,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "hunter",
+      "start": 8.493,
+      "end": 9.079,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 9.456,
+      "end": 9.547,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "same",
+      "start": 9.547,
+      "end": 9.899,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "as",
+      "start": 9.899,
+      "end": 10.055,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "them",
+      "start": 10.055,
+      "end": 10.394,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "but",
+      "start": 10.836,
+      "end": 10.967,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "of",
+      "start": 10.967,
+      "end": 11.019,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 11.019,
+      "end": 11.11,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "lowest",
+      "start": 11.11,
+      "end": 11.631,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "rank",
+      "start": 11.644,
+      "end": 12.152,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "For",
+      "start": 13.192,
+      "end": 13.284,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "years",
+      "start": 13.284,
+      "end": 13.626,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 13.626,
+      "end": 13.705,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "had",
+      "start": 13.718,
+      "end": 13.81,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "swallowed",
+      "start": 13.81,
+      "end": 14.507,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "every",
+      "start": 14.678,
+      "end": 15.02,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "insult",
+      "start": 15.02,
+      "end": 15.586,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "because",
+      "start": 15.797,
+      "end": 16.113,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 16.126,
+      "end": 16.205,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "needed",
+      "start": 16.205,
+      "end": 16.639,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 16.639,
+      "end": 16.705,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "money",
+      "start": 16.705,
+      "end": 17.178,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "They",
+      "start": 17.613,
+      "end": 17.692,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "ate",
+      "start": 17.705,
+      "end": 17.836,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "first",
+      "start": 17.836,
+      "end": 18.218,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "while",
+      "start": 18.218,
+      "end": 18.349,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 18.349,
+      "end": 18.455,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "waited",
+      "start": 18.468,
+      "end": 18.889,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "They",
+      "start": 19.323,
+      "end": 19.402,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "claimed",
+      "start": 19.415,
+      "end": 19.77,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 19.784,
+      "end": 19.849,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "monster",
+      "start": 19.849,
+      "end": 20.31,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "cores",
+      "start": 20.31,
+      "end": 20.705,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "while",
+      "start": 20.705,
+      "end": 20.836,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 20.836,
+      "end": 20.942,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "scrubbed",
+      "start": 20.955,
+      "end": 21.376,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "blood",
+      "start": 21.376,
+      "end": 21.849,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "from",
+      "start": 21.968,
+      "end": 22.113,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "their",
+      "start": 22.113,
+      "end": 22.244,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "weapons",
+      "start": 22.244,
+      "end": 22.836,
+      "seg": "s02_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "One",
+      "start": 24.126,
+      "end": 24.361,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "day",
+      "start": 24.361,
+      "end": 24.777,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 25.155,
+      "end": 25.259,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "employer",
+      "start": 25.259,
+      "end": 25.819,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "threw",
+      "start": 25.819,
+      "end": 25.975,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 25.975,
+      "end": 26.079,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "out",
+      "start": 26.079,
+      "end": 26.262,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 26.275,
+      "end": 26.34,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "front",
+      "start": 26.353,
+      "end": 26.548,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "of",
+      "start": 26.548,
+      "end": 26.613,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "everyone",
+      "start": 26.613,
+      "end": 27.082,
+      "seg": "s03_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "Even",
+      "start": 27.872,
+      "end": 28.076,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 28.076,
+      "end": 28.13,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "dog",
+      "start": 28.144,
+      "end": 28.524,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "would",
+      "start": 28.524,
+      "end": 28.633,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "be",
+      "start": 28.633,
+      "end": 28.728,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "more",
+      "start": 28.728,
+      "end": 28.973,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "useful",
+      "start": 28.973,
+      "end": 29.57,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 29.992,
+      "end": 30.059,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "man",
+      "start": 30.06,
+      "end": 30.399,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "said",
+      "start": 30.413,
+      "end": 30.861,
+      "seg": "s03_line",
+      "tag": "vo"
+    },
+    {
+      "text": "Nobody",
+      "start": 31.751,
+      "end": 32.209,
+      "seg": "s03_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "defended",
+      "start": 32.223,
+      "end": 32.793,
+      "seg": "s03_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 32.807,
+      "end": 33.098,
+      "seg": "s03_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "That",
+      "start": 34.338,
+      "end": 34.575,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "evening",
+      "start": 34.588,
+      "end": 35.049,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "with",
+      "start": 35.286,
+      "end": 35.496,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "empty",
+      "start": 35.641,
+      "end": 35.904,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "pockets",
+      "start": 35.904,
+      "end": 36.615,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 36.773,
+      "end": 36.891,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "found",
+      "start": 36.891,
+      "end": 37.141,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 37.141,
+      "end": 37.207,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "battered",
+      "start": 37.22,
+      "end": 37.72,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "game",
+      "start": 37.733,
+      "end": 38.088,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "capsule",
+      "start": 38.102,
+      "end": 38.786,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 39.233,
+      "end": 39.273,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "meant",
+      "start": 39.286,
+      "end": 39.431,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 39.431,
+      "end": 39.483,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "sell",
+      "start": 39.483,
+      "end": 39.838,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "it",
+      "start": 39.838,
+      "end": 39.97,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "but",
+      "start": 40.259,
+      "end": 40.404,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "first",
+      "start": 40.404,
+      "end": 40.786,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 40.786,
+      "end": 40.865,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "lay",
+      "start": 40.865,
+      "end": 41.075,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "down",
+      "start": 41.075,
+      "end": 41.417,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "inside",
+      "start": 41.417,
+      "end": 42.062,
+      "seg": "s04_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 43.252,
+      "end": 43.319,
+      "seg": "s05_slam",
+      "tag": "vo"
+    },
+    {
+      "text": "lid",
+      "start": 43.332,
+      "end": 43.571,
+      "seg": "s05_slam",
+      "tag": "vo"
+    },
+    {
+      "text": "slammed",
+      "start": 43.571,
+      "end": 43.957,
+      "seg": "s05_slam",
+      "tag": "vo"
+    },
+    {
+      "text": "shut",
+      "start": 43.97,
+      "end": 44.422,
+      "seg": "s05_slam",
+      "tag": "vo"
+    },
+    {
+      "text": "A",
+      "start": 45.262,
+      "end": 45.317,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "cold",
+      "start": 45.33,
+      "end": 45.724,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "voice",
+      "start": 45.724,
+      "end": 46.268,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "echoed",
+      "start": 46.444,
+      "end": 46.879,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 46.879,
+      "end": 46.947,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 46.947,
+      "end": 47.11,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "ears",
+      "start": 47.124,
+      "end": 47.708,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 48.116,
+      "end": 48.197,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 48.197,
+      "end": 48.279,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "world",
+      "start": 48.279,
+      "end": 48.795,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "went",
+      "start": 48.795,
+      "end": 49.012,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "black",
+      "start": 49.026,
+      "end": 49.583,
+      "seg": "s05_pull",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 50.593,
+      "end": 50.686,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "woke",
+      "start": 50.686,
+      "end": 51.032,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 51.045,
+      "end": 51.191,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "silk",
+      "start": 51.191,
+      "end": 51.737,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "bedding",
+      "start": 51.737,
+      "end": 52.109,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 52.614,
+      "end": 52.681,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 52.694,
+      "end": 52.774,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "body",
+      "start": 52.787,
+      "end": 53.292,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "of",
+      "start": 53.292,
+      "end": 53.346,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 53.346,
+      "end": 53.385,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "noble",
+      "start": 53.399,
+      "end": 53.944,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "family's",
+      "start": 53.944,
+      "end": 54.516,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "third",
+      "start": 54.529,
+      "end": 54.795,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "son",
+      "start": 54.795,
+      "end": 55.234,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "For",
+      "start": 55.713,
+      "end": 55.832,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "one",
+      "start": 55.832,
+      "end": 56.058,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "brief",
+      "start": 56.058,
+      "end": 56.417,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "moment",
+      "start": 56.417,
+      "end": 56.803,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 57.242,
+      "end": 57.335,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "thought",
+      "start": 57.348,
+      "end": 57.588,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 57.588,
+      "end": 57.721,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "luck",
+      "start": 57.721,
+      "end": 57.96,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "had",
+      "start": 57.96,
+      "end": 58.093,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "changed",
+      "start": 58.093,
+      "end": 58.784,
+      "seg": "s06_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Then",
+      "start": 60.074,
+      "end": 60.153,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 60.153,
+      "end": 60.272,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "saw",
+      "start": 60.272,
+      "end": 60.522,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "how",
+      "start": 60.522,
+      "end": 60.653,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 60.653,
+      "end": 60.745,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "servants",
+      "start": 60.759,
+      "end": 61.338,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "looked",
+      "start": 61.351,
+      "end": 61.667,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "at",
+      "start": 61.68,
+      "end": 61.785,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 61.785,
+      "end": 61.995,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Guards",
+      "start": 62.417,
+      "end": 62.667,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "sneered",
+      "start": 62.667,
+      "end": 63.088,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "when",
+      "start": 63.088,
+      "end": 63.18,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 63.18,
+      "end": 63.245,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "passed",
+      "start": 63.245,
+      "end": 63.851,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Strangers",
+      "start": 64.259,
+      "end": 64.943,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "called",
+      "start": 64.943,
+      "end": 65.245,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 65.245,
+      "end": 65.351,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 65.351,
+      "end": 65.39,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "drunkard",
+      "start": 65.403,
+      "end": 66.009,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 66.417,
+      "end": 66.469,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "coward",
+      "start": 66.482,
+      "end": 67.048,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 67.443,
+      "end": 67.522,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "shame",
+      "start": 67.522,
+      "end": 68.101,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "of",
+      "start": 68.259,
+      "end": 68.324,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 68.338,
+      "end": 68.43,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "bloodline",
+      "start": 68.43,
+      "end": 69.035,
+      "seg": "s07_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 70.225,
+      "end": 70.291,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "had",
+      "start": 70.291,
+      "end": 70.398,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "escaped",
+      "start": 70.398,
+      "end": 71.036,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "one",
+      "start": 71.049,
+      "end": 71.448,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "world",
+      "start": 71.448,
+      "end": 71.98,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "that",
+      "start": 72.087,
+      "end": 72.193,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "despised",
+      "start": 72.193,
+      "end": 72.778,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 72.778,
+      "end": 72.924,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "only",
+      "start": 73.111,
+      "end": 73.43,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 73.443,
+      "end": 73.576,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "land",
+      "start": 73.576,
+      "end": 74.081,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 74.095,
+      "end": 74.214,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "another",
+      "start": 74.214,
+      "end": 74.72,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Worse",
+      "start": 75.158,
+      "end": 75.664,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 76.063,
+      "end": 76.142,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "could",
+      "start": 76.156,
+      "end": 76.289,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "not",
+      "start": 76.289,
+      "end": 76.555,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "leave",
+      "start": 76.555,
+      "end": 76.954,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 77.406,
+      "end": 77.499,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "death",
+      "start": 77.512,
+      "end": 77.805,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "here",
+      "start": 77.805,
+      "end": 77.964,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 77.964,
+      "end": 78.111,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "real",
+      "start": 78.111,
+      "end": 78.509,
+      "seg": "s08_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Something",
+      "start": 79.999,
+      "end": 80.358,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "inside",
+      "start": 80.358,
+      "end": 80.97,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 80.97,
+      "end": 81.223,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "finally",
+      "start": 81.396,
+      "end": 81.874,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "snapped",
+      "start": 81.888,
+      "end": 82.486,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 82.925,
+      "end": 82.978,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 82.978,
+      "end": 83.124,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "done",
+      "start": 83.124,
+      "end": 83.457,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "lowering",
+      "start": 83.47,
+      "end": 83.829,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 83.829,
+      "end": 83.949,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "head",
+      "start": 83.949,
+      "end": 84.255,
+      "seg": "s09_snap",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 85.245,
+      "end": 85.31,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "trained",
+      "start": 85.323,
+      "end": 85.74,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "until",
+      "start": 85.753,
+      "end": 85.974,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 85.974,
+      "end": 86.117,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "legs",
+      "start": 86.117,
+      "end": 86.469,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "gave",
+      "start": 86.482,
+      "end": 86.755,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "out",
+      "start": 86.755,
+      "end": 87.107,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 87.25,
+      "end": 87.341,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 87.354,
+      "end": 87.471,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "hands",
+      "start": 87.471,
+      "end": 87.758,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "bled",
+      "start": 87.758,
+      "end": 88.253,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "then",
+      "start": 88.682,
+      "end": 88.825,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "got",
+      "start": 88.825,
+      "end": 89.099,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "up",
+      "start": 89.099,
+      "end": 89.346,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 89.529,
+      "end": 89.62,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "trained",
+      "start": 89.62,
+      "end": 90.01,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "again",
+      "start": 90.01,
+      "end": 90.401,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "When",
+      "start": 92.091,
+      "end": 92.273,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "war",
+      "start": 92.286,
+      "end": 92.612,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "reached",
+      "start": 92.612,
+      "end": 92.872,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 92.872,
+      "end": 93.002,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "family's",
+      "start": 93.002,
+      "end": 93.471,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "gates",
+      "start": 93.471,
+      "end": 94.044,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 94.292,
+      "end": 94.383,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "men",
+      "start": 94.383,
+      "end": 94.643,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "who",
+      "start": 94.643,
+      "end": 94.747,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "mocked",
+      "start": 94.747,
+      "end": 95.099,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 95.099,
+      "end": 95.216,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "expected",
+      "start": 95.229,
+      "end": 95.867,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 95.867,
+      "end": 96.075,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 96.075,
+      "end": 96.153,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "run",
+      "start": 96.153,
+      "end": 96.596,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Instead",
+      "start": 97.013,
+      "end": 97.547,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 97.963,
+      "end": 98.042,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "stepped",
+      "start": 98.055,
+      "end": 98.315,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "forward",
+      "start": 98.328,
+      "end": 98.862,
+      "seg": "s10_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "An",
+      "start": 100.152,
+      "end": 100.257,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "enemy",
+      "start": 100.257,
+      "end": 100.56,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "warrior",
+      "start": 100.56,
+      "end": 101.02,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "laughed",
+      "start": 101.02,
+      "end": 101.599,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 101.941,
+      "end": 102.099,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "raised",
+      "start": 102.099,
+      "end": 102.428,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 102.428,
+      "end": 102.547,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "blade",
+      "start": 102.547,
+      "end": 102.941,
+      "seg": "s11_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "A",
+      "start": 103.881,
+      "end": 103.934,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "heartbeat",
+      "start": 103.934,
+      "end": 104.44,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "later",
+      "start": 104.44,
+      "end": 104.879,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "that",
+      "start": 105.344,
+      "end": 105.583,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "blade",
+      "start": 105.583,
+      "end": 106.102,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "lay",
+      "start": 106.115,
+      "end": 106.328,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "shattered",
+      "start": 106.328,
+      "end": 106.847,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "on",
+      "start": 106.847,
+      "end": 106.953,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 106.953,
+      "end": 107.02,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "ground",
+      "start": 107.02,
+      "end": 107.591,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 108.044,
+      "end": 108.097,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 108.097,
+      "end": 108.176,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "laughter",
+      "start": 108.176,
+      "end": 108.695,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "stopped",
+      "start": 108.695,
+      "end": 109.254,
+      "seg": "s11_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "At",
+      "start": 110.644,
+      "end": 110.762,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "last",
+      "start": 110.762,
+      "end": 111.354,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 111.591,
+      "end": 111.657,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "returned",
+      "start": 111.657,
+      "end": 112.091,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 112.091,
+      "end": 112.144,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 112.144,
+      "end": 112.275,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "own",
+      "start": 112.275,
+      "end": 112.486,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "world",
+      "start": 112.486,
+      "end": 112.959,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Soon",
+      "start": 113.38,
+      "end": 113.67,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "after",
+      "start": 113.683,
+      "end": 114.196,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 114.63,
+      "end": 114.644,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "monster",
+      "start": 114.644,
+      "end": 115.183,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "broke",
+      "start": 115.183,
+      "end": 115.525,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "through",
+      "start": 115.538,
+      "end": 115.841,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 115.854,
+      "end": 115.92,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "gate",
+      "start": 115.933,
+      "end": 116.328,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 116.749,
+      "end": 116.801,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 116.801,
+      "end": 116.999,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "old",
+      "start": 117.012,
+      "end": 117.288,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "companions",
+      "start": 117.288,
+      "end": 117.933,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "fled",
+      "start": 117.946,
+      "end": 118.301,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "screaming",
+      "start": 118.301,
+      "end": 118.894,
+      "seg": "s12_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 120.134,
+      "end": 120.199,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "leader",
+      "start": 120.199,
+      "end": 120.489,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "who",
+      "start": 120.489,
+      "end": 120.555,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "had",
+      "start": 120.555,
+      "end": 120.66,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "called",
+      "start": 120.66,
+      "end": 120.897,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 120.897,
+      "end": 120.989,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "trash",
+      "start": 120.989,
+      "end": 121.489,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "lay",
+      "start": 121.502,
+      "end": 121.778,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "trapped",
+      "start": 121.91,
+      "end": 122.357,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "beneath",
+      "start": 122.357,
+      "end": 122.844,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "its",
+      "start": 122.963,
+      "end": 123.081,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "shadow",
+      "start": 123.094,
+      "end": 123.686,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "Our",
+      "start": 124.12,
+      "end": 124.226,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "man",
+      "start": 124.226,
+      "end": 124.528,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "walked",
+      "start": 124.528,
+      "end": 124.857,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "forward",
+      "start": 124.857,
+      "end": 125.463,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "calm",
+      "start": 125.726,
+      "end": 126.226,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "as",
+      "start": 126.66,
+      "end": 126.792,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "heat",
+      "start": 126.805,
+      "end": 127.252,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "gathered",
+      "start": 127.384,
+      "end": 127.87,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "around",
+      "start": 127.87,
+      "end": 128.213,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 128.213,
+      "end": 128.331,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "fist",
+      "start": 128.344,
+      "end": 128.897,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "One",
+      "start": 129.787,
+      "end": 129.986,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "strike",
+      "start": 129.986,
+      "end": 130.265,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "shook",
+      "start": 130.266,
+      "end": 130.531,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 130.531,
+      "end": 130.625,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "street",
+      "start": 130.625,
+      "end": 131.077,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 131.516,
+      "end": 131.609,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "beast",
+      "start": 131.622,
+      "end": 131.954,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "fell",
+      "start": 131.954,
+      "end": 132.433,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 132.593,
+      "end": 132.646,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "did",
+      "start": 132.646,
+      "end": 132.792,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "not",
+      "start": 132.792,
+      "end": 133.045,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "rise",
+      "start": 133.058,
+      "end": 133.683,
+      "seg": "s13_nar2",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 135.123,
+      "end": 135.22,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "leader",
+      "start": 135.234,
+      "end": 135.512,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "stared",
+      "start": 135.512,
+      "end": 135.845,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "up",
+      "start": 135.845,
+      "end": 135.998,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "at",
+      "start": 135.998,
+      "end": 136.095,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "him",
+      "start": 136.095,
+      "end": 136.276,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "trembling",
+      "start": 136.54,
+      "end": 137.137,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "You",
+      "start": 137.595,
+      "end": 137.692,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "how",
+      "start": 137.72,
+      "end": 138.109,
+      "seg": "s14_leader",
+      "tag": "vo"
+    },
+    {
+      "text": "He",
+      "start": 139.199,
+      "end": 139.252,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "could",
+      "start": 139.252,
+      "end": 139.359,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "have",
+      "start": 139.359,
+      "end": 139.478,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "repeated",
+      "start": 139.478,
+      "end": 139.984,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "every",
+      "start": 140.143,
+      "end": 140.502,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "insult",
+      "start": 140.502,
+      "end": 141.074,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 141.074,
+      "end": 141.207,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "had",
+      "start": 141.207,
+      "end": 141.393,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "ever",
+      "start": 141.553,
+      "end": 141.779,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "received",
+      "start": 141.779,
+      "end": 142.43,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Instead",
+      "start": 142.843,
+      "end": 143.401,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 143.827,
+      "end": 143.893,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "picked",
+      "start": 143.893,
+      "end": 144.146,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "up",
+      "start": 144.146,
+      "end": 144.252,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 144.266,
+      "end": 144.332,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "monster's",
+      "start": 144.332,
+      "end": 144.864,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "core",
+      "start": 144.864,
+      "end": 145.263,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "worth",
+      "start": 145.715,
+      "end": 145.928,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "more",
+      "start": 145.941,
+      "end": 146.167,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "than",
+      "start": 146.167,
+      "end": 146.26,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 146.26,
+      "end": 146.393,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "once",
+      "start": 146.407,
+      "end": 146.805,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "earned",
+      "start": 146.805,
+      "end": 147.071,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 147.071,
+      "end": 147.125,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 147.125,
+      "end": 147.138,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "year",
+      "start": 147.138,
+      "end": 147.617,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 147.922,
+      "end": 148.002,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "smiled",
+      "start": 148.002,
+      "end": 148.574,
+      "seg": "s14_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "Carry",
+      "start": 149.564,
+      "end": 149.8,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 149.814,
+      "end": 149.967,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "bags",
+      "start": 149.967,
+      "end": 150.717,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 150.911,
+      "end": 151.05,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "said",
+      "start": 151.05,
+      "end": 151.425,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 151.745,
+      "end": 151.814,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "try",
+      "start": 151.814,
+      "end": 152.05,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "not",
+      "start": 152.05,
+      "end": 152.272,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 152.272,
+      "end": 152.342,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "die",
+      "start": 152.342,
+      "end": 152.786,
+      "seg": "s14_payback",
+      "tag": "vo"
+    }
+  ],
+  "phrases": [
+    {
+      "start": 0.05,
+      "end": 0.668,
+      "text": "Stay in the back"
+    },
+    {
+      "start": 0.728,
+      "end": 2.583,
+      "text": "trash Carry the bags"
+    },
+    {
+      "start": 2.643,
+      "end": 3.328,
+      "text": "and try not to"
+    },
+    {
+      "start": 3.388,
+      "end": 4.638,
+      "text": "die"
+    },
+    {
+      "start": 4.99,
+      "end": 5.985,
+      "text": "The others laughed"
+    },
+    {
+      "start": 6.045,
+      "end": 6.675,
+      "text": "as he bent to"
+    },
+    {
+      "start": 6.735,
+      "end": 8.25,
+      "text": "lift their packs He"
+    },
+    {
+      "start": 8.31,
+      "end": 9.487,
+      "text": "was a hunter the"
+    },
+    {
+      "start": 9.547,
+      "end": 10.907,
+      "text": "same as them but"
+    },
+    {
+      "start": 10.967,
+      "end": 12.372,
+      "text": "of the lowest rank"
+    },
+    {
+      "start": 13.192,
+      "end": 13.75,
+      "text": "For years he had"
+    },
+    {
+      "start": 13.81,
+      "end": 15.737,
+      "text": "swallowed every insult"
+    },
+    {
+      "start": 15.797,
+      "end": 16.579,
+      "text": "because he needed"
+    },
+    {
+      "start": 16.639,
+      "end": 17.776,
+      "text": "the money They ate"
+    },
+    {
+      "start": 17.836,
+      "end": 19.109,
+      "text": "first while he waited"
+    },
+    {
+      "start": 19.323,
+      "end": 20.25,
+      "text": "They claimed the monster"
+    },
+    {
+      "start": 20.31,
+      "end": 21.316,
+      "text": "cores while he scrubbed"
+    },
+    {
+      "start": 21.376,
+      "end": 23.056,
+      "text": "blood from their weapons"
+    },
+    {
+      "start": 24.126,
+      "end": 25.759,
+      "text": "One day his employer"
+    },
+    {
+      "start": 25.819,
+      "end": 26.293,
+      "text": "threw him out in"
+    },
+    {
+      "start": 26.353,
+      "end": 27.603,
+      "text": "front of everyone"
+    },
+    {
+      "start": 27.872,
+      "end": 28.573,
+      "text": "Even a dog would"
+    },
+    {
+      "start": 28.633,
+      "end": 30.0,
+      "text": "be more useful the"
+    },
+    {
+      "start": 30.06,
+      "end": 31.31,
+      "text": "man said"
+    },
+    {
+      "start": 31.751,
+      "end": 33.318,
+      "text": "Nobody defended him"
+    },
+    {
+      "start": 34.338,
+      "end": 35.581,
+      "text": "That evening with"
+    },
+    {
+      "start": 35.641,
+      "end": 37.081,
+      "text": "empty pockets he found"
+    },
+    {
+      "start": 37.141,
+      "end": 39.006,
+      "text": "a battered game capsule"
+    },
+    {
+      "start": 39.233,
+      "end": 39.778,
+      "text": "He meant to sell"
+    },
+    {
+      "start": 39.838,
+      "end": 40.805,
+      "text": "it but first he"
+    },
+    {
+      "start": 40.865,
+      "end": 42.282,
+      "text": "lay down inside"
+    },
+    {
+      "start": 43.252,
+      "end": 44.642,
+      "text": "The lid slammed shut"
+    },
+    {
+      "start": 45.262,
+      "end": 46.819,
+      "text": "A cold voice echoed"
+    },
+    {
+      "start": 46.879,
+      "end": 48.137,
+      "text": "in his ears and"
+    },
+    {
+      "start": 48.197,
+      "end": 49.743,
+      "text": "the world went black"
+    },
+    {
+      "start": 50.593,
+      "end": 51.677,
+      "text": "He woke in silk"
+    },
+    {
+      "start": 51.737,
+      "end": 53.232,
+      "text": "bedding in the body"
+    },
+    {
+      "start": 53.292,
+      "end": 54.469,
+      "text": "of a noble family's"
+    },
+    {
+      "start": 54.529,
+      "end": 55.998,
+      "text": "third son For one"
+    },
+    {
+      "start": 56.058,
+      "end": 57.528,
+      "text": "brief moment he thought"
+    },
+    {
+      "start": 57.588,
+      "end": 59.004,
+      "text": "his luck had changed"
+    },
+    {
+      "start": 60.074,
+      "end": 60.593,
+      "text": "Then he saw how"
+    },
+    {
+      "start": 60.653,
+      "end": 61.62,
+      "text": "the servants looked"
+    },
+    {
+      "start": 61.68,
+      "end": 63.028,
+      "text": "at him Guards sneered"
+    },
+    {
+      "start": 63.088,
+      "end": 64.883,
+      "text": "when he passed Strangers"
+    },
+    {
+      "start": 64.943,
+      "end": 66.229,
+      "text": "called him a drunkard"
+    },
+    {
+      "start": 66.417,
+      "end": 68.199,
+      "text": "a coward the shame"
+    },
+    {
+      "start": 68.259,
+      "end": 69.509,
+      "text": "of his bloodline"
+    },
+    {
+      "start": 70.225,
+      "end": 71.388,
+      "text": "He had escaped one"
+    },
+    {
+      "start": 71.448,
+      "end": 72.718,
+      "text": "world that despised"
+    },
+    {
+      "start": 72.778,
+      "end": 74.035,
+      "text": "him only to land"
+    },
+    {
+      "start": 74.095,
+      "end": 76.096,
+      "text": "in another Worse he"
+    },
+    {
+      "start": 76.156,
+      "end": 77.452,
+      "text": "could not leave and"
+    },
+    {
+      "start": 77.512,
+      "end": 78.762,
+      "text": "death here was real"
+    },
+    {
+      "start": 79.999,
+      "end": 81.336,
+      "text": "Something inside him"
+    },
+    {
+      "start": 81.396,
+      "end": 82.918,
+      "text": "finally snapped He"
+    },
+    {
+      "start": 82.978,
+      "end": 83.769,
+      "text": "was done lowering"
+    },
+    {
+      "start": 83.829,
+      "end": 85.079,
+      "text": "his head"
+    },
+    {
+      "start": 85.245,
+      "end": 86.057,
+      "text": "He trained until his"
+    },
+    {
+      "start": 86.117,
+      "end": 87.294,
+      "text": "legs gave out and"
+    },
+    {
+      "start": 87.354,
+      "end": 88.765,
+      "text": "his hands bled then"
+    },
+    {
+      "start": 88.825,
+      "end": 89.95,
+      "text": "got up and trained"
+    },
+    {
+      "start": 90.01,
+      "end": 91.26,
+      "text": "again"
+    },
+    {
+      "start": 92.091,
+      "end": 92.942,
+      "text": "When war reached his"
+    },
+    {
+      "start": 93.002,
+      "end": 94.323,
+      "text": "family's gates the"
+    },
+    {
+      "start": 94.383,
+      "end": 95.169,
+      "text": "men who mocked him"
+    },
+    {
+      "start": 95.229,
+      "end": 96.816,
+      "text": "expected him to run"
+    },
+    {
+      "start": 97.013,
+      "end": 98.268,
+      "text": "Instead he stepped"
+    },
+    {
+      "start": 98.328,
+      "end": 99.578,
+      "text": "forward"
+    },
+    {
+      "start": 100.152,
+      "end": 101.819,
+      "text": "An enemy warrior laughed"
+    },
+    {
+      "start": 101.941,
+      "end": 103.131,
+      "text": "and raised his blade"
+    },
+    {
+      "start": 103.881,
+      "end": 105.131,
+      "text": "A heartbeat later"
+    },
+    {
+      "start": 105.344,
+      "end": 106.787,
+      "text": "that blade lay shattered"
+    },
+    {
+      "start": 106.847,
+      "end": 108.037,
+      "text": "on the ground and"
+    },
+    {
+      "start": 108.097,
+      "end": 109.474,
+      "text": "the laughter stopped"
+    },
+    {
+      "start": 110.644,
+      "end": 112.031,
+      "text": "At last he returned"
+    },
+    {
+      "start": 112.091,
+      "end": 113.32,
+      "text": "to his own world"
+    },
+    {
+      "start": 113.38,
+      "end": 115.123,
+      "text": "Soon after a monster"
+    },
+    {
+      "start": 115.183,
+      "end": 116.548,
+      "text": "broke through a gate"
+    },
+    {
+      "start": 116.749,
+      "end": 117.886,
+      "text": "and his old companions"
+    },
+    {
+      "start": 117.946,
+      "end": 119.196,
+      "text": "fled screaming"
+    },
+    {
+      "start": 120.134,
+      "end": 120.6,
+      "text": "The leader who had"
+    },
+    {
+      "start": 120.66,
+      "end": 121.85,
+      "text": "called him trash lay"
+    },
+    {
+      "start": 121.91,
+      "end": 123.034,
+      "text": "trapped beneath its"
+    },
+    {
+      "start": 123.094,
+      "end": 124.797,
+      "text": "shadow Our man walked"
+    },
+    {
+      "start": 124.857,
+      "end": 127.324,
+      "text": "forward calm as heat"
+    },
+    {
+      "start": 127.384,
+      "end": 128.284,
+      "text": "gathered around his"
+    },
+    {
+      "start": 128.344,
+      "end": 129.087,
+      "text": "fist"
+    },
+    {
+      "start": 129.787,
+      "end": 130.565,
+      "text": "One strike shook the"
+    },
+    {
+      "start": 130.625,
+      "end": 132.533,
+      "text": "street The beast fell"
+    },
+    {
+      "start": 132.593,
+      "end": 133.903,
+      "text": "and did not rise"
+    },
+    {
+      "start": 135.123,
+      "end": 135.785,
+      "text": "The leader stared"
+    },
+    {
+      "start": 135.845,
+      "end": 137.357,
+      "text": "up at him trembling"
+    },
+    {
+      "start": 137.595,
+      "end": 138.845,
+      "text": "You how"
+    },
+    {
+      "start": 139.199,
+      "end": 140.083,
+      "text": "He could have repeated"
+    },
+    {
+      "start": 140.143,
+      "end": 141.493,
+      "text": "every insult he had"
+    },
+    {
+      "start": 141.553,
+      "end": 143.621,
+      "text": "ever received Instead"
+    },
+    {
+      "start": 143.827,
+      "end": 144.272,
+      "text": "he picked up the"
+    },
+    {
+      "start": 144.332,
+      "end": 145.881,
+      "text": "monster's core worth"
+    },
+    {
+      "start": 145.941,
+      "end": 146.745,
+      "text": "more than he once"
+    },
+    {
+      "start": 146.805,
+      "end": 147.862,
+      "text": "earned in a year"
+    },
+    {
+      "start": 147.922,
+      "end": 149.172,
+      "text": "and smiled"
+    },
+    {
+      "start": 149.564,
+      "end": 150.99,
+      "text": "Carry my bags he"
+    },
+    {
+      "start": 151.05,
+      "end": 152.212,
+      "text": "said and try not"
+    },
+    {
+      "start": 152.272,
+      "end": 153.522,
+      "text": "to die"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 12.242
+    },
+    {
+      "scene": 2,
+      "start": 12.242,
+      "end": 22.926
+    },
+    {
+      "scene": 3,
+      "start": 22.926,
+      "end": 33.188
+    },
+    {
+      "scene": 4,
+      "start": 33.188,
+      "end": 42.152
+    },
+    {
+      "scene": 5,
+      "start": 42.152,
+      "end": 50.5429
+    },
+    {
+      "scene": 6,
+      "start": 50.5429,
+      "end": 58.874
+    },
+    {
+      "scene": 7,
+      "start": 58.874,
+      "end": 69.125
+    },
+    {
+      "scene": 8,
+      "start": 69.125,
+      "end": 78.599
+    },
+    {
+      "scene": 9,
+      "start": 78.599,
+      "end": 90.491
+    },
+    {
+      "scene": 10,
+      "start": 90.491,
+      "end": 98.952
+    },
+    {
+      "scene": 11,
+      "start": 98.952,
+      "end": 109.344
+    },
+    {
+      "scene": 12,
+      "start": 109.344,
+      "end": 118.984
+    },
+    {
+      "scene": 13,
+      "start": 118.984,
+      "end": 133.773
+    },
+    {
+      "scene": 14,
+      "start": 133.773,
+      "end": 156.076
+    }
+  ],
+  "drops": {
+    "pull": [
+      49.7929,
+      50.5429
+    ],
+    "blade": [
+      103.1813,
+      103.8313
+    ],
+    "strike": [
+      129.1368,
+      129.7368
+    ]
+  }
+}
