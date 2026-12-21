@@ -1,0 +1,146 @@
+{
+  "project": "cat-king",
+  "title": "In This Town: CAT KING",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "target_duration_sec": 178,
+  "segments": [
+    {
+      "id": "s01",
+      "tag": "hook_crownfall",
+      "text": "In this town, you turn ten beneath the gilded dome of Crownfall Academy, where one spirit egg decides whether you rule the sky, or sweep the ash beneath it.",
+      "rate": "+19%",
+      "pitch": "+38Hz",
+      "pause_after": 0.44
+    },
+    {
+      "id": "s02",
+      "tag": "briggs_solar_tiger",
+      "text": "On Gary's tenth birthday, heir Briggs stepped first. His crimson-gold egg shattered with thunder, unleashing an S-Rank Flame-Tiger that lit his coat in neon! Some wear the sun, Gary, he sneered. You cast its shadow.",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause_after": 0.44
+    },
+    {
+      "id": "s03",
+      "tag": "clue1_ash_egg_scanner",
+      "text": "Then came Gary. Headmaster Evelyn dropped a cracked ash-grey rock onto his velvet tray. Even dust has a purpose, she whispered—it makes gold shine brighter. The scanner sparked across every digit, then froze on zero point zero.",
+      "rate": "+18%",
+      "pitch": "+36Hz",
+      "pause_after": 0.54
+    },
+    {
+      "id": "s04",
+      "tag": "hallway_mockery_tom",
+      "text": "The hall roared with laughter. Briggs jabbed Gary's blank emblem. Zero! Tomorrow's Rank Trial strips your name from these walls! Only old Watchman Tom stayed silent, wiping dust off the Founder's bronze plaque.",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause_after": 0.50
+    },
+    {
+      "id": "s05",
+      "tag": "clue2_belltower_soliloquy",
+      "text": "That night, storm rain pounded the belltower roof. Shivering, Gary wrapped his dry red sleeve around the cold grey stone. They all beg for monsters to be feared, he whispered. I don't need a weapon. I just don't want to eat alone anymore.",
+      "rate": "+16%",
+      "pitch": "+34Hz",
+      "pause_after": 0.68
+    },
+    {
+      "id": "s06",
+      "tag": "soot_kitten_hatch",
+      "text": "A hairline crack raced across the ash shell. No thunder. No blast. Out tumbled a tiny, soot-grey kitten with one half-shut golden eye, sneezing once before pressing its wet nose against Gary's cheek.",
+      "rate": "+18%",
+      "pitch": "+38Hz",
+      "pause_after": 0.56
+    },
+    {
+      "id": "s07",
+      "tag": "colosseum_trial",
+      "text": "At dawn, the marble Colosseum shook. Briggs strode across the rune floor beside his towering S-Rank Flame-Tiger, violet flames raging behind him. Let's sweep this cinder off the stage! Briggs laughed. Show us your beast, Zero!",
+      "rate": "+21%",
+      "pitch": "+40Hz",
+      "pause_after": 0.42
+    },
+    {
+      "id": "s08",
+      "tag": "flame_tiger_lunge",
+      "text": "Gary stepped forward with the soot kitten curled calmly on his shoulder. The crowd jeered—until Briggs snapped his fingers, and the Flame-Tiger vaulted straight across the arena!",
+      "rate": "+22%",
+      "pitch": "+42Hz",
+      "pause_after": 0.08
+    },
+    {
+      "id": "drop_twist1",
+      "tag": "silence",
+      "silence": 0.78
+    },
+    {
+      "id": "s09",
+      "tag": "twist1_every_beast_bows",
+      "text": "The little kitten opened one blazing star-gold eye and breathed a single quiet purr. Mid-air, the Flame-Tiger crashed flat onto its belly, trembling, burying its fiery mane against the stone tiles!",
+      "rate": "+19%",
+      "pitch": "+40Hz",
+      "pause_after": 0.54
+    },
+    {
+      "id": "s10",
+      "tag": "stadium_kneels_shock",
+      "text": "Across all four tiers, every wolf, hawk, and lion dropped to its knees at once! Briggs staggered back in terror. Rise, coward! he screamed. Why are you kneeling to an alley stray?!",
+      "rate": "+21%",
+      "pitch": "+42Hz",
+      "pause_after": 0.44
+    },
+    {
+      "id": "s11",
+      "tag": "evelyn_ruby_fury",
+      "text": "On the balcony, Headmaster Evelyn turned pale as chalk. Seize that creature! she shrieked, crimson flames erupting from her shoulders. A forbidden hex! Cast him out!",
+      "rate": "+21%",
+      "pitch": "+42Hz",
+      "pause_after": 0.44
+    },
+    {
+      "id": "s12",
+      "tag": "tom_commander_mantle",
+      "text": "Enough, Evelyn. Watchman Tom stepped onto the rune ring and dropped his janitor coat—revealing three tiers of gleaming gold Commander Pauldrons and a blazing double-S crest!",
+      "rate": "+18%",
+      "pitch": "+38Hz",
+      "pause_after": 0.52
+    },
+    {
+      "id": "s13",
+      "tag": "twist2_vault_portal",
+      "text": "Behind him, a giant swirling cyan memory portal tore open—replaying dawn in the Relic Vault! Everyone watched Evelyn steal the golden decoy for Briggs and dump the ash stone onto Gary's tray!",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause_after": 0.48
+    },
+    {
+      "id": "s14",
+      "tag": "clue1_overflow_speech",
+      "text": "Twenty years polishing gold, Evelyn, Tom said coldly, and you never read the Founder's plaque. The Ash-Crown Egg packs a kingdom's might so tight, the scanner broke past nine thousand nine hundred ninety-nine—straight back to zero!",
+      "rate": "+19%",
+      "pitch": "+38Hz",
+      "pause_after": 0.52
+    },
+    {
+      "id": "s15",
+      "tag": "evelyn_lunge_starlight",
+      "text": "Blinded by greed, Evelyn lunged straight for the kitten. Then I'll rip the Cat King from his hands! she roared—until the tiny kitten leaped off Gary's shoulder and poured as liquid golden starlight into Gary's chest!",
+      "rate": "+22%",
+      "pitch": "+42Hz",
+      "pause_after": 0.08
+    },
+    {
+      "id": "drop_twist3",
+      "tag": "silence",
+      "silence": 0.74
+    },
+    {
+      "id": "s16",
+      "tag": "twist3_cat_king_master_reframe",
+      "text": "Molten crimson and gold flames shattered the marble floor as a five-point crown forged above Gary's head! The egg was never a cage for a beast—it was a mirror for a soul. Anyone who begged for power received an ember. Only the boy who gave his warmth to zero could wake the throne. Because the kitten was never the Cat King. Gary was.",
+      "rate": "+18%",
+      "pitch": "+38Hz",
+      "pause_after": 1.95
+    }
+  ]
+}
