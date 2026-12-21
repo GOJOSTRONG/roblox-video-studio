@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>v4 Merged 3D GLB Cast — 360° & Articulation Turnaround QA</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e2430; overflow: hidden; }
+  canvas { display: block; width: 720px; height: 720px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="out" width="720" height="720"></canvas>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
