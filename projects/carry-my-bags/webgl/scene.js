@@ -590,16 +590,16 @@ function applyTimeline(t) {
       } else {
         // Cut 4C: HIGHLIGHTED BEAT — GARY CLIMBS IN, LIES DOWN & SLEEPS PEACEFULLY IN CAPSULE!
         const settleP = snap(t, lieDownT, 0.55);
+        coldPoint.intensity = 3.6;
+        bloomPass.strength = 0.28;
+        keyLight.intensity = 1.15;
         if (lid) { lid.visible = true; lid.rotation.z = 1.28; }
-        // Closes tired eyes once settled for the quiet 1.15s rest pause!
         setCharFace(hh, settleP > 0.72 ? 'hero_closed' : 'hero_tired');
         hh.root.scale.setScalar(0.80);
-        // Capsule is rotated Y = +PI/2, so capsule length lies along X (-2.0..+2.0)!
         hh.root.position.set(lerp(0.6, 2.15, settleP), lerp(0.95, 0.92, settleP), 0.3);
         hh.root.rotation.set(lerp(-0.4, -Math.PI * 0.5, settleP), 0, Math.PI * 0.5);
         hh.armL.rotation.z = -0.18; hh.armR.rotation.z = 0.18;
-        hh.torso.position.y = 2.0 + Math.sin(t * 2.2) * 0.03; // gentle sleeping breath!
-        // Clean elevated 3/4 shot highlighting Gary lying peacefully inside the glowing blue cradle!
+        hh.torso.position.y = 2.0 + Math.sin(t * 2.2) * 0.03;
         const drift = snapInOut(t, lieDownT, sc.end - lieDownT);
         camera.position.set(lerp(-0.8, -0.3, drift), lerp(4.6, 4.2, drift), lerp(5.4, 4.5, drift));
         activeFocalTarget.set(-0.4, 1.35, 0.3);
@@ -644,9 +644,11 @@ function applyTimeline(t) {
 
     if (t < sPull.start) {
       // Cut 5A: Crisp 3/4 side-top shot showing the hinged lid SLAMMING SHUT + Gary's shocked eyes!
+      coldPoint.intensity = 4.2;
+      bloomPass.strength = 0.30;
       REFS.sc5InkMat.uniforms.uProgress.value = 0;
-      camera.position.set(2.4 + Math.sin(t * 70) * slamShake, 5.6 + Math.cos(t * 65) * slamShake, 1.4);
-      activeFocalTarget.set(0, 1.35, -0.8);
+      camera.position.set(1.8 + Math.sin(t * 70) * slamShake, 5.2 + Math.cos(t * 65) * slamShake, 0.4);
+      activeFocalTarget.set(0, 1.35, -1.0);
       camera.lookAt(activeFocalTarget);
     } else {
       // Cut 5B: Top-down inward spin into cyan tunnel & ink-wash mountains!
@@ -790,8 +792,8 @@ function applyTimeline(t) {
     rimLight.color.setHex(0x98c4ff); rimLight.intensity = 1.3; rimLight.position.set(4, 10, -12);
 
     const sTrap = seg('s08_trap'), sReal = seg('s08_real');
-    const tap1T = sTrap.end - 0.35, tap2T = sReal.start + 0.45, tap3T = sReal.start + 1.40;
-    const dropT = sReal.end - 0.85;
+    const tap1T = sTrap.end - 0.35, tap2T = sReal.start + 0.45, tap3T = sReal.start + 1.15;
+    const dropT = sReal.start + (sc.end - sReal.start) * 0.46;
     const redPulse = Math.max(pulse(t, tap1T, 0.14), pulse(t, tap2T, 0.14), pulse(t, tap3T, 0.18));
     const popIn = snap(t, sTrap.start + 0.18, 0.18);
     const dropP = snap(t, dropT, 0.28);
@@ -836,8 +838,8 @@ function applyTimeline(t) {
   else if (id === 9) {
     SETS[9].visible = true;
     const sSnap = seg('s09_snap'), sTrain = seg('s09_train');
-    const caveCutT = sTrain.start + 2.4;
-    const splitHitT = sTrain.end - 0.22;
+    const caveCutT = sTrain.start + (sc.end - sTrain.start) * 0.36;
+    const splitHitT = sTrain.start + (sc.end - sTrain.start) * 0.68;
     const inCave = t >= caveCutT;
     REFS.sc9FireCave.visible = inCave;
     updateParticles(REFS.sc9Embers, t, 'embers');
@@ -1034,8 +1036,8 @@ function applyTimeline(t) {
       const sh = Math.exp(-shT * 9.0) * 0.28;
       camera.position.set(7.4 + Math.sin(t * 65) * sh, 3.9 + Math.cos(t * 60) * sh, 2.6); activeFocalTarget.set(0.0, 3.0, -0.3);
     } else {
-      // Cut 11D: Hard cut reaction — terrified jaw-dropped Enemy Captain!
-      camera.position.set(1.4, 4.0, 3.6); activeFocalTarget.set(0, 3.7, -2.2);
+      // Cut 11D: Hard cut reaction — 100% unobstructed terrified jaw-dropped Enemy Captain!
+      camera.position.set(2.6, 3.9, 1.0); activeFocalTarget.set(0, 3.7, -2.2);
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -1176,8 +1178,8 @@ function applyTimeline(t) {
       // Cut 13B: Low rushing camera behind Gary sprinting toward the towering beast!
       camera.position.set(3.2, 2.5, hz + 9.8); activeFocalTarget.set(0, 4.2, -5.8);
     } else if (inhale) {
-      // Cut 13C: Intense front-3/4 close-up during silence drop — blazing fist coiled back!
-      camera.position.set(-3.4, 3.5, hz - 5.2); activeFocalTarget.set(0.2, 3.3, hz);
+      // Cut 13C: Intense front-3/4 close-up cleanly IN FRONT of Monster — blazing fist coiled back!
+      camera.position.set(-4.2, 3.6, hz + 2.4); activeFocalTarget.set(0.2, 3.3, hz - 0.6);
     } else {
       // Cut 13D: Wide explosive punch + B&W impact flash + beast crashing down!
       const sh = Math.exp(-hitT * 7.0) * 0.42;
@@ -1387,10 +1389,10 @@ window.getGate2Picks = () => {
       ['Sc7b Guard Solid Shove',    Number((seg('s07_serv').end + 0.02).toFixed(3))],
       ['Sc7c Gary Hardening',       s('s07_shame', 0.68)],
       ['Sc8b Red Glitch Tap',       Number((seg('s08_real').start + 0.45).toFixed(3))],
-      ['Sc8c Drop to Knees',        Number((seg('s08_real').end + 0.25).toFixed(3))],
+      ['Sc8c Drop to Knees',        Number((seg('s08_real').start + (AUDIO_META.scenes[7].end - seg('s08_real').start) * 0.78).toFixed(3))],
       ['Sc9a The Snap Head Up',     s('s09_snap', 0.65)],
-      ['Sc9b Cliff Combo Punches',  Number((seg('s09_train').start + 1.1).toFixed(3))],
-      ['Sc9d Fiery Boulder Split',  Number((seg('s09_train').end + 0.15).toFixed(3))],
+      ['Sc9b Cliff Combo Punches',  Number((seg('s09_train').start + 0.85).toFixed(3))],
+      ['Sc9d Fiery Boulder Split',  Number((seg('s09_train').start + (AUDIO_META.scenes[8].end - seg('s09_train').start) * 0.82).toFixed(3))],
       ['Sc10b War Gate Solo Stride',s('s10_step', 0.35)],
       ['Sc11a Blade Catch Silence', Number(((dBlade[0] + dBlade[1]) * 0.5).toFixed(3))],
     ],
