@@ -158,6 +158,8 @@ function wrapCharacterV5(gltfScene, skinHex, badgeDefaultTex, scale = 0.64) {
   gltfScene.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = true;
+    // Hide legacy center HexSigil bar so our crisp glowing 0.0/S/SS/SOV/KING decal shines 100% unobstructed!
+    if (/HexSigil/i.test(o.name)) { o.visible = false; return; }
     if (o.material && o.material.emissive && (o.material.emissive.r + o.material.emissive.g + o.material.emissive.b > 0.25)) {
       o.material.emissiveIntensity = 2.4;
     }
@@ -184,14 +186,14 @@ function wrapCharacterV5(gltfScene, skinHex, badgeDefaultTex, scale = 0.64) {
     faceTex.needsUpdate = true;
   }
 
-  // Glowing 2D/3D Hex Rank Badge Decal plane mounted flush on front of 3D Hex Badge!
+  // Glowing 2D/3D Hex Rank Badge Decal plane mounted flush & clear on front of 3D Hex Badge!
   let badgeMesh = null;
   if (badgeGrp) {
     badgeMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.62, 0.62),
+      new THREE.PlaneGeometry(0.66, 0.66),
       new THREE.MeshBasicMaterial({ map: badgeDefaultTex, transparent: true, depthWrite: false }),
     );
-    badgeMesh.position.set(0, 0, 0.078);
+    badgeMesh.position.set(0, 0, 0.088);
     badgeGrp.add(badgeMesh);
   }
   function setBadge(tex) {
@@ -597,6 +599,8 @@ function poseTiger(mode = 'stand') {
   PROPS.tiger.rotation.set(0, 0, 0);
   b.torso.position.set(0, 1.38, 0); b.torso.rotation.set(0, 0, 0);
   b.head.rotation.set(0, 0, 0); b.jaw.rotation.set(0.26, 0, 0);
+  b.legFL.position.set(-0.58, 1.22, 0.78); b.legFR.position.set(0.58, 1.22, 0.78);
+  b.legBL.position.set(-0.52, 1.22, -0.78); b.legBR.position.set(0.52, 1.22, -0.78);
   b.legFL.rotation.set(0, 0, 0); b.legFR.rotation.set(0, 0, 0);
   b.legBL.rotation.set(0, 0, 0); b.legBR.rotation.set(0, 0, 0);
   b.tail.rotation.set(0, 0, 0);
@@ -606,12 +610,14 @@ function poseTiger(mode = 'stand') {
     b.legFL.rotation.x = -0.95; b.legFR.rotation.x = -0.82;
     b.legBL.rotation.x =  0.75; b.legBR.rotation.x =  0.85;
   } else if (mode === 'bow_flat') {
-    // Collapsed flat on marble floor trembling in absolute submission to the kitten!
-    b.torso.position.y = 0.62; b.torso.rotation.x = 0.12;
-    b.head.rotation.x = 0.45; b.jaw.rotation.x = 0.04;
-    b.legFL.rotation.x = -1.25; b.legFR.rotation.x = -1.25;
-    b.legBL.rotation.x =  1.25; b.legBR.rotation.x =  1.25;
-    b.tail.rotation.x = -0.45;
+    // Collapsed flat on marble floor with paws stretched cleanly forward & fiery head bowed to stone!
+    b.torso.position.y = 0.68; b.torso.rotation.x = 0.16;
+    b.head.rotation.x = 0.42; b.jaw.rotation.x = 0.04;
+    b.legFL.position.y = 0.56; b.legFR.position.y = 0.56;
+    b.legBL.position.y = 0.56; b.legBR.position.y = 0.56;
+    b.legFL.rotation.set(-1.38, 0.18, 0.22); b.legFR.rotation.set(-1.38, -0.18, -0.22);
+    b.legBL.rotation.set( 1.38, 0.0,  0.15); b.legBR.rotation.set( 1.38,  0.0, -0.15);
+    b.tail.rotation.x = -0.35;
   }
 }
 
@@ -787,14 +793,14 @@ window.renderCatKingShot = (shotId) => {
     caption = 'ZERO!';
   } else if (shotId === 's05_tom_statue') {
     SETS.hallway.visible = true;
-    scene.background = new THREE.Color('#171d2c'); scene.fog = new THREE.FogExp2('#181e2e', 0.028);
-    hemi.intensity = 0.78; keyLight.intensity = 1.25;
-    PROPS.statue.visible = true; PROPS.statue.position.set(-0.95, 0, -0.8); PROPS.statue.rotation.y = 0.25;
+    scene.background = new THREE.Color('#171d2c'); scene.fog = new THREE.FogExp2('#181e2e', 0.025);
+    hemi.intensity = 0.85; keyLight.intensity = 1.35;
+    PROPS.statue.visible = true; PROPS.statue.position.set(-0.95, 0, -0.8); PROPS.statue.rotation.y = 0.16;
     CHARS.tom.root.visible = true; CHARS.tom.setFace(FACES.tom_watchman_stoic); CHARS.tom.setBadge(TEX.badgeSS);
-    CHARS.tom.root.position.set(1.25, 0, -0.2); CHARS.tom.root.rotation.y = -0.35;
+    CHARS.tom.root.position.set(1.38, 0, -0.2); CHARS.tom.root.rotation.y = -0.35;
     CHARS.tom.armL.rotation.set(-0.85, 0, 0.35);
-    camera.position.set(0.35, 2.65, 6.2); focusPt.set(-0.1, 2.45, -0.6); camera.lookAt(focusPt);
-    caption = 'Mercy';
+    camera.position.set(0.25, 2.85, 8.2); focusPt.set(-0.05, 2.75, -0.6); camera.lookAt(focusPt);
+    caption = 'Mercy'; bloom = 0.24;
   } else if (shotId === 's06_rooftop_rain') {
     SETS.rooftop.visible = true;
     scene.background = new THREE.Color('#0c1322'); scene.fog = new THREE.FogExp2('#0e172a', 0.042);
@@ -923,30 +929,30 @@ window.renderCatKingShot = (shotId) => {
     CHARS.tom.root.visible = true; CHARS.tom.setFace(FACES.tom_commander_proud); CHARS.tom.setBadge(TEX.badgeSS);
     CHARS.tom.root.position.set(2.35, -0.58, -1.25); CHARS.tom.root.rotation.y = -0.85;
     CHARS.tom.torso.rotation.x = 0.26; CHARS.tom.head.rotation.x = 0.24;
-    auraGold.group.position.set(0, 0, 0); auraGold.group.scale.setScalar(1.0); auraGold.update(3.1, 1.0);
-    auraCrimson.group.position.set(0, 0, -0.35); auraCrimson.update(2.2, 0.65);
-    camera.position.set(0, 2.45, 8.2); focusPt.set(0, 2.75, 0); camera.lookAt(focusPt);
-    caption = 'CAT KING'; bloom = 0.50; speedlines = true;
+    auraGold.group.position.set(0, 0, -0.45); auraGold.group.scale.setScalar(1.0); auraGold.update(3.1, 0.88);
+    auraCrimson.group.position.set(0, 0, -0.70); auraCrimson.update(2.2, 0.55);
+    camera.position.set(0, 2.55, 7.6); focusPt.set(0, 2.75, 0); camera.lookAt(focusPt);
+    caption = 'CAT KING'; bloom = 0.26; speedlines = true;
   } else if (shotId === 's17_props_closeup') {
     SETS.studio.visible = true;
     scene.background = new THREE.Color('#c8d4e8'); scene.fog = null;
     hemi.color.set('#ffffff'); hemi.intensity = 1.15; keyLight.intensity = 1.85;
-    PROPS.podium.visible = true; PROPS.podium.position.set(-1.55, 0, -0.6); PROPS.podium.scale.setScalar(0.95);
-    PROPS.decoyEgg.visible = true; PROPS.decoyEgg.position.set(-1.55, 1.38, -0.6); PROPS.decoyEgg.scale.setScalar(0.85);
-    PROPS.ashEgg.visible = true; PROPS.ashEgg.position.set(0.35, 0, 0.55); PROPS.ashEgg.scale.setScalar(1.18);
+    PROPS.podium.visible = true; PROPS.podium.position.set(-1.15, 0, -1.1); PROPS.podium.scale.setScalar(0.88);
+    PROPS.decoyEgg.visible = true; PROPS.decoyEgg.position.set(-1.15, 1.28, -1.1); PROPS.decoyEgg.scale.setScalar(0.82);
+    PROPS.ashEgg.visible = true; PROPS.ashEgg.position.set(0.05, 0, 0.65); PROPS.ashEgg.scale.setScalar(1.12);
     PROPS.kitten.visible = true; setKittenEye(true);
-    PROPS.kitten.position.set(1.65, 0, 0.35); PROPS.kitten.scale.setScalar(1.85); PROPS.kitten.rotation.y = -0.35;
-    camera.position.set(0.35, 2.75, 6.2); focusPt.set(0.15, 1.05, -0.1); camera.lookAt(focusPt);
-    labelBar = 'HERO PROPS: Podium, Decoy Egg, Ash Egg & Soot Kitten'; bloom = 0.22;
+    PROPS.kitten.position.set(1.18, 0, 0.45); PROPS.kitten.scale.setScalar(1.62); PROPS.kitten.rotation.y = -0.38;
+    camera.position.set(0.10, 3.15, 8.6); focusPt.set(0.05, 1.25, -0.1); camera.lookAt(focusPt);
+    labelBar = 'HERO PROPS: Podium, Eggs & Soot Kitten'; bloom = 0.16;
   } else if (shotId === 's18_beast_statue_closeup') {
     SETS.studio.visible = true;
     scene.background = new THREE.Color('#c8d4e8'); scene.fog = null;
     hemi.color.set('#ffffff'); hemi.intensity = 1.15; keyLight.intensity = 1.85;
     PROPS.tiger.visible = true; poseTiger('stand');
-    PROPS.tiger.position.set(-1.15, 0, 0.45); PROPS.tiger.rotation.y = 0.55; PROPS.tiger.scale.setScalar(1.05);
-    PROPS.statue.visible = true; PROPS.statue.position.set(1.75, 0, -0.85); PROPS.statue.rotation.y = -0.25; PROPS.statue.scale.setScalar(0.88);
-    camera.position.set(0.25, 3.15, 8.6); focusPt.set(0.25, 1.95, -0.1); camera.lookAt(focusPt);
-    labelBar = 'HERO 3D: Articulated Flame-Tiger & Founder Bronze Statue'; bloom = 0.22;
+    PROPS.tiger.position.set(-0.95, 0, 0.75); PROPS.tiger.rotation.y = 0.45; PROPS.tiger.scale.setScalar(0.88);
+    PROPS.statue.visible = true; PROPS.statue.position.set(1.35, 0, -1.35); PROPS.statue.rotation.y = -0.18; PROPS.statue.scale.setScalar(0.84);
+    camera.position.set(0.15, 3.55, 11.4); focusPt.set(0.20, 2.25, -0.2); camera.lookAt(focusPt);
+    labelBar = 'HERO 3D: Flame-Tiger & Founder Statue'; bloom = 0.16;
   }
 
   const sight = checkSightline(focusPt);

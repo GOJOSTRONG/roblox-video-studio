@@ -335,8 +335,14 @@ def export_founder_statue():
     gb.add_node(f"{name}_PedMid",  parent=root, mesh_idx=p2, translation=(0.0, 0.98, 0.0))
     gb.add_node(f"{name}_PedTop",  parent=root, mesh_idx=p3, translation=(0.0, 1.77, 0.0))
 
-    # Carved Bronze Plaque mounted cleanly on front of pedestal (+Z)!
-    plq_geo = gb.add_mesh(f"{name}_PlqGeo", make_beveled_box(1.52, 0.76, 0.08, 0.02, 2, box_uv=True), m_plaque)
+    # Carved Bronze Plaque mounted cleanly on front of pedestal (+Z) with exact linear planar UV!
+    plq_mesh = make_beveled_box(1.52, 0.76, 0.08, 0.015, 2, box_uv=False)
+    plq_mesh.uvs = [
+        (max(0.01, min(0.99, 0.5 + vx / 1.48)), max(0.01, min(0.99, 0.5 - vy / 0.72)))
+        if nz > 0.4 else (0.02, 0.02)
+        for (vx, vy, vz), (nx, ny, nz) in zip(plq_mesh.positions, plq_mesh.normals)
+    ]
+    plq_geo = gb.add_mesh(f"{name}_PlqGeo", plq_mesh, m_plaque)
     gb.add_node(f"{name}_Plaque", parent=root, mesh_idx=plq_geo, translation=(0.0, 1.02, 1.04))
 
     # Oxidized Bronze First Founder Boy Statue atop pedestal (Y=1.90..5.25!)
