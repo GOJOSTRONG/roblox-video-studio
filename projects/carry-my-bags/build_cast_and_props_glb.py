@@ -686,38 +686,38 @@ def build_props():
     # Usable navy fabric pad 3.80 x 0.24 x 5.00 -> top surface at exact Y = 0.800!
     gb.add_node("InnerPad", parent=root, mesh_idx=gb.add_mesh("PadG", make_beveled_box(3.80, 0.24, 5.00, 0.08, 2), m_pad), translation=(0.0, 0.68, 0.0))
     gb.add_node("PadSeam", parent=root, mesh_idx=gb.add_mesh("PadSeamG", make_beveled_box(0.08, 0.04, 4.70, 0.01, 2), m_pad_seam), translation=(0.0, 0.79, 0.0))
-    # Left & Right side walls at X = ±2.05 (width 0.30 -> inner faces at ±1.90 = exact 3.80 clear gap!)
-    wall_g = gb.add_mesh("SideWallG", make_beveled_box(0.30, 1.32, 5.40, 0.07, 2, box_uv=True), m_scuff)
+    # Left & Right side walls at X = ±2.05 (inner faces at ±1.90 = exact 3.80 clear gap, height 1.60 for padded sleeper headroom!)
+    wall_g = gb.add_mesh("SideWallG", make_beveled_box(0.30, 1.60, 5.40, 0.07, 2, box_uv=True), m_scuff)
     glow_s = gb.add_mesh("SideGlowG", make_beveled_box(0.05, 0.08, 4.50, 0.015, 2), m_glow)
     for side, sname in ((-1.0, "L"), (1.0, "R")):
-        gb.add_node(f"Wall_{sname}", parent=root, mesh_idx=wall_g, translation=(side * 2.05, 1.36, 0.0))
-        gb.add_node(f"GlowStrip_{sname}", parent=root, mesh_idx=glow_s, translation=(side * 1.88, 1.56, 0.0))
+        gb.add_node(f"Wall_{sname}", parent=root, mesh_idx=wall_g, translation=(side * 2.05, 1.50, 0.0))
+        gb.add_node(f"GlowStrip_{sname}", parent=root, mesh_idx=glow_s, translation=(side * 1.88, 1.82, 0.0))
     # Head & Foot end walls at Z = ±2.65 (depth 0.30 -> inner length 5.00 clear!)
-    end_g = gb.add_mesh("EndWallG", make_beveled_box(4.40, 1.32, 0.30, 0.07, 2), m_scuff)
-    gb.add_node("Wall_Head", parent=root, mesh_idx=end_g, translation=(0.0, 1.36, -2.65))
-    gb.add_node("Wall_Foot", parent=root, mesh_idx=end_g, translation=(0.0, 1.36, 2.65))
+    end_g = gb.add_mesh("EndWallG", make_beveled_box(4.40, 1.60, 0.30, 0.07, 2), m_scuff)
+    gb.add_node("Wall_Head", parent=root, mesh_idx=end_g, translation=(0.0, 1.50, -2.65))
+    gb.add_node("Wall_Foot", parent=root, mesh_idx=end_g, translation=(0.0, 1.50, 2.65))
 
-    # Secondhand repair & latch details along free +X rail (X=+2.05, Y=2.02) — identical Alley -> Apartment -> 14D!
+    # Secondhand repair & latch details along free +X rail (X=+2.05, Y=2.30) — identical Alley -> Apartment -> 14D!
     gb.add_node("Capsule_ChipCorner", parent=root, mesh_idx=gb.add_mesh("ChipG", make_beveled_box(0.24, 0.16, 0.36, 0.02, 2), m_chip),
-                translation=(2.14, 1.98, 0.56), rotation_euler=(0.0, 0.12, -0.18))
+                translation=(2.14, 2.26, 0.56), rotation_euler=(0.0, 0.12, -0.18))
     # 4 recessed fasteners along +X rail
     fast_g = gb.add_mesh("FastG", make_cylinder(0.07, 0.07, 0.06, segs=10), m_recess)
     for idx, fz in enumerate((-1.95, -0.95, 1.15, 2.05)):
-        gb.add_node(f"Capsule_Fastener_{idx}", parent=root, mesh_idx=fast_g, translation=(2.05, 2.02, fz))
+        gb.add_node(f"Capsule_Fastener_{idx}", parent=root, mesh_idx=fast_g, translation=(2.05, 2.30, fz))
     # Insert C close-up hero marks: empty screw recess beside mismatched brass replacement bolt + broken gasket cyan pulse!
-    gb.add_node("Capsule_EmptyRecess", parent=root, mesh_idx=gb.add_mesh("EmpRecG", make_cylinder(0.095, 0.095, 0.08, segs=12), m_recess),
-                translation=(2.05, 2.02, -0.32))
-    gb.add_node("Capsule_BrassBolt", parent=root, mesh_idx=gb.add_mesh("BoltG", make_cylinder(0.09, 0.09, 0.12, segs=6, bevel=0.015), m_brass),
-                translation=(2.05, 2.06, -0.04))
-    gb.add_node("Capsule_GasketGlow", parent=root, mesh_idx=gb.add_mesh("GaskG", make_beveled_box(0.10, 0.05, 0.88, 0.01, 2), m_glow),
-                translation=(2.17, 1.96, 0.10))
-    # Articulated Latch + thumb-polished release tab (twitches at 39.576s before lid slams!)
-    latch_piv = gb.add_node("Capsule_LatchPivot", parent=root, translation=(2.16, 1.96, 0.22))
-    gb.add_node("LatchBody", parent=latch_piv, mesh_idx=gb.add_mesh("LatG", make_beveled_box(0.14, 0.26, 0.42, 0.03, 2), m_shell), translation=(0.04, 0.02, 0.0))
-    gb.add_node("Capsule_ReleaseTab", parent=latch_piv, mesh_idx=gb.add_mesh("TabG", make_beveled_box(0.18, 0.08, 0.24, 0.02, 2), m_tab), translation=(0.08, 0.12, 0.0))
+    gb.add_node("Capsule_EmptyRecess", parent=root, mesh_idx=gb.add_mesh("EmpRecG", make_cylinder(0.11, 0.11, 0.09, segs=12), m_recess),
+                translation=(2.05, 2.30, -0.34))
+    gb.add_node("Capsule_BrassBolt", parent=root, mesh_idx=gb.add_mesh("BoltG", make_cylinder(0.11, 0.11, 0.15, segs=6, bevel=0.015), m_brass),
+                translation=(2.05, 2.35, -0.02))
+    gb.add_node("Capsule_GasketGlow", parent=root, mesh_idx=gb.add_mesh("GaskG", make_beveled_box(0.12, 0.06, 0.96, 0.01, 2), m_glow),
+                translation=(2.17, 2.24, 0.12))
+    # Articulated Latch + thumb-polished release tab (twitches before lid slams!)
+    latch_piv = gb.add_node("Capsule_LatchPivot", parent=root, translation=(2.16, 2.24, 0.26))
+    gb.add_node("LatchBody", parent=latch_piv, mesh_idx=gb.add_mesh("LatG", make_beveled_box(0.14, 0.28, 0.44, 0.03, 2), m_shell), translation=(0.04, 0.02, 0.0))
+    gb.add_node("Capsule_ReleaseTab", parent=latch_piv, mesh_idx=gb.add_mesh("TabG", make_beveled_box(0.20, 0.09, 0.26, 0.02, 2), m_tab), translation=(0.09, 0.13, 0.0))
 
-    # REAL HOLLOW 4-BAR APERTURE LID pivoted at (-2.08, 2.02, 0.0) -> underside Y=2.36 >= 2.350!
-    lid_piv = gb.add_node("Capsule_LidPivot", parent=root, translation=(-2.08, 2.02, 0.0))
+    # REAL HOLLOW 4-BAR APERTURE LID pivoted at (-2.08, 2.30, 0.0) -> underside Y=2.66 (clean clearance above padded sleeper!)
+    lid_piv = gb.add_node("Capsule_LidPivot", parent=root, translation=(-2.08, 2.30, 0.0))
     # Perimeter frame bars enclosing open 3.36 x 4.24 window (NEVER a solid slab blocking Gary!)
     bar_side_g = gb.add_mesh("LidBarSideG", make_beveled_box(0.46, 0.24, 5.44, 0.06, 2), m_shell)
     bar_end_g = gb.add_mesh("LidBarEndG", make_beveled_box(4.28, 0.24, 0.56, 0.06, 2), m_shell)
@@ -752,9 +752,9 @@ def build_props():
     for sx in (-1.02, 1.02):
         gb.add_node(f"Post_{sx}", parent=root, mesh_idx=gb.add_mesh(f"PostG_{sx}", make_beveled_box(0.18, 3.80, 0.18, 0.04, 2), m_wood), translation=(sx, 2.02, 0.0))
     gb.add_node("TopBar", parent=root, mesh_idx=gb.add_mesh("TopG", make_beveled_box(2.36, 0.22, 0.24, 0.05, 2), m_wood), translation=(0.0, 3.96, 0.0))
-    # Ornate bronze bezel ring + polished thumb spot at mid-right edge
+    # Ornate vertical bronze bezel ring (rotated +90 deg X so torus frames the circular mirror face vertically!) + polished thumb mark
     gb.add_node("BronzeRing", parent=root, mesh_idx=gb.add_mesh("RingG", make_torus(0.96, 0.11, major_segs=28, minor_segs=10), m_bronze),
-                translation=(0.0, 2.86, 0.02))
+                translation=(0.0, 2.86, 0.02), rotation_euler=(math.pi * 0.5, 0.0, 0.0))
     gb.add_node("ThumbMark", parent=root, mesh_idx=gb.add_mesh("ThumbG", make_beveled_box(0.14, 0.24, 0.14, 0.04, 2), m_thumb),
                 translation=(0.94, 2.66, 0.06))
     # Backing disc (scene.js attaches live RenderTarget planar reflection Plane/Circle right over +Z face!)

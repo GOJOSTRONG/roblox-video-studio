@@ -499,14 +499,14 @@ def main():
         (sfx("mud_splash.mp3"),      S(1) + 0.28,      1.10, 0.34, 0.01, 0.20, False, 0.40),
         (sfx("bag_thud.mp3"),        t_01_catch + 0.01, 0.80, 0.76, 0.005, 0.15, False, 0.01),
         (sfx("mock_laugh.mp3"),      sm["s01_nar"]["start"] + 0.05, 2.30, 0.34, 0.08, 0.38, False, 0.05),
-        (sfx("gravel_crunch.mp3"),   9.55,             0.32, 0.18, 0.03, 0.08, False, 0.00),  # Insert A leather creak
+        (sfx("gravel_crunch.mp3"),   E(1) - 2.049,     0.32, 0.18, 0.03, 0.08, False, 0.00),  # Insert A leather creak
 
-        # Sc2: campfire crackle, Insert B ceramic bowl scrape (13.467s), cave drip (15.0s), 02B metal strokes fading BEFORE office cut!
+        # Sc2: campfire crackle, Insert B ceramic bowl scrape, cave drip, 02B metal strokes fading BEFORE office cut!
         (sfx("campfire.mp3"),        S(2),             D(2), 0.24, 0.35, 0.55, True,  0.15),
-        (sfx("metal_scrape.mp3"),    13.46,            0.34, 0.15, 0.03, 0.10, False, 0.02),  # Insert B ceramic slide
-        (sfx("cave_drip.mp3"),       14.80,            3.80, 0.24, 0.15, 0.40, True,  1.60),
-        (sfx("metal_scrape.mp3"),    18.25,            0.88, 0.42, 0.02, 0.18, False, 0.01),  # 02B stroke 1
-        (sfx("metal_scrape.mp3"),    19.22,            0.90, 0.38, 0.02, 0.32, False, 0.01),  # 02B stroke 2 -> fades before 20.770s
+        (sfx("metal_scrape.mp3"),    S(2) + 1.868,     0.34, 0.15, 0.03, 0.10, False, 0.02),  # Insert B ceramic slide
+        (sfx("cave_drip.mp3"),       S(2) + 3.200,     3.80, 0.24, 0.15, 0.40, True,  1.60),
+        (sfx("metal_scrape.mp3"),    sm["s02_nar2"]["start"] + 0.584, 0.88, 0.42, 0.02, 0.18, False, 0.01),  # 02B stroke 1
+        (sfx("metal_scrape.mp3"),    sm["s02_nar2"]["start"] + 1.554, 0.90, 0.38, 0.02, 0.32, False, 0.01),  # 02B stroke 2 -> fades before office cut
 
         # Sc3: FIX #1 — Coins hit tile at exact 22.410s + trailing skip; shutters at 25.698s & 27.998s!
         (sfx("coins_clink.mp3"),     t_03_bounce,      1.60, 0.62, 0.005, 0.28, False, 1.22),
@@ -543,10 +543,10 @@ def main():
         (sfx("glitch-2.mp3"),        t_08_tap3,        1.10, 0.56, 0.005, 0.25, False, 0.02),
         (sfx("heavy_breathing.mp3"), t_08_tap3 + 0.45, max(0.8, E(8) - t_08_tap3 - 0.50), 1.35, 0.12, 0.35, False, 0.02),
 
-        # Sc9: Insert D boot grit scrapes (73.333s & 73.767s), 2 stone impacts, fire roar,
-        #      FIX #3 — Boulder crack & bass advanced 1.583s to EXACT split contact (79.108s) + delayed gravel!
-        (sfx("gravel_crunch.mp3"),   73.33,            0.30, 0.28, 0.01, 0.08, False, 0.00),  # Insert D Tom heel grit
-        (sfx("gravel_crunch.mp3"),   73.76,            0.26, 0.20, 0.01, 0.08, False, 0.02),  # Insert D Gary heel grit
+        # Sc9: Insert D boot grit scrapes, 2 stone impacts, fire roar,
+        #      FIX #3 — Boulder crack & bass advanced 1.583s to EXACT split contact + delayed gravel!
+        (sfx("gravel_crunch.mp3"),   sm["s09_train"]["start"] - 1.987, 0.30, 0.28, 0.01, 0.08, False, 0.00),  # Insert D Tom heel grit
+        (sfx("gravel_crunch.mp3"),   sm["s09_train"]["start"] - 1.553, 0.26, 0.20, 0.01, 0.08, False, 0.02),  # Insert D Gary heel grit
         (sfx("stone_impact.mp3"),    sm["s09_train"]["start"] + 0.50, 0.85, 0.68, 0.005, 0.15, False, 0.50),
         (sfx("stone_impact.mp3"),    sm["s09_train"]["start"] + 1.80, 0.85, 0.72, 0.005, 0.15, False, 0.50),
         (sfx("fire_roar.mp3"),       sm["s09_train"]["start"] + 2.00, max(1.5, E(9) - (sm["s09_train"]["start"] + 2.00)), 0.34, 0.25, 0.45, True, 0.20),
@@ -564,7 +564,7 @@ def main():
         (sfx("mock_laugh.mp3"),      sm["s11_raise"]["start"] + 0.20, 1.85, 0.38, 0.05, 0.20, False, 0.05),
         (sfx("metal_shatter.mp3"),   drops[1][1] + 0.010, 0.52, 0.88, 0.005, 0.10, False, 0.105),
         (sfx("impact-bass-1.mp3"),   drops[1][1] + 0.010, 1.80, 0.84, 0.005, 0.30, False, 0.045),
-        (sfx("coins_clink.mp3"),     95.04,            0.30, 0.22, 0.005, 0.10, False, 1.24),  # small offscreen shard clink!
+        (sfx("coins_clink.mp3"),     drops[1][1] + 2.790, 0.30, 0.22, 0.005, 0.10, False, 1.24),  # small offscreen shard clink!
 
         # Sc12: capsule hiss at 98.191s -> palm spark/fire tapering under boosted sirens -> glass-rattling roar at 102.943s!
         (sfx("whoosh-short.mp3"),    sm["s12_rise"]["start"] + 0.15, 0.45, 0.52, 0.005, 0.10, False, 0.105),

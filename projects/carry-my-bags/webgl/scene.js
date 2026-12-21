@@ -538,8 +538,8 @@ function applyTimeline(t) {
       const sprayFl = t >= 0.400 ? Math.sin(clamp01((t - 0.400) / 0.45) * Math.PI) : 0;
       setCharFace(hh, sprayFl > 0.25 ? 'hero_flinch' : 'hero_tired');
       hh.head.rotation.y = -sprayFl * 0.28; hh.torso.rotation.z = sprayFl * 0.08;
-      // 2.200s Briggs winds rib cage back then lifts pack high for taut hold at 2.600s!
-      const windU = snapInOut(t, 2.200, 0.380);
+      // 0.45s before throw: Briggs winds rib cage back then lifts pack high for taut hold!
+      const windU = snapInOut(t, throwT - 0.450, 0.380);
       ld.torso.rotation.y = lerp(0.0, -0.52, windU);
       ld.armR.rotation.x = lerp(-0.55, -2.55, windU);
       bag.position.set(lerp(1.75, 2.25, windU), lerp(2.10, 4.05, windU), lerp(0.75, -0.15, windU));
@@ -549,8 +549,9 @@ function applyTimeline(t) {
       // Camera: f0 looks DOWN 12 deg into muddy reflection -> holds through splash -> tilts UP at 0.367s to Briggs's sneer by 0.950s!
       const tiltU = snapInOut(t, 0.367, 0.583);
       const slideU = snapInOut(t, 0.650, 1.550);
-      camera.position.set(lerp(1.45, 0.95, slideU), lerp(1.18, 2.55, tiltU), lerp(5.40, 10.60, tiltU));
-      activeFocalTarget.set(lerp(2.45, 1.45, slideU), lerp(0.10, 3.65, tiltU), lerp(0.35, -0.10, tiltU));
+      camera.position.set(lerp(0.85, 1.15, slideU), lerp(1.38, 2.65, tiltU), lerp(6.10, 10.60, tiltU));
+      activeFocalTarget.set(lerp(2.45, 1.45, slideU), lerp(0.28, 3.65, tiltU), lerp(0.35, -0.10, tiltU));
+      accentPoint.color.setHex(0xd8ecff); accentPoint.intensity = 2.6 * tiltU; accentPoint.position.set(2.4, 4.8, 3.2);
     } else if (t < cut1CT) {
       // SHOT 01B: Throw and catch (2.650-5.080s) — ballistic arc -> catch at screen (540, 1020) -> chest gives back!
       activeShotLabel = '01B';
@@ -561,16 +562,16 @@ function applyTimeline(t) {
       const relU = easeOut(flyU);
       ld.torso.rotation.y = lerp(-0.52, 0.32, relU);
       ld.armR.rotation.x = lerp(-2.55, -0.40, relU);
-      setCharFace(ld, t >= 4.030 ? 'bully_mock' : 'briggs_sneer');
-      if (t >= 4.030) {
-        const laughU = snap(t, 4.030, 0.28);
+      setCharFace(ld, t >= hitT + 1.000 ? 'bully_mock' : 'briggs_sneer');
+      if (t >= hitT + 1.000) {
+        const laughU = snap(t, hitT + 1.000, 0.28);
         ld.head.rotation.x = -0.22 * laughU + Math.sin(t * 18) * 0.08;
         b1.head.rotation.x = -0.14 + Math.cos(t * 16) * 0.08;
       }
 
       if (!caught) {
-        // 2.840s midflight: Gary pulls chin back & raises both arms to meet bottom corners!
-        const prepU = snap(t, 2.740, 0.26);
+        // Midflight: Gary pulls chin back & raises both arms to meet bottom corners!
+        const prepU = snap(t, throwT + 0.090, 0.26);
         setCharFace(hh, 'hero_shock');
         hh.head.rotation.x = -0.12 * prepU;
         hh.armL.rotation.x = lerp(-0.18, -1.32, prepU); hh.armL.rotation.z = -0.18 * prepU;
@@ -585,7 +586,7 @@ function applyTimeline(t) {
         // 3.030s catch -> +34ms forearms sink -> +100ms sternum hinges 10deg (boots fixed!) -> +234ms loose strap snaps -> +450ms flinch resolves!
         const sinkU = snap(t, hitT + 0.034, 0.12) * (1 - 0.35 * snap(t, hitT + 0.450, 0.35));
         const hingeU = Math.sin(clamp01((dtC - 0.06) / 0.34) * Math.PI); // peaks at +100ms..+200ms!
-        const regripU = snap(t, 4.030, 0.32);
+        const regripU = snap(t, hitT + 1.000, 0.32);
         setCharFace(hh, dtC < 0.450 ? 'hero_flinch' : 'hero_stoic');
         hh.torso.rotation.x = 0.06 + hingeU * 0.22; // 10-12 deg waist hinge!
         hh.head.rotation.x = hingeU * 0.16;
@@ -630,12 +631,12 @@ function applyTimeline(t) {
       activeFocalTarget.set(0.42, 3.42, 2.90);
       activeSightIgnore = ['HeroHunter', 'HeavyPack'];
     } else {
-      // SHOT 01C: The cost (5.080-11.599s, resumed smoothly after Insert A!)
+      // SHOT 01C: The cost (resumed smoothly after Insert A, strictly relative to cut1CT & insA1!)
       activeShotLabel = '01C';
-      const bendU = snapInOut(t, 5.650, 0.90) * (1 - snapInOut(t, 6.940, 0.95));
-      const riseU = snapInOut(t, 6.940, 1.15);
-      const glanceU = snapInOut(t, 8.220, 0.35) * (1 - snapInOut(t, 10.200, 0.30));
-      const dropChin = snapInOut(t, 10.440, 0.55);
+      const bendU = snapInOut(t, cut1CT + 0.570, 0.90) * (1 - snapInOut(t, cut1CT + 1.860, 0.95));
+      const riseU = snapInOut(t, cut1CT + 1.860, 1.15);
+      const glanceU = snapInOut(t, cut1CT + 3.140, 0.35) * (1 - snapInOut(t, insA1 - 0.200, 0.30));
+      const dropChin = snapInOut(t, insA1 + 0.040, 0.55);
 
       setCharFace(hh, glanceU > 0.35 ? 'hero_glance' : 'hero_tired');
       hh.root.position.set(0, -bendU * 0.32, 2.55);
@@ -649,7 +650,7 @@ function applyTimeline(t) {
       ld.head.rotation.x = -0.10 + Math.sin(t * 16) * 0.10;
       b1.head.rotation.x = -0.10 + Math.cos(t * 15) * 0.10;
 
-      const pushU = snapInOut(t, 6.940, sc.end - 6.940);
+      const pushU = snapInOut(t, cut1CT + 1.860, Math.max(0.5, sc.end - (cut1CT + 1.860)));
       camera.position.set(0.0, lerp(3.88, 4.12, riseU) - bendU * 0.15, lerp(8.30, 6.75, pushU));
       activeFocalTarget.set(0.0, 3.72 - bendU * 0.12 - dropChin * 0.08, 2.45);
     }
@@ -673,9 +674,9 @@ function applyTimeline(t) {
     const insB0  = sc.start + 1.401;      // 13.000s (Insert B start)
     const insB1  = sc.start + 2.601;      // 14.200s (Insert B end)
 
-    // Warm team on left (Briggs leans first 12.300s, bully answers delayed!)
-    const leanU = snapInOut(t, 12.300, 0.35);
-    const delayLaugh = snapInOut(t, 12.480, 0.35);
+    // Warm team on left (Briggs leans first, bully answers delayed — relative to sc.start!)
+    const leanU = snapInOut(t, sc.start + 0.700, 0.35);
+    const delayLaugh = snapInOut(t, sc.start + 0.880, 0.35);
     ld.root.visible = true; setCharFace(ld, 'bully_mock'); ld.root.position.set(-4.8, 0, -0.7); ld.root.rotation.y = 0.76;
     ld.torso.rotation.x = leanU * 0.14;
     ld.armR.rotation.x = -0.95 + Math.sin(t * 6.0) * 0.25;
@@ -691,32 +692,32 @@ function applyTimeline(t) {
     const mCloth = meal.getObjectByName('Meal_Cloth');
     if (mPot) mPot.position.set(-2.35, 0.88, 0.90);
 
-    // Insert B bowl slide (13.200-13.800s) -> 02A bowl pass between hunters (15.550s)
-    const slideBowlU = snapInOut(t, 13.200, 0.55);
-    const pouchU     = snap(t, 13.780, 0.22);
-    const passBowlU  = snapInOut(t, 15.550, 0.45);
+    // Insert B bowl slide -> 02A bowl pass between hunters (strictly relative to insB0/insB1!)
+    const slideBowlU = snapInOut(t, insB0 + 0.200, 0.55);
+    const pouchU     = snap(t, insB0 + 0.780, 0.22);
+    const passBowlU  = snapInOut(t, insB1 + 1.350, 0.45);
     if (mBowl) {
-      if (t < 15.20) {
+      if (t < insB1 + 1.00) {
         mBowl.position.set(lerp(-1.35, -2.05, slideBowlU), 0.88, lerp(1.05, 0.72, slideBowlU));
       } else {
         mBowl.position.set(lerp(-2.25, -4.10, passBowlU), 2.35 + Math.sin(passBowlU * Math.PI) * 0.25, -0.35);
       }
     }
     if (mPouch) {
-      mPouch.visible = t >= 13.75;
+      mPouch.visible = t >= insB0 + 0.75;
       mPouch.position.set(-1.35, lerp(1.45, 0.88, pouchU), 1.05);
     }
     if (REFS.sc2SootRing) REFS.sc2SootRing.visible = slideBowlU > 0.25;
-    if (t >= 13.15 && t < 14.15) {
-      b1.armR.rotation.x = lerp(-0.4, -1.25, snapInOut(t, 13.15, 0.35));
+    if (t >= insB0 + 0.15 && t < insB1) {
+      b1.armR.rotation.x = lerp(-0.4, -1.25, snapInOut(t, insB0 + 0.15, 0.35));
       b1.armR.rotation.z = lerp(0.0, 0.28, slideBowlU);
     }
 
     // Gary seated solidly on cold shadow rock right (x=+3.4), uneven shoulders, blade across lap!
     hh.root.visible = true;
-    const stopWipe = (t >= 14.067 && t < 16.040);
-    const lookUpU = snapInOut(t, 14.310, 0.38) * (1 - snapInOut(t, 16.040, 0.32));
-    const halfRaise = snap(t, 15.650, 0.20) * (1 - snap(t, 15.920, 0.24)); // +100ms after 15.550 bowl pass -> retracts before seen!
+    const stopWipe = (t >= insB1 - 0.133 && t < insB1 + 1.840);
+    const lookUpU = snapInOut(t, insB1 + 0.110, 0.38) * (1 - snapInOut(t, insB1 + 1.840, 0.32));
+    const halfRaise = snap(t, insB1 + 1.450, 0.20) * (1 - snap(t, insB1 + 1.720, 0.24));
 
     setCharFace(hh, t >= cut2BT ? 'hero_stoic' : 'hero_tired');
     hh.root.position.set(3.4, -0.55, 0.85); hh.root.rotation.y = -0.36;
@@ -734,12 +735,12 @@ function applyTimeline(t) {
       hh.armR.rotation.x = -1.00 + strokePos * 0.55;
       hh.armR.rotation.z = 0.26;
     } else {
-      // 02B timed strokes: 18.266 hard press -> 18.750 light return -> 19.230 press again -> 20.200 stops against stain!
-      const s1 = snapInOut(t, 18.266, 0.44);
-      const s2 = snapInOut(t, 18.750, 0.45);
-      const s3 = snapInOut(t, 19.230, 0.82);
+      // 02B timed strokes relative to cut2BT!
+      const s1 = snapInOut(t, cut2BT + 0.600, 0.44);
+      const s2 = snapInOut(t, cut2BT + 1.084, 0.45);
+      const s3 = snapInOut(t, cut2BT + 1.564, 0.82);
       strokePos = lerp(-0.35, 0.32, s1) - 0.55 * s2 + 0.48 * s3;
-      const bladeRock = Math.sin(clamp01((t - 18.36) / 0.22) * Math.PI) * 0.06;
+      const bladeRock = Math.sin(clamp01((t - (cut2BT + 0.694)) / 0.22) * Math.PI) * 0.06;
       hh.torso.rotation.x = 0.22 + s3 * 0.08;
       hh.armR.rotation.x = -1.02 + strokePos * 0.65;
       hh.armR.rotation.z = 0.28 - strokePos * 0.22;
@@ -754,12 +755,24 @@ function applyTimeline(t) {
     }
 
     if (t >= insB0 && t < insB1) {
-      // INSERT B: The missing share (13.000-14.200s, f390-425) — 42 deg tabletop shot along bowls toward distant blue Gary!
+      // INSERT B: The missing share (f390-425) — 42 deg tabletop shot framing chipped bowl, dented pot, soot ring & distant blue Gary!
       activeShotLabel = 'InsertB';
       setCamFOV(42);
-      camera.position.set(-2.95, 1.52, 2.32);
-      activeFocalTarget.set(0.25, 1.18, 0.92);
-      activeSightIgnore = ['Meal_', 'HunterBully'];
+      const ibU = segU(t, insB0, insB1);
+      // Re-time bowl slide & pouch drop directly relative to insB0 so it's 100% immune to CI TTS drift!
+      const bSlide = snapInOut(t, insB0 + 0.20, 0.55);
+      const pDrop  = snap(t, insB0 + 0.78, 0.22);
+      if (mPot) mPot.position.set(-2.25, 0.88, 0.85);
+      if (mBowl) mBowl.position.set(lerp(-1.35, -2.05, bSlide), 0.88, lerp(1.05, 0.62, bSlide));
+      if (mPouch) { mPouch.visible = t >= insB0 + 0.75; mPouch.position.set(-1.35, lerp(1.48, 0.88, pDrop), 1.05); }
+      if (REFS.sc2SootRing) REFS.sc2SootRing.visible = bSlide > 0.20;
+      b1.root.position.set(-1.90, 0, -1.35); b1.root.rotation.y = 0.08;
+      b1.armR.rotation.x = lerp(-0.45, -1.20, snapInOut(t, insB0 + 0.15, 0.30));
+      b1.armR.rotation.z = lerp(0.0, 0.24, bSlide);
+      warmPoint.intensity = 17.5; warmPoint.position.set(-2.5, 2.2, 1.6);
+      camera.position.set(-2.35, 1.56, 3.35);
+      activeFocalTarget.set(-0.35, 1.15, 0.92);
+      activeSightIgnore = ['Meal_', 'HunterBully', 'CaveMealProps'];
     } else if (t < cut2BT) {
       // SHOT 02A: Two temperatures (11.599-17.666s)
       activeShotLabel = '02A';
@@ -767,9 +780,9 @@ function applyTimeline(t) {
       camera.position.set(lerp(-0.80, 0.40, p), 4.10, 14.80);
       activeFocalTarget.set(lerp(-0.40, 0.60, p), 2.40, 0.0);
     } else {
-      // SHOT 02B: Blade across the lap (17.666-20.770s)
+      // SHOT 02B: Blade across the lap
       activeShotLabel = '02B';
-      const p = snapInOut(t, 18.266, 1.85);
+      const p = snapInOut(t, cut2BT + 0.600, 1.85);
       camera.position.set(lerp(3.15, 2.78, p), 3.05, lerp(7.80, 6.45, p));
       activeFocalTarget.set(3.05, 2.18, 1.25);
     }
@@ -795,29 +808,28 @@ function applyTimeline(t) {
 
     const pinU   = snapInOut(t, pinT, 0.42);
     const flingU = snap(t, flingT, 0.22);
-    const leanBoss = snapInOut(t, 26.350, 0.40);
+    const leanBoss = snapInOut(t, sLine.start + 1.002, 0.40);
 
-    // Employer dominates desk; barely moves after throw except intimidating lean at 26.35s!
+    // Employer dominates desk; barely moves after throw except intimidating lean!
     boss.root.visible = true; setCharFace(boss, 'boss_sneer'); boss.root.position.set(0, 0, -2.55);
     boss.armR.rotation.x = t < flingT ? lerp(-0.35, -1.55, pinU) : lerp(-1.55, -0.58, flingU);
     boss.torso.rotation.y = t < flingT ? -0.22 * pinU : lerp(-0.22, 0.16, flingU);
     boss.torso.rotation.x = leanBoss * 0.18;
 
-    // Witness 1 (left) raises phone at 23.6s, pivots heel & leaves at 29.150s!
-    // Witness 2 (right) reacts slightly later (never in unison!)
-    const exitU = snapInOut(t, 29.150, 0.40);
+    // Witness 1 (left) raises phone, pivots heel & leaves; Witness 2 reacts slightly later (never in unison!)
+    const exitU = snapInOut(t, s2.start + 0.702, 0.40);
     b1.root.visible = true; setCharFace(b1, 'bully_mock');
     b1.root.position.set(-3.15 - exitU * 1.45, 0, -0.35 - exitU * 0.85);
     b1.root.rotation.y = lerp(0.68, -2.15, exitU);
-    b1.armR.rotation.x = lerp(-0.2, -1.35, snap(t, 23.50, 0.35)) * (1 - exitU);
+    b1.armR.rotation.x = lerp(-0.2, -1.35, snap(t, s1.start + 1.880, 0.35)) * (1 - exitU);
     b2.root.visible = true; setCharFace(b2, 'bully_mock');
     b2.root.position.set(3.25, 0, -0.45); b2.root.rotation.y = -0.68;
-    b2.armL.rotation.x = lerp(-0.2, -1.35, snap(t, 24.05, 0.35));
+    b2.armL.rotation.x = lerp(-0.2, -1.35, snap(t, s1.start + 2.430, 0.35));
 
     // Angled differently so each phone's flash reflects on its own tile!
-    PROPS.phone_cam.visible = t >= 23.50 && exitU < 0.5;
+    PROPS.phone_cam.visible = t >= s1.start + 1.880 && exitU < 0.5;
     PROPS.phone_cam.position.set(-2.38, 3.12, 0.25); PROPS.phone_cam.rotation.set(0.32, 0.78, 0.08);
-    PROPS.phone_cam2.visible = t >= 24.05;
+    PROPS.phone_cam2.visible = t >= s1.start + 2.430;
     PROPS.phone_cam2.position.set(2.48, 3.16, 0.18); PROPS.phone_cam2.rotation.set(0.40, -0.62, -0.10);
 
     // Localized single-tile phone flashes (NO whole-screen whiteout!)
@@ -830,14 +842,16 @@ function applyTimeline(t) {
     accentPoint.position.set(fl1 >= fl2 ? -1.8 : 1.8, 3.0, 1.0);
     bloomPass.strength = 0.28 + Math.max(fl1, fl2) * 0.24;
 
-    // Gary's timed reactions: knees buckle 25.198s -> settle 25.578s -> flinch 25.698s -> start up/abort 26.300s -> turn away 27.998s -> search left 28.750s -> chin folds 29.450s!
-    const buckleU = snapInOut(t, 25.198, 0.380);
-    const headLag = snapInOut(t, 25.265, 0.380);
+    // Gary's timed reactions strictly relative to sLine & s2!
+    const buckleU = snapInOut(t, sLine.start - 0.150, 0.380);
+    const headLag = snapInOut(t, sLine.start - 0.083, 0.380);
     const flinch1 = t >= fl1T && t < fl1T + 0.42 ? Math.sin(clamp01((t - fl1T) / 0.42) * Math.PI) : 0;
-    const abortUp = Math.sin(clamp01((t - 26.300) / 0.65) * Math.PI) * (t >= 26.300 && t < 26.95 ? 1 : 0);
-    const flinch2 = snap(t, fl2T, 0.22) * (1 - snap(t, 28.448, 0.25));
-    const searchL = snapInOut(t, 28.750, 0.28) * (1 - snapInOut(t, 29.250, 0.22));
-    const finalDrop = snapInOut(t, 29.350, 0.24);
+    const abortT  = sLine.start + 0.952;
+    const abortUp = Math.sin(clamp01((t - abortT) / 0.65) * Math.PI) * (t >= abortT && t < abortT + 0.65 ? 1 : 0);
+    const flinch2 = snap(t, fl2T, 0.22) * (1 - snap(t, s2.start, 0.25));
+    const searchL = snapInOut(t, s2.start + 0.302, 0.28) * (1 - snapInOut(t, s2.start + 0.802, 0.22));
+    const finalDrop = snapInOut(t, s2.start + 0.902, 0.24);
+    const coinStopT = s2.start + 1.002;
 
     hh.root.visible = true;
     const blink1 = t >= fl1T + 0.067 && t < fl1T + 0.22;
@@ -846,11 +860,11 @@ function applyTimeline(t) {
     hh.legL.rotation.x = lerp(0, -1.48, buckleU); hh.legR.rotation.x = lerp(0, -1.36, buckleU);
     hh.torso.rotation.x = lerp(0.04, 0.42, buckleU);
     hh.head.rotation.x = lerp(0.0, 0.30, headLag) - abortUp * 0.22 + finalDrop * 0.22;
-    hh.head.rotation.y = (t >= 24.090 && t < 25.15 ? -0.35 * snapInOut(t, 24.090, 0.28) : 0) - flinch2 * 0.36 - searchL * 0.32;
+    hh.head.rotation.y = (t >= s1.start + 2.470 && t < sLine.start - 0.200 ? -0.35 * snapInOut(t, s1.start + 2.470, 0.28) : 0) - flinch2 * 0.36 - searchL * 0.32;
     hh.armL.rotation.z = -flinch1 * 0.35;
     hh.armR.rotation.x = lerp(-0.18, -1.18, buckleU);
 
-    // Ballistic envelope & coins (bounce at exact 22.410s, last hero coin wobbles upright until 29.450s!)
+    // Ballistic envelope & coins (last hero coin wobbles upright until Gary's chin drops!)
     const envU = segU(t, flingT, bounceT);
     REFS.sc3Envelope.position.set(lerp(0.15, 0.55, envU), lerp(1.62, 0.04, easeIn(envU)), lerp(-1.20, 0.72, envU));
     REFS.sc3Envelope.rotation.set(0, 0.35 + envU * 2.1, Math.sin(envU * Math.PI) * 0.35);
@@ -858,9 +872,8 @@ function applyTimeline(t) {
       const cp = clamp01((t - (flingT + c.userData.delay * 0.45)) / 0.72);
       const bY = cp < 0.34 ? lerp(1.60, 0.05, easeIn(cp / 0.34)) : (0.05 + Math.max(0, Math.sin(((cp - 0.34) / 0.66) * Math.PI)) * 0.48);
       c.position.set(lerp(0, c.userData.sx, cp), cp >= 1 ? 0.04 : bY, lerp(-1.10, c.userData.sz, cp));
-      if (c.userData.isHeroWobble && t >= bounceT && t < 29.450) {
-        // Nearest coin wobbles upright on edge until Gary's chin drops at 29.450s!
-        const wDecay = clamp01((29.450 - t) / 6.5);
+      if (c.userData.isHeroWobble && t >= bounceT && t < coinStopT) {
+        const wDecay = clamp01((coinStopT - t) / 6.5);
         c.position.y = 0.14 * wDecay + 0.04 * (1 - wDecay);
         c.rotation.set(Math.PI * 0.5 * wDecay, t * 7.5 * wDecay, Math.sin(t * 14) * 0.35 * wDecay);
       } else {
@@ -909,7 +922,7 @@ function applyTimeline(t) {
       scene.background.setHex(0x0d1726); scene.fog.color.setHex(0x0e192a); scene.fog.density = 0.022;
       hemiLight.color.setHex(0x76a2d6); hemiLight.groundColor.setHex(0x182030); hemiLight.intensity = 0.88;
       keyLight.color.setHex(0x9ac6fa); keyLight.intensity = 1.85; keyLight.position.set(3, 14, 7);
-      const gasketPulse = 0.45 + 0.55 * pulse(t, 34.233, 0.22);
+      const gasketPulse = 0.45 + 0.55 * pulse(t, insC0 + 0.333, 0.22);
       setCapsuleGlow(capProp, 0.45 + gasketPulse * 0.65);
       coldPoint.color.setHex(0x3ed0ff); coldPoint.intensity = 5.5 + gasketPulse * 3.5; coldPoint.position.set(1.2, 2.2, -1.6);
       gradePass.uniforms.uWarmth.value = -0.45;
@@ -919,11 +932,12 @@ function applyTimeline(t) {
       capProp.scale.setScalar(0.88);
       capProp.position.set(1.1, 0, -2.2); capProp.rotation.y = 0.42;
 
-      // Gary enters counting pavement joints -> checks empty pocket 31.580s -> stops hard 32.860s -> reaches 34.331s!
-      const walkU = segU(t, 29.623, 32.860);
-      const pocketU = Math.sin(clamp01((t - 31.580) / 1.15) * Math.PI) * (t >= 31.580 && t < 32.73 ? 1 : 0);
-      const lookSeam = snapInOut(t, 33.500, 0.45);
-      const reachU = snapInOut(t, 34.300, 0.35);
+      // Gary enters counting pavement joints -> checks empty pocket -> stops hard -> reaches! (strictly relative to sc.start / insC0!)
+      const walkU = segU(t, sc.start, sc.start + 3.237);
+      const pocketT = sc.start + 1.957;
+      const pocketU = Math.sin(clamp01((t - pocketT) / 1.15) * Math.PI) * (t >= pocketT && t < pocketT + 1.15 ? 1 : 0);
+      const lookSeam = snapInOut(t, insC0 - 0.400, 0.45);
+      const reachU = snapInOut(t, insC0 + 0.400, 0.35);
 
       setCharFace(hh, walkU > 0.85 ? 'hero_tired' : 'hero_stoic');
       hh.root.position.set(-1.95, 0, lerp(5.20, 0.85, easeOut(walkU)));
@@ -938,24 +952,31 @@ function applyTimeline(t) {
       if (pocketU > 0.02) { hh.armR.rotation.x = -0.42 * pocketU; hh.armR.rotation.z = -0.18 * pocketU; }
 
       if (t >= insC0 && t < insC1) {
-        // INSERT C: The secondhand machine (33.900-34.700s, f1017-1040) — 32 deg FOV tilted 25 deg down along free +X rail!
+        // INSERT C: The secondhand machine (f1017-1040) — 32 deg FOV aimed directly at world pos of Capsule_BrassBolt & EmptyRecess!
         activeShotLabel = 'InsertC';
         setCamFOV(32);
-        // Raindrop bead runs across chipped paint split at 34.033s!
-        const dropU = segU(t, 34.033, 34.32);
+        capProp.updateMatrixWorld(true);
+        const boltNode = capProp.getObjectByName('Capsule_BrassBolt');
+        const boltPos = new THREE.Vector3(2.75, 2.05, -2.90);
+        if (boltNode) boltNode.getWorldPosition(boltPos);
+        // Raindrop bead runs across chipped paint split beside the bolt!
+        const dropU = segU(t, insC0 + 0.133, insC0 + 0.45);
         REFS.insertCDrop.visible = true;
-        REFS.insertCDrop.position.set(2.96, lerp(1.88, 1.62, dropU), lerp(-1.35, -1.18, dropU));
-        // Gary's sleeve shades the pulsing gasket at 34.367s without touching release tab!
-        const shadeU = snapInOut(t, 34.367, 0.24);
-        hh.root.position.set(1.65, 0, 1.35); hh.root.rotation.y = Math.PI - 0.18;
-        hh.armR.rotation.x = lerp(-0.85, -1.22, shadeU);
-        camera.position.set(3.88, 3.05, 0.35);
-        activeFocalTarget.set(2.86, 1.72, -1.25);
-        activeSightIgnore = ['GameCapsule', 'HeroHunter', 'Wall_', 'Base', 'Lid'];
+        REFS.insertCDrop.position.set(boltPos.x + 0.06, boltPos.y + lerp(0.06, -0.22, dropU), boltPos.z + 0.24);
+        // Gary's frayed sleeve shades the pulsing gasket without touching release tab!
+        const shadeU = snapInOut(t, insC0 + 0.467, 0.25);
+        hh.root.position.set(boltPos.x - 1.45, 0, boltPos.z + 1.85); hh.root.rotation.y = Math.PI - 0.55;
+        hh.armR.rotation.x = lerp(-0.75, -1.18, shadeU);
+        const gPulse = 0.55 + 0.95 * pulse(t, insC0 + 0.333, 0.18);
+        setCapsuleGlow(capProp, gPulse);
+        accentPoint.color.setHex(0x88dcff); accentPoint.intensity = 4.2 + gPulse * 3.0; accentPoint.position.set(boltPos.x + 0.6, boltPos.y + 0.8, boltPos.z + 0.8);
+        camera.position.set(boltPos.x + 1.25, boltPos.y + 1.05, boltPos.z + 1.55);
+        activeFocalTarget.copy(boltPos).add(new THREE.Vector3(-0.05, -0.05, 0.05));
+        activeSightIgnore = ['GameCapsule', 'HeroHunter', 'Wall_', 'Base', 'Lid', 'Capsule_'];
       } else {
-        // SHOT 04A: Alley wide (29.623-34.881s)
+        // SHOT 04A: Alley wide
         activeShotLabel = '04A';
-        const panU = snapInOut(t, 33.720, 0.27);
+        const panU = snapInOut(t, insC0 - 0.180, 0.27);
         camera.position.set(lerp(3.10, 2.05, walkU), 3.75, lerp(8.10, 6.15, walkU));
         activeFocalTarget.set(lerp(-0.95, 0.45, panU), 1.85, lerp(0.25, -1.45, panU));
       }
@@ -974,17 +995,20 @@ function applyTimeline(t) {
       capProp.position.set(-0.2, 0, -0.2); capProp.rotation.y = Math.PI * 0.5;
 
       if (t < cut4CT) {
-        // SHOT 04B: Apartment — wipe dust (35.180s) -> lift lid to 1.28 rad (35.531-35.881s) -> contact spark & wrist recoil (36.081s)!
+        // SHOT 04B: Apartment — wipe dust -> lift lid to 1.28 rad -> contact spark & wrist recoil (relative to sSleep.start!)
         activeShotLabel = '04B';
-        const wipeU = Math.sin(clamp01((t - 35.180) / 0.34) * Math.PI) * (t >= 35.180 && t < 35.531 ? 1 : 0);
-        const openU = snap(t, 35.531, 0.350);
-        const sparkP = pulse(t, 36.081, 0.08);
-        const recoilU = snap(t, 36.081, 0.14);
+        const wipeT  = sSleep.start + 0.300;
+        const openT  = sSleep.start + 0.650;
+        const sparkT = sSleep.start + 1.200;
+        const wipeU = Math.sin(clamp01((t - wipeT) / 0.34) * Math.PI) * (t >= wipeT && t < openT ? 1 : 0);
+        const openU = snap(t, openT, 0.350);
+        const sparkP = pulse(t, sparkT, 0.08);
+        const recoilU = snap(t, sparkT, 0.14);
         if (lid) { lid.visible = true; lid.rotation.z = lerp(0.0, 1.28, openU); }
         setCharFace(hh, sparkP > 0.35 ? 'hero_shock' : 'hero_tired');
         hh.root.position.set(0.0, 0, -3.10); hh.root.rotation.y = 0.08;
         hh.torso.rotation.x = 0.22 - openU * 0.12;
-        hh.armR.rotation.x = t < 35.531 ? (-1.05 + wipeU * 0.25) : lerp(-1.05, -1.72, openU) + recoilU * 0.55;
+        hh.armR.rotation.x = t < openT ? (-1.05 + wipeU * 0.25) : lerp(-1.05, -1.72, openU) + recoilU * 0.55;
         hh.armR.rotation.z = wipeU * 0.32;
         accentPoint.color.setHex(0x9cecff); accentPoint.intensity = sparkP * 11.0; accentPoint.position.set(0.4, 2.1, -1.8);
         camera.position.set(4.10, 4.30, 7.60); activeFocalTarget.set(-0.1, 2.15, -0.8);
@@ -997,20 +1021,20 @@ function applyTimeline(t) {
         capProp.add(hh.root);
         if (hh.contactShadow) hh.contactShadow.visible = false;
         hh.root.scale.setScalar(0.80);
-        const lieU    = snapInOut(t, 36.299, 0.550); // hips -> feet clear rim -> shoulders touch pad at 36.849s!
-        const exhaleU = snapInOut(t, 37.380, 0.450);
-        const slackU  = snapInOut(t, 38.200, 0.220);
-        setCharFace(hh, t >= 37.830 ? 'hero_closed' : 'hero_tired');
-        // Local cradle coords: +Z is foot end, top of pad is Y=0.800, sleeper center rests at local (0, 1.432, 2.270) rot.x=-PI/2!
-        hh.root.position.set(0.0, lerp(1.75, 1.38, lieU) - exhaleU * 0.04, lerp(1.40, 2.24, lieU));
+        const lieU    = snapInOut(t, cut4CT, 0.550);
+        const exhaleU = snapInOut(t, cut4CT + 1.08, 0.450);
+        const slackU  = snapInOut(t, cut4CT + 1.90, 0.220);
+        setCharFace(hh, t >= cut4CT + 1.53 ? 'hero_closed' : 'hero_tired');
+        // Rest cleanly ON top of navy pad (Y=0.800 -> hero local Y=1.70 -> heroMinY=+0.804 >= 0.800 & heroMaxY=2.59 <= 2.66!)
+        hh.root.position.set(0.0, lerp(2.05, 1.70, lieU) - exhaleU * 0.03, lerp(1.40, 2.24, lieU));
         hh.root.rotation.set(lerp(-0.45, -Math.PI * 0.5, lieU), 0.0, 0.0);
         hh.legL.rotation.x = lerp(-1.10, 0.0, lieU); hh.legR.rotation.x = lerp(-1.10, 0.0, lieU);
         hh.armL.rotation.z = -0.08 - slackU * 0.06;
         hh.armR.rotation.z = 0.08 + slackU * 0.08;
         hh.armR.rotation.y = slackU * 0.25;
-        const drift = snapInOut(t, 36.299, sc.end - 36.299);
-        camera.position.set(lerp(-0.90, -0.35, drift), lerp(5.40, 4.95, drift), lerp(5.80, 4.85, drift));
-        activeFocalTarget.set(-0.55, 1.55, -0.20);
+        const drift = snapInOut(t, cut4CT, sc.end - cut4CT);
+        camera.position.set(lerp(-0.90, -0.35, drift), lerp(5.70, 5.25, drift), lerp(5.90, 4.95, drift));
+        activeFocalTarget.set(-0.55, 1.85, -0.20);
         activeSightIgnore = ['GameCapsule', 'Wall_', 'Lid', 'Base', 'HeroHunter'];
       }
     }
@@ -1057,19 +1081,19 @@ function applyTimeline(t) {
       if (hh.contactShadow) hh.contactShadow.visible = false;
       setCharFace(hh, t < eyesOpenT ? 'hero_closed' : 'hero_shock');
       hh.root.scale.setScalar(0.80);
-      const flinchSeal = t >= sealT ? Math.sin(clamp01((t - sealT) / 0.16) * Math.PI) * 0.08 : 0;
-      hh.root.position.set(0.0, 1.38 + flinchSeal, 2.24);
+      const flinchSeal = t >= sealT ? Math.sin(clamp01((t - sealT) / 0.16) * Math.PI) * 0.06 : 0;
+      hh.root.position.set(0.0, 1.70 + flinchSeal, 2.24);
       hh.root.rotation.set(-Math.PI * 0.5, 0.0, 0.0);
       hh.armL.rotation.z = -0.10; hh.armR.rotation.z = 0.10;
-      if (t >= 40.599) hh.head.rotation.y = snapInOut(t, 40.599, 0.45) * 0.14;
+      if (t >= sSlam.end) hh.head.rotation.y = snapInOut(t, sSlam.end, 0.45) * 0.14;
 
       // Single crisp vertical kick right on seal impact (39.936s), settling cleanly by 40.100s!
       const vKick = t >= sealT ? Math.sin(clamp01((t - sealT) / 0.16) * Math.PI) * Math.exp(-(t - sealT) * 14) * 0.24 : 0;
-      camera.position.set(2.35, 6.20 - vKick, 0.55);
-      activeFocalTarget.set(0.0, 1.48, -0.85);
+      camera.position.set(2.40, 6.45 - vKick, 0.55);
+      activeFocalTarget.set(0.0, 1.80, -0.85);
       camera.lookAt(activeFocalTarget);
     } else {
-      // SHOT 05B: Overhead plunge locked to fixed center (41.349-45.711s) -> ink ridges swallow shell -> pure black silence!
+      // SHOT 05B: Overhead plunge locked to fixed center -> ink ridges swallow shell -> pure black silence!
       activeShotLabel = '05B';
       SETS[5].visible = true;
       scene.background.setHex(0x040914); scene.fog.color.setHex(0x040914); scene.fog.density = 0.010;
@@ -1078,30 +1102,29 @@ function applyTimeline(t) {
       coldPoint.color.setHex(0x42d2ff); coldPoint.intensity = 6.0; coldPoint.position.set(0, 4.5, -0.8);
       updateParticles(REFS.sc5Shards, t, 'sparks');
 
-      const pPull = clamp01((t - 41.561) / Math.max(0.2, 44.921 - 41.561));
+      const pPull = clamp01((t - (sPull.start + 0.21)) / Math.max(0.2, (dStart - 0.04) - (sPull.start + 0.21)));
       REFS.sc5InkMat.uniforms.uProgress.value = pPull;
 
-      capProp.visible = t < 43.149; // shell vanishes cleanly behind ink ridges at 43.149s!
+      capProp.visible = t < sPull.start + 1.80;
       capProp.position.set(0, 0, 0); capProp.rotation.set(0, 0, 0);
-      if (lid) { lid.visible = t < 41.699; lid.rotation.z = 0.0; }
+      if (lid) { lid.visible = t < sPull.start + 0.35; lid.rotation.z = 0.0; }
 
       capProp.add(hh.root);
-      hh.root.visible = t < 44.611;
+      hh.root.visible = t < dStart - 0.35;
       if (hh.contactShadow) hh.contactShadow.visible = false;
       setCharFace(hh, 'hero_shock');
       hh.root.scale.setScalar(0.80);
-      hh.root.position.set(0.0, 1.38, 2.24);
+      hh.root.position.set(0.0, 1.70, 2.24);
       hh.root.rotation.set(-Math.PI * 0.5, 0.0, 0.0);
-      // Both forearms spread against interior at +100ms!
-      const spreadU = snap(t, 41.349, 0.25);
+      const spreadU = snap(t, sPull.start, 0.25);
       hh.armL.rotation.z = -0.10 - spreadU * 0.22; hh.armR.rotation.z = 0.10 + spreadU * 0.22;
 
       const roll = easeIn(pPull) * Math.PI * 1.45;
-      const camY = lerp(10.2, 6.0, easeOut(pPull));
+      const camY = lerp(10.5, 6.2, easeOut(pPull));
       camera.position.set(0.0, camY, -0.80);
-      activeFocalTarget.set(0.0, 1.38, -0.80);
+      activeFocalTarget.set(0.0, 1.70, -0.80);
       camera.rotation.set(-Math.PI * 0.5, 0, roll);
-      if (t >= 44.72) gradePass.uniforms.uBlackFade.value = smooth((t - 44.72) / 0.20);
+      if (t >= dStart - 0.24) gradePass.uniforms.uBlackFade.value = smooth((t - (dStart - 0.24)) / 0.20);
       if (inSilence) gradePass.uniforms.uBlackFade.value = 1.0;
     }
     activeSightIgnore = ['GameCapsule', 'Lid', 'Wall_', 'Base', 'HeroHunter'];
@@ -1131,10 +1154,10 @@ function applyTimeline(t) {
     if (t < cut6BT) {
       // SHOT 06A: First breath (45.711-48.088s) — closed eyes -> snap open 45.961s -> torso rises 46.011s -> sits upright 46.431s!
       activeShotLabel = '06A';
-      const eyesOpen = t >= sWake.start + 0.250; // 45.961s
+      const eyesOpen = t >= sWake.start + 0.250;
       const riseU = snap(t, sWake.start + 0.300, 0.420);
-      const settleU = snapInOut(t, 46.431, 0.30);
-      const lookRoom = snapInOut(t, 47.150, 0.55);
+      const settleU = snapInOut(t, sWake.start + 0.720, 0.30);
+      const lookRoom = snapInOut(t, sWake.start + 1.440, 0.55);
 
       setCharFace(hm, eyesOpen ? 'hero_shock' : 'hero_closed');
       hm.root.position.set(-0.4, 0.05, -0.8);
@@ -1147,12 +1170,12 @@ function applyTimeline(t) {
       camera.position.set(lerp(0.20, 1.60, riseU), lerp(3.60, 4.30, riseU), lerp(5.40, 8.80, riseU));
       activeFocalTarget.set(-0.40, 3.20, -0.80);
     } else if (t < sMir.start) {
-      // SHOT 06B: Whose hands (48.088-50.812s) — left arm rises 48.450s, right follows 48.700s, silver cuff rotates into sun 49.280s!
+      // SHOT 06B: Whose hands (relative to cut6BT & sMir.start!)
       activeShotLabel = '06B';
-      const armLU = snapInOut(t, 48.450, 0.40);
-      const armRU = snapInOut(t, 48.700, 0.38);
-      const rotCuff = snapInOut(t, 49.280, 0.45);
-      const lookMir = snapInOut(t, 50.032, 0.45);
+      const armLU = snapInOut(t, cut6BT + 0.362, 0.40);
+      const armRU = snapInOut(t, cut6BT + 0.612, 0.38);
+      const rotCuff = snapInOut(t, cut6BT + 1.192, 0.45);
+      const lookMir = snapInOut(t, sMir.start - 0.780, 0.45);
 
       setCharFace(hm, 'hero_shock');
       hm.root.position.set(-0.4, 0.05, -0.8);
@@ -1166,23 +1189,25 @@ function applyTimeline(t) {
       camera.position.set(1.80, 3.80, 6.20);
       activeFocalTarget.set(-0.30, 3.30, -0.50);
     } else {
-      // SHOT 06C: A chance (50.812-53.505s) — LIVE REAL PLANAR REFLECTION IN BRONZE MIRROR!
+      // SHOT 06C: A chance — LIVE REAL PLANAR REFLECTION IN VERTICAL BRONZE MIRROR!
       activeShotLabel = '06C';
       needMirrorPass = true;
-      const touchU = snapInOut(t, 51.012, 0.36) * (1 - snapInOut(t, 52.130, 0.38));
-      const leanU  = snapInOut(t, 51.550, 0.45);
-      const easeSh = snapInOut(t, 52.130, 0.42);
-      setCharFace(hm, t >= 52.740 ? 'hero_soften' : (t >= 52.130 ? 'hero_tired' : 'hero_shock'));
+      const touchU = snapInOut(t, sMir.start + 0.20, 0.36) * (1 - snapInOut(t, sMir.start + 1.32, 0.38));
+      const leanU  = snapInOut(t, sMir.start + 0.74, 0.45);
+      const easeSh = snapInOut(t, sMir.start + 1.32, 0.42);
+      setCharFace(hm, t >= sMir.start + 1.93 ? 'hero_soften' : (t >= sMir.start + 1.32 ? 'hero_tired' : 'hero_shock'));
 
-      hm.root.position.set(0.25 + leanU * 0.16, 0, 0.65);
-      hm.root.rotation.y = 1.25; // facing squarely into BronzeMirror!
+      PROPS.bronze_mirror.position.set(2.30, 0, 1.15);
+      PROPS.bronze_mirror.rotation.y = -0.96; // mirror +Z normal faces cleanly toward Gary & camera!
+      hm.root.position.set(-0.25 + leanU * 0.16, 0, 2.25);
+      hm.root.rotation.y = 2.02; // Gary faces straight into the bronze mirror disc!
       hm.torso.rotation.x = leanU * 0.09 - easeSh * 0.04;
-      hm.armR.rotation.x = lerp(-0.18, -1.35, touchU); // touches robe collar -> matches in mirror!
+      hm.armR.rotation.x = lerp(-0.18, -1.35, touchU);
       hm.armR.rotation.z = -0.32 * touchU;
       hm.head.rotation.z = leanU * 0.08;
 
-      camera.position.set(-2.30, 3.85, 6.90);
-      activeFocalTarget.set(1.40, 3.15, 0.85);
+      camera.position.set(-2.45, 4.15, 6.40);
+      activeFocalTarget.set(1.25, 3.25, 1.35);
       activeSightIgnore = ['BronzeMirror', 'MirrorLiveSurface', 'HeroMartial'];
     }
     camera.lookAt(activeFocalTarget);
@@ -1204,9 +1229,9 @@ function applyTimeline(t) {
     const shoveHitT = sServ.end - 0.150;                              // 57.290s
     const cut7CT    = sShame.start + 0.550;                           // 58.570s
 
-    // Two background witnesses turning in staggered sequence (54.820s & +100ms = 54.920s!)
-    const turnW1 = snapInOut(t, 54.820, 0.22);
-    const turnW2 = snapInOut(t, 54.920, 0.22);
+    // Two background witnesses turning in staggered sequence (+100ms offset, relative to sc.start!)
+    const turnW1 = snapInOut(t, sc.start + 1.315, 0.22);
+    const turnW2 = snapInOut(t, sc.start + 1.415, 0.22);
     g2.root.visible = true; setCharFace(g2, 'guard_scowl'); g2.root.position.set(-3.2, 0, -3.8); g2.root.rotation.y = 0.22;
     g2.head.rotation.y = turnW1 * 0.45;
     g3.root.visible = true; setCharFace(g3, 'boss_sneer'); g3.root.position.set(3.2, 0, -3.8); g3.root.rotation.y = -0.22;
@@ -1215,23 +1240,22 @@ function applyTimeline(t) {
     hm.root.visible = true; g1.root.visible = true; setCharFace(g1, 'guard_scowl');
 
     if (t < shoveCutT) {
-      // SHOT 07A: Elevated 22 deg wide courtyard (53.505-55.945s)
+      // SHOT 07A: Elevated 22 deg wide courtyard
       activeShotLabel = '07A';
       const p = segU(t, sc.start, shoveCutT);
       setCharFace(hm, 'hero_tired');
       hm.root.position.set(lerp(-5.2, -1.2, p), 0, 1.0); hm.root.rotation.y = Math.PI * 0.5;
       applyWalkStride(hm, t, 8.8, 0.46, 0);
-      // Near guard changes line into far lane only after 55.540s
-      const gWalk = segU(t, 55.10, shoveCutT);
+      const gWalk = segU(t, shoveCutT - 0.845, shoveCutT);
       g1.root.position.set(lerp(5.8, 2.3, p), 0, lerp(-1.8, -1.2, gWalk)); g1.root.rotation.y = -Math.PI * 0.5;
       applyWalkStride(g1, t, 9.0, 0.46, 0);
       camera.position.set(-1.80, 8.60, 13.50); activeFocalTarget.set(0.0, 2.80, -1.00);
     } else if (t < cut7CT) {
-      // SHOT 07B: Shoulder check (55.945-58.570s) — exact solid contact at 57.290s -> +40ms chest shifts -> +400ms outside sole catches stumble!
+      // SHOT 07B: Shoulder check (relative to shoveCutT & shoveHitT!)
       activeShotLabel = '07B';
       const appr = segU(t, shoveCutT, shoveHitT);
-      const coilU = snapInOut(t, 56.730, 0.42);
-      const shoveU = snap(t, shoveHitT, 0.220); // full extension by 57.510s
+      const coilU = snapInOut(t, shoveHitT - 0.560, 0.42);
+      const shoveU = snap(t, shoveHitT, 0.220);
       const chestU = snap(t, shoveHitT + 0.040, 0.28);
       const catchFoot = snap(t, shoveHitT + 0.380, 0.22);
 
@@ -1242,7 +1266,7 @@ function applyTimeline(t) {
       setCharFace(hm, (t >= shoveHitT && t < shoveHitT + 0.45) ? 'hero_flinch' : 'hero_stoic');
       hm.root.position.set(lerp(-1.2, -0.98, appr) - chestU * 0.72, 0, 0.72 + chestU * 1.38);
       hm.root.rotation.y = lerp(Math.PI * 0.5, 0.28, chestU);
-      const sway = Math.sin(clamp01((t - shoveHitT - 0.04) / 0.45) * Math.PI) * (t >= shoveHitT + 0.04 && t < 57.95 ? 1 : 0);
+      const sway = Math.sin(clamp01((t - shoveHitT - 0.04) / 0.45) * Math.PI) * (t >= shoveHitT + 0.04 && t < shoveHitT + 0.66 ? 1 : 0);
       hm.torso.rotation.z = sway * 0.34;
       hm.armL.rotation.z = -sway * 0.88; hm.armR.rotation.z = sway * 0.82;
       hm.legL.rotation.x = -catchFoot * 0.32;
@@ -1253,14 +1277,14 @@ function applyTimeline(t) {
       camera.position.set(0.40 - camShift, 3.60, 9.60);
       activeFocalTarget.set(-0.40 - camShift * 0.5, 3.00, 0.30);
     } else {
-      // SHOT 07C: The insult lands (58.570-61.726s) — flinch 58.870s -> start to answer 59.650s -> shut jaw 60.490s -> look down 61.130s!
+      // SHOT 07C: The insult lands (relative to cut7CT!)
       activeShotLabel = '07C';
       const p = snapInOut(t, cut7CT, sc.end - cut7CT);
-      const flinchRec = Math.sin(clamp01((t - 58.870) / 0.26) * Math.PI) * (t >= 58.870 && t < 59.13 ? 1 : 0);
-      const startAns  = snapInOut(t, 59.650, 0.35) * (1 - snapInOut(t, 60.490, 0.30));
-      const lookDown  = snapInOut(t, 61.130, 0.42);
+      const flinchRec = Math.sin(clamp01((t - (cut7CT + 0.300)) / 0.26) * Math.PI) * (t >= cut7CT + 0.300 && t < cut7CT + 0.560 ? 1 : 0);
+      const startAns  = snapInOut(t, cut7CT + 1.080, 0.35) * (1 - snapInOut(t, cut7CT + 1.920, 0.30));
+      const lookDown  = snapInOut(t, cut7CT + 2.560, 0.42);
 
-      setCharFace(hm, (t >= 59.650 && t < 60.490) ? 'hero_parted' : 'hero_stoic');
+      setCharFace(hm, (t >= cut7CT + 1.080 && t < cut7CT + 1.920) ? 'hero_parted' : 'hero_stoic');
       hm.root.position.set(-1.7, 0, 2.1); hm.root.rotation.y = 0.25;
       hm.head.rotation.y = -flinchRec * 0.12 - startAns * 0.24;
       hm.head.rotation.x = lookDown * 0.32;
@@ -1300,9 +1324,9 @@ function applyTimeline(t) {
     bloomPass.strength = 0.30 + redPulse * 0.18;
 
     hm.root.visible = true;
-    const dropHips = snapIn(t, 68.436, 0.280);     // hips drop -> knees meet stone at 68.716s!
-    const headDrop = snapIn(t, 68.503, 0.300);     // head lags by 2 frames (+67ms)!
-    const hitchSh  = t >= 69.320 ? Math.sin(clamp01((t - 69.320) / 0.34) * Math.PI * 2) * 0.04 : 0;
+    const dropHips = snapIn(t, cut8CT + 0.100, 0.280);
+    const headDrop = snapIn(t, cut8CT + 0.167, 0.300);
+    const hitchSh  = t >= cut8CT + 0.984 ? Math.sin(clamp01((t - (cut8CT + 0.984)) / 0.34) * Math.PI * 2) * 0.04 : 0;
 
     setCharFace(hm, dropHips > 0.35 ? 'hero_stoic' : (t >= tap2T - 0.18 ? 'hero_grit' : 'hero_shock'));
     hm.root.position.set(-0.65, lerp(0, -0.88, dropHips), 0.35);
@@ -1310,15 +1334,16 @@ function applyTimeline(t) {
     hm.torso.rotation.x = lerp(0.02, 0.38, dropHips) + hitchSh;
     hm.head.rotation.x = lerp(-0.04, 0.36, headDrop);
 
-    // Search corners 64.910s -> tap 1 (66.372s) -> tap 2 (67.622s) -> wind back (67.890s) -> tap 3 held on glass across cut (68.322s) -> arm drops (68.572s)!
-    const searchU = (t >= 64.910 && t < 66.20) ? Math.sin((t - 64.910) * 4.5) * 0.16 : 0;
+    // Search corners -> tap 1 -> tap 2 -> wind back -> tap 3 held flush across cut -> arm drops! (strictly relative!)
+    const searchT = sTrap.start + 2.434;
+    const searchU = (t >= searchT && t < tap1T - 0.172) ? Math.sin((t - searchT) * 4.5) * 0.16 : 0;
     hm.head.rotation.y = searchU;
     let armReach = 0.0;
-    if (t >= 62.476 && t < 66.20) armReach = 0.55 * snap(t, 62.476, 0.22);
-    else if (t >= 66.20 && t < 67.172) armReach = 0.55 + 0.45 * pulse(t, tap1T, 0.08);
-    else if (t >= 67.172 && t < 67.890) armReach = 0.62 + 0.38 * pulse(t, tap2T, 0.08);
-    else if (t >= 67.890 && t < 68.200) armReach = lerp(0.62, 0.25, snapInOut(t, 67.890, 0.24));
-    else if (t >= 68.200 && t < breakT) armReach = lerp(0.25, 1.00, snap(t, 68.200, 0.12)); // held flush on glass across f2050->f2051!
+    if (t >= sTrap.start && t < tap1T - 0.172) armReach = 0.55 * snap(t, sTrap.start, 0.22);
+    else if (t >= tap1T - 0.172 && t < sReal.start) armReach = 0.55 + 0.45 * pulse(t, tap1T, 0.08);
+    else if (t >= sReal.start && t < tap2T + 0.268) armReach = 0.62 + 0.38 * pulse(t, tap2T, 0.08);
+    else if (t >= tap2T + 0.268 && t < tap3T - 0.122) armReach = lerp(0.62, 0.25, snapInOut(t, tap2T + 0.268, 0.24));
+    else if (t >= tap3T - 0.122 && t < breakT) armReach = lerp(0.25, 1.00, snap(t, tap3T - 0.122, 0.12));
     else if (panelBroken) armReach = Math.max(0, 1.0 - snap(t, breakT, 0.22));
 
     hm.armR.rotation.x = -armReach * 1.48;
@@ -1347,7 +1372,7 @@ function applyTimeline(t) {
       camera.position.set(1.80, 3.70, 7.60); activeFocalTarget.set(0.20, 3.40, 0.40);
     } else {
       activeShotLabel = '08C';
-      const kneeKick = t >= 68.716 ? Math.sin(clamp01((t - 68.716) / 0.14) * Math.PI) * 0.09 : 0;
+      const kneeKick = t >= cut8CT + 0.380 ? Math.sin(clamp01((t - (cut8CT + 0.380)) / 0.14) * Math.PI) * 0.09 : 0;
       camera.position.set(2.40, 2.80 - kneeKick, 7.80); activeFocalTarget.set(-0.20, 2.10, 0.40);
     }
     camera.lookAt(activeFocalTarget);
@@ -1375,11 +1400,11 @@ function applyTimeline(t) {
 
     hm.root.visible = true;
     mast.root.visible = true; setCharFace(mast, 'master_wise');
-    // Master Tom nearly motionless with folded arms; gives ONE restrained nod at 80.200s!
+    // Master Tom nearly motionless with folded arms; gives ONE restrained nod after split!
     mast.root.position.set(4.1, 0, -2.4); mast.root.rotation.y = -0.78;
     mast.armL.rotation.x = -0.78; mast.armL.rotation.z = -0.42;
     mast.armR.rotation.x = -0.78; mast.armR.rotation.z = 0.42;
-    if (t >= 80.200) mast.head.rotation.x = Math.sin(clamp01((t - 80.200) / 0.42) * Math.PI) * 0.22;
+    if (t >= splitHitT + 1.092) mast.head.rotation.x = Math.sin(clamp01((t - (splitHitT + 1.092)) / 0.42) * Math.PI) * 0.22;
 
     const boulder = PROPS.split_boulder; boulder.visible = true; boulder.position.set(0, 0, -1.9);
     const bL = boulder.getObjectByName('Boulder_Left');
@@ -1404,28 +1429,29 @@ function applyTimeline(t) {
       const garTurn  = snapInOut(t, insD0 + 0.533, 0.220); // 73.533s Gary mirrors 12 deg angle
       const garLand  = snap(t, insD0 + 0.767, 0.133);      // 73.767s heel lands flat!
 
-      mast.root.position.set(-1.05, 0.02 * (1 - tomSettl), 1.20); mast.root.rotation.y = 0.18;
+      mast.root.position.set(-1.15, 0.02 * (1 - tomSettl), 1.32); mast.root.rotation.y = 0.18;
+      mast.legR.rotation.x = -0.14; // steps Tom's scuffed training boot clearly forward past robe hem!
       mast.legR.rotation.y = tomTurn * 0.21;
-      hm.root.position.set(1.05, 0, 1.20); hm.root.rotation.y = -0.15;
-      hm.legL.rotation.x = lerp(0.16, 0.0, garLand); // heel floats over seam then lands flat!
+      hm.root.position.set(1.15, 0, 1.20); hm.root.rotation.y = -0.15;
+      hm.legL.rotation.x = lerp(0.18, 0.0, garLand);
       hm.legL.rotation.y = -garTurn * 0.21;
       windUniforms.uWindStrength.value = (1 - snap(t, insD0 + 0.900, 0.10)) * 0.45;
-      camera.position.set(0.0, 1.18, 4.45);
-      activeFocalTarget.set(0.0, 0.65, 1.20);
+      camera.position.set(0.0, 1.56, 5.65);
+      activeFocalTarget.set(0.0, 0.56, 1.22);
       activeSightIgnore = ['RedMaster', 'HeroMartial'];
     } else if (t < sTrain.start) {
-      // SHOT 09A: Look up (69.920-75.320s) — bowed -> stops trembling 70.920s -> chin lifts 71.270-71.550s -> fist tightens 72.250s!
+      // SHOT 09A: Look up (relative to sc.start, kw('snapped') & insD1!)
       activeShotLabel = '09A';
       scene.background.setHex(0x623a2c); scene.fog.color.setHex(0x6e4232); scene.fog.density = 0.015;
       hemiLight.color.setHex(0xffc690); hemiLight.groundColor.setHex(0x3a261e); hemiLight.intensity = 0.95;
       keyLight.color.setHex(0xffb468); keyLight.intensity = 2.15; keyLight.position.set(6, 11, 6);
       gradePass.uniforms.uWarmth.value = 0.40;
 
-      const tremble = t < 70.920 ? Math.sin(t * 36) * 0.025 : 0;
-      const chinUp  = snapInOut(t, 71.270, 0.280); // 280ms push-in synced ONLY to chin lift!
-      const fistUp  = snap(t, 71.437, 0.260);      // +167ms fist follows chin
-      const tighten = snapInOut(t, 72.250, 0.30);  // fist draws inward on "snapped"
-      const square  = snapInOut(t, 74.200, 0.55);
+      const tremble = t < sc.start + 1.000 ? Math.sin(t * 36) * 0.025 : 0;
+      const chinUp  = snapInOut(t, sc.start + 1.350, 0.280);
+      const fistUp  = snap(t, sc.start + 1.517, 0.260);
+      const tighten = snapInOut(t, kw('snapped', sc.start + 2.72) - 0.39, 0.30);
+      const square  = snapInOut(t, insD1 + 0.200, 0.55);
 
       setCharFace(hm, chinUp > 0.35 ? 'hero_grit' : 'hero_stoic');
       hm.root.position.set(0, 0, 1.2);
@@ -1436,7 +1462,7 @@ function applyTimeline(t) {
       camera.position.set(0.60, 3.60, lerp(8.20, 6.80, chinUp));
       activeFocalTarget.set(0.0, 3.40, 1.20);
     } else if (!inCave) {
-      // SHOT 09B: Tom watches (75.320-77.326s) — timed hits 75.820s & 77.120s + 2-frame delayed dust + lead leg buckles 77.280s!
+      // SHOT 09B: Tom watches (relative to sTrain.start!)
       activeShotLabel = '09B';
       scene.background.setHex(0x623a2c); scene.fog.color.setHex(0x6e4232); scene.fog.density = 0.015;
       hemiLight.color.setHex(0xffc690); hemiLight.groundColor.setHex(0x3a261e); hemiLight.intensity = 0.95;
@@ -1444,18 +1470,19 @@ function applyTimeline(t) {
       gradePass.uniforms.uWarmth.value = 0.40;
 
       setCharFace(hm, 'hero_grit');
-      const hit1 = pulse(t, 75.820, 0.14);
-      const hit2 = pulse(t, 76.550, 0.14);
-      const hit3 = pulse(t, 77.120, 0.14);
-      const buckle = snap(t, 77.220, 0.12);
+      const hit1 = pulse(t, sTrain.start + 0.500, 0.14);
+      const hit2 = pulse(t, sTrain.start + 1.230, 0.14);
+      const hit3 = pulse(t, sTrain.start + 1.800, 0.14);
+      const buckle = snap(t, sTrain.start + 1.900, 0.12);
       hm.root.position.set(0, -buckle * 0.38, 0.92); hm.root.rotation.y = Math.PI;
       hm.armR.rotation.x = -0.65 - (hit1 + hit3) * 1.15;
       hm.armL.rotation.x = -0.65 - hit2 * 1.15;
       hm.torso.rotation.y = (hit1 + hit3 - hit2) * 0.40;
       hm.legL.rotation.x = -buckle * 0.72;
       // 2-frame (+67ms) delayed dust puff at stone seam!
-      if (t >= 75.887 && t < 76.45) {
-        const dtD = t - 75.887;
+      const dustT = sTrain.start + 0.567;
+      if (t >= dustT && t < dustT + 0.563) {
+        const dtD = t - dustT;
         for (let i = 0; i < 6; i++) {
           const dp = REFS.sc9DustPuffs[i]; dp.visible = true;
           dp.position.set(dp.userData.vx * dtD * 0.4, 2.1 + dp.userData.vy * dtD * 0.5, -0.75 + dp.userData.vz * dtD * 0.3);
@@ -1474,11 +1501,11 @@ function applyTimeline(t) {
       gradePass.uniforms.uWarmth.value = 0.48;
 
       if (t < cut9DT) {
-        // SHOT 09C: In the cavern (77.326-78.908s) — catches fall -> checks worn hand 78.260s -> replants sole 78.600s -> loads shoulder 78.850s!
+        // SHOT 09C: In the cavern (relative to caveCutT!)
         activeShotLabel = '09C';
-        const catchFall = 1 - snapInOut(t, 77.720, 0.48);
-        const lookHand  = snapInOut(t, 78.260, 0.22) * (1 - snapInOut(t, 78.550, 0.16));
-        const loadSh    = snapInOut(t, 78.600, 0.28);
+        const catchFall = 1 - snapInOut(t, caveCutT + 0.394, 0.48);
+        const lookHand  = snapInOut(t, caveCutT + 0.934, 0.22) * (1 - snapInOut(t, caveCutT + 1.224, 0.16));
+        const loadSh    = snapInOut(t, caveCutT + 1.274, 0.28);
 
         setCharFace(hm, 'hero_grit');
         hm.root.position.set(0, -catchFall * 0.55, 1.05); hm.root.rotation.y = Math.PI;
@@ -1489,10 +1516,10 @@ function applyTimeline(t) {
         hm.head.rotation.x = lookHand * 0.22;
         camera.position.set(-5.80, 3.70, 8.80); activeFocalTarget.set(0.20, 2.70, -0.60);
       } else {
-        // SHOT 09D: Stone gives (78.908-80.891s) — 160ms punch -> exact contact 79.108s -> hairline crack 79.180s -> halves pivot out 79.500s -> guard up 80.200s!
+        // SHOT 09D: Stone gives (strictly relative to splitHitT!)
         activeShotLabel = '09D';
-        const punchU = snapIn(t, 78.948, 0.160);
-        const recovU = snapInOut(t, 80.200, 0.35);
+        const punchU = snapIn(t, splitHitT - 0.160, 0.160);
+        const recovU = snapInOut(t, splitHitT + 1.092, 0.35);
         setCharFace(hm, t >= splitHitT + 0.15 ? 'hero_calm' : 'hero_grit');
         hm.root.position.set(0, 0, 1.05 - punchU * 0.38); hm.root.rotation.y = Math.PI;
         hm.torso.rotation.y = lerp(-0.55, 0.44, punchU) * (1 - recovU * 0.7);
@@ -1508,9 +1535,9 @@ function applyTimeline(t) {
           palmFlame1.scale.setScalar(0.75 * (1 - recovU * 0.6));
         }
 
-        // Hairline crack lights at 79.180s (+72ms), halves rotate around bottom outer edges 79.260->79.758s!
-        if (cGlow) cGlow.visible = (t >= 79.180 && t < 79.520);
-        const sepU = easeOut(clamp01((t - 79.220) / 0.538));
+        // Hairline crack lights +72ms after contact, halves pivot outward cleanly!
+        if (cGlow) cGlow.visible = (t >= splitHitT + 0.072 && t < splitHitT + 0.412);
+        const sepU = easeOut(clamp01((t - (splitHitT + 0.112)) / 0.538));
         if (bL) { bL.position.set(-1.40 - sepU * 1.15, 0.0, 0); bL.rotation.z = sepU * 0.62; }
         if (bR) { bR.position.set(1.40 + sepU * 1.15, 0.0, 0); bR.rotation.z = -sepU * 0.62; }
 
@@ -1545,25 +1572,25 @@ function applyTimeline(t) {
     gradePass.uniforms.uWarmth.value = 0.46; windUniforms.uWindStrength.value = 1.45;
     updateParticles(REFS.sc10Ash, t, 'ash');
 
-    const sStep = seg('s10_step');
-    const cut10CT = sStep.start + (sc.end - sStep.start) * 0.55; // 87.492s
+    const sWar = seg('s10_war'), sStep = seg('s10_step');
+    const cut10CT = sStep.start + (sc.end - sStep.start) * 0.55;
     PROPS.war_banner.visible = true; PROPS.war_banner.position.set(-5.8, 0, -6.5);
     PROPS.war_banner2.visible = true; PROPS.war_banner2.position.set(5.8, 0, -6.5);
 
-    // Background arrows high & clear of faces; hero arrow crosses 10A high at 85.836s & 10B shoulder at 86.986s!
+    // Background arrows high & clear of faces!
     for (const a of REFS.sc10Arrows) {
       const f = (t * 1.15 + Math.abs(a.userData.x0) * 0.17) % 1;
       a.position.set(a.userData.x0, a.userData.y0 + Math.sin(f * Math.PI) * 1.8 - f * 2.2, lerp(a.userData.z0, 8.0, f));
     }
 
     cap.root.visible = true; setCharFace(cap, 'captain_laugh');
-    const capAdv = segU(t, 84.180, sc.end);
+    const capAdv = segU(t, sWar.start + 2.040, sc.end);
     cap.root.position.set(0, 0, lerp(-14.5, -7.2, capAdv)); cap.armR.rotation.x = -1.45;
 
-    // Guards react to horn in staggered sequence (82.291s & +100ms), then sprint on ±4.8 lanes with different stride lengths!
-    const g1Head = snap(t, 82.358, 0.14);
-    const g2Head = snap(t, 82.458, 0.14);
-    const runU   = segU(t, 82.970, sc.end);
+    // Guards react to horn in staggered sequence (+100ms offset), then sprint on +/-4.8 lanes!
+    const g1Head = snap(t, sWar.start + 0.218, 0.14);
+    const g2Head = snap(t, sWar.start + 0.318, 0.14);
+    const runU   = segU(t, sWar.start + 0.830, sc.end);
     g1.root.visible = true; setCharFace(g1, 'captain_horrified');
     g1.root.position.set(-4.8, 0, lerp(-4.5, 11.5, runU));
     g1.head.rotation.y = (1 - runU) * g1Head * 0.65;
@@ -1574,38 +1601,40 @@ function applyTimeline(t) {
     g2.head.rotation.y = -(1 - runU) * g2Head * 0.65;
     if (runU > 0.01) applyWalkStride(g2, t + 0.35, 14.8, 0.85, 0); // offset stride phase!
 
-    // Gary holds center until 86.740s, then plants deliberate forward step!
+    // Gary holds center until sStep.start, then plants deliberate forward step!
     hm.root.visible = true; setCharFace(hm, 'hero_calm');
-    const stepU = segU(t, 86.740, sc.end);
+    const stepU = segU(t, sStep.start + 0.054, sc.end);
     const hz = lerp(4.8, 2.2, stepU);
     hm.root.position.set(0, 0, hz); hm.root.rotation.y = Math.PI;
     if (stepU > 0.01) applyWalkStride(hm, t, 7.6, 0.44, 0, 0.06);
 
     if (t < sStep.start) {
       activeShotLabel = '10A';
-      if (t >= 85.75 && t < 86.35) {
-        const af = segU(t, 85.75, 86.35);
+      const a10T = sWar.end - 0.486;
+      if (t >= a10T && t < a10T + 0.60) {
+        const af = segU(t, a10T, a10T + 0.60);
         REFS.sc10HeroArrow.visible = true;
         REFS.sc10HeroArrow.position.set(lerp(-7.5, 7.5, af), 6.2, -3.5);
         REFS.sc10HeroArrow.rotation.set(0, Math.PI * 0.5, 0);
       }
       camera.position.set(3.40, 5.80, 13.60); activeFocalTarget.set(0.0, 3.00, -4.50);
     } else if (t < cut10CT) {
-      // SHOT 10B: Low rear tracking (86.686-87.492s) — arrow passes shoulder at 86.986s, head NEVER flinches!
+      // SHOT 10B: Low rear tracking — arrow passes shoulder, head NEVER flinches!
       activeShotLabel = '10B';
-      if (t >= 86.88 && t < 87.22) {
-        const af = segU(t, 86.88, 87.22);
+      const a10BT = sStep.start + 0.194;
+      if (t >= a10BT && t < a10BT + 0.34) {
+        const af = segU(t, a10BT, a10BT + 0.34);
         REFS.sc10HeroArrow.visible = true;
         REFS.sc10HeroArrow.position.set(1.55, 3.85, lerp(-5.5, 8.5, af));
         REFS.sc10HeroArrow.rotation.set(0, 0, 0);
       }
       camera.position.set(2.20, 3.00, hz + 6.40); activeFocalTarget.set(0.0, 3.00, hz - 5.20);
     } else {
-      // SHOT 10C: Frontal tracking reverse (87.492-88.151s) — warm gate edge sweeps brow, chin rises slightly!
+      // SHOT 10C: Frontal tracking reverse — warm gate edge sweeps brow, chin rises slightly!
       activeShotLabel = '10C';
-      const warmSweep = pulse(t, 87.680, 0.16);
+      const warmSweep = pulse(t, cut10CT + 0.188, 0.16);
       accentPoint.color.setHex(0xff8c38); accentPoint.intensity = warmSweep * 4.5; accentPoint.position.set(1.6, 4.4, hz - 2.0);
-      hm.head.rotation.x = -snapInOut(t, 87.920, 0.20) * 0.08;
+      hm.head.rotation.x = -snapInOut(t, cut10CT + 0.428, 0.20) * 0.08;
       camera.position.set(0.50, 3.50, hz - 6.60); activeFocalTarget.set(0.0, 3.40, hz);
     }
     camera.lookAt(activeFocalTarget);
@@ -1616,11 +1645,11 @@ function applyTimeline(t) {
   // --------------------------------------------------------------------------
   else if (id === 11) {
     SETS[11].visible = true;
-    scene.background.setHex(0x160c10); scene.fog.color.setHex(0x201014); scene.fog.density = 0.018;
-    hemiLight.color.setHex(0x906464); hemiLight.groundColor.setHex(0x1e1214); hemiLight.intensity = 0.86;
-    keyLight.color.setHex(0xffa458); keyLight.intensity = 2.25; keyLight.position.set(8, 12, 7);
-    rimLight.color.setHex(0xa8c8f0); rimLight.intensity = 1.25; rimLight.position.set(-6, 8, 6); // cold edge on steel & armor!
-    warmPoint.color.setHex(0xff5c18); warmPoint.intensity = 7.0; warmPoint.position.set(-5.5, 3.5, -4.5);
+    scene.background.setHex(0x180e14); scene.fog.color.setHex(0x221218); scene.fog.density = 0.017;
+    hemiLight.color.setHex(0xa87c7c); hemiLight.groundColor.setHex(0x24161a); hemiLight.intensity = 0.98;
+    keyLight.color.setHex(0xffae62); keyLight.intensity = 2.35; keyLight.position.set(8, 12, 7);
+    rimLight.color.setHex(0xb4d4ff); rimLight.intensity = 1.55; rimLight.position.set(-6, 8, 6);
+    warmPoint.color.setHex(0xff5c18); warmPoint.intensity = 7.2; warmPoint.position.set(-5.5, 3.5, -4.5);
     windUniforms.uWindStrength.value = 1.35;
     updateParticles(REFS.sc10Ash, t, 'embers');
 
@@ -1635,27 +1664,27 @@ function applyTimeline(t) {
     // Duelists cleanly separated in profile: Gary z=+2.0, Captain z=-2.2!
     hm.root.visible = true; setCharFace(hm, 'hero_calm'); hm.root.position.set(0, 0, 2.0); hm.root.rotation.y = Math.PI;
     cap.root.visible = true; cap.root.position.set(0, 0, -2.2);
-    const capBlink = t >= 95.050 && t < 95.220;
+    const capBlink = t >= dEnd + 2.800 && t < dEnd + 2.970;
     setCharFace(cap, !afterBreak ? 'captain_laugh' : (capBlink ? 'captain_blink' : 'captain_horrified'));
     g1.root.visible = afterBreak && t < cut11DT; setCharFace(g1, 'captain_horrified'); g1.root.position.set(-4.8, 0, -0.4); g1.root.rotation.y = 1.3;
 
-    // Blade choreography: raise 90.530s -> downstroke 91.299s -> palm catches 91.459s -> flat hold in 11B -> wrist twist 92.249s!
-    const raiseU = snapInOut(t, 89.800, 0.730);
-    const swingU = snapIn(t, 91.299, 0.270);
-    const catchU = snap(t, 91.459, 0.140);
-    const gripYield = snapInOut(t, 91.740, 0.24) * (1 - (afterBreak ? 1 : 0));
+    // Blade choreography relative to dStart/dEnd (immune to CI TTS drift!)
+    const raiseU = snapInOut(t, dStart - 1.80, 0.730);
+    const swingU = snapIn(t, dStart - 0.300, 0.270);
+    const catchU = snap(t, dStart - 0.140, 0.140);
+    const gripYield = snapInOut(t, dStart + 0.140, 0.24) * (afterBreak ? 0 : 1);
     const twistU = afterBreak ? snap(t, dEnd, 0.120) : 0;
-    const laughU = t >= 89.201 && t < 90.50 ? Math.sin(clamp01((t - 89.201) / 1.1) * Math.PI) : 0;
-    const slumpU = snapInOut(t, 93.480, 0.55);
-    const eyesDrop = snapInOut(t, 94.100, 0.65);
+    const laughU = t >= sc.start + 1.05 && t < dStart - 1.10 ? Math.sin(clamp01((t - (sc.start + 1.05)) / 1.1) * Math.PI) : 0;
+    const slumpU = snapInOut(t, dEnd + 1.23, 0.55);
+    const eyesDrop = snapInOut(t, dEnd + 1.85, 0.65);
 
-    cap.head.rotation.x = !afterBreak ? -0.22 * laughU : (0.14 * snapInOut(t, 92.820, 0.35) + 0.18 * eyesDrop);
+    cap.head.rotation.x = !afterBreak ? -0.22 * laughU : (0.14 * snapInOut(t, dEnd + 0.57, 0.35) + 0.18 * eyesDrop);
     cap.armR.rotation.x = lerp(-0.65, -2.78, raiseU) + lerp(0.0, 1.56, swingU) + slumpU * 0.42;
     cap.armR.rotation.z = lerp(0.10, 0.34, swingU);
     cap.torso.rotation.y = lerp(-0.42 * raiseU, 0.28, swingU);
     if (afterBreak) cap.torso.rotation.x = -0.18 * Math.exp(-shT * 4.5);
 
-    hm.armL.rotation.x = lerp(-0.22, -1.62, catchU); hm.armL.rotation.z = lerp(0.0, 0.22, catchU);
+    hm.armL.rotation.x = lerp(-0.22, -1.48, catchU); hm.armL.rotation.z = lerp(0.0, 0.12, catchU);
     hm.armL.rotation.y = twistU * 0.52;
 
     // Sword anchored physically to Captain's hand; Sword_Intact hides at EXACT break frame f2768!
@@ -1690,9 +1719,9 @@ function applyTimeline(t) {
       activeShotLabel = '11A';
       camera.position.set(7.20, 3.80, 2.20); activeFocalTarget.set(0.0, 3.20, -0.20);
     } else if (t < dEnd) {
-      // SHOT 11B: Tight static side insert during 650ms silence (zero shake or FOV change!)
+      // SHOT 11B: Tight static side insert during 650ms silence (gleaming blade edge cleanly readable against open palm!)
       activeShotLabel = '11B';
-      camera.position.set(5.40, 3.60, 1.50); activeFocalTarget.set(0.30, 3.15, 0.20);
+      camera.position.set(5.25, 3.88, 2.35); activeFocalTarget.set(0.20, 3.28, 0.00);
     } else if (t < cut11DT) {
       // SHOT 11C: 2-frame B&W impact -> return to color on f2770 -> shards fan out!
       activeShotLabel = '11C';
@@ -1746,31 +1775,30 @@ function applyTimeline(t) {
       const badgeFlash = pulse(t, insE0 + 1.267, 0.10);
       warmPoint.color.setHex(0xffd868); warmPoint.intensity = badgeFlash * 7.0; warmPoint.position.set(-1.2, 0.45, 2.4);
 
-      // Massive clawed monster foot stomping directly onto white painted road stripe (x=1.45) — upper body kept out of frame!
+      // Massive clawed monster foot stomping directly onto white painted road stripe (x=1.45, z=-3.8) — upper body kept out of frame!
       mon.root.visible = true;
-      mon.root.position.set(0.0, 0.0, -5.8);
+      mon.root.position.set(0.0, lerp(0.85, 0.0, stompU), -3.85);
       if (mon.legR) mon.legR.rotation.x = lerp(-0.32, 0.0, stompU);
-      mon.root.position.y = lerp(0.85, 0.0, stompU);
 
-      // Hunter 1 vaults bent rail (104.467s), Hunter 2 starts after him then hesitates looking back (104.700s)!
+      // Hunter 1 vaults bent rail, Hunter 2 starts after him then hesitates looking back!
       const v1 = segU(t, insE0 + 0.50, insE1);
       b1.root.visible = true; setCharFace(b1, 'captain_horrified');
-      b1.root.position.set(lerp(-2.2, -5.4, v1), Math.sin(clamp01((t - 104.467) / 0.36) * Math.PI) * 1.15, lerp(-0.5, 4.2, v1));
+      b1.root.position.set(lerp(-2.2, -5.4, v1), Math.sin(clamp01((t - (insE0 + 0.667)) / 0.36) * Math.PI) * 1.15, lerp(-0.5, 4.2, v1));
       b1.root.rotation.y = -0.65; applyWalkStride(b1, t, 15.0, 0.85, b1.root.position.y);
 
       const v2 = segU(t, insE0 + 0.72, insE1);
-      const hesit = snapInOut(t, 104.700, 0.32);
+      const hesit = snapInOut(t, insE0 + 0.900, 0.32);
       b2.root.visible = true; setCharFace(b2, 'captain_horrified');
       b2.root.position.set(lerp(2.6, 4.2, v2 * 0.55), 0, lerp(-1.8, 1.4, v2 * 0.55));
-      b2.root.rotation.y = lerp(0.25, 2.35, hesit); // looks back in horror!
+      b2.root.rotation.y = lerp(0.25, 2.35, hesit);
       applyWalkStride(b2, t, 11.0 * (1 - hesit * 0.6), 0.55, 0);
 
-      // Low 58 deg camera at y=0.55 behind broken road barrier, aimed 6 deg up!
-      const stompShake = t >= 104.200 ? Math.exp(-(t - 104.200) * 14) * 0.14 : 0;
-      camera.position.set(-2.35, 0.65 + stompShake, 4.65);
-      activeFocalTarget.set(0.35, 1.42, -3.50);
+      // Low 58 deg camera cleanly just above broken barrier edge so foot, wheel, rail & fleeing hunters are 100% unobstructed!
+      const stompShake = t >= insE0 + 0.400 ? Math.exp(-(t - (insE0 + 0.400)) * 14) * 0.12 : 0;
+      camera.position.set(-1.65, 1.38 + stompShake, 5.20);
+      activeFocalTarget.set(0.55, 1.42, -2.50);
       camera.lookAt(activeFocalTarget);
-      activeSightIgnore = ['RoadBarrier', 'OverturnedCar', 'ToweringMonster', 'HunterBully'];
+      activeSightIgnore = ['RoadBarrier', 'Rail_', 'Post_', 'OverturnedCar', 'ToweringMonster', 'HunterBully'];
     } else {
       // Apartment (12A, 12B, 12C)
       SETS[4].visible = true; REFS.sc4Alley.visible = false; REFS.sc4Apt.visible = true;
@@ -1801,65 +1829,65 @@ function applyTimeline(t) {
         setCharFace(hh, t >= sRise.start ? 'hero_calm' : 'hero_closed');
         hh.root.scale.setScalar(0.80);
         // Preserves continuous 0.80 scale inside cradle while rising cleanly to upright seated pose!
-        hh.root.position.set(0.0, lerp(1.38, 1.55, sitU), lerp(2.24, 1.25, sitU));
+        hh.root.position.set(0.0, lerp(1.70, 1.80, sitU), lerp(2.24, 1.25, sitU));
         hh.root.rotation.set(lerp(-Math.PI * 0.5, 0.0, sitU), 0.0, 0.0);
         hh.legL.rotation.x = lerp(0.0, -1.42, sitU); hh.legR.rotation.x = lerp(0.0, -1.42, sitU);
-        hh.armL.rotation.x = lerp(0.0, 0.35, Math.sin(sitU * Math.PI)); // braced push arm!
-        if (t >= 99.420) hh.head.rotation.x = snapInOut(t, 99.420, 0.22) * 0.22;
+        hh.armL.rotation.x = lerp(0.0, 0.35, Math.sin(sitU * Math.PI));
+        if (t >= cut12BT - 0.25) hh.head.rotation.x = snapInOut(t, cut12BT - 0.25, 0.22) * 0.22;
 
-        camera.position.set(lerp(3.80, 4.80, sitU), lerp(4.90, 4.20, sitU), lerp(6.80, 6.40, sitU));
-        activeFocalTarget.set(-0.60, lerp(1.65, 3.05, sitU), 0.10);
+        camera.position.set(lerp(3.80, 4.80, sitU), lerp(5.15, 4.35, sitU), lerp(6.80, 6.40, sitU));
+        activeFocalTarget.set(-0.60, lerp(1.90, 3.15, sitU), 0.10);
         activeSightIgnore = ['GameCapsule', 'Lid', 'Wall_', 'Base', 'HeroHunter'];
       } else if (t < sGate.start) {
-        // SHOT 12B: The proof (99.665-101.943s) — standing scale restored, forearm rotates palm up 100.030s, spark 100.493s, twin flame tongues curl behind hand 100.800s!
+        // SHOT 12B: The proof — forearm rotates palm up, twin flame tongues curl cleanly ABOVE open palm!
         activeShotLabel = '12B';
         if (lid) { lid.visible = true; lid.rotation.z = 1.32; }
-        const rotPalm = snapInOut(t, 100.030, 0.38);
-        const sparkU  = snap(t, 100.493, 0.22);
-        const curlU   = snapInOut(t, 100.800, 0.45);
-        setCharFace(hh, t >= 101.350 ? 'hero_soften' : 'hero_calm');
+        const rotPalm = snapInOut(t, cut12BT + 0.36, 0.38);
+        const sparkU  = snap(t, cut12BT + 0.82, 0.22);
+        const curlU   = snapInOut(t, cut12BT + 1.12, 0.45);
+        setCharFace(hh, t >= sGate.start - 0.58 ? 'hero_soften' : 'hero_calm');
         hh.root.position.set(1.15, 0, -0.55); hh.root.rotation.y = 0.22;
         hh.armR.rotation.x = -1.24; hh.armR.rotation.z = 0.16; hh.armR.rotation.y = rotPalm * 0.42;
         hh.head.rotation.y = 0.18 * curlU;
 
-        // Hand-anchored sculpted twin flame tongues positioned directly from hh.handR world coords!
         hh.root.updateMatrixWorld(true);
         if (hh.handR && sparkU > 0.02) {
           hh.handR.getWorldPosition(_tmpVec);
           palmFlame1.visible = true;
-          palmFlame1.position.copy(_tmpVec).add(new THREE.Vector3(0.04, 0.36 * curlU + 0.10, -0.10));
+          palmFlame1.position.copy(_tmpVec).add(new THREE.Vector3(0.06, 0.58 * curlU + 0.24, 0.18));
           palmFlame1.rotation.set(0, 0, 0);
-          palmFlame1.scale.setScalar(0.18 + curlU * 0.34);
+          palmFlame1.scale.setScalar(0.22 + curlU * 0.38);
           palmFlame2.visible = curlU > 0.1;
-          palmFlame2.position.copy(_tmpVec).add(new THREE.Vector3(-0.14, 0.26 * curlU + 0.08, 0.14));
-          palmFlame2.rotation.set(0.18, 0, 0.28);
-          palmFlame2.scale.setScalar(0.14 + curlU * 0.24);
+          palmFlame2.position.copy(_tmpVec).add(new THREE.Vector3(-0.14, 0.44 * curlU + 0.20, 0.26));
+          palmFlame2.rotation.set(0.16, 0, 0.26);
+          palmFlame2.scale.setScalar(0.16 + curlU * 0.28);
         }
         warmPoint.color.setHex(0xff781e); warmPoint.intensity = sparkU * 5.2; warmPoint.position.set(2.35, 3.25, 0.65);
         camera.position.set(3.55, 3.60, 5.20); activeFocalTarget.set(1.30, 3.15, -0.15);
       } else {
-        // SHOT 12C: Outside (101.943-106.587s, resumed cleanly after Insert E!)
+        // SHOT 12C: Outside (resumed cleanly after Insert E, relative to sGate.start & insE1!)
         activeShotLabel = '12C';
         if (lid) { lid.visible = true; lid.rotation.z = 1.32; }
-        const headTurn = snapInOut(t, 102.293, 0.240);
-        const bodyTurn = snapInOut(t, 102.360, 0.280); // shoulders follow head by 2 frames!
-        const resolveT = snapInOut(t, 105.700, 0.45);
+        const headTurn = snapInOut(t, sGate.start + 0.350, 0.240);
+        const bodyTurn = snapInOut(t, sGate.start + 0.417, 0.280); // shoulders follow head by 2 frames!
+        const resolveT = snapInOut(t, insE1 + 0.300, 0.45);
         setCharFace(hh, 'hero_calm');
         hh.root.position.set(1.15, 0, -0.55);
         hh.root.rotation.y = lerp(0.22, 2.55, bodyTurn) + resolveT * 0.22;
         hh.head.rotation.y = lerp(0.0, 0.45, headTurn - bodyTurn * 0.85);
-        hh.armR.rotation.x = lerp(-1.24, -0.10, snap(t, 102.427, 0.24));
+        hh.armR.rotation.x = lerp(-1.24, -0.10, snap(t, sGate.start + 0.484, 0.24));
 
-        // Roar rattles pane 102.943s -> monster shadow covers window 103.380s -> tiny hunters flee below!
-        const roarVib = t >= 102.943 && t < 103.35 ? Math.sin(t * 64) * Math.exp(-(t - 102.943) * 8) * 0.09 : 0;
-        const shadU = snapInOut(t, 103.380, 0.65);
+        // Roar rattles pane -> monster shadow covers window -> tiny hunters flee below!
+        const roarT = sGate.start + 1.000;
+        const roarVib = t >= roarT && t < roarT + 0.41 ? Math.sin(t * 64) * Math.exp(-(t - roarT) * 8) * 0.09 : 0;
+        const shadU = snapInOut(t, sGate.start + 1.437, 0.65);
         REFS.sc12WindowShadow.material.opacity = shadU * 0.72;
         REFS.sc12WindowShadow.position.y = lerp(6.4, 4.7, shadU);
-        if (t >= 104.700) {
-          const fleeU = segU(t, 104.700, 106.40);
+        if (t >= insE1 - 0.700) {
+          const fleeU = segU(t, insE1 - 0.700, sc.end - 0.187);
           REFS.sc12FleeSil.forEach((s, i) => { s.visible = true; s.position.x = lerp(3.4 - i * 0.9, 0.4 - i * 0.5, fleeU); });
         }
-        const panU = snapInOut(t, 102.293, 0.30);
+        const panU = snapInOut(t, sGate.start + 0.350, 0.30);
         camera.position.set(3.20 + roarVib, 3.90 + roarVib * 0.7, 4.80);
         activeFocalTarget.set(lerp(1.25, 2.20, panU), lerp(3.20, 4.35, panU), lerp(-0.20, -6.20, panU));
       }
@@ -1903,16 +1931,17 @@ function applyTimeline(t) {
     ld.root.position.set(3.85, -0.88, -2.20); ld.root.rotation.set(-0.22, -0.52, 0.16);
     if (ld.pauldronL) { ld.pauldronL.rotation.set(0.24, 0.12, 0.42); ld.pauldronL.scale.set(0.92, 0.86, 1.0); }
     if (ld.looseStrap) ld.looseStrap.rotation.z = -0.35;
-    const duckU = snapInOut(t, 108.860, 0.35) * (1 - snapInOut(t, 111.274, 0.30));
+    const duckU = snapInOut(t, kw('trash2', sc.start + 2.27), 0.35) * (1 - snapInOut(t, sCalm.start + 0.46, 0.30));
     ld.armL.rotation.x = -1.35 * duckU; // shields face on "trash"!
     ld.head.rotation.x = -0.32 + duckU * 0.25 + Math.sin(t * 22) * 0.03;
 
     // FULL-SCALE AUTHORED TOWERING MONSTER (Torso Y=3.40 -> maxY=10.875!)
-    // Planted completely still until exact punch contact f3490 (116.305s)!
+    // Planted completely still until exact punch contact!
     mon.root.visible = true;
-    const roarOpen = t >= 107.487 && t < 109.2 ? Math.sin(clamp01((t - 107.487) / 0.65) * Math.PI) : 0;
-    const lookGary = snapInOut(t, 111.408, 0.35);
-    const widenStance = snapInOut(t, 112.40, 0.85);
+    const roar13T = sc.start + 0.900;
+    const roarOpen = t >= roar13T && t < roar13T + 1.70 ? Math.sin(clamp01((t - roar13T) / 0.65) * Math.PI) : 0;
+    const lookGary = snapInOut(t, sCalm.start + 0.594, 0.35);
+    const widenStance = snapInOut(t, sCalm.start + 1.586, 0.85);
     if (!hit) {
       mon.root.position.set(0.0, 0.0, -5.80);
       if (mon.head) {
@@ -1926,49 +1955,48 @@ function applyTimeline(t) {
       if (mon.legL) mon.legL.rotation.z = -widenStance * 0.08;
       if (mon.legR) mon.legR.rotation.z = widenStance * 0.08;
     } else {
-      // f3490 contact -> f3491 chest yields -> f3496 (116.520s) feet clear asphalt -> 116.885s back hits asphalt!
+      // f3490 contact -> f3491 chest yields -> f3496 feet clear asphalt -> back slams asphalt at Y=1.72 (minY>=0) slightly screen-left so beast reads clearly in wide!
       const recoilU = snap(t, dEnd + 0.033, 0.16);
-      const launchU = easeOut(clamp01((t - (dEnd + 0.215)) / 0.365)); // 116.520 -> 116.885s!
-      mon.root.position.set(0.0, lerp(0.0, 1.55, launchU), lerp(-5.80, -11.40, launchU));
-      mon.root.rotation.x = lerp(0.0, -1.44, launchU);
+      const launchU = easeOut(clamp01((t - (dEnd + 0.215)) / 0.365));
+      mon.root.position.set(lerp(0.0, -2.40, launchU), lerp(0.0, 1.72, launchU), lerp(-5.80, -10.80, launchU));
+      mon.root.rotation.set(lerp(0.0, -1.44, launchU), lerp(0.0, 0.26, launchU), 0.0);
       if (mon.torso) mon.torso.rotation.x = -0.18 * recoilU * (1 - launchU * 0.6);
-      // Explicitly carry forward jaw & folded arms so fallen pose is 100% deterministic across workers!
       if (mon.jaw) mon.jaw.rotation.x = 0.20;
       if (mon.armL) { mon.armL.rotation.x = -0.45; mon.armL.rotation.z = -0.22; }
       if (mon.armR) { mon.armR.rotation.x = -0.52; mon.armR.rotation.z = 0.22; }
       if (mon.contactShadow) mon.contactShadow.visible = launchU < 0.05;
-      // Darken empty chest socket after core ejects on landing (116.885s)!
       if (mon.chestCore) mon.chestCore.visible = t < dEnd + 0.580;
     }
 
-    // Core ejects & skids toward Gary at 116.885s, stopping with polished pale facet up at 117.755s!
+    // Core ejects & skids toward Gary at dEnd+0.580s, stopping with polished pale facet up at (0.35, 0.36, 1.55)!
     const core = PROPS.monster_core;
     if (t >= dEnd + 0.580) {
       const skidU = easeOut(clamp01((t - (dEnd + 0.580)) / 0.870));
       core.visible = true;
-      core.position.set(lerp(0.0, 0.35, skidU), 0.36 + Math.max(0, Math.sin(skidU * Math.PI)) * 0.65 * (1 - skidU), lerp(-9.0, 1.25, skidU));
-      core.rotation.set(0.28, lerp(4.2, 0.22, skidU), -0.32); // ends with bright CoreFacet facing up!
+      core.position.set(lerp(-1.2, 0.35, skidU), 0.36 + Math.max(0, Math.sin(skidU * Math.PI)) * 0.65 * (1 - skidU), lerp(-9.0, 1.55, skidU));
+      core.rotation.set(0.28, lerp(4.2, 0.22, skidU), -0.32);
     }
 
-    // Gary's CALM MEASURED WALK (13B: NOT sprinting!) -> plant 115.350s -> 600ms coil + 160ms extension in 13C -> contact 13D!
+    // Gary's CALM MEASURED WALK relative to sCalm & dStart!
     hh.root.visible = true; setCharFace(hh, 'hero_calm');
-    const walk13U = segU(t, sCalm.start, 115.350);
-    const drawHeat = snapInOut(t, 114.650, 0.65);
-    const hipTurn  = snapInOut(t, 116.020, 0.14);
-    const extU     = snapIn(t, dEnd - 0.160, 0.160); // 160ms extension right inside end of silence -> razor gap on f3489!
-    const dropGuard = snapInOut(t, 118.710, 0.60);
+    const plantT   = dStart - 0.355;
+    const walk13U  = segU(t, sCalm.start, plantT);
+    const drawHeat = snapInOut(t, plantT - 0.70, 0.65);
+    const hipTurn  = snapInOut(t, dEnd - 0.285, 0.14);
+    const extU     = snapIn(t, dEnd - 0.160, 0.160);
+    const dropGuard = snapInOut(t, dEnd + 2.40, 0.60);
 
     const hz = t < sCalm.start ? 7.2 : lerp(7.2, -2.55, walk13U) - (hit ? 0.55 : extU * 0.42);
     hh.root.position.set(0.25, 0, hz); hh.root.rotation.y = Math.PI;
-    if (t >= sCalm.start && t < 115.350) {
-      applyWalkStride(hh, t, 7.2, 0.42, 0, 0.05); // measured calm walk!
+    if (t >= sCalm.start && t < plantT) {
+      applyWalkStride(hh, t, 7.2, 0.42, 0, 0.05);
     }
     hh.torso.rotation.y = t < dStart ? (-0.42 * drawHeat) : lerp(-0.56, 0.44, hit ? 1.0 : Math.max(hipTurn * 0.25, extU)) * (1 - dropGuard * 0.85);
     hh.armR.rotation.x  = t < dStart ? lerp(-0.55, -0.35, drawHeat) : lerp(-0.32, -1.86, hit ? 1.0 : extU * 0.94) * (1 - dropGuard * 0.78);
 
-    // Concentrated hand-anchored fist flame (shrinks tight on coil, bursts on punch, vanishes on guard drop!)
+    // Concentrated hand-anchored fist flame
     hh.root.updateMatrixWorld(true);
-    if (t >= sCalm.start && t < 118.5 && hh.handR) {
+    if (t >= sCalm.start && t < dEnd + 2.20 && hh.handR) {
       hh.handR.getWorldPosition(_tmpVec);
       const tight = inSilence ? 0.62 : (hit ? Math.max(0, 1.35 * (1 - dtH * 0.65)) : lerp(0.85, 0.58, drawHeat));
       if (tight > 0.05) {
@@ -1983,12 +2011,10 @@ function applyTimeline(t) {
     warmPoint.position.set(-0.2, 3.2, hz - 1.0);
     bloomPass.strength = hit ? Math.max(0.30, 0.54 - dtH * 0.20) : 0.34;
 
-    // Ground shockwave vanishes cleanly by 117.420s!
     const shockU = clamp01(dtH / 1.115);
     REFS.sc13Shock.material.opacity = (hit && dtH > 0.067 && shockU < 1.0) ? (1 - shockU) * 0.72 : 0;
     REFS.sc13Shock.scale.setScalar(1.0 + shockU * 12.5);
 
-    // Concrete rubble bounces and rests staggered by 117.755s (never resets backward!)
     for (const db of REFS.sc13Debris) {
       if (!hit) db.position.set(db.userData.x0, 0.22, db.userData.z0);
       else {
@@ -2003,19 +2029,20 @@ function applyTimeline(t) {
       camera.position.set(4.80, 2.80, 6.20); activeFocalTarget.set(0.60, 4.60, -5.20);
     } else if (t < dStart) {
       activeShotLabel = '13B';
-      const camZ = lerp(16.26, 6.80, snapInOut(t, sCalm.start, 115.350 - sCalm.start));
+      const camZ = lerp(16.26, 6.80, snapInOut(t, sCalm.start, plantT - sCalm.start));
       camera.position.set(3.20, 2.50, camZ); activeFocalTarget.set(0.0, 4.40, -5.80);
     } else if (inSilence) {
-      // SHOT 13C: Front 3/4 close-up during 600ms silence (zero camera recoil!)
+      // SHOT 13C: Clean front 3/4 close-up showing Gary's focused face & coiled blazing fist!
       activeShotLabel = '13C';
-      camera.position.set(-4.20, 3.60, -0.35); activeFocalTarget.set(0.20, 3.30, -3.35);
+      camera.position.set(-3.15, 3.72, -5.85); activeFocalTarget.set(0.15, 3.42, hz - 0.15);
+      mon.root.visible = false; // behind camera in front 3/4 CU so monster body never clips lens!
     } else {
-      // SHOT 13D: Impact wide (f3490-3491 B&W -> f3492 color + delayed kick + landing tremor at 116.885s!)
+      // SHOT 13D: Wide explosive impact showing BOTH Gary, Briggs AND the full fallen 10ft beast on screen-left!
       activeShotLabel = '13D';
       const kick1 = t >= dEnd + 0.067 ? Math.exp(-(t - dEnd - 0.067) * 10) * 0.28 : 0;
       const kick2 = t >= dEnd + 0.580 ? Math.exp(-(t - dEnd - 0.580) * 14) * 0.16 : 0;
-      camera.position.set(4.60 + Math.sin(t * 68) * kick1, 3.45 + Math.cos(t * 62) * (kick1 + kick2), 8.80);
-      activeFocalTarget.set(0.0, 3.20, -6.20);
+      camera.position.set(5.90 + Math.sin(t * 68) * kick1, 4.20 + Math.cos(t * 62) * (kick1 + kick2), 8.90);
+      activeFocalTarget.set(-0.55, 2.45, -7.20);
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -2039,8 +2066,8 @@ function applyTimeline(t) {
       gradePass.uniforms.uWarmth.value = 0.48; windUniforms.uWindStrength.value = 0.85;
       updateParticles(REFS.sc13Ash, t, 'ash');
 
-      // Fallen monster stays 100% frozen in exact same rest pose with DARK empty chest socket!
-      mon.root.visible = true; mon.root.position.set(0, 1.55, -11.40); mon.root.rotation.x = -1.44;
+      // Fallen monster stays 100% frozen in exact same rest pose (Y=1.72, X=-2.40) with DARK empty chest socket!
+      mon.root.visible = true; mon.root.position.set(-2.40, 1.72, -10.80); mon.root.rotation.set(-1.44, 0.26, 0.0);
       if (mon.jaw) mon.jaw.rotation.x = 0.20;
       if (mon.armL) { mon.armL.rotation.x = -0.45; mon.armL.rotation.z = -0.22; }
       if (mon.armR) { mon.armR.rotation.x = -0.52; mon.armR.rotation.z = 0.22; }
@@ -2048,81 +2075,80 @@ function applyTimeline(t) {
       if (mon.contactShadow) mon.contactShadow.visible = false;
 
       // Kneeling trembling Briggs with DENTED LEFT PAULDRON & LOOSENED STRAP preserved!
+      const sBriggs = seg('s14_briggs');
+      const pickT   = kw('picked', sCore.start + 4.00) - 0.064;
+      const smileT  = kw('smiled', sCore.end - 0.58) - 0.085;
       ld.root.visible = true;
-      const briggsFlinch = t >= 127.033 && t < 127.333 ? Math.sin(clamp01((t - 127.033) / 0.30) * Math.PI) : 0;
-      const stopTrem = t >= kw('how', 123.079);
-      setCharFace(ld, t >= 123.680 && t < sCore.start ? 'briggs_dread_shut' : 'briggs_tremble');
+      const briggsFlinch = t >= insF0 + 0.333 && t < insF0 + 0.633 ? Math.sin(clamp01((t - (insF0 + 0.333)) / 0.30) * Math.PI) : 0;
+      const stopTrem = t >= kw('how', sBriggs.end - 0.33);
+      setCharFace(ld, t >= sBriggs.end + 0.25 && t < sCore.start ? 'briggs_dread_shut' : 'briggs_tremble');
       ld.root.position.set(-3.20, -0.88, 3.40); ld.root.rotation.y = 2.35;
       ld.legL.rotation.x = -1.45; ld.legR.rotation.x = -1.45;
       if (ld.pauldronL) { ld.pauldronL.rotation.set(0.24, 0.12, 0.42); ld.pauldronL.scale.set(0.92, 0.86, 1.0); }
       if (ld.looseStrap) ld.looseStrap.rotation.z = -0.35;
-      const chinClimb = snapInOut(t, 120.756, 0.60);
-      const trem = (!stopTrem && t >= 121.660) ? Math.sin(t * 28) * 0.045 : 0;
+      const chinClimb = snapInOut(t, sBriggs.start, 0.60);
+      const trem = (!stopTrem && t >= sBriggs.start + 0.90) ? Math.sin(t * 28) * 0.045 : 0;
       ld.head.rotation.x = lerp(-0.08, -0.34, chinClimb) + briggsFlinch * 0.22;
       ld.torso.rotation.z = trem;
-      ld.armR.rotation.x = -0.45 - snapInOut(t, 121.256, 0.25) * 0.18;
+      ld.armR.rotation.x = -0.45 - snapInOut(t, sBriggs.start + 0.50, 0.25) * 0.18;
 
       // Gary's SEPARATED decision -> reach -> pick up -> level-shouldered chest lift @(540,1020) -> turn facet -> smile -> turn away!
-      const bendReach = snapInOut(t, 127.700, 0.430) * (1 - snapInOut(t, 128.280, 0.400));
-      const liftU     = snapInOut(t, 128.200, 0.480); // rises cleanly from 128.130 contact -> 128.680 chest stop!
-      const rotFacet  = snapInOut(t, 129.770, 0.650);
-      const smileT    = kw('smiled', 131.395) - 0.085; // 131.310s!
-      const turnHead  = snapInOut(t, 135.323, 0.350);
-      const turnBody  = snapInOut(t, 135.390, 0.480); // shoulder follows head by 2 frames!
+      const bendReach = snapInOut(t, pickT - 0.430, 0.430) * (1 - snapInOut(t, pickT + 0.150, 0.400));
+      const liftU     = snapInOut(t, pickT + 0.070, 0.480);
+      const rotFacet  = snapInOut(t, pickT + 1.640, 0.650);
+      const turnHead  = snapInOut(t, sPay.end - 0.150, 0.350);
+      const turnBody  = snapInOut(t, sPay.end - 0.083, 0.480);
 
       hh.root.visible = true;
-      const almostSpeak = t >= 125.200 && t < 126.270;
+      const almostSpeak = t >= sCore.start + 1.00 && t < sCore.start + 2.08;
       setCharFace(hh, t >= smileT ? 'hero_payback' : (almostSpeak ? 'hero_parted' : 'hero_calm'));
       hh.root.position.set(0.35, 0, 0.20 - turnBody * 1.45);
       hh.root.rotation.y = lerp(0.0, Math.PI - 0.30, turnBody);
-      hh.torso.rotation.x = bendReach * 0.46; // returns completely vertical on lift — shoulders barely move!
-      hh.head.rotation.x = t >= 126.270 && t < 128.60 ? 0.26 * (1 - liftU) : (t >= sPay.start ? 0.08 : 0.0);
+      hh.torso.rotation.x = bendReach * 0.46;
+      hh.head.rotation.x = t >= sCore.start + 2.08 && t < pickT + 0.45 ? 0.26 * (1 - liftU) : (t >= sPay.start ? 0.08 : 0.0);
       hh.head.rotation.y = turnHead * 0.45 * (1 - turnBody);
       hh.armR.rotation.x = lerp(-0.18, -1.24, Math.max(bendReach, liftU));
-      hh.armR.rotation.z = lerp(0.0, -0.18, liftU);
-      hh.armR.rotation.y = lerp(0.0, -0.58, liftU) + rotFacet * 0.28; // brings core cleanly to screen (540, 1020) matching 01B pack catch!
+      hh.armR.rotation.z = lerp(0.0, -0.22, liftU);
+      hh.armR.rotation.y = lerp(0.0, -0.78, liftU) + rotFacet * 0.25;
 
-      // Core stays on ground until exact hand contact at 128.130s, then transfers into hand space!
+      // Core stays on ground until exact hand contact at pickT, then centers cleanly at (540, 1020) matching 01B pack catch!
       const core = PROPS.monster_core; core.visible = true;
-      if (t < 128.130) {
-        core.position.set(0.35, 0.36, 1.25);
+      if (t < pickT) {
+        core.position.set(0.35, 0.38, 1.55);
         core.rotation.set(0.28, 0.22, -0.32);
       } else {
         hh.root.updateMatrixWorld(true);
         if (hh.handR) {
           hh.handR.getWorldPosition(_tmpVec);
-          core.position.copy(_tmpVec).add(new THREE.Vector3(-0.08, 0.16, 0.18));
+          core.position.copy(_tmpVec).add(new THREE.Vector3(-0.36, 0.10, 0.28));
         } else {
-          core.position.set(0.35, lerp(0.36, 2.85, liftU), 1.15 - turnBody * 1.45);
+          core.position.set(0.35, lerp(0.38, 2.85, liftU), 1.45 - turnBody * 1.45);
         }
         core.rotation.set(0.18, 0.22 + rotFacet * 1.25, -0.18);
       }
       core.scale.setScalar(0.95);
 
       if (t < sCore.start) {
-        // SHOT 14A: Briggs looks up (119.656-124.190s) — completely steady camera so trembling reads!
         activeShotLabel = '14A';
         camera.position.set(0.60, 2.85, 1.00); activeFocalTarget.set(-3.20, 2.70, 3.40);
       } else if (t >= insF0 && t < insF1) {
-        // INSERT F: The choice in the core (126.700-127.600s, f3801-3827) — 34 deg lens at crystal height!
+        // INSERT F: The choice in the core (f3801-3827) — UNOBSTRUCTED 34 deg lens looking past glowing gold crystal toward kneeling Briggs!
         activeShotLabel = 'InsertF';
         setCamFOV(34);
-        // Gravel grain drops at 126.700s
         const gDrop = segU(t, insF0, insF0 + 0.20);
         REFS.insertFGrain.visible = true;
-        REFS.insertFGrain.position.set(0.68, lerp(0.45, 0.04, easeIn(gDrop)), 1.08);
-        // Gary's hand shadow sweeps over crystal (126.833s) -> Briggs flinches -> shadow opens (127.200s)!
+        REFS.insertFGrain.position.set(0.72, lerp(0.45, 0.04, easeIn(gDrop)), 1.32);
         const shPass = snapInOut(t, insF0 + 0.133, 0.18) * (1 - snapInOut(t, insF0 + 0.500, 0.22));
-        REFS.insertFShadow.material.opacity = shPass * 0.62;
-        REFS.insertFShadow.position.set(lerp(0.55, 0.25, shPass), 0.04, 1.25);
-        // Frame crystal foreground with Briggs (bent gold pauldron!) visible beyond it!
-        camera.position.set(1.65, 0.72, 0.35);
-        activeFocalTarget.set(-0.65, 0.58, 1.85);
-        activeSightIgnore = ['MonsterCore', 'HeroHunter', 'HunterLeader'];
+        REFS.insertFShadow.material.opacity = shPass * 0.58;
+        REFS.insertFShadow.position.set(lerp(0.55, 0.25, shPass), 0.04, 1.55);
+        // Camera completely clear of Gary's legs (z=+0.95, x=+2.20), framing golden crystal foreground + trembling Briggs (bent pauldron!) beyond!
+        warmPoint.color.setHex(0xffc248); warmPoint.intensity = 6.5; warmPoint.position.set(0.65, 1.25, 1.35);
+        camera.position.set(2.25, 1.02, 0.72);
+        activeFocalTarget.set(-0.55, 0.85, 2.05);
+        activeSightIgnore = ['MonsterCore', 'Crystal', 'Core', 'Heart', 'HeroHunter', 'HunterLeader'];
       } else if (t < sPay.start) {
-        // SHOT 14B: The choice (124.190-132.650s) — tilts gently down to core on reach, rises to (540, 1020) bookend!
         activeShotLabel = '14B';
-        const lookCore = snapInOut(t, 126.40, 0.55) * (1 - snapInOut(t, 128.35, 0.45));
+        const lookCore = snapInOut(t, sCore.start + 2.20, 0.55) * (1 - snapInOut(t, pickT + 0.22, 0.45));
         camera.position.set(-0.45, 2.15, 7.60 + lookCore * 0.55);
         activeFocalTarget.set(0.35, 3.25 - lookCore * 1.15, 0.35);
       } else {
@@ -2173,21 +2199,19 @@ function applyTimeline(t) {
   keyLight.target.updateMatrixWorld();
 }
 
-// Render real live planar reflection into mirrorRT for Shot 06C!
+// Render real live planar reflection into mirrorRT for Shot 06C (camera positioned directly at mirror plane facing Gary's face & chest!)
 function updateLiveMirrorReflection() {
   if (!needMirrorPass || !PROPS.bronze_mirror.visible) return;
   const mir = PROPS.bronze_mirror;
   mir.updateMatrixWorld(true);
   const mPos = new THREE.Vector3(0, 2.86, 0.03).applyMatrix4(mir.matrixWorld);
   const mNorm = new THREE.Vector3(0, 0, 1).transformDirection(mir.matrixWorld).normalize();
-  // Reflect main camera position across mirror plane!
-  const camToM = camera.position.clone().sub(mPos);
-  const d = camToM.dot(mNorm);
-  const reflPos = camera.position.clone().sub(mNorm.clone().multiplyScalar(2 * d));
-  mirrorCamera.position.copy(reflPos);
-  // Look straight back through mirror center toward Gary's upper torso/head!
+  // Place mirror virtual eye right behind the glass plane looking straight out at Gary's face & collar!
+  mirrorCamera.position.copy(mPos).addScaledVector(mNorm, 0.08);
+  mirrorCamera.fov = 38;
+  mirrorCamera.updateProjectionMatrix();
   const hmPos = CHARS.hero_martial.root.position;
-  mirrorCamera.lookAt(hmPos.x, hmPos.y + 3.85, hmPos.z);
+  mirrorCamera.lookAt(hmPos.x, hmPos.y + 3.72, hmPos.z);
   mirrorCamera.updateMatrixWorld(true);
 
   const prevVis = mir.visible;
@@ -2320,11 +2344,11 @@ window.auditCameraSightline = (t) => {
   return { clear: true, hit: null, dist: 0, targetDist: Number(targetDist.toFixed(2)) };
 };
 
-// Box3 geometry verification for Rebuilt Capsule Fit & Full-Scale Monster (direction.md lines 1198!)
+// Box3 geometry verification for Rebuilt Capsule Fit & Full-Scale Monster (relative to AUDIO_META!)
 window.auditGeometryChecks = () => {
   const report = {};
-  // 1. Check sleeping Gary fit inside rebuilt capsule at 05A (t = 39.00s)
-  applyTimeline(39.00);
+  // 1. Check sleeping Gary fit inside FULLY CLOSED rebuilt capsule at 05A (sealT + 0.12s)
+  applyTimeline(seg('s05_slam').start + 0.48);
   scene.updateMatrixWorld(true);
   const capBox = new THREE.Box3();
   PROPS.game_capsule.traverse((o) => {
@@ -2340,11 +2364,11 @@ window.auditGeometryChecks = () => {
     heroMinY: Number(heroBox.min.y.toFixed(3)),
     heroMaxY: Number(heroBox.max.y.toFixed(3)),
     fitsWidth: heroBox.min.x > capBox.min.x + 0.10 && heroBox.max.x < capBox.max.x - 0.10,
-    abovePad: heroBox.min.y >= 0.72,
-    underClosedLid: heroBox.max.y <= 2.34,
+    abovePad: heroBox.min.y >= 0.78,
+    underClosedLid: heroBox.max.y <= 2.66,
   };
-  // 2. Check standing Monster authored height at 13A (t = 108.00s)
-  applyTimeline(108.00);
+  // 2. Check standing Monster authored height at 13A
+  applyTimeline(seg('s13_trap').start + 1.00);
   scene.updateMatrixWorld(true);
   const monStand = new THREE.Box3();
   CHARS.towering_monster.root.traverse((o) => {
@@ -2355,8 +2379,8 @@ window.auditGeometryChecks = () => {
     maxY: Number(monStand.max.y.toFixed(3)),
     fullHeightOk: monStand.max.y > 10.0,
   };
-  // 3. Check fallen Monster ground rest at 13D (t = 118.50s)
-  applyTimeline(118.50);
+  // 3. Check fallen Monster ground rest at 13D
+  applyTimeline(AUDIO_META.drops.strike[1] + 2.20);
   scene.updateMatrixWorld(true);
   const monFall = new THREE.Box3();
   CHARS.towering_monster.root.traverse((o) => {
@@ -2401,24 +2425,24 @@ window.getGate2Picks = () => {
       ['01A Puddle Boot f10',     0.333],
       ['01A Briggs Sneer',        0.950],
       ['01B Pack Catch Flinch',   s1L.end - 0.14],
-      ['Insert A Patched Strap',  9.800],
-      ['Insert B Missing Share',  13.600],
+      ['Insert A Patched Strap',  AUDIO_META.scenes[0].end - 1.80],
+      ['Insert B Missing Share',  AUDIO_META.scenes[1].start + 2.00],
       ['02B Blade Lap Stroke',    s2_2.start + 1.05],
       ['03B Phone Flash Kneel',   s3L.start + 0.35],
-      ['Insert C Capsule Bolt',   34.250],
+      ['Insert C Capsule Bolt',   s4S.start - 0.62],
       ['04C Rebuilt Capsule Fit', s4S.start + 2.40],
     ],
     // Sheet 2: Capsule Slam, Ink Pull, Silk Wake, Live Mirror, Courtyard Shove, Moonlit Lock, Cliff Snap, Insert D
     sheet2: [
       ['05A Clear Lid Slam',      s5S.start + 0.36],
-      ['05B Overhead Ink Pull',   43.000],
+      ['05B Overhead Ink Pull',   AUDIO_META.drops.pull[0] - 1.95],
       ['06A Silk Bed Rise',       s6W.start + 0.72],
       ['06C LIVE Bronze Mirror',  s6M.start + 1.25],
       ['07B Shoulder Shove',      s7Sv.end - 0.10],
       ['07C Restrained Reply',    s7Sh.start + 1.40],
-      ['08A Red Padlock Panel',   63.500],
+      ['08A Red Padlock Panel',   AUDIO_META.scenes[7].start + 1.80],
       ['08C Panel Shatter Kneel', s8R.start + 1.55],
-      ['Insert D Tom Boot Grit',  73.550],
+      ['Insert D Tom Boot Grit',  s9T.start - 1.75],
     ],
     // Sheet 3: Boulder Split, War Step, Held Steel, 2-Frame B&W Break, Captain Shock, Return Rise, Palm Flame, Insert E
     sheet3: [
