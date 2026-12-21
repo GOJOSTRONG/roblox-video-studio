@@ -193,10 +193,10 @@ const FLAME_FRAG = /* glsl */ `
   uniform float uTime;
   uniform float uSeed;
   uniform float uIntensity;
+  uniform float uFrontFade;
   uniform vec3 uOuterCol;
   uniform vec3 uMainCol;
   uniform vec3 uHotCol;
-  uniform vec3 uCoreCol;
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -225,33 +225,35 @@ const FLAME_FRAG = /* glsl */ `
   }
 
   void main() {
-    // Seamless-friendly swirling rising flame coordinates
-    vec2 q = vec2(vUv.x * 6.5 + uSeed, vUv.y * 3.1 - uTime * 2.35);
-    float warp = fbm(q * 1.15 + vec2(0.0, -uTime * 1.1));
-    float n = fbm(q + vec2((warp - 0.5) * 1.45, (warp - 0.5) * 0.75));
+    // 100% SEAMLESS 360-degree periodic cylindrical coordinates (ZERO vertical UV seam!)
+    float ang = vUv.x * 6.2831853;
+    vec2 cyl = vec2(cos(ang), sin(ang)) * 1.45;
+    vec2 q = vec2(cyl.x + cyl.y * 0.65 + uSeed, vUv.y * 3.4 - uTime * 2.45);
+    float warp = fbm(q * 1.15 + vec2(cyl.y * 0.9, -uTime * 1.15));
+    float n = fbm(q + vec2((warp - 0.5) * 1.45, (warp - 0.5) * 0.72));
 
-    // Eroded flame silhouette: strong at base, splits into sharp licking tongues near top!
-    float baseMask = smoothstep(0.0, 0.10, vElev);
-    float topErode = 1.0 - smoothstep(0.28, 0.98, vElev);
-    float flame = n * 0.85 + topErode * 0.62 - vElev * 0.34;
+    // Eroded sharp licking anime flame silhouette (exact thumb_max.jpg look!)
+    float baseMask = smoothstep(0.0, 0.08, vElev);
+    float topErode = 1.0 - smoothstep(0.24, 0.98, vElev);
+    float flame = n * 0.88 + topErode * 0.54 - vElev * 0.36;
 
-    // Punch anime dark-smoke cutouts inside flame sheets (exact thumb_max.jpg style!)
-    float holes = smoothstep(0.32, 0.58, fbm(q * 2.1 + vec2(3.4, -uTime * 1.6)));
-    flame -= holes * 0.14 * vElev;
+    // Punch iconic dark anime smoke cutouts inside the flame body!
+    float holes = smoothstep(0.36, 0.62, fbm(q * 2.25 + vec2(3.4 + cyl.x, -uTime * 1.65)));
+    flame -= holes * 0.22 * (0.35 + vElev * 0.65);
 
-    // Sharp anime cel-shading bands!
-    float alphaOuter = smoothstep(0.39, 0.44, flame) * baseMask;
-    float bandMain   = smoothstep(0.46, 0.52, flame);
-    float bandHot    = smoothstep(0.68, 0.74, flame);
-    float bandCore   = smoothstep(0.84, 0.90, flame) * (1.0 - vElev * 0.45);
+    // Sharp cel-shaded color bands (vibrant saturated neon, NEVER whiteout!)
+    float alphaOuter = smoothstep(0.41, 0.46, flame) * baseMask;
+    float bandMain   = smoothstep(0.48, 0.54, flame);
+    float bandHot    = smoothstep(0.72, 0.78, flame);
 
     vec3 col = mix(uOuterCol, uMainCol, bandMain);
-    col = mix(col, uHotCol, bandHot);
-    col = mix(col, uCoreCol, bandCore);
+    col = mix(col, uHotCol, bandHot * 0.78);
 
-    float alpha = alphaOuter * 0.88 * uIntensity;
-    if (alpha < 0.02) discard;
-    gl_FragColor = vec4(col * (1.0 + bandHot * 0.45), alpha);
+    // Front (+Z in CylinderGeometry where z = r*cos(ang)) clarity window so face & chest stay 100% readable!
+    float frontClear = 1.0 - uFrontFade * smoothstep(0.15, 0.85, cos(ang)) * smoothstep(0.08, 0.72, vElev);
+    float alpha = alphaOuter * 0.78 * frontClear * uIntensity;
+    if (alpha < 0.03) discard;
+    gl_FragColor = vec4(col, alpha);
   }
 `;
 
@@ -262,7 +264,7 @@ export function createPowerAuraVFX(opts = {}) {
   const group = new THREE.Group();
   group.name = opts.name || 'AnimePowerAuraVFX';
 
-  const makeFlameMat = (seed, sway, additive = true) => new THREE.ShaderMaterial({
+  const makeFlameMat = (seed, sway, frontFade = 0.0, additive = false) => new THREE.ShaderMaterial({
     vertexShader: FLAME_VERT,
     fragmentShader: FLAME_FRAG,
     uniforms: {
@@ -270,10 +272,10 @@ export function createPowerAuraVFX(opts = {}) {
       uSeed:      { value: seed },
       uSway:      { value: sway },
       uIntensity: { value: 1.0 },
+      uFrontFade: { value: frontFade },
       uOuterCol:  { value: new THREE.Color(preset.outer) },
       uMainCol:   { value: new THREE.Color(preset.main) },
       uHotCol:    { value: new THREE.Color(preset.hot) },
-      uCoreCol:   { value: new THREE.Color(preset.core) },
     },
     transparent: true,
     depthWrite: false,
@@ -283,53 +285,43 @@ export function createPowerAuraVFX(opts = {}) {
 
   const flameMats = [];
 
-  // Layer 1: Dark-edged outer smoky anime silhouette shell (NormalBlending gives dark crimson-black depth!)
-  const darkShellMat = makeFlameMat(1.3, 0.16, false);
-  flameMats.push(darkShellMat);
-  const outerShell = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius * 0.58, radius * 1.18, height * 1.06, 28, 12, true),
-    darkShellMat,
-  );
-  outerShell.position.y = height * 0.52;
-  group.add(outerShell);
-
-  // Layer 2: Blazing main additive cel-flame shell wrapping character
-  const midShellMat = makeFlameMat(5.7, 0.12, true);
-  flameMats.push(midShellMat);
-  const midShell = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius * 0.45, radius * 0.96, height * 0.98, 28, 12, true),
-    midShellMat,
-  );
-  midShell.position.y = height * 0.48;
-  group.add(midShell);
-
-  // Layer 3: Wide sweeping anime wing-curtains behind & flanking shoulders (gives HUGE iconic thumb_max.jpg flare!)
-  const wingGeo = new THREE.PlaneGeometry(radius * 2.55, height * 1.12, 8, 12);
-  const wingPositions = wingGeo.attributes.position;
-  for (let i = 0; i < wingPositions.count; i++) {
-    const x = wingPositions.getX(i);
-    const y = wingPositions.getY(i);
-    // Curve gently forward around sides like an enveloping anime aura wall
-    wingPositions.setZ(i, (x * x) * 0.12 - Math.max(0, y) * 0.04);
+  // Layer 1: Giant Curved Anime Flame Wall BEHIND & FLANKING shoulders (exact thumb_max.jpg!)
+  const wingGeo = new THREE.PlaneGeometry(radius * 2.85, height * 1.14, 12, 14);
+  const wp = wingGeo.attributes.position;
+  for (let i = 0; i < wp.count; i++) {
+    const x = wp.getX(i);
+    // Curve gently forward around left & right flanks like a raging anime cape of fire
+    wp.setZ(i, Math.pow(x / (radius * 1.3), 2) * 0.85);
   }
   wingGeo.computeVertexNormals();
 
-  const wingBackMat = makeFlameMat(11.2, 0.18, true);
-  const wingDarkMat = makeFlameMat(17.9, 0.22, false);
-  flameMats.push(wingBackMat, wingDarkMat);
+  const wingDarkMat = makeFlameMat(17.9, 0.18, 0.0, false);
+  const wingHotMat  = makeFlameMat(5.7,  0.14, 0.0, false);
+  flameMats.push(wingDarkMat, wingHotMat);
 
   const wingDark = new THREE.Mesh(wingGeo, wingDarkMat);
-  wingDark.position.set(0, height * 0.54, -0.58);
+  wingDark.position.set(0, height * 0.54, -0.78);
   group.add(wingDark);
 
-  const wingBack = new THREE.Mesh(wingGeo, wingBackMat);
-  wingBack.position.set(0, height * 0.54, -0.44);
-  group.add(wingBack);
+  const wingHot = new THREE.Mesh(wingGeo, wingHotMat);
+  wingHot.scale.set(0.86, 0.94, 1.0);
+  wingHot.position.set(0, height * 0.50, -0.58);
+  group.add(wingHot);
 
-  // Layer 4: Glowing Concentric Geometric Magic Floor Ring (exact thumb_max.jpg floor circle!)
+  // Layer 2: Thin Translucent Front/Side Licking Flame Wisps (frontFade=0.72 keeps face & chest CLEAR!)
+  const frontWispMat = makeFlameMat(1.3, 0.10, 0.74, false);
+  flameMats.push(frontWispMat);
+  const frontShell = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius * 0.62, radius * 1.08, height * 0.88, 28, 10, true),
+    frontWispMat,
+  );
+  frontShell.position.y = height * 0.44;
+  group.add(frontShell);
+
+  // Layer 3: Glowing Concentric Geometric Magic Floor Ring (exact thumb_max.jpg floor circle!)
   const ringTex = makeMagicFloorRingTex(preset.ring, preset.hot);
   const floorRing = new THREE.Mesh(
-    new THREE.PlaneGeometry(radius * 2.9, radius * 2.9),
+    new THREE.PlaneGeometry(radius * 2.85, radius * 2.85),
     new THREE.MeshBasicMaterial({
       map: ringTex, transparent: true, depthWrite: false,
       blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -339,40 +331,40 @@ export function createPowerAuraVFX(opts = {}) {
   floorRing.position.y = 0.025;
   group.add(floorRing);
 
-  // Layer 5: 20 Razor-Sharp Vertical Rising White-Core Neon Energy Streaks (exact thumb_max.jpg laser streaks!)
+  // Layer 4: 18 Razor-Sharp Vertical Rising White-Core Neon Energy Streaks (exact thumb_max.jpg!)
   const streakTex = makeStreakTex(preset.hot, preset.main);
   const streakMat = new THREE.MeshBasicMaterial({
-    map: streakTex, transparent: true, depthWrite: false,
+    map: streakTex, transparent: true, opacity: 0.92, depthWrite: false,
     blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   });
   const streaks = [];
-  const streakGeo = new THREE.PlaneGeometry(0.18, 1.35);
-  for (let i = 0; i < 20; i++) {
-    const ang = (i / 20) * Math.PI * 2 + (i % 3) * 0.21;
-    const dist = radius * (0.42 + ((i * 37) % 100) / 100 * 0.72);
+  const streakGeo = new THREE.PlaneGeometry(0.14, 1.35);
+  for (let i = 0; i < 18; i++) {
+    const ang = (i / 18) * Math.PI * 2 + (i % 3) * 0.21;
+    const dist = radius * (0.58 + ((i * 37) % 100) / 100 * 0.62);
     const mesh = new THREE.Mesh(streakGeo, streakMat);
     const cross = new THREE.Mesh(streakGeo, streakMat);
     cross.rotation.y = Math.PI / 2;
     mesh.add(cross);
-    const sH = 0.65 + ((i * 53) % 100) / 100 * 1.15;
-    mesh.scale.set(0.8 + ((i * 19) % 10) * 0.06, sH, 1);
+    const sH = 0.55 + ((i * 53) % 100) / 100 * 1.05;
+    mesh.scale.set(0.75 + ((i * 19) % 10) * 0.05, sH, 1);
     group.add(mesh);
     streaks.push({
       mesh, ang, dist,
       phase: (i * 0.173) % 1.0,
-      speed: 0.75 + ((i * 29) % 10) * 0.09,
+      speed: 0.72 + ((i * 29) % 10) * 0.08,
     });
   }
 
-  // Layer 6: 14 Floating Dark Ground Debris Shards levitating inside the aura!
+  // Layer 5: 14 Floating Dark Ground Debris Shards levitating inside the aura!
   const shardMat = new THREE.MeshStandardMaterial({ color: '#1b1822', roughness: 0.75, metalness: 0.15 });
-  const shardGeo = new THREE.DodecahedronGeometry(0.085, 0);
+  const shardGeo = new THREE.DodecahedronGeometry(0.08, 0);
   const shards = [];
   for (let i = 0; i < 14; i++) {
     const m = new THREE.Mesh(shardGeo, shardMat);
     const ang = (i / 14) * Math.PI * 2 + 0.3;
-    const dist = radius * (0.68 + ((i * 41) % 100) / 100 * 0.50);
-    m.scale.setScalar(0.65 + ((i * 23) % 10) * 0.08);
+    const dist = radius * (0.72 + ((i * 41) % 100) / 100 * 0.48);
+    m.scale.setScalar(0.60 + ((i * 23) % 10) * 0.08);
     group.add(m);
     shards.push({
       mesh: m, ang, dist,
@@ -381,27 +373,27 @@ export function createPowerAuraVFX(opts = {}) {
     });
   }
 
-  // Layer 7: Soft Radial Bloom Aura Halo + Real Dynamic Colored PointLight!
-  const bloomHalo = createGlowSprite(preset.main, radius * 3.2, 0.42);
-  bloomHalo.position.set(0, height * 0.44, -0.2);
+  // Layer 6: Subtle Back Bloom Halo (BEHIND character so ZERO white washout!) + Colored PointLight!
+  const bloomHalo = createGlowSprite(preset.main, radius * 2.8, 0.22);
+  bloomHalo.position.set(0, height * 0.45, -0.95);
   group.add(bloomHalo);
 
-  const auraLight = new THREE.PointLight(preset.light, opts.lightIntensity ?? 12.0, 14.0, 1.4);
-  auraLight.position.set(0, 2.2, 0.75);
+  const auraLight = new THREE.PointLight(preset.light, opts.lightIntensity ?? 11.0, 14.0, 1.4);
+  auraLight.position.set(0, 2.3, 0.95);
   group.add(auraLight);
 
   function update(t, intensity = 1.0) {
     group.visible = intensity > 0.01;
     if (!group.visible) return;
-    const pulse = 0.92 + 0.08 * Math.sin(t * 14.0);
+    const pulse = 0.93 + 0.07 * Math.sin(t * 14.0);
     for (const fm of flameMats) {
       fm.uniforms.uTime.value = t;
       fm.uniforms.uIntensity.value = intensity;
     }
     floorRing.rotation.z = t * 0.65;
-    floorRing.material.opacity = Math.min(1, intensity * 0.95);
-    bloomHalo.material.opacity = 0.38 * intensity * pulse;
-    auraLight.intensity = (opts.lightIntensity ?? 12.0) * intensity * pulse;
+    floorRing.material.opacity = Math.min(0.95, intensity * 0.92);
+    bloomHalo.material.opacity = 0.20 * intensity * pulse;
+    auraLight.intensity = (opts.lightIntensity ?? 11.0) * intensity * pulse;
 
     for (const s of streaks) {
       const p = (t * s.speed + s.phase) % 1.0;
@@ -466,20 +458,20 @@ const PORTAL_FRAG = /* glsl */ `
     float arms2 = 0.5 + 0.5 * cos(spiral * 7.0 - uTime * 2.0);
     float swirl = mix(arms1, arms2, 0.35);
 
-    // Blazing white-hot electric outer vortex ring around r = 0.66..0.82!
-    float ringBand = exp(-pow((r - 0.72) / 0.13, 2.0));
+    // Blazing electric outer vortex ring around r = 0.68..0.80 (crisp spiral arms, no whiteout!)
+    float ringBand = exp(-pow((r - 0.74) / 0.10, 2.0));
     float innerVortex = smoothstep(0.06, 0.72, r) * (1.0 - smoothstep(0.76, 1.0, r));
-    float outerHalo = exp(-pow((r - 0.76) / 0.20, 2.0)) * 0.75;
+    float outerHalo = exp(-pow((r - 0.78) / 0.17, 2.0)) * 0.58;
 
-    float energy = innerVortex * (0.45 + 0.75 * swirl) + ringBand * (0.95 + 0.45 * arms1);
-    vec3 col = mix(uDeepCol, uMidCol, clamp(energy * 0.95, 0.0, 1.0));
-    col = mix(col, uCoreCol, smoothstep(0.72, 1.25, energy + ringBand * 0.65));
+    float energy = innerVortex * (0.42 + 0.72 * swirl) + ringBand * (0.85 + 0.40 * arms1);
+    vec3 col = mix(uDeepCol, uMidCol, clamp(energy * 0.92, 0.0, 1.0));
+    col = mix(col, uCoreCol, smoothstep(0.84, 1.32, energy + ringBand * 0.55));
 
-    // Deep dark cosmic swirl center transitioning smoothly into blinding cyan rim
+    // Deep dark cosmic swirl center transitioning smoothly into electric cyan rim
     float centerMask = smoothstep(0.0, 0.18, r);
-    float alpha = clamp((innerVortex * 0.88 + outerHalo + (1.0 - centerMask) * 0.75) * uIntensity, 0.0, 1.0);
+    float alpha = clamp((innerVortex * 0.86 + outerHalo + (1.0 - centerMask) * 0.72) * uIntensity, 0.0, 1.0);
     alpha *= (1.0 - smoothstep(0.86, 1.0, r));
-    gl_FragColor = vec4(col * 1.35, alpha);
+    gl_FragColor = vec4(col * 1.15, alpha);
   }
 `;
 

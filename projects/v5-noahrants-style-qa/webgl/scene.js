@@ -363,15 +363,16 @@ window.renderShowcaseShot = (shotId) => {
     ambLight.intensity = 1.05; dirLight.intensity = 1.10; fillLight.intensity = 1.15;
 
     const tom = MODELS.tom; resetRig(tom, 0.64); tom.root.visible = true;
-    tom.root.position.set(-0.15, 0, 0.35);
-    tom.root.rotation.y = 0.38;
-    tom.head.rotation.set(0.04, -0.24, 0);
+    tom.root.position.set(-0.20, 0, 0.55);
+    tom.root.rotation.y = 0.36;
+    tom.head.rotation.set(0.04, -0.22, 0);
 
-    portalCyan.group.position.set(-0.75, 3.25, -2.05);
+    portalCyan.group.position.set(-1.15, 3.25, -2.35);
+    portalCyan.group.scale.setScalar(0.82);
     portalCyan.update(1.85, 1.0);
 
-    camera.position.set(-0.25, 2.15, 6.75);
-    camera.lookAt(0.0, 2.55, -0.4);
+    camera.position.set(-0.20, 2.20, 7.35);
+    camera.lookAt(0.10, 2.65, -0.5);
     caption = 'behind';
   } else if (shotId === 'vfx_hallway_crowd') {
     // EXACT MATCH TO hq3.jpg!
@@ -391,19 +392,19 @@ window.renderShowcaseShot = (shotId) => {
     auraCrimson.update(0.6, 0.0);
 
     const crowdLayout = [
-      [-1.75, 1.45,  2.25], [ 1.65, 1.55, -2.15],
-      [-2.35, -0.10, 1.55], [ 2.25, -0.25, -1.65],
-      [-1.55, -2.10, 0.95], [ 1.50, -2.20, -1.05],
+      [-1.95, 2.10,  1.25], [ 1.90, 2.25, -1.25],
+      [-2.10, -0.15, 0.95], [ 2.05, -0.25, -0.95],
+      [-1.55, -2.25, 0.55], [ 1.50, -2.30, -0.55],
     ];
     crowdLayout.forEach(([cx, cz, cyaw], i) => {
       const c = CROWD[i]; resetRig(c, 0.62); c.root.visible = true;
       c.root.position.set(cx, 0, cz);
       c.root.rotation.y = cyaw;
-      c.head.rotation.y = (cx > 0 ? -0.35 : 0.35);
+      c.head.rotation.y = (cx > 0 ? -0.45 : 0.45);
     });
 
-    camera.position.set(0, 2.35, 6.85);
-    camera.lookAt(0, 2.55, -0.5);
+    camera.position.set(0, 2.35, 7.65);
+    camera.lookAt(0, 2.55, -0.4);
     caption = 'Gary';
   } else if (shotId === 'vfx_briggs_violet') {
     setSize(720, 1280, 44);
@@ -433,6 +434,7 @@ window.renderShowcaseShot = (shotId) => {
     auraGold.group.position.set(0, 0, 0);
     auraGold.update(1.70, 1.0);
     portalCyan.group.position.set(0.0, 3.55, -2.85);
+    portalCyan.group.scale.setScalar(0.88);
     portalCyan.update(2.40, 0.78);
 
     camera.position.set(0.85, 2.25, 7.85);
@@ -463,7 +465,8 @@ window.renderShowcaseShot = (shotId) => {
 
     const tom = MODELS.tom; resetRig(tom, 0.64); tom.root.visible = true;
     tom.root.rotation.y = 0.34; tom.head.rotation.y = -0.22;
-    portalCyan.group.position.set(-0.65, 3.10, -2.0);
+    portalCyan.group.position.set(-0.85, 3.15, -2.2);
+    portalCyan.group.scale.setScalar(0.84);
     portalCyan.update(2.2, 1.0);
 
     camera.position.set(0.45, 2.88, 3.95);

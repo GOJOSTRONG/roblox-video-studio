@@ -219,19 +219,20 @@ def add_tiered_pauldrons(gb, name, torso, m_plate, m_accent, tiers=3, both_sides
             )
 
 
-def add_hex_rank_badge(gb, name, torso, m_glow, m_core, pos=(0.46, 1.44, 0.58), scale=1.0):
+def add_hex_rank_badge(gb, name, torso, m_glow, m_core, pos=(0.58, 1.44, 0.62), scale=0.96):
     """
     Signature NoahRants Glowing 3D Hexagonal Chest Rank Emblem (thumb_max.jpg, hq2.jpg, hq3.jpg!).
+    Positioned cleanly clear of the coat lapel piping (z=+0.62, x=+0.58) so ALL 6 hexagon edges glow unobstructed!
     """
     badge = gb.add_node(f"{name}_RankBadge", parent=torso, translation=pos, scale=(scale, scale, scale))
     # Outer glowing hexagon ring (6-sided cylinder rotated facing +Z!)
-    outer = gb.add_mesh(f"{name}_HexOuter", make_cylinder(0.29, 0.29, 0.08, segs=6, bevel=0.015), m_glow)
+    outer = gb.add_mesh(f"{name}_HexOuter", make_cylinder(0.28, 0.28, 0.08, segs=6, bevel=0.015), m_glow)
     gb.add_node(f"{name}_HexOuter", parent=badge, mesh_idx=outer, rotation_euler=(math.pi * 0.5, 0.0, math.pi / 6.0))
     # Dark metallic hex inner plate
-    inner = gb.add_mesh(f"{name}_HexInner", make_cylinder(0.21, 0.21, 0.10, segs=6, bevel=0.01), m_core)
+    inner = gb.add_mesh(f"{name}_HexInner", make_cylinder(0.20, 0.20, 0.10, segs=6, bevel=0.01), m_core)
     gb.add_node(f"{name}_HexInner", parent=badge, mesh_idx=inner, rotation_euler=(math.pi * 0.5, 0.0, math.pi / 6.0))
     # Bright glowing center rank bar/sigil!
-    sigil = gb.add_mesh(f"{name}_HexSigil", make_beveled_box(0.16, 0.08, 0.12, 0.02, 2), m_glow)
+    sigil = gb.add_mesh(f"{name}_HexSigil", make_beveled_box(0.15, 0.075, 0.12, 0.02, 2), m_glow)
     gb.add_node(f"{name}_HexSigil", parent=badge, mesh_idx=sigil, translation=(0.0, 0.0, 0.01))
 
 
@@ -299,7 +300,7 @@ def export_king_gary_v5():
 
     # Open Obsidian-Crimson/Cyan Neon Trench Coat + Glowing Hex Chest Rank Badge + Sleeve Stripes!
     add_neon_trench_coat(gb, name, torso, arm_l, arm_r, m_coat, m_crimson, m_cyan, long_skirts=True, collar_h=0.36)
-    add_hex_rank_badge(gb, name, torso, m_crimson, m_core, pos=(0.48, 1.42, 0.59), scale=1.08)
+    add_hex_rank_badge(gb, name, torso, m_crimson, m_core, pos=(0.60, 1.42, 0.62), scale=0.98)
     add_sleeve_rank_bars(gb, name, arm_l, arm_r, m_cyan, count=3)
 
     # Diagonal glowing cross-chest sash + belt buckle
@@ -400,7 +401,7 @@ def export_valley_tom_v5():
     # Commander Long Steel-Gold Coat + 3-Tier Stacked Gold Shoulder Pauldrons + Glowing Gold Hex Emblem (exact hq2.jpg!)
     add_neon_trench_coat(gb, name, torso, arm_l, arm_r, m_coat, m_gold, m_gold_glow, long_skirts=True, collar_h=0.40)
     add_tiered_pauldrons(gb, name, torso, m_gold, m_gold_glow, tiers=3, both_sides=True)
-    add_hex_rank_badge(gb, name, torso, m_gold_glow, m_core, pos=(0.48, 1.38, 0.59), scale=1.22)
+    add_hex_rank_badge(gb, name, torso, m_gold_glow, m_core, pos=(0.62, 1.38, 0.62), scale=1.08)
 
     # Gold military chest frog-clasps
     clasp_geo = gb.add_mesh(f"{name}_Clasp", make_beveled_box(0.24, 0.07, 0.08, 0.015, 2), m_gold)
@@ -420,7 +421,7 @@ def export_valley_tom_v5():
     wave_locks = [
         ("Wave_Main1", [(-0.46, 1.24, 0.24, 1.55), (-0.16, 1.48, 0.54, 1.52), (0.34, 1.54, 0.48, 1.18), (0.72, 1.40, 0.24, 0.16)], m_hair_hi, -0.18),
         ("Wave_Main2", [(-0.36, 1.32, 0.06, 1.58), (0.04, 1.56, 0.34, 1.50), (0.50, 1.58, 0.26, 1.10), (0.82, 1.42, 0.06, 0.14)], m_hair_hi, -0.14),
-        ("Wave_Front", [(-0.52, 1.18, 0.32, 1.44), (-0.30, 1.30, 0.62, 1.30), (0.10, 1.32, 0.66, 0.92), (0.44, 1.22, 0.56, 0.14)], m_hair, -0.12),
+        ("Wave_Front", [(-0.52, 1.12, 0.34, 1.52), (-0.28, 1.22, 0.64, 1.38), (0.12, 1.24, 0.66, 0.98), (0.48, 1.16, 0.56, 0.14)], m_hair, -0.12),
         ("Wave_TopBack", [(-0.24, 1.36, -0.14, 1.54), (0.14, 1.54, -0.04, 1.36), (0.54, 1.48, -0.12, 0.88), (0.78, 1.32, -0.26, 0.14)], m_hair, -0.10),
         ("Wave_TempleL", [(-0.48, 1.22, 0.18, 1.42), (-0.66, 0.96, 0.34, 1.26), (-0.68, 0.64, 0.34, 0.80), (-0.62, 0.42, 0.30, 0.12)], m_hair_sh, 0.20),
         ("Wave_TempleR", [(0.48, 1.24, 0.18, 1.42), (0.66, 0.96, 0.34, 1.26), (0.68, 0.64, 0.34, 0.80), (0.62, 0.42, 0.30, 0.12)], m_hair_sh, -0.20),
@@ -481,7 +482,7 @@ def export_briggs_prince_v5():
 
     add_neon_trench_coat(gb, name, torso, arm_l, arm_r, m_coat, m_magenta, m_gold, long_skirts=True, collar_h=0.42)
     add_tiered_pauldrons(gb, name, torso, m_coat, m_gold, tiers=2, both_sides=True)
-    add_hex_rank_badge(gb, name, torso, m_magenta, m_core, pos=(0.48, 1.42, 0.59), scale=1.10)
+    add_hex_rank_badge(gb, name, torso, m_magenta, m_core, pos=(0.62, 1.42, 0.62), scale=1.00)
     add_sleeve_rank_bars(gb, name, arm_l, arm_r, m_gold, count=4)
 
     # Chunky Gold Medallion over inner royal violet tunic
@@ -570,7 +571,7 @@ def export_stepmom_queen_v5():
 
     add_neon_trench_coat(gb, name, torso, arm_l, arm_r, m_coat, m_gold, m_ruby, long_skirts=True, collar_h=0.44)
     add_tiered_pauldrons(gb, name, torso, m_gold, m_ruby, tiers=2, both_sides=True)
-    add_hex_rank_badge(gb, name, torso, m_ruby, m_core, pos=(0.46, 1.42, 0.59), scale=1.08)
+    add_hex_rank_badge(gb, name, torso, m_ruby, m_core, pos=(0.60, 1.42, 0.62), scale=0.98)
 
     # --- SLEEK SOVEREIGN SIDE-PARTED ANIME WAVES + HIGH CHIGNON BUN + EMBEDDED CROWN ---
     hair = gb.add_node(f"{name}_Hair", parent=head)
