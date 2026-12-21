@@ -1,0 +1,1841 @@
+{
+ "duration": 90.515,
+ "segments": [
+  {
+   "id": "s00",
+   "tag": "part2_recap",
+   "text": "Last time on Coronation Night, blind Prince Gary returned with Mister Tom and summoned his elemental cats!",
+   "start": 0.0,
+   "end": 5.161
+  },
+  {
+   "id": "s01",
+   "tag": "fake_hug",
+   "text": "Seeing the whole town watching, his scheming stepmother faked tears of joy, rushed forward, and pulled blind Gary into a tight hug.",
+   "start": 5.561,
+   "end": 12.629
+  },
+  {
+   "id": "s02",
+   "tag": "hidden_blade",
+   "text": "Behind his back, her smile turned ice cold. Quietly drawing a hidden silver blade from her cloak, she raised it to strike!",
+   "start": 13.029,
+   "end": 19.849
+  },
+  {
+   "id": "drop_dagger",
+   "tag": "silence",
+   "text": "",
+   "start": 20.249479166666667,
+   "end": 20.799479166666668
+  },
+  {
+   "id": "s03",
+   "tag": "log_exchange",
+   "text": "Poof! Thick white smoke and swirling leaves burst across the stage! Her blade jammed straight into a wooden log, Ninja Cat swapped Gary out using the shinobi log exchange!",
+   "start": 20.799,
+   "end": 30.95
+  },
+  {
+   "id": "s04",
+   "tag": "exposed",
+   "text": "As the smoke cleared, Gary stood completely untouched beside Ninja Cat. Caught with her blade stuck in solid wood, the stepmother was exposed before everyone!",
+   "start": 31.35,
+   "end": 39.542
+  },
+  {
+   "id": "s05",
+   "tag": "lightning_disarm",
+   "text": "Panicking, Briggs snatched a royal greatsword and charged straight at Gary. Gary never flinched. One silent snap sent Lightning Cat streaking through Briggs's blade!",
+   "start": 39.942,
+   "end": 48.832
+  },
+  {
+   "id": "s06",
+   "tag": "aurora_spin",
+   "text": "Briggs's sword clattered across the stones as Aurora Spirit Cat orbited him in glowing neon ribbons, spinning him completely off balance!",
+   "start": 49.232,
+   "end": 57.791
+  },
+  {
+   "id": "s07",
+   "tag": "frost_capture",
+   "text": "Then towering Frost Guardian Cat slammed the ground, locking both Briggs and his stepmother's boots in solid crystal ice, ending their scheme forever!",
+   "start": 58.191,
+   "end": 66.571
+  },
+  {
+   "id": "s08",
+   "tag": "crowning",
+   "text": "As golden lanterns rose across the night sky, rugged Mister Tom walked onstage, signed the victory into Gary's palm, and placed King Sterling's golden crown upon his head.",
+   "start": 66.971,
+   "end": 76.502
+  },
+  {
+   "id": "s09",
+   "tag": "king_gary",
+   "text": "They called him weak because he was mute and blind. With loyal cats and one true friend, King Gary proved true strength comes from the heart!",
+   "start": 76.902,
+   "end": 85.001
+  },
+  {
+   "id": "s10",
+   "tag": "trilogy_cta",
+   "text": "Missed Parts One or Two? Watch them on the channel and subscribe!",
+   "start": 85.401,
+   "end": 88.465
+  },
+  {
+   "id": "end_hold",
+   "tag": "silence",
+   "text": "",
+   "start": 88.8649166666667,
+   "end": 90.5149166666667
+  }
+ ],
+ "words": [
+  {
+   "text": "Last",
+   "start": 0.05,
+   "end": 0.238,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "time",
+   "start": 0.248,
+   "end": 0.415,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "on",
+   "start": 0.425,
+   "end": 0.519,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Coronation",
+   "start": 0.519,
+   "end": 0.988,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Night",
+   "start": 0.988,
+   "end": 1.206,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "blind",
+   "start": 1.435,
+   "end": 1.738,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Prince",
+   "start": 1.738,
+   "end": 1.977,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Gary",
+   "start": 1.977,
+   "end": 2.258,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "returned",
+   "start": 2.258,
+   "end": 2.592,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "with",
+   "start": 2.592,
+   "end": 2.696,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Mister",
+   "start": 2.706,
+   "end": 3.008,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Tom",
+   "start": 3.008,
+   "end": 3.321,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "and",
+   "start": 3.613,
+   "end": 3.685,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "summoned",
+   "start": 3.685,
+   "end": 4.05,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "his",
+   "start": 4.06,
+   "end": 4.248,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "elemental",
+   "start": 4.258,
+   "end": 4.602,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "cats",
+   "start": 4.602,
+   "end": 5.071,
+   "seg": "s00",
+   "tag": "part2_recap"
+  },
+  {
+   "text": "Seeing",
+   "start": 5.611,
+   "end": 5.865,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "the",
+   "start": 5.876,
+   "end": 5.929,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "whole",
+   "start": 5.929,
+   "end": 6.162,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "town",
+   "start": 6.172,
+   "end": 6.479,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "watching",
+   "start": 6.479,
+   "end": 6.893,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "his",
+   "start": 6.935,
+   "end": 7.073,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "scheming",
+   "start": 7.073,
+   "end": 7.38,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "stepmother",
+   "start": 7.38,
+   "end": 7.888,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "faked",
+   "start": 7.899,
+   "end": 8.291,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "tears",
+   "start": 8.291,
+   "end": 8.641,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "of",
+   "start": 8.641,
+   "end": 8.715,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "joy",
+   "start": 8.725,
+   "end": 9.16,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "rushed",
+   "start": 9.615,
+   "end": 9.838,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "forward",
+   "start": 9.838,
+   "end": 10.272,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "and",
+   "start": 10.579,
+   "end": 10.664,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "pulled",
+   "start": 10.674,
+   "end": 10.971,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "blind",
+   "start": 10.982,
+   "end": 11.352,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "Gary",
+   "start": 11.363,
+   "end": 11.702,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "into",
+   "start": 11.797,
+   "end": 11.967,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "a",
+   "start": 11.967,
+   "end": 12.009,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "tight",
+   "start": 12.009,
+   "end": 12.221,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "hug",
+   "start": 12.221,
+   "end": 12.539,
+   "seg": "s01",
+   "tag": "fake_hug"
+  },
+  {
+   "text": "Behind",
+   "start": 13.079,
+   "end": 13.31,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "his",
+   "start": 13.31,
+   "end": 13.404,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "back",
+   "start": 13.404,
+   "end": 13.783,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "her",
+   "start": 13.94,
+   "end": 14.045,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "smile",
+   "start": 14.056,
+   "end": 14.581,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "turned",
+   "start": 14.591,
+   "end": 14.875,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "ice",
+   "start": 14.949,
+   "end": 15.159,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "cold",
+   "start": 15.159,
+   "end": 15.505,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "Quietly",
+   "start": 15.852,
+   "end": 16.22,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "drawing",
+   "start": 16.23,
+   "end": 16.671,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "a",
+   "start": 16.671,
+   "end": 16.713,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "hidden",
+   "start": 16.724,
+   "end": 17.112,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "silver",
+   "start": 17.112,
+   "end": 17.449,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "blade",
+   "start": 17.449,
+   "end": 17.69,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "from",
+   "start": 17.69,
+   "end": 17.795,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "her",
+   "start": 17.795,
+   "end": 17.879,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "cloak",
+   "start": 17.879,
+   "end": 18.226,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "she",
+   "start": 18.551,
+   "end": 18.73,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "raised",
+   "start": 18.73,
+   "end": 19.119,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "it",
+   "start": 19.119,
+   "end": 19.182,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "to",
+   "start": 19.182,
+   "end": 19.245,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "strike",
+   "start": 19.245,
+   "end": 19.759,
+   "seg": "s02",
+   "tag": "hidden_blade"
+  },
+  {
+   "text": "Poof",
+   "start": 20.849,
+   "end": 21.147,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "Thick",
+   "start": 21.526,
+   "end": 21.679,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "white",
+   "start": 21.69,
+   "end": 21.915,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "smoke",
+   "start": 21.915,
+   "end": 22.397,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "and",
+   "start": 22.54,
+   "end": 22.632,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "swirling",
+   "start": 22.632,
+   "end": 23.268,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "leaves",
+   "start": 23.278,
+   "end": 23.667,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "burst",
+   "start": 23.759,
+   "end": 24.026,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "across",
+   "start": 24.026,
+   "end": 24.364,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "the",
+   "start": 24.374,
+   "end": 24.436,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "stage",
+   "start": 24.446,
+   "end": 24.917,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "Her",
+   "start": 25.255,
+   "end": 25.327,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "blade",
+   "start": 25.327,
+   "end": 25.604,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "jammed",
+   "start": 25.614,
+   "end": 25.962,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "straight",
+   "start": 25.972,
+   "end": 26.403,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "into",
+   "start": 26.474,
+   "end": 26.659,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "a",
+   "start": 26.659,
+   "end": 26.761,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "wooden",
+   "start": 26.761,
+   "end": 27.007,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "log",
+   "start": 27.007,
+   "end": 27.335,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "Ninja",
+   "start": 27.684,
+   "end": 27.95,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "Cat",
+   "start": 27.95,
+   "end": 28.227,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "swapped",
+   "start": 28.37,
+   "end": 28.749,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "Gary",
+   "start": 28.749,
+   "end": 29.046,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "out",
+   "start": 29.046,
+   "end": 29.261,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "using",
+   "start": 29.272,
+   "end": 29.548,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "the",
+   "start": 29.548,
+   "end": 29.599,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "shinobi",
+   "start": 29.599,
+   "end": 30.04,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "log",
+   "start": 30.04,
+   "end": 30.265,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "exchange",
+   "start": 30.265,
+   "end": 30.86,
+   "seg": "s03",
+   "tag": "log_exchange"
+  },
+  {
+   "text": "As",
+   "start": 31.4,
+   "end": 31.504,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "the",
+   "start": 31.504,
+   "end": 31.566,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "smoke",
+   "start": 31.566,
+   "end": 31.848,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "cleared",
+   "start": 31.848,
+   "end": 32.275,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "Gary",
+   "start": 32.598,
+   "end": 32.816,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "stood",
+   "start": 32.827,
+   "end": 33.087,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "completely",
+   "start": 33.087,
+   "end": 33.598,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "untouched",
+   "start": 33.608,
+   "end": 34.171,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "beside",
+   "start": 34.181,
+   "end": 34.608,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "Ninja",
+   "start": 34.608,
+   "end": 34.796,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "Cat",
+   "start": 34.796,
+   "end": 35.181,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "Caught",
+   "start": 35.525,
+   "end": 35.723,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "with",
+   "start": 35.723,
+   "end": 35.827,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "her",
+   "start": 35.827,
+   "end": 35.91,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "blade",
+   "start": 35.91,
+   "end": 36.212,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "stuck",
+   "start": 36.223,
+   "end": 36.535,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "in",
+   "start": 36.535,
+   "end": 36.618,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "solid",
+   "start": 36.629,
+   "end": 36.962,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "wood",
+   "start": 36.962,
+   "end": 37.171,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "the",
+   "start": 37.504,
+   "end": 37.577,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "stepmother",
+   "start": 37.587,
+   "end": 37.993,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "was",
+   "start": 37.993,
+   "end": 38.087,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "exposed",
+   "start": 38.087,
+   "end": 38.556,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "before",
+   "start": 38.556,
+   "end": 38.921,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "everyone",
+   "start": 39.025,
+   "end": 39.452,
+   "seg": "s04",
+   "tag": "exposed"
+  },
+  {
+   "text": "Panicking",
+   "start": 39.992,
+   "end": 40.381,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Briggs",
+   "start": 40.402,
+   "end": 40.791,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "snatched",
+   "start": 40.914,
+   "end": 41.273,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "a",
+   "start": 41.273,
+   "end": 41.314,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "royal",
+   "start": 41.324,
+   "end": 41.672,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "greatsword",
+   "start": 41.682,
+   "end": 42.205,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "and",
+   "start": 42.318,
+   "end": 42.441,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "charged",
+   "start": 42.451,
+   "end": 42.779,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "straight",
+   "start": 42.779,
+   "end": 43.025,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "at",
+   "start": 43.025,
+   "end": 43.096,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Gary",
+   "start": 43.107,
+   "end": 43.445,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Gary",
+   "start": 43.773,
+   "end": 43.936,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "never",
+   "start": 43.937,
+   "end": 44.182,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "flinched",
+   "start": 44.182,
+   "end": 44.643,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "One",
+   "start": 44.982,
+   "end": 45.156,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "silent",
+   "start": 45.166,
+   "end": 45.473,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "snap",
+   "start": 45.473,
+   "end": 45.852,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "sent",
+   "start": 45.955,
+   "end": 46.232,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Lightning",
+   "start": 46.242,
+   "end": 46.59,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Cat",
+   "start": 46.6,
+   "end": 46.898,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "streaking",
+   "start": 47.062,
+   "end": 47.594,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "through",
+   "start": 47.717,
+   "end": 47.922,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Briggs's",
+   "start": 47.932,
+   "end": 48.342,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "blade",
+   "start": 48.342,
+   "end": 48.742,
+   "seg": "s05",
+   "tag": "lightning_disarm"
+  },
+  {
+   "text": "Briggs's",
+   "start": 49.282,
+   "end": 49.695,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "sword",
+   "start": 49.705,
+   "end": 50.046,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "clattered",
+   "start": 50.057,
+   "end": 50.418,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "across",
+   "start": 50.418,
+   "end": 50.769,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "the",
+   "start": 50.78,
+   "end": 50.862,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "stones",
+   "start": 50.873,
+   "end": 51.441,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "as",
+   "start": 51.689,
+   "end": 51.833,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "Aurora",
+   "start": 51.833,
+   "end": 52.309,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "Spirit",
+   "start": 52.309,
+   "end": 52.691,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "Cat",
+   "start": 52.701,
+   "end": 53.011,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "orbited",
+   "start": 53.114,
+   "end": 53.414,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "him",
+   "start": 53.414,
+   "end": 53.61,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "in",
+   "start": 53.734,
+   "end": 53.827,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "glowing",
+   "start": 53.827,
+   "end": 54.354,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "neon",
+   "start": 54.354,
+   "end": 54.726,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "ribbons",
+   "start": 54.726,
+   "end": 55.16,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "spinning",
+   "start": 55.46,
+   "end": 55.842,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "him",
+   "start": 55.842,
+   "end": 56.09,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "completely",
+   "start": 56.1,
+   "end": 56.792,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "off",
+   "start": 56.875,
+   "end": 57.123,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "balance",
+   "start": 57.133,
+   "end": 57.701,
+   "seg": "s06",
+   "tag": "aurora_spin"
+  },
+  {
+   "text": "Then",
+   "start": 58.241,
+   "end": 58.481,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "towering",
+   "start": 58.491,
+   "end": 58.939,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "Frost",
+   "start": 58.939,
+   "end": 59.283,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "Guardian",
+   "start": 59.283,
+   "end": 59.606,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "Cat",
+   "start": 59.606,
+   "end": 59.918,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "slammed",
+   "start": 60.043,
+   "end": 60.522,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "the",
+   "start": 60.522,
+   "end": 60.575,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "ground",
+   "start": 60.575,
+   "end": 60.97,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "locking",
+   "start": 61.345,
+   "end": 61.616,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "both",
+   "start": 61.627,
+   "end": 61.939,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "Briggs",
+   "start": 61.95,
+   "end": 62.418,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "and",
+   "start": 62.554,
+   "end": 62.647,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "his",
+   "start": 62.658,
+   "end": 62.752,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "stepmother's",
+   "start": 62.762,
+   "end": 63.22,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "boots",
+   "start": 63.231,
+   "end": 63.502,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "in",
+   "start": 63.502,
+   "end": 63.637,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "solid",
+   "start": 63.637,
+   "end": 64.075,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "crystal",
+   "start": 64.085,
+   "end": 64.439,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "ice",
+   "start": 64.439,
+   "end": 64.762,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "ending",
+   "start": 65.147,
+   "end": 65.335,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "their",
+   "start": 65.345,
+   "end": 65.491,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "scheme",
+   "start": 65.502,
+   "end": 65.845,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "forever",
+   "start": 65.856,
+   "end": 66.481,
+   "seg": "s07",
+   "tag": "frost_capture"
+  },
+  {
+   "text": "As",
+   "start": 67.021,
+   "end": 67.128,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "golden",
+   "start": 67.128,
+   "end": 67.459,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "lanterns",
+   "start": 67.459,
+   "end": 67.876,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "rose",
+   "start": 67.876,
+   "end": 68.164,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "across",
+   "start": 68.164,
+   "end": 68.527,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "the",
+   "start": 68.527,
+   "end": 68.591,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "night",
+   "start": 68.591,
+   "end": 68.816,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "sky",
+   "start": 68.816,
+   "end": 69.296,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "rugged",
+   "start": 69.66,
+   "end": 69.959,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "Mister",
+   "start": 69.959,
+   "end": 70.269,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "Tom",
+   "start": 70.269,
+   "end": 70.589,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "walked",
+   "start": 70.6,
+   "end": 70.888,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "onstage",
+   "start": 70.899,
+   "end": 71.593,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "signed",
+   "start": 71.925,
+   "end": 72.149,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "the",
+   "start": 72.149,
+   "end": 72.202,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "victory",
+   "start": 72.202,
+   "end": 72.769,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "into",
+   "start": 72.779,
+   "end": 72.929,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "Gary's",
+   "start": 72.929,
+   "end": 73.281,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "palm",
+   "start": 73.281,
+   "end": 73.634,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "and",
+   "start": 74.008,
+   "end": 74.061,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "placed",
+   "start": 74.072,
+   "end": 74.382,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "King",
+   "start": 74.382,
+   "end": 74.638,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "Sterling's",
+   "start": 74.638,
+   "end": 75.119,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "golden",
+   "start": 75.119,
+   "end": 75.472,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "crown",
+   "start": 75.472,
+   "end": 75.824,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "upon",
+   "start": 75.824,
+   "end": 76.059,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "his",
+   "start": 76.059,
+   "end": 76.145,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "head",
+   "start": 76.145,
+   "end": 76.412,
+   "seg": "s08",
+   "tag": "crowning"
+  },
+  {
+   "text": "They",
+   "start": 76.952,
+   "end": 77.027,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "called",
+   "start": 77.037,
+   "end": 77.23,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "him",
+   "start": 77.23,
+   "end": 77.368,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "weak",
+   "start": 77.368,
+   "end": 77.657,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "because",
+   "start": 77.785,
+   "end": 78.052,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "he",
+   "start": 78.052,
+   "end": 78.116,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "was",
+   "start": 78.116,
+   "end": 78.255,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "mute",
+   "start": 78.255,
+   "end": 78.629,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "and",
+   "start": 78.736,
+   "end": 78.821,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "blind",
+   "start": 78.832,
+   "end": 79.345,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "With",
+   "start": 79.698,
+   "end": 79.815,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "loyal",
+   "start": 79.826,
+   "end": 80.146,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "cats",
+   "start": 80.157,
+   "end": 80.563,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "and",
+   "start": 80.723,
+   "end": 80.948,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "one",
+   "start": 80.958,
+   "end": 81.257,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "true",
+   "start": 81.257,
+   "end": 81.514,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "friend",
+   "start": 81.514,
+   "end": 81.888,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "King",
+   "start": 82.24,
+   "end": 82.465,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "Gary",
+   "start": 82.475,
+   "end": 82.796,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "proved",
+   "start": 82.807,
+   "end": 83.17,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "true",
+   "start": 83.245,
+   "end": 83.597,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "strength",
+   "start": 83.597,
+   "end": 84.089,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "comes",
+   "start": 84.26,
+   "end": 84.473,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "from",
+   "start": 84.473,
+   "end": 84.569,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "the",
+   "start": 84.569,
+   "end": 84.601,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "heart",
+   "start": 84.601,
+   "end": 84.911,
+   "seg": "s09",
+   "tag": "king_gary"
+  },
+  {
+   "text": "Missed",
+   "start": 85.451,
+   "end": 85.6,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "Parts",
+   "start": 85.6,
+   "end": 85.833,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "One",
+   "start": 85.833,
+   "end": 86.023,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "or",
+   "start": 86.023,
+   "end": 86.108,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "Two",
+   "start": 86.119,
+   "end": 86.436,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "Watch",
+   "start": 86.786,
+   "end": 86.966,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "them",
+   "start": 86.966,
+   "end": 87.061,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "on",
+   "start": 87.061,
+   "end": 87.125,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "the",
+   "start": 87.125,
+   "end": 87.178,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "channel",
+   "start": 87.189,
+   "end": 87.559,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "and",
+   "start": 87.761,
+   "end": 87.824,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  },
+  {
+   "text": "subscribe",
+   "start": 87.824,
+   "end": 88.375,
+   "seg": "s10",
+   "tag": "trilogy_cta"
+  }
+ ]
+}
