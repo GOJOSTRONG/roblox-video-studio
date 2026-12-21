@@ -220,9 +220,9 @@ async function main() {
 
     // Sheet 2: Close-Up Craft, Triple Matte-Satin 3D Hair Fixes & Strict 1-by-1 Solo Shots!
     await renderGrid3x3(page, ffmpegBin, [
-      ['1. Stepmother NEW Matte-Satin 3D Hair + Crown Close-Up', at('s04', 0.48), { pos: [269.4, 3.42, -5.0], look: [269.4, 3.25, -7.9], fov: 34 }, true],
-      ['2. Briggs NEW Matte-Satin 3D Hair + Smirk Close-Up', at('s04', 0.85), { pos: [271.15, 3.42, -4.9], look: [271.15, 3.22, -7.75], fov: 34 }, true],
-      ['3. Rugged Valley Tom NEW Hair + Beard + Cloak Close-Up', at('s03', 0.35), { pos: [89.45, 2.22, 2.55], look: [90.75, 1.92, 0.60], fov: 34 }, true],
+      ['1. Stepmother NEW Smooth 3D Hair + Seated Crown Close-Up', at('s04', 0.48), { pos: [269.4, 3.45, -4.6], look: [269.4, 3.25, -7.9], fov: 38 }, true],
+      ['2. Briggs NEW Smooth 3D Hair + Smirk Close-Up', at('s04', 0.85), { pos: [271.15, 3.45, -4.5], look: [271.15, 3.22, -7.75], fov: 38 }, true],
+      ['3. Rugged Valley Tom NEW Hair + Beard + Cloak Close-Up', at('s03', 0.35), { pos: [90.20, 2.22, 3.65], look: [91.15, 1.98, 0.50], fov: 36 }, true],
       ['4. 1-by-1 SOLO Ninja Cat on Cabin Beam', at('s02', 0.58)],
       ['5. 1-by-1 SOLO Knight Cat at Cabin Doorway', at('s02', 0.86)],
       ['6. Blind Gary Radiant Mute Smile (Understood)', at('s03', 0.86)],

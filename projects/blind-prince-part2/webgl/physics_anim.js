@@ -111,15 +111,15 @@ export function createGroundedRig(glbScene, faceMap, baseScale = 0.56, opts = {}
     if (opts.hidePattern && opts.hidePattern.test(o.name)) o.visible = false;
     if (opts.recolorTorso && /TorsoMesh|Sleeve|Pants|Apron/i.test(o.name)) {
       o.material = o.material.clone();
-      o.material.map = null;
+      o.material.map = null; o.material.normalMap = null; o.material.roughnessMap = null;
       o.material.color.set(opts.recolorTorso);
-      o.material.roughness = 0.72;
+      o.material.roughness = 0.78;
     }
     if (opts.royalGown && /TorsoMesh|Sleeve|Pants|Robe/i.test(o.name)) {
       o.material = o.material.clone();
-      o.material.map = null;
+      o.material.map = null; o.material.normalMap = null; o.material.roughnessMap = null;
       o.material.color.set(opts.royalGown);
-      o.material.roughness = 0.58;
+      o.material.roughness = 0.62;
     }
   });
 
@@ -220,31 +220,29 @@ function buildSculptedLock(pts, w0, w1, thickRatio, mat, segs = 10) {
   return m;
 }
 
-/** Snug contoured head cap hugging a Roblox cube-bevel head cleanly without ballooning! */
-function buildSnugHairCap(mat, yTop = 1.48, ySide = 0.74, extendBack = 0.24) {
+/**
+ * Smooth Head-Hugging Rounded Hair Skull Base — ZERO blocky square helmet walls!
+ * Curves gently inside the sculpted 3D hair locks (matching Gary's native sculpted Roblox hair!).
+ */
+function buildSnugHairCap(mat, yTop = 1.46, backDrop = 0.78) {
   const g = new THREE.Group();
-  // Top crown slab + softly beveled side/back wrap snugly hugging the Roblox head (head half-width ~0.82)
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.50, 1.82 + extendBack * 0.5), mat);
-  top.position.set(0, yTop - 0.16, -0.05 - extendBack * 0.2);
-  top.castShadow = true; g.add(top);
-  // Rounded upper crown crest so silhouette has soft natural curve (NOT flat tabletop or plastic ball!)
-  const crest = new THREE.Mesh(new THREE.SphereGeometry(0.92, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), mat);
-  crest.position.set(0, yTop - 0.30, -0.06); crest.scale.set(1.02, 0.62, 1.04); crest.castShadow = true; g.add(crest);
-  // Left & right temple wraps
-  for (const sx of [-1, 1]) {
-    const side = new THREE.Mesh(new THREE.BoxGeometry(0.24, (yTop - ySide), 1.66), mat);
-    side.position.set(sx * 0.88, (yTop + ySide) * 0.5 - 0.10, -0.14);
-    side.castShadow = true; g.add(side);
-  }
-  // Back head wrap
-  const back = new THREE.Mesh(new THREE.BoxGeometry(1.80, (yTop - ySide) + 0.22, 0.34), mat);
-  back.position.set(0, (yTop + ySide) * 0.5 - 0.16, -0.88 - extendBack * 0.3);
-  back.castShadow = true; g.add(back);
+  // Softly contoured upper scalp cap sitting snugly atop the Roblox head without protruding past the cheeks!
+  const scalp = new THREE.Mesh(new THREE.SphereGeometry(0.90, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), mat);
+  scalp.position.set(0, yTop - 0.52, -0.06);
+  scalp.scale.set(0.98, 0.74, 1.02);
+  scalp.castShadow = true;
+  g.add(scalp);
+  // Smooth rounded rear skull coverage curving neatly behind the ears
+  const rear = new THREE.Mesh(new THREE.SphereGeometry(0.86, 16, 12, Math.PI * 0.72, Math.PI * 1.56, Math.PI * 0.18, Math.PI * 0.62), mat);
+  rear.position.set(0, backDrop + 0.14, -0.14);
+  rear.scale.set(0.98, 1.05, 1.04);
+  rear.castShadow = true;
+  g.add(rear);
   return g;
 }
 
 // =============================================================================
-// 4. STEPMOTHER QUEEN — MATTE-SATIN LAYERED ROYAL HAIR + SEATED CROWN OVERHAUL!
+// 4. STEPMOTHER QUEEN — ORGANIC SCULPTED LAYERED ROYAL HAIR + SEATED CROWN!
 // =============================================================================
 
 export function upgradeStepmomQueen3D(rig) {
@@ -252,7 +250,6 @@ export function upgradeStepmomQueen3D(rig) {
   rig.head.traverse((o) => {
     if (o.isMesh && /Wiz|Hair|Hat|Cap|Brim|Band|Cone/i.test(o.name)) o.visible = false;
   });
-  // Hide Zara's cyan alchemist crystal brooch on torso & add a regal crimson-gold Queen Brooch!
   if (rig.torso) {
     rig.torso.traverse((o) => {
       if (o.isMesh && /Crystal|Gem|Amulet|Pendant|Brooch|Badge|Diamond/i.test(o.name)) o.visible = false;
@@ -262,71 +259,68 @@ export function upgradeStepmomQueen3D(rig) {
   const hairGrp = new THREE.Group();
   rig.head.add(hairGrp);
 
-  // Rich matte-satin raven-plum royal silk (ZERO plastic shine!)
-  const hairBase = new THREE.MeshStandardMaterial({ color: '#2b1932', roughness: 0.64, metalness: 0.04 });
-  const hairMid  = new THREE.MeshStandardMaterial({ color: '#452950', roughness: 0.58, metalness: 0.05 });
+  // Rich soft-satin deep plum-auburn royal silk (warm, clearly 3D, ZERO boxy helmet or black void!)
+  const hairBase = new THREE.MeshStandardMaterial({ color: '#3b2044', roughness: 0.62, metalness: 0.04 });
+  const hairMid  = new THREE.MeshStandardMaterial({ color: '#5c3368', roughness: 0.56, metalness: 0.06 });
   const goldMat  = new THREE.MeshStandardMaterial({ color: '#f8c83c', roughness: 0.22, metalness: 0.86 });
-  const rubyMat  = new THREE.MeshStandardMaterial({ color: '#d81642', roughness: 0.20, metalness: 0.25, emissive: '#58061a', emissiveIntensity: 0.4 });
+  const rubyMat  = new THREE.MeshStandardMaterial({ color: '#e01846', roughness: 0.20, metalness: 0.25, emissive: '#62081e', emissiveIntensity: 0.45 });
 
-  // 1. Snug contoured matte-satin crown cap (lowers hairline cleanly — NO giant bald forehead!)
-  hairGrp.add(buildSnugHairCap(hairBase, 1.50, 0.62, 0.28));
+  // 1. Smooth head-hugging skull cap (NO square box edges!)
+  hairGrp.add(buildSnugHairCap(hairBase, 1.48, 0.72));
 
-  // 2. 7 Sculpted Layered Side-Part Royal Fringe Locks framing her forehead right above her scheming brows!
-  //    Side part at x=+0.34 sweeping smoothly across to the left temple + shorter dramatic sweep on the right!
+  // 2. 9 Graceful Layered Side-Parted Royal Fringe Locks curving naturally across forehead above brows!
   const bangs = [
-    [[0.36, 1.44, 0.62], [0.06, 1.32, 0.86], [-0.28, 1.06, 0.90]],
-    [[0.26, 1.44, 0.64], [-0.14, 1.28, 0.88], [-0.54, 0.96, 0.89]],
-    [[0.08, 1.42, 0.66], [-0.40, 1.20, 0.88], [-0.76, 0.84, 0.84]],
-    [[-0.22, 1.40, 0.62], [-0.66, 1.14, 0.84], [-0.90, 0.72, 0.74]],
-    // Right side dramatic royal sweep
-    [[0.38, 1.44, 0.62], [0.64, 1.26, 0.86], [0.84, 0.94, 0.84]],
-    [[0.52, 1.40, 0.58], [0.80, 1.14, 0.82], [0.94, 0.72, 0.72]],
-    [[0.18, 1.46, 0.56], [-0.06, 1.38, 0.82], [-0.34, 1.18, 0.88]],
+    [[0.36, 1.44, 0.48], [0.06, 1.30, 0.86], [-0.28, 1.02, 0.88]],
+    [[0.22, 1.44, 0.52], [-0.16, 1.26, 0.88], [-0.52, 0.94, 0.87]],
+    [[0.02, 1.40, 0.54], [-0.42, 1.18, 0.87], [-0.74, 0.82, 0.82]],
+    [[-0.24, 1.38, 0.52], [-0.66, 1.12, 0.82], [-0.88, 0.68, 0.70]],
+    [[0.38, 1.44, 0.48], [0.64, 1.24, 0.86], [0.82, 0.92, 0.82]],
+    [[0.50, 1.38, 0.46], [0.76, 1.12, 0.80], [0.90, 0.68, 0.68]],
+    [[0.16, 1.48, 0.44], [-0.08, 1.38, 0.80], [-0.36, 1.16, 0.88]],
+    [[0.44, 1.46, 0.42], [0.68, 1.30, 0.76], [0.84, 1.04, 0.78]],
+    [[-0.08, 1.48, 0.44], [-0.34, 1.36, 0.78], [-0.62, 1.12, 0.84]],
   ];
   bangs.forEach((pts, i) => {
-    hairGrp.add(buildSculptedLock(pts, 0.22, 0.03, 0.65, i % 2 === 0 ? hairBase : hairMid, 9));
+    hairGrp.add(buildSculptedLock(pts, 0.21, 0.03, 0.62, i % 2 === 0 ? hairBase : hairMid, 10));
   });
 
-  // 3. Lush Multi-Layered Cheek & Shoulder Framing Royal Waves (with gentle sway!)
+  // 3. Soft Flowing Tapered Royal Waves framing cheeks & shoulders (sleek curved locks, NOT thick boxes!)
   const wavePivots = [];
   for (const s of [-1, 1]) {
     const piv = new THREE.Group();
-    piv.position.set(s * 0.88, 1.16, 0.05);
-    piv.add(buildSculptedLock([[0, 0.08, 0.22], [s * 0.16, -0.45, 0.26], [s * 0.12, -1.08, 0.14], [s * 0.24, -1.62, -0.04]], 0.26, 0.05, 0.78, hairBase, 12));
-    piv.add(buildSculptedLock([[0, 0.02, -0.08], [s * 0.22, -0.52, -0.10], [s * 0.18, -1.25, -0.16], [s * 0.28, -1.85, -0.22]], 0.28, 0.06, 0.82, hairMid, 12));
-    piv.add(buildSculptedLock([[0, -0.04, -0.36], [s * 0.18, -0.64, -0.44], [s * 0.10, -1.45, -0.42]], 0.26, 0.08, 0.85, hairBase, 10));
+    piv.position.set(s * 0.82, 1.10, 0.04);
+    piv.add(buildSculptedLock([[0, 0.08, 0.20], [s * 0.14, -0.42, 0.22], [s * 0.08, -0.96, 0.12], [s * 0.18, -1.52, -0.04]], 0.22, 0.04, 0.76, hairBase, 12));
+    piv.add(buildSculptedLock([[0, 0.02, -0.10], [s * 0.18, -0.50, -0.12], [s * 0.12, -1.16, -0.18], [s * 0.22, -1.78, -0.22]], 0.24, 0.05, 0.80, hairMid, 12));
+    piv.add(buildSculptedLock([[0, -0.04, -0.36], [s * 0.14, -0.60, -0.44], [s * 0.08, -1.36, -0.42]], 0.22, 0.06, 0.82, hairBase, 10));
     hairGrp.add(piv);
     wavePivots.push({ piv, side: s });
   }
-  // Sculpted back hair cascade
   for (let i = -2; i <= 2; i++) {
-    hairGrp.add(buildSculptedLock([[i * 0.34, 1.24, -0.82], [i * 0.38, 0.35, -0.94], [i * 0.32, -0.68, -0.88]], 0.28, 0.10, 0.80, i % 2 === 0 ? hairBase : hairMid, 10));
+    hairGrp.add(buildSculptedLock([[i * 0.30, 1.18, -0.78], [i * 0.34, 0.32, -0.90], [i * 0.28, -0.68, -0.84]], 0.24, 0.08, 0.80, i % 2 === 0 ? hairBase : hairMid, 10));
   }
 
-  // 4. Regal High Braided Chignon Bun seated high at rear crown
-  const bun = new THREE.Mesh(new THREE.SphereGeometry(0.48, 14, 12), hairMid);
-  bun.position.set(0, 1.72, -0.42); bun.scale.set(1.12, 0.92, 0.95); bun.castShadow = true; hairGrp.add(bun);
-  const bunRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.055, 8, 18), goldMat);
+  // 4. Regal High Chignon Bun + Gold Band seated cleanly at rear crown
+  const bun = new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 12), hairMid);
+  bun.position.set(0, 1.72, -0.42); bun.scale.set(1.10, 0.90, 0.94); bun.castShadow = true; hairGrp.add(bun);
+  const bunRing = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.055, 8, 18), goldMat);
   bunRing.position.set(0, 1.56, -0.42); bunRing.rotation.x = Math.PI / 2; hairGrp.add(bunRing);
 
-  // 5. Cleanly Seated 5-Point Golden Queen Crown resting ABOVE her forehead (100% unobstructed, zero clipping!)
+  // 5. Cleanly Seated 5-Point Golden Queen Crown gleaming prominently above her hairline!
   const crown = new THREE.Group();
-  crown.position.set(0, 1.56, 0.18);
-  const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.64, 0.22, 16, 1, true), goldMat);
+  crown.position.set(0, 1.52, 0.14);
+  const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.22, 16, 1, true), goldMat);
   cBase.position.y = 0.11; crown.add(cBase);
   for (let i = -2; i <= 2; i++) {
     const ang = i * deg(30);
-    const h = i === 0 ? 0.46 : (Math.abs(i) === 1 ? 0.32 : 0.22);
+    const h = i === 0 ? 0.48 : (Math.abs(i) === 1 ? 0.34 : 0.24);
     const sp = new THREE.Mesh(new THREE.ConeGeometry(0.11, h, 4), goldMat);
-    sp.position.set(Math.sin(ang) * 0.58, 0.20 + h / 2, Math.cos(ang) * 0.58);
-    sp.rotation.y = ang;
-    crown.add(sp);
+    sp.position.set(Math.sin(ang) * 0.56, 0.20 + h / 2, Math.cos(ang) * 0.56);
+    sp.rotation.y = ang; crown.add(sp);
   }
   const ruby = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), rubyMat);
-  ruby.position.set(0, 0.24, 0.64); crown.add(ruby);
+  ruby.position.set(0, 0.24, 0.62); crown.add(ruby);
   hairGrp.add(crown);
 
-  // Dark Royal Velvet Cape + Crimson-Gold Queen Chest Brooch covering Zara's chest!
   if (rig.torso) {
     const cape = new THREE.Mesh(new THREE.BoxGeometry(1.78, 2.78, 0.14), new THREE.MeshStandardMaterial({ color: '#4c1028', roughness: 0.78 }));
     cape.position.set(0, 0.55, -0.62); cape.rotation.x = deg(10); cape.castShadow = true; rig.torso.add(cape);
@@ -344,8 +338,7 @@ export function upgradeStepmomQueen3D(rig) {
 }
 
 // =============================================================================
-// 5. RIVAL PRINCE BRIGGS — COMPLETE MATTE-SATIN SCULPTED 3D HAIR OVERHAUL!
-//    (Strips flat Briggs_Bang_0..4, Briggs_Cap, Briggs_SpikeTop_0..4 & Shears!)
+// 5. RIVAL PRINCE BRIGGS — ORGANIC SCULPTED ANIME-ROBLOX 3D HAIR (ZERO BOX HELMET!)
 // =============================================================================
 
 export function upgradeBriggsHair3D(rig) {
@@ -357,44 +350,47 @@ export function upgradeBriggsHair3D(rig) {
   const hairGrp = new THREE.Group();
   rig.head.add(hairGrp);
 
-  // Sleek Midnight-Obsidian Matte-Satin Rival Prince Hair (matching Gary's sculpted Roblox lock style!)
-  const hairDark = new THREE.MeshStandardMaterial({ color: '#1f2433', roughness: 0.60, metalness: 0.05 });
-  const hairHi   = new THREE.MeshStandardMaterial({ color: '#35405c', roughness: 0.54, metalness: 0.07 });
+  // Sleek Royal Espresso-Navy Sculpted Hair (clearly readable highlights, matches Gary's soft satin style!)
+  const hairDark = new THREE.MeshStandardMaterial({ color: '#2b3248', roughness: 0.58, metalness: 0.05 });
+  const hairHi   = new THREE.MeshStandardMaterial({ color: '#47557a', roughness: 0.52, metalness: 0.07 });
 
-  // 1. Snug contoured matte-satin hair cap
-  hairGrp.add(buildSnugHairCap(hairDark, 1.50, 0.68, 0.24));
+  // 1. Smooth head-hugging skull cap (ZERO square corners!)
+  hairGrp.add(buildSnugHairCap(hairDark, 1.48, 0.74));
 
-  // 2. 6 Sharp Layered Front Swoop Bangs (dynamic asymmetrical rival-prince sweep — brows & smirk 100% readable!)
+  // 2. 8 Sleek Layered Front Swoop Bangs (matches Gary's sharp tapered Roblox bangs!)
   const frontLocks = [
-    [[-0.22, 1.48, 0.60], [0.10, 1.32, 0.88], [0.44, 1.00, 0.90]],
-    [[-0.08, 1.50, 0.62], [0.32, 1.30, 0.88], [0.68, 0.94, 0.86]],
-    [[0.22, 1.46, 0.60], [0.58, 1.24, 0.86], [0.86, 0.84, 0.78]],
-    [[-0.36, 1.46, 0.62], [-0.58, 1.26, 0.88], [-0.78, 0.94, 0.84]],
-    [[-0.50, 1.42, 0.56], [-0.78, 1.18, 0.82], [-0.92, 0.78, 0.70]],
-    [[-0.02, 1.48, 0.66], [-0.22, 1.30, 0.90], [-0.36, 1.04, 0.90]],
+    [[-0.24, 1.46, 0.48], [0.08, 1.32, 0.86], [0.42, 0.98, 0.88]],
+    [[-0.08, 1.48, 0.50], [0.30, 1.30, 0.87], [0.64, 0.94, 0.85]],
+    [[0.18, 1.46, 0.48], [0.54, 1.24, 0.85], [0.80, 0.84, 0.78]],
+    [[-0.36, 1.46, 0.48], [-0.56, 1.26, 0.86], [-0.74, 0.92, 0.82]],
+    [[-0.48, 1.42, 0.44], [-0.74, 1.18, 0.80], [-0.86, 0.76, 0.68]],
+    [[-0.02, 1.46, 0.54], [-0.22, 1.28, 0.88], [-0.36, 1.00, 0.88]],
+    [[0.36, 1.42, 0.44], [0.68, 1.16, 0.78], [0.86, 0.74, 0.66]],
+    [[-0.14, 1.48, 0.50], [0.04, 1.34, 0.88], [0.16, 1.04, 0.88]],
   ];
   frontLocks.forEach((pts, i) => {
-    hairGrp.add(buildSculptedLock(pts, 0.22, 0.03, 0.66, i % 2 === 0 ? hairDark : hairHi, 9));
+    hairGrp.add(buildSculptedLock(pts, 0.21, 0.03, 0.64, i % 2 === 0 ? hairDark : hairHi, 10));
   });
 
-  // 3. 5 Dynamic Swept-Upward Crown & Back Rival Spikes (bold 3D anime-Roblox silhouette!)
-  const crownSpikes = [
-    [[0.0, 1.48, 0.16], [0.06, 1.84, -0.18], [0.12, 2.04, -0.56]],
-    [[-0.36, 1.44, 0.12], [-0.56, 1.78, -0.18], [-0.66, 1.92, -0.52]],
-    [[0.38, 1.44, 0.12], [0.58, 1.76, -0.18], [0.68, 1.90, -0.52]],
-    [[-0.24, 1.26, -0.74], [-0.34, 0.86, -1.04], [-0.38, 0.44, -1.16]],
-    [[0.24, 1.26, -0.74], [0.34, 0.86, -1.04], [0.38, 0.44, -1.16]],
+  // 3. 7 Swept Crown Volume & Layered Back Locks (dynamic rival-prince silhouette without awkward spikes!)
+  const crownLocks = [
+    [[-0.04, 1.48, 0.26], [0.04, 1.72, -0.10], [0.10, 1.76, -0.58]],
+    [[-0.32, 1.46, 0.22], [-0.46, 1.68, -0.14], [-0.54, 1.66, -0.58]],
+    [[0.32, 1.46, 0.22], [0.46, 1.68, -0.14], [0.54, 1.66, -0.58]],
+    [[-0.58, 1.38, 0.14], [-0.76, 1.48, -0.22], [-0.82, 1.36, -0.60]],
+    [[0.58, 1.38, 0.14], [0.76, 1.48, -0.22], [0.82, 1.36, -0.60]],
+    [[-0.24, 1.22, -0.72], [-0.32, 0.82, -0.94], [-0.34, 0.44, -0.98]],
+    [[0.24, 1.22, -0.72], [0.32, 0.82, -0.94], [0.34, 0.44, -0.98]],
   ];
-  crownSpikes.forEach((pts, i) => {
-    hairGrp.add(buildSculptedLock(pts, 0.28, 0.04, 0.75, i === 0 ? hairHi : hairDark, 9));
+  crownLocks.forEach((pts, i) => {
+    hairGrp.add(buildSculptedLock(pts, 0.25, 0.05, 0.72, i % 2 === 0 ? hairHi : hairDark, 9));
   });
 
-  // Sharp tapered sideburns framing jaw
+  // Tapered sideburns hugging jaw cleanly
   for (const s of [-1, 1]) {
-    hairGrp.add(buildSculptedLock([[s * 0.86, 1.08, 0.24], [s * 0.90, 0.68, 0.30], [s * 0.82, 0.36, 0.34]], 0.16, 0.03, 0.65, hairDark, 7));
+    hairGrp.add(buildSculptedLock([[s * 0.82, 1.06, 0.20], [s * 0.86, 0.68, 0.26], [s * 0.78, 0.36, 0.30]], 0.15, 0.03, 0.62, hairDark, 7));
   }
 
-  // Royal Burgundy-Gold Rival Prince Cape & Collar Trim!
   if (rig.torso) {
     const cape = new THREE.Mesh(new THREE.BoxGeometry(1.66, 2.35, 0.14), new THREE.MeshStandardMaterial({ color: '#7a1c2e', roughness: 0.75 }));
     cape.position.set(0, 0.62, -0.60); cape.rotation.x = deg(8); cape.castShadow = true; rig.torso.add(cape);
@@ -402,7 +398,7 @@ export function upgradeBriggsHair3D(rig) {
 }
 
 // =============================================================================
-// 6. RUGGED VALLEY OUTCAST MISTER TOM — STRIPS CHEF HAT/BOWTIE + VALLEY HAIR & CLOAK!
+// 6. RUGGED VALLEY OUTCAST MISTER TOM — SMOOTH SALT-AND-PEPPER HAIR + CLOAK!
 // =============================================================================
 
 export function upgradeValleyTom3D(rig) {
@@ -414,28 +410,24 @@ export function upgradeValleyTom3D(rig) {
   const hairGrp = new THREE.Group();
   rig.head.add(hairGrp);
 
-  // Warm weathered salt-and-pepper chestnut-gray hair
-  const hairBrown = new THREE.MeshStandardMaterial({ color: '#5c4b3f', roughness: 0.74, metalness: 0.02 });
-  const hairGray  = new THREE.MeshStandardMaterial({ color: '#968d85', roughness: 0.72, metalness: 0.02 });
+  const hairBrown = new THREE.MeshStandardMaterial({ color: '#614f42', roughness: 0.74, metalness: 0.02 });
+  const hairGray  = new THREE.MeshStandardMaterial({ color: '#9c938a', roughness: 0.72, metalness: 0.02 });
 
-  hairGrp.add(buildSnugHairCap(hairBrown, 1.48, 0.68, 0.26));
+  hairGrp.add(buildSnugHairCap(hairBrown, 1.46, 0.74));
 
-  // Rugged tousled valley forehead & temple locks with silver-gray mentor streaks!
   const tomLocks = [
-    [[-0.45, 1.42, 0.62], [-0.56, 1.24, 0.86], [-0.66, 0.98, 0.84]],
-    [[-0.12, 1.44, 0.64], [-0.18, 1.28, 0.88], [-0.26, 1.06, 0.88]],
-    [[0.18, 1.44, 0.64], [0.30, 1.26, 0.88], [0.42, 1.02, 0.86]],
-    [[0.48, 1.40, 0.60], [0.68, 1.18, 0.84], [0.80, 0.90, 0.78]],
-    // Shaggy rugged neck/back locks
-    [[-0.56, 1.12, -0.78], [-0.62, 0.66, -0.96], [-0.58, 0.32, -0.94]],
-    [[0.0, 1.16, -0.82], [0.0, 0.64, -0.98], [0.0, 0.28, -0.96]],
-    [[0.56, 1.12, -0.78], [0.62, 0.66, -0.96], [0.58, 0.32, -0.94]],
+    [[-0.45, 1.40, 0.50], [-0.56, 1.24, 0.84], [-0.66, 0.96, 0.82]],
+    [[-0.14, 1.42, 0.52], [-0.18, 1.26, 0.86], [-0.26, 1.02, 0.86]],
+    [[0.16, 1.42, 0.52], [0.28, 1.26, 0.86], [0.40, 1.00, 0.84]],
+    [[0.46, 1.38, 0.48], [0.66, 1.18, 0.82], [0.78, 0.88, 0.76]],
+    [[-0.56, 1.10, -0.74], [-0.60, 0.64, -0.92], [-0.56, 0.30, -0.90]],
+    [[0.0, 1.14, -0.78], [0.0, 0.62, -0.94], [0.0, 0.28, -0.92]],
+    [[0.56, 1.10, -0.74], [0.60, 0.64, -0.92], [0.56, 0.30, -0.90]],
   ];
   tomLocks.forEach((pts, i) => {
-    hairGrp.add(buildSculptedLock(pts, 0.23, 0.04, 0.72, i % 3 === 1 ? hairGray : hairBrown, 8));
+    hairGrp.add(buildSculptedLock(pts, 0.22, 0.04, 0.70, i % 3 === 1 ? hairGray : hairBrown, 8));
   });
 
-  // Rugged Earth-Toned Valley Outcast Fur-Trimmed Cloak & Leather Shoulder Mantle!
   if (rig.torso) {
     const cloakMat = new THREE.MeshStandardMaterial({ color: '#3b4d38', roughness: 0.86 });
     const leatherMat = new THREE.MeshStandardMaterial({ color: '#5c3c24', roughness: 0.80 });

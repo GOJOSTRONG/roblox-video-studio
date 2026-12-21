@@ -269,7 +269,8 @@ async function init() {
   keyLight.shadow.camera.near = 2; keyLight.shadow.camera.far = 90;
   keyLight.shadow.camera.left = -22; keyLight.shadow.camera.right = 22;
   keyLight.shadow.camera.top = 22; keyLight.shadow.camera.bottom = -22;
-  keyLight.shadow.bias = -0.0005;
+  keyLight.shadow.bias = -0.0014;
+  keyLight.shadow.normalBias = 0.055;
   scene.add(keyLight);
   scene.add(keyLight.target);
 
@@ -379,9 +380,9 @@ async function init() {
   const barnTabby    = buildGameCat3D('tabby', 0.72);
   const ninjaCat     = buildGameCat3D('ninja', 0.76);
   const knightCat    = buildGameCat3D('knight', 0.80);
-  const lightningCat = buildGameCat3D('lightning', 0.82);
-  const auroraCat    = buildGameCat3D('aurora', 0.84);
-  const frostCat     = buildGameCat3D('frost_guardian', 1.54); // Towering Armored Ice-Lion Guardian!
+  const lightningCat = buildGameCat3D('lightning', 0.86);
+  const auroraCat    = buildGameCat3D('aurora', 0.88);
+  const frostCat     = buildGameCat3D('frost_guardian', 1.85); // Truly Towering Armored Ice-Lion Guardian!
   scene.add(barnTabby.root, ninjaCat.root, knightCat.root, lightningCat.root, auroraCat.root, frostCat.root);
 
   const vfx = createPart2VFX(scene, gameCatPngMap);
@@ -462,13 +463,13 @@ async function init() {
     }
   }
 
-  // Smooth Aurora Spirit Cat canyon figure-8 glide path helper!
+  // Tight 9:16-safe Aurora Spirit Cat canyon figure-8 glide path (100% inside vertical viewport!)
   function evalAuroraCanyonPath(tau) {
-    const dt = clamp((tau - tAuroraSnap) / 6.2, 0, 1.3);
-    const ang = -Math.PI * 0.75 + dt * Math.PI * 2.15;
-    const x = 180 + Math.sin(ang) * 4.55;
-    const z = -2.2 + Math.cos(ang) * 2.65;
-    const y = 0.25 + Math.sin(dt * Math.PI * 2) * 0.35;
+    const dt = clamp((tau - tAuroraSnap) / 5.4, 0, 1.4);
+    const ang = -Math.PI * 0.35 + dt * Math.PI * 1.95;
+    const x = 180.0 + Math.sin(ang) * 2.05;
+    const z = -1.6 + Math.cos(ang * 0.8) * 1.35;
+    const y = 1.15 + Math.sin(dt * Math.PI * 2.2) * 0.48;
     return [x, y, z];
   }
 
@@ -560,83 +561,73 @@ async function init() {
     let flashAmt = 0;
 
     // =========================================================================
-    // COLD OPEN (s00): 4.5s PART 1 RECAP — WET-MOSS SLIP & THUNDER FALLS PLUNGE!
+    // COLD OPEN (s00): 4.5s PART 1 RECAP — UNOBSTRUCTED WATERFALL PLUNGE IN FRONT OF FALLS!
     // =========================================================================
     if (id === 's00') {
       gary.root.visible = true; oakStaff.visible = true; barnTabby.root.visible = true;
-      const fallU = ease('easeInCubic', clamp((p - 0.16) / 0.84));
-      const fallY = lerp(20.1, 6.2, fallU);
-      const fallZ = lerp(-12.6, -9.8, clamp(p * 1.4));
-      const tilt = lerp(0.15, 1.25, clamp(p * 1.6));
-      const wm = Math.sin(t * 16) * 0.7;
+      const fallU = ease('easeInCubic', clamp((p - 0.14) / 0.86));
+      // Gary plunges CLEANLY IN FRONT OF the waterfall curtain (z = -10.5..-8.8) — zero moss-disk clipping!
+      const fallY = lerp(18.6, 6.2, fallU);
+      const fallZ = lerp(-10.5, -8.8, clamp(p * 1.3));
+      const tilt = lerp(0.32, 1.18, clamp(p * 1.5));
+      const wm = Math.sin(t * 15) * 0.65;
 
       gary.pose(t, {
         x: 0.0, y: fallY, z: fallZ, yaw: 0, pitch: -tilt,
         aLx: -2.4 + wm, aRx: -2.3 - wm, aLz: 0.5, aRz: -0.5, lLx: -0.5, lRx: 0.35, seed: 1,
       });
       gary.setFace('focus');
-      oakStaff.position.set(0.95 + Math.sin(t * 2) * 0.3, fallY + 2.1, fallZ + 0.4);
+      oakStaff.position.set(1.05 + Math.sin(t * 2) * 0.28, fallY + 2.0, fallZ + 0.5);
       oakStaff.rotation.set(t * 4.2, t * 2.1, -t * 3.2);
-      barnTabby.sit(t, -0.9, 20.1, -13.1, deg(10), 1.0);
+      barnTabby.sit(t, -1.2, 20.15, -13.0, deg(12), 1.0);
 
       camPos = evalVec3([
-        [T.s00s, -2.4, 21.6, -5.2],
-        [T.s00e, 2.2, fallY + 2.2, -1.8],
+        [T.s00s, -1.8, 19.8, -1.6],
+        [T.s00e, 1.6, fallY + 2.0, 0.2],
       ], t);
-      camLook = [0.0, fallY + 1.4, fallZ];
+      camLook = [0.0, fallY + 1.25, fallZ];
       camFov = 54;
 
     // =========================================================================
-    // SCENE 1 (s01): ROCKY THUNDER FALLS BASIN — UNCONSCIOUS GARY RESCUED BY TOM!
+    // SCENE 1 (s01): ROCKY THUNDER FALLS BASIN — UNOBSTRUCTED RESCUE BY RUGGED TOM!
     // =========================================================================
     } else if (id === 's01') {
       gary.root.visible = true; barnTabby.root.visible = true; tom.root.visible = true;
 
-      // Shot 1A (0..0.46): Unconscious Gary lying on flat wet stones while Barn Tabby nudges his sleeve!
-      // Shot 1B (0.46..1.0): Rugged Mister Tom rushes in, kneels & lifts Gary gently from the water!
-      const tomRun = ease('easeOutCubic', clamp((p - 0.34) / 0.30));
-      const liftU  = ease('easeInOutCubic', clamp((p - 0.68) / 0.28));
+      const tomRun = ease('easeOutCubic', clamp((p - 0.28) / 0.30));
+      const liftU  = ease('easeInOutCubic', clamp((p - 0.64) / 0.30));
 
-      // Gary lying on flat shore stone (pitch = -90 deg lying on back -> gently propped up as Tom lifts him!)
+      // Gary resting visibly on wet river slate left-center (0% blocked by Tom!)
       gary.pose(t, {
-        x: 0.0, y: lerp(0.54, 1.05, liftU), z: lerp(4.2, 4.9, liftU),
-        yaw: deg(-18), pitch: lerp(deg(-84), deg(-34), liftU),
-        aLx: lerp(-0.35, -0.8, liftU), aRx: 0.28, aLz: 0.35, aRz: -0.35, seed: 1,
+        x: -0.35, y: lerp(0.56, 1.12, liftU), z: lerp(4.5, 4.9, liftU),
+        yaw: deg(24), pitch: lerp(deg(-82), deg(-28), liftU),
+        aLx: lerp(-0.35, -0.8, liftU), aRx: 0.28, aLz: 0.32, aRz: -0.32, seed: 1,
       });
       gary.setFace('unconscious');
 
-      // Loyal Barn Tabby pawing urgently at Gary's crimson-scarf sleeve!
+      // Loyal Barn Tabby urgently nudging Gary's left sleeve!
       const nudge = Math.sin(t * 7.5) * 0.14;
-      barnTabby.sit(t, -1.05 + nudge * (1 - liftU), 0.15, 4.45, deg(68), 0.72);
+      barnTabby.sit(t, -1.65 + nudge * (1 - liftU), 0.16, 4.65, deg(68), 0.72);
 
-      // Rugged Valley Outcast Mister Tom hurries in from right bank -> kneels beside Gary -> lifts him safely!
-      const tomX = lerp(5.4, 1.18, tomRun);
-      const tomZ = lerp(6.8, 4.55, tomRun);
-      const tomKneel = ease('easeInOutCubic', clamp((p - 0.56) / 0.18));
+      // Rugged Mister Tom rushes in on the FAR/RIGHT SIDE facing OPEN toward camera so BOTH faces shine!
+      const tomX = lerp(4.8, 1.15, tomRun);
+      const tomZ = lerp(3.4, 3.65, tomRun);
+      const tomKneel = ease('easeInOutCubic', clamp((p - 0.50) / 0.18));
       tom.pose(t, {
-        x: tomX, y: 0.10, z: tomZ, yaw: deg(-82),
-        walkDist: p < 0.62 ? tomRun * 5.2 : null,
+        x: tomX, y: 0.10, z: tomZ, yaw: deg(-36),
+        walkDist: p < 0.56 ? tomRun * 4.8 : null,
         kneel: tomKneel * (1 - liftU * 0.45),
-        lean: tomKneel * 0.28,
-        aLx: lerp(0, -1.25, tomKneel), aRx: lerp(0, -1.25, tomKneel), seed: 4,
+        lean: tomKneel * 0.22,
+        aLx: lerp(0, -1.15, tomKneel), aRx: lerp(0, -1.15, tomKneel), seed: 4,
       });
       tom.setFace('warm');
 
-      if (p < 0.46) {
-        camPos = evalVec3([
-          [T.s01s, -1.6, 2.35, 9.6],
-          [T.s01s + (T.s01e - T.s01s) * 0.46, -0.8, 2.05, 8.2],
-        ], t);
-        camLook = [-0.2, 1.25, 2.6];
-        camFov = 48;
-      } else {
-        camPos = evalVec3([
-          [T.s01s + (T.s01e - T.s01s) * 0.46, 0.8, 2.55, 10.6],
-          [T.s01e, 0.4, 2.35, 9.2],
-        ], t);
-        camLook = [0.4, 1.55, 3.8];
-        camFov = 48;
-      }
+      camPos = evalVec3([
+        [T.s01s, -1.2, 2.55, 10.6],
+        [T.s01e, -0.2, 2.40, 9.5],
+      ], t);
+      camLook = [0.15, 1.45, 3.8];
+      camFov = 48;
 
     // =========================================================================
     // SCENE 2 (s02): TOM'S SPACIOUS VALLEY SHELTER — STRICT 1-BY-1 CAT CUTAWAYS!
@@ -686,55 +677,52 @@ async function init() {
       }
 
     // =========================================================================
-    // SCENE 3 (s03): TACTILE SIGN LANGUAGE & TRUE UNDERSTANDING (EMOTIONAL CORE!)
+    // SCENE 3 (s03): TACTILE SIGN LANGUAGE — OPEN, UNOBSTRUCTED TWO-SHOT & PALM GLOW!
     // =========================================================================
     } else if (id === 's03') {
       gary.root.visible = true; tom.root.visible = true; barnTabby.root.visible = true;
-      const understandU = ease('easeOutCubic', clamp((p - 0.56) / 0.25));
       const signWave = Math.sin(t * 4.8) * 0.14;
 
-      // Gary sitting on warm hearth rug facing right toward kneeling Mister Tom
+      // Angled OPEN (52 deg / -52 deg) toward camera with 2.4u spacing so ZERO shoulders ever block faces or hands!
       gary.pose(t, {
-        x: 89.05, y: 0.04, z: 0.60, yaw: deg(88),
-        kneel: 0.85, lean: 0.10,
-        aLx: -1.18 + signWave * 0.35, aRx: -1.18 - signWave * 0.35,
-        aLz: 0.16, aRz: -0.16, headX: deg(6), seed: 1,
+        x: 88.80, y: 0.04, z: 0.50, yaw: deg(52),
+        kneel: 0.84, lean: 0.08,
+        aLx: -1.16 + signWave * 0.35, aRx: -1.16 - signWave * 0.35,
+        aLz: 0.12, aRz: -0.18, headX: deg(6), seed: 1,
       });
-      gary.setFace(p < 0.54 ? 'serene' : 'smile');
+      gary.setFace(p < 0.52 ? 'serene' : 'smile');
 
-      // Rugged Mister Tom kneeling directly face-to-face with physical palm-to-palm hand contact!
       tom.pose(t, {
-        x: 90.75, y: 0.04, z: 0.60, yaw: deg(-88),
-        kneel: 0.92, lean: 0.14,
-        aLx: -1.24 - signWave * 0.55, aRx: -1.24 + signWave * 0.55,
-        aLz: 0.18, aRz: -0.18, headX: deg(8), seed: 4,
+        x: 91.15, y: 0.04, z: 0.50, yaw: deg(-52),
+        kneel: 0.90, lean: 0.10,
+        aLx: -1.22 - signWave * 0.55, aRx: -1.22 + signWave * 0.55,
+        aLz: 0.18, aRz: -0.12, headX: deg(6), seed: 4,
       });
       tom.setFace('gentle');
 
-      // Barn Tabby resting calmly far aside so hands & faces stay 100% uncluttered!
-      barnTabby.sit(t, 88.0, 0.04, -1.6, deg(38), 0.05);
+      barnTabby.sit(t, 87.5, 0.04, -1.8, deg(38), 0.05);
 
-      // Warm glowing golden Tactile Sign Language aura pulsing right where their palms meet!
-      const palmMid = [89.90, 1.38, 0.62];
-      vfx.showTactileSignGlow(t, palmMid, 0.45 + ease('easeOutCubic', clamp(p * 2.2)) * 0.55);
+      // Radiant golden Tactile Sign Language aura shimmering right between their hands!
+      const palmMid = [89.96, 1.38, 1.05];
+      vfx.showTactileSignGlow(t, palmMid, 0.55 + ease('easeOutCubic', clamp(p * 2.2)) * 0.45);
 
-      if (p < 0.46) {
-        // Warm intimate two-shot framing Tom & Gary kneeling face-to-face with glowing joined palms!
+      if (p < 0.48) {
+        // Crystal-clear open two-shot framing BOTH faces + glowing joined palms in center!
         camPos = evalVec3([
-          [T.s03s, 89.95, 2.25, 5.2],
-          [T.s03s + (T.s03e - T.s03s) * 0.46, 89.90, 1.95, 4.1],
+          [T.s03s, 89.98, 2.35, 6.2],
+          [T.s03s + (T.s03e - T.s03s) * 0.48, 89.98, 2.05, 5.1],
         ], t);
-        camLook = [89.90, 1.68, 0.55];
-        camFov = 42;
+        camLook = [89.98, 1.68, 0.72];
+        camFov = 46;
       } else if (p < 0.72) {
-        // Tight emotional close-up on their glowing joined palms + Tom's warm bearded face!
-        camPos = [89.35, 1.72, 3.15];
-        camLook = [90.10, 1.55, 0.58];
-        camFov = 36;
+        // Unobstructed close-up on Tom's caring bearded face & golden tactile glow!
+        camPos = [90.20, 2.15, 4.15];
+        camLook = [91.05, 1.88, 0.65];
+        camFov = 38;
       } else {
-        // Radiant close-up on blind & mute Prince Gary smiling warmly — finally understood!
-        camPos = [91.45, 2.02, 2.95];
-        camLook = [89.05, 1.92, 0.60];
+        // Unobstructed close-up on blind & mute Prince Gary's radiant smile — ZERO Tom blocking!
+        camPos = [89.55, 2.12, 3.65];
+        camLook = [88.80, 1.92, 0.50];
         camFov = 34;
       }
 
@@ -829,8 +817,9 @@ async function init() {
         if (dtL < flightDur) {
           lightningCat.pounce(t, [180.0, 0.2, 0.9], [180.0, 0.85, -2.8], dtL, flightDur, 16.0);
         } else {
-          const postU = ease('easeOutQuart', clamp((rawT - tLightSmash) / 0.75));
-          lightningCat.sit(t, lerp(180.0, 180.35, postU), 0.04, lerp(-3.2, -5.2, postU), deg(16), 0.95);
+          // Heroic centered landing pose right amid the flying pine splinters!
+          const postU = ease('easeOutQuart', clamp((rawT - tLightSmash) / 0.55));
+          lightningCat.sit(t, lerp(180.0, 180.05, postU), 0.04, lerp(-2.9, -3.55, postU), deg(24), 0.95);
         }
         vfx.emitSparkBurst(rawT, tLightSmash, [180.0, 1.05, -2.8], 18, 8.8, '#ffee22', 0.65);
         vfx.emitSparkBurst(rawT, tLightSmash, [180.0, 1.05, -2.8], 12, 6.8, '#22f2ff', 0.58);
@@ -843,18 +832,18 @@ async function init() {
         camLook = [179.6, 1.95, 1.8];
         camFov = 44;
       } else {
-        // Wide dynamic 1-by-1 action framing showing Lightning_Cat smashing the stump into bouncing splinters!
+        // Dead-center heroic 1-by-1 framing showing Lightning_Cat + shattering wooden splinters!
         camPos = evalVec3([
-          [tLightSnap, 183.8, 2.95, 4.2],
-          [tLightSmash, 183.4, 2.45, 0.8],
-          [T.s05e, 182.8, 2.35, -0.8],
+          [tLightSnap, 182.4, 2.35, 2.2],
+          [tLightSmash, 181.8, 2.05, 1.1],
+          [T.s05e, 181.2, 1.95, 0.6],
         ], rawT);
-        camLook = [180.0, 1.15, -2.9];
+        camLook = [180.0, 1.05, -3.25];
         camFov = 48;
       }
 
     // =========================================================================
-    // SCENE 6 (s06): AWAKENING 1-BY-1 — AURORA SPIRIT CAT + MID-STORY SUBSCRIBE POP-UP!
+    // SCENE 6 (s06): AWAKENING 1-BY-1 — AURORA SPIRIT CAT DEAD-CENTER + SUBSCRIBE POP-UP!
     // =========================================================================
     } else if (id === 's06') {
       gary.root.visible = true;
@@ -862,86 +851,89 @@ async function init() {
       auroraCat.root.visible = awakeA;
 
       gary.pose(t, {
-        x: 180.0, y: 0.04, z: 3.4, yaw: deg(180),
+        x: 179.0, y: 0.04, z: 3.4, yaw: deg(165),
         aRx: awakeA ? -1.68 : -0.65, aLx: -0.35, headX: deg(-6), seed: 1,
       });
       gary.setFace('focus');
 
+      let focusPt = [180.0, 1.65, -1.6];
       if (awakeA) {
-        vfx.showSummonSeal(rawT, tAuroraSnap, [180.0, 0.04, 2.2], {
+        vfx.showSummonSeal(rawT, tAuroraSnap, [180.0, 0.04, 1.4], {
           dur: 2.2, scale: 1.05, primaryColor: '#5cf5ff', secondaryColor: '#ff74f0', emblemKey: 'aurora',
         });
         const curP = evalAuroraCanyonPath(t);
         const nxtP = evalAuroraCanyonPath(t + 0.05);
         const yawA = Math.atan2(nxtP[0] - curP[0], nxtP[2] - curP[2]);
         auroraCat.glide(t, curP[0], curP[1], curP[2], yawA, Math.sin(t * 2.5) * 0.24);
-        vfx.showAuroraTrail(evalAuroraCanyonPath, t, 1.25);
+        vfx.showAuroraTrail(evalAuroraCanyonPath, t, 1.15);
+        focusPt = [lerp(180.0, curP[0], 0.55), curP[1] + 0.55, curP[2]];
       }
 
-      // Wide sweeping unobstructed solo tracking shot of Aurora Spirit Cat weaving between rune monoliths!
+      // Actively tracks Aurora_Spirit_Cat so it glides dead-center right beneath the Subscribe pop-up!
       camPos = evalVec3([
-        [T.s06s, 179.2, 3.2, 9.2],
-        [T.s06e, 181.8, 3.5, 8.2],
+        [T.s06s, 179.6, 2.85, 8.6],
+        [T.s06e, 180.8, 3.05, 8.2],
       ], t);
-      camLook = [180.0, 1.65, -1.6];
+      camLook = focusPt;
       camFov = 50;
 
     // =========================================================================
-    // SCENE 7 (s07): AWAKENING 1-BY-1 — TOWERING 1.55x FROST GUARDIAN CAT!
+    // SCENE 7 (s07): AWAKENING 1-BY-1 — TOWERING 1.85x FROST GUARDIAN CAT BESIDE GARY!
     // =========================================================================
     } else if (id === 's07') {
       gary.root.visible = true;
       const rose = rawT >= tFrostRise;
       frostCat.root.visible = rose;
 
+      // Offset Gary cleanly foreground-left so towering 1.85x Frost_Guardian_Cat is 100% UNOBSTRUCTED!
       gary.pose(t, {
-        x: 180.0, y: 0.04, z: 2.2, yaw: 0,
-        aRx: -1.25, aLx: -0.45, headX: deg(-4), seed: 1,
+        x: 178.95, y: 0.04, z: 2.65, yaw: deg(18),
+        aRx: -1.15, aLx: -0.35, headX: deg(-4), seed: 1,
       });
       gary.setFace('focus');
 
       if (rose) {
         const rU = ease('easeOutBack', clamp((rawT - tFrostRise) / 0.95));
-        frostCat.sit(t, 180.0, lerp(-1.8, 0.04, clamp(rU)), -0.35, 0, 0.92);
-        vfx.showSummonSeal(rawT, tFrostRise, [180.0, 0.04, 0.4], {
-          dur: 3.2, scale: 1.55, primaryColor: '#74ecff', secondaryColor: '#3878d8', emblemKey: 'frost_guardian', pillar: true,
+        frostCat.sit(t, 180.65, lerp(-2.2, 0.04, clamp(rU)), -0.35, deg(-14), 0.92);
+        vfx.showSummonSeal(rawT, tFrostRise, [180.5, 0.04, -0.2], {
+          dur: 3.4, scale: 1.65, primaryColor: '#74ecff', secondaryColor: '#3878d8', emblemKey: 'frost_guardian', pillar: true,
         });
-        vfx.emitSparkBurst(rawT, tFrostRise + 0.15, [180.0, 1.2, 0.2], 20, 8.0, '#74ecff', 0.85);
-        vfx.emitDustBurst(rawT, tFrostRise + 0.15, [180.0, 0.2, 0.2], 12, 3.8, '#d4f6ff', 0.95);
+        vfx.emitSparkBurst(rawT, tFrostRise + 0.15, [180.5, 1.4, -0.2], 20, 8.0, '#74ecff', 0.85);
+        vfx.emitDustBurst(rawT, tFrostRise + 0.15, [180.5, 0.2, -0.2], 12, 3.8, '#d4f6ff', 0.95);
         if (rawT >= tFrostRise && rawT < tFrostRise + 0.16) flashAmt = 1 - (rawT - tFrostRise) / 0.16;
       }
 
-      // Dramatic low-angle heroic push-in showcasing towering armored Frost_Guardian_Cat looming behind blind Prince Gary!
       camPos = evalVec3([
-        [T.s07s, 180.0, 1.95, 8.8],
-        [T.s07e, 180.0, 1.65, 7.2],
+        [T.s07s, 179.9, 2.25, 10.2],
+        [T.s07e, 180.0, 2.05, 8.8],
       ], t);
-      camLook = [180.0, 2.25, 0.6];
-      camFov = 50;
+      camLook = [180.0, 2.05, 0.4];
+      camFov = 52;
 
     // =========================================================================
-    // HARD 0.55s SILENCE DROP (drop_coronation): CROWN INCHES ABOVE KNEELING BRIGGS!
+    // HARD 0.55s SILENCE DROP (drop_coronation): SIDE-BY-SIDE CROWN LOWERING ABOVE BRIGGS!
     // =========================================================================
     } else if (id === 'drop_coronation') {
       stepmom.root.visible = true; briggs.root.visible = true; royalCrown.visible = true;
       stepmomHair.updateHair(t, 0.02);
 
-      briggs.pose(t, { x: 270.0, y: 0.80, z: -7.6, yaw: 0, kneel: 0.95, headX: deg(12), seed: 3 });
-      briggs.setFace('smug');
-
+      // SIDE-BY-SIDE staging (x=269.0 vs x=270.8) — ZERO overlapping heads or crowns!
       stepmom.pose(t, {
-        x: 270.0, y: 0.80, z: -9.15, yaw: 0,
-        lean: 0.14, aLx: -1.42, aRx: -1.42, aLz: -0.22, aRz: 0.22, seed: 2,
+        x: 269.05, y: 0.80, z: -8.0, yaw: deg(32),
+        lean: 0.10, aLx: -1.35, aRx: -1.48, aLz: -0.15, aRz: -0.35, seed: 2,
       });
       stepmom.setFace('cruel_smirk');
 
-      // King Sterling's Golden Crown suspended tension-inches above Briggs's brand-new sculpted 3D hair!
-      royalCrown.position.set(270.0, lerp(3.45, 3.12, p), -7.6);
+      briggs.pose(t, { x: 270.85, y: 0.80, z: -7.75, yaw: deg(-20), kneel: 0.95, headX: deg(12), seed: 3 });
+      briggs.setFace('smug');
+
+      // King Sterling's Golden Crown suspended tension-inches cleanly above Briggs's sculpted 3D hair!
+      royalCrown.position.set(270.85, lerp(3.40, 3.04, p), -7.75);
       royalCrown.rotation.set(0, 0, 0);
 
-      camPos = [270.0, 3.15, -3.6];
-      camLook = [270.0, 2.80, -8.1];
-      camFov = 36;
+      camPos = [270.0, 3.15, -2.8];
+      camLook = [270.0, 2.75, -7.85];
+      camFov = 42;
 
     // =========================================================================
     // SCENE 8 (s08): GUIDED INTO TOWN BY TOM -> CORONATION ARCHWAY FEARLESS SMIRK!
@@ -951,12 +943,10 @@ async function init() {
       stepmom.root.visible = true; briggs.root.visible = true; royalCrown.visible = true;
       stepmomHair.updateHair(t, 0.04);
 
-      // Keep Stepmother & Briggs poised on the distant lit stage!
-      briggs.pose(t, { x: 270.0, y: 0.80, z: -7.6, yaw: 0, kneel: 0.95, seed: 3 }); briggs.setFace('smug');
-      stepmom.pose(t, { x: 270.0, y: 0.80, z: -9.15, yaw: 0, aLx: -1.42, aRx: -1.42, seed: 2 }); stepmom.setFace('cruel_smirk');
-      royalCrown.position.set(270.0, 3.14, -7.6);
+      stepmom.pose(t, { x: 269.05, y: 0.80, z: -8.0, yaw: deg(32), aLx: -1.35, aRx: -1.48, seed: 2 }); stepmom.setFace('cruel_smirk');
+      briggs.pose(t, { x: 270.85, y: 0.80, z: -7.75, yaw: deg(-20), kneel: 0.95, seed: 3 }); briggs.setFace('smug');
+      royalCrown.position.set(270.85, 3.06, -7.75);
 
-      // Rugged Mister Tom & Blind Prince Gary arrive cleanly under the lantern-lit Coronation Archway (z = 11.4)!
       const arrU = ease('easeOutCubic', clamp(p / 0.36));
       const gz = lerp(15.2, 11.2, arrU);
       const signWave = Math.sin(t * 7.5) * 0.16;
@@ -969,20 +959,17 @@ async function init() {
       gary.setFace(p < 0.64 ? 'focus' : 'smirk');
 
       tom.pose(t, {
-        x: 268.75, y: 0.04, z: gz + 0.15, yaw: deg(148),
+        x: 268.65, y: 0.04, z: gz + 0.15, yaw: deg(148),
         walkDist: p < 0.36 ? arrU * 4.0 : null,
         aRx: p >= 0.34 ? -1.18 - signWave * 0.45 : 0, headY: deg(18), seed: 4,
       });
       tom.setFace('proud');
 
-      barnTabby.sit(t, 271.1, 0.04, gz - 0.4, deg(180), 0.72);
+      barnTabby.sit(t, 271.2, 0.04, gz - 0.4, deg(180), 0.72);
 
-      if (p >= 0.34 && p < 0.74) {
-        vfx.showTactileSignGlow(t, [269.38, 1.85, gz + 0.05], 0.85);
-      }
+      if (p >= 0.34 && p < 0.74) vfx.showTactileSignGlow(t, [269.32, 1.85, gz + 0.05], 0.85);
 
       if (p < 0.62) {
-        // Dramatic medium shot under the glowing Coronation Archway as Tom rapidly signs into Gary's palm!
         camPos = evalVec3([
           [T.s08s, 269.6, 2.75, 6.2],
           [T.s08s + (T.s08e - T.s08s) * 0.62, 269.4, 2.45, 7.6],
@@ -990,14 +977,13 @@ async function init() {
         camLook = [269.6, 2.05, gz];
         camFov = 44;
       } else {
-        // Tight chill-inducing close-up on blind Prince Gary's fearless royal smirk!
         camPos = [270.0, 2.52, 8.2];
         camLook = [270.0, 2.38, 11.2];
         camFov = 32;
       }
 
     // =========================================================================
-    // SCENE 9 + 10 + end_hold: BLAZING ROYAL SEAL ENTRANCE & PART 3 CLIFFHANGER!
+    // SCENE 9 + 10 + end_hold: BLAZING ROYAL SEAL ENTRANCE & UNOBSTRUCTED PART 3 CLIFFHANGER!
     // =========================================================================
     } else {
       gary.root.visible = true; tom.root.visible = true;
@@ -1010,72 +996,72 @@ async function init() {
       stepmomHair.updateHair(t, snapped ? 0.14 : 0.04);
 
       const stepU = id === 's09' ? ease('easeOutCubic', clamp(p / 0.28)) : 1.0;
-      const gz = lerp(11.2, 8.2, stepU);
+      const gz = lerp(10.8, 7.4, stepU);
       const snapArm = snapped ? -1.80 : lerp(-0.35, -1.65, stepU);
 
+      // Gary slightly left-center so towering Frost_Guardian_Cat shines completely unobstructed right beside/behind him!
       gary.pose(t, {
-        x: 270.0, y: 0.04, z: gz, yaw: deg(180),
+        x: 269.55, y: 0.04, z: gz, yaw: deg(176),
         walkDist: (id === 's09' && p < 0.28) ? stepU * 2.8 : null,
         aRx: snapArm, aLx: -0.28, seed: 1,
       });
       gary.setFace('smirk');
 
-      tom.pose(t, { x: 267.4, y: 0.04, z: 10.6, yaw: deg(172), aRx: -0.35, seed: 4 });
+      tom.pose(t, { x: 267.85, y: 0.04, z: 8.8, yaw: deg(170), aRx: -0.35, seed: 4 });
       tom.setFace('proud');
 
-      // Stepmother & Briggs on Coronation Stage — frozen in total shock the instant Gary's seal erupts!
+      // SIDE-BY-SIDE SHOCK REACTION on Coronation Stage — BOTH Stepmother & Briggs 100% readable!
       const shockRecoil = snapped ? ease('easeOutCubic', clamp((rawT - tCoroSnap) / 0.35)) : 0;
       stepmom.pose(t, {
-        x: 270.0, y: 0.80, z: -9.15 - shockRecoil * 0.45, yaw: 0,
-        lean: -shockRecoil * 0.20, aLx: -1.45 - shockRecoil * 0.55, aRx: -1.45 - shockRecoil * 0.55, seed: 2,
+        x: 268.95, y: 0.80, z: -8.05 - shockRecoil * 0.35, yaw: deg(14),
+        lean: -shockRecoil * 0.16, aLx: -1.35 - shockRecoil * 0.55, aRx: -1.45 - shockRecoil * 0.55, seed: 2,
       });
       stepmom.setFace(snapped ? 'shock' : 'cruel_smirk');
-      royalCrown.position.set(270.0, 3.16 + shockRecoil * 0.35, -7.8 - shockRecoil * 0.3);
+      royalCrown.position.set(270.85, 3.08 + shockRecoil * 0.40, -7.75 - shockRecoil * 0.25);
 
       briggs.pose(t, {
-        x: 270.0, y: 0.80, z: -7.6, yaw: 0,
-        kneel: 0.95 * (1 - shockRecoil * 0.35), lean: -shockRecoil * 0.18,
-        aLx: -0.8 * shockRecoil, aRx: -0.8 * shockRecoil, headX: deg(-10 * shockRecoil), seed: 3,
+        x: 270.95, y: 0.80, z: -7.75, yaw: deg(-14),
+        kneel: 0.95 * (1 - shockRecoil * 0.38), lean: -shockRecoil * 0.16,
+        aLx: -0.8 * shockRecoil, aRx: -0.8 * shockRecoil, headX: deg(-8 * shockRecoil), seed: 3,
       });
       briggs.setFace(snapped ? 'shock' : 'smug');
 
-      // Majestic Uncluttered Wide V-Formation of Gary's Elemental Guardians stepping from the mist!
+      // 9:16-Safe Majestic Uncluttered Poster Formation of ALL 4 Elemental Cats + Gary + Tom!
       const riseU = snapped ? ease('easeOutBack', clamp((rawT - tCoroSnap) / 0.85)) : 0;
-      barnTabby.sit(t, 271.55, 0.04, gz - 0.5, deg(176), snapped ? 0.92 : 0.72);
+      barnTabby.sit(t, 268.35, 0.04, gz - 1.1, deg(172), snapped ? 0.92 : 0.72);
       if (snapped) {
-        lightningCat.sit(t, lerp(268.2, 267.2, clamp(riseU)), 0.04, lerp(10.5, 7.6, clamp(riseU)), deg(172), 0.95);
-        auroraCat.glide(t, lerp(271.8, 273.0, clamp(riseU)), 0.15, lerp(10.8, 7.8, clamp(riseU)), deg(-172), 0.14);
-        frostCat.sit(t, 270.0, lerp(-1.5, 0.04, clamp(riseU)), 10.6, deg(180), 0.95);
+        lightningCat.sit(t, lerp(270.4, 271.15, clamp(riseU)), 0.04, lerp(9.2, 6.4, clamp(riseU)), deg(-168), 0.95);
+        auroraCat.glide(t, lerp(271.0, 271.65, clamp(riseU)), 1.95, lerp(10.0, 8.2, clamp(riseU)), deg(-165), 0.14);
+        frostCat.sit(t, 270.45, lerp(-2.0, 0.04, clamp(riseU)), 9.9, deg(-175), 0.95);
 
-        vfx.showSummonSeal(rawT, tCoroSnap, [270.0, 0.04, 8.4], {
+        vfx.showSummonSeal(rawT, tCoroSnap, [269.9, 0.04, 7.9], {
           dur: 9.0, scale: 2.15, primaryColor: '#ffe052', secondaryColor: '#62f5ff', pillar: true,
         });
-        vfx.emitSparkBurst(rawT, tCoroSnap, [270.0, 1.4, 8.4], 24, 9.5, '#ffe052', 0.85);
-        vfx.emitSparkBurst(rawT, tCoroSnap, [270.0, 1.4, 8.4], 16, 8.0, '#62f5ff', 0.75);
+        vfx.emitSparkBurst(rawT, tCoroSnap, [269.9, 1.4, 7.9], 24, 9.5, '#ffe052', 0.85);
+        vfx.emitSparkBurst(rawT, tCoroSnap, [269.9, 1.4, 7.9], 16, 8.0, '#62f5ff', 0.75);
         if (rawT >= tCoroSnap && rawT < tCoroSnap + 0.18) flashAmt = 1 - (rawT - tCoroSnap) / 0.18;
       }
 
       if (id === 's09' && p < 0.64) {
-        // Epic low-angle Coronation Plaza hero shot capturing Gary + Blazing Royal Seal + All 4 Elemental Guardians!
         camPos = evalVec3([
-          [T.s09s, 270.0, 2.35, 3.8],
-          [tCoroSnap, 270.0, 2.45, 2.2],
-          [T.s09s + (T.s09e - T.s09s) * 0.64, 270.0, 3.05, 0.2],
+          [T.s09s, 270.0, 2.45, 2.6],
+          [tCoroSnap, 270.0, 2.75, 0.8],
+          [T.s09s + (T.s09e - T.s09s) * 0.64, 270.0, 3.45, -1.0],
         ], rawT);
-        camLook = [270.0, 2.15, 8.6];
+        camLook = [269.9, 2.25, 8.4];
         camFov = 54;
       } else if (id === 's09') {
-        // Whip-pan shock reaction on Stepmother Queen & Briggs frozen on stage!
-        camPos = [270.0, 3.10, -2.6];
-        camLook = [270.0, 2.65, -8.4];
-        camFov = 42;
+        // Side-by-side shock cut framing BOTH terrified Stepmother Queen & jaw-dropped Briggs!
+        camPos = [270.0, 3.25, -2.0];
+        camLook = [269.95, 2.75, -7.9];
+        camFov = 46;
       } else {
-        // Epic Part 3 Cliffhanger Crane-Up over Blind Prince Gary, Mister Tom & His Elemental Cats under Floating Lanterns!
+        // Epic Part 3 Cliffhanger Poster Crane-Up framing Gary + Tom + ALL 4 Elemental Cats + Glowing Sky Lanterns!
         camPos = evalVec3([
-          [T.s10s, 270.0, 3.15, 0.4],
-          [T.end_holde, 270.0, 4.45, -1.6],
+          [T.s10s, 270.0, 3.45, -1.0],
+          [T.end_holde, 270.0, 4.35, -2.4],
         ], rawT);
-        camLook = [270.0, 2.30, 9.2];
+        camLook = [269.9, 2.35, 8.6];
         camFov = 56;
       }
     }

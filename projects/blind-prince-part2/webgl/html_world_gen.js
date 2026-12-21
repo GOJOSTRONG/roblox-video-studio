@@ -752,22 +752,23 @@ export function buildCoronationNightSet(loadPBR, nature) {
     grp.add(h);
   });
 
-  // 42 Gently Drifting Warm Golden Floating Coronation Sky Lanterns!
+  // 42 Gently Drifting Warm Golden Floating Coronation Sky Lanterns (luminous glow over the plaza!)
   const lanterns = [];
-  const lantGeo = new THREE.BoxGeometry(0.46, 0.62, 0.46);
-  const lantMat = new THREE.MeshBasicMaterial({ color: '#ffd966' });
-  const lantCoreMat = new THREE.MeshBasicMaterial({ color: '#fff8d4' });
+  const lantGeo = new THREE.BoxGeometry(0.62, 0.84, 0.62);
+  const lantMat = new THREE.MeshBasicMaterial({ color: '#ffcb48' });
+  const lantCoreMat = new THREE.MeshBasicMaterial({ color: '#fff8d4', transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false });
+  const lantHaloGeo = new THREE.SphereGeometry(0.75, 8, 6);
   for (let i = 0; i < 42; i++) {
     const lg = new THREE.Group();
     const box = new THREE.Mesh(lantGeo, lantMat);
-    const core = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.26), lantCoreMat);
-    lg.add(box, core);
+    const halo = new THREE.Mesh(lantHaloGeo, lantCoreMat);
+    lg.add(box, halo);
     lg.userData = {
-      x: (hash01(i * 13 + 1) - 0.5) * 32,
-      y0: 3.2 + hash01(i * 17 + 3) * 16,
-      z: -12 + hash01(i * 23 + 7) * 34,
+      x: (hash01(i * 13 + 1) - 0.5) * 28,
+      y0: 3.4 + hash01(i * 17 + 3) * 14,
+      z: -10 + hash01(i * 23 + 7) * 32,
       ph: hash01(i * 29) * 6.28,
-      spd: 0.32 + hash01(i * 7) * 0.36,
+      spd: 0.30 + hash01(i * 7) * 0.34,
     };
     grp.add(lg);
     lanterns.push(lg);
