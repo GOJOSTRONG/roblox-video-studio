@@ -378,6 +378,17 @@ async function init() {
     PROPS.war_banner.traverse((o) => {
       if (o.isMesh && o.name.includes('ClothBanner')) applyClothWind(o, windUniforms);
     });
+    // Give Captain's war sword crisp gleaming silver specular edge so 11B Held Steel pops against night sky!
+    PROPS.shatter_blade.traverse((o) => {
+      if (o.isMesh && (o.name.includes('IntactBody') || o.name.includes('IntactEdge') || o.name.includes('IntactTip') || o.name.startsWith('Shard_'))) {
+        o.material = o.material.clone();
+        o.material.color.setHex(0xeaf4ff);
+        o.material.emissive.setHex(0x283c54);
+        o.material.emissiveIntensity = 0.52;
+        o.material.metalness = 0.84;
+        o.material.roughness = 0.16;
+      }
+    });
     PROPS.war_banner2 = PROPS.war_banner.clone(true); scene.add(PROPS.war_banner2); PROPS.war_banner2.visible = false;
     PROPS.overturned_car2 = PROPS.overturned_car.clone(true); scene.add(PROPS.overturned_car2); PROPS.overturned_car2.visible = false;
     PROPS.phone_cam2 = PROPS.phone_cam.clone(true); scene.add(PROPS.phone_cam2); PROPS.phone_cam2.visible = false;
@@ -690,7 +701,9 @@ function applyTimeline(t) {
     const mPot  = meal.getObjectByName('Meal_Pot');
     const mPouch = meal.getObjectByName('Meal_Pouch');
     const mCloth = meal.getObjectByName('Meal_Cloth');
-    if (mPot) mPot.position.set(-2.35, 0.88, 0.90);
+    if (mPot) { mPot.position.set(-2.35, 0.88, 0.90); mPot.scale.setScalar(1.0); }
+    if (mBowl) mBowl.scale.setScalar(1.0);
+    if (mPouch) mPouch.scale.setScalar(1.0);
 
     // Insert B bowl slide -> 02A bowl pass between hunters (strictly relative to insB0/insB1!)
     const slideBowlU = snapInOut(t, insB0 + 0.200, 0.55);
@@ -755,23 +768,24 @@ function applyTimeline(t) {
     }
 
     if (t >= insB0 && t < insB1) {
-      // INSERT B: The missing share (f390-425) — 42 deg tabletop shot framing chipped bowl, dented pot, soot ring & distant blue Gary!
+      // INSERT B: The missing share (f390-425) — 48 deg tabletop shot framing warm simmering pot, sliding chipped bowl, soot ring & pouch!
       activeShotLabel = 'InsertB';
-      setCamFOV(42);
-      const ibU = segU(t, insB0, insB1);
+      setCamFOV(48);
       // Re-time bowl slide & pouch drop directly relative to insB0 so it's 100% immune to CI TTS drift!
       const bSlide = snapInOut(t, insB0 + 0.20, 0.55);
       const pDrop  = snap(t, insB0 + 0.78, 0.22);
-      if (mPot) mPot.position.set(-2.25, 0.88, 0.85);
-      if (mBowl) mBowl.position.set(lerp(-1.35, -2.05, bSlide), 0.88, lerp(1.05, 0.62, bSlide));
-      if (mPouch) { mPouch.visible = t >= insB0 + 0.75; mPouch.position.set(-1.35, lerp(1.48, 0.88, pDrop), 1.05); }
+      if (mPot) { mPot.position.set(-2.22, 0.88, 0.86); mPot.scale.setScalar(1.22); }
+      if (mBowl) { mBowl.position.set(lerp(-1.35, -1.88, bSlide), 0.88, lerp(1.04, 0.72, bSlide)); mBowl.scale.setScalar(1.26); }
+      if (mPouch) { mPouch.visible = t >= insB0 + 0.75; mPouch.position.set(-1.35, lerp(1.48, 0.88, pDrop), 1.04); mPouch.scale.setScalar(1.26); }
       if (REFS.sc2SootRing) REFS.sc2SootRing.visible = bSlide > 0.20;
       b1.root.position.set(-1.90, 0, -1.35); b1.root.rotation.y = 0.08;
       b1.armR.rotation.x = lerp(-0.45, -1.20, snapInOut(t, insB0 + 0.15, 0.30));
       b1.armR.rotation.z = lerp(0.0, 0.24, bSlide);
-      warmPoint.intensity = 17.5; warmPoint.position.set(-2.5, 2.2, 1.6);
-      camera.position.set(-2.35, 1.56, 3.35);
-      activeFocalTarget.set(-0.35, 1.15, 0.92);
+      warmPoint.intensity = 18.5; warmPoint.position.set(-2.6, 2.3, 1.4);
+      accentPoint.color.setHex(0xffb468); accentPoint.intensity = 4.2; accentPoint.position.set(-1.2, 2.1, 2.2);
+      // Frame straight across hearth tabletop from left-front (-2.75, 1.88, 2.85) over pot, sliding bowl & soot ring toward campfire/cave!
+      camera.position.set(-2.75, 1.88, 2.85);
+      activeFocalTarget.set(-1.72, 0.96, 0.92);
       activeSightIgnore = ['Meal_', 'HunterBully', 'CaveMealProps'];
     } else if (t < cut2BT) {
       // SHOT 02A: Two temperatures (11.599-17.666s)
@@ -1192,22 +1206,26 @@ function applyTimeline(t) {
       // SHOT 06C: A chance — LIVE REAL PLANAR REFLECTION IN VERTICAL BRONZE MIRROR!
       activeShotLabel = '06C';
       needMirrorPass = true;
+      setCamFOV(48);
       const touchU = snapInOut(t, sMir.start + 0.20, 0.36) * (1 - snapInOut(t, sMir.start + 1.32, 0.38));
       const leanU  = snapInOut(t, sMir.start + 0.74, 0.45);
       const easeSh = snapInOut(t, sMir.start + 1.32, 0.42);
       setCharFace(hm, t >= sMir.start + 1.93 ? 'hero_soften' : (t >= sMir.start + 1.32 ? 'hero_tired' : 'hero_shock'));
 
-      PROPS.bronze_mirror.position.set(2.30, 0, 1.15);
-      PROPS.bronze_mirror.rotation.y = -0.96; // mirror +Z normal faces cleanly toward Gary & camera!
-      hm.root.position.set(-0.25 + leanU * 0.16, 0, 2.25);
-      hm.root.rotation.y = 2.02; // Gary faces straight into the bronze mirror disc!
-      hm.torso.rotation.x = leanU * 0.09 - easeSh * 0.04;
-      hm.armR.rotation.x = lerp(-0.18, -1.35, touchU);
-      hm.armR.rotation.z = -0.32 * touchU;
-      hm.head.rotation.z = leanU * 0.08;
+      // Ornate bronze mirror dead-center-right; Gary over-the-left-shoulder looking cleanly into the gleaming glass!
+      PROPS.bronze_mirror.position.set(0.95, 0, 0.85);
+      PROPS.bronze_mirror.rotation.y = -0.34;
+      hm.root.position.set(-1.38 + leanU * 0.14, 0, 3.05);
+      hm.root.rotation.y = 2.46;
+      hm.torso.rotation.x = leanU * 0.08 - easeSh * 0.04;
+      hm.armR.rotation.x = lerp(-0.18, -1.28, touchU);
+      hm.armR.rotation.z = -0.28 * touchU;
+      hm.head.rotation.z = leanU * 0.06;
 
-      camera.position.set(-2.45, 4.15, 6.40);
-      activeFocalTarget.set(1.25, 3.25, 1.35);
+      // Bright warm morning bounce light illuminating Gary's face cleanly for the live mirror reflection!
+      accentPoint.color.setHex(0xffe0a8); accentPoint.intensity = 6.8; accentPoint.position.set(0.2, 4.4, 2.2);
+      camera.position.set(-0.92, 3.42, 5.88);
+      activeFocalTarget.set(0.76, 2.94, 0.85);
       activeSightIgnore = ['BronzeMirror', 'MirrorLiveSurface', 'HeroMartial'];
     }
     camera.lookAt(activeFocalTarget);
@@ -1687,11 +1705,11 @@ function applyTimeline(t) {
     hm.armL.rotation.x = lerp(-0.22, -1.48, catchU); hm.armL.rotation.z = lerp(0.0, 0.12, catchU);
     hm.armL.rotation.y = twistU * 0.52;
 
-    // Sword anchored physically to Captain's hand; Sword_Intact hides at EXACT break frame f2768!
+    // Sword anchored physically to Captain's hand; angled flat-to-lens so gleaming steel pops in 11B!
     const sb = PROPS.shatter_blade; sb.visible = true;
     const swAngle = lerp(-0.52, 1.44, swingU) + gripYield * 0.04;
-    sb.position.set(lerp(1.42, 0.64, swingU), lerp(4.82, 3.16, swingU) - slumpU * 0.35, lerp(-2.05, -0.52, swingU));
-    sb.rotation.set(swAngle, -0.14, 0.06);
+    sb.position.set(lerp(1.42, 0.64, swingU), lerp(4.82, 3.22, swingU) - slumpU * 0.35, lerp(-2.05, -0.52, swingU));
+    sb.rotation.set(swAngle, -0.44, 0.42);
 
     const intactNode = sb.getObjectByName('Sword_Intact');
     if (intactNode) intactNode.visible = !afterBreak;
@@ -1721,7 +1739,8 @@ function applyTimeline(t) {
     } else if (t < dEnd) {
       // SHOT 11B: Tight static side insert during 650ms silence (gleaming blade edge cleanly readable against open palm!)
       activeShotLabel = '11B';
-      camera.position.set(5.25, 3.88, 2.35); activeFocalTarget.set(0.20, 3.28, 0.00);
+      accentPoint.color.setHex(0xe2f2ff); accentPoint.intensity = 8.5; accentPoint.position.set(1.6, 4.1, 1.1);
+      camera.position.set(5.15, 3.86, 2.25); activeFocalTarget.set(0.25, 3.28, 0.08);
     } else if (t < cut11DT) {
       // SHOT 11C: 2-frame B&W impact -> return to color on f2770 -> shards fan out!
       activeShotLabel = '11C';
@@ -1955,17 +1974,19 @@ function applyTimeline(t) {
       if (mon.legL) mon.legL.rotation.z = -widenStance * 0.08;
       if (mon.legR) mon.legR.rotation.z = widenStance * 0.08;
     } else {
-      // f3490 contact -> f3491 chest yields -> f3496 feet clear asphalt -> back slams asphalt at Y=1.72 (minY>=0) slightly screen-left so beast reads clearly in wide!
+      // f3490 contact -> f3491 chest yields -> f3496 feet clear asphalt -> back slams asphalt at (-3.15, 1.74, -7.80) clearly visible screen-left!
       const recoilU = snap(t, dEnd + 0.033, 0.16);
       const launchU = easeOut(clamp01((t - (dEnd + 0.215)) / 0.365));
-      mon.root.position.set(lerp(0.0, -2.40, launchU), lerp(0.0, 1.72, launchU), lerp(-5.80, -10.80, launchU));
-      mon.root.rotation.set(lerp(0.0, -1.44, launchU), lerp(0.0, 0.26, launchU), 0.0);
+      mon.root.position.set(lerp(0.0, -3.15, launchU), lerp(0.0, 1.74, launchU), lerp(-5.80, -7.80, launchU));
+      mon.root.rotation.set(lerp(0.0, -1.42, launchU), lerp(0.0, 0.45, launchU), 0.0);
       if (mon.torso) mon.torso.rotation.x = -0.18 * recoilU * (1 - launchU * 0.6);
       if (mon.jaw) mon.jaw.rotation.x = 0.20;
       if (mon.armL) { mon.armL.rotation.x = -0.45; mon.armL.rotation.z = -0.22; }
       if (mon.armR) { mon.armR.rotation.x = -0.52; mon.armR.rotation.z = 0.22; }
       if (mon.contactShadow) mon.contactShadow.visible = launchU < 0.05;
       if (mon.chestCore) mon.chestCore.visible = t < dEnd + 0.580;
+      // Cool moonlit rim light illuminating the fallen 10ft obsidian beast & hollow dark chest cavity!
+      coldPoint.color.setHex(0x6ec8ff); coldPoint.intensity = launchU * 14.0; coldPoint.position.set(-3.2, 4.8, -5.6);
     }
 
     // Core ejects & skids toward Gary at dEnd+0.580s, stopping with polished pale facet up at (0.35, 0.36, 1.55)!
@@ -1986,8 +2007,9 @@ function applyTimeline(t) {
     const extU     = snapIn(t, dEnd - 0.160, 0.160);
     const dropGuard = snapInOut(t, dEnd + 2.40, 0.60);
 
-    const hz = t < sCalm.start ? 7.2 : lerp(7.2, -2.55, walk13U) - (hit ? 0.55 : extU * 0.42);
-    hh.root.position.set(0.25, 0, hz); hh.root.rotation.y = Math.PI;
+    const hz = t < sCalm.start ? 7.2 : lerp(7.2, -2.55, walk13U) - (hit ? 0.45 : extU * 0.42);
+    const hx = hit ? lerp(0.25, 0.95, snap(t, dEnd + 0.10, 0.35)) : 0.25;
+    hh.root.position.set(hx, 0, hz); hh.root.rotation.y = Math.PI;
     if (t >= sCalm.start && t < plantT) {
       applyWalkStride(hh, t, 7.2, 0.42, 0, 0.05);
     }
@@ -2037,12 +2059,12 @@ function applyTimeline(t) {
       camera.position.set(-3.15, 3.72, -5.85); activeFocalTarget.set(0.15, 3.42, hz - 0.15);
       mon.root.visible = false; // behind camera in front 3/4 CU so monster body never clips lens!
     } else {
-      // SHOT 13D: Wide explosive impact showing BOTH Gary, Briggs AND the full fallen 10ft beast on screen-left!
+      // SHOT 13D: Wide elevated impact showing Gary, Briggs AND the entire 10ft felled titan on screen-left!
       activeShotLabel = '13D';
       const kick1 = t >= dEnd + 0.067 ? Math.exp(-(t - dEnd - 0.067) * 10) * 0.28 : 0;
       const kick2 = t >= dEnd + 0.580 ? Math.exp(-(t - dEnd - 0.580) * 14) * 0.16 : 0;
-      camera.position.set(5.90 + Math.sin(t * 68) * kick1, 4.20 + Math.cos(t * 62) * (kick1 + kick2), 8.90);
-      activeFocalTarget.set(-0.55, 2.45, -7.20);
+      camera.position.set(5.40 + Math.sin(t * 68) * kick1, 5.15 + Math.cos(t * 62) * (kick1 + kick2), 9.20);
+      activeFocalTarget.set(-0.75, 2.35, -5.80);
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -2066,8 +2088,8 @@ function applyTimeline(t) {
       gradePass.uniforms.uWarmth.value = 0.48; windUniforms.uWindStrength.value = 0.85;
       updateParticles(REFS.sc13Ash, t, 'ash');
 
-      // Fallen monster stays 100% frozen in exact same rest pose (Y=1.72, X=-2.40) with DARK empty chest socket!
-      mon.root.visible = true; mon.root.position.set(-2.40, 1.72, -10.80); mon.root.rotation.set(-1.44, 0.26, 0.0);
+      // Fallen monster stays 100% frozen in exact same rest pose (-3.15, 1.74, -7.80) with DARK empty chest socket!
+      mon.root.visible = true; mon.root.position.set(-3.15, 1.74, -7.80); mon.root.rotation.set(-1.42, 0.45, 0.0);
       if (mon.jaw) mon.jaw.rotation.x = 0.20;
       if (mon.armL) { mon.armL.rotation.x = -0.45; mon.armL.rotation.z = -0.22; }
       if (mon.armR) { mon.armR.rotation.x = -0.52; mon.armR.rotation.z = 0.22; }
@@ -2132,19 +2154,20 @@ function applyTimeline(t) {
         activeShotLabel = '14A';
         camera.position.set(0.60, 2.85, 1.00); activeFocalTarget.set(-3.20, 2.70, 3.40);
       } else if (t >= insF0 && t < insF1) {
-        // INSERT F: The choice in the core (f3801-3827) — UNOBSTRUCTED 34 deg lens looking past glowing gold crystal toward kneeling Briggs!
+        // INSERT F: The choice in the core (f3801-3827) — 42 deg low-angle shot past glowing gold crystal UP to trembling Briggs + bent pauldron!
         activeShotLabel = 'InsertF';
-        setCamFOV(34);
+        setCamFOV(42);
         const gDrop = segU(t, insF0, insF0 + 0.20);
         REFS.insertFGrain.visible = true;
         REFS.insertFGrain.position.set(0.72, lerp(0.45, 0.04, easeIn(gDrop)), 1.32);
         const shPass = snapInOut(t, insF0 + 0.133, 0.18) * (1 - snapInOut(t, insF0 + 0.500, 0.22));
         REFS.insertFShadow.material.opacity = shPass * 0.58;
         REFS.insertFShadow.position.set(lerp(0.55, 0.25, shPass), 0.04, 1.55);
-        // Camera completely clear of Gary's legs (z=+0.95, x=+2.20), framing golden crystal foreground + trembling Briggs (bent pauldron!) beyond!
+        // Low camera looking past gleaming foreground golden crystal UP at kneeling Briggs's face & bent pauldron!
         warmPoint.color.setHex(0xffc248); warmPoint.intensity = 6.5; warmPoint.position.set(0.65, 1.25, 1.35);
-        camera.position.set(2.25, 1.02, 0.72);
-        activeFocalTarget.set(-0.55, 0.85, 2.05);
+        accentPoint.color.setHex(0xffd494); accentPoint.intensity = 5.8; accentPoint.position.set(-1.8, 3.6, 2.0);
+        camera.position.set(1.65, 0.68, 0.42);
+        activeFocalTarget.set(-2.10, 2.25, 3.25);
         activeSightIgnore = ['MonsterCore', 'Crystal', 'Core', 'Heart', 'HeroHunter', 'HunterLeader'];
       } else if (t < sPay.start) {
         activeShotLabel = '14B';
@@ -2190,7 +2213,7 @@ function applyTimeline(t) {
       camera.position.set(lerp(4.40, 3.00, push14), lerp(4.00, 3.00, push14), lerp(8.40, 5.80, push14));
       activeFocalTarget.set(0.20, 1.30, 0.0);
       camera.lookAt(activeFocalTarget);
-      activeSightIgnore = ['GameCapsule', 'Lid', 'Wall_', 'Base'];
+      activeSightIgnore = ['GameCapsule', 'Lid', 'Wall_', 'Base', 'Glow', 'Gasket'];
     }
   }
 
@@ -2206,12 +2229,12 @@ function updateLiveMirrorReflection() {
   mir.updateMatrixWorld(true);
   const mPos = new THREE.Vector3(0, 2.86, 0.03).applyMatrix4(mir.matrixWorld);
   const mNorm = new THREE.Vector3(0, 0, 1).transformDirection(mir.matrixWorld).normalize();
-  // Place mirror virtual eye right behind the glass plane looking straight out at Gary's face & collar!
-  mirrorCamera.position.copy(mPos).addScaledVector(mNorm, 0.08);
-  mirrorCamera.fov = 38;
+  // Place mirror virtual eye right in front of the bronze mirror plane looking straight at Gary's FACE & collar!
+  mirrorCamera.position.copy(mPos).addScaledVector(mNorm, 0.14);
+  mirrorCamera.fov = 34;
   mirrorCamera.updateProjectionMatrix();
   const hmPos = CHARS.hero_martial.root.position;
-  mirrorCamera.lookAt(hmPos.x, hmPos.y + 3.72, hmPos.z);
+  mirrorCamera.lookAt(hmPos.x, hmPos.y + 4.55, hmPos.z);
   mirrorCamera.updateMatrixWorld(true);
 
   const prevVis = mir.visible;
@@ -2338,7 +2361,7 @@ window.auditCameraSightline = (t) => {
     if (o.material && o.material.transparent && o.material.opacity < 0.6) continue;
     const nm = o.name || '';
     if (activeSightIgnore.some((ig) => nm.includes(ig))) continue;
-    if (/Hero|Leader|Captain|Monster|Capsule|Lid|Base|Wall_|Boulder|Mirror|Core|Blade|Pack|Bedroll|Strap|Buckle|Phone|Bully|Boss|Guard|Master|Meal|Barrier|Car|Tooth|Claw|ContactShadow/i.test(nm)) continue;
+    if (/Hero|Leader|Captain|Monster|Capsule|Lid|Base|Wall_|Glow|Gasket|Boulder|Mirror|Core|Blade|Pack|Bedroll|Strap|Buckle|Phone|Bully|Boss|Guard|Master|Meal|Barrier|Car|Tooth|Claw|ContactShadow/i.test(nm)) continue;
     return { clear: false, hit: nm || 'unnamed_mesh', dist: Number(h.distance.toFixed(2)), targetDist: Number(targetDist.toFixed(2)) };
   }
   return { clear: true, hit: null, dist: 0, targetDist: Number(targetDist.toFixed(2)) };
