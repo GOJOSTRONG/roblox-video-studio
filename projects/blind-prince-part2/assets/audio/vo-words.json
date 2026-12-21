@@ -1,0 +1,2121 @@
+{
+ "duration": 108.658,
+ "segments": [
+  {
+   "id": "s00",
+   "tag": "part1_recap",
+   "text": "Last time, betrayed in the forest, blind Prince Gary slipped and plunged over roaring Thunder Falls!",
+   "start": 0.0,
+   "end": 6.049
+  },
+  {
+   "id": "s01",
+   "tag": "basin_rescue",
+   "text": "Down at the rocky basin, the rushing river washed unconscious Gary onto wet stones. Loyal Barn Tabby nudged his sleeve until Mister Tom pulled him to safety.",
+   "start": 6.449,
+   "end": 16.134
+  },
+  {
+   "id": "s02",
+   "tag": "shelter_wake",
+   "text": "Inside Tom's hidden valley shelter beside a crackling hearth, mute and blind Gary woke up. One by one, Barn Tabby, swift Ninja Cat, and armored Knight Cat checked on their prince.",
+   "start": 16.534,
+   "end": 27.087
+  },
+  {
+   "id": "s03",
+   "tag": "tactile_sign",
+   "text": "Ordinary words failed them both, until rugged Mister Tom knelt down and traced tactile sign language directly into Gary's palms. For the first time ever, Gary wasn't pitied. He was understood.",
+   "start": 27.487,
+   "end": 38.499
+  },
+  {
+   "id": "s04",
+   "tag": "coronation_lie",
+   "text": "One month later, Coronation Night lit the royal town with lanterns. With Gary nowhere to be found, his stepmother faked worry, wept crocodile tears, and declared him gone forever, while Briggs smirked beside the crown.",
+   "start": 38.899,
+   "end": 51.434
+  },
+  {
+   "id": "s05",
+   "tag": "lightning_cat",
+   "text": "Back in the canyon, Tom signed the truth into Gary's hand. Heavy swords weren't his path. One silent snap summoned Lightning Cat, shattering a pine stump into splinters!",
+   "start": 51.834,
+   "end": 61.405
+  },
+  {
+   "id": "s06",
+   "tag": "aurora_cat",
+   "text": "Channeling pure focus into his fingertips, Gary snapped again. Next answered Aurora Spirit Cat, gliding across the canyon in glowing neon trails, fast and untouchable.",
+   "start": 61.805,
+   "end": 72.268
+  },
+  {
+   "id": "s07",
+   "tag": "frost_guardian",
+   "text": "Then the canyon floor shook beneath Gary's boots. Towering behind the blind prince rose armored Frost Guardian Cat, forged from ancient ice and unbreakable loyalty.",
+   "start": 72.668,
+   "end": 82.183
+  },
+  {
+   "id": "drop_coronation",
+   "tag": "silence",
+   "text": "",
+   "start": 82.58327083333334,
+   "end": 83.13327083333334
+  },
+  {
+   "id": "s08",
+   "tag": "town_return",
+   "text": "Guided back into town by Mister Tom, Gary stopped beneath the Coronation Archway. Tom quickly signed what waited on stage, and a fearless smirk crossed Gary's face.",
+   "start": 83.133,
+   "end": 92.254
+  },
+  {
+   "id": "s09",
+   "tag": "coronation_snap",
+   "text": "One calm step forward. One silent snap. A blazing royal seal lit the plaza as his elemental cats stepped from the mist, freezing Briggs and his stepmother in shock!",
+   "start": 92.654,
+   "end": 102.108
+  },
+  {
+   "id": "s10",
+   "tag": "cliffhanger",
+   "text": "Missed the fall? Check Part One, and subscribe for the throne showdown in Part Three!",
+   "start": 102.508,
+   "end": 106.608
+  },
+  {
+   "id": "end_hold",
+   "tag": "silence",
+   "text": "",
+   "start": 107.00797916666669,
+   "end": 108.65797916666669
+  }
+ ],
+ "words": [
+  {
+   "text": "Last",
+   "start": 0.05,
+   "end": 0.288,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "time",
+   "start": 0.298,
+   "end": 0.618,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "betrayed",
+   "start": 0.783,
+   "end": 1.145,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "in",
+   "start": 1.145,
+   "end": 1.186,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "the",
+   "start": 1.186,
+   "end": 1.238,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "forest",
+   "start": 1.238,
+   "end": 1.755,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "blind",
+   "start": 1.94,
+   "end": 2.281,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "Prince",
+   "start": 2.281,
+   "end": 2.56,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "Gary",
+   "start": 2.56,
+   "end": 2.777,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "slipped",
+   "start": 2.777,
+   "end": 3.17,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "and",
+   "start": 3.5,
+   "end": 3.614,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "plunged",
+   "start": 3.614,
+   "end": 4.172,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "over",
+   "start": 4.296,
+   "end": 4.626,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "roaring",
+   "start": 4.637,
+   "end": 5.009,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "Thunder",
+   "start": 5.122,
+   "end": 5.453,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "Falls",
+   "start": 5.463,
+   "end": 5.959,
+   "seg": "s00",
+   "tag": "part1_recap"
+  },
+  {
+   "text": "Down",
+   "start": 6.499,
+   "end": 6.753,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "at",
+   "start": 6.753,
+   "end": 6.796,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "the",
+   "start": 6.796,
+   "end": 6.849,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "rocky",
+   "start": 6.849,
+   "end": 7.198,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "basin",
+   "start": 7.198,
+   "end": 7.59,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "the",
+   "start": 7.929,
+   "end": 8.014,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "rushing",
+   "start": 8.014,
+   "end": 8.427,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "river",
+   "start": 8.438,
+   "end": 8.755,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "washed",
+   "start": 8.766,
+   "end": 9.126,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "unconscious",
+   "start": 9.222,
+   "end": 9.963,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Gary",
+   "start": 9.974,
+   "end": 10.419,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "onto",
+   "start": 10.524,
+   "end": 10.81,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "wet",
+   "start": 10.81,
+   "end": 11.054,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "stones",
+   "start": 11.054,
+   "end": 11.669,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Loyal",
+   "start": 11.986,
+   "end": 12.272,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Barn",
+   "start": 12.283,
+   "end": 12.505,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Tabby",
+   "start": 12.505,
+   "end": 12.929,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "nudged",
+   "start": 13.162,
+   "end": 13.448,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "his",
+   "start": 13.448,
+   "end": 13.554,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "sleeve",
+   "start": 13.554,
+   "end": 13.988,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "until",
+   "start": 14.116,
+   "end": 14.317,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Mister",
+   "start": 14.317,
+   "end": 14.613,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Tom",
+   "start": 14.624,
+   "end": 14.984,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "pulled",
+   "start": 15.207,
+   "end": 15.429,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "him",
+   "start": 15.429,
+   "end": 15.503,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "to",
+   "start": 15.503,
+   "end": 15.535,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "safety",
+   "start": 15.535,
+   "end": 16.044,
+   "seg": "s01",
+   "tag": "basin_rescue"
+  },
+  {
+   "text": "Inside",
+   "start": 16.584,
+   "end": 16.965,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Tom's",
+   "start": 16.965,
+   "end": 17.378,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "hidden",
+   "start": 17.484,
+   "end": 17.717,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "valley",
+   "start": 17.717,
+   "end": 17.982,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "shelter",
+   "start": 17.992,
+   "end": 18.395,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "beside",
+   "start": 18.395,
+   "end": 18.84,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "a",
+   "start": 18.84,
+   "end": 18.872,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "crackling",
+   "start": 18.872,
+   "end": 19.317,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "hearth",
+   "start": 19.317,
+   "end": 19.698,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "mute",
+   "start": 20.09,
+   "end": 20.376,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "and",
+   "start": 20.524,
+   "end": 20.609,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "blind",
+   "start": 20.62,
+   "end": 21.043,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Gary",
+   "start": 21.054,
+   "end": 21.287,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "woke",
+   "start": 21.287,
+   "end": 21.52,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "up",
+   "start": 21.52,
+   "end": 21.753,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "One",
+   "start": 22.092,
+   "end": 22.219,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "by",
+   "start": 22.219,
+   "end": 22.336,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "one",
+   "start": 22.336,
+   "end": 22.675,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Barn",
+   "start": 23.056,
+   "end": 23.331,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Tabby",
+   "start": 23.331,
+   "end": 23.766,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "swift",
+   "start": 23.999,
+   "end": 24.306,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Ninja",
+   "start": 24.306,
+   "end": 24.56,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Cat",
+   "start": 24.56,
+   "end": 24.878,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "and",
+   "start": 25.111,
+   "end": 25.259,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "armored",
+   "start": 25.334,
+   "end": 25.577,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Knight",
+   "start": 25.577,
+   "end": 25.853,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Cat",
+   "start": 25.853,
+   "end": 26.128,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "checked",
+   "start": 26.139,
+   "end": 26.403,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "on",
+   "start": 26.403,
+   "end": 26.467,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "their",
+   "start": 26.467,
+   "end": 26.552,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "prince",
+   "start": 26.562,
+   "end": 26.997,
+   "seg": "s02",
+   "tag": "shelter_wake"
+  },
+  {
+   "text": "Ordinary",
+   "start": 27.537,
+   "end": 27.914,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "words",
+   "start": 27.914,
+   "end": 28.28,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "failed",
+   "start": 28.291,
+   "end": 28.625,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "them",
+   "start": 28.625,
+   "end": 28.765,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "both",
+   "start": 28.776,
+   "end": 29.175,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "until",
+   "start": 29.509,
+   "end": 29.8,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "rugged",
+   "start": 29.8,
+   "end": 30.091,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "Mister",
+   "start": 30.101,
+   "end": 30.371,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "Tom",
+   "start": 30.381,
+   "end": 30.726,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "knelt",
+   "start": 31.017,
+   "end": 31.244,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "down",
+   "start": 31.254,
+   "end": 31.599,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "and",
+   "start": 31.761,
+   "end": 31.847,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "traced",
+   "start": 31.847,
+   "end": 32.213,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "tactile",
+   "start": 32.278,
+   "end": 32.601,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "sign",
+   "start": 32.612,
+   "end": 32.903,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "language",
+   "start": 32.914,
+   "end": 33.28,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "directly",
+   "start": 33.334,
+   "end": 33.938,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "into",
+   "start": 34.035,
+   "end": 34.185,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "Gary's",
+   "start": 34.185,
+   "end": 34.498,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "palms",
+   "start": 34.509,
+   "end": 35.037,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "For",
+   "start": 35.414,
+   "end": 35.457,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "the",
+   "start": 35.468,
+   "end": 35.522,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "first",
+   "start": 35.522,
+   "end": 35.737,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "time",
+   "start": 35.737,
+   "end": 35.942,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "ever",
+   "start": 35.953,
+   "end": 36.233,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "Gary",
+   "start": 36.491,
+   "end": 36.761,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "wasn't",
+   "start": 36.772,
+   "end": 37.041,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "pitied",
+   "start": 37.052,
+   "end": 37.375,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "He",
+   "start": 37.741,
+   "end": 37.784,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "was",
+   "start": 37.795,
+   "end": 37.914,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "understood",
+   "start": 37.914,
+   "end": 38.41,
+   "seg": "s03",
+   "tag": "tactile_sign"
+  },
+  {
+   "text": "One",
+   "start": 38.95,
+   "end": 39.172,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "month",
+   "start": 39.172,
+   "end": 39.416,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "later",
+   "start": 39.416,
+   "end": 39.733,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "Coronation",
+   "start": 40.062,
+   "end": 40.539,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "Night",
+   "start": 40.539,
+   "end": 40.793,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "lit",
+   "start": 40.856,
+   "end": 41.005,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "the",
+   "start": 41.015,
+   "end": 41.111,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "royal",
+   "start": 41.121,
+   "end": 41.418,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "town",
+   "start": 41.428,
+   "end": 41.757,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "with",
+   "start": 41.767,
+   "end": 41.884,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "lanterns",
+   "start": 41.884,
+   "end": 42.488,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "With",
+   "start": 42.837,
+   "end": 42.954,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "Gary",
+   "start": 42.954,
+   "end": 43.229,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "nowhere",
+   "start": 43.24,
+   "end": 43.685,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "to",
+   "start": 43.685,
+   "end": 43.727,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "be",
+   "start": 43.727,
+   "end": 43.833,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "found",
+   "start": 43.833,
+   "end": 44.257,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "his",
+   "start": 44.575,
+   "end": 44.67,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "stepmother",
+   "start": 44.67,
+   "end": 45.168,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "faked",
+   "start": 45.305,
+   "end": 45.644,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "worry",
+   "start": 45.644,
+   "end": 46.058,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "wept",
+   "start": 46.312,
+   "end": 46.555,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "crocodile",
+   "start": 46.555,
+   "end": 47.127,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "tears",
+   "start": 47.127,
+   "end": 47.647,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "and",
+   "start": 47.869,
+   "end": 47.943,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "declared",
+   "start": 47.943,
+   "end": 48.282,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "him",
+   "start": 48.282,
+   "end": 48.388,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "gone",
+   "start": 48.388,
+   "end": 48.632,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "forever",
+   "start": 48.632,
+   "end": 49.151,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "while",
+   "start": 49.511,
+   "end": 49.702,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "Briggs",
+   "start": 49.712,
+   "end": 50.094,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "smirked",
+   "start": 50.104,
+   "end": 50.517,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "beside",
+   "start": 50.517,
+   "end": 50.92,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "the",
+   "start": 50.92,
+   "end": 50.973,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "crown",
+   "start": 50.973,
+   "end": 51.344,
+   "seg": "s04",
+   "tag": "coronation_lie"
+  },
+  {
+   "text": "Back",
+   "start": 51.884,
+   "end": 52.09,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "in",
+   "start": 52.09,
+   "end": 52.121,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "the",
+   "start": 52.121,
+   "end": 52.173,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "canyon",
+   "start": 52.173,
+   "end": 52.586,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "Tom",
+   "start": 52.813,
+   "end": 53.082,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "signed",
+   "start": 53.082,
+   "end": 53.319,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "the",
+   "start": 53.319,
+   "end": 53.361,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "truth",
+   "start": 53.361,
+   "end": 53.795,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "into",
+   "start": 53.898,
+   "end": 54.032,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "Gary's",
+   "start": 54.032,
+   "end": 54.342,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "hand",
+   "start": 54.353,
+   "end": 54.704,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "Heavy",
+   "start": 55.034,
+   "end": 55.21,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "swords",
+   "start": 55.21,
+   "end": 55.572,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "weren't",
+   "start": 55.572,
+   "end": 55.747,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "his",
+   "start": 55.758,
+   "end": 55.861,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "path",
+   "start": 55.861,
+   "end": 56.295,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "One",
+   "start": 56.636,
+   "end": 56.853,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "silent",
+   "start": 56.853,
+   "end": 57.173,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "snap",
+   "start": 57.173,
+   "end": 57.586,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "summoned",
+   "start": 57.679,
+   "end": 58.082,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "Lightning",
+   "start": 58.185,
+   "end": 58.536,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "Cat",
+   "start": 58.536,
+   "end": 58.826,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "shattering",
+   "start": 59.156,
+   "end": 59.559,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "a",
+   "start": 59.642,
+   "end": 59.683,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "pine",
+   "start": 59.683,
+   "end": 60.055,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "stump",
+   "start": 60.055,
+   "end": 60.427,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "into",
+   "start": 60.561,
+   "end": 60.716,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "splinters",
+   "start": 60.716,
+   "end": 61.315,
+   "seg": "s05",
+   "tag": "lightning_cat"
+  },
+  {
+   "text": "Channeling",
+   "start": 61.855,
+   "end": 62.324,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "pure",
+   "start": 62.335,
+   "end": 62.71,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "focus",
+   "start": 62.72,
+   "end": 63.147,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "into",
+   "start": 63.147,
+   "end": 63.272,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "his",
+   "start": 63.272,
+   "end": 63.366,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "fingertips",
+   "start": 63.366,
+   "end": 64.032,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "Gary",
+   "start": 64.199,
+   "end": 64.397,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "snapped",
+   "start": 64.397,
+   "end": 64.71,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "again",
+   "start": 64.71,
+   "end": 64.991,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "Next",
+   "start": 65.324,
+   "end": 65.616,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "answered",
+   "start": 65.626,
+   "end": 66.001,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "Aurora",
+   "start": 66.074,
+   "end": 66.512,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "Spirit",
+   "start": 66.512,
+   "end": 66.855,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "Cat",
+   "start": 66.866,
+   "end": 67.189,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "gliding",
+   "start": 67.439,
+   "end": 67.793,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "across",
+   "start": 67.793,
+   "end": 68.116,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "the",
+   "start": 68.126,
+   "end": 68.199,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "canyon",
+   "start": 68.21,
+   "end": 68.626,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "in",
+   "start": 68.637,
+   "end": 68.762,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "glowing",
+   "start": 68.772,
+   "end": 69.282,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "neon",
+   "start": 69.282,
+   "end": 69.616,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "trails",
+   "start": 69.616,
+   "end": 70.178,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "fast",
+   "start": 70.48,
+   "end": 70.96,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "and",
+   "start": 71.262,
+   "end": 71.407,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "untouchable",
+   "start": 71.501,
+   "end": 72.178,
+   "seg": "s06",
+   "tag": "aurora_cat"
+  },
+  {
+   "text": "Then",
+   "start": 72.718,
+   "end": 72.781,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "the",
+   "start": 72.781,
+   "end": 72.833,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "canyon",
+   "start": 72.843,
+   "end": 73.156,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "floor",
+   "start": 73.166,
+   "end": 73.52,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "shook",
+   "start": 73.625,
+   "end": 73.906,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "beneath",
+   "start": 73.906,
+   "end": 74.291,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "Gary's",
+   "start": 74.302,
+   "end": 74.593,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "boots",
+   "start": 74.593,
+   "end": 75.041,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "Towering",
+   "start": 75.385,
+   "end": 75.75,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "behind",
+   "start": 75.76,
+   "end": 76.104,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "the",
+   "start": 76.104,
+   "end": 76.156,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "blind",
+   "start": 76.166,
+   "end": 76.583,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "prince",
+   "start": 76.593,
+   "end": 77.083,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "rose",
+   "start": 77.208,
+   "end": 77.677,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "armored",
+   "start": 77.739,
+   "end": 78.083,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "Frost",
+   "start": 78.093,
+   "end": 78.468,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "Guardian",
+   "start": 78.468,
+   "end": 78.781,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "Cat",
+   "start": 78.781,
+   "end": 79.083,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "forged",
+   "start": 79.416,
+   "end": 79.76,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "from",
+   "start": 79.77,
+   "end": 79.916,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "ancient",
+   "start": 80.041,
+   "end": 80.354,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "ice",
+   "start": 80.354,
+   "end": 80.708,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "and",
+   "start": 80.843,
+   "end": 81.02,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "unbreakable",
+   "start": 81.031,
+   "end": 81.635,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "loyalty",
+   "start": 81.645,
+   "end": 82.093,
+   "seg": "s07",
+   "tag": "frost_guardian"
+  },
+  {
+   "text": "Guided",
+   "start": 83.183,
+   "end": 83.446,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "back",
+   "start": 83.456,
+   "end": 83.687,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "into",
+   "start": 83.688,
+   "end": 83.793,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "town",
+   "start": 83.803,
+   "end": 84.087,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "by",
+   "start": 84.087,
+   "end": 84.171,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Mister",
+   "start": 84.171,
+   "end": 84.486,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Tom",
+   "start": 84.496,
+   "end": 84.832,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Gary",
+   "start": 85.2,
+   "end": 85.442,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "stopped",
+   "start": 85.452,
+   "end": 85.799,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "beneath",
+   "start": 85.809,
+   "end": 86.114,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "the",
+   "start": 86.124,
+   "end": 86.198,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Coronation",
+   "start": 86.198,
+   "end": 86.639,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Archway",
+   "start": 86.639,
+   "end": 87.091,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Tom",
+   "start": 87.427,
+   "end": 87.69,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "quickly",
+   "start": 87.7,
+   "end": 88.026,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "signed",
+   "start": 88.036,
+   "end": 88.393,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "what",
+   "start": 88.393,
+   "end": 88.54,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "waited",
+   "start": 88.551,
+   "end": 88.824,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "on",
+   "start": 88.824,
+   "end": 88.961,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "stage",
+   "start": 88.961,
+   "end": 89.486,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "and",
+   "start": 89.822,
+   "end": 89.895,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "a",
+   "start": 89.895,
+   "end": 89.937,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "fearless",
+   "start": 89.938,
+   "end": 90.368,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "smirk",
+   "start": 90.379,
+   "end": 90.799,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "crossed",
+   "start": 90.956,
+   "end": 91.398,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "Gary's",
+   "start": 91.398,
+   "end": 91.681,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "face",
+   "start": 91.681,
+   "end": 92.164,
+   "seg": "s08",
+   "tag": "town_return"
+  },
+  {
+   "text": "One",
+   "start": 92.704,
+   "end": 92.868,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "calm",
+   "start": 92.879,
+   "end": 93.063,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "step",
+   "start": 93.063,
+   "end": 93.247,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "forward",
+   "start": 93.247,
+   "end": 93.565,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "One",
+   "start": 93.903,
+   "end": 94.036,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "silent",
+   "start": 94.036,
+   "end": 94.323,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "snap",
+   "start": 94.323,
+   "end": 94.672,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "A",
+   "start": 94.989,
+   "end": 95.04,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "blazing",
+   "start": 95.051,
+   "end": 95.594,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "royal",
+   "start": 95.604,
+   "end": 95.87,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "seal",
+   "start": 95.87,
+   "end": 96.28,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "lit",
+   "start": 96.526,
+   "end": 96.659,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "the",
+   "start": 96.67,
+   "end": 96.762,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "plaza",
+   "start": 96.762,
+   "end": 97.264,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "as",
+   "start": 97.346,
+   "end": 97.469,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "his",
+   "start": 97.479,
+   "end": 97.622,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "elemental",
+   "start": 97.633,
+   "end": 97.991,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "cats",
+   "start": 98.001,
+   "end": 98.432,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "stepped",
+   "start": 98.575,
+   "end": 98.872,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "from",
+   "start": 98.883,
+   "end": 98.995,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "the",
+   "start": 99.006,
+   "end": 99.047,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "mist",
+   "start": 99.047,
+   "end": 99.385,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "freezing",
+   "start": 99.713,
+   "end": 100.092,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "Briggs",
+   "start": 100.102,
+   "end": 100.635,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "and",
+   "start": 100.758,
+   "end": 100.85,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "his",
+   "start": 100.85,
+   "end": 100.932,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "stepmother",
+   "start": 100.932,
+   "end": 101.434,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "in",
+   "start": 101.495,
+   "end": 101.557,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "shock",
+   "start": 101.567,
+   "end": 102.018,
+   "seg": "s09",
+   "tag": "coronation_snap"
+  },
+  {
+   "text": "Missed",
+   "start": 102.558,
+   "end": 102.715,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "the",
+   "start": 102.715,
+   "end": 102.768,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "fall",
+   "start": 102.768,
+   "end": 103.094,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Check",
+   "start": 103.43,
+   "end": 103.598,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Part",
+   "start": 103.598,
+   "end": 103.797,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "One",
+   "start": 103.808,
+   "end": 104.007,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "and",
+   "start": 104.375,
+   "end": 104.428,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "subscribe",
+   "start": 104.428,
+   "end": 104.858,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "for",
+   "start": 104.869,
+   "end": 104.942,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "the",
+   "start": 104.942,
+   "end": 105.005,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "throne",
+   "start": 105.016,
+   "end": 105.342,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "showdown",
+   "start": 105.342,
+   "end": 105.804,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "in",
+   "start": 105.814,
+   "end": 105.888,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Part",
+   "start": 105.888,
+   "end": 106.108,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Three",
+   "start": 106.119,
+   "end": 106.518,
+   "seg": "s10",
+   "tag": "cliffhanger"
+  }
+ ]
+}
