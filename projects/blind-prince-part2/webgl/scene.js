@@ -720,10 +720,10 @@ async function init() {
         camLook = [91.05, 1.88, 0.65];
         camFov = 38;
       } else {
-        // Unobstructed close-up on blind & mute Prince Gary's radiant smile — ZERO Tom blocking!
-        camPos = [89.55, 2.12, 3.65];
-        camLook = [88.80, 1.92, 0.50];
-        camFov = 34;
+        // Unobstructed centered close-up on blind & mute Prince Gary's radiant smile!
+        camPos = [90.25, 2.02, 2.75];
+        camLook = [88.80, 1.90, 0.50];
+        camFov = 36;
       }
 
     // =========================================================================
@@ -735,28 +735,26 @@ async function init() {
       stepmomHair.updateHair(t, 0.05);
 
       const dab = Math.sin(t * 4.5) * 0.16;
-      // Stepmother Queen center stage pretending to grieve & wipe fake crocodile tears!
+      // Stepmother Queen center-left stage dabbing fake crocodile tears!
       stepmom.pose(t, {
-        x: 269.4, y: 0.80, z: -7.9, yaw: deg(8),
+        x: 269.1, y: 0.80, z: -7.9, yaw: deg(8),
         aRx: -1.95 + dab, aRz: 0.25, aLx: -0.75 + Math.sin(t * 2.1) * 0.18,
         headX: deg(6), headY: Math.sin(t * 1.4) * 0.18, seed: 2,
       });
       stepmom.setFace('fake_cry');
       lockToSocket(hanky, stepmom.handSocketR, [0, -0.05, 0.15], [0, 0, deg(24)]);
 
-      // Rival Prince Briggs (rocking his brand-new sculpted 3D hair!) smirking greedily beside the Crown Pedestal!
+      // Rival Prince Briggs spaced cleanly right (x=271.55) so Stepmother's handkerchief never touches his close-up!
       briggs.pose(t, {
-        x: 271.15, y: 0.80, z: -7.75, yaw: deg(-16),
+        x: 271.55, y: 0.80, z: -7.75, yaw: deg(-16),
         aRx: -0.68 + Math.sin(t * 2.4) * 0.12, aLx: -0.18, headY: deg(-8), seed: 3,
       });
       briggs.setFace('smug');
 
-      // King Sterling's Golden Crown gleaming on the velvet pedestal right next to Briggs!
-      royalCrown.position.set(271.8, 2.18, -7.8);
+      royalCrown.position.set(272.2, 2.18, -7.8);
       royalCrown.rotation.set(0, t * 0.45, 0);
 
       if (p < 0.28) {
-        // Sweeping Starlit Coronation Night Establishing Shot over floating lanterns!
         camPos = evalVec3([
           [T.s04s, 270.0, 9.2, 16.5],
           [T.s04s + (T.s04e - T.s04s) * 0.28, 270.0, 4.6, 4.2],
@@ -764,20 +762,18 @@ async function init() {
         camLook = [270.0, 2.6, -7.8];
         camFov = 50;
       } else if (p < 0.68) {
-        // Clean Medium Close-Up on Stepmother's Crocodile Tears + NEW Matte-Satin 3D Hair & Crown!
         camPos = evalVec3([
-          [T.s04s + (T.s04e - T.s04s) * 0.28, 269.6, 3.25, -2.8],
-          [T.s04s + (T.s04e - T.s04s) * 0.68, 269.4, 3.20, -3.5],
+          [T.s04s + (T.s04e - T.s04s) * 0.28, 269.3, 3.25, -2.8],
+          [T.s04s + (T.s04e - T.s04s) * 0.68, 269.1, 3.20, -3.5],
         ], t);
-        camLook = [269.45, 2.85, -7.9];
+        camLook = [269.15, 2.85, -7.9];
         camFov = 38;
       } else {
-        // Clean Showcase Pan onto Rival Prince Briggs's NEW Sculpted 3D Hair + Smug Smirk beside Crown!
         camPos = evalVec3([
-          [T.s04s + (T.s04e - T.s04s) * 0.68, 270.6, 3.20, -3.4],
-          [T.s04e, 271.25, 3.10, -3.6],
+          [T.s04s + (T.s04e - T.s04s) * 0.68, 271.0, 3.20, -3.4],
+          [T.s04e, 271.55, 3.10, -3.6],
         ], t);
-        camLook = [271.25, 2.75, -7.75];
+        camLook = [271.55, 2.75, -7.75];
         camFov = 36;
       }
 
@@ -843,7 +839,7 @@ async function init() {
       }
 
     // =========================================================================
-    // SCENE 6 (s06): AWAKENING 1-BY-1 — AURORA SPIRIT CAT DEAD-CENTER + SUBSCRIBE POP-UP!
+    // SCENE 6 (s06): AWAKENING 1-BY-1 — 100% UNOBSTRUCTED AURORA SPIRIT CAT + SUBSCRIBE POP-UP!
     // =========================================================================
     } else if (id === 's06') {
       gary.root.visible = true;
@@ -851,14 +847,14 @@ async function init() {
       auroraCat.root.visible = awakeA;
 
       gary.pose(t, {
-        x: 179.0, y: 0.04, z: 3.4, yaw: deg(165),
+        x: 178.4, y: 0.04, z: 3.4, yaw: deg(155),
         aRx: awakeA ? -1.68 : -0.65, aLx: -0.35, headX: deg(-6), seed: 1,
       });
       gary.setFace('focus');
 
-      let focusPt = [180.0, 1.65, -1.6];
+      let focusPt = [180.0, 1.75, -1.6];
       if (awakeA) {
-        vfx.showSummonSeal(rawT, tAuroraSnap, [180.0, 0.04, 1.4], {
+        vfx.showSummonSeal(rawT, tAuroraSnap, [180.0, 0.04, 0.6], {
           dur: 2.2, scale: 1.05, primaryColor: '#5cf5ff', secondaryColor: '#ff74f0', emblemKey: 'aurora',
         });
         const curP = evalAuroraCanyonPath(t);
@@ -866,16 +862,22 @@ async function init() {
         const yawA = Math.atan2(nxtP[0] - curP[0], nxtP[2] - curP[2]);
         auroraCat.glide(t, curP[0], curP[1], curP[2], yawA, Math.sin(t * 2.5) * 0.24);
         vfx.showAuroraTrail(evalAuroraCanyonPath, t, 1.15);
-        focusPt = [lerp(180.0, curP[0], 0.55), curP[1] + 0.55, curP[2]];
+        focusPt = [curP[0], curP[1] + 0.55, curP[2]];
       }
 
-      // Actively tracks Aurora_Spirit_Cat so it glides dead-center right beneath the Subscribe pop-up!
-      camPos = evalVec3([
-        [T.s06s, 179.6, 2.85, 8.6],
-        [T.s06e, 180.8, 3.05, 8.2],
-      ], t);
-      camLook = focusPt;
-      camFov = 50;
+      // Camera pushes cleanly past Gary onto SOLO Aurora_Spirit_Cat & its neon ribbons right beneath Subscribe!
+      if (!awakeA) {
+        camPos = [179.4, 2.65, 8.2];
+        camLook = [178.8, 1.95, 2.2];
+        camFov = 46;
+      } else {
+        camPos = evalVec3([
+          [tAuroraSnap, 180.4, 2.65, 5.4],
+          [T.s06e, 181.2, 2.55, 4.2],
+        ], rawT);
+        camLook = focusPt;
+        camFov = 48;
+      }
 
     // =========================================================================
     // SCENE 7 (s07): AWAKENING 1-BY-1 — TOWERING 1.85x FROST GUARDIAN CAT BESIDE GARY!
@@ -927,8 +929,8 @@ async function init() {
       briggs.pose(t, { x: 270.85, y: 0.80, z: -7.75, yaw: deg(-20), kneel: 0.95, headX: deg(12), seed: 3 });
       briggs.setFace('smug');
 
-      // King Sterling's Golden Crown suspended tension-inches cleanly above Briggs's sculpted 3D hair!
-      royalCrown.position.set(270.85, lerp(3.40, 3.04, p), -7.75);
+      // King Sterling's Golden Crown suspended cleanly & visibly right above Briggs's sculpted 3D hair!
+      royalCrown.position.set(270.85, lerp(3.48, 3.16, p), -7.62);
       royalCrown.rotation.set(0, 0, 0);
 
       camPos = [270.0, 3.15, -2.8];

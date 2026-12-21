@@ -226,15 +226,15 @@ function buildSculptedLock(pts, w0, w1, thickRatio, mat, segs = 10) {
  */
 function buildSnugHairCap(mat, yTop = 1.46, backDrop = 0.78) {
   const g = new THREE.Group();
-  // Softly contoured upper scalp cap sitting snugly atop the Roblox head without protruding past the cheeks!
-  const scalp = new THREE.Mesh(new THREE.SphereGeometry(0.90, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56), mat);
-  scalp.position.set(0, yTop - 0.52, -0.06);
-  scalp.scale.set(0.98, 0.74, 1.02);
+  // Softly contoured upper scalp cap shifted slightly up & back so sculpted layered fringe locks form the natural forehead hairline!
+  const scalp = new THREE.Mesh(new THREE.SphereGeometry(0.88, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), mat);
+  scalp.position.set(0, yTop - 0.40, -0.14);
+  scalp.scale.set(0.98, 0.72, 1.00);
   scalp.castShadow = true;
   g.add(scalp);
   // Smooth rounded rear skull coverage curving neatly behind the ears
   const rear = new THREE.Mesh(new THREE.SphereGeometry(0.86, 16, 12, Math.PI * 0.72, Math.PI * 1.56, Math.PI * 0.18, Math.PI * 0.62), mat);
-  rear.position.set(0, backDrop + 0.14, -0.14);
+  rear.position.set(0, backDrop + 0.14, -0.16);
   rear.scale.set(0.98, 1.05, 1.04);
   rear.castShadow = true;
   g.add(rear);
