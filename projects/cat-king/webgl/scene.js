@@ -471,6 +471,7 @@ function hideAll() {
   auraGold.update(0, 0); auraGold.group.scale.setScalar(1.0);
   portalCyan.update(0, 0); portalCyan.group.scale.setScalar(1.0);
   holoScreenMesh.visible = false;
+  holoScreenMesh.scale.setScalar(1.0);
   spectralEyesGroup.visible = false;
   starlightOrb.visible = false;
   setKittenEye(false);
@@ -782,12 +783,13 @@ function updateSceneAt(t) {
     CHARS.tom.setFace(FACES.tom_commander_proud); CHARS.tom.setBadge(TEX.badgeSS);
     CHARS.tom.pose(t, { x: -0.35, z: 0.4, yaw: 0.30, headY: -0.20 });
     portalCyan.group.position.set(-0.95, 3.15, -2.2); portalCyan.group.scale.setScalar(0.86); portalCyan.update(t, 1.0);
-    // Callback Hologram showing 9999+ -> 0.0 overflow right beside Tom!
+    // Callback Hologram showing 9999+ -> 0.0 overflow cleanly framed above Tom's silver hair!
     if (p > 0.42) {
       holoScreenMesh.visible = true;
+      holoScreenMesh.scale.setScalar(0.66);
       holoScreenMesh.material.map = p < 0.78 ? TEX.scan9999 : TEX.scanZero;
       holoScreenMesh.material.needsUpdate = true;
-      holoScreenMesh.position.set(0.2, 4.35, -0.3);
+      holoScreenMesh.position.set(0.05, 4.18, -0.45);
     }
     camera.position.set(0.35, 2.75, lerp(5.2, 4.4, p));
     lastFocusPt.set(-0.1, 2.95, 0.0); bloom = 0.36;
@@ -884,19 +886,23 @@ function drawKaraokeCaptions(t) {
   const winStart = Math.floor(activeIdx / 3) * 3;
   const winWords = VO_WORDS.slice(winStart, Math.min(VO_WORDS.length, winStart + 3));
 
-  const baseFont = 76;
+  // Auto-fit karaoke line cleanly inside safe margins (140px total side padding) with generous word gaps!
+  const baseFont = 74;
   const cy = H * 0.72;
   outCtx.save();
   outCtx.textAlign = 'center';
   outCtx.textBaseline = 'middle';
   outCtx.lineJoin = 'round';
 
-  // Measure line width so words sit seamlessly centered
   outCtx.font = `900 ${baseFont}px "Arial Black", Impact, sans-serif`;
-  const gap = 22;
+  const gap = 36;
   const wordText = (w) => String(w.text || w.word || '').toUpperCase();
-  const widths = winWords.map((w) => outCtx.measureText(wordText(w)).width);
-  const totalW = widths.reduce((a, b) => a + b, 0) + gap * (winWords.length - 1);
+  const rawWidths = winWords.map((w) => outCtx.measureText(wordText(w)).width);
+  const rawTotal = rawWidths.reduce((a, b) => a + b, 0) + gap * (winWords.length - 1);
+  const fitScale = Math.min(1.0, (W - 140) / Math.max(1, rawTotal));
+  const scaledGap = gap * fitScale;
+  const widths = rawWidths.map((rw) => rw * fitScale);
+  const totalW = widths.reduce((a, b) => a + b, 0) + scaledGap * (winWords.length - 1);
   let curX = (W - totalW) / 2;
 
   for (let i = 0; i < winWords.length; i++) {
@@ -904,7 +910,7 @@ function drawKaraokeCaptions(t) {
     const isAct = (winStart + i) === activeIdx;
     const txt = wordText(w);
     const cx = curX + widths[i] / 2;
-    const sc = isAct ? 1.12 : 1.0;
+    const sc = fitScale * (isAct ? 1.11 : 1.0);
 
     outCtx.save();
     outCtx.translate(cx, cy);
@@ -922,7 +928,7 @@ function drawKaraokeCaptions(t) {
     outCtx.fillText(txt, 0, 0);
     outCtx.restore();
 
-    curX += widths[i] + gap;
+    curX += widths[i] + scaledGap;
   }
   outCtx.restore();
 }
