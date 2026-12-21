@@ -330,84 +330,84 @@ def main():
     # ------------------------------------------------------------------
     print("[3/5] Placing real recorded foley SFX hits across all 14 scenes...", flush=True)
     sfx_cues = [
-        # Sc1: gate hum, boots splash in mud, heavy bag thud, mocking laughter
+        # Sc1: gate hum, boots splash in mud, snappy bag thud, mocking laughter
         (sfx("portal_hum.mp3"),      S(1),          D(1), 0.22, 0.3, 0.6, True),
-        (sfx("mud_splash.mp3"),      S(1) + 0.35,   2.0,  0.48, 0.02, 0.25, False),
-        (sfx("bag_thud.mp3"),        S(1) + 3.20,   1.4,  0.65, 0.01, 0.18, False),
-        (sfx("mock_laugh.mp3"),      sm["s01_line"]["end"] + 0.12, 2.5, 0.36, 0.08, 0.4, False),
+        (sfx("mud_splash.mp3"),      S(1) + 0.30,   1.8,  0.52, 0.02, 0.20, False),
+        (sfx("bag_thud.mp3"),        sm["s01_line"]["end"] - 0.15, 1.4, 0.72, 0.01, 0.18, False),
+        (sfx("mock_laugh.mp3"),      sm["s01_nar"]["start"] + 0.05, 2.5, 0.38, 0.08, 0.4, False),
 
-        # Sc2: campfire crackle, dripping cave water, metal sword scraping
+        # Sc2: campfire crackle, dripping cave water, metal sword scraping locked to s02_nar2!
         (sfx("campfire.mp3"),        S(2),          D(2), 0.26, 0.4, 0.6, True),
-        (sfx("cave_drip.mp3"),       S(2) + 1.2,    D(2) - 1.5, 0.22, 0.2, 0.4, True),
-        (sfx("metal_scrape.mp3"),    S(2) + D(2) * 0.56, 3.6, 0.38, 0.05, 0.3, False),
+        (sfx("cave_drip.mp3"),       S(2) + 1.0,    D(2) - 1.2, 0.22, 0.2, 0.4, True),
+        (sfx("metal_scrape.mp3"),    sm["s02_nar2"]["start"] + 0.6, 3.6, 0.42, 0.05, 0.3, False),
 
         # Sc3: coins scatter clinking, phone camera clicks
-        (sfx("coins_clink.mp3"),     sm["s03_nar1"]["end"] - 0.2, 2.8, 0.55, 0.02, 0.3, False),
-        (sfx("camera_shutter.mp3"),  sm["s03_line"]["end"] - 0.3, 1.2, 0.48, 0.01, 0.1, False),
-        (sfx("camera_shutter.mp3"),  sm["s03_line"]["end"] + 0.45, 1.2, 0.42, 0.01, 0.1, False),
-        (sfx("whispers.mp3"),        sm["s03_nar2"]["start"], 2.4, 0.22, 0.1, 0.5, False),
+        (sfx("coins_clink.mp3"),     sm["s03_nar1"]["end"] - 0.15, 2.8, 0.58, 0.02, 0.3, False),
+        (sfx("camera_shutter.mp3"),  sm["s03_line"]["start"] + 0.3, 1.2, 0.50, 0.01, 0.1, False),
+        (sfx("camera_shutter.mp3"),  sm["s03_line"]["end"] + 0.15, 1.2, 0.46, 0.01, 0.1, False),
+        (sfx("whispers.mp3"),        sm["s03_nar2"]["start"], 2.4, 0.24, 0.1, 0.5, False),
 
-        # Sc4: heavy alley rain, heavy dragging scrape, electric wire crackle
-        (sfx("alley_rain.mp3"),      S(4),          D(4) * 0.58, 0.32, 0.3, 0.7, True),
-        (sfx("heavy_scrape.mp3"),    S(4) + D(4) * 0.42, 2.8, 0.44, 0.05, 0.3, False),
-        (sfx("electric_spark.mp3"),  S(4) + D(4) * 0.72, 2.2, 0.42, 0.02, 0.25, False),
+        # Sc4: heavy alley rain on s04_find, apartment drag + electric spark + quiet rest on s04_sleep!
+        (sfx("alley_rain.mp3"),      sm["s04_find"]["start"], sm["s04_find"]["end"] - sm["s04_find"]["start"] + 0.4, 0.34, 0.2, 0.6, True),
+        (sfx("heavy_scrape.mp3"),    sm["s04_sleep"]["start"], 2.4, 0.44, 0.05, 0.3, False),
+        (sfx("electric_spark.mp3"),  sm["s04_sleep"]["start"] + 1.2, 1.8, 0.42, 0.02, 0.25, False),
 
-        # Sc5: mechanical lid slam + rising cinematic whoosh into hard silence drop
-        (sfx("lid_slam.mp3", "impact-bass-1.mp3"), sm["s05_slam"]["start"] + 0.35, 1.8, 0.72, 0.01, 0.2, False),
-        (sfx("whoosh-cinematic.mp3"), max(S(5), drops[0][0] - 3.6), 3.55, 0.48, 0.2, 0.05, False),
+        # Sc5: VIOLENT lid slam on s05_slam + rising cinematic whoosh into hard silence drop!
+        (sfx("lid_slam.mp3", "impact-bass-1.mp3"), sm["s05_slam"]["start"] + 0.20, 1.8, 0.78, 0.005, 0.2, False),
+        (sfx("whoosh-cinematic.mp3"), max(S(5), drops[0][0] - 3.4), 3.35, 0.50, 0.2, 0.05, False),
 
-        # Sc6: sharp gasp, morning birds, gentle wind chimes
-        (sfx("gasp.mp3"),            S(6) + 0.08,   1.4,  0.52, 0.01, 0.2, False),
-        (sfx("morning_birds.mp3"),   S(6) + 0.30,   D(6) - 0.5, 0.26, 0.5, 0.8, True),
-        (sfx("wind_chime.mp3"),      S(6) + D(6) * 0.58, 4.2, 0.34, 0.15, 0.8, False),
+        # Sc6: sharp gasp right as Gary wakes & rises on s06_wake, morning birds, wind chimes on s06_mirror!
+        (sfx("gasp.mp3", "heavy_breathing.mp3"), sm["s06_wake"]["start"] + 0.08, 1.1, 0.48, 0.01, 0.2, False),
+        (sfx("morning_birds.mp3"),   S(6) + 0.25,   D(6) - 0.4, 0.26, 0.4, 0.7, True),
+        (sfx("wind_chime.mp3"),      sm["s06_mirror"]["start"] + 0.2, 4.0, 0.36, 0.15, 0.8, False),
 
-        # Sc7: whispers, stone courtyard footsteps, deep heartbeat
-        (sfx("whispers.mp3"),        S(7) + 0.4,    D(7) * 0.7, 0.28, 0.4, 0.6, True),
-        (sfx("stone_footsteps.mp3"), S(7) + 0.8,    D(7) * 0.75, 0.34, 0.2, 0.4, True),
-        (sfx("heartbeat.mp3"),       S(7) + D(7) * 0.48, D(7) * 0.5, 0.44, 0.2, 0.4, True),
+        # Sc7: whispers, stone courtyard footsteps, shove thud on s07_serv, deep heartbeat!
+        (sfx("whispers.mp3"),        S(7) + 0.2,    D(7) * 0.65, 0.28, 0.3, 0.5, True),
+        (sfx("stone_footsteps.mp3"), S(7) + 0.3,    D(7) * 0.75, 0.36, 0.15, 0.4, True),
+        (sfx("bag_thud.mp3"),        sm["s07_serv"]["end"] - 0.15, 0.9, 0.62, 0.005, 0.15, False),
+        (sfx("heartbeat.mp3"),       sm["s07_shame"]["start"], sm["s07_shame"]["end"] - sm["s07_shame"]["start"] + 0.4, 0.45, 0.2, 0.4, True),
 
-        # Sc8: system ping, x3 error buzz taps, glitch burst, heavy breathing
-        (sfx("ping.mp3"),            S(8) + 0.25,   1.2,  0.52, 0.01, 0.15, False),
-        (sfx("error.mp3"),           S(8) + D(8) * 0.34, 1.1, 0.52, 0.01, 0.1, False),
-        (sfx("error.mp3"),           S(8) + D(8) * 0.50, 1.1, 0.58, 0.01, 0.1, False),
-        (sfx("glitch-1.mp3"),        S(8) + D(8) * 0.66, 1.6, 0.48, 0.01, 0.2, False),
-        (sfx("heavy_breathing.mp3"), S(8) + D(8) * 0.72, 3.2, 0.40, 0.15, 0.5, False),
+        # Sc8: system ping, x3 error buzz taps, glitch burst, heavy breathing on knees!
+        (sfx("ping.mp3"),            sm["s08_trap"]["start"] + 0.20, 1.2, 0.56, 0.01, 0.15, False),
+        (sfx("error.mp3"),           sm["s08_trap"]["end"] - 0.35, 1.0, 0.54, 0.01, 0.1, False),
+        (sfx("error.mp3"),           sm["s08_real"]["start"] + 0.45, 1.0, 0.60, 0.01, 0.1, False),
+        (sfx("glitch-1.mp3"),        sm["s08_real"]["start"] + 1.40, 1.5, 0.52, 0.01, 0.2, False),
+        (sfx("heavy_breathing.mp3"), sm["s08_real"]["end"] - 0.6, 2.5, 0.42, 0.15, 0.4, False),
 
         # Sc9: repeated fist-on-stone impacts, roaring cavern fire, boulder splitting!
-        (sfx("stone_impact.mp3", "impact-bass-1.mp3"), S(9) + D(9) * 0.24, 1.4, 0.58, 0.01, 0.15, False),
-        (sfx("stone_impact.mp3", "impact-bass-1.mp3"), S(9) + D(9) * 0.42, 1.4, 0.62, 0.01, 0.15, False),
-        (sfx("fire_roar.mp3"),       S(9) + D(9) * 0.48, D(9) * 0.52, 0.34, 0.4, 0.6, True),
-        (sfx("rock_crack.mp3", "rubble_crash.mp3"),    S(9) + D(9) * 0.78, 2.8, 0.74, 0.01, 0.3, False),
-        (sfx("impact-bass-1.mp3"),   S(9) + D(9) * 0.78, 1.8, 0.62, 0.01, 0.25, False),
+        (sfx("stone_impact.mp3"),    sm["s09_train"]["start"] + 0.5, 1.0, 0.62, 0.005, 0.15, False),
+        (sfx("stone_impact.mp3"),    sm["s09_train"]["start"] + 1.8, 1.0, 0.65, 0.005, 0.15, False),
+        (sfx("fire_roar.mp3"),       sm["s09_train"]["start"] + 2.4, max(2.0, E(9) - (sm["s09_train"]["start"] + 2.4)), 0.36, 0.3, 0.5, True),
+        (sfx("rock_crack.mp3"),      sm["s09_train"]["end"] - 0.20, 2.4, 0.78, 0.005, 0.25, False),
+        (sfx("impact-bass-1.mp3"),   sm["s09_train"]["end"] - 0.20, 1.8, 0.68, 0.005, 0.25, False),
 
-        # Sc10: war horn, marching army crowd, whistling arrows
-        (sfx("war_horn.mp3"),        S(10) + 0.15,  4.8,  0.54, 0.1, 0.8, False),
-        (sfx("battle_crowd.mp3"),    S(10) + 0.5,   D(10) - 0.5, 0.28, 0.4, 0.6, True),
-        (sfx("arrow_whoosh.mp3", "whoosh-short.mp3"), S(10) + D(10) * 0.52, 1.2, 0.48, 0.01, 0.1, False),
-        (sfx("arrow_whoosh.mp3", "whoosh-short.mp3"), S(10) + D(10) * 0.68, 1.2, 0.44, 0.01, 0.1, False),
+        # Sc10: war horn, arrows, heroic footsteps on s10_step!
+        (sfx("war_horn.mp3"),        sm["s10_war"]["start"] + 0.15, 4.5, 0.56, 0.1, 0.7, False),
+        (sfx("arrow_whoosh.mp3"),    sm["s10_war"]["end"] - 0.4, 1.1, 0.52, 0.01, 0.1, False),
+        (sfx("arrow_whoosh.mp3"),    sm["s10_step"]["start"] + 0.3, 1.1, 0.48, 0.01, 0.1, False),
 
         # Sc11: captain laugh -> HARD SILENCE -> razor metallic shatter + deep boom!
-        (sfx("mock_laugh.mp3"),      S(11) + 0.4,   2.0,  0.34, 0.05, 0.2, False),
-        (sfx("metal_shatter.mp3", "metal_scrape.mp3"), drops[1][1] + 0.02, 2.4, 0.78, 0.005, 0.3, False),
-        (sfx("impact-bass-1.mp3"),   drops[1][1] + 0.02, 2.0, 0.82, 0.005, 0.25, False),
+        (sfx("mock_laugh.mp3"),      sm["s11_raise"]["start"] + 0.2, 1.9, 0.38, 0.05, 0.2, False),
+        (sfx("metal_shatter.mp3"),   drops[1][1] + 0.01, 2.4, 0.82, 0.005, 0.3, False),
+        (sfx("impact-bass-1.mp3"),   drops[1][1] + 0.01, 2.0, 0.84, 0.005, 0.25, False),
 
-        # Sc12: heartbeat, palm flame whoosh, distant city sirens, monster roar
-        (sfx("heartbeat.mp3"),       S(12) + 0.1,   3.5,  0.42, 0.1, 0.4, False),
-        (sfx("fire_roar.mp3", "whoosh-short.mp3"), S(12) + 2.2, 2.2, 0.42, 0.05, 0.4, False),
-        (sfx("city_sirens.mp3"),     S(12) + D(12) * 0.44, D(12) * 0.55, 0.26, 0.4, 0.6, True),
-        (sfx("monster_roar.mp3"),    S(12) + D(12) * 0.68, 3.2, 0.56, 0.05, 0.4, False),
+        # Sc12: capsule opening hiss + palm flame spark on s12_rise -> sirens + roar on s12_gate!
+        (sfx("whoosh-short.mp3"),    sm["s12_rise"]["start"] + 0.15, 0.7, 0.55, 0.01, 0.1, False),
+        (sfx("fire_roar.mp3"),       sm["s12_rise"]["end"] - 0.5, 2.2, 0.45, 0.05, 0.4, False),
+        (sfx("city_sirens.mp3"),     sm["s12_gate"]["start"], max(2.0, E(12) - sm["s12_gate"]["start"]), 0.28, 0.3, 0.5, True),
+        (sfx("monster_roar.mp3"),    sm["s12_gate"]["start"] + 1.0, 3.2, 0.58, 0.05, 0.4, False),
 
         # Sc13: monster roar -> HARD SILENCE -> explosive flaming punch boom + rubble crash!
-        (sfx("monster_roar.mp3"),    S(13) + 0.2,   3.2,  0.54, 0.05, 0.3, False),
-        (sfx("whoosh-short.mp3"),    drops[2][1] - 0.02, 0.55, 0.60, 0.01, 0.05, False),
-        (sfx("impact-bass-2.mp3"),   drops[2][1] + 0.01, 2.4, 0.88, 0.005, 0.25, False),
-        (sfx("rubble_crash.mp3"),    drops[2][1] + 0.12, 3.6, 0.72, 0.01, 0.4, False),
+        (sfx("monster_roar.mp3"),    sm["s13_trap"]["start"] + 0.2, 3.0, 0.56, 0.05, 0.3, False),
+        (sfx("whoosh-short.mp3"),    drops[2][1] - 0.02, 0.55, 0.62, 0.01, 0.05, False),
+        (sfx("impact-bass-2.mp3"),   drops[2][1] + 0.01, 2.4, 0.90, 0.005, 0.25, False),
+        (sfx("rubble_crash.mp3"),    drops[2][1] + 0.10, 3.6, 0.74, 0.01, 0.4, False),
 
-        # Sc14: gravel crunch footsteps, glowing core hum, final capsule ping + single final drum hit!
-        (sfx("gravel_crunch.mp3", "stone_footsteps.mp3"), S(14) + 1.0, 4.5, 0.38, 0.1, 0.5, False),
-        (sfx("portal_hum.mp3"),      sm["s14_nar"]["start"] + 1.8, 5.0, 0.26, 0.4, 0.8, False),
-        (sfx("ping.mp3"),            dur - 2.35, 1.3, 0.64, 0.01, 0.2, False),
-        (sfx("final_drum.mp3", "impact-bass-1.mp3"), dur - 1.45, 1.4, 0.78, 0.005, 0.35, False),
+        # Sc14: gravel crunch footsteps, glowing core hum on s14_core, final capsule ping + single final boom!
+        (sfx("gravel_crunch.mp3"),   sm["s14_briggs"]["start"] + 0.5, 4.0, 0.40, 0.1, 0.5, False),
+        (sfx("portal_hum.mp3"),      sm["s14_core"]["start"] + 1.2, 4.8, 0.28, 0.4, 0.8, False),
+        (sfx("ping.mp3"),            dur - 2.35, 1.3, 0.66, 0.01, 0.2, False),
+        (sfx("impact-bass-1.mp3"),   dur - 1.45, 1.4, 0.78, 0.005, 0.35, False),
     ]
     render_track_bus(sfx_cues, dur, SFX_BUS, "SFX")
 

@@ -369,38 +369,50 @@ def draw_anime_face(
         d.ellipse([122, 298, 178, 326], fill=(120, 62, 68, 70))
 
     # Draw crisp anime eyes
-    for s in (-1, 1):
-        cx = 256 + s * eye_dx
-        # Sclera white
-        d.rounded_rectangle([cx - ew, eye_y - eh, cx + ew, eye_y + eh], radius=max(10, eh // 2),
-                            fill=(250, 250, 255, 255))
-        # Upper sclera shadow
-        d.rounded_rectangle([cx - ew + 4, eye_y - eh + 2, cx + ew - 4, eye_y - int(eh * 0.28)],
-                            radius=8, fill=(214, 218, 232, 255))
-        # Iris
-        ir_r = max(12, int(min(ew * 0.62, eh * 0.88) * pupil_scale))
-        ir_y = eye_y + int(eh * 0.06)
-        r0, g0, b0 = iris_rgb
-        d.ellipse([cx - ir_r, ir_y - ir_r, cx + ir_r, ir_y + ir_r], fill=(r0, g0, b0, 255), outline=ink, width=4)
-        # Lighter lower crescent inside iris
-        lc_r = max(7, int(ir_r * 0.72))
-        d.chord([cx - lc_r, ir_y - lc_r + 6, cx + lc_r, ir_y + lc_r + 2], 15, 165,
-                fill=(min(255, r0 + 55), min(255, g0 + 58), min(255, b0 + 68), 255))
-        # Pupil
-        pr = max(5, int(ir_r * (0.46 if not gold_glint else 0.40)))
-        p_col = (255, 214, 72, 255) if gold_glint else (16, 14, 20, 255)
-        d.ellipse([cx - pr, ir_y - pr, cx + pr, ir_y + pr], fill=p_col)
-        # Twin anime specular catchlights
-        sp1 = max(5, int(ir_r * 0.28))
-        d.ellipse([cx - ir_r * 0.55 - sp1 * 0.5, ir_y - ir_r * 0.55 - sp1 * 0.5,
-                   cx - ir_r * 0.55 + sp1 * 0.8, ir_y - ir_r * 0.55 + sp1 * 0.8], fill=(255, 255, 255, 255))
-        sp2 = max(3, int(ir_r * 0.14))
-        d.ellipse([cx + ir_r * 0.35 - sp2, ir_y + ir_r * 0.30 - sp2,
-                   cx + ir_r * 0.35 + sp2, ir_y + ir_r * 0.30 + sp2], fill=(255, 255, 255, 225))
-        # Bold upper & lower ink lash lines
-        d.line([(cx - ew - 4, eye_y - eh + 4), (cx - ew * 0.3, eye_y - eh - 4),
-                (cx + ew * 0.3, eye_y - eh - 4), (cx + ew + 4, eye_y - eh + 4)], fill=ink, width=13, joint="curve")
-        d.line([(cx - ew + 10, eye_y + eh + 2), (cx + ew - 10, eye_y + eh + 2)], fill=ink, width=5)
+    if brow_mode == "closed":
+        for s in (-1, 1):
+            cx = 256 + s * eye_dx
+            d.arc([cx - 52, eye_y - 10, cx + 52, eye_y + 38], 15, 165, fill=ink, width=11)
+    elif brow_mode == "flinch":
+        for s in (-1, 1):
+            cx = 256 + s * eye_dx
+            if s < 0:
+                d.line([(cx - 46, eye_y - 22), (cx + 42, eye_y + 4), (cx - 46, eye_y + 28)], fill=ink, width=12, joint="curve")
+            else:
+                d.line([(cx + 46, eye_y - 22), (cx - 42, eye_y + 4), (cx + 46, eye_y + 28)], fill=ink, width=12, joint="curve")
+    else:
+        for s in (-1, 1):
+            cx = 256 + s * eye_dx
+            # Sclera white
+            d.rounded_rectangle([cx - ew, eye_y - eh, cx + ew, eye_y + eh], radius=max(10, eh // 2),
+                                fill=(250, 250, 255, 255))
+            # Upper sclera shadow
+            d.rounded_rectangle([cx - ew + 4, eye_y - eh + 2, cx + ew - 4, eye_y - int(eh * 0.28)],
+                                radius=8, fill=(214, 218, 232, 255))
+            # Iris
+            ir_r = max(12, int(min(ew * 0.62, eh * 0.88) * pupil_scale))
+            ir_y = eye_y + int(eh * 0.06)
+            r0, g0, b0 = iris_rgb
+            d.ellipse([cx - ir_r, ir_y - ir_r, cx + ir_r, ir_y + ir_r], fill=(r0, g0, b0, 255), outline=ink, width=4)
+            # Lighter lower crescent inside iris
+            lc_r = max(7, int(ir_r * 0.72))
+            d.chord([cx - lc_r, ir_y - lc_r + 6, cx + lc_r, ir_y + lc_r + 2], 15, 165,
+                    fill=(min(255, r0 + 55), min(255, g0 + 58), min(255, b0 + 68), 255))
+            # Pupil
+            pr = max(5, int(ir_r * (0.46 if not gold_glint else 0.40)))
+            p_col = (255, 214, 72, 255) if gold_glint else (16, 14, 20, 255)
+            d.ellipse([cx - pr, ir_y - pr, cx + pr, ir_y + pr], fill=p_col)
+            # Twin anime specular catchlights
+            sp1 = max(5, int(ir_r * 0.28))
+            d.ellipse([cx - ir_r * 0.55 - sp1 * 0.5, ir_y - ir_r * 0.55 - sp1 * 0.5,
+                       cx - ir_r * 0.55 + sp1 * 0.8, ir_y - ir_r * 0.55 + sp1 * 0.8], fill=(255, 255, 255, 255))
+            sp2 = max(3, int(ir_r * 0.14))
+            d.ellipse([cx + ir_r * 0.35 - sp2, ir_y + ir_r * 0.30 - sp2,
+                       cx + ir_r * 0.35 + sp2, ir_y + ir_r * 0.30 + sp2], fill=(255, 255, 255, 225))
+            # Bold upper & lower ink lash lines
+            d.line([(cx - ew - 4, eye_y - eh + 4), (cx - ew * 0.3, eye_y - eh - 4),
+                    (cx + ew * 0.3, eye_y - eh - 4), (cx + ew + 4, eye_y - eh + 4)], fill=ink, width=13, joint="curve")
+            d.line([(cx - ew + 10, eye_y + eh + 2), (cx + ew - 10, eye_y + eh + 2)], fill=ink, width=5)
 
     # Eyebrows
     by = eye_y - eh - 34
@@ -475,6 +487,8 @@ def build_all_faces():
         ("hero_grit.png", dict(iris_rgb=(54, 72, 98), eye_open=0.84, brow_mode="fierce", mouth_mode="grit", cheek_bruise=True, sweat_drop=True)),
         ("hero_calm.png", dict(iris_rgb=(58, 78, 108), eye_open=0.78, brow_mode="fierce", mouth_mode="calm", gold_glint=True)),
         ("hero_payback.png", dict(iris_rgb=(58, 82, 114), eye_open=0.80, brow_mode="smirk", mouth_mode="smirk", gold_glint=True)),
+        ("hero_closed.png", dict(iris_rgb=(46, 62, 84), eye_open=0.76, brow_mode="closed", mouth_mode="flat", tired_lines=True)),
+        ("hero_flinch.png", dict(iris_rgb=(46, 62, 84), eye_open=0.76, brow_mode="flinch", mouth_mode="grit", sweat_drop=True)),
         ("bully_mock.png", dict(iris_rgb=(96, 62, 42), eye_open=0.86, brow_mode="arrogant", mouth_mode="laugh")),
         ("boss_sneer.png", dict(iris_rgb=(64, 68, 76), eye_open=0.72, brow_mode="arrogant", mouth_mode="frown")),
         ("guard_scowl.png", dict(iris_rgb=(72, 56, 48), eye_open=0.76, brow_mode="fierce", mouth_mode="frown")),
@@ -553,7 +567,12 @@ def build_qa_sheet(pbr_previews, face_previews):
 
 
 if __name__ == "__main__":
-    pbr = build_all_pbr()
-    faces = build_all_faces()
-    build_decals()
-    build_qa_sheet(pbr, faces)
+    import sys
+    if "--faces-only" in sys.argv:
+        faces = build_all_faces()
+        print(f"[DONE] Rebuilt {len(faces)} faces in {FACE_DIR}")
+    else:
+        pbr = build_all_pbr()
+        faces = build_all_faces()
+        build_decals()
+        build_qa_sheet(pbr, faces)
