@@ -558,12 +558,12 @@ async function init() {
         x: 0.42, y: 0.02, z: 1.02, yaw: deg(-12),
         lean: 0.08,
         aLx: -1.32, aLz: 0.24,
-        // Right arm sweeps WIDE OUT to open right air raising the gleaming silver dagger completely unobstructed!
-        aRx: lerp(-0.55, -2.32, drawU), aRz: lerp(-0.20, -0.58, drawU),
+        // Right arm sweeps out & up so the ENTIRE gleaming silver blade shines prominently beside her icy smirk!
+        aRx: lerp(-0.55, -1.96, drawU), aRz: lerp(-0.20, -0.56, drawU),
         headY: deg(18), headX: deg(5), seed: 2,
       });
       stepmom.setFace('cruel_smirk');
-      lockToSocket(silverBlade, stepmom.handSocketR, [0, 0, 0], [deg(82), 0, 0]);
+      lockToSocket(silverBlade, stepmom.handSocketR, [0, 0, 0], [deg(18), 0, deg(-24)]);
 
       // Sharp-eyed Ninja_Cat perched cleanly in foreground-right flank locking onto the blade!
       if (id === 'drop_dagger') {
@@ -784,12 +784,13 @@ async function init() {
         camPos = [1.35, 2.25, 5.4]; camLook = [-1.15, 1.75, -1.2]; camFov = 50;
         activeSightTarget.set(-1.25, 1.85, -1.2); activeTargetAllowPrefix = 'CAT_FROST';
       } else {
-        // Wider unobstructed framing fitting 100% of BOTH Stepmother & Briggs frozen solid in crystal ice blocks!
+        // Hide foreground Frost_Guardian out of the lens corridor (stepped cleanly off-left) -> 18/18 [CLEAR] unobstructed ice-capture reveal!
+        frostCat.sit(t, -4.6, 0.02, -3.2, deg(55), 0.92);
         camPos = evalVec3([
-          [T.s07s + (T.s07e - T.s07s) * 0.44, 0.02, 3.05, 1.9],
-          [T.s07e, 0.02, 2.85, 0.9],
+          [T.s07s + (T.s07e - T.s07s) * 0.44, 0.02, 2.95, 0.8],
+          [T.s07e, 0.02, 2.80, -0.2],
         ], t);
-        camLook = [0.02, 2.15, -7.2]; camFov = 52;
+        camLook = [0.02, 2.10, -7.2]; camFov = 54;
         activeSightTarget.set(-1.40, 2.45, -7.2); activeTargetAllowPrefix = 'STEPMOM';
       }
 
