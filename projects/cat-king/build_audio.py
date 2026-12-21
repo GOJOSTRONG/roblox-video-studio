@@ -55,16 +55,18 @@ def write_srt_from_words(words, srt_path):
     chunk = []
     for w in words:
         chunk.append(w)
-        if len(chunk) >= 4 or (chunk[-1]["word"].endswith((".", "!", "?", "—"))):
+        last_txt = chunk[-1].get("text") or chunk[-1].get("word") or ""
+        if len(chunk) >= 4 or last_txt.endswith((".", "!", "?", "—")):
             t0 = chunk[0]["start"]
             t1 = max(t0 + 0.15, chunk[-1]["end"])
-            txt = " ".join(x["word"] for x in chunk)
+            txt = " ".join((x.get("text") or x.get("word") or "") for x in chunk)
             lines.append(f"{idx}\n{fmt_srt_time(t0)} --> {fmt_srt_time(t1)}\n{txt}\n")
             idx += 1
             chunk = []
     if chunk:
         t0, t1 = chunk[0]["start"], max(chunk[0]["start"] + 0.15, chunk[-1]["end"])
-        lines.append(f"{idx}\n{fmt_srt_time(t0)} --> {fmt_srt_time(t1)}\n{' '.join(x['word'] for x in chunk)}\n")
+        txt = " ".join((x.get("text") or x.get("word") or "") for x in chunk)
+        lines.append(f"{idx}\n{fmt_srt_time(t0)} --> {fmt_srt_time(t1)}\n{txt}\n")
     with open(srt_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 

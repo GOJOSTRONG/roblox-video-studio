@@ -894,14 +894,15 @@ function drawKaraokeCaptions(t) {
   // Measure line width so words sit seamlessly centered
   outCtx.font = `900 ${baseFont}px "Arial Black", Impact, sans-serif`;
   const gap = 22;
-  const widths = winWords.map((w) => outCtx.measureText(w.word.toUpperCase()).width);
+  const wordText = (w) => String(w.text || w.word || '').toUpperCase();
+  const widths = winWords.map((w) => outCtx.measureText(wordText(w)).width);
   const totalW = widths.reduce((a, b) => a + b, 0) + gap * (winWords.length - 1);
   let curX = (W - totalW) / 2;
 
   for (let i = 0; i < winWords.length; i++) {
     const w = winWords[i];
     const isAct = (winStart + i) === activeIdx;
-    const txt = w.word.toUpperCase();
+    const txt = wordText(w);
     const cx = curX + widths[i] / 2;
     const sc = isAct ? 1.12 : 1.0;
 
