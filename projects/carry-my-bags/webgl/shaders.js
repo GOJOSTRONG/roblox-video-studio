@@ -151,7 +151,7 @@ export function createDungeonGateMaterial(coreColor = 0x38c8ff, rimColor = 0x104
       uTime: { value: 0 },
       uCoreColor: { value: new THREE.Color(coreColor) },
       uRimColor:  { value: new THREE.Color(rimColor) },
-      uIntensity: { value: 1.45 },
+      uIntensity: { value: 0.88 },
     },
     vertexShader: /* glsl */ `
       uniform float uTime;

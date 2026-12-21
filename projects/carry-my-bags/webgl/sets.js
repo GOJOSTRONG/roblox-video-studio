@@ -645,7 +645,7 @@ export function buildAllSets(scene, texLoader, pbr) {
     }
     // Shockwave ring for Scene 11 blade shatter!
     const mShock = new THREE.MeshBasicMaterial({ color: 0xffd268, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-    const shock = new THREE.Mesh(new THREE.RingGeometry(0.6, 1.2, 36), mShock);
+    const shock = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.25, 36), mShock);
     shock.position.set(0, 2.8, 0.5);
     shock.userData.ignoreSightline = true;
     refs.sc11Shock = shock;

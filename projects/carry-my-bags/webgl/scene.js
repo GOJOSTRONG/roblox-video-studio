@@ -598,11 +598,11 @@ function applyTimeline(t) {
       updateParticles(REFS.sc4Rain, t, 'rain');
       updateParticles(REFS.sc4Sparks, t, 'sparks');
 
-      capProp.position.set(0.6, 0, -2.2); capProp.rotation.y = 0.35;
-      hh.root.position.set(-1.35, 0, 1.65); hh.root.rotation.y = Math.PI - 0.38;
+      capProp.position.set(0.85, 0, -2.0); capProp.rotation.y = 0.42;
+      hh.root.position.set(-1.65, 0, 1.45); hh.root.rotation.y = Math.PI - 0.52;
       hh.torso.rotation.x = 0.08 + breath;
-      camera.position.set(lerp(-3.4, -2.8, p), lerp(4.1, 3.85, p), lerp(7.8, 6.4, p));
-      activeFocalTarget.set(0.2, 2.0, -1.5);
+      camera.position.set(lerp(2.4, 1.75, p), lerp(4.0, 3.65, p), lerp(7.4, 6.1, p));
+      activeFocalTarget.set(-0.15, 1.9, -0.95);
     } else {
       // Shot 4B: Tiny apartment — warm bare bulb + bills/noodles + hero wiping dust off glowing capsule!
       const p = smooth((u - 0.48) / 0.52);
@@ -1012,7 +1012,7 @@ function applyTimeline(t) {
       hm.armL.rotation.x = -1.65; hm.armL.rotation.z = 0.26;
       sb.position.set(0.55, 3.15, -0.45);
       sb.rotation.set(1.42, -0.15, 0.08);
-      REFS.sc11Shock.material.opacity = Math.max(0, 0.85 - shT * 1.25);
+      REFS.sc11Shock.material.opacity = Math.max(0, 0.45 - shT * 0.72);
       REFS.sc11Shock.scale.setScalar(0.6 + shT * 6.0);
       const shake = Math.exp(-shT * 8.0) * 0.22;
       if (shT < 0.55) {
@@ -1180,7 +1180,7 @@ function applyTimeline(t) {
 
       // Kneeling trembling Leader offset cleanly left-foreground (zero clipping over Hero!)
       ld.root.visible = true; setCharFace(ld, 'captain_horrified');
-      ld.root.position.set(-2.35, -0.88, 3.6); ld.root.rotation.y = 2.45;
+      ld.root.position.set(-3.15, -0.88, 3.4); ld.root.rotation.y = 2.35;
       ld.legL.rotation.x = -1.45; ld.legR.rotation.x = -1.45;
       ld.head.rotation.x = -0.30;
 
