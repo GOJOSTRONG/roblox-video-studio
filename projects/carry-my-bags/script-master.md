@@ -3,6 +3,23 @@
 - **Recurring Channel Cast:** **Gary** (Hunter / Noble Third Son) · **Briggs** (Arrogant Hunter Leader) · **Master Tom** (Red-Robed Martial Master)
 - **Locked Signature Voice:** `en-US-AndrewMultilingualNeural` · constant `rate="+16%"` · constant `pitch="+38Hz"` · `1.09×` channel sparkle lift (zero pitch/rate drift across segments)
 
+## Performance and cut
+
+[Open the shot-by-shot direction](direction.md) · 14 narration chapters · 44 base shots · 2:18.373 at 30 fps
+
+[Expanded edit](direction.md#six-additional-scenes) · Six new visual scenes bring the cut to 56 shots. See [reaction timing](direction.md#reaction-timing), [capsule construction](direction.md#capsule-dimensions-and-construction), [monster performance](direction.md#monster-design-and-performance) and [character and prop design](direction.md#character-and-prop-finish).
+
+**Play the same command twice.** Briggs makes a public show of the first one. Gary delivers the last one quietly, directly to Briggs. Keep the voice settings above. Let the difference come from where each man looks, who has to look up and how long the camera waits for a response.
+
+| Passage | Acting direction | Visual connection |
+|---|---|---|
+| [The pack](direction.md#scene-01) · 0.000 | Gary absorbs the throw with his chest, looks for sympathy, then returns to work. | Remember where the pack lands. Put the core there in the final scene. |
+| [The capsule](direction.md#scene-04) · 29.623 | Let him genuinely rest before the lid closes. He wakes with the same frightened look in a different body. | Match the capsule rim to the canopy. |
+| [The refusal](direction.md#scene-07) · 53.505 | Repeat the bowed head after the shove. At the pond, let him exhaust every option before he looks up. | Carry the bowed pose into training. Break the pose before breaking stone. |
+| [The duel](direction.md#scene-10) · 80.891 | Gary holds the middle while the guards run. His palm stops the blade without a step back. | Reverse the pack catch. This time the object gives way. |
+| [The return](direction.md#scene-12) · 96.991 | The old jacket fits. The fire in his hand surprises him. When Briggs is in danger, Gary moves without waiting to be asked. | Match the two wake-ups, then echo the duel’s silence on the street. |
+| [The answer](direction.md#scene-14) · 119.656 | Give Gary time to choose his words. Lift the core, look at Briggs, then smile. | Let the gold drain away in one cut to the blue capsule. |
+
 ## Spoken Narration
 
 "Stay in the back, trash. Carry the bags and try not to die."

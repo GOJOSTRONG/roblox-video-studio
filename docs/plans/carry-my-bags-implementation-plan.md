@@ -1,5 +1,13 @@
 # Implementation Plan: "Carry My Bags" (Part 1 — Full 14-Scene 3D Cinematic Short)
 
+> **Current edit** · Use the [screenplay](../../projects/carry-my-bags/script-master.md) and [timed shot direction](../../projects/carry-my-bags/direction.md) for the 138.373 s checkout. The original duration below was a planning estimate. Review the [picture and sound corrections](../../projects/carry-my-bags/direction.md#edit-notes) before implementing or rendering this pass.
+
+### Expanded cut and asset checks
+
+1. Use the [six insert scenes](../../projects/carry-my-bags/direction.md#six-additional-scenes) in the 56-shot edit. Keep the 14 voice chapters and 4,152 video frames. Continue the base animation during every insert.
+2. Test the [capsule interior](../../projects/carry-my-bags/direction.md#capsule-dimensions-and-construction) against the sleeping pose and the [monster rig](../../projects/carry-my-bags/direction.md#monster-design-and-performance) against the standing and fallen poses. The measured dimensions and proposed rebuild are documented separately.
+3. Review [costumes, props and silhouettes](../../projects/carry-my-bags/direction.md#character-and-prop-finish) before lighting. Apply the [reaction timing](../../projects/carry-my-bags/direction.md#reaction-timing) in the shot tables and recheck the action at 30 fps. These changes are specified in the guide and still need implementation.
+
 ## Goal Description
 
 Rebuild our 3D Shorts pipeline from the ground up for **"Carry My Bags"** (Part 1 — complete 14-scene arc, `~2m 58s`, ending on `"Carry my bags, and try not to die."` + the glowing capsule tease), directly addressing every flaw in our previous render (`cat-king`) by applying concrete lessons extracted from **Elseworld** ([nirckUPMQP0](https://www.youtube.com/shorts/nirckUPMQP0) — 117s, [tTxl-tuug10](https://www.youtube.com/shorts/tTxl-tuug10) — 130s) alongside all **4 Three.js rendering pillars**, **real recorded CC0 foley SFX & acoustic music**, and **crystal-clear linear storytelling**.
