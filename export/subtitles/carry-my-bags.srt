@@ -1,419 +1,427 @@
 1
-00:00:00,050 --> 00:00:00,695
+00:00:00,050 --> 00:00:00,604
 Stay in the back
 
 2
-00:00:00,755 --> 00:00:02,676
+00:00:00,664 --> 00:00:02,167
 trash Carry the bags
 
 3
-00:00:02,736 --> 00:00:03,394
+00:00:02,227 --> 00:00:02,738
 and try not to
 
 4
-00:00:03,454 --> 00:00:04,704
+00:00:02,798 --> 00:00:04,048
 die
 
 5
-00:00:05,057 --> 00:00:06,307
-The others laughed
+00:00:04,150 --> 00:00:05,233
+Briggs and the others
 
 6
-00:00:06,372 --> 00:00:06,924
-as he bent to
+00:00:05,293 --> 00:00:07,000
+laughed as Gary bent
 
 7
-00:00:06,984 --> 00:00:08,538
-lift their packs He
+00:00:07,060 --> 00:00:08,282
+to lift their packs
 
 8
-00:00:08,598 --> 00:00:09,801
-was a hunter the
+00:00:08,342 --> 00:00:09,360
+Gary was a hunter
 
 9
-00:00:09,861 --> 00:00:11,220
-same as them but
+00:00:09,420 --> 00:00:10,502
+the same as them
 
 10
-00:00:11,280 --> 00:00:12,790
-of the lowest rank
+00:00:10,562 --> 00:00:11,159
+but of the lowest
 
 11
-00:00:13,610 --> 00:00:14,300
-For years he had
+00:00:11,219 --> 00:00:12,469
+rank
 
 12
-00:00:14,360 --> 00:00:16,273
-swallowed every insult
+00:00:12,569 --> 00:00:13,091
+For years he had
 
 13
-00:00:16,333 --> 00:00:17,194
-because he needed
+00:00:13,151 --> 00:00:14,653
+swallowed every insult
 
 14
-00:00:17,254 --> 00:00:18,352
-the money They ate
+00:00:14,713 --> 00:00:15,375
+because he needed
 
 15
-00:00:18,412 --> 00:00:19,711
-first while he waited
+00:00:15,435 --> 00:00:16,345
+the money They ate
 
 16
-00:00:19,925 --> 00:00:20,931
-They claimed the monster
+00:00:16,405 --> 00:00:17,746
+first while Gary waited
 
 17
-00:00:20,991 --> 00:00:21,931
-cores while he scrubbed
+00:00:17,860 --> 00:00:18,586
+They claimed the monster
 
 18
-00:00:21,991 --> 00:00:23,777
-blood from their weapons
+00:00:18,646 --> 00:00:19,502
+cores while he scrubbed
 
 19
-00:00:24,847 --> 00:00:26,180
-One day his employer
+00:00:19,562 --> 00:00:20,903
+blood from their weapons
 
 20
-00:00:26,240 --> 00:00:26,779
-threw him out in
+00:00:21,873 --> 00:00:23,268
+One day his employer
 
 21
-00:00:26,839 --> 00:00:28,089
-front of everyone
+00:00:23,328 --> 00:00:24,238
+threw Gary out in
 
 22
-00:00:28,436 --> 00:00:29,151
-Even a dog would
+00:00:24,298 --> 00:00:25,542
+front of everyone
 
 23
-00:00:29,211 --> 00:00:30,591
-be more useful the
+00:00:25,602 --> 00:00:26,167
+Even a dog would
 
 24
-00:00:30,651 --> 00:00:31,901
-man said
+00:00:26,227 --> 00:00:27,309
+be more useful the
 
 25
-00:00:32,343 --> 00:00:33,910
-Nobody defended him
+00:00:27,369 --> 00:00:28,619
+man said
 
 26
-00:00:34,930 --> 00:00:36,212
-That evening with
+00:00:28,752 --> 00:00:30,006
+Nobody defended him
 
 27
-00:00:36,272 --> 00:00:37,699
-empty pockets he found
+00:00:30,876 --> 00:00:31,829
+That evening with
 
 28
-00:00:37,759 --> 00:00:39,545
-a battered game capsule
+00:00:31,889 --> 00:00:33,144
+empty pockets Gary
 
 29
-00:00:39,733 --> 00:00:40,252
-He meant to sell
+00:00:33,204 --> 00:00:34,017
+found a battered game
 
 30
-00:00:40,312 --> 00:00:41,225
-it but first he
+00:00:34,077 --> 00:00:35,105
+capsule He meant to
 
 31
-00:00:41,285 --> 00:00:42,637
-lay down inside
+00:00:35,165 --> 00:00:36,118
+sell it but first
 
 32
-00:00:43,607 --> 00:00:44,931
-The lid slammed shut
+00:00:36,178 --> 00:00:37,428
+he lay down inside
 
 33
-00:00:45,551 --> 00:00:47,189
-A cold voice echoed
+00:00:38,259 --> 00:00:39,509
+The lid slammed shut
 
 34
-00:00:47,249 --> 00:00:48,534
-in his ears and
+00:00:39,933 --> 00:00:41,090
+A cold voice echoed
 
 35
-00:00:48,594 --> 00:00:50,072
-the world went black
+00:00:41,150 --> 00:00:42,093
+in his ears and
 
 36
-00:00:50,922 --> 00:00:52,019
-He woke in silk
+00:00:42,153 --> 00:00:43,444
+the world went black
 
 37
-00:00:52,079 --> 00:00:53,601
-bedding in the body
+00:00:44,244 --> 00:00:45,499
+Gary woke in silk
 
 38
-00:00:53,661 --> 00:00:54,931
-of a noble family's
+00:00:45,559 --> 00:00:46,727
+bedding in the body
 
 39
-00:00:54,991 --> 00:00:56,474
-third son For one
+00:00:46,787 --> 00:00:47,869
+of a noble family's
 
 40
-00:00:56,534 --> 00:00:57,817
-brief moment he thought
+00:00:47,929 --> 00:00:49,173
+third son For one
 
 41
-00:00:57,877 --> 00:00:59,347
-his luck had changed
+00:00:49,233 --> 00:00:50,423
+brief moment he thought
 
 42
-00:01:00,417 --> 00:01:00,909
-Then he saw how
+00:00:50,483 --> 00:00:51,792
+his luck had changed
 
 43
-00:01:00,969 --> 00:01:01,844
-the servants looked
+00:00:52,762 --> 00:00:53,165
+Then he saw how
 
 44
-00:01:01,904 --> 00:01:03,291
-at him Guards sneered
+00:00:53,225 --> 00:00:53,963
+the servants looked
 
 45
-00:01:03,351 --> 00:01:05,146
-when he passed Strangers
+00:00:54,023 --> 00:00:55,202
+at him Guards sneered
 
 46
-00:01:05,206 --> 00:01:06,456
-called him a drunkard
+00:00:55,262 --> 00:00:56,700
+when he passed Strangers
 
 47
-00:01:06,640 --> 00:01:08,344
-a coward the shame
+00:00:56,760 --> 00:00:57,928
+called him a drunkard
 
 48
-00:01:08,404 --> 00:01:09,654
-of his bloodline
+00:00:57,988 --> 00:00:59,512
+a coward the shame
 
 49
-00:01:10,409 --> 00:01:11,506
-He had escaped one
+00:00:59,572 --> 00:01:00,822
+of his bloodline
 
 50
-00:01:11,566 --> 00:01:13,022
-world that despised
+00:01:01,363 --> 00:01:02,423
+Gary had escaped one
 
 51
-00:01:13,082 --> 00:01:14,445
-him only to land
+00:01:02,483 --> 00:01:03,695
+world that despised
 
 52
-00:01:14,505 --> 00:01:16,360
-in another Worse he
+00:01:03,755 --> 00:01:04,859
+him only to land
 
 53
-00:01:16,420 --> 00:01:17,796
-could not leave and
+00:01:04,919 --> 00:01:06,572
+in another Worse he
 
 54
-00:01:17,856 --> 00:01:19,113
-death here was real
+00:01:06,632 --> 00:01:07,693
+could not leave and
 
 55
-00:01:20,383 --> 00:01:21,706
-Something inside him
+00:01:07,753 --> 00:01:09,003
+death here was real
 
 56
-00:01:21,766 --> 00:01:23,302
-finally snapped He
+00:01:10,005 --> 00:01:11,227
+Something inside Gary
 
 57
-00:01:23,362 --> 00:01:24,193
-was done lowering
+00:01:11,287 --> 00:01:12,477
+finally snapped He
 
 58
-00:01:24,253 --> 00:01:25,503
-his head
+00:01:12,537 --> 00:01:13,177
+was done lowering
 
 59
-00:01:25,722 --> 00:01:26,443
-He trained until his
+00:01:13,237 --> 00:01:14,445
+his head
 
 60
-00:01:26,503 --> 00:01:27,589
-legs gave out and
+00:01:14,505 --> 00:01:15,253
+Under Master Tom's
 
 61
-00:01:27,649 --> 00:01:28,930
-his hands bled then
+00:01:15,313 --> 00:01:16,352
+gaze he trained until
 
 62
-00:01:28,990 --> 00:01:30,050
-got up and trained
+00:01:16,412 --> 00:01:17,333
+his legs gave out
 
 63
-00:01:30,110 --> 00:01:31,360
-again
+00:01:17,393 --> 00:01:18,572
+and his hands bled
 
 64
-00:01:32,151 --> 00:01:33,029
-When war reached his
+00:01:18,632 --> 00:01:19,272
+then got up and
 
 65
-00:01:33,089 --> 00:01:34,409
-family's gates the
+00:01:19,332 --> 00:01:20,582
+trained again
 
 66
-00:01:34,469 --> 00:01:35,412
-men who mocked him
+00:01:21,526 --> 00:01:22,295
+When war reached his
 
 67
-00:01:35,472 --> 00:01:36,994
-expected him to run
+00:01:22,355 --> 00:01:23,545
+family's gates the
 
 68
-00:01:37,177 --> 00:01:38,393
-Instead he stepped
+00:01:23,605 --> 00:01:24,257
+men who mocked him
 
 69
-00:01:38,453 --> 00:01:39,703
-forward
+00:01:24,317 --> 00:01:25,787
+expected Gary to run
 
 70
-00:01:40,277 --> 00:01:41,932
-An enemy warrior laughed
+00:01:25,911 --> 00:01:26,606
+Instead he stepped
 
 71
-00:01:42,067 --> 00:01:43,283
-and raised his blade
+00:01:26,666 --> 00:01:27,916
+forward
 
 72
-00:01:44,033 --> 00:01:45,283
-A heartbeat later
+00:01:28,298 --> 00:01:29,714
+An enemy warrior laughed
 
 73
-00:01:45,483 --> 00:01:46,885
-that blade lay shattered
+00:01:29,774 --> 00:01:30,816
+and raised his blade
 
 74
-00:01:46,945 --> 00:01:47,949
-on the ground and
+00:01:31,536 --> 00:01:32,661
+A heartbeat later
 
 75
-00:01:48,009 --> 00:01:49,399
-the laughter stopped
+00:01:32,721 --> 00:01:34,224
+that blade lay shattered
 
 76
-00:01:50,569 --> 00:01:52,036
-At last he returned
+00:01:34,284 --> 00:01:35,194
+on the ground and
 
 77
-00:01:52,096 --> 00:01:53,299
-to his own world
+00:01:35,254 --> 00:01:36,504
+the laughter stopped
 
 78
-00:01:53,359 --> 00:01:55,194
-Soon after a monster
+00:01:37,427 --> 00:01:38,757
+At last Gary returned
 
 79
-00:01:55,254 --> 00:01:56,539
-broke through a gate
+00:01:38,817 --> 00:01:39,759
+to his own world
 
 80
-00:01:56,754 --> 00:01:57,838
-and his old companions
+00:01:39,819 --> 00:01:41,300
+Soon after a monster
 
 81
-00:01:57,898 --> 00:01:59,148
-fled screaming
+00:01:41,360 --> 00:01:42,583
+broke through a gate
 
 82
-00:02:00,112 --> 00:02:00,552
-The leader who had
+00:01:42,643 --> 00:01:43,520
+and his old companions
 
 83
-00:02:00,612 --> 00:02:02,118
-called him trash lay
+00:01:43,580 --> 00:01:44,830
+fled screaming
 
 84
-00:02:02,178 --> 00:02:03,105
-trapped beneath its
+00:01:45,453 --> 00:01:46,621
+Briggs the leader
 
 85
-00:02:03,165 --> 00:02:04,815
-shadow Our man walked
+00:01:46,681 --> 00:01:47,074
+who had called him
 
 86
-00:02:04,875 --> 00:02:07,249
-forward calm as heat
+00:01:47,134 --> 00:01:48,399
+trash lay trapped
 
 87
-00:02:07,309 --> 00:02:08,144
-gathered around his
+00:01:48,459 --> 00:01:49,703
+beneath its shadow
 
 88
-00:02:08,204 --> 00:02:08,947
-fist
+00:01:49,763 --> 00:01:50,867
+Gary walked forward
 
 89
-00:02:09,647 --> 00:02:10,385
-One strike shook the
+00:01:50,927 --> 00:01:52,656
+calm as heat gathered
 
 90
-00:02:10,445 --> 00:02:12,406
-street The beast fell
+00:01:52,716 --> 00:01:53,801
+around his fist
 
 91
-00:02:12,466 --> 00:02:13,763
-and did not rise
+00:01:54,481 --> 00:01:55,186
+One strike shook the
 
 92
-00:02:14,983 --> 00:02:15,701
-The leader stared
+00:01:55,246 --> 00:01:56,781
+street The beast fell
 
 93
-00:02:15,761 --> 00:02:17,259
-up at him trembling
+00:01:56,841 --> 00:01:58,091
+and did not rise
 
 94
-00:02:17,497 --> 00:02:18,747
-You how
+00:01:59,032 --> 00:01:59,824
+Briggs stared up at
 
 95
-00:02:19,102 --> 00:02:20,013
-He could have repeated
+00:01:59,884 --> 00:02:01,246
+him trembling Gary
 
 96
-00:02:20,073 --> 00:02:21,382
-every insult he had
+00:02:01,306 --> 00:02:02,476
+how
 
 97
-00:02:21,442 --> 00:02:23,524
-ever received Instead
+00:02:02,536 --> 00:02:03,435
+Gary could have repeated
 
 98
-00:02:23,730 --> 00:02:24,241
-he picked up the
+00:02:03,495 --> 00:02:04,502
+every insult he had
 
 99
-00:02:24,301 --> 00:02:25,930
-monster's core worth
+00:02:04,562 --> 00:02:06,312
+ever received Instead
 
 100
-00:02:25,990 --> 00:02:26,781
-more than he once
+00:02:06,426 --> 00:02:06,776
+he picked up the
 
 101
-00:02:26,841 --> 00:02:27,872
-earned in a year
+00:02:06,836 --> 00:02:08,004
+monster's core worth
 
 102
-00:02:27,932 --> 00:02:29,182
-and smiled
+00:02:08,064 --> 00:02:08,661
+more than he once
 
 103
-00:02:29,613 --> 00:02:30,831
-Carry my bags he
+00:02:08,721 --> 00:02:09,545
+earned in a year
 
 104
-00:02:30,891 --> 00:02:32,164
-said and try not
+00:02:09,605 --> 00:02:10,855
+and smiled
 
 105
-00:02:32,224 --> 00:02:33,474
-to die
+00:02:11,066 --> 00:02:12,202
+Carry my bags Briggs
+
+106
+00:02:12,262 --> 00:02:13,043
+he said and try
+
+107
+00:02:13,103 --> 00:02:14,353
+not to die

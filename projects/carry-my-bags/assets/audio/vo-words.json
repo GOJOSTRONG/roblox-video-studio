@@ -1,2805 +1,2847 @@
 {
-  "duration": 156.076,
+  "duration": 136.839,
   "segments": [
     {
       "id": "s01_line",
       "tag": "vo",
       "text": "Stay in the back, trash. Carry the bags and try not to die.",
       "start": 0.0,
-      "end": 3.89
+      "end": 3.2
     },
     {
       "id": "s01_nar",
       "tag": "vo",
-      "text": "The others laughed as he bent to lift their packs. He was a hunter, the same as them, but of the lowest rank.",
-      "start": 4.94,
-      "end": 12.242
+      "text": "Briggs and the others laughed as Gary bent to lift their packs. Gary was a hunter, the same as them, but of the lowest rank.",
+      "start": 4.1,
+      "end": 11.719
     },
     {
       "id": "s02_nar",
       "tag": "vo",
-      "text": "For years he had swallowed every insult because he needed the money. They ate first while he waited. They claimed the monster cores while he scrubbed blood from their weapons.",
-      "start": 13.142,
-      "end": 22.926
+      "text": "For years he had swallowed every insult because he needed the money. They ate first while Gary waited. They claimed the monster cores while he scrubbed blood from their weapons.",
+      "start": 12.519,
+      "end": 20.773
     },
     {
       "id": "s03_nar1",
       "tag": "vo",
-      "text": "One day, his employer threw him out in front of everyone.",
-      "start": 24.076,
-      "end": 27.172
+      "text": "One day, his employer threw Gary out in front of everyone.",
+      "start": 21.823,
+      "end": 25.002
     },
     {
       "id": "s03_line",
       "tag": "vo",
       "text": "Even a dog would be more useful, the man said.",
-      "start": 27.822,
-      "end": 30.951
+      "start": 25.552,
+      "end": 28.052
     },
     {
       "id": "s03_nar2",
       "tag": "vo",
       "text": "Nobody defended him.",
-      "start": 31.701,
-      "end": 33.188
+      "start": 28.702,
+      "end": 29.876
     },
     {
       "id": "s04_nar",
       "tag": "vo",
-      "text": "That evening, with empty pockets, he found a battered game capsule. He meant to sell it, but first he lay down inside.",
-      "start": 34.288,
-      "end": 42.152
+      "text": "That evening, with empty pockets, Gary found a battered game capsule. He meant to sell it, but first he lay down inside.",
+      "start": 30.826,
+      "end": 37.259
     },
     {
       "id": "s05_slam",
       "tag": "vo",
       "text": "The lid slammed shut.",
-      "start": 43.202,
-      "end": 44.512
+      "start": 38.209,
+      "end": 39.233
     },
     {
       "id": "s05_pull",
       "tag": "vo",
       "text": "A cold voice echoed in his ears, and the world went black.",
-      "start": 45.212,
-      "end": 49.673
+      "start": 39.883,
+      "end": 43.374
     },
     {
       "id": "drop_pull",
       "tag": "silence",
       "text": "",
-      "start": 49.792916666666656,
-      "end": 50.542916666666656
+      "start": 43.49408333333334,
+      "end": 44.194083333333346
     },
     {
       "id": "s06_nar",
       "tag": "vo",
-      "text": "He woke in silk bedding, in the body of a noble family's third son. For one brief moment, he thought his luck had changed.",
-      "start": 50.543,
-      "end": 58.874
+      "text": "Gary woke in silk bedding, in the body of a noble family's third son. For one brief moment, he thought his luck had changed.",
+      "start": 44.194,
+      "end": 51.662
     },
     {
       "id": "s07_nar",
       "tag": "vo",
       "text": "Then he saw how the servants looked at him. Guards sneered when he passed. Strangers called him a drunkard, a coward, the shame of his bloodline.",
-      "start": 60.024,
-      "end": 69.125
+      "start": 52.712,
+      "end": 60.363
     },
     {
       "id": "s08_nar",
       "tag": "vo",
-      "text": "He had escaped one world that despised him only to land in another. Worse, he could not leave, and death here was real.",
-      "start": 70.175,
-      "end": 78.599
+      "text": "Gary had escaped one world that despised him only to land in another. Worse, he could not leave, and death here was real.",
+      "start": 61.313,
+      "end": 68.705
     },
     {
       "id": "s09_snap",
       "tag": "vo",
-      "text": "Something inside him finally snapped. He was done lowering his head.",
-      "start": 79.949,
-      "end": 84.345
+      "text": "Something inside Gary finally snapped. He was done lowering his head.",
+      "start": 69.955,
+      "end": 73.705
     },
     {
       "id": "s09_train",
       "tag": "vo",
-      "text": "He trained until his legs gave out and his hands bled, then got up and trained again.",
-      "start": 85.195,
-      "end": 90.491
+      "text": "Under Master Tom's gaze, he trained until his legs gave out and his hands bled, then got up and trained again.",
+      "start": 74.455,
+      "end": 80.026
     },
     {
       "id": "s10_nar",
       "tag": "vo",
-      "text": "When war reached his family's gates, the men who mocked him expected him to run. Instead, he stepped forward.",
-      "start": 92.041,
-      "end": 98.952
+      "text": "When war reached his family's gates, the men who mocked him expected Gary to run. Instead, he stepped forward.",
+      "start": 81.476,
+      "end": 87.198
     },
     {
       "id": "s11_nar1",
       "tag": "vo",
       "text": "An enemy warrior laughed and raised his blade.",
-      "start": 100.102,
-      "end": 103.031
+      "start": 88.248,
+      "end": 90.726
     },
     {
       "id": "drop_blade",
       "tag": "silence",
       "text": "",
-      "start": 103.18129166666667,
-      "end": 103.83129166666667
+      "start": 90.86589583333335,
+      "end": 91.48589583333336
     },
     {
       "id": "s11_nar2",
       "tag": "vo",
       "text": "A heartbeat later, that blade lay shattered on the ground, and the laughter stopped.",
-      "start": 103.831,
-      "end": 109.344
+      "start": 91.486,
+      "end": 96.227
     },
     {
       "id": "s12_nar",
       "tag": "vo",
-      "text": "At last, he returned to his own world. Soon after, a monster broke through a gate, and his old companions fled screaming.",
-      "start": 110.594,
-      "end": 118.984
+      "text": "At last, Gary returned to his own world. Soon after, a monster broke through a gate, and his old companions fled screaming.",
+      "start": 97.377,
+      "end": 104.403
     },
     {
       "id": "s13_nar1",
       "tag": "vo",
-      "text": "The leader who had called him trash lay trapped beneath its shadow. Our man walked forward, calm, as heat gathered around his fist.",
-      "start": 120.084,
-      "end": 128.987
+      "text": "Briggs, the leader who had called him trash, lay trapped beneath its shadow. Gary walked forward, calm, as heat gathered around his fist.",
+      "start": 105.403,
+      "end": 113.711
     },
     {
       "id": "drop_strike",
       "tag": "silence",
       "text": "",
-      "start": 129.13675,
-      "end": 129.73675
+      "start": 113.8511041666667,
+      "end": 114.4311041666667
     },
     {
       "id": "s13_nar2",
       "tag": "vo",
       "text": "One strike shook the street. The beast fell and did not rise.",
-      "start": 129.737,
-      "end": 133.773
+      "start": 114.431,
+      "end": 117.782
     },
     {
       "id": "s14_leader",
       "tag": "vo",
-      "text": "The leader stared up at him, trembling. You... how?",
-      "start": 135.073,
-      "end": 138.199
+      "text": "Briggs stared up at him, trembling. Gary... how?",
+      "start": 118.982,
+      "end": 121.636
     },
     {
       "id": "s14_nar",
       "tag": "vo",
-      "text": "He could have repeated every insult he had ever received. Instead, he picked up the monster's core, worth more than he once earned in a year, and smiled.",
-      "start": 139.149,
-      "end": 148.664
+      "text": "Gary could have repeated every insult he had ever received. Instead, he picked up the monster's core, worth more than he once earned in a year, and smiled.",
+      "start": 122.486,
+      "end": 130.266
     },
     {
       "id": "s14_payback",
       "tag": "vo",
-      "text": "Carry my bags, he said, and try not to die.",
-      "start": 149.514,
-      "end": 152.876
+      "text": "Carry my bags, Briggs, he said, and try not to die.",
+      "start": 131.016,
+      "end": 133.839
     }
   ],
   "words": [
     {
       "text": "Stay",
       "start": 0.05,
-      "end": 0.249,
+      "end": 0.222,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 0.249,
-      "end": 0.303,
+      "start": 0.233,
+      "end": 0.276,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 0.303,
-      "end": 0.369,
+      "start": 0.276,
+      "end": 0.33,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "back",
-      "start": 0.369,
-      "end": 0.715,
+      "start": 0.341,
+      "end": 0.643,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "trash",
-      "start": 0.728,
-      "end": 1.446,
+      "start": 0.664,
+      "end": 1.246,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "Carry",
-      "start": 1.872,
-      "end": 2.111,
+      "start": 1.602,
+      "end": 1.774,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 2.111,
-      "end": 2.191,
+      "start": 1.774,
+      "end": 1.839,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "bags",
-      "start": 2.191,
-      "end": 2.643,
+      "start": 1.839,
+      "end": 2.216,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 2.643,
-      "end": 2.736,
+      "start": 2.227,
+      "end": 2.313,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "try",
-      "start": 2.749,
-      "end": 3.042,
+      "start": 2.313,
+      "end": 2.539,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "not",
-      "start": 3.042,
-      "end": 3.295,
+      "start": 2.55,
+      "end": 2.733,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 3.295,
-      "end": 3.374,
+      "start": 2.733,
+      "end": 2.798,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
       "text": "die",
-      "start": 3.388,
-      "end": 3.8,
+      "start": 2.798,
+      "end": 3.11,
       "seg": "s01_line",
       "tag": "vo"
     },
     {
-      "text": "The",
-      "start": 4.99,
-      "end": 5.094,
+      "text": "Briggs",
+      "start": 4.15,
+      "end": 4.646,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 4.786,
+      "end": 4.872,
+      "seg": "s01_nar",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 4.872,
+      "end": 4.98,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "others",
-      "start": 5.094,
-      "end": 5.394,
+      "start": 4.991,
+      "end": 5.293,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "laughed",
-      "start": 5.394,
-      "end": 5.967,
+      "start": 5.293,
+      "end": 5.799,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "as",
-      "start": 6.045,
-      "end": 6.162,
+      "start": 6.112,
+      "end": 6.306,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
-      "text": "he",
-      "start": 6.162,
-      "end": 6.279,
+      "text": "Gary",
+      "start": 6.306,
+      "end": 6.65,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "bent",
-      "start": 6.292,
-      "end": 6.605,
+      "start": 6.661,
+      "end": 6.995,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 6.618,
-      "end": 6.722,
+      "start": 7.06,
+      "end": 7.157,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "lift",
-      "start": 6.735,
-      "end": 7.073,
+      "start": 7.157,
+      "end": 7.383,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "their",
-      "start": 7.073,
-      "end": 7.23,
+      "start": 7.383,
+      "end": 7.491,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "packs",
-      "start": 7.23,
-      "end": 7.855,
+      "start": 7.502,
+      "end": 7.997,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
-      "text": "He",
-      "start": 8.258,
-      "end": 8.31,
+      "text": "Gary",
+      "start": 8.342,
+      "end": 8.525,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "was",
-      "start": 8.31,
-      "end": 8.441,
+      "start": 8.536,
+      "end": 8.644,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 8.441,
-      "end": 8.48,
+      "start": 8.644,
+      "end": 8.676,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "hunter",
-      "start": 8.493,
-      "end": 9.079,
+      "start": 8.687,
+      "end": 9.193,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 9.456,
-      "end": 9.547,
+      "start": 9.42,
+      "end": 9.506,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "same",
-      "start": 9.547,
-      "end": 9.899,
+      "start": 9.506,
+      "end": 9.808,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "as",
-      "start": 9.899,
-      "end": 10.055,
+      "start": 9.808,
+      "end": 9.959,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "them",
-      "start": 10.055,
-      "end": 10.394,
+      "start": 9.959,
+      "end": 10.217,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "but",
-      "start": 10.836,
-      "end": 10.967,
+      "start": 10.562,
+      "end": 10.659,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "of",
-      "start": 10.967,
-      "end": 11.019,
+      "start": 10.659,
+      "end": 10.702,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 11.019,
-      "end": 11.11,
+      "start": 10.713,
+      "end": 10.81,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "lowest",
-      "start": 11.11,
-      "end": 11.631,
+      "start": 10.81,
+      "end": 11.219,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "rank",
-      "start": 11.644,
-      "end": 12.152,
+      "start": 11.219,
+      "end": 11.629,
       "seg": "s01_nar",
       "tag": "vo"
     },
     {
       "text": "For",
-      "start": 13.192,
-      "end": 13.284,
+      "start": 12.569,
+      "end": 12.677,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "years",
-      "start": 13.284,
-      "end": 13.626,
+      "start": 12.677,
+      "end": 12.968,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 13.626,
-      "end": 13.705,
+      "start": 12.968,
+      "end": 13.032,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "had",
-      "start": 13.718,
-      "end": 13.81,
+      "start": 13.043,
+      "end": 13.14,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "swallowed",
-      "start": 13.81,
-      "end": 14.507,
+      "start": 13.151,
+      "end": 13.7,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "every",
-      "start": 14.678,
-      "end": 15.02,
+      "start": 13.83,
+      "end": 14.11,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "insult",
-      "start": 15.02,
-      "end": 15.586,
+      "start": 14.11,
+      "end": 14.552,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "because",
-      "start": 15.797,
-      "end": 16.113,
+      "start": 14.713,
+      "end": 14.972,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 16.126,
-      "end": 16.205,
+      "start": 14.983,
+      "end": 15.047,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "needed",
-      "start": 16.205,
-      "end": 16.639,
+      "start": 15.047,
+      "end": 15.435,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 16.639,
-      "end": 16.705,
+      "start": 15.435,
+      "end": 15.489,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "money",
-      "start": 16.705,
-      "end": 17.178,
+      "start": 15.489,
+      "end": 15.845,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "They",
-      "start": 17.613,
-      "end": 17.692,
+      "start": 16.189,
+      "end": 16.297,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "ate",
-      "start": 17.705,
-      "end": 17.836,
+      "start": 16.297,
+      "end": 16.405,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "first",
-      "start": 17.836,
-      "end": 18.218,
+      "start": 16.405,
+      "end": 16.75,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "while",
-      "start": 18.218,
-      "end": 18.349,
+      "start": 16.75,
+      "end": 16.911,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
-      "text": "he",
-      "start": 18.349,
-      "end": 18.455,
+      "text": "Gary",
+      "start": 16.922,
+      "end": 17.192,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "waited",
-      "start": 18.468,
-      "end": 18.889,
+      "start": 17.202,
+      "end": 17.526,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "They",
-      "start": 19.323,
-      "end": 19.402,
+      "start": 17.86,
+      "end": 17.935,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "claimed",
-      "start": 19.415,
-      "end": 19.77,
+      "start": 17.935,
+      "end": 18.205,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 19.784,
-      "end": 19.849,
+      "start": 18.215,
+      "end": 18.258,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "monster",
-      "start": 19.849,
-      "end": 20.31,
+      "start": 18.258,
+      "end": 18.646,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "cores",
-      "start": 20.31,
-      "end": 20.705,
+      "start": 18.646,
+      "end": 18.959,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "while",
-      "start": 20.705,
-      "end": 20.836,
+      "start": 18.959,
+      "end": 19.056,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 20.836,
-      "end": 20.942,
+      "start": 19.056,
+      "end": 19.142,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "scrubbed",
-      "start": 20.955,
-      "end": 21.376,
+      "start": 19.153,
+      "end": 19.562,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "blood",
-      "start": 21.376,
-      "end": 21.849,
+      "start": 19.562,
+      "end": 19.95,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "from",
-      "start": 21.968,
-      "end": 22.113,
+      "start": 19.961,
+      "end": 20.09,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "their",
-      "start": 22.113,
-      "end": 22.244,
+      "start": 20.09,
+      "end": 20.198,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "weapons",
-      "start": 22.244,
-      "end": 22.836,
+      "start": 20.198,
+      "end": 20.683,
       "seg": "s02_nar",
       "tag": "vo"
     },
     {
       "text": "One",
-      "start": 24.126,
-      "end": 24.361,
+      "start": 21.873,
+      "end": 22.099,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "day",
-      "start": 24.361,
-      "end": 24.777,
+      "start": 22.099,
+      "end": 22.423,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 25.155,
-      "end": 25.259,
+      "start": 22.757,
+      "end": 22.864,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "employer",
-      "start": 25.259,
-      "end": 25.819,
+      "start": 22.864,
+      "end": 23.317,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "threw",
-      "start": 25.819,
-      "end": 25.975,
+      "start": 23.328,
+      "end": 23.543,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
-      "text": "him",
-      "start": 25.975,
-      "end": 26.079,
+      "text": "Gary",
+      "start": 23.651,
+      "end": 24.017,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "out",
-      "start": 26.079,
-      "end": 26.262,
+      "start": 24.028,
+      "end": 24.233,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 26.275,
-      "end": 26.34,
+      "start": 24.244,
+      "end": 24.298,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "front",
-      "start": 26.353,
-      "end": 26.548,
+      "start": 24.298,
+      "end": 24.481,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "of",
-      "start": 26.548,
-      "end": 26.613,
+      "start": 24.481,
+      "end": 24.524,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "everyone",
-      "start": 26.613,
-      "end": 27.082,
+      "start": 24.524,
+      "end": 24.912,
       "seg": "s03_nar1",
       "tag": "vo"
     },
     {
       "text": "Even",
-      "start": 27.872,
-      "end": 28.076,
+      "start": 25.602,
+      "end": 25.763,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 28.076,
-      "end": 28.13,
+      "start": 25.763,
+      "end": 25.806,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "dog",
-      "start": 28.144,
-      "end": 28.524,
+      "start": 25.806,
+      "end": 26.141,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "would",
-      "start": 28.524,
-      "end": 28.633,
+      "start": 26.141,
+      "end": 26.227,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "be",
-      "start": 28.633,
-      "end": 28.728,
+      "start": 26.227,
+      "end": 26.302,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "more",
-      "start": 28.728,
-      "end": 28.973,
+      "start": 26.302,
+      "end": 26.528,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "useful",
-      "start": 28.973,
-      "end": 29.57,
+      "start": 26.528,
+      "end": 26.981,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 29.992,
-      "end": 30.059,
+      "start": 27.304,
+      "end": 27.358,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "man",
-      "start": 30.06,
-      "end": 30.399,
+      "start": 27.369,
+      "end": 27.617,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "said",
-      "start": 30.413,
-      "end": 30.861,
+      "start": 27.628,
+      "end": 27.962,
       "seg": "s03_line",
       "tag": "vo"
     },
     {
       "text": "Nobody",
-      "start": 31.751,
-      "end": 32.209,
+      "start": 28.752,
+      "end": 29.118,
       "seg": "s03_nar2",
       "tag": "vo"
     },
     {
       "text": "defended",
-      "start": 32.223,
-      "end": 32.793,
+      "start": 29.129,
+      "end": 29.56,
       "seg": "s03_nar2",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 32.807,
-      "end": 33.098,
+      "start": 29.571,
+      "end": 29.786,
       "seg": "s03_nar2",
       "tag": "vo"
     },
     {
       "text": "That",
-      "start": 34.338,
-      "end": 34.575,
+      "start": 30.876,
+      "end": 31.07,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "evening",
-      "start": 34.588,
-      "end": 35.049,
+      "start": 31.081,
+      "end": 31.436,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "with",
-      "start": 35.286,
-      "end": 35.496,
+      "start": 31.62,
+      "end": 31.76,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "empty",
-      "start": 35.641,
-      "end": 35.904,
+      "start": 31.889,
+      "end": 32.105,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "pockets",
-      "start": 35.904,
-      "end": 36.615,
+      "start": 32.105,
+      "end": 32.751,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
-      "text": "he",
-      "start": 36.773,
-      "end": 36.891,
+      "text": "Gary",
+      "start": 32.956,
+      "end": 33.193,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "found",
-      "start": 36.891,
-      "end": 37.141,
+      "start": 33.204,
+      "end": 33.452,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 37.141,
-      "end": 37.207,
+      "start": 33.452,
+      "end": 33.505,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "battered",
-      "start": 37.22,
-      "end": 37.72,
+      "start": 33.505,
+      "end": 33.85,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "game",
-      "start": 37.733,
-      "end": 38.088,
+      "start": 33.85,
+      "end": 34.066,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "capsule",
-      "start": 38.102,
-      "end": 38.786,
+      "start": 34.077,
+      "end": 34.583,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "He",
-      "start": 39.233,
-      "end": 39.273,
+      "start": 34.949,
+      "end": 34.992,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "meant",
-      "start": 39.286,
-      "end": 39.431,
+      "start": 34.992,
+      "end": 35.111,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 39.431,
-      "end": 39.483,
+      "start": 35.122,
+      "end": 35.165,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "sell",
-      "start": 39.483,
-      "end": 39.838,
+      "start": 35.165,
+      "end": 35.445,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "it",
-      "start": 39.838,
-      "end": 39.97,
+      "start": 35.445,
+      "end": 35.553,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "but",
-      "start": 40.259,
-      "end": 40.404,
+      "start": 35.79,
+      "end": 35.898,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "first",
-      "start": 40.404,
-      "end": 40.786,
+      "start": 35.898,
+      "end": 36.178,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 40.786,
-      "end": 40.865,
+      "start": 36.178,
+      "end": 36.242,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "lay",
-      "start": 40.865,
-      "end": 41.075,
+      "start": 36.242,
+      "end": 36.415,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "down",
-      "start": 41.075,
-      "end": 41.417,
+      "start": 36.415,
+      "end": 36.663,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "inside",
-      "start": 41.417,
-      "end": 42.062,
+      "start": 36.663,
+      "end": 37.169,
       "seg": "s04_nar",
       "tag": "vo"
     },
     {
       "text": "The",
-      "start": 43.252,
-      "end": 43.319,
+      "start": 38.259,
+      "end": 38.302,
       "seg": "s05_slam",
       "tag": "vo"
     },
     {
       "text": "lid",
-      "start": 43.332,
-      "end": 43.571,
+      "start": 38.313,
+      "end": 38.475,
       "seg": "s05_slam",
       "tag": "vo"
     },
     {
       "text": "slammed",
-      "start": 43.571,
-      "end": 43.957,
+      "start": 38.485,
+      "end": 38.776,
       "seg": "s05_slam",
       "tag": "vo"
     },
     {
       "text": "shut",
-      "start": 43.97,
-      "end": 44.422,
+      "start": 38.776,
+      "end": 39.143,
       "seg": "s05_slam",
       "tag": "vo"
     },
     {
       "text": "A",
-      "start": 45.262,
-      "end": 45.317,
+      "start": 39.933,
+      "end": 39.987,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "cold",
-      "start": 45.33,
-      "end": 45.724,
+      "start": 39.987,
+      "end": 40.31,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "voice",
-      "start": 45.724,
-      "end": 46.268,
+      "start": 40.31,
+      "end": 40.666,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "echoed",
-      "start": 46.444,
-      "end": 46.879,
+      "start": 40.795,
+      "end": 41.15,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 46.879,
-      "end": 46.947,
+      "start": 41.15,
+      "end": 41.204,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 46.947,
-      "end": 47.11,
+      "start": 41.204,
+      "end": 41.344,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "ears",
-      "start": 47.124,
-      "end": 47.708,
+      "start": 41.355,
+      "end": 41.851,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 48.116,
-      "end": 48.197,
+      "start": 42.056,
+      "end": 42.142,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 48.197,
-      "end": 48.279,
+      "start": 42.153,
+      "end": 42.228,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "world",
-      "start": 48.279,
-      "end": 48.795,
+      "start": 42.228,
+      "end": 42.67,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "went",
-      "start": 48.795,
-      "end": 49.012,
+      "start": 42.67,
+      "end": 42.842,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
       "text": "black",
-      "start": 49.026,
-      "end": 49.583,
+      "start": 42.842,
+      "end": 43.284,
       "seg": "s05_pull",
       "tag": "vo"
     },
     {
-      "text": "He",
-      "start": 50.593,
-      "end": 50.686,
+      "text": "Gary",
+      "start": 44.244,
+      "end": 44.535,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "woke",
-      "start": 50.686,
-      "end": 51.032,
+      "start": 44.546,
+      "end": 44.901,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 51.045,
-      "end": 51.191,
+      "start": 44.988,
+      "end": 45.149,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "silk",
-      "start": 51.191,
-      "end": 51.737,
+      "start": 45.149,
+      "end": 45.559,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "bedding",
-      "start": 51.737,
-      "end": 52.109,
+      "start": 45.559,
+      "end": 45.871,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 52.614,
-      "end": 52.681,
+      "start": 46.227,
+      "end": 46.281,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 52.694,
-      "end": 52.774,
+      "start": 46.281,
+      "end": 46.345,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "body",
-      "start": 52.787,
-      "end": 53.292,
+      "start": 46.356,
+      "end": 46.776,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "of",
-      "start": 53.292,
-      "end": 53.346,
+      "start": 46.787,
+      "end": 46.841,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 53.346,
-      "end": 53.385,
+      "start": 46.841,
+      "end": 46.873,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "noble",
-      "start": 53.399,
-      "end": 53.944,
+      "start": 46.873,
+      "end": 47.358,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "family's",
-      "start": 53.944,
-      "end": 54.516,
+      "start": 47.358,
+      "end": 47.919,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "third",
-      "start": 54.529,
-      "end": 54.795,
+      "start": 47.929,
+      "end": 48.21,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "son",
-      "start": 54.795,
-      "end": 55.234,
+      "start": 48.21,
+      "end": 48.565,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "For",
-      "start": 55.713,
-      "end": 55.832,
+      "start": 48.953,
+      "end": 49.039,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "one",
-      "start": 55.832,
-      "end": 56.058,
+      "start": 49.039,
+      "end": 49.223,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "brief",
-      "start": 56.058,
-      "end": 56.417,
+      "start": 49.233,
+      "end": 49.535,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "moment",
-      "start": 56.417,
-      "end": 56.803,
+      "start": 49.546,
+      "end": 49.848,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 57.242,
-      "end": 57.335,
+      "start": 50.182,
+      "end": 50.268,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "thought",
-      "start": 57.348,
-      "end": 57.588,
+      "start": 50.279,
+      "end": 50.483,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 57.588,
-      "end": 57.721,
+      "start": 50.483,
+      "end": 50.602,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "luck",
-      "start": 57.721,
-      "end": 57.96,
+      "start": 50.602,
+      "end": 50.861,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "had",
-      "start": 57.96,
-      "end": 58.093,
+      "start": 50.871,
+      "end": 51.001,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "changed",
-      "start": 58.093,
-      "end": 58.784,
+      "start": 51.001,
+      "end": 51.572,
       "seg": "s06_nar",
       "tag": "vo"
     },
     {
       "text": "Then",
-      "start": 60.074,
-      "end": 60.153,
+      "start": 52.762,
+      "end": 52.816,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 60.153,
-      "end": 60.272,
+      "start": 52.816,
+      "end": 52.913,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "saw",
-      "start": 60.272,
-      "end": 60.522,
+      "start": 52.923,
+      "end": 53.096,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "how",
-      "start": 60.522,
-      "end": 60.653,
+      "start": 53.096,
+      "end": 53.225,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 60.653,
-      "end": 60.745,
+      "start": 53.225,
+      "end": 53.301,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "servants",
-      "start": 60.759,
-      "end": 61.338,
+      "start": 53.301,
+      "end": 53.753,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "looked",
-      "start": 61.351,
-      "end": 61.667,
+      "start": 53.764,
+      "end": 54.023,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "at",
-      "start": 61.68,
-      "end": 61.785,
+      "start": 54.023,
+      "end": 54.098,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 61.785,
-      "end": 61.995,
+      "start": 54.109,
+      "end": 54.292,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "Guards",
-      "start": 62.417,
-      "end": 62.667,
+      "start": 54.637,
+      "end": 54.852,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "sneered",
-      "start": 62.667,
-      "end": 63.088,
+      "start": 54.852,
+      "end": 55.262,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "when",
-      "start": 63.088,
-      "end": 63.18,
+      "start": 55.262,
+      "end": 55.348,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 63.18,
-      "end": 63.245,
+      "start": 55.359,
+      "end": 55.413,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "passed",
-      "start": 63.245,
-      "end": 63.851,
+      "start": 55.413,
+      "end": 55.898,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "Strangers",
-      "start": 64.259,
-      "end": 64.943,
+      "start": 56.253,
+      "end": 56.749,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "called",
-      "start": 64.943,
-      "end": 65.245,
+      "start": 56.76,
+      "end": 56.975,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 65.245,
-      "end": 65.351,
+      "start": 56.975,
+      "end": 57.051,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 65.351,
-      "end": 65.39,
+      "start": 57.051,
+      "end": 57.083,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "drunkard",
-      "start": 65.403,
-      "end": 66.009,
+      "start": 57.083,
+      "end": 57.632,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 66.417,
-      "end": 66.469,
+      "start": 57.988,
+      "end": 58.042,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "coward",
-      "start": 66.482,
-      "end": 67.048,
+      "start": 58.053,
+      "end": 58.516,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 67.443,
-      "end": 67.522,
+      "start": 58.829,
+      "end": 58.893,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "shame",
-      "start": 67.522,
-      "end": 68.101,
+      "start": 58.904,
+      "end": 59.378,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "of",
-      "start": 68.259,
-      "end": 68.324,
+      "start": 59.572,
+      "end": 59.648,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 68.338,
-      "end": 68.43,
+      "start": 59.648,
+      "end": 59.745,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
       "text": "bloodline",
-      "start": 68.43,
-      "end": 69.035,
+      "start": 59.745,
+      "end": 60.273,
       "seg": "s07_nar",
       "tag": "vo"
     },
     {
-      "text": "He",
-      "start": 70.225,
-      "end": 70.291,
+      "text": "Gary",
+      "start": 61.363,
+      "end": 61.589,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "had",
-      "start": 70.291,
-      "end": 70.398,
+      "start": 61.589,
+      "end": 61.675,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "escaped",
-      "start": 70.398,
-      "end": 71.036,
+      "start": 61.675,
+      "end": 62.138,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "one",
-      "start": 71.049,
-      "end": 71.448,
+      "start": 62.149,
+      "end": 62.472,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "world",
-      "start": 71.448,
-      "end": 71.98,
+      "start": 62.483,
+      "end": 62.947,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "that",
-      "start": 72.087,
-      "end": 72.193,
+      "start": 63.119,
+      "end": 63.216,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "despised",
-      "start": 72.193,
-      "end": 72.778,
+      "start": 63.227,
+      "end": 63.744,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 72.778,
-      "end": 72.924,
+      "start": 63.755,
+      "end": 63.938,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "only",
-      "start": 73.111,
-      "end": 73.43,
+      "start": 64.078,
+      "end": 64.337,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 73.443,
-      "end": 73.576,
+      "start": 64.337,
+      "end": 64.444,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "land",
-      "start": 73.576,
-      "end": 74.081,
+      "start": 64.444,
+      "end": 64.908,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 74.095,
-      "end": 74.214,
+      "start": 64.919,
+      "end": 65.037,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "another",
-      "start": 74.214,
-      "end": 74.72,
+      "start": 65.037,
+      "end": 65.468,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "Worse",
-      "start": 75.158,
-      "end": 75.664,
+      "start": 65.813,
+      "end": 66.255,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 76.063,
-      "end": 76.142,
+      "start": 66.578,
+      "end": 66.632,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "could",
-      "start": 76.156,
-      "end": 76.289,
+      "start": 66.632,
+      "end": 66.74,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "not",
-      "start": 76.289,
-      "end": 76.555,
+      "start": 66.74,
+      "end": 66.955,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "leave",
-      "start": 76.555,
-      "end": 76.954,
+      "start": 66.955,
+      "end": 67.289,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 77.406,
-      "end": 77.499,
+      "start": 67.688,
+      "end": 67.753,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "death",
-      "start": 77.512,
-      "end": 77.805,
+      "start": 67.753,
+      "end": 67.99,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "here",
-      "start": 77.805,
-      "end": 77.964,
+      "start": 68.0,
+      "end": 68.141,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "was",
-      "start": 77.964,
-      "end": 78.111,
+      "start": 68.141,
+      "end": 68.248,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "real",
-      "start": 78.111,
-      "end": 78.509,
+      "start": 68.248,
+      "end": 68.615,
       "seg": "s08_nar",
       "tag": "vo"
     },
     {
       "text": "Something",
-      "start": 79.999,
-      "end": 80.358,
+      "start": 70.005,
+      "end": 70.242,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "inside",
-      "start": 80.358,
-      "end": 80.97,
+      "start": 70.242,
+      "end": 70.824,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
-      "text": "him",
-      "start": 80.97,
-      "end": 81.223,
+      "text": "Gary",
+      "start": 71.028,
+      "end": 71.287,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "finally",
-      "start": 81.396,
-      "end": 81.874,
+      "start": 71.287,
+      "end": 71.675,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "snapped",
-      "start": 81.888,
-      "end": 82.486,
+      "start": 71.675,
+      "end": 72.138,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "He",
-      "start": 82.925,
-      "end": 82.978,
+      "start": 72.483,
+      "end": 72.537,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "was",
-      "start": 82.978,
-      "end": 83.124,
+      "start": 72.537,
+      "end": 72.666,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "done",
-      "start": 83.124,
-      "end": 83.457,
+      "start": 72.666,
+      "end": 72.925,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "lowering",
-      "start": 83.47,
-      "end": 83.829,
+      "start": 72.925,
+      "end": 73.237,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 83.829,
-      "end": 83.949,
+      "start": 73.237,
+      "end": 73.356,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
       "text": "head",
-      "start": 83.949,
-      "end": 84.255,
+      "start": 73.356,
+      "end": 73.615,
       "seg": "s09_snap",
       "tag": "vo"
     },
     {
-      "text": "He",
-      "start": 85.245,
-      "end": 85.31,
+      "text": "Under",
+      "start": 74.505,
+      "end": 74.645,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "Master",
+      "start": 74.645,
+      "end": 74.979,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "Tom's",
+      "start": 74.99,
+      "end": 75.313,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "gaze",
+      "start": 75.313,
+      "end": 75.722,
+      "seg": "s09_train",
+      "tag": "vo"
+    },
+    {
+      "text": "he",
+      "start": 75.765,
+      "end": 75.852,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "trained",
-      "start": 85.323,
-      "end": 85.74,
+      "start": 75.852,
+      "end": 76.218,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "until",
-      "start": 85.753,
-      "end": 85.974,
+      "start": 76.218,
+      "end": 76.412,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 85.974,
-      "end": 86.117,
+      "start": 76.412,
+      "end": 76.53,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "legs",
-      "start": 86.117,
-      "end": 86.469,
+      "start": 76.541,
+      "end": 76.843,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "gave",
-      "start": 86.482,
-      "end": 86.755,
+      "start": 76.875,
+      "end": 77.112,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "out",
-      "start": 86.755,
-      "end": 87.107,
+      "start": 77.112,
+      "end": 77.382,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 87.25,
-      "end": 87.341,
+      "start": 77.393,
+      "end": 77.446,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 87.354,
-      "end": 87.471,
+      "start": 77.446,
+      "end": 77.543,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "hands",
-      "start": 87.471,
-      "end": 87.758,
+      "start": 77.554,
+      "end": 77.802,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "bled",
-      "start": 87.758,
-      "end": 88.253,
+      "start": 77.813,
+      "end": 78.233,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "then",
-      "start": 88.682,
-      "end": 88.825,
+      "start": 78.632,
+      "end": 78.75,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "got",
-      "start": 88.825,
-      "end": 89.099,
+      "start": 78.75,
+      "end": 78.977,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "up",
-      "start": 89.099,
-      "end": 89.346,
+      "start": 78.977,
+      "end": 79.16,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 89.529,
-      "end": 89.62,
+      "start": 79.278,
+      "end": 79.332,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "trained",
-      "start": 89.62,
-      "end": 90.01,
+      "start": 79.332,
+      "end": 79.645,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "again",
-      "start": 90.01,
-      "end": 90.401,
+      "start": 79.645,
+      "end": 79.936,
       "seg": "s09_train",
       "tag": "vo"
     },
     {
       "text": "When",
-      "start": 92.091,
-      "end": 92.273,
+      "start": 81.526,
+      "end": 81.666,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "war",
-      "start": 92.286,
-      "end": 92.612,
+      "start": 81.677,
+      "end": 81.978,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "reached",
-      "start": 92.612,
-      "end": 92.872,
+      "start": 81.989,
+      "end": 82.226,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 92.872,
-      "end": 93.002,
+      "start": 82.237,
+      "end": 82.355,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "family's",
-      "start": 93.002,
-      "end": 93.471,
+      "start": 82.355,
+      "end": 82.776,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "gates",
-      "start": 93.471,
-      "end": 94.044,
+      "start": 82.776,
+      "end": 83.196,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 94.292,
-      "end": 94.383,
+      "start": 83.53,
+      "end": 83.605,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "men",
-      "start": 94.383,
-      "end": 94.643,
+      "start": 83.605,
+      "end": 83.799,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "who",
-      "start": 94.643,
-      "end": 94.747,
+      "start": 83.799,
+      "end": 83.886,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "mocked",
-      "start": 94.747,
-      "end": 95.099,
+      "start": 83.886,
+      "end": 84.187,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 95.099,
-      "end": 95.216,
+      "start": 84.198,
+      "end": 84.284,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "expected",
-      "start": 95.229,
-      "end": 95.867,
+      "start": 84.317,
+      "end": 84.845,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
-      "text": "him",
-      "start": 95.867,
-      "end": 96.075,
+      "text": "Gary",
+      "start": 84.845,
+      "end": 85.136,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 96.075,
-      "end": 96.153,
+      "start": 85.146,
+      "end": 85.222,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "run",
-      "start": 96.153,
-      "end": 96.596,
+      "start": 85.222,
+      "end": 85.567,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "Instead",
-      "start": 97.013,
-      "end": 97.547,
+      "start": 85.911,
+      "end": 86.342,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 97.963,
-      "end": 98.042,
+      "start": 86.353,
+      "end": 86.429,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "stepped",
-      "start": 98.055,
-      "end": 98.315,
+      "start": 86.439,
+      "end": 86.655,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "forward",
-      "start": 98.328,
-      "end": 98.862,
+      "start": 86.666,
+      "end": 87.108,
       "seg": "s10_nar",
       "tag": "vo"
     },
     {
       "text": "An",
-      "start": 100.152,
-      "end": 100.257,
+      "start": 88.298,
+      "end": 88.395,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "enemy",
-      "start": 100.257,
-      "end": 100.56,
+      "start": 88.395,
+      "end": 88.642,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "warrior",
-      "start": 100.56,
-      "end": 101.02,
+      "start": 88.642,
+      "end": 89.02,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "laughed",
-      "start": 101.02,
-      "end": 101.599,
+      "start": 89.02,
+      "end": 89.494,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 101.941,
-      "end": 102.099,
+      "start": 89.774,
+      "end": 89.914,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "raised",
-      "start": 102.099,
-      "end": 102.428,
+      "start": 89.925,
+      "end": 90.194,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 102.428,
-      "end": 102.547,
+      "start": 90.194,
+      "end": 90.302,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "blade",
-      "start": 102.547,
-      "end": 102.941,
+      "start": 90.302,
+      "end": 90.636,
       "seg": "s11_nar1",
       "tag": "vo"
     },
     {
       "text": "A",
-      "start": 103.881,
-      "end": 103.934,
+      "start": 91.536,
+      "end": 91.579,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "heartbeat",
-      "start": 103.934,
-      "end": 104.44,
+      "start": 91.59,
+      "end": 91.935,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "later",
-      "start": 104.44,
-      "end": 104.879,
+      "start": 91.935,
+      "end": 92.29,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "that",
-      "start": 105.344,
-      "end": 105.583,
+      "start": 92.721,
+      "end": 92.915,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "blade",
-      "start": 105.583,
-      "end": 106.102,
+      "start": 92.926,
+      "end": 93.411,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "lay",
-      "start": 106.115,
-      "end": 106.328,
+      "start": 93.626,
+      "end": 93.874,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "shattered",
-      "start": 106.328,
-      "end": 106.847,
+      "start": 93.885,
+      "end": 94.284,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "on",
-      "start": 106.847,
-      "end": 106.953,
+      "start": 94.284,
+      "end": 94.37,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 106.953,
-      "end": 107.02,
+      "start": 94.381,
+      "end": 94.424,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "ground",
-      "start": 107.02,
-      "end": 107.591,
+      "start": 94.435,
+      "end": 94.898,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 108.044,
-      "end": 108.097,
+      "start": 95.221,
+      "end": 95.254,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 108.097,
-      "end": 108.176,
+      "start": 95.254,
+      "end": 95.307,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "laughter",
-      "start": 108.176,
-      "end": 108.695,
+      "start": 95.318,
+      "end": 95.717,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "stopped",
-      "start": 108.695,
-      "end": 109.254,
+      "start": 95.717,
+      "end": 96.137,
       "seg": "s11_nar2",
       "tag": "vo"
     },
     {
       "text": "At",
-      "start": 110.644,
-      "end": 110.762,
+      "start": 97.427,
+      "end": 97.524,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "last",
-      "start": 110.762,
-      "end": 111.354,
+      "start": 97.524,
+      "end": 98.02,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
-      "text": "he",
-      "start": 111.591,
-      "end": 111.657,
+      "text": "Gary",
+      "start": 98.225,
+      "end": 98.494,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "returned",
-      "start": 111.657,
-      "end": 112.091,
+      "start": 98.494,
+      "end": 98.817,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 112.091,
-      "end": 112.144,
+      "start": 98.817,
+      "end": 98.86,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 112.144,
-      "end": 112.275,
+      "start": 98.86,
+      "end": 98.979,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "own",
-      "start": 112.275,
-      "end": 112.486,
+      "start": 98.979,
+      "end": 99.13,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "world",
-      "start": 112.486,
-      "end": 112.959,
+      "start": 99.13,
+      "end": 99.475,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "Soon",
-      "start": 113.38,
-      "end": 113.67,
+      "start": 99.819,
+      "end": 100.067,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "after",
-      "start": 113.683,
-      "end": 114.196,
+      "start": 100.078,
+      "end": 100.52,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 114.63,
-      "end": 114.644,
+      "start": 100.886,
+      "end": 100.908,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "monster",
-      "start": 114.644,
-      "end": 115.183,
+      "start": 100.919,
+      "end": 101.36,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "broke",
-      "start": 115.183,
-      "end": 115.525,
+      "start": 101.36,
+      "end": 101.662,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "through",
-      "start": 115.538,
-      "end": 115.841,
+      "start": 101.662,
+      "end": 101.888,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 115.854,
-      "end": 115.92,
+      "start": 101.888,
+      "end": 101.942,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "gate",
-      "start": 115.933,
-      "end": 116.328,
+      "start": 101.942,
+      "end": 102.276,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 116.749,
-      "end": 116.801,
+      "start": 102.643,
+      "end": 102.686,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 116.801,
-      "end": 116.999,
+      "start": 102.686,
+      "end": 102.815,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "old",
-      "start": 117.012,
-      "end": 117.288,
+      "start": 102.826,
+      "end": 103.063,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "companions",
-      "start": 117.288,
-      "end": 117.933,
+      "start": 103.063,
+      "end": 103.58,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "fled",
-      "start": 117.946,
-      "end": 118.301,
+      "start": 103.58,
+      "end": 103.86,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
       "text": "screaming",
-      "start": 118.301,
-      "end": 118.894,
+      "start": 103.86,
+      "end": 104.313,
       "seg": "s12_nar",
       "tag": "vo"
     },
     {
-      "text": "The",
-      "start": 120.134,
-      "end": 120.199,
+      "text": "Briggs",
+      "start": 105.453,
+      "end": 106.003,
+      "seg": "s13_nar1",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 106.315,
+      "end": 106.423,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "leader",
-      "start": 120.199,
-      "end": 120.489,
+      "start": 106.434,
+      "end": 106.681,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "who",
-      "start": 120.489,
-      "end": 120.555,
+      "start": 106.681,
+      "end": 106.735,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "had",
-      "start": 120.555,
-      "end": 120.66,
+      "start": 106.735,
+      "end": 106.811,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "called",
-      "start": 120.66,
-      "end": 120.897,
+      "start": 106.811,
+      "end": 107.037,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 120.897,
-      "end": 120.989,
+      "start": 107.037,
+      "end": 107.134,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "trash",
-      "start": 120.989,
-      "end": 121.489,
+      "start": 107.134,
+      "end": 107.684,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "lay",
-      "start": 121.502,
-      "end": 121.778,
+      "start": 108.007,
+      "end": 108.115,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "trapped",
-      "start": 121.91,
-      "end": 122.357,
+      "start": 108.115,
+      "end": 108.459,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "beneath",
-      "start": 122.357,
-      "end": 122.844,
+      "start": 108.459,
+      "end": 108.837,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "its",
-      "start": 122.963,
-      "end": 123.081,
+      "start": 108.847,
+      "end": 108.923,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "shadow",
-      "start": 123.094,
-      "end": 123.686,
+      "start": 108.934,
+      "end": 109.418,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
-      "text": "Our",
-      "start": 124.12,
-      "end": 124.226,
-      "seg": "s13_nar1",
-      "tag": "vo"
-    },
-    {
-      "text": "man",
-      "start": 124.226,
-      "end": 124.528,
+      "text": "Gary",
+      "start": 109.763,
+      "end": 109.979,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "walked",
-      "start": 124.528,
-      "end": 124.857,
+      "start": 109.979,
+      "end": 110.227,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "forward",
-      "start": 124.857,
-      "end": 125.463,
+      "start": 110.227,
+      "end": 110.712,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "calm",
-      "start": 125.726,
-      "end": 126.226,
+      "start": 110.927,
+      "end": 111.347,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "as",
-      "start": 126.66,
-      "end": 126.792,
+      "start": 111.692,
+      "end": 111.789,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "heat",
-      "start": 126.805,
-      "end": 127.252,
+      "start": 111.8,
+      "end": 112.156,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "gathered",
-      "start": 127.384,
-      "end": 127.87,
+      "start": 112.274,
+      "end": 112.716,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "around",
-      "start": 127.87,
-      "end": 128.213,
+      "start": 112.716,
+      "end": 113.007,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "his",
-      "start": 128.213,
-      "end": 128.331,
+      "start": 113.018,
+      "end": 113.125,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "fist",
-      "start": 128.344,
-      "end": 128.897,
+      "start": 113.136,
+      "end": 113.621,
       "seg": "s13_nar1",
       "tag": "vo"
     },
     {
       "text": "One",
-      "start": 129.787,
-      "end": 129.986,
+      "start": 114.481,
+      "end": 114.664,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "strike",
-      "start": 129.986,
-      "end": 130.265,
+      "start": 114.664,
+      "end": 114.934,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "shook",
-      "start": 130.266,
-      "end": 130.531,
+      "start": 114.944,
+      "end": 115.171,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 130.531,
-      "end": 130.625,
+      "start": 115.171,
+      "end": 115.235,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "street",
-      "start": 130.625,
-      "end": 131.077,
+      "start": 115.246,
+      "end": 115.634,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "The",
-      "start": 131.516,
-      "end": 131.609,
+      "start": 115.968,
+      "end": 116.044,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "beast",
-      "start": 131.622,
-      "end": 131.954,
+      "start": 116.044,
+      "end": 116.302,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "fell",
-      "start": 131.954,
-      "end": 132.433,
+      "start": 116.302,
+      "end": 116.679,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 132.593,
-      "end": 132.646,
+      "start": 116.841,
+      "end": 116.884,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "did",
-      "start": 132.646,
-      "end": 132.792,
+      "start": 116.895,
+      "end": 117.003,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "not",
-      "start": 132.792,
-      "end": 133.045,
+      "start": 117.003,
+      "end": 117.197,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
       "text": "rise",
-      "start": 133.058,
-      "end": 133.683,
+      "start": 117.207,
+      "end": 117.692,
       "seg": "s13_nar2",
       "tag": "vo"
     },
     {
-      "text": "The",
-      "start": 135.123,
-      "end": 135.22,
-      "seg": "s14_leader",
-      "tag": "vo"
-    },
-    {
-      "text": "leader",
-      "start": 135.234,
-      "end": 135.512,
+      "text": "Briggs",
+      "start": 119.032,
+      "end": 119.334,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
       "text": "stared",
-      "start": 135.512,
-      "end": 135.845,
+      "start": 119.334,
+      "end": 119.668,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
       "text": "up",
-      "start": 135.845,
-      "end": 135.998,
+      "start": 119.668,
+      "end": 119.797,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
       "text": "at",
-      "start": 135.998,
-      "end": 136.095,
+      "start": 119.808,
+      "end": 119.884,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
       "text": "him",
-      "start": 136.095,
-      "end": 136.276,
+      "start": 119.884,
+      "end": 120.035,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
       "text": "trembling",
-      "start": 136.54,
-      "end": 137.137,
+      "start": 120.261,
+      "end": 120.735,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
-      "text": "You",
-      "start": 137.595,
-      "end": 137.692,
+      "text": "Gary",
+      "start": 121.08,
+      "end": 121.295,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
       "text": "how",
-      "start": 137.72,
-      "end": 138.109,
+      "start": 121.306,
+      "end": 121.543,
       "seg": "s14_leader",
       "tag": "vo"
     },
     {
-      "text": "He",
-      "start": 139.199,
-      "end": 139.252,
+      "text": "Gary",
+      "start": 122.536,
+      "end": 122.741,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "could",
-      "start": 139.252,
-      "end": 139.359,
+      "start": 122.741,
+      "end": 122.849,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "have",
-      "start": 139.359,
-      "end": 139.478,
+      "start": 122.849,
+      "end": 122.967,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "repeated",
-      "start": 139.478,
-      "end": 139.984,
+      "start": 122.967,
+      "end": 123.409,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "every",
-      "start": 140.143,
-      "end": 140.502,
+      "start": 123.495,
+      "end": 123.797,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "insult",
-      "start": 140.502,
-      "end": 141.074,
+      "start": 123.797,
+      "end": 124.26,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 141.074,
-      "end": 141.207,
+      "start": 124.26,
+      "end": 124.346,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "had",
-      "start": 141.207,
-      "end": 141.393,
+      "start": 124.346,
+      "end": 124.465,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "ever",
-      "start": 141.553,
-      "end": 141.779,
+      "start": 124.562,
+      "end": 124.745,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "received",
-      "start": 141.779,
-      "end": 142.43,
+      "start": 124.756,
+      "end": 125.262,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "Instead",
-      "start": 142.843,
-      "end": 143.401,
+      "start": 125.607,
+      "end": 126.092,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 143.827,
-      "end": 143.893,
+      "start": 126.426,
+      "end": 126.491,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "picked",
-      "start": 143.893,
-      "end": 144.146,
+      "start": 126.491,
+      "end": 126.706,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "up",
-      "start": 144.146,
-      "end": 144.252,
+      "start": 126.706,
+      "end": 126.782,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "the",
-      "start": 144.266,
-      "end": 144.332,
+      "start": 126.782,
+      "end": 126.836,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "monster's",
-      "start": 144.332,
-      "end": 144.864,
+      "start": 126.836,
+      "end": 127.267,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "core",
-      "start": 144.864,
-      "end": 145.263,
+      "start": 127.267,
+      "end": 127.601,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "worth",
-      "start": 145.715,
-      "end": 145.928,
+      "start": 127.859,
+      "end": 128.064,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "more",
-      "start": 145.941,
-      "end": 146.167,
+      "start": 128.064,
+      "end": 128.269,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "than",
-      "start": 146.167,
-      "end": 146.26,
+      "start": 128.269,
+      "end": 128.344,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 146.26,
-      "end": 146.393,
+      "start": 128.344,
+      "end": 128.42,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "once",
-      "start": 146.407,
-      "end": 146.805,
+      "start": 128.431,
+      "end": 128.721,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "earned",
-      "start": 146.805,
-      "end": 147.071,
+      "start": 128.721,
+      "end": 128.937,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "in",
-      "start": 147.071,
-      "end": 147.125,
+      "start": 128.937,
+      "end": 128.98,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "a",
-      "start": 147.125,
-      "end": 147.138,
+      "start": 128.98,
+      "end": 129.002,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "year",
-      "start": 147.138,
-      "end": 147.617,
+      "start": 129.002,
+      "end": 129.379,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 147.922,
-      "end": 148.002,
+      "start": 129.605,
+      "end": 129.691,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "smiled",
-      "start": 148.002,
-      "end": 148.574,
+      "start": 129.691,
+      "end": 130.176,
       "seg": "s14_nar",
       "tag": "vo"
     },
     {
       "text": "Carry",
-      "start": 149.564,
-      "end": 149.8,
+      "start": 131.066,
+      "end": 131.228,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "my",
-      "start": 149.814,
-      "end": 149.967,
+      "start": 131.228,
+      "end": 131.336,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "bags",
-      "start": 149.967,
-      "end": 150.717,
+      "start": 131.336,
+      "end": 131.799,
+      "seg": "s14_payback",
+      "tag": "vo"
+    },
+    {
+      "text": "Briggs",
+      "start": 131.81,
+      "end": 132.241,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "he",
-      "start": 150.911,
-      "end": 151.05,
+      "start": 132.262,
+      "end": 132.359,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "said",
-      "start": 151.05,
-      "end": 151.425,
+      "start": 132.359,
+      "end": 132.639,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "and",
-      "start": 151.745,
-      "end": 151.814,
+      "start": 132.877,
+      "end": 132.92,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "try",
-      "start": 151.814,
-      "end": 152.05,
+      "start": 132.92,
+      "end": 133.103,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "not",
-      "start": 152.05,
-      "end": 152.272,
+      "start": 133.103,
+      "end": 133.308,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "to",
-      "start": 152.272,
-      "end": 152.342,
+      "start": 133.318,
+      "end": 133.372,
       "seg": "s14_payback",
       "tag": "vo"
     },
     {
       "text": "die",
-      "start": 152.342,
-      "end": 152.786,
+      "start": 133.383,
+      "end": 133.749,
       "seg": "s14_payback",
       "tag": "vo"
     }
@@ -2807,614 +2849,624 @@
   "phrases": [
     {
       "start": 0.05,
-      "end": 0.668,
+      "end": 0.604,
       "text": "Stay in the back"
     },
     {
-      "start": 0.728,
-      "end": 2.583,
+      "start": 0.664,
+      "end": 2.167,
       "text": "trash Carry the bags"
     },
     {
-      "start": 2.643,
-      "end": 3.328,
+      "start": 2.227,
+      "end": 2.738,
       "text": "and try not to"
     },
     {
-      "start": 3.388,
-      "end": 4.638,
+      "start": 2.798,
+      "end": 4.048,
       "text": "die"
     },
     {
-      "start": 4.99,
-      "end": 5.985,
-      "text": "The others laughed"
+      "start": 4.15,
+      "end": 5.233,
+      "text": "Briggs and the others"
     },
     {
-      "start": 6.045,
-      "end": 6.675,
-      "text": "as he bent to"
+      "start": 5.293,
+      "end": 7.0,
+      "text": "laughed as Gary bent"
     },
     {
-      "start": 6.735,
-      "end": 8.25,
-      "text": "lift their packs He"
+      "start": 7.06,
+      "end": 8.282,
+      "text": "to lift their packs"
     },
     {
-      "start": 8.31,
-      "end": 9.487,
-      "text": "was a hunter the"
+      "start": 8.342,
+      "end": 9.36,
+      "text": "Gary was a hunter"
     },
     {
-      "start": 9.547,
-      "end": 10.907,
-      "text": "same as them but"
+      "start": 9.42,
+      "end": 10.502,
+      "text": "the same as them"
     },
     {
-      "start": 10.967,
-      "end": 12.372,
-      "text": "of the lowest rank"
+      "start": 10.562,
+      "end": 11.159,
+      "text": "but of the lowest"
     },
     {
-      "start": 13.192,
-      "end": 13.75,
+      "start": 11.219,
+      "end": 12.469,
+      "text": "rank"
+    },
+    {
+      "start": 12.569,
+      "end": 13.091,
       "text": "For years he had"
     },
     {
-      "start": 13.81,
-      "end": 15.737,
+      "start": 13.151,
+      "end": 14.653,
       "text": "swallowed every insult"
     },
     {
-      "start": 15.797,
-      "end": 16.579,
+      "start": 14.713,
+      "end": 15.375,
       "text": "because he needed"
     },
     {
-      "start": 16.639,
-      "end": 17.776,
+      "start": 15.435,
+      "end": 16.345,
       "text": "the money They ate"
     },
     {
-      "start": 17.836,
-      "end": 19.109,
-      "text": "first while he waited"
+      "start": 16.405,
+      "end": 17.746,
+      "text": "first while Gary waited"
     },
     {
-      "start": 19.323,
-      "end": 20.25,
+      "start": 17.86,
+      "end": 18.586,
       "text": "They claimed the monster"
     },
     {
-      "start": 20.31,
-      "end": 21.316,
+      "start": 18.646,
+      "end": 19.502,
       "text": "cores while he scrubbed"
     },
     {
-      "start": 21.376,
-      "end": 23.056,
+      "start": 19.562,
+      "end": 20.903,
       "text": "blood from their weapons"
     },
     {
-      "start": 24.126,
-      "end": 25.759,
+      "start": 21.873,
+      "end": 23.268,
       "text": "One day his employer"
     },
     {
-      "start": 25.819,
-      "end": 26.293,
-      "text": "threw him out in"
+      "start": 23.328,
+      "end": 24.238,
+      "text": "threw Gary out in"
     },
     {
-      "start": 26.353,
-      "end": 27.603,
+      "start": 24.298,
+      "end": 25.542,
       "text": "front of everyone"
     },
     {
-      "start": 27.872,
-      "end": 28.573,
+      "start": 25.602,
+      "end": 26.167,
       "text": "Even a dog would"
     },
     {
-      "start": 28.633,
-      "end": 30.0,
+      "start": 26.227,
+      "end": 27.309,
       "text": "be more useful the"
     },
     {
-      "start": 30.06,
-      "end": 31.31,
+      "start": 27.369,
+      "end": 28.619,
       "text": "man said"
     },
     {
-      "start": 31.751,
-      "end": 33.318,
+      "start": 28.752,
+      "end": 30.006,
       "text": "Nobody defended him"
     },
     {
-      "start": 34.338,
-      "end": 35.581,
+      "start": 30.876,
+      "end": 31.829,
       "text": "That evening with"
     },
     {
-      "start": 35.641,
-      "end": 37.081,
-      "text": "empty pockets he found"
+      "start": 31.889,
+      "end": 33.144,
+      "text": "empty pockets Gary"
     },
     {
-      "start": 37.141,
-      "end": 39.006,
-      "text": "a battered game capsule"
+      "start": 33.204,
+      "end": 34.017,
+      "text": "found a battered game"
     },
     {
-      "start": 39.233,
-      "end": 39.778,
-      "text": "He meant to sell"
+      "start": 34.077,
+      "end": 35.105,
+      "text": "capsule He meant to"
     },
     {
-      "start": 39.838,
-      "end": 40.805,
-      "text": "it but first he"
+      "start": 35.165,
+      "end": 36.118,
+      "text": "sell it but first"
     },
     {
-      "start": 40.865,
-      "end": 42.282,
-      "text": "lay down inside"
+      "start": 36.178,
+      "end": 37.428,
+      "text": "he lay down inside"
     },
     {
-      "start": 43.252,
-      "end": 44.642,
+      "start": 38.259,
+      "end": 39.509,
       "text": "The lid slammed shut"
     },
     {
-      "start": 45.262,
-      "end": 46.819,
+      "start": 39.933,
+      "end": 41.09,
       "text": "A cold voice echoed"
     },
     {
-      "start": 46.879,
-      "end": 48.137,
+      "start": 41.15,
+      "end": 42.093,
       "text": "in his ears and"
     },
     {
-      "start": 48.197,
-      "end": 49.743,
+      "start": 42.153,
+      "end": 43.444,
       "text": "the world went black"
     },
     {
-      "start": 50.593,
-      "end": 51.677,
-      "text": "He woke in silk"
+      "start": 44.244,
+      "end": 45.499,
+      "text": "Gary woke in silk"
     },
     {
-      "start": 51.737,
-      "end": 53.232,
+      "start": 45.559,
+      "end": 46.727,
       "text": "bedding in the body"
     },
     {
-      "start": 53.292,
-      "end": 54.469,
+      "start": 46.787,
+      "end": 47.869,
       "text": "of a noble family's"
     },
     {
-      "start": 54.529,
-      "end": 55.998,
+      "start": 47.929,
+      "end": 49.173,
       "text": "third son For one"
     },
     {
-      "start": 56.058,
-      "end": 57.528,
+      "start": 49.233,
+      "end": 50.423,
       "text": "brief moment he thought"
     },
     {
-      "start": 57.588,
-      "end": 59.004,
+      "start": 50.483,
+      "end": 51.792,
       "text": "his luck had changed"
     },
     {
-      "start": 60.074,
-      "end": 60.593,
+      "start": 52.762,
+      "end": 53.165,
       "text": "Then he saw how"
     },
     {
-      "start": 60.653,
-      "end": 61.62,
+      "start": 53.225,
+      "end": 53.963,
       "text": "the servants looked"
     },
     {
-      "start": 61.68,
-      "end": 63.028,
+      "start": 54.023,
+      "end": 55.202,
       "text": "at him Guards sneered"
     },
     {
-      "start": 63.088,
-      "end": 64.883,
+      "start": 55.262,
+      "end": 56.7,
       "text": "when he passed Strangers"
     },
     {
-      "start": 64.943,
-      "end": 66.229,
+      "start": 56.76,
+      "end": 57.928,
       "text": "called him a drunkard"
     },
     {
-      "start": 66.417,
-      "end": 68.199,
+      "start": 57.988,
+      "end": 59.512,
       "text": "a coward the shame"
     },
     {
-      "start": 68.259,
-      "end": 69.509,
+      "start": 59.572,
+      "end": 60.822,
       "text": "of his bloodline"
     },
     {
-      "start": 70.225,
-      "end": 71.388,
-      "text": "He had escaped one"
+      "start": 61.363,
+      "end": 62.423,
+      "text": "Gary had escaped one"
     },
     {
-      "start": 71.448,
-      "end": 72.718,
+      "start": 62.483,
+      "end": 63.695,
       "text": "world that despised"
     },
     {
-      "start": 72.778,
-      "end": 74.035,
+      "start": 63.755,
+      "end": 64.859,
       "text": "him only to land"
     },
     {
-      "start": 74.095,
-      "end": 76.096,
+      "start": 64.919,
+      "end": 66.572,
       "text": "in another Worse he"
     },
     {
-      "start": 76.156,
-      "end": 77.452,
+      "start": 66.632,
+      "end": 67.693,
       "text": "could not leave and"
     },
     {
-      "start": 77.512,
-      "end": 78.762,
+      "start": 67.753,
+      "end": 69.003,
       "text": "death here was real"
     },
     {
-      "start": 79.999,
-      "end": 81.336,
-      "text": "Something inside him"
+      "start": 70.005,
+      "end": 71.227,
+      "text": "Something inside Gary"
     },
     {
-      "start": 81.396,
-      "end": 82.918,
+      "start": 71.287,
+      "end": 72.477,
       "text": "finally snapped He"
     },
     {
-      "start": 82.978,
-      "end": 83.769,
+      "start": 72.537,
+      "end": 73.177,
       "text": "was done lowering"
     },
     {
-      "start": 83.829,
-      "end": 85.079,
+      "start": 73.237,
+      "end": 74.445,
       "text": "his head"
     },
     {
-      "start": 85.245,
-      "end": 86.057,
-      "text": "He trained until his"
+      "start": 74.505,
+      "end": 75.253,
+      "text": "Under Master Tom's"
     },
     {
-      "start": 86.117,
-      "end": 87.294,
-      "text": "legs gave out and"
+      "start": 75.313,
+      "end": 76.352,
+      "text": "gaze he trained until"
     },
     {
-      "start": 87.354,
-      "end": 88.765,
-      "text": "his hands bled then"
+      "start": 76.412,
+      "end": 77.333,
+      "text": "his legs gave out"
     },
     {
-      "start": 88.825,
-      "end": 89.95,
-      "text": "got up and trained"
+      "start": 77.393,
+      "end": 78.572,
+      "text": "and his hands bled"
     },
     {
-      "start": 90.01,
-      "end": 91.26,
-      "text": "again"
+      "start": 78.632,
+      "end": 79.272,
+      "text": "then got up and"
     },
     {
-      "start": 92.091,
-      "end": 92.942,
+      "start": 79.332,
+      "end": 80.582,
+      "text": "trained again"
+    },
+    {
+      "start": 81.526,
+      "end": 82.295,
       "text": "When war reached his"
     },
     {
-      "start": 93.002,
-      "end": 94.323,
+      "start": 82.355,
+      "end": 83.545,
       "text": "family's gates the"
     },
     {
-      "start": 94.383,
-      "end": 95.169,
+      "start": 83.605,
+      "end": 84.257,
       "text": "men who mocked him"
     },
     {
-      "start": 95.229,
-      "end": 96.816,
-      "text": "expected him to run"
+      "start": 84.317,
+      "end": 85.787,
+      "text": "expected Gary to run"
     },
     {
-      "start": 97.013,
-      "end": 98.268,
+      "start": 85.911,
+      "end": 86.606,
       "text": "Instead he stepped"
     },
     {
-      "start": 98.328,
-      "end": 99.578,
+      "start": 86.666,
+      "end": 87.916,
       "text": "forward"
     },
     {
-      "start": 100.152,
-      "end": 101.819,
+      "start": 88.298,
+      "end": 89.714,
       "text": "An enemy warrior laughed"
     },
     {
-      "start": 101.941,
-      "end": 103.131,
+      "start": 89.774,
+      "end": 90.816,
       "text": "and raised his blade"
     },
     {
-      "start": 103.881,
-      "end": 105.131,
+      "start": 91.536,
+      "end": 92.661,
       "text": "A heartbeat later"
     },
     {
-      "start": 105.344,
-      "end": 106.787,
+      "start": 92.721,
+      "end": 94.224,
       "text": "that blade lay shattered"
     },
     {
-      "start": 106.847,
-      "end": 108.037,
+      "start": 94.284,
+      "end": 95.194,
       "text": "on the ground and"
     },
     {
-      "start": 108.097,
-      "end": 109.474,
+      "start": 95.254,
+      "end": 96.504,
       "text": "the laughter stopped"
     },
     {
-      "start": 110.644,
-      "end": 112.031,
-      "text": "At last he returned"
+      "start": 97.427,
+      "end": 98.757,
+      "text": "At last Gary returned"
     },
     {
-      "start": 112.091,
-      "end": 113.32,
+      "start": 98.817,
+      "end": 99.759,
       "text": "to his own world"
     },
     {
-      "start": 113.38,
-      "end": 115.123,
+      "start": 99.819,
+      "end": 101.3,
       "text": "Soon after a monster"
     },
     {
-      "start": 115.183,
-      "end": 116.548,
+      "start": 101.36,
+      "end": 102.583,
       "text": "broke through a gate"
     },
     {
-      "start": 116.749,
-      "end": 117.886,
+      "start": 102.643,
+      "end": 103.52,
       "text": "and his old companions"
     },
     {
-      "start": 117.946,
-      "end": 119.196,
+      "start": 103.58,
+      "end": 104.83,
       "text": "fled screaming"
     },
     {
-      "start": 120.134,
-      "end": 120.6,
-      "text": "The leader who had"
+      "start": 105.453,
+      "end": 106.621,
+      "text": "Briggs the leader"
     },
     {
-      "start": 120.66,
-      "end": 121.85,
-      "text": "called him trash lay"
+      "start": 106.681,
+      "end": 107.074,
+      "text": "who had called him"
     },
     {
-      "start": 121.91,
-      "end": 123.034,
-      "text": "trapped beneath its"
+      "start": 107.134,
+      "end": 108.399,
+      "text": "trash lay trapped"
     },
     {
-      "start": 123.094,
-      "end": 124.797,
-      "text": "shadow Our man walked"
+      "start": 108.459,
+      "end": 109.703,
+      "text": "beneath its shadow"
     },
     {
-      "start": 124.857,
-      "end": 127.324,
-      "text": "forward calm as heat"
+      "start": 109.763,
+      "end": 110.867,
+      "text": "Gary walked forward"
     },
     {
-      "start": 127.384,
-      "end": 128.284,
-      "text": "gathered around his"
+      "start": 110.927,
+      "end": 112.656,
+      "text": "calm as heat gathered"
     },
     {
-      "start": 128.344,
-      "end": 129.087,
-      "text": "fist"
+      "start": 112.716,
+      "end": 113.801,
+      "text": "around his fist"
     },
     {
-      "start": 129.787,
-      "end": 130.565,
+      "start": 114.481,
+      "end": 115.186,
       "text": "One strike shook the"
     },
     {
-      "start": 130.625,
-      "end": 132.533,
+      "start": 115.246,
+      "end": 116.781,
       "text": "street The beast fell"
     },
     {
-      "start": 132.593,
-      "end": 133.903,
+      "start": 116.841,
+      "end": 118.091,
       "text": "and did not rise"
     },
     {
-      "start": 135.123,
-      "end": 135.785,
-      "text": "The leader stared"
+      "start": 119.032,
+      "end": 119.824,
+      "text": "Briggs stared up at"
     },
     {
-      "start": 135.845,
-      "end": 137.357,
-      "text": "up at him trembling"
+      "start": 119.884,
+      "end": 121.246,
+      "text": "him trembling Gary"
     },
     {
-      "start": 137.595,
-      "end": 138.845,
-      "text": "You how"
+      "start": 121.306,
+      "end": 122.476,
+      "text": "how"
     },
     {
-      "start": 139.199,
-      "end": 140.083,
-      "text": "He could have repeated"
+      "start": 122.536,
+      "end": 123.435,
+      "text": "Gary could have repeated"
     },
     {
-      "start": 140.143,
-      "end": 141.493,
+      "start": 123.495,
+      "end": 124.502,
       "text": "every insult he had"
     },
     {
-      "start": 141.553,
-      "end": 143.621,
+      "start": 124.562,
+      "end": 126.312,
       "text": "ever received Instead"
     },
     {
-      "start": 143.827,
-      "end": 144.272,
+      "start": 126.426,
+      "end": 126.776,
       "text": "he picked up the"
     },
     {
-      "start": 144.332,
-      "end": 145.881,
+      "start": 126.836,
+      "end": 128.004,
       "text": "monster's core worth"
     },
     {
-      "start": 145.941,
-      "end": 146.745,
+      "start": 128.064,
+      "end": 128.661,
       "text": "more than he once"
     },
     {
-      "start": 146.805,
-      "end": 147.862,
+      "start": 128.721,
+      "end": 129.545,
       "text": "earned in a year"
     },
     {
-      "start": 147.922,
-      "end": 149.172,
+      "start": 129.605,
+      "end": 130.855,
       "text": "and smiled"
     },
     {
-      "start": 149.564,
-      "end": 150.99,
-      "text": "Carry my bags he"
+      "start": 131.066,
+      "end": 132.202,
+      "text": "Carry my bags Briggs"
     },
     {
-      "start": 151.05,
-      "end": 152.212,
-      "text": "said and try not"
+      "start": 132.262,
+      "end": 133.043,
+      "text": "he said and try"
     },
     {
-      "start": 152.272,
-      "end": 153.522,
-      "text": "to die"
+      "start": 133.103,
+      "end": 134.353,
+      "text": "not to die"
     }
   ],
   "scenes": [
     {
       "scene": 1,
       "start": 0.0,
-      "end": 12.242
+      "end": 11.719
     },
     {
       "scene": 2,
-      "start": 12.242,
-      "end": 22.926
+      "start": 11.719,
+      "end": 20.773
     },
     {
       "scene": 3,
-      "start": 22.926,
-      "end": 33.188
+      "start": 20.773,
+      "end": 29.876
     },
     {
       "scene": 4,
-      "start": 33.188,
-      "end": 42.152
+      "start": 29.876,
+      "end": 37.259
     },
     {
       "scene": 5,
-      "start": 42.152,
-      "end": 50.5429
+      "start": 37.259,
+      "end": 44.1941
     },
     {
       "scene": 6,
-      "start": 50.5429,
-      "end": 58.874
+      "start": 44.1941,
+      "end": 51.662
     },
     {
       "scene": 7,
-      "start": 58.874,
-      "end": 69.125
+      "start": 51.662,
+      "end": 60.363
     },
     {
       "scene": 8,
-      "start": 69.125,
-      "end": 78.599
+      "start": 60.363,
+      "end": 68.705
     },
     {
       "scene": 9,
-      "start": 78.599,
-      "end": 90.491
+      "start": 68.705,
+      "end": 80.026
     },
     {
       "scene": 10,
-      "start": 90.491,
-      "end": 98.952
+      "start": 80.026,
+      "end": 87.198
     },
     {
       "scene": 11,
-      "start": 98.952,
-      "end": 109.344
+      "start": 87.198,
+      "end": 96.227
     },
     {
       "scene": 12,
-      "start": 109.344,
-      "end": 118.984
+      "start": 96.227,
+      "end": 104.403
     },
     {
       "scene": 13,
-      "start": 118.984,
-      "end": 133.773
+      "start": 104.403,
+      "end": 117.782
     },
     {
       "scene": 14,
-      "start": 133.773,
-      "end": 156.076
+      "start": 117.782,
+      "end": 136.839
     }
   ],
   "drops": {
     "pull": [
-      49.7929,
-      50.5429
+      43.4941,
+      44.1941
     ],
     "blade": [
-      103.1813,
-      103.8313
+      90.8659,
+      91.4859
     ],
     "strike": [
-      129.1368,
-      129.7368
+      113.8511,
+      114.4311
     ]
   }
 }

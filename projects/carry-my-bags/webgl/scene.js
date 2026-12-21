@@ -1254,7 +1254,7 @@ function drawReadableCaptions(t) {
   if (alpha < 0.02) return;
 
   const text = active.text.toUpperCase();
-  const isQuote = /TRASH|TRY NOT TO DIE|DOG|DRUNKARD|SHAME|ONE STRIKE|SHATTERED|CARRY MY BAGS|YOU\.\.\. HOW/.test(text);
+  const isQuote = /TRASH|TRY NOT TO DIE|DOG|DRUNKARD|SHAME|ONE STRIKE|SHATTERED|CARRY MY BAGS|GARY\.\.\. HOW/.test(text);
 
   ctx.save();
   ctx.globalAlpha = alpha;
