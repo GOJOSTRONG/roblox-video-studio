@@ -221,17 +221,17 @@ function buildSculptedLock(pts, w0, w1, thickRatio, mat, segs = 10) {
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; return m;
 }
 
-/** Exact head-hugging inner scalp cap fitted tightly to HeadMesh (width 1.38, top 1.34, depth 1.30) — ZERO air gap! */
+/** Exact head-hugging inner scalp cap strictly BEHIND z=+0.60 forehead plane — ZERO dark forehead bleed! */
 function buildMergedSkullCap(mat) {
   const g = new THREE.Group();
-  const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.54), mat);
-  topCap.position.set(0, 0.90, -0.04);
-  topCap.scale.set(0.98, 0.72, 0.98);
+  const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.73, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.48), mat);
+  topCap.position.set(0, 1.04, -0.10);
+  topCap.scale.set(0.96, 0.56, 0.94);
   topCap.castShadow = true; g.add(topCap);
 
-  const rearCap = new THREE.Mesh(new THREE.SphereGeometry(0.74, 16, 12, Math.PI * 0.70, Math.PI * 1.60, Math.PI * 0.16, Math.PI * 0.68), mat);
-  rearCap.position.set(0, 0.72, -0.08);
-  rearCap.scale.set(0.98, 1.04, 1.02);
+  const rearCap = new THREE.Mesh(new THREE.SphereGeometry(0.73, 16, 12, Math.PI * 0.76, Math.PI * 1.48, Math.PI * 0.16, Math.PI * 0.66), mat);
+  rearCap.position.set(0, 0.72, -0.10);
+  rearCap.scale.set(0.97, 1.02, 1.00);
   rearCap.castShadow = true; g.add(rearCap);
   return g;
 }
@@ -572,17 +572,18 @@ export function buildIceCaptureBlock3D() {
 // =============================================================================
 
 export function createPart3VFX(scene) {
-  // 24 Stylized Anime Cel White/Cream Smoke Puffs for Naruto Substitution POOF!
+  // 24 Crisp Cel-White Naruto Anime Bubble Smoke Puffs (bright clean white clouds, NEVER muddy gray fog!)
   const smokePuffs = [];
-  const puffGeo = new THREE.IcosahedronGeometry(0.56, 1);
+  const puffGeo = new THREE.IcosahedronGeometry(0.42, 1);
   for (let i = 0; i < 24; i++) {
     const m = new THREE.Mesh(
       puffGeo,
-      new THREE.MeshStandardMaterial({
-        color: i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#f2f6ff' : '#e0e8f4'),
-        roughness: 0.92, transparent: true, opacity: 0,
+      new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? '#ffffff' : '#eef5ff',
+        transparent: true, opacity: 0, depthWrite: false,
       })
     );
+    m.name = 'VFX_SMOKE';
     m.visible = false; scene.add(m); smokePuffs.push(m);
   }
 
@@ -660,18 +661,18 @@ export function createPart3VFX(scene) {
     const expand = ease('easeOutQuart', clamp(u * 2.4));
     const fade = u < 0.25 ? 1.0 : Math.pow(1 - (u - 0.25) / 0.75, 1.4);
 
-    // 1) 24 Overlapping Stylized Anime Bubble Smoke Puffs (radial horizontal ring + rising crown clouds!)
+    // 1) 24 Crisp Cel-White Anime Bubble Smoke Puffs expanding cleanly around log without fogging the lens!
     for (let i = 0; i < smokePuffs.length; i++) {
       const m = smokePuffs[i];
       m.visible = true;
       const isRing = i < 16;
       const a = (i / (isRing ? 16 : 8)) * Math.PI * 2 + hash01(i * 17) * 0.45;
-      const rad = (isRing ? (0.45 + expand * 2.55) : (0.15 + expand * 1.15)) * (0.75 + hash01(i * 23) * 0.45);
-      const lift = isRing ? (0.55 + u * 1.65 + hash01(i * 11) * 0.85) : (1.1 + u * 2.65);
+      const rad = (isRing ? (0.40 + expand * 1.75) : (0.12 + expand * 0.85)) * (0.75 + hash01(i * 23) * 0.40);
+      const lift = isRing ? (0.50 + u * 1.45 + hash01(i * 11) * 0.75) : (1.15 + u * 2.15);
       m.position.set(origin[0] + Math.cos(a) * rad, origin[1] + lift, origin[2] + Math.sin(a) * rad);
-      const sc = (0.65 + expand * 1.55) * (0.75 + hash01(i * 29) * 0.55);
+      const sc = (0.58 + expand * 1.15) * (0.75 + hash01(i * 29) * 0.45);
       m.scale.setScalar(sc);
-      m.material.opacity = clamp(fade * (isRing ? 0.92 : 0.82));
+      m.material.opacity = clamp(fade * (isRing ? 0.84 : 0.72));
       m.rotation.set(dt * 1.8 + i, dt * 2.2, i);
     }
 

@@ -152,7 +152,7 @@ export function buildGrandCoronationPlazaSet(loadPBR) {
     lg.add(new THREE.Mesh(lantGeo, lantMat), new THREE.Mesh(lantHaloGeo, lantHaloMat));
     lg.userData = {
       x: (hash01(i * 13 + 1) - 0.5) * 34,
-      y0: 4.5 + hash01(i * 17 + 3) * 14,
+      y0: 6.2 + hash01(i * 17 + 3) * 14,
       z: -16 + hash01(i * 23 + 7) * 32,
       ph: hash01(i * 29) * 6.28,
       spd: 0.34 + hash01(i * 7) * 0.42,

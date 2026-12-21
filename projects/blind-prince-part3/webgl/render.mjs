@@ -222,8 +222,8 @@ async function main() {
 
     // Sheet 2: Zero-Floating Merged Character Close-Ups, Naruto Log Detail & Crowning QA!
     await renderGrid3x3(page, ffmpegBin, [
-      ['1. Merged Stepmother Hair + Crown + Brooch Close-Up', at('s01', 0.85), { pos: [2.4, 2.35, 3.0], look: [0.0, 2.15, 0.92], fov: 36 }, true],
-      ['2. Merged Briggs Hair + Hand-Gripped Greatsword', at('s05', 0.35), { pos: [2.8, 2.10, 1.5], look: [0.6, 1.85, -1.6], fov: 36 }, true],
+      ['1. Merged Stepmother Hair + Crown + Brooch Close-Up', at('s01', 0.85), { pos: [1.35, 2.38, 3.65], look: [0.42, 2.15, 1.05], fov: 36 }, true],
+      ['2. Merged Briggs Hair + Hand-Gripped Greatsword', at('s05', 0.35), { pos: [2.6, 2.05, 1.4], look: [0.45, 1.80, -1.6], fov: 38 }, true],
       ['3. Naruto Wooden Log + Leaf Sprout + Embedded Dagger!', at('s03', 0.65), { pos: [1.65, 1.55, 4.15], look: [0.0, 0.98, 2.0], fov: 36 }, true],
       ['4. Gary Untouched Beside Ninja Cat Jutsu Pose', at('s04', 0.35)],
       ['5. Stepmother Caught Red-Handed Beside Log', at('s04', 0.82)],

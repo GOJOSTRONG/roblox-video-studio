@@ -442,7 +442,7 @@ async function init() {
   // Tight 9:16-safe Aurora Spirit Cat orbit path circling disarmed Briggs at (0.6, 0.02, -0.5)!
   function evalAuroraOrbitBriggs(tau) {
     const dt = (tau - T.s06s) * 2.4;
-    return [0.6 + Math.sin(dt) * 1.95, 0.85 + Math.sin(dt * 1.6) * 0.35, -0.5 + Math.cos(dt) * 1.65];
+    return [0.6 + Math.sin(dt) * 1.55, 0.92 + Math.sin(dt * 1.6) * 0.30, -0.5 + Math.cos(dt) * 1.45];
   }
 
   function updateWorld(rawT, overrideCam = null, forceClean = false) {
@@ -482,111 +482,108 @@ async function init() {
     let flashAmt = 0, speedAmt = 0;
 
     // =========================================================================
-    // COLD OPEN (s00): PART 2 RECAP — GARY, TOM & ELEMENTAL CATS IN CORONATION PLAZA!
+    // COLD OPEN (s00): PART 2 RECAP — 100% UNOBSTRUCTED GARY, TOM & ELEMENTAL CATS!
     // =========================================================================
     if (id === 's00') {
       tom.root.visible = true; barnTabby.root.visible = true;
       lightningCat.root.visible = true; auroraCat.root.visible = true; frostCat.root.visible = true;
 
-      gary.pose(t, { x: -0.45, y: 0.02, z: 4.0, yaw: 0, aRx: -1.45, aLx: -0.25, seed: 1 }); gary.setFace('smirk');
-      tom.pose(t, { x: -2.15, y: 0.02, z: 5.2, yaw: deg(12), aRx: -0.35, seed: 4 }); tom.setFace('proud');
-      barnTabby.sit(t, -1.65, 0.02, 2.9, deg(10), 0.90);
-      lightningCat.sit(t, 1.35, 0.02, 3.1, deg(-14), 0.95);
-      auroraCat.glide(t, 1.75, 1.85, 4.8, deg(-16), 0.14);
-      frostCat.sit(t, 0.55, 0.02, 6.2, deg(-6), 0.92);
-      vfx.showSummonSeal(t, T.s00s, [0.0, 0.02, 4.2], 6.0, 1.9, '#ffe052', '#62f5ff');
+      gary.pose(t, { x: -0.45, y: 0.02, z: 4.4, yaw: 0, aRx: -1.45, aLx: -0.25, seed: 1 }); gary.setFace('smirk');
+      tom.pose(t, { x: -2.25, y: 0.02, z: 3.4, yaw: deg(12), aRx: -0.35, seed: 4 }); tom.setFace('proud');
+      barnTabby.sit(t, -1.65, 0.02, 5.2, deg(10), 0.90);
+      lightningCat.sit(t, 1.35, 0.02, 5.0, deg(-14), 0.95);
+      auroraCat.glide(t, 1.95, 2.05, 3.4, deg(-16), 0.14);
+      // Frost Guardian placed cleanly BEHIND & RIGHT of Gary (z=2.0) — NEVER blocking Gary!
+      frostCat.sit(t, 1.35, 0.02, 1.9, deg(-12), 0.92);
+      vfx.showSummonSeal(t, T.s00s, [0.0, 0.02, 4.4], 6.0, 1.9, '#ffe052', '#62f5ff');
 
-      camPos = evalVec3([[T.s00s, 0.0, 3.8, 12.6], [T.s00e, 0.0, 2.8, 10.6]], t);
-      camLook = [0.0, 2.05, 4.2]; camFov = 54;
-      activeSightTarget.set(-0.45, 1.95, 4.0); activeTargetAllowPrefix = 'HERO_GARY';
+      camPos = evalVec3([[T.s00s, 0.0, 3.6, 12.6], [T.s00e, 0.0, 2.9, 10.8]], t);
+      camLook = [0.0, 2.05, 4.0]; camFov = 54;
+      activeSightTarget.set(-0.45, 1.95, 4.4); activeTargetAllowPrefix = 'HERO_GARY';
 
     // =========================================================================
-    // SCENE 1 (s01): STEPMOTHER FAKE TEARS OF JOY -> RUSHES FORWARD & HUGS BLIND GARY!
+    // SCENE 1 (s01): STEPMOTHER FAKE TEARS OF JOY -> SHOULDER-OFFSET FAKE HUG (BOTH FACES CLEAR!)
     // =========================================================================
     } else if (id === 's01') {
       stepmom.root.visible = true; ninjaCat.root.visible = true; barnTabby.root.visible = true;
       stepmomHair.updateHair(t, 0.08);
 
       const rushU = ease('easeInOutCubic', clamp(p / 0.62));
-      const hugU  = ease('easeOutCubic', clamp((p - 0.56) / 0.34));
+      const hugU  = ease('easeOutCubic', clamp((p - 0.54) / 0.36));
 
-      // Gary standing calmly facing stage (z=+2.0, yaw=180 deg) -> surprised when pulled into tight hug!
+      // Shoulder-to-shoulder movie hug offset: Gary at x=-0.42, Stepmother at x=+0.42 -> BOTH faces 100% readable!
       gary.pose(t, {
-        x: 0.0, y: 0.02, z: 2.0, yaw: deg(180),
-        aLx: lerp(-0.2, -0.55, hugU), aRx: lerp(-0.2, -0.55, hugU), seed: 1,
+        x: -0.42, y: 0.02, z: 1.95, yaw: deg(166),
+        aLx: lerp(-0.2, -0.75, hugU), aRx: lerp(-0.2, -0.75, hugU), seed: 1,
       });
-      gary.setFace(p < 0.55 ? 'serene' : 'surprised');
+      gary.setFace(p < 0.52 ? 'serene' : 'surprised');
 
-      // Stepmother runs cleanly off stage & wraps both arms around Gary's shoulders (side-offset z=0.85 so ZERO mesh clipping!)
-      const smZ = lerp(-6.2, 0.92, rushU);
+      const smZ = lerp(-6.2, 1.05, rushU);
       const smY = smZ < -4.6 ? 0.82 : lerp(0.82, 0.02, clamp((smZ + 4.6) / 1.4));
       stepmom.pose(t, {
-        x: 0.0, y: smY, z: smZ, yaw: 0,
+        x: lerp(0.0, 0.42, rushU), y: smY, z: smZ, yaw: deg(-14),
         walkDist: p < 0.62 ? rushU * 6.8 : null,
-        lean: hugU * 0.14,
-        aLx: lerp(-0.6, -1.38, hugU), aRx: lerp(-0.6, -1.38, hugU),
-        aLz: lerp(-0.32, 0.24, hugU), aRz: lerp(0.32, -0.24, hugU),
-        headY: hugU * deg(-16), seed: 2,
+        lean: hugU * 0.12,
+        aLx: lerp(-0.6, -1.35, hugU), aRx: lerp(-0.6, -1.35, hugU),
+        aLz: lerp(-0.28, 0.24, hugU), aRz: lerp(0.28, -0.24, hugU),
+        headY: hugU * deg(16), seed: 2,
       });
       stepmom.setFace('fake_joy');
 
-      // Watchful Ninja_Cat & Barn_Tabby perched alertly on the wide left flank (NEVER blocking camera!)
-      ninjaCat.sit(t, -2.6, 0.02, 2.4, deg(72), 0.78);
-      barnTabby.sit(t, -2.9, 0.02, 3.8, deg(58), 0.65);
+      ninjaCat.sit(t, -2.8, 0.02, 2.2, deg(72), 0.78);
+      barnTabby.sit(t, -3.1, 0.02, 3.6, deg(58), 0.65);
 
-      // Clean open right-side camera framing BOTH Stepmother's fake-joy face AND Gary's surprised face!
+      // Wide-medium front-right camera seeing Stepmother's fake-joy face clearly over Gary's shoulder!
       camPos = evalVec3([
-        [T.s01s, 4.6, 2.65, 3.2],
-        [T.s01e, 3.6, 2.15, 2.3],
+        [T.s01s, 3.8, 2.65, 5.2],
+        [T.s01e, 2.9, 2.35, 5.4],
       ], t);
-      camLook = [0.0, 1.90, lerp(-1.8, 1.42, rushU)]; camFov = 46;
-      activeSightTarget.set(0.0, 2.05, 1.45); activeTargetAllowPrefix = 'STEPMOM';
+      camLook = [0.15, 1.95, lerp(-1.2, 1.45, rushU)]; camFov = 48;
+      activeSightTarget.set(0.42, 2.15, 1.05); activeTargetAllowPrefix = 'STEPMOM';
 
     // =========================================================================
-    // SCENE 2 (s02) + drop_dagger (0.55s SILENCE): HIDDEN SILVER BLADE RAISED BEHIND GARY!
+    // SCENE 2 (s02) + drop_dagger (0.55s SILENCE): UNOBSTRUCTED COLD SMIRK + RAISED SILVER BLADE!
     // =========================================================================
     } else if (id === 's02' || id === 'drop_dagger') {
       stepmom.root.visible = true; ninjaCat.root.visible = true; silverBlade.visible = true;
       stepmomHair.updateHair(t, 0.04);
 
-      const drawU = id === 'drop_dagger' ? 1.0 : ease('easeOutCubic', clamp((p - 0.18) / 0.68));
+      const drawU = id === 'drop_dagger' ? 1.0 : ease('easeOutCubic', clamp((p - 0.16) / 0.68));
 
-      // Gary gently leaning in trusting the hug (facing -Z toward Stepmother)
-      gary.pose(t, { x: 0.0, y: 0.02, z: 2.0, yaw: deg(180), aLx: -0.58, aRx: -0.58, seed: 1 });
+      // Gary gently trusting on left (-0.48, z=1.95) while Stepmother (+0.42, z=1.02) shows her cold smirk & raised silver blade CLEARLY on right!
+      gary.pose(t, { x: -0.48, y: 0.02, z: 1.95, yaw: deg(162), aLx: -0.68, aRx: -0.68, seed: 1 });
       gary.setFace('serene');
 
-      // Stepmother's expression snaps ICE COLD; left arm hugs Gary while right arm draws & raises silver dagger HIGH behind Gary's back!
       stepmom.pose(t, {
-        x: 0.0, y: 0.02, z: 0.92, yaw: 0,
-        lean: 0.10,
-        aLx: -1.35, aLz: 0.24,
-        aRx: lerp(-0.55, -2.52, drawU), aRz: lerp(-0.18, -0.36, drawU),
-        headY: deg(18), headX: deg(6), seed: 2,
+        x: 0.42, y: 0.02, z: 1.02, yaw: deg(-12),
+        lean: 0.08,
+        aLx: -1.32, aLz: 0.24,
+        // Right arm sweeps WIDE OUT to open right air raising the gleaming silver dagger completely unobstructed!
+        aRx: lerp(-0.55, -2.32, drawU), aRz: lerp(-0.20, -0.58, drawU),
+        headY: deg(18), headX: deg(5), seed: 2,
       });
       stepmom.setFace('cruel_smirk');
-      // Dagger merged directly into Stepmother's exact palm center [0, -1.43, 0.06]!
-      lockToSocket(silverBlade, stepmom.handSocketR, [0, 0, 0], [deg(85), 0, 0]);
+      lockToSocket(silverBlade, stepmom.handSocketR, [0, 0, 0], [deg(82), 0, 0]);
 
-      // Sharp-eyed Ninja_Cat snaps into dramatic shinobi jutsuPose on right-front flank!
+      // Sharp-eyed Ninja_Cat perched cleanly in foreground-right flank locking onto the blade!
       if (id === 'drop_dagger') {
-        ninjaCat.jutsuPose(t, -2.1, 0.02, 2.3, deg(80));
+        ninjaCat.jutsuPose(t, 1.95, 0.02, 2.85, deg(-48));
       } else {
-        ninjaCat.sit(t, -2.3, 0.02, 2.3, deg(80), 0.95);
+        ninjaCat.sit(t, 2.15, 0.02, 2.85, deg(-48), 0.95);
       }
 
-      // Clean open left-rear camera looking straight at Stepmother's cold smirk & raised silver blade + Ninja_Cat (ZERO Gary back blocking!)
+      // Open front-right camera looking DIRECTLY at Stepmother's cruel smirk + raised silver blade + Ninja_Cat (ZERO Gary blocking!)
       if (id === 's02') {
         camPos = evalVec3([
-          [T.s02s, -3.5, 2.35, 3.8],
-          [T.s02e, -3.1, 2.28, 4.4],
+          [T.s02s, 2.8, 2.40, 5.8],
+          [T.s02e, 2.35, 2.35, 5.2],
         ], t);
-        camLook = [-0.25, 2.18, 1.35]; camFov = 42;
+        camLook = [0.55, 2.15, 1.30]; camFov = 46;
       } else {
-        // High-tension silence freeze: tight on gleaming silver blade poised above Gary + Ninja_Cat paw seal!
-        camPos = [-3.0, 2.15, 4.6];
-        camLook = [-0.45, 2.05, 1.55]; camFov = 40;
+        camPos = [2.25, 2.25, 5.1];
+        camLook = [0.65, 2.00, 1.45]; camFov = 46;
       }
-      activeSightTarget.set(0.0, 2.25, 0.92); activeTargetAllowPrefix = 'STEPMOM';
+      activeSightTarget.set(0.42, 2.20, 1.02); activeTargetAllowPrefix = 'STEPMOM';
 
     // =========================================================================
     // SCENE 3 (s03): POOF! AUTHENTIC NARUTO KAWARIMI LOG EXCHANGE TECHNIQUE!
@@ -600,19 +597,15 @@ async function init() {
       const swapped = dtP >= 0.04;
       const recoilU = ease('easeOutCubic', clamp((dtP - 0.18) / 0.52));
 
-      // Gary vanishes instantly at POOF -> reappears safely 5 paces away beside Ninja_Cat!
       gary.root.visible = swapped;
       gary.pose(t, { x: -3.2, y: 0.02, z: 5.4, yaw: deg(152), aRx: -0.35, seed: 1 });
       gary.setFace('smirk');
       ninjaCat.jutsuPose(t, -1.9, 0.02, 4.9, deg(148));
 
-      // Authentic Naruto Wooden Log stands EXACTLY where Gary stood (0.0, 0.02, 2.0)!
-      // Subtle impact rock/wobble right when Stepmother's dagger jams into the wood!
       const logRock = dtP < 0.45 ? Math.sin(dtP * 38) * Math.exp(-dtP * 6.5) * 0.18 : 0;
       subLog.root.position.set(0.0, 0.02, 2.0);
       subLog.root.rotation.set(logRock, deg(18), logRock * 0.6);
 
-      // Stepmother plunges forward -> dagger JAMS 35% DEEP into the wooden log -> she staggers back in sheer shock!
       stepmom.pose(t, {
         x: 0.0, y: 0.02, z: lerp(0.92, -0.35, recoilU), yaw: 0,
         lean: lerp(0.28, -0.18, recoilU),
@@ -620,32 +613,31 @@ async function init() {
         aLz: 0.25, aRz: -0.25, seed: 2,
       });
       stepmom.setFace(dtP < 0.14 ? 'cruel_smirk' : 'shock');
-      // Dagger PHYSICALLY MERGED 35% deep inside the Naruto wooden log!
       lockToSocket(silverBlade, subLog.daggerSocket, [0, -0.45, 0], [0, 0, 0]);
 
-      // 24-Puff White Cel Smoke Cloud Ring + 18 Swirling Green Leaves + Flying Wood Chips!
-      vfx.showKawarimiPoof(rawT, tPoof, [0.0, 0.02, 2.0], 1.75);
-      if (dtP >= 0 && dtP < 0.18) { flashAmt = 1 - dtP / 0.18; speedAmt = 1 - dtP / 0.18; }
+      // Crisp cel-white 24-puff Naruto smoke ring + 18 swirling green leaves + wood chips!
+      vfx.showKawarimiPoof(rawT, tPoof, [0.0, 0.02, 2.0], 1.65);
+      if (dtP >= 0 && dtP < 0.16) { flashAmt = 1 - dtP / 0.16; speedAmt = 1 - dtP / 0.16; }
 
-      // Clean dramatic framing: clear wide 3/4 view of POOF smoke -> revealing dagger embedded in Naruto log + shocked Stepmother!
+      // Pulled cleanly back so the iconic white Naruto smoke cloud ring + green leaves frame gloriously with ZERO lens fogging!
       camPos = evalVec3([
-        [T.s03s, 2.8, 2.35, 5.8],
-        [T.s03e, 2.3, 2.05, 5.2],
+        [T.s03s, 3.2, 2.55, 7.6],
+        [T.s03e, 2.5, 2.15, 6.2],
       ], t);
-      camLook = [0.0, 1.35, 1.55]; camFov = 46;
+      camLook = [0.0, 1.35, 1.65]; camFov = 48;
       activeSightTarget.set(0.0, 1.05, 2.0); activeTargetAllowPrefix = 'NARUTO_LOG';
 
     // =========================================================================
-    // SCENE 4 (s04): SMOKE CLEARS — UNTOUCHED GARY + NINJA_CAT & EXPOSED STEPMOTHER!
+    // SCENE 4 (s04): SMOKE CLEARS — UNTOUCHED GARY + FULL NINJA_CAT & EXPOSED STEPMOTHER!
     // =========================================================================
     } else if (id === 's04') {
       stepmom.root.visible = true; subLog.root.visible = true; silverBlade.visible = true;
       ninjaCat.root.visible = true;
       stepmomHair.updateHair(t, 0.05);
 
-      gary.pose(t, { x: -2.4, y: 0.02, z: 5.4, yaw: deg(155), aRx: -0.35, aLx: -0.22, seed: 1 });
+      gary.pose(t, { x: -2.2, y: 0.02, z: 5.4, yaw: deg(158), aRx: -0.35, aLx: -0.22, seed: 1 });
       gary.setFace('smirk');
-      ninjaCat.jutsuPose(t, -0.95, 0.02, 4.9, deg(162));
+      ninjaCat.jutsuPose(t, -0.85, 0.02, 4.95, deg(164));
 
       subLog.root.position.set(0.0, 0.02, 2.0); subLog.root.rotation.set(0, deg(18), 0);
       lockToSocket(silverBlade, subLog.daggerSocket, [0, -0.45, 0], [0, 0, 0]);
@@ -656,22 +648,21 @@ async function init() {
       stepmom.setFace('shock');
 
       if (p < 0.56) {
-        // Heroic unobstructed close-medium shot of untouched Blind Prince Gary + Ninja_Cat (headband fluttering!)
+        // Wider unobstructed hero frame showing BOTH untouched Gary AND full Ninja_Cat jutsu pose!
         camPos = evalVec3([
-          [T.s04s, -1.65, 2.05, 0.8],
-          [T.s04s + (T.s04e - T.s04s) * 0.56, -1.70, 1.95, 1.6],
+          [T.s04s, -1.55, 2.05, -0.4],
+          [T.s04s + (T.s04e - T.s04s) * 0.56, -1.55, 1.95, 0.4],
         ], t);
-        camLook = [-1.75, 1.55, 5.2]; camFov = 46;
-        activeSightTarget.set(-2.4, 1.95, 5.4); activeTargetAllowPrefix = 'HERO_GARY';
+        camLook = [-1.55, 1.45, 5.15]; camFov = 48;
+        activeSightTarget.set(-2.2, 1.95, 5.4); activeTargetAllowPrefix = 'HERO_GARY';
       } else {
-        // Clean cutaway onto caught-red-handed Stepmother staring at her dagger buried in the Naruto wooden log!
-        camPos = [2.2, 2.05, 5.0];
-        camLook = [0.05, 1.55, 0.85]; camFov = 46;
+        camPos = [2.4, 2.10, 5.6];
+        camLook = [0.05, 1.50, 0.85]; camFov = 48;
         activeSightTarget.set(0.15, 2.10, -0.35); activeTargetAllowPrefix = 'STEPMOM';
       }
 
     // =========================================================================
-    // SCENE 5 (s05): 1-ON-1 BRIGGS GREATSWORD CHARGE -> LIGHTNING CAT DISARM!
+    // SCENE 5 (s05): 1-ON-1 BRIGGS GREATSWORD CHARGE -> CENTERED LIGHTNING CAT DISARM!
     // =========================================================================
     } else if (id === 's05') {
       briggs.root.visible = true; greatsword.visible = true;
@@ -683,17 +674,15 @@ async function init() {
       const chargeU = ease('easeInCubic', clamp((rawT - T.s05s) / (tDisarm - T.s05s)));
       const stagU   = disarmed ? ease('easeOutCubic', clamp((rawT - tDisarm) / 0.55)) : 0;
 
-      // Gary stands calm & unshakeable at (-0.6, 0.02, 5.0), raising right hand for one silent snap!
       gary.pose(t, {
-        x: -0.6, y: 0.02, z: 5.0, yaw: deg(172),
+        x: -1.35, y: 0.02, z: 4.8, yaw: deg(152),
         aRx: snapped ? -1.78 : -0.35, aLx: -0.22, seed: 1,
       });
       gary.setFace('focus');
 
-      // Panicking Briggs charges cleanly down open center-right corridor (x=0.6, z=-4.5 -> +1.8)
-      const bz = disarmed ? lerp(1.8, 0.55, stagU) : lerp(-4.5, 1.8, chargeU);
+      const bz = disarmed ? lerp(1.6, 0.45, stagU) : lerp(-4.5, 1.6, chargeU);
       briggs.pose(t, {
-        x: 0.6, y: 0.02, z: bz, yaw: deg(-12),
+        x: 0.45, y: 0.02, z: bz, yaw: deg(-16),
         walkDist: disarmed ? null : chargeU * 6.4,
         lean: disarmed ? -0.24 * stagU : 0.22,
         aRx: disarmed ? lerp(-0.55, -2.25, stagU) : lerp(-2.35, -0.65, chargeU),
@@ -702,12 +691,10 @@ async function init() {
       briggs.setFace(disarmed ? 'shock' : 'angry');
 
       if (!disarmed) {
-        // Greatsword merged solidly inside Briggs's palm center!
         lockToSocket(greatsword, briggs.handSocketR, [0, 0, 0], [deg(76), 0, 0]);
       } else {
-        // Newtonian ballistic bounce of Briggs's disarmed greatsword flying across the cobblestones!
         const sw = evalBallisticBounce({
-          p0: [0.95, 1.85, 2.0], v0: [3.2, 6.2, -2.4], dt: rawT - tDisarm,
+          p0: [0.85, 1.85, 1.8], v0: [2.6, 5.8, -1.8], dt: rawT - tDisarm,
           g: 25.0, floorY: 0.14, restitution: 0.38, friction: 0.58, omega: [8.5, 3.2, -9.0],
         });
         greatsword.position.set(sw.pos[0], sw.pos[1], sw.pos[2]);
@@ -715,40 +702,38 @@ async function init() {
       }
 
       if (snapped) {
-        vfx.showSummonSeal(rawT, snapT, [-0.6, 0.02, 4.4], 1.8, 1.15, '#ffee22', '#22f2ff');
+        vfx.showSummonSeal(rawT, snapT, [-1.35, 0.02, 4.4], 1.8, 1.15, '#ffee22', '#22f2ff');
         const flDur = tDisarm - snapT;
         const dtL = rawT - snapT;
         if (dtL < flDur) {
-          lightningCat.pounce(t, [-0.6, 0.25, 4.2], [0.75, 1.65, 2.0], dtL, flDur, 16.0);
+          lightningCat.pounce(t, [-1.1, 0.25, 4.0], [0.60, 1.55, 1.8], dtL, flDur, 16.0);
         } else {
           const postU = ease('easeOutQuart', clamp((rawT - tDisarm) / 0.55));
-          lightningCat.sit(t, lerp(0.85, 1.65, postU), 0.02, lerp(1.9, 2.6, postU), deg(-34), 0.95);
+          lightningCat.sit(t, lerp(0.65, 1.05, postU), 0.02, lerp(1.85, 2.35, postU), deg(-28), 0.95);
         }
-        vfx.emitSparkBurst(rawT, tDisarm, [0.80, 1.65, 2.0], 20, 9.0, '#ffee22', 0.62);
-        vfx.emitSparkBurst(rawT, tDisarm, [0.80, 1.65, 2.0], 12, 7.2, '#22f2ff', 0.55);
+        vfx.emitSparkBurst(rawT, tDisarm, [0.65, 1.65, 1.8], 20, 9.0, '#ffee22', 0.62);
+        vfx.emitSparkBurst(rawT, tDisarm, [0.65, 1.65, 1.8], 12, 7.2, '#22f2ff', 0.55);
         if (rawT >= tDisarm && rawT < tDisarm + 0.14) flashAmt = 1 - (rawT - tDisarm) / 0.14;
       }
 
-      // Open right-side action camera tracking Briggs's charge & Lightning_Cat's mid-air blade disarm!
+      // Wide front-right action framing keeping BOTH Briggs + spinning greatsword + Lightning_Cat 100% inside vertical frame!
       camPos = evalVec3([
-        [T.s05s, 4.8, 2.55, 4.4],
-        [tDisarm, 4.4, 2.25, 4.6],
-        [T.s05e, 4.2, 2.15, 4.2],
+        [T.s05s, 4.2, 2.65, 7.8],
+        [tDisarm, 3.6, 2.35, 7.2],
+        [T.s05e, 3.2, 2.25, 6.8],
       ], rawT);
-      camLook = [0.25, 1.55, lerp(0.5, 2.1, chargeU)]; camFov = 48;
-      activeSightTarget.set(0.6, 1.85, bz); activeTargetAllowPrefix = 'BRIGGS';
+      camLook = [0.55, 1.45, lerp(0.5, 1.75, chargeU)]; camFov = 52;
+      activeSightTarget.set(0.45, 1.85, bz); activeTargetAllowPrefix = 'BRIGGS';
 
     // =========================================================================
     // SCENE 6 (s06): 1-ON-1 AURORA SPIRIT CAT ORBITS BRIGGS + MID-STORY SUBSCRIBE POP-UP!
     // =========================================================================
     } else if (id === 's06') {
       briggs.root.visible = true; auroraCat.root.visible = true; greatsword.visible = true;
-      gary.root.visible = false; // Pure clean 1-on-1 focus on Aurora_Spirit_Cat spinning dizzy Briggs!
+      gary.root.visible = false;
 
-      // Disarmed greatsword resting cleanly on cobblestones far right
       greatsword.position.set(3.2, 0.14, 0.2); greatsword.rotation.set(deg(90), deg(38), 0);
 
-      // Dizzy Briggs spinning off balance in center plaza!
       briggs.pose(t, {
         x: 0.6, y: 0.02, z: -0.5, yaw: t * 3.8,
         lean: 0.14, roll: Math.sin(t * 7.5) * 0.14,
@@ -756,18 +741,18 @@ async function init() {
       });
       briggs.setFace('dizzy');
 
-      // 1:1 Aurora_Spirit_Cat orbiting tightly inside 9:16 frame leaving shimmering cyan-pink trails!
       const curP = evalAuroraOrbitBriggs(t);
       const nxtP = evalAuroraOrbitBriggs(t + 0.05);
       auroraCat.glide(t, curP[0], curP[1], curP[2], Math.atan2(nxtP[0] - curP[0], nxtP[2] - curP[2]), 0.26);
       vfx.showAuroraTrail(evalAuroraOrbitBriggs, t, 0.95);
 
-      camPos = evalVec3([[T.s06s, 0.6, 2.75, 6.8], [T.s06e, 1.2, 2.55, 6.2]], t);
-      camLook = [0.6, 1.65, -0.5]; camFov = 50;
+      // Slightly wider framing so BOTH dizzy Briggs AND orbiting Aurora_Spirit_Cat stay 100% inside 9:16!
+      camPos = evalVec3([[T.s06s, 0.6, 2.85, 8.2], [T.s06e, 1.1, 2.65, 7.6]], t);
+      camLook = [0.6, 1.55, -0.5]; camFov = 52;
       activeSightTarget.set(0.6, 1.85, -0.5); activeTargetAllowPrefix = 'BRIGGS';
 
     // =========================================================================
-    // SCENE 7 (s07): TOWERING FROST GUARDIAN CAT LOCKS BOTH VILLAINS IN CRYSTAL ICE!
+    // SCENE 7 (s07): TOWERING FROST GUARDIAN CAT FACING FORWARD -> LOCKS BOTH VILLAINS IN ICE!
     // =========================================================================
     } else if (id === 's07') {
       stepmom.root.visible = true; briggs.root.visible = true; frostCat.root.visible = true;
@@ -777,37 +762,35 @@ async function init() {
       const slammed = rawT >= tFrostSlam;
       const iceU = slammed ? ease('easeOutBack', clamp((rawT - tFrostSlam) / 0.55)) : 0;
 
-      // Towering 1.85x Frost_Guardian_Cat heroically foreground-left stomping onto cobblestones!
+      // Towering 1.85x Frost_Guardian_Cat facing FORWARD-RIGHT (yaw=26 deg) so its armored face & 3-prong ice crown shine!
       const stompY = (!slammed && rawT > tFrostSlam - 0.35) ? Math.sin(((rawT - (tFrostSlam - 0.35)) / 0.35) * Math.PI) * 0.85 : 0;
-      frostCat.sit(t, -1.75, 0.02 + stompY, -1.2, deg(145), 0.96);
+      frostCat.sit(t, -1.25, 0.02 + stompY, -1.2, deg(26), 0.96);
 
-      // Stepmother & Briggs side-by-side on stage (x=-1.45 & x=+1.55) locked cleanly in solid crystal ice blocks!
-      stepmom.pose(t, { x: -1.45, y: 0.82, z: -7.2, yaw: deg(12), aLx: -1.65, aRx: -1.65, aLz: 0.3, aRz: -0.3, seed: 2 });
+      stepmom.pose(t, { x: -1.40, y: 0.82, z: -7.2, yaw: deg(10), aLx: -1.65, aRx: -1.65, aLz: 0.3, aRz: -0.3, seed: 2 });
       stepmom.setFace('shock');
-      briggs.pose(t, { x: 1.55, y: 0.82, z: -7.2, yaw: deg(-12), aLx: -1.55, aRx: -1.55, aLz: 0.3, aRz: -0.3, seed: 3 });
+      briggs.pose(t, { x: 1.45, y: 0.82, z: -7.2, yaw: deg(-10), aLx: -1.55, aRx: -1.55, aLz: 0.3, aRz: -0.3, seed: 3 });
       briggs.setFace('shock');
 
       if (slammed) {
         iceBlockL.visible = true; iceBlockR.visible = true;
-        iceBlockL.position.set(-1.45, 0.82, -7.2); iceBlockL.scale.set(1, clamp(iceU), 1);
-        iceBlockR.position.set(1.55, 0.82, -7.2);  iceBlockR.scale.set(1, clamp(iceU), 1);
-        vfx.emitSparkBurst(rawT, tFrostSlam, [-1.45, 1.4, -7.2], 14, 7.5, '#74ecff', 0.72);
-        vfx.emitSparkBurst(rawT, tFrostSlam, [1.55, 1.4, -7.2], 14, 7.5, '#74ecff', 0.72);
+        iceBlockL.position.set(-1.40, 0.82, -7.2); iceBlockL.scale.set(1, clamp(iceU), 1);
+        iceBlockR.position.set(1.45, 0.82, -7.2);  iceBlockR.scale.set(1, clamp(iceU), 1);
+        vfx.emitSparkBurst(rawT, tFrostSlam, [-1.40, 1.4, -7.2], 14, 7.5, '#74ecff', 0.72);
+        vfx.emitSparkBurst(rawT, tFrostSlam, [1.45, 1.4, -7.2], 14, 7.5, '#74ecff', 0.72);
         if (rawT >= tFrostSlam && rawT < tFrostSlam + 0.16) flashAmt = 1 - (rawT - tFrostSlam) / 0.16;
       }
 
       if (p < 0.44) {
-        // Dramatic low-angle showcase of towering Frost_Guardian_Cat slamming its paws!
-        camPos = [1.4, 2.15, 4.8]; camLook = [-1.45, 1.85, -1.2]; camFov = 50;
-        activeSightTarget.set(-1.75, 1.85, -1.2); activeTargetAllowPrefix = 'CAT_FROST';
+        camPos = [1.35, 2.25, 5.4]; camLook = [-1.15, 1.75, -1.2]; camFov = 50;
+        activeSightTarget.set(-1.25, 1.85, -1.2); activeTargetAllowPrefix = 'CAT_FROST';
       } else {
-        // Crystal-clear side-by-side shot of BOTH Stepmother & Briggs frozen solid in crystal ice blocks!
+        // Wider unobstructed framing fitting 100% of BOTH Stepmother & Briggs frozen solid in crystal ice blocks!
         camPos = evalVec3([
-          [T.s07s + (T.s07e - T.s07s) * 0.44, 0.05, 3.15, -0.4],
-          [T.s07e, 0.05, 2.95, -1.2],
+          [T.s07s + (T.s07e - T.s07s) * 0.44, 0.02, 3.05, 1.9],
+          [T.s07e, 0.02, 2.85, 0.9],
         ], t);
-        camLook = [0.05, 2.25, -7.2]; camFov = 48;
-        activeSightTarget.set(0.05, 2.45, -7.2); activeTargetAllowPrefix = 'STEPMOM';
+        camLook = [0.02, 2.15, -7.2]; camFov = 52;
+        activeSightTarget.set(-1.40, 2.45, -7.2); activeTargetAllowPrefix = 'STEPMOM';
       }
 
     // =========================================================================
@@ -914,8 +897,13 @@ async function init() {
     if (!forceClean) draw2DOverlays(rawT, seg, p, dissolveAmt, flashAmt, speedAmt, id === 's00');
   }
 
-  // AUTOMATED RAYCAST CAMERA-OCCLUSION GUARD!
+  // AUTOMATED RAYCAST CAMERA-OCCLUSION GUARD (checks full ancestor visibility & ignores smoke VFX!)
   const raycaster = new THREE.Raycaster();
+  function isWorldVisible(obj) {
+    let cur = obj;
+    while (cur) { if (!cur.visible) return false; cur = cur.parent; }
+    return true;
+  }
   function auditCameraSightline(t, overrideCam = null) {
     updateWorld(clamp(t, 0, DUR - 0.001), overrideCam, true);
     scene.updateMatrixWorld(true);
@@ -927,11 +915,10 @@ async function init() {
     raycaster.far = Math.max(0.1, dist - 0.75);
     const hits = raycaster.intersectObjects(scene.children, true);
     for (const h of hits) {
-      if (!h.object.visible) continue;
-      // Ignore additive transparent VFX & sky dome
+      if (!isWorldVisible(h.object)) continue;
+      if (h.object.name === 'VFX_SMOKE') continue;
       const mat = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material;
-      if (mat && (mat.transparent && mat.opacity < 0.55 || mat.side === THREE.BackSide)) continue;
-      // Walk up to top-level named actor
+      if (mat && ((mat.transparent && mat.opacity < 0.55) || mat.side === THREE.BackSide)) continue;
       let cur = h.object, rootName = h.object.name || 'mesh';
       while (cur.parent && cur.parent !== scene) { cur = cur.parent; if (cur.name) rootName = cur.name; }
       if (rootName.startsWith(activeTargetAllowPrefix)) return { clear: true, hit: null };
