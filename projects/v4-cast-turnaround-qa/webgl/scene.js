@@ -150,30 +150,30 @@ window.renderShotJpg = (charId, shotKind, quality = 0.93) => {
   let caption = '';
 
   if (shotKind === 'front_head') {
-    pos = [0.0, 4.82, 4.15];
-    look = [0.0, 4.65, 0.0];
+    pos = [0.0, 4.95, 4.70];
+    look = [0.0, 4.78, 0.0];
     caption = `${entry.meta.label} — FRONT HEAD`;
   } else if (shotKind === 'hero_34') {
-    pos = [3.65, 3.35, 7.65];
-    look = [0.0, 2.75, 0.0];
+    pos = [4.95, 3.65, 10.65];
+    look = [0.0, 2.95, 0.0];
     caption = `${entry.meta.label} — 3/4 FULL (minY=${entry.minY.toFixed(3)})`;
   } else if (shotKind === 'side_temple') {
-    pos = [4.05, 4.85, 0.95];
-    look = [0.0, 4.68, -0.05];
+    pos = [4.55, 4.95, 1.05];
+    look = [0.0, 4.78, -0.05];
     caption = `${entry.meta.label} — SIDE TEMPLE CHECK`;
   } else if (shotKind === 'back_full') {
-    pos = [1.45, 3.45, -7.85];
-    look = [0.0, 2.85, 0.0];
+    pos = [1.85, 3.75, -10.85];
+    look = [0.0, 2.95, 0.0];
     caption = `${entry.meta.label} — BACK SILHOUETTE`;
   } else if (shotKind === 'pose_head') {
     applyArticulationPose(entry, 1);
-    pos = [2.25, 4.90, 3.95];
-    look = [0.0, 4.68, 0.0];
+    pos = [2.55, 5.05, 4.55];
+    look = [0.0, 4.82, 0.0];
     caption = `${entry.meta.label} — HEAD TURN +28°`;
   } else if (shotKind === 'pose_full') {
     applyArticulationPose(entry, -1);
-    pos = [-3.40, 3.40, 7.70];
-    look = [0.0, 2.80, 0.0];
+    pos = [-4.65, 3.65, 10.75];
+    look = [0.0, 2.95, 0.0];
     caption = `${entry.meta.label} — DYNAMIC POSE`;
   }
 

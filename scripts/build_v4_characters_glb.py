@@ -513,11 +513,11 @@ def make_diamond_hair_lock(pts_xyzr, twist_rad=0.0, segs_per_span=6, width_scale
     return mesh
 
 
-def make_cape_sheet(top_w=1.82, bot_w=2.36, height=3.15, depth_curve=0.38, thickness=0.09, cols=10, rows=12):
+def make_cape_sheet(top_w=1.82, bot_w=2.36, height=3.15, depth_curve=0.38, thickness=0.11, cols=10, rows=12):
     """
-    Smooth billowing royal/mentor cape mesh whose top edge embeds cleanly at (0, 0, 0)
-    (placed at Torso local (0, 1.88, -0.49)) and drapes smoothly backward & downward
-    with gentle vertical folds — 100% solid 2-sided thick geometry (zero floating!).
+    Smooth billowing royal/mentor cape mesh whose top edge wraps cleanly around the back
+    shoulders (placed at Torso local (0, 1.92, -0.535)) so the inner face embeds inside
+    TorsoMesh (z=-0.52) while the outer face stays cleanly outside across 100% of the back!
     """
     positions, uvs, indices = [], [], []
 
@@ -526,11 +526,9 @@ def make_cape_sheet(top_w=1.82, bot_w=2.36, height=3.15, depth_curve=0.38, thick
         w = (top_w * (1.0 - v) + bot_w * v) * 0.5
         x = u * w
         y = -v * height
-        # Gentle billow away from legs + subtle pleated wave along hem
-        pleat = math.sin(u * math.pi * 2.5) * 0.045 * (v ** 1.3)
-        z = -depth_curve * (v ** 1.15) - 0.10 * math.sin(v * math.pi) + pleat
-        # Wrap top corners slightly forward around shoulders (z += 0.08 * u^2 * (1-v))
-        z += 0.09 * (u * u) * (1.0 - v)
+        # Gentle billow away from legs + subtle pleated wave along hem (never dips into torso!)
+        pleat = math.sin(u * math.pi * 2.5) * 0.040 * (v ** 1.3)
+        z = -depth_curve * (v ** 1.12) - 0.08 * math.sin(v * math.pi) + pleat
         z += side_sign * (thickness * 0.5)
         return (x, y, z)
 
@@ -1002,15 +1000,15 @@ def export_stepmom_queen_v4():
     brooch_gem = gb.add_mesh(f"{name}_BroochGem", make_cylinder(0.15, 0.13, 0.11, 18, 0.03), m_ruby)
     gb.add_node(f"{name}_BroochGem", parent=torso, mesh_idx=brooch_gem, translation=(0.0, 1.62, 0.53), rotation_euler=(math.pi * 0.5, 0.0, 0.0))
 
-    # High regal standing collar wrapped tightly around upper torso/neck back
-    collar_geo = gb.add_mesh(f"{name}_CollarGeo", make_torus(0.68, 0.12, 24, 10, squash_y=1.35), m_gold)
-    gb.add_node(f"{name}_NeckCollar", parent=torso, mesh_idx=collar_geo, translation=(0.0, 1.94, -0.04))
-    fan_collar = gb.add_mesh(f"{name}_FanCollar", make_beveled_box(1.58, 0.56, 0.16, 0.05, 2), m_gown_dk)
-    gb.add_node(f"{name}_BackCollar", parent=torso, mesh_idx=fan_collar, translation=(0.0, 2.08, -0.46), rotation_euler=(-0.22, 0.0, 0.0))
+    # High regal standing collar wrapped tightly around upper torso/neck (clear of chin during head nod!)
+    collar_geo = gb.add_mesh(f"{name}_CollarGeo", make_torus(0.66, 0.10, 24, 10, squash_y=1.00), m_gold)
+    gb.add_node(f"{name}_NeckCollar", parent=torso, mesh_idx=collar_geo, translation=(0.0, 1.89, -0.02))
+    fan_collar = gb.add_mesh(f"{name}_FanCollar", make_beveled_box(1.62, 0.52, 0.16, 0.05, 2), m_gown_dk)
+    gb.add_node(f"{name}_BackCollar", parent=torso, mesh_idx=fan_collar, translation=(0.0, 2.04, -0.48), rotation_euler=(-0.22, 0.0, 0.0))
 
-    # Flowing Royal Velvet Cape fused cleanly into back shoulders (z = -0.49)
-    cape_geo = gb.add_mesh(f"{name}_CapeGeo", make_cape_sheet(1.88, 2.48, 3.22, depth_curve=0.36, thickness=0.09), m_cape)
-    gb.add_node(f"{name}_RoyalCape", parent=torso, mesh_idx=cape_geo, translation=(0.0, 1.92, -0.48))
+    # Flowing Royal Velvet Cape fused cleanly into back shoulders (zero torso poke-through!)
+    cape_geo = gb.add_mesh(f"{name}_CapeGeo", make_cape_sheet(1.94, 2.52, 3.22, depth_curve=0.34, thickness=0.11), m_cape)
+    gb.add_node(f"{name}_RoyalCape", parent=torso, mesh_idx=cape_geo, translation=(0.0, 1.94, -0.535))
 
     # Gold wrist cuffs flush around Arm_L & Arm_R
     cuff_geo = gb.add_mesh(f"{name}_CuffGeo", make_beveled_box(0.99, 0.16, 0.99, 0.04, 2), m_gold)
@@ -1021,10 +1019,10 @@ def export_stepmom_queen_v4():
     hair = gb.add_node(f"{name}_Hair", parent=head)
     cap_geo = gb.add_mesh(
         f"{name}_ScalpCapGeo",
-        make_molded_scalp_dome(rx=0.83, ry=0.65, rz=0.80, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.46),
+        make_molded_scalp_dome(rx=0.84, ry=0.67, rz=0.82, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.46),
         m_hair_main,
     )
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.96, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.97, -0.07))
 
     # Elegant asymmetric side-parted royal front bangs (parted on her left X=+0.24, sweeping cleanly!)
     front_locks = [
@@ -1132,9 +1130,11 @@ def export_briggs_prince_v4():
     buckle = gb.add_mesh(f"{name}_Buckle", make_beveled_box(0.36, 0.26, 0.12, 0.03, 2), m_gold)
     gb.add_node(f"{name}_Buckle", parent=torso, mesh_idx=buckle, translation=(0.0, 0.16, 0.55))
 
-    # Burgundy Prince Cape fused into back shoulders
-    cape_geo = gb.add_mesh(f"{name}_CapeGeo", make_cape_sheet(1.92, 2.30, 2.65, depth_curve=0.34, thickness=0.09), m_cape)
-    gb.add_node(f"{name}_PrinceCape", parent=torso, mesh_idx=cape_geo, translation=(0.0, 1.90, -0.48))
+    # Burgundy Prince Cape fused cleanly over full back shoulders (zero upper-back poke-through!)
+    cape_geo = gb.add_mesh(f"{name}_CapeGeo", make_cape_sheet(2.00, 2.36, 2.72, depth_curve=0.32, thickness=0.11), m_cape)
+    gb.add_node(f"{name}_PrinceCape", parent=torso, mesh_idx=cape_geo, translation=(0.0, 1.93, -0.535))
+    cape_yoke = gb.add_mesh(f"{name}_CapeYoke", make_beveled_box(2.06, 0.22, 0.24, 0.06, 2), m_cape)
+    gb.add_node(f"{name}_CapeYoke", parent=torso, mesh_idx=cape_yoke, translation=(0.0, 1.90, -0.49))
 
     # Gold wrist bracers
     bracer = gb.add_mesh(f"{name}_Bracer", make_beveled_box(1.00, 0.22, 1.00, 0.04, 2), m_gold)
@@ -1145,10 +1145,10 @@ def export_briggs_prince_v4():
     hair = gb.add_node(f"{name}_Hair", parent=head)
     cap_geo = gb.add_mesh(
         f"{name}_ScalpCapGeo",
-        make_molded_scalp_dome(rx=0.81, ry=0.63, rz=0.79, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.45),
+        make_molded_scalp_dome(rx=0.83, ry=0.67, rz=0.82, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.46),
         m_hair_main,
     )
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.96, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.97, -0.07))
 
     # 6 Layered Swept Rival-Prince Front Bangs (bold off-center sweep, sharp tips above eyes!)
     front_bangs = [
@@ -1163,26 +1163,26 @@ def export_briggs_prince_v4():
     for lname, pts, mat, tw in front_bangs:
         add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=tw, width_scale=1.12)
 
-    # Swept Spiky Prince Crown Locks (gives crisp anime rival silhouette!)
+    # Swept Spiky Prince Crown Locks (hug scalp dome snugly — zero daylight gaps!)
     crown_locks = [
-        ("Crown_C", [(0.02, 1.42, 0.06, 1.55), (0.04, 1.66, 0.24, 1.32), (0.08, 1.72, -0.06, 0.78), (0.12, 1.64, -0.34, 0.14)], m_hair_hi),
-        ("Crown_L", [(-0.22, 1.40, 0.04, 1.48), (-0.42, 1.58, 0.12, 1.22), (-0.60, 1.54, -0.10, 0.68), (-0.70, 1.40, -0.26, 0.12)], m_hair_main),
-        ("Crown_R", [(0.24, 1.40, 0.04, 1.48), (0.44, 1.58, 0.12, 1.22), (0.62, 1.54, -0.10, 0.68), (0.72, 1.40, -0.26, 0.12)], m_hair_main),
-        ("Crown_BL", [(-0.18, 1.38, -0.22, 1.45), (-0.34, 1.52, -0.46, 1.15), (-0.42, 1.42, -0.72, 0.55), (-0.46, 1.26, -0.84, 0.12)], m_hair_sh),
-        ("Crown_BR", [(0.18, 1.38, -0.22, 1.45), (0.34, 1.52, -0.46, 1.15), (0.42, 1.42, -0.72, 0.55), (0.46, 1.26, -0.84, 0.12)], m_hair_sh),
+        ("Crown_C", [(0.02, 1.44, 0.06, 1.58), (0.04, 1.64, 0.20, 1.34), (0.08, 1.68, -0.10, 0.82), (0.12, 1.56, -0.40, 0.14)], m_hair_hi),
+        ("Crown_L", [(-0.20, 1.42, 0.04, 1.52), (-0.42, 1.54, 0.08, 1.26), (-0.60, 1.46, -0.14, 0.72), (-0.70, 1.30, -0.32, 0.12)], m_hair_main),
+        ("Crown_R", [(0.22, 1.42, 0.04, 1.52), (0.44, 1.54, 0.08, 1.26), (0.62, 1.46, -0.14, 0.72), (0.72, 1.30, -0.32, 0.12)], m_hair_main),
+        ("Crown_BL", [(-0.18, 1.38, -0.22, 1.48), (-0.34, 1.48, -0.46, 1.18), (-0.44, 1.36, -0.72, 0.60), (-0.46, 1.18, -0.82, 0.12)], m_hair_sh),
+        ("Crown_BR", [(0.18, 1.38, -0.22, 1.48), (0.34, 1.48, -0.46, 1.18), (0.44, 1.36, -0.72, 0.60), (0.46, 1.18, -0.82, 0.12)], m_hair_sh),
     ]
     for lname, pts, mat in crown_locks:
-        add_lock(gb, f"{name}_{lname}", pts, mat, hair, width_scale=1.10)
+        add_lock(gb, f"{name}_{lname}", pts, mat, hair, width_scale=1.14)
 
-    # Sharp Sideburns & Swept Side Locks (100% temple seal!)
+    # Sharp Sideburns & Swept Side Locks (hug ScalpCap tightly — ZERO side pinholes!)
     for side, sname in ((-1.0, "L"), (1.0, "R")):
         side_locks = [
-            (f"Sideburn_{sname}", [(side * 0.52, 1.24, 0.16, 1.45), (side * 0.74, 0.92, 0.34, 1.28), (side * 0.76, 0.58, 0.36, 0.85), (side * 0.68, 0.34, 0.32, 0.14)], m_hair_main),
-            (f"SideMid_{sname}", [(side * 0.50, 1.26, -0.08, 1.55), (side * 0.82, 0.96, -0.10, 1.38), (side * 0.90, 0.66, -0.22, 0.85), (side * 0.86, 0.44, -0.30, 0.14)], m_hair_hi),
-            (f"SideLow_{sname}", [(side * 0.46, 1.04, -0.26, 1.45), (side * 0.76, 0.68, -0.36, 1.28), (side * 0.80, 0.36, -0.40, 0.76), (side * 0.74, 0.18, -0.38, 0.14)], m_hair_sh),
+            (f"Sideburn_{sname}", [(side * 0.50, 1.24, 0.16, 1.50), (side * 0.74, 0.92, 0.34, 1.34), (side * 0.76, 0.58, 0.36, 0.90), (side * 0.68, 0.34, 0.32, 0.14)], m_hair_main),
+            (f"SideMid_{sname}", [(side * 0.48, 1.28, -0.06, 1.62), (side * 0.78, 0.98, -0.10, 1.48), (side * 0.82, 0.66, -0.22, 0.96), (side * 0.78, 0.40, -0.28, 0.14)], m_hair_hi),
+            (f"SideLow_{sname}", [(side * 0.46, 1.08, -0.26, 1.56), (side * 0.74, 0.72, -0.36, 1.38), (side * 0.76, 0.36, -0.40, 0.86), (side * 0.70, 0.16, -0.38, 0.14)], m_hair_sh),
         ]
         for lname, pts, mat in side_locks:
-            add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=side * 0.25)
+            add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=side * 0.22, width_scale=1.18)
 
     # Full 9-Lock Back Hair Curtain
     for i in range(9):
@@ -1252,9 +1252,9 @@ def export_valley_tom_v4():
     pouch = gb.add_mesh(f"{name}_Pouch", make_beveled_box(0.36, 0.42, 0.26, 0.07, 2), m_leather)
     gb.add_node(f"{name}_BeltPouch", parent=torso, mesh_idx=pouch, translation=(0.86, 0.12, 0.36))
 
-    # Rugged forest valley cloak fused into back mantle
-    cloak_geo = gb.add_mesh(f"{name}_CloakGeo", make_cape_sheet(1.94, 2.38, 2.75, depth_curve=0.35, thickness=0.10), m_cloak)
-    gb.add_node(f"{name}_ValleyCloak", parent=torso, mesh_idx=cloak_geo, translation=(0.0, 1.88, -0.49))
+    # Rugged forest valley cloak fused seamlessly over full back mantle (zero torso poke-through!)
+    cloak_geo = gb.add_mesh(f"{name}_CloakGeo", make_cape_sheet(1.98, 2.42, 2.76, depth_curve=0.33, thickness=0.11), m_cloak)
+    gb.add_node(f"{name}_ValleyCloak", parent=torso, mesh_idx=cloak_geo, translation=(0.0, 1.90, -0.545))
 
     # Leather wrist wraps
     wrap = gb.add_mesh(f"{name}_WristWrap", make_beveled_box(0.99, 0.26, 0.99, 0.04, 2), m_leather)
@@ -1265,10 +1265,10 @@ def export_valley_tom_v4():
     hair = gb.add_node(f"{name}_Hair", parent=head)
     cap_geo = gb.add_mesh(
         f"{name}_ScalpCapGeo",
-        make_molded_scalp_dome(rx=0.82, ry=0.63, rz=0.80, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.45),
+        make_molded_scalp_dome(rx=0.84, ry=0.67, rz=0.82, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.46),
         m_hair_main,
     )
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.96, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.97, -0.07))
 
     # Tousled salt-and-pepper mentor bangs (with signature silver temple streaks!)
     front_locks = [
@@ -1282,15 +1282,15 @@ def export_valley_tom_v4():
     for lname, pts, mat, tw in front_locks:
         add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=tw, width_scale=1.15)
 
-    # Shaggy side sweeps & silver-flecked temples
+    # Shaggy side sweeps & silver-flecked temples (snug to ScalpCap — zero daylight pinholes!)
     for side, sname in ((-1.0, "L"), (1.0, "R")):
         side_locks = [
-            (f"SideTop_{sname}", [(side * 0.44, 1.36, 0.04, 1.52), (side * 0.78, 1.18, 0.14, 1.38), (side * 0.90, 0.88, 0.18, 0.92), (side * 0.84, 0.56, 0.22, 0.16)], m_hair_silver),
-            (f"SideMid_{sname}", [(side * 0.48, 1.22, -0.16, 1.58), (side * 0.82, 0.90, -0.20, 1.44), (side * 0.88, 0.50, -0.24, 1.02), (side * 0.82, 0.18, -0.24, 0.18)], m_hair_main),
-            (f"SideLow_{sname}", [(side * 0.46, 1.02, -0.30, 1.50), (side * 0.76, 0.62, -0.40, 1.35), (side * 0.80, 0.24, -0.42, 0.88), (side * 0.72, -0.04, -0.38, 0.16)], m_hair_sh),
+            (f"SideTop_{sname}", [(side * 0.44, 1.36, 0.04, 1.56), (side * 0.74, 1.16, 0.14, 1.44), (side * 0.82, 0.86, 0.18, 1.00), (side * 0.78, 0.54, 0.22, 0.16)], m_hair_silver),
+            (f"SideMid_{sname}", [(side * 0.48, 1.26, -0.14, 1.64), (side * 0.78, 0.92, -0.20, 1.52), (side * 0.82, 0.50, -0.24, 1.12), (side * 0.76, 0.16, -0.24, 0.18)], m_hair_main),
+            (f"SideLow_{sname}", [(side * 0.46, 1.08, -0.28, 1.58), (side * 0.74, 0.66, -0.38, 1.42), (side * 0.76, 0.26, -0.40, 0.96), (side * 0.68, -0.02, -0.38, 0.16)], m_hair_sh),
         ]
         for lname, pts, mat in side_locks:
-            add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=side * 0.28, width_scale=1.16)
+            add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=side * 0.24, width_scale=1.20)
 
     # Full 9-Lock Shaggy Back Hair Curtain
     for i in range(9):
@@ -1361,20 +1361,22 @@ def export_king_gary_v4():
     for idx, by in enumerate((1.34, 0.92, 0.50)):
         gb.add_node(f"{name}_Button_{idx}", parent=torso, mesh_idx=btn_geo, translation=(0.0, by, 0.53), rotation_euler=(math.pi * 0.5, 0.0, 0.0))
 
-    # Signature Crimson Scarf wrapped snugly around Gary's Left Wrist (ZERO floating!)
-    scarf_wrap = gb.add_mesh(f"{name}_WristScarf", make_torus(0.49, 0.10, 22, 10, squash_y=1.3), m_scarf)
-    gb.add_node(f"{name}_WristScarf", parent=arm_l, mesh_idx=scarf_wrap, translation=(0.0, -1.16, 0.0))
-    scarf_tail = gb.add_mesh(f"{name}_ScarfTail", make_beveled_box(0.18, 0.44, 0.08, 0.025, 2), m_scarf)
-    gb.add_node(f"{name}_ScarfTail", parent=arm_l, mesh_idx=scarf_tail, translation=(-0.48, -1.36, -0.06), rotation_euler=(0.12, 0.0, -0.22))
+    # Signature Crimson Scarf wrapped 100% FLUSH around Gary's Left Wrist (ZERO loop gap when arm raises!)
+    scarf_wrap = gb.add_mesh(f"{name}_WristScarf", make_beveled_box(1.01, 0.24, 1.01, 0.07, 3), m_scarf)
+    gb.add_node(f"{name}_WristScarf", parent=arm_l, mesh_idx=scarf_wrap, translation=(0.0, -1.14, 0.0))
+    scarf_knot = gb.add_mesh(f"{name}_ScarfKnot", make_beveled_box(0.24, 0.24, 0.22, 0.07, 2), m_scarf)
+    gb.add_node(f"{name}_ScarfKnot", parent=arm_l, mesh_idx=scarf_knot, translation=(-0.48, -1.14, -0.06))
+    scarf_tail = gb.add_mesh(f"{name}_ScarfTail", make_beveled_box(0.16, 0.40, 0.09, 0.03, 2), m_scarf)
+    gb.add_node(f"{name}_ScarfTail", parent=arm_l, mesh_idx=scarf_tail, translation=(-0.50, -1.34, -0.08), rotation_euler=(0.08, 0.0, -0.14))
 
     # --- SEAMLESSLY ATTACHED SCULPTED SANDY-BLONDE ANIME HAIR (GARY V3 COORDINATES IN Y-UP!) ---
     hair = gb.add_node(f"{name}_Hair", parent=head)
     cap_geo = gb.add_mesh(
         f"{name}_ScalpCapGeo",
-        make_molded_scalp_dome(rx=0.81, ry=0.63, rz=0.79, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.45),
+        make_molded_scalp_dome(rx=0.83, ry=0.67, rz=0.82, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.46),
         m_hair_warm,
     )
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.96, -0.08))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.97, -0.08))
 
     # Exact 7 Layered Tapered Front Anime Bangs (converted cleanly from build_gary_v3_blender.py: y_3=z_bl, z_3=-y_bl!)
     front_bangs = [
@@ -1389,16 +1391,16 @@ def export_king_gary_v4():
     for lname, pts, mat, tw in front_bangs:
         add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=tw)
 
-    # Fluffy Side Swept Tufts (sealing left & right temples!)
+    # Fluffy Side Swept Tufts (hug ScalpCap cleanly — ZERO daylight pinholes!)
     for side, sname in ((-1.0, "L"), (1.0, "R")):
         side_locks = [
-            (f"SideTop_{sname}", [(side * 0.42, 1.38, -0.05, 1.52), (side * 0.78, 1.24, 0.02, 1.34), (side * 0.96, 1.06, -0.06, 0.78), (side * 1.04, 0.94, -0.12, 0.12)], m_hair_hi),
-            (f"SideMid_{sname}", [(side * 0.48, 1.22, -0.18, 1.52), (side * 0.82, 0.96, -0.24, 1.32), (side * 0.94, 0.68, -0.30, 0.78), (side * 0.96, 0.48, -0.34, 0.12)], m_hair_main),
-            (f"SideLow_{sname}", [(side * 0.46, 1.00, -0.30, 1.45), (side * 0.74, 0.68, -0.38, 1.24), (side * 0.80, 0.38, -0.40, 0.72), (side * 0.76, 0.20, -0.38, 0.12)], m_hair_warm),
-            (f"Sideburn_{sname}", [(side * 0.50, 1.24, 0.16, 1.38), (side * 0.72, 0.92, 0.34, 1.22), (side * 0.74, 0.58, 0.36, 0.76), (side * 0.68, 0.36, 0.34, 0.12)], m_hair_warm),
+            (f"SideTop_{sname}", [(side * 0.42, 1.38, -0.05, 1.56), (side * 0.74, 1.22, 0.02, 1.38), (side * 0.86, 1.02, -0.06, 0.82), (side * 0.92, 0.88, -0.12, 0.12)], m_hair_hi),
+            (f"SideMid_{sname}", [(side * 0.48, 1.26, -0.16, 1.58), (side * 0.78, 0.98, -0.22, 1.42), (side * 0.84, 0.68, -0.28, 0.88), (side * 0.84, 0.46, -0.32, 0.12)], m_hair_main),
+            (f"SideLow_{sname}", [(side * 0.46, 1.06, -0.28, 1.52), (side * 0.74, 0.70, -0.38, 1.32), (side * 0.78, 0.38, -0.40, 0.80), (side * 0.72, 0.20, -0.38, 0.12)], m_hair_warm),
+            (f"Sideburn_{sname}", [(side * 0.50, 1.24, 0.16, 1.44), (side * 0.72, 0.92, 0.34, 1.28), (side * 0.74, 0.58, 0.36, 0.82), (side * 0.68, 0.36, 0.34, 0.12)], m_hair_warm),
         ]
         for lname, pts, mat in side_locks:
-            add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=side * 0.30)
+            add_lock(gb, f"{name}_{lname}", pts, mat, hair, twist_rad=side * 0.24, width_scale=1.12)
 
     # Full 9-Lock Back Hair Curtain
     for i in range(9):
