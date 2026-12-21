@@ -1,5 +1,6 @@
-// Parallel 10-VM Shard & Triple 27-Panel Gate 2 Renderer for 'Carry My Bags (Part 1)'
-// Includes automated Raycaster sightline audit AND per-frame SwiftShader ms/frame benchmark!
+// Parallel 20-VM Shard & Quad 36-Panel Gate 2 Renderer for 'Carry My Bags (Part 1)'
+// Includes Raycaster sightline audit, anti-ghost check, Box3 geometry verification,
+// boundary determinism check, and SwiftShader ms/frame benchmark.
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -72,7 +73,7 @@ async function renderGrid3x3(page, picks, outSheet) {
     const [lbl, ts] = picks[i];
     const t0 = Date.now();
     const sight = await page.evaluate((t) => window.auditCameraSightline(t), ts);
-    const b64 = await page.evaluate((t) => window.renderFrameJpg(t, 0.92), ts);
+    const b64 = await page.evaluate((t) => window.renderFrameJpg(t, 0.94), ts);
     const dt = Date.now() - t0;
     totalMs += dt;
     const f = path.join(QC_DIR, `_g2_${path.basename(outSheet)}_${i}.jpg`);
@@ -80,7 +81,7 @@ async function renderGrid3x3(page, picks, outSheet) {
     tmpFiles.push(f);
     if (sight.clear) clearCount++;
     const tag = sight.clear ? '[CLEAR]' : `[OCCLUDED by ${sight.hit} @ ${sight.dist}/${sight.targetDist}]`;
-    console.log(`  [QA] ${i + 1}/9 @ ${ts.toFixed(2)}s (${dt}ms) ${tag} (${lbl})`);
+    console.log(`  [QA] ${i + 1}/9 @ ${ts.toFixed(3)}s (${dt}ms) ${tag} (${lbl})`);
   }
   const ffArgs = ['-y', '-loglevel', 'error'];
   for (const f of tmpFiles) ffArgs.push('-i', f);
@@ -113,7 +114,7 @@ async function renderShard(puppeteer, chromePath, port, fps, f0, f1, outPath, qu
     '-y', '-loglevel', 'error',
     '-f', 'image2pipe', '-vcodec', 'mjpeg', '-r', String(fps), '-i', '-',
     '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+    '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
     outPath,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });
 
@@ -121,11 +122,11 @@ async function renderShard(puppeteer, chromePath, port, fps, f0, f1, outPath, qu
   try {
     const page = await openScenePage(browser, port, query);
     for (let f = f0; f < f1; f++) {
-      const b64 = await page.evaluate((ts) => window.renderFrameJpg(ts, 0.89), f / fps);
+      const b64 = await page.evaluate((ts) => window.renderFrameJpg(ts, 0.93), f / fps);
       const jpg = Buffer.from(b64, 'base64');
       if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
       const done = f - f0 + 1;
-      if (done % 45 === 0 || done === count) {
+      if (done % 30 === 0 || done === count) {
         const elapsed = (Date.now() - t0) / 1000;
         const rate = done / Math.max(0.01, elapsed);
         const eta = Math.round((count - done) / Math.max(0.01, rate));
@@ -145,7 +146,7 @@ async function main() {
   const fpsArg = args.find((a) => a.startsWith('--fps='));
   const fps = fpsArg ? Number(fpsArg.split('=')[1]) : 30;
   const glArg = args.find((a) => a.startsWith('--glscale='));
-  const glscale = glArg ? Number(glArg.split('=')[1]) : 0.67;
+  const glscale = glArg ? Number(glArg.split('=')[1]) : 1.0;
   const shardArg = args.find((a) => a.startsWith('--shard='));
   const outArg = args.find((a) => a.startsWith('--out='));
   const query = `?glscale=${glscale}`;
@@ -163,14 +164,35 @@ async function main() {
       });
       try {
         const page = await openScenePage(browser, port, query);
+        // Box3 geometry audit (capsule sleeper fit + full-scale monster standing & fallen!)
+        const geoAudit = await page.evaluate(() => window.auditGeometryChecks());
+        console.log('=== BOX3 GEOMETRY AUDIT ===\n' + JSON.stringify(geoAudit, null, 2));
+
+        // Render all 4x 9-panel = 36-frame Gate 2 contact sheets!
         const picks = await page.evaluate(() => window.getGate2Picks());
-        const r1 = await renderGrid3x3(page, picks.sheet1, path.join(QC_DIR, 'gate2-carry-my-bags-1.png'));
-        const r2 = await renderGrid3x3(page, picks.sheet2, path.join(QC_DIR, 'gate2-carry-my-bags-2.png'));
-        const r3 = await renderGrid3x3(page, picks.sheet3, path.join(QC_DIR, 'gate2-carry-my-bags-3.png'));
-        const totalClear = r1.clearCount + r2.clearCount + r3.clearCount;
-        const avgMs = Math.round((r1.avgMs + r2.avgMs + r3.avgMs) / 3);
-        const estShardMin = ((avgMs * 535) / 60000).toFixed(1);
-        console.log(`\n=== GATE 2 SUMMARY: ${totalClear}/27 CLEAR | avg ${avgMs}ms/frame | est 10-VM shard ~${estShardMin} min ===`);
+        const sheets = [
+          ['sheet1', 'gate2-carry-my-bags-1.png'],
+          ['sheet2', 'gate2-carry-my-bags-2.png'],
+          ['sheet3', 'gate2-carry-my-bags-3.png'],
+          ['sheet4', 'gate2-carry-my-bags-4.png'],
+        ];
+        let totalClear = 0, totalPanels = 0, avgSum = 0;
+        for (const [key, fname] of sheets) {
+          if (!picks[key]) continue;
+          const r = await renderGrid3x3(page, picks[key], path.join(QC_DIR, fname));
+          totalClear += r.clearCount;
+          totalPanels += picks[key].length;
+          avgSum += r.avgMs;
+        }
+        // Determinism spot-check on boundary frame f3490 (independent vs post-sequence)
+        const dA = await page.evaluate(() => window.renderFrameJpg(3490 / 30, 0.90));
+        await page.evaluate(() => window.renderFrameJpg(0.0, 0.90));
+        const dB = await page.evaluate(() => window.renderFrameJpg(3490 / 30, 0.90));
+        console.log(`  [DETERMINISM f3490] ${dA === dB ? 'EXACT BIT-IDENTICAL PASS' : 'MISMATCH'}`);
+
+        const avgMs = Math.round(avgSum / sheets.length);
+        const estShard20 = ((avgMs * 208) / 60000).toFixed(1);
+        console.log(`\n=== GATE 2 SUMMARY (glscale=${glscale}): ${totalClear}/${totalPanels} CLEAR | avg ${avgMs}ms/frame | est 20-VM shard ~${estShard20} min ===`);
       } finally {
         await browser.close();
       }
@@ -184,7 +206,7 @@ async function main() {
       const f1 = Math.min(totalFrames, f0 + perShard);
       const outPath = path.resolve(PROJ_DIR, outArg ? outArg.split('=')[1] : `qc/shard-${sIdx}.mp4`);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
-      console.log(`[Shard ${sIdx}/${sTot}] Rendering frames ${f0}..${f1 - 1} (${f1 - f0} frames @ ${fps}fps, total ${totalFrames}) -> ${outPath}`);
+      console.log(`[Shard ${sIdx}/${sTot}] Rendering frames ${f0}..${f1 - 1} (${f1 - f0} frames @ ${fps}fps, glscale=${glscale}, total ${totalFrames}) -> ${outPath}`);
       await renderShard(puppeteer, chromePath, port, fps, f0, f1, outPath, query);
     }
   } finally {

@@ -1,11 +1,12 @@
 // ============================================================================
 // Three.js 4-Pillar GLSL Shader Library for 'Carry My Bags (Part 1)'
-//   - Pillar 2: Filmic Color Grade + Vignette + Restrained Post Bloom Companion
-//   - Pillar 3: True Dual-Phase Flow Maps & Vertex/UV Displacement Shaders
-//               (DungeonGateFlow, WaterPondFlow, InkMountainPortal,
-//                GlitchSystemWindow, FlameAuraFlow, ClothWindDisplacement)
-//   - Pillar 4: Dual-Layer Screen-Space Crevice AO, Volumetric God Rays,
-//               and Elseworld-Style 2-Frame High-Contrast B&W Impact Flash
+// High-Quality 56-Shot Expanded Cut (direction.md compliant):
+//   - Pillar 2: Filmic Grade + Cavity Micro-AO + Exact 2-Frame B&W Manga Impact
+//               (contour-preserving Sobel ink + crisp high-contrast silhouettes)
+//   - Pillar 3: Dual-Phase Flow Maps (Restrained DungeonGate, Splash-Reactive
+//               Water/Puddle, Center-Locked InkMountain Tunnel, Panel-Cropped
+//               GlitchSystemWindow, Multi-Tongue FlameAura, ClothWind)
+//   - Pillar 4: Fresnel-Softened Volumetric God Rays
 // ============================================================================
 import * as THREE from 'three';
 
@@ -38,20 +39,20 @@ float fbm(vec2 p) {
 `;
 
 // ----------------------------------------------------------------------------
-// 1. POST-PROCESS SHADER: Crevice Micro-AO + Cinematic Grade + Impact Flash
+// 1. POST-PROCESS SHADER: Crevice Micro-AO + Cinematic Grade + 2-Frame Impact
 // ----------------------------------------------------------------------------
 export const CinematicGradeAOShader = {
   uniforms: {
-    tDiffuse:     { value: null },
-    uResolution:  { value: new THREE.Vector2(720, 1280) },
-    uAOStrength:  { value: 0.34 },
-    uVignette:    { value: 0.32 },
-    uWarmth:      { value: 0.0 },     // -1 cold blue, +1 golden warm
-    uBlurAmount:  { value: 0.0 },     // Scene 6 waking blur-to-sharp rack!
-    uImpactFlash: { value: 0.0 },     // 1.0 -> Elseworld 2-frame B&W manga flash!
-    uWhiteFade:   { value: 0.0 },     // Scene 5 light swallow
-    uBlackFade:   { value: 0.0 },     // Hard blackout
-    uTime:        { value: 0.0 },
+    tDiffuse:      { value: null },
+    uResolution:   { value: new THREE.Vector2(1080, 1920) },
+    uAOStrength:   { value: 0.30 },
+    uVignette:     { value: 0.28 },
+    uWarmth:       { value: 0.0 },
+    uBlurAmount:   { value: 0.0 },
+    uImpactFlash:  { value: 0.0 },   // 1.0 on frame 1 (white-ink), 2.0 on frame 2 (inverted black-ink)!
+    uWhiteFade:    { value: 0.0 },
+    uBlackFade:    { value: 0.0 },
+    uTime:         { value: 0.0 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -80,9 +81,9 @@ export const CinematicGradeAOShader = {
       vec4 base = texture2D(tDiffuse, vUv);
       vec3 col = base.rgb;
 
-      // Optional waking-up focus blur (Scene 6)
-      if (uBlurAmount > 0.005) {
-        float r = uBlurAmount * 6.5;
+      // Smooth focus rack blur (Scene 06A wake-up)
+      if (uBlurAmount > 0.004) {
+        float r = uBlurAmount * 7.5;
         vec3 acc = col * 0.24;
         acc += texture2D(tDiffuse, vUv + vec2( r,  0.0) * px).rgb * 0.14;
         acc += texture2D(tDiffuse, vUv + vec2(-r,  0.0) * px).rgb * 0.14;
@@ -95,43 +96,46 @@ export const CinematicGradeAOShader = {
         col = acc;
       }
 
-      // Fast 4-tap Screen-Space Crevice AO & Local Contrast Sharpening
+      // 4-tap Screen-Space Crevice AO
       float lC = luma(col);
-      float lN = luma(texture2D(tDiffuse, vUv + vec2(0.0,  2.2) * px).rgb);
-      float lS = luma(texture2D(tDiffuse, vUv + vec2(0.0, -2.2) * px).rgb);
-      float lE = luma(texture2D(tDiffuse, vUv + vec2( 2.2, 0.0) * px).rgb);
-      float lW = luma(texture2D(tDiffuse, vUv + vec2(-2.2, 0.0) * px).rgb);
+      float lN = luma(texture2D(tDiffuse, vUv + vec2(0.0,  2.0) * px).rgb);
+      float lS = luma(texture2D(tDiffuse, vUv + vec2(0.0, -2.0) * px).rgb);
+      float lE = luma(texture2D(tDiffuse, vUv + vec2( 2.0, 0.0) * px).rgb);
+      float lW = luma(texture2D(tDiffuse, vUv + vec2(-2.0, 0.0) * px).rgb);
       float avgN = 0.25 * (lN + lS + lE + lW);
-      // Dark concave corners & silhouette edges receive subtle grounding AO
-      float cavity = clamp((avgN - lC) * 2.4, 0.0, 1.0);
+      float cavity = clamp((avgN - lC) * 2.2, 0.0, 1.0);
       col *= (1.0 - cavity * uAOStrength);
 
-      // Cinematic Split-Tone Temperature Grade (cold blue shadows / warm key highlights)
-      vec3 coldTint = vec3(0.88, 0.94, 1.08);
-      vec3 warmTint = vec3(1.08, 0.97, 0.86);
-      vec3 grade = mix(vec3(1.0), uWarmth >= 0.0 ? warmTint : coldTint, abs(uWarmth) * 0.65);
+      // Subtle split-tone grade
+      vec3 coldTint = vec3(0.89, 0.94, 1.07);
+      vec3 warmTint = vec3(1.07, 0.97, 0.87);
+      vec3 grade = mix(vec3(1.0), uWarmth >= 0.0 ? warmTint : coldTint, abs(uWarmth) * 0.60);
       col *= grade;
 
-      // Subtle cinema vignette focusing the viewer on the single main focal subject
+      // Soft cinema vignette
       vec2 d = (vUv - 0.5) * vec2(1.0, 1.12);
-      float vig = 1.0 - smoothstep(0.32, 0.86, length(d)) * uVignette;
+      float vig = 1.0 - smoothstep(0.35, 0.88, length(d)) * uVignette;
       col *= vig;
 
-      // Elseworld-style 2-frame high-contrast B&W manga impact frame!
-      if (uImpactFlash > 0.01) {
+      // EXACT 2-FRAME B&W MANGA IMPACT ART (direction.md: reserved strictly for 11C & 13D!)
+      // Preserves clean opposite-value contours on BOTH frames (frame 1 normal B&W, frame 2 inverted B&W)!
+      if (uImpactFlash > 0.5) {
         float lum = luma(col);
-        float bw = smoothstep(0.24, 0.34, lum);
-        // Radial speed-line ink streaks from screen center
+        float edge = clamp((abs(lN - lS) + abs(lE - lW)) * 5.2, 0.0, 1.0);
+        float bw = smoothstep(0.19, 0.34, lum);
+        // Keep sharp contours visible on both graphic frames
+        bw = mix(bw, 1.0 - bw, smoothstep(0.32, 0.68, edge));
         vec2 p = vUv - 0.5;
         float ang = atan(p.y, p.x);
-        float rays = step(0.76, fract(sin(floor(ang * 42.0) * 91.7) * 43758.5));
-        float radialMask = smoothstep(0.14, 0.50, length(p));
-        vec3 manga = vec3(mix(bw, 1.0 - bw, rays * radialMask * 0.55));
-        col = mix(col, manga, uImpactFlash);
+        float rays = step(0.80, fract(sin(floor(ang * 48.0) * 91.7) * 43758.5));
+        float radialMask = smoothstep(0.20, 0.52, length(p));
+        float manga = mix(bw, 1.0 - bw, rays * radialMask * 0.45);
+        // Frame 2 (uImpactFlash > 1.5) flips value polarity for razor-sharp 2-frame impact pop!
+        if (uImpactFlash > 1.5) manga = 1.0 - manga;
+        col = vec3(manga);
       }
 
-      // Light swallow & hard blackout cuts
-      col = mix(col, vec3(0.96, 0.98, 1.0), clamp(uWhiteFade, 0.0, 1.0));
+      col = mix(col, vec3(0.95, 0.97, 1.0), clamp(uWhiteFade, 0.0, 1.0));
       col = mix(col, vec3(0.0), clamp(uBlackFade, 0.0, 1.0));
 
       gl_FragColor = vec4(col, 1.0);
@@ -140,9 +144,9 @@ export const CinematicGradeAOShader = {
 };
 
 // ----------------------------------------------------------------------------
-// 2. PILLAR 3: DUNGEON GATE FLOW-MAP + DISPLACEMENT SHADER (Scene 1 & 13)
+// 2. PILLAR 3: RESTRAINED DUNGEON GATE FLOW-MAP SHADER (Rich Vortex, ZERO Whiteout!)
 // ----------------------------------------------------------------------------
-export function createDungeonGateMaterial(coreColor = 0x38c8ff, rimColor = 0x1048b8) {
+export function createDungeonGateMaterial(coreColor = 0x36a8e8, rimColor = 0x0b2c7a) {
   return new THREE.ShaderMaterial({
     transparent: true,
     side: THREE.DoubleSide,
@@ -151,7 +155,7 @@ export function createDungeonGateMaterial(coreColor = 0x38c8ff, rimColor = 0x104
       uTime: { value: 0 },
       uCoreColor: { value: new THREE.Color(coreColor) },
       uRimColor:  { value: new THREE.Color(rimColor) },
-      uIntensity: { value: 0.88 },
+      uIntensity: { value: 0.60 }, // restrained so hair & eye detail stay crisp in front of gate!
     },
     vertexShader: /* glsl */ `
       uniform float uTime;
@@ -161,8 +165,7 @@ export function createDungeonGateMaterial(coreColor = 0x38c8ff, rimColor = 0x104
         vUv = uv;
         vec2 c = uv - 0.5;
         float r = length(c);
-        // Radial displacement ripples pulsing across the dungeon gate membrane
-        float wave = sin(r * 24.0 - uTime * 4.2) * 0.14 * (1.0 - smoothstep(0.32, 0.50, r));
+        float wave = sin(r * 22.0 - uTime * 3.8) * 0.12 * (1.0 - smoothstep(0.32, 0.50, r));
         vRipple = wave;
         vec3 pos = position + normal * wave;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
@@ -179,56 +182,55 @@ export function createDungeonGateMaterial(coreColor = 0x38c8ff, rimColor = 0x104
       void main() {
         vec2 c = vUv - 0.5;
         float r = length(c);
-        float mask = 1.0 - smoothstep(0.38, 0.50, r);
+        float mask = 1.0 - smoothstep(0.36, 0.50, r);
         if (mask <= 0.002) discard;
 
-        // Dual-phase rotational + inward flow-map advection (seamless infinite swirl!)
         vec2 tang = vec2(-c.y, c.x) / max(r, 0.04);
-        vec2 flow = tang * 0.55 - normalize(c + 1e-4) * 0.35;
-        float ph0 = fract(uTime * 0.32);
-        float ph1 = fract(uTime * 0.32 + 0.5);
+        vec2 flow = tang * 0.58 - normalize(c + 1e-4) * 0.34;
+        float ph0 = fract(uTime * 0.30);
+        float ph1 = fract(uTime * 0.30 + 0.5);
         float blend = abs(2.0 * ph0 - 1.0);
 
-        float n0 = fbm(vUv * 5.2 - flow * ph0 * 2.2);
-        float n1 = fbm(vUv * 5.2 - flow * ph1 * 2.2);
+        float n0 = fbm(vUv * 5.6 - flow * ph0 * 2.2);
+        float n1 = fbm(vUv * 5.6 - flow * ph1 * 2.2);
         float swirl = mix(n0, n1, blend);
 
-        float ring = smoothstep(0.24, 0.45, r) * (1.0 - smoothstep(0.44, 0.50, r));
-        float core = exp(-r * 5.2);
-        vec3 col = mix(uRimColor, uCoreColor, clamp(swirl * 1.25 + core * 0.75 + vRipple * 1.2, 0.0, 1.0));
-        col += vec3(0.75, 0.94, 1.0) * (ring * 1.4 + core * 0.9);
-        gl_FragColor = vec4(col * uIntensity, mask * (0.78 + swirl * 0.22));
+        float ring = smoothstep(0.28, 0.45, r) * (1.0 - smoothstep(0.45, 0.50, r));
+        float darkCenter = smoothstep(0.0, 0.30, r);
+        vec3 col = mix(uRimColor * 0.45, uCoreColor, clamp(swirl * 1.15 * darkCenter + vRipple, 0.0, 1.0));
+        col += uCoreColor * ring * 0.95;
+        gl_FragColor = vec4(col * uIntensity, mask * (0.76 + swirl * 0.22));
       }
     `,
   });
 }
 
 // ----------------------------------------------------------------------------
-// 3. PILLAR 3: WATER / PUDDLE / MOONLIT POND FLOW-MAP & RIPPLE SHADER
+// 3. PILLAR 3: WATER / PUDDLE / MOONLIT POND FLOW-MAP & SPLASH RIPPLE SHADER
 // ----------------------------------------------------------------------------
-export function createWaterFlowMaterial(baseColor = 0x0b1a2a, specColor = 0x6ac8ff) {
+export function createWaterFlowMaterial(baseColor = 0x0a1826, specColor = 0x5ab8f0) {
   return new THREE.ShaderMaterial({
     transparent: true,
+    depthWrite: false,
     uniforms: {
-      uTime: { value: 0 },
-      uBaseColor: { value: new THREE.Color(baseColor) },
-      uSpecColor: { value: new THREE.Color(specColor) },
-      uRedGlow:   { value: 0.0 },
-      uRippleAmp: { value: 1.0 },
+      uTime:       { value: 0 },
+      uBaseColor:  { value: new THREE.Color(baseColor) },
+      uSpecColor:  { value: new THREE.Color(specColor) },
+      uRedGlow:    { value: 0.0 },
+      uRippleAmp:  { value: 1.0 },
+      uSplashAge:  { value: -1.0 }, // >= 0 triggers expanding impact ring from boot stomp at 0.300s!
+      uAlpha:      { value: 0.72 },
     },
     vertexShader: /* glsl */ `
       uniform float uTime;
       uniform float uRippleAmp;
       varying vec2 vUv;
-      varying vec3 vWorldPos;
       void main() {
         vUv = uv;
         vec3 pos = position;
         float d = length(uv - 0.5);
-        pos.z += sin(d * 30.0 - uTime * 3.6) * 0.03 * uRippleAmp * (1.0 - d);
-        vec4 wp = modelMatrix * vec4(pos, 1.0);
-        vWorldPos = wp.xyz;
-        gl_Position = projectionMatrix * viewMatrix * wp;
+        pos.z += sin(d * 28.0 - uTime * 3.4) * 0.02 * uRippleAmp * (1.0 - d);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
     `,
     fragmentShader: /* glsl */ `
@@ -237,44 +239,50 @@ export function createWaterFlowMaterial(baseColor = 0x0b1a2a, specColor = 0x6ac8
       uniform vec3 uSpecColor;
       uniform float uRedGlow;
       uniform float uRippleAmp;
+      uniform float uSplashAge;
+      uniform float uAlpha;
       varying vec2 vUv;
-      varying vec3 vWorldPos;
       ${NOISE_GLSL}
       void main() {
-        vec2 flow = vec2(0.18, 0.12);
-        float p0 = fract(uTime * 0.25);
-        float p1 = fract(uTime * 0.25 + 0.5);
+        vec2 flow = vec2(0.14, 0.10);
+        float p0 = fract(uTime * 0.22);
+        float p1 = fract(uTime * 0.22 + 0.5);
         float b = abs(2.0 * p0 - 1.0);
         float n0 = fbm(vUv * 8.0 - flow * p0 * 2.0);
         float n1 = fbm(vUv * 8.0 - flow * p1 * 2.0);
         float surf = mix(n0, n1, b);
 
-        // Expanding concentric ripples from puddle splash / pond center
         float r1 = length(vUv - vec2(0.5, 0.5));
-        float ring1 = pow(max(0.0, sin(r1 * 38.0 - uTime * 5.2)), 6.0) * exp(-r1 * 4.5) * uRippleAmp;
-        float r2 = length(vUv - vec2(0.32, 0.62));
-        float ring2 = pow(max(0.0, sin(r2 * 44.0 - uTime * 4.4 + 1.7)), 6.0) * exp(-r2 * 5.5) * uRippleAmp;
+        float ring1 = pow(max(0.0, sin(r1 * 34.0 - uTime * 4.4)), 6.0) * exp(-r1 * 5.0) * uRippleAmp;
+        // Expanding boot splash ring in Shot 01A (0.300s+)
+        float splashRing = 0.0;
+        if (uSplashAge >= 0.0 && uSplashAge < 1.6) {
+          float rad = 0.04 + uSplashAge * 0.36;
+          float dR = abs(r1 - rad);
+          splashRing = exp(-dR * 38.0) * (1.0 - uSplashAge / 1.6) * 1.4;
+          float rad2 = max(0.0, rad - 0.08);
+          splashRing += exp(-abs(r1 - rad2) * 44.0) * (1.0 - uSplashAge / 1.6) * 0.7;
+        }
 
-        vec3 col = mix(uBaseColor * 0.7, uSpecColor * 0.72, smoothstep(0.38, 0.78, surf));
-        col += uSpecColor * (ring1 * 0.65 + ring2 * 0.45);
-        // Reflected red system warning glow in Scene 8!
-        col += vec3(0.95, 0.14, 0.18) * uRedGlow * (0.28 + 0.55 * smoothstep(0.3, 0.7, surf) + ring1 * 0.7);
+        vec3 col = mix(uBaseColor * 0.72, uSpecColor * 0.65, smoothstep(0.40, 0.80, surf));
+        col += uSpecColor * (ring1 * 0.55 + splashRing * 0.90);
+        col += vec3(0.95, 0.14, 0.18) * uRedGlow * (0.24 + 0.52 * smoothstep(0.3, 0.7, surf) + ring1 * 0.65);
         float edgeFade = 1.0 - smoothstep(0.36, 0.50, r1);
-        gl_FragColor = vec4(col, 0.88 * edgeFade);
+        gl_FragColor = vec4(col, uAlpha * edgeFade);
       }
     `,
   });
 }
 
 // ----------------------------------------------------------------------------
-// 4. PILLAR 3: INK-SWIRL LIGHT TUNNEL FORMING MOUNTAINS (Scene 5 — The Pull)
+// 4. PILLAR 3: OVERHEAD INK-SWIRL TUNNEL (Shot 05B — Fixed Center, Clean Blackout!)
 // ----------------------------------------------------------------------------
 export function createInkMountainPortalMaterial() {
   return new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
     uniforms: {
       uTime: { value: 0 },
-      uProgress: { value: 0 }, // 0 -> digital blue light tunnel, 1 -> black ink mountain transition
+      uProgress: { value: 0 }, // 0 -> narrowing cyan seam ring, 0.5 -> ink ridges swallowing shell, 1 -> black
     },
     vertexShader: /* glsl */ `
       varying vec2 vUv;
@@ -293,23 +301,21 @@ export function createInkMountainPortalMaterial() {
         float r = length(c);
         float ang = atan(c.y, c.x);
 
-        // Radial spinning speed tunnel
-        float tun = fbm(vec2(ang * 3.5 + uTime * 1.4, 1.4 / max(r, 0.08) - uTime * 3.2));
-        vec3 blueTun = mix(vec3(0.03, 0.09, 0.24), vec3(0.35, 0.82, 1.0), smoothstep(0.28, 0.78, tun));
-        blueTun += vec3(0.85, 0.96, 1.0) * exp(-r * 4.5) * 1.6;
+        // Fixed-center spiraling cyan seam that narrows smoothly until it vanishes at uProgress=1!
+        float swirlA = ang + uProgress * 4.5 + 0.35 / max(r, 0.08);
+        float tun = fbm(vec2(swirlA * 3.0, 1.2 / max(r, 0.09) - uTime * 2.8));
+        float seamR = mix(0.42, 0.015, smoothstep(0.0, 0.92, uProgress));
+        float cyanRing = exp(-abs(r - seamR) * 28.0) * (1.0 - smoothstep(0.88, 1.0, uProgress));
 
-        // Domain-warped Chinese/Korean wash-ink swirls forming distant mountain silhouettes!
-        vec2 q = vec2(fbm(vUv * 4.0 + vec2(uTime * 0.25, 0.0)), fbm(vUv * 4.0 + vec2(3.1, -uTime * 0.2)));
-        float ink = fbm(vUv * 5.0 + q * 2.2);
-        float ridge1 = 0.34 + 0.14 * sin(vUv.x * 7.2 + 0.4) + 0.08 * fbm(vec2(vUv.x * 9.0, 1.2));
-        float ridge2 = 0.24 + 0.10 * sin(vUv.x * 11.5 + 2.3) + 0.06 * fbm(vec2(vUv.x * 14.0, 4.7));
-        float mtn1 = smoothstep(ridge1 + 0.02, ridge1 - 0.02, vUv.y);
-        float mtn2 = smoothstep(ridge2 + 0.02, ridge2 - 0.02, vUv.y);
-        vec3 paper = mix(vec3(0.88, 0.92, 0.96), vec3(0.18, 0.24, 0.34), smoothstep(0.35, 0.80, ink));
-        vec3 inkWorld = mix(paper, vec3(0.08, 0.11, 0.18), mtn1 * 0.72);
-        inkWorld = mix(inkWorld, vec3(0.02, 0.03, 0.06), mtn2 * 0.92);
+        vec3 tunnelCol = mix(vec3(0.02, 0.05, 0.12), vec3(0.18, 0.62, 0.88), smoothstep(0.35, 0.82, tun) * (1.0 - uProgress * 0.7));
+        tunnelCol += vec3(0.32, 0.86, 1.0) * cyanRing * 1.15;
 
-        vec3 col = mix(blueTun, inkWorld, smoothstep(0.35, 0.85, uProgress));
+        // Rising ink-wash ridges closing inward from edges
+        vec2 q = vec2(fbm(vUv * 4.2 + vec2(uTime * 0.2, 0.0)), fbm(vUv * 4.2 + vec2(3.1, -uTime * 0.18)));
+        float ink = fbm(vUv * 5.2 + q * 2.0);
+        float inkCover = smoothstep(0.58 - uProgress * 0.55, 0.18 - uProgress * 0.20, r + (ink - 0.5) * 0.25);
+        vec3 col = mix(vec3(0.01, 0.015, 0.025), tunnelCol, inkCover);
+        col *= (1.0 - smoothstep(0.90, 0.99, uProgress));
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -317,7 +323,7 @@ export function createInkMountainPortalMaterial() {
 }
 
 // ----------------------------------------------------------------------------
-// 5. PILLAR 3: GLITCHING RED SYSTEM WINDOW SHADER (Scene 8 — No Way Out)
+// 5. PILLAR 3: GLITCHING RED SYSTEM WINDOW SHADER (Scene 08 — Cropped to Panel!)
 // ----------------------------------------------------------------------------
 export function createGlitchWindowMaterial(tex) {
   return new THREE.ShaderMaterial({
@@ -325,10 +331,11 @@ export function createGlitchWindowMaterial(tex) {
     side: THREE.DoubleSide,
     depthWrite: false,
     uniforms: {
-      uMap: { value: tex },
-      uTime: { value: 0 },
-      uGlitch: { value: 0.4 },
+      uMap:    { value: tex },
+      uTime:   { value: 0 },
+      uGlitch: { value: 0.25 },
       uFlash:  { value: 0.0 },
+      uOpacity:{ value: 0.94 },
     },
     vertexShader: /* glsl */ `
       uniform float uTime;
@@ -337,7 +344,7 @@ export function createGlitchWindowMaterial(tex) {
       void main() {
         vUv = uv;
         vec3 pos = position;
-        float jitter = sin(uv.y * 40.0 + uTime * 38.0) * 0.04 * uGlitch;
+        float jitter = sin(uv.y * 36.0 + uTime * 34.0) * 0.025 * uGlitch;
         pos.x += jitter;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
@@ -347,44 +354,45 @@ export function createGlitchWindowMaterial(tex) {
       uniform float uTime;
       uniform float uGlitch;
       uniform float uFlash;
+      uniform float uOpacity;
       varying vec2 vUv;
       ${NOISE_GLSL}
       void main() {
         float row = floor(vUv.y * 28.0);
-        float tear = (hash21(vec2(row, floor(uTime * 14.0))) - 0.5) * 0.14 * uGlitch;
-        float burst = step(0.74, hash21(vec2(row * 1.7, floor(uTime * 10.0))));
-        vec2 uv = vUv + vec2(tear * burst, 0.0);
+        float tear = (hash21(vec2(row, floor(uTime * 14.0))) - 0.5) * 0.10 * uGlitch;
+        float burst = step(0.76, hash21(vec2(row * 1.7, floor(uTime * 10.0))));
+        vec2 uv = clamp(vUv + vec2(tear * burst, 0.0), vec2(0.002), vec2(0.998));
 
-        // Chromatic RGB split
-        float ca = 0.012 * (0.4 + uGlitch * 1.6);
-        float r = texture2D(uMap, uv + vec2(ca, 0.0)).r;
+        float ca = 0.009 * (0.3 + uGlitch * 1.4);
+        float r = texture2D(uMap, clamp(uv + vec2(ca, 0.0), 0.0, 1.0)).r;
         float g = texture2D(uMap, uv).g;
-        float b = texture2D(uMap, uv - vec2(ca, 0.0)).b;
+        float b = texture2D(uMap, clamp(uv - vec2(ca, 0.0), 0.0, 1.0)).b;
         float a = texture2D(uMap, uv).a;
 
-        float scan = 0.86 + 0.14 * sin(vUv.y * 220.0);
-        vec3 col = vec3(r, g, b) * scan * (1.25 + uFlash * 1.15);
-        col += vec3(1.0, 0.15, 0.18) * uFlash * 0.55;
-        gl_FragColor = vec4(col, a * 0.94);
+        float scan = 0.88 + 0.12 * sin(vUv.y * 220.0);
+        // Restrained exposure so padlock icon stays crisp & never clips pure white!
+        vec3 col = vec3(r, g, b) * scan * (0.95 + uFlash * 0.55);
+        col += vec3(0.85, 0.12, 0.14) * uFlash * 0.35;
+        gl_FragColor = vec4(col, a * uOpacity);
       }
     `,
   });
 }
 
 // ----------------------------------------------------------------------------
-// 6. PILLAR 3: FLAME AURA FLOW-MAP & HEAT-WAVE DISPLACEMENT (Scenes 9, 11-13)
+// 6. PILLAR 3: SCULPTED FLAME TONGUE SHADER (Palm Flame / Fist Flame / Fires)
 // ----------------------------------------------------------------------------
-export function createFlameAuraMaterial(innerHex = 0xfff0a0, outerHex = 0xff4510) {
+export function createFlameAuraMaterial(innerHex = 0xffe48c, outerHex = 0xff420a) {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
     uniforms: {
-      uTime: { value: 0 },
+      uTime:  { value: 0 },
       uInner: { value: new THREE.Color(innerHex) },
       uOuter: { value: new THREE.Color(outerHex) },
-      uPower: { value: 1.0 },
+      uPower: { value: 0.85 },
     },
     vertexShader: /* glsl */ `
       uniform float uTime;
@@ -393,9 +401,9 @@ export function createFlameAuraMaterial(innerHex = 0xfff0a0, outerHex = 0xff4510
       void main() {
         vUv = uv;
         vec3 pos = position;
-        float sway = sin(pos.y * 3.8 - uTime * 9.5 + pos.x * 2.5) * 0.16 * uv.y * uPower;
+        float sway = sin(pos.y * 4.5 - uTime * 10.5 + pos.x * 3.0) * 0.14 * uv.y * uPower;
         pos.x += sway;
-        pos.z += cos(pos.y * 3.2 - uTime * 8.2) * 0.12 * uv.y * uPower;
+        pos.z += cos(pos.y * 3.8 - uTime * 9.0) * 0.10 * uv.y * uPower;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
     `,
@@ -407,17 +415,16 @@ export function createFlameAuraMaterial(innerHex = 0xfff0a0, outerHex = 0xff4510
       varying vec2 vUv;
       ${NOISE_GLSL}
       void main() {
-        // Periodic cylindrical coordinate avoids cylinder back-seam!
         float ang = vUv.x * 6.2831853;
-        vec2 p = vec2(cos(ang) * 1.6, sin(ang) * 1.6) + vec2(0.0, vUv.y * 3.4 - uTime * 3.8);
+        vec2 p = vec2(cos(ang) * 1.8, sin(ang) * 1.8) + vec2(0.0, vUv.y * 3.8 - uTime * 4.2);
         float n = fbm(p);
-        float taper = pow(max(0.0, 1.0 - vUv.y), 1.35);
-        float flame = smoothstep(0.28, 0.80, n * 0.72 + taper * 0.68);
-        float edge = smoothstep(0.0, 0.14, vUv.y) * (1.0 - smoothstep(0.74, 1.0, vUv.y));
-        float alpha = flame * edge * 0.85 * uPower;
-        if (alpha < 0.01) discard;
-        vec3 col = mix(uOuter, uInner, smoothstep(0.45, 0.92, flame * taper + 0.25));
-        gl_FragColor = vec4(col * (1.35 + uPower * 0.45), alpha);
+        float taper = pow(max(0.0, 1.0 - vUv.y), 1.55);
+        float flame = smoothstep(0.34, 0.84, n * 0.75 + taper * 0.62);
+        float edge = smoothstep(0.0, 0.16, vUv.y) * (1.0 - smoothstep(0.68, 1.0, vUv.y));
+        float alpha = flame * edge * 0.78 * uPower;
+        if (alpha < 0.015) discard;
+        vec3 col = mix(uOuter, uInner, smoothstep(0.52, 0.94, flame * taper + 0.18));
+        gl_FragColor = vec4(col * (1.05 + uPower * 0.25), alpha);
       }
     `,
   });
@@ -426,7 +433,7 @@ export function createFlameAuraMaterial(innerHex = 0xfff0a0, outerHex = 0xff4510
 // ----------------------------------------------------------------------------
 // 7. PILLAR 4: VOLUMETRIC GOD RAYS (Fresnel-Softened Dust-Turbulence Beams)
 // ----------------------------------------------------------------------------
-export function createGodRayMaterial(hexColor = 0xffdca0, opacity = 0.24) {
+export function createGodRayMaterial(hexColor = 0xffdca0, opacity = 0.20) {
   return new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -458,20 +465,19 @@ export function createGodRayMaterial(hexColor = 0xffdca0, opacity = 0.24) {
       varying vec3 vViewDir;
       ${NOISE_GLSL}
       void main() {
-        // Soften silhouette edges via view-normal alignment (zero hard geometric cone edges!)
-        float facing = pow(abs(dot(normalize(vNormalV), normalize(vViewDir))), 1.75);
-        float vFade = smoothstep(0.0, 0.26, vUv.y) * pow(1.0 - vUv.y, 1.45);
+        float facing = pow(abs(dot(normalize(vNormalV), normalize(vViewDir))), 1.9);
+        float vFade = smoothstep(0.0, 0.26, vUv.y) * pow(1.0 - vUv.y, 1.55);
         float streaks = 0.65 + 0.35 * fbm(vec2(vUv.x * 12.0, vUv.y * 2.2 - uTime * 0.22));
         float a = facing * vFade * streaks * uOpacity;
         if (a < 0.004) discard;
-        gl_FragColor = vec4(uColor * 1.35, a);
+        gl_FragColor = vec4(uColor * 1.15, a);
       }
     `,
   });
 }
 
 // ----------------------------------------------------------------------------
-// 8. PILLAR 3: VERTEX CLOTH WIND DISPLACEMENT HOOK (Coats & War Banners)
+// 8. PILLAR 3: VERTEX CLOTH WIND DISPLACEMENT HOOK (Coats, Sashes & War Banners)
 // ----------------------------------------------------------------------------
 export function applyClothWind(mesh, windState) {
   if (!mesh || !mesh.material) return;

@@ -8,7 +8,7 @@ on:
         required: true
         default: "the-empty-bus-stop"
       mode:
-        description: "Render mode: both (Gate 2 + 6-VM Parallel MP4), gate2 (9-shot sheet only), or video (MP4 only)"
+        description: "Render mode: both (Gate 2 + 20-VM Parallel MP4), gate2 (QA sheets only), or video (MP4 only)"
         required: true
         type: choice
         options:
@@ -21,9 +21,9 @@ on:
         required: true
         default: "30"
       glscale:
-        description: "WebGL internal render scale for fast CPU SwiftShader (0.67 = crisp 720p3D + native 1080p captions; 1.0 = full)"
+        description: "WebGL internal render scale (1.0 = native 1080x1920 maximum quality; 0.67 = fast 720p3D)"
         required: true
-        default: "0.67"
+        default: "1.0"
 
 jobs:
   prepare:
@@ -89,11 +89,11 @@ jobs:
     needs: prepare
     if: ${{ inputs.mode == 'both' || inputs.mode == 'video' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: true
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -116,11 +116,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           cd "projects/${{ inputs.project_slug }}/webgl" && npm install --no-audit --no-fund
 
-      - name: Render Shard ${{ matrix.shard }}/10 @ ${{ inputs.fps }} FPS
+      - name: Render Shard ${{ matrix.shard }}/20 @ ${{ inputs.fps }} FPS
         working-directory: projects/${{ inputs.project_slug }}/webgl
         run: |
           node render.mjs \
-            --shard=${{ matrix.shard }}/10 \
+            --shard=${{ matrix.shard }}/20 \
             --fps=${{ inputs.fps }} \
             --glscale=${{ inputs.glscale }} \
             --fastshadow \
@@ -147,11 +147,11 @@ jobs:
         with:
           path: work
 
-      - name: Concatenate 10 Shards & Mux -14 LUFS Master Audio
+      - name: Concatenate 20 Shards & Mux -14 LUFS Master Audio
         run: |
           SLUG="${{ inputs.project_slug }}"
           mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
-          for i in 0 1 2 3 4 5 6 7 8 9; do
+          for i in $(seq 0 19); do
             echo "file '$PWD/work/shard-$i/shard-$i.mp4'" >> concat.txt
           done
           AUDIO="$PWD/work/prep-$SLUG/projects/$SLUG/assets/audio/master-mix.wav"
