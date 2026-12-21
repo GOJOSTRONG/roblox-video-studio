@@ -634,7 +634,9 @@ function hideEverything() {
   auraCrimson.update(0, 0);
   auraViolet.update(0, 0);
   auraGold.update(0, 0);
+  auraGold.group.scale.setScalar(1.0);
   portalCyan.update(0, 0);
+  portalCyan.group.scale.setScalar(1.0);
   holoScreenMesh.visible = false;
   spectralEyesGroup.visible = false;
   setKittenEye(false);
@@ -699,6 +701,7 @@ function checkSightline(targetVec3, ignoreRe = /Floor|Plane|Carpet|Ring|Aura|Por
   const dist = dir.length();
   if (dist < 0.05) return { clear: true, hit: null, dist: 0, targetDist: 0 };
   const rc = new THREE.Raycaster(origin, dir.normalize(), 0.25, dist - 0.55);
+  rc.camera = camera;
   const hits = rc.intersectObjects(scene.children, true);
   for (const h of hits) {
     if (!isWorldVisible(h.object)) continue;
