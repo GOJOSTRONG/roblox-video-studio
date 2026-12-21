@@ -1,10 +1,10 @@
-// Renders TWO 9-Panel (18-Shot) Detailed Scene & Prop Preview Sheets for 'CAT KING'
-// with Automated Three.js Raycaster Camera-Occlusion Verification!
+// Parallel 10-VM Shard & Dual 18-Panel Timeline Gate 2 Renderer for 'In This Town: CAT KING'
 
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import os from 'node:os';
+import { spawn, execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -17,10 +17,10 @@ fs.mkdirSync(QC_DIR, { recursive: true });
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.glb': 'model/gltf-binary',
+  '.glb': 'model/gltf-binary', '.wav': 'audio/wav',
 };
 
-function startServer() {
+function startServer(port = 0) {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const urlPath = decodeURIComponent(req.url.split('?')[0]);
@@ -35,7 +35,7 @@ function startServer() {
       res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream' });
       fs.createReadStream(filePath).pipe(res);
     });
-    server.listen(0, '127.0.0.1', () => resolve({ server, port: server.address().port }));
+    server.listen(port, '127.0.0.1', () => resolve({ server, port: server.address().port }));
   });
 }
 
@@ -46,64 +46,163 @@ function findChrome() {
   throw new Error('Chrome not found');
 }
 
-async function renderGrid3x3(page, shotIds, outPng) {
-  const files = [];
+function buildChromeArgs() {
+  return [
+    '--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage',
+    '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+    '--enable-webgl', '--ignore-gpu-blocklist', '--window-size=1080,1920',
+  ];
+}
+
+async function openScenePage(browser, port, query = '') {
+  const page = await browser.newPage();
+  page.on('pageerror', (e) => console.error('[pageerror]', e));
+  await page.goto(`http://127.0.0.1:${port}/index.html${query}`, { waitUntil: 'networkidle0', timeout: 120000 });
+  await page.waitForFunction(() => window.SCENE_READY || window.SCENE_ERROR, { timeout: 120000 });
+  const err = await page.evaluate(() => window.SCENE_ERROR);
+  if (err) throw new Error('Scene init failed:\n' + err);
+  return page;
+}
+
+async function renderGrid3x3(page, picks, outSheet) {
+  const tmpFiles = [];
   let clearCount = 0;
-  for (let i = 0; i < shotIds.length; i++) {
-    const res = await page.evaluate((id) => window.renderCatKingShot(id), shotIds[i]);
-    const f = path.join(QC_DIR, `_tmp_${path.basename(outPng)}_${i}.jpg`);
-    fs.writeFileSync(f, Buffer.from(res.jpg, 'base64'));
-    files.push(f);
-    if (res.sight.clear) clearCount++;
-    const tag = res.sight.clear ? '[CLEAR]' : `[OCCLUDED by ${res.sight.hit} @ ${res.sight.dist}/${res.sight.targetDist}]`;
-    console.log(`  [QA] ${i + 1}/9 ${shotIds[i].padEnd(25)} ${tag}`);
+  for (let i = 0; i < picks.length; i++) {
+    const [lbl, ts] = picks[i];
+    const sight = await page.evaluate((t) => window.auditCameraSightline(t), ts);
+    const b64 = await page.evaluate((t) => window.renderFrameJpg(t, 0.92, false), ts);
+    const f = path.join(QC_DIR, `_g2_${path.basename(outSheet)}_${i}.jpg`);
+    fs.writeFileSync(f, Buffer.from(b64, 'base64'));
+    tmpFiles.push(f);
+    if (sight.clear) clearCount++;
+    const tag = sight.clear ? '[CLEAR]' : `[OCCLUDED by ${sight.hit} @ ${sight.dist}/${sight.targetDist}]`;
+    console.log(`  [QA] ${i + 1}/9 @ ${ts.toFixed(2)}s ${tag} (${lbl})`);
   }
   const ffArgs = ['-y', '-loglevel', 'error'];
-  for (const f of files) ffArgs.push('-i', f);
+  for (const f of tmpFiles) ffArgs.push('-i', f);
   ffArgs.push(
     '-filter_complex',
-    '[0:v]scale=420:746[v0];[1:v]scale=420:746[v1];[2:v]scale=420:746[v2];' +
-    '[3:v]scale=420:746[v3];[4:v]scale=420:746[v4];[5:v]scale=420:746[v5];' +
-    '[6:v]scale=420:746[v6];[7:v]scale=420:746[v7];[8:v]scale=420:746[v8];' +
+    '[0:v]scale=360:640[v0];[1:v]scale=360:640[v1];[2:v]scale=360:640[v2];' +
+    '[3:v]scale=360:640[v3];[4:v]scale=360:640[v4];[5:v]scale=360:640[v5];' +
+    '[6:v]scale=360:640[v6];[7:v]scale=360:640[v7];[8:v]scale=360:640[v8];' +
     '[v0][v1][v2]hstack=inputs=3[r0];[v3][v4][v5]hstack=inputs=3[r1];[v6][v7][v8]hstack=inputs=3[r2];' +
     '[r0][r1][r2]vstack=inputs=3[out]',
-    '-map', '[out]', '-frames:v', '1', outPng,
+    '-map', '[out]', '-frames:v', '1', outSheet,
   );
   await new Promise((res, rej) => {
     const p = spawn('ffmpeg', ffArgs, { stdio: 'inherit' });
-    p.on('exit', (c) => (c === 0 ? res() : rej(new Error('ffmpeg failed ' + c))));
+    p.on('exit', (c) => (c === 0 ? res() : rej(new Error('ffmpeg sheet failed ' + c))));
   });
-  for (const f of files) fs.unlinkSync(f);
-  console.log(`[DONE] ${outPng} (${clearCount}/9 CLEAR)`);
+  for (const f of tmpFiles) fs.unlinkSync(f);
+  console.log(`[DONE] ${outSheet} (${clearCount}/9 CLEAR)`);
+}
+
+async function renderChunk(puppeteer, chromePath, port, fps, f0, f1, outPath, wIdx, query) {
+  const browser = await puppeteer.launch({
+    executablePath: chromePath, headless: 'new', protocolTimeout: 600000,
+    defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 }, args: buildChromeArgs(),
+  });
+  const count = f1 - f0;
+  const ff = spawn('ffmpeg', [
+    '-y', '-loglevel', 'error',
+    '-f', 'image2pipe', '-vcodec', 'mjpeg', '-r', String(fps), '-i', '-',
+    '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+    outPath,
+  ], { stdio: ['pipe', 'inherit', 'inherit'] });
+
+  const t0 = Date.now();
+  try {
+    const page = await openScenePage(browser, port, query);
+    for (let f = f0; f < f1; f++) {
+      const b64 = await page.evaluate((ts) => window.renderFrameJpg(ts, 0.89, false), f / fps);
+      const jpg = Buffer.from(b64, 'base64');
+      if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
+      const done = f - f0 + 1;
+      if (done % 50 === 0 || f === f1 - 1) {
+        const el = (Date.now() - t0) / 1000;
+        console.log(`  [W${wIdx}] ${done}/${count} (${(done * 100 / count).toFixed(1)}%) | ${(done / Math.max(0.1, el)).toFixed(2)} fps`);
+      }
+    }
+    ff.stdin.end();
+    await new Promise((res, rej) => ff.on('exit', (c) => (c === 0 ? res() : rej(new Error(`W${wIdx} ffmpeg exit ${c}`)))));
+  } finally {
+    await browser.close();
+  }
 }
 
 async function main() {
-  const { server, port } = await startServer();
-  const puppeteer = (await import(pathToFileURL(path.join(LOCAL_NM, 'puppeteer-core', 'lib', 'esm', 'puppeteer', 'puppeteer-core.js')).href)).default;
+  const shardArg = process.argv.find((a) => a.startsWith('--shard='));
+  const fpsArg = process.argv.find((a) => a.startsWith('--fps='));
+  const glArg = process.argv.find((a) => a.startsWith('--glscale='));
+  const outArg = process.argv.find((a) => a.startsWith('--out='));
+  const fastShadow = process.argv.includes('--fastshadow');
+  const FPS = fpsArg ? Number(fpsArg.split('=')[1]) : 30;
+  const qParts = [];
+  if (glArg) qParts.push(`glscale=${glArg.split('=')[1]}`);
+  if (fastShadow) qParts.push('fastshadow=1');
+  const sceneQuery = qParts.length ? `?${qParts.join('&')}` : '';
+
+  const { default: puppeteer } = await import(
+    pathToFileURL(path.join(LOCAL_NM, 'puppeteer-core', 'lib', 'esm', 'puppeteer', 'puppeteer-core.js')).href
+  );
+  const { server, port } = await startServer(0);
+  const chromePath = findChrome();
+
+  if (shardArg) {
+    const [sIdx, sTot] = shardArg.split('=')[1].split('/').map(Number);
+    const dur = Number(JSON.parse(fs.readFileSync(path.join(PROJ_DIR, 'assets', 'audio', 'vo-words.json'), 'utf8')).duration);
+    const totalFrames = Math.ceil(dur * FPS);
+    const chunkLen = Math.ceil(totalFrames / sTot);
+    const f0 = sIdx * chunkLen;
+    const f1 = Math.min(totalFrames, f0 + chunkLen);
+    const outPath = outArg ? path.resolve(PROJ_DIR, outArg.split('=')[1]) : path.join(QC_DIR, `shard-${sIdx}.mp4`);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    console.log(`[Shard ${sIdx}/${sTot}] Frames ${f0}..${f1} (${f1 - f0}/${totalFrames}) dur=${dur.toFixed(2)}s`);
+    try {
+      await renderChunk(puppeteer, chromePath, port, FPS, f0, f1, outPath, sIdx + 1, sceneQuery);
+    } finally {
+      server.close();
+    }
+    return;
+  }
+
   const browser = await puppeteer.launch({
-    executablePath: findChrome(), headless: 'new', protocolTimeout: 240000,
-    defaultViewport: { width: 720, height: 1280, deviceScaleFactor: 1 },
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+    executablePath: chromePath, headless: 'new', protocolTimeout: 600000,
+    defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 }, args: buildChromeArgs(),
   });
   try {
-    const page = await browser.newPage();
-    page.on('pageerror', (e) => console.error('[pageerror]', e));
-    await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'networkidle0', timeout: 120000 });
-    await page.waitForFunction(() => window.SCENE_READY || window.SCENE_ERROR, { timeout: 120000 });
-    const err = await page.evaluate(() => window.SCENE_ERROR);
-    if (err) throw new Error('Scene failed:\n' + err);
+    const page = await openScenePage(browser, port, sceneQuery);
+    const { dur, segs, subStart } = await page.evaluate(() => ({
+      dur: window.SCENE_DUR, segs: window.SCENE_SEGS, subStart: window.SUB_START,
+    }));
+    const byId = Object.fromEntries(segs.map((s) => [s.id, s]));
+    const at = (id, frac) => byId[id].start + (byId[id].end - byId[id].start) * frac;
+    console.log(`[CAT KING Timeline] Duration=${dur.toFixed(2)}s (${(dur / 60).toFixed(2)}m) | ${segs.length} beats | subStart=${subStart.toFixed(2)}s`);
 
     await renderGrid3x3(page, [
-      's01_hallway_wide', 's02_briggs_tiger', 's03_scanner_overflow',
-      's04_hallway_laugh', 's05_tom_statue', 's06_rooftop_rain',
-      's07_kitten_hatch', 's08_arena_wide', 's09_tiger_lunge',
-    ], path.join(QC_DIR, 'gate2-cat-king-scenes-1.png'));
+      ['1. Crownfall Hallway Hook', at('s01', 0.55)],
+      ['2. Briggs S-Rank Flame-Tiger', at('s02', 0.65)],
+      ['3. Scanner 9999+ Overflow Clue', at('s03', 0.65)],
+      ['4. Hallway Mockery (0.0 Badge)', at('s04', 0.35)],
+      ['5. Watchman Tom & Founder Plaque', at('s04', 0.82)],
+      ['6. Midnight Belltower Rain', at('s05', 0.55)],
+      ['7. Soot Kitten Hatches on Crate', at('s06', 0.65)],
+      ['8. Colosseum Trial & Flame-Tiger', at('s07', 0.60)],
+      ['9. Tiger Mid-Air Lunge + Drop #1', at('drop_twist1', 0.50)],
+    ], path.join(QC_DIR, 'gate2-cat-king-timeline-1.png'));
 
     await renderGrid3x3(page, [
-      's10_twist1_eye', 's11_tiger_bows', 's12_evelyn_crimson',
-      's13_tom_portal', 's14_vault_replay', 's15_starlight_merge',
-      's16_cat_king_finale', 's17_props_closeup', 's18_beast_statue_closeup',
-    ], path.join(QC_DIR, 'gate2-cat-king-scenes-2.png'));
+      ['10. TWIST #1 Kitten Golden Eye', at('s09', 0.22)],
+      ['11. Flame-Tiger Bowed Flat!', at('s09', 0.72)],
+      ['12. Briggs Terror Shock', at('s10', 0.55)],
+      ['13. Evelyn Sovereign Crimson Aura', at('s11', 0.62)],
+      ['14. Commander Tom + Subscribe Pop', subStart + 2.05],
+      ['15. TWIST #2 Relic Vault Swap', at('s13', 0.68)],
+      ['16. Tom 9999+ Overflow Callback', at('s14', 0.65)],
+      ['17. Kitten Golden Starlight Merge', at('s15', 0.78)],
+      ['18. TWIST #3 CAT KING Finale!', at('s16', 0.80)],
+    ], path.join(QC_DIR, 'gate2-cat-king-timeline-2.png'));
   } finally {
     await browser.close();
     server.close();
