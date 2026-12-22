@@ -1,0 +1,758 @@
+{
+  "ep": 2,
+  "duration": 171,
+  "drops": {
+    "catch": [
+      47.45,
+      48
+    ],
+    "blade": [
+      133.35,
+      134
+    ],
+    "return": [
+      158.45,
+      159
+    ]
+  },
+  "script": [
+    {
+      "id": "mh_s01_hook",
+      "scene": 1,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Five minutes passed on Earth—yet inside that battered capsule, Gary lived an entire lifetime.",
+      "pause": 0.36,
+      "start": 0,
+      "end": 5
+    },
+    {
+      "id": "mh_s02_wake",
+      "scene": 2,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "He gasped awake under crimson silk amid spilled wine jars and morning incense. In a bronze mirror stared a stranger—Third Prince Liu, Mount Hua's disgraced heir.",
+      "pause": 0.4,
+      "start": 5,
+      "end": 15
+    },
+    {
+      "id": "mh_s03_court",
+      "scene": 3,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "In the red-pillar courtyard, guards shoved him into stone while elders sneered above. Look—the wine-soaked coward, our sect's shame.",
+      "pause": 0.4,
+      "start": 15,
+      "end": 23
+    },
+    {
+      "id": "mh_s04_panel",
+      "scene": 4,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "By a moonlit pond, a crimson window burned in air. Logout locked. Death is real. Survive the war to escape. Gary clenched his fists—done kneeling in two worlds.",
+      "pause": 0.48,
+      "start": 23,
+      "end": 33
+    },
+    {
+      "id": "mh_s05_shrine",
+      "scene": 5,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Climbing a thousand misty steps, he reached a forgotten shrine carved with his capsule's five-petal blossom—where a red-robed elder swept petals, every lazy stroke slicing grooves into rock.",
+      "pause": 0.38,
+      "start": 33,
+      "end": 43
+    },
+    {
+      "id": "mh_s06_test",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Without warning, Master Tom flicked a wooden blade straight at Gary's heart.",
+      "pause": 0.1,
+      "start": 43,
+      "end": 47.45
+    },
+    {
+      "id": "drop_catch",
+      "scene": 6,
+      "text": "",
+      "silence": 0.55,
+      "silence_drop": true,
+      "start": 47.45,
+      "end": 48
+    },
+    {
+      "id": "mh_s06_catch",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary never flinched. Calloused palms snapped shut around the wood. Tom smirked. Good—the spoiled prince is gone. Now train.",
+      "pause": 0.44,
+      "start": 48,
+      "end": 55
+    },
+    {
+      "id": "mh_s07_qi",
+      "scene": 7,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "That night cultivation began. Seated on the carved blossom, Gary pulled mountain qi through burning veins until golden rings hummed beneath his knees.",
+      "pause": 0.4,
+      "start": 55,
+      "end": 63
+    },
+    {
+      "id": "mh_s08_forms",
+      "scene": 8,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Dawn after dawn, Tom drilled Mount Hua's lost sword forms—slicing falling petals midair, balancing on rain-slick cliff posts, hammering granite until one palm split the boulder clean.",
+      "pause": 0.44,
+      "start": 63,
+      "end": 74
+    },
+    {
+      "id": "mh_s09_pass",
+      "scene": 9,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Weeks later in the square, mocking elders froze speechless as a calm, steel-eyed swordsman glided past—and a drifting petal between them sliced silently in two.",
+      "pause": 0.5,
+      "start": 74,
+      "end": 83
+    },
+    {
+      "id": "mh_s10_horns",
+      "scene": 10,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Then iron war horns tore the mist. Up the terraced mountain surged one thousand crimson Blade Sect soldiers marching to seize Mount Hua's peak.",
+      "pause": 0.36,
+      "start": 83,
+      "end": 92
+    },
+    {
+      "id": "mh_s11_gen",
+      "scene": 11,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "At their front, the horned General slammed his greatsword into stone. Five-to-one odds—and Mount Hua hides behind a drunkard prince! Break their gate!",
+      "pause": 0.4,
+      "start": 92,
+      "end": 101
+    },
+    {
+      "id": "mh_s12_stand",
+      "scene": 12,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Two hundred defenders trembled behind the red doors—until the gates swung wide, and two figures stepped out. Master Tom left, Gary right, plum-blossom steel singing as petals raced downhill.",
+      "pause": 0.38,
+      "start": 101,
+      "end": 111
+    },
+    {
+      "id": "mh_s13_clash",
+      "scene": 13,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Steel erupted in sparks! Tom carved the flank while Gary flickered in three blinding flash-steps—parry, pivot, crescent bloom—throwing vanguard elites backward!",
+      "pause": 0.36,
+      "start": 111,
+      "end": 119
+    },
+    {
+      "id": "mh_s13_charge",
+      "scene": 13,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "The two hundred defenders stared wide-eyed. Is that Prince Liu? Fear turned to thunder as the whole mountain charged behind him!",
+      "pause": 0.36,
+      "start": 119,
+      "end": 126
+    },
+    {
+      "id": "mh_s14_swing",
+      "scene": 14,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Enraged, the General leaped through burning banners and swung his greatsword straight down at Gary's skull. Know your place, coward!",
+      "pause": 0.1,
+      "start": 126,
+      "end": 133.35
+    },
+    {
+      "id": "drop_blade",
+      "scene": 14,
+      "text": "",
+      "silence": 0.65,
+      "silence_drop": true,
+      "start": 133.35,
+      "end": 134
+    },
+    {
+      "id": "mh_s14_shatter",
+      "scene": 14,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary stopped the blade barehanded—zero step back. One twist shattered steel into flying shards, and a blazing qi palm launched the General through his banners as every invader fled!",
+      "pause": 0.5,
+      "start": 134,
+      "end": 144
+    },
+    {
+      "id": "mh_s15_unlock",
+      "scene": 15,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Golden sunrise broke the smoke. Overhead, the lock turned gold: Mount Hua stands. Logout unlocked. Gary bowed once to Master Tom. Don't waste my lessons down there.",
+      "pause": 0.42,
+      "start": 144,
+      "end": 154
+    },
+    {
+      "id": "mh_s16_vortex",
+      "scene": 16,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary tapped Logout and plunged into a roaring cyan vortex.",
+      "pause": 0.1,
+      "start": 154,
+      "end": 158.45
+    },
+    {
+      "id": "drop_return",
+      "scene": 16,
+      "text": "",
+      "silence": 0.55,
+      "silence_drop": true,
+      "start": 158.45,
+      "end": 159
+    },
+    {
+      "id": "mh_s16_siren",
+      "scene": 16,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "At eleven forty-seven, golden flame curled above his palm in his dark room—just as red A-rank sirens lit his window. Briggs had walked straight into a trap.",
+      "pause": 1.85,
+      "start": 159,
+      "end": 171
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0,
+      "end": 5
+    },
+    {
+      "scene": 2,
+      "start": 5,
+      "end": 15
+    },
+    {
+      "scene": 3,
+      "start": 15,
+      "end": 23
+    },
+    {
+      "scene": 4,
+      "start": 23,
+      "end": 33
+    },
+    {
+      "scene": 5,
+      "start": 33,
+      "end": 43
+    },
+    {
+      "scene": 6,
+      "start": 43,
+      "end": 55
+    },
+    {
+      "scene": 7,
+      "start": 55,
+      "end": 63
+    },
+    {
+      "scene": 8,
+      "start": 63,
+      "end": 74
+    },
+    {
+      "scene": 9,
+      "start": 74,
+      "end": 83
+    },
+    {
+      "scene": 10,
+      "start": 83,
+      "end": 92
+    },
+    {
+      "scene": 11,
+      "start": 92,
+      "end": 101
+    },
+    {
+      "scene": 12,
+      "start": 101,
+      "end": 111
+    },
+    {
+      "scene": 13,
+      "start": 111,
+      "end": 126
+    },
+    {
+      "scene": 14,
+      "start": 126,
+      "end": 144
+    },
+    {
+      "scene": 15,
+      "start": 144,
+      "end": 154
+    },
+    {
+      "scene": 16,
+      "start": 154,
+      "end": 171
+    }
+  ],
+  "shots": [
+    {
+      "id": "01A",
+      "frame": 0,
+      "start": 0,
+      "end": 1.2,
+      "sample": 18
+    },
+    {
+      "id": "01B",
+      "frame": 36,
+      "start": 1.2,
+      "end": 5,
+      "sample": 93
+    },
+    {
+      "id": "02A",
+      "frame": 150,
+      "start": 5,
+      "end": 8.3,
+      "sample": 199
+    },
+    {
+      "id": "02B",
+      "frame": 249,
+      "start": 8.3,
+      "end": 9.75,
+      "sample": 271
+    },
+    {
+      "id": "02C",
+      "frame": 293,
+      "start": 9.75,
+      "end": 12.9,
+      "sample": 340
+    },
+    {
+      "id": "02D",
+      "frame": 387,
+      "start": 12.9,
+      "end": 15,
+      "sample": 418
+    },
+    {
+      "id": "03A",
+      "frame": 450,
+      "start": 15,
+      "end": 17.5,
+      "sample": 487
+    },
+    {
+      "id": "03B",
+      "frame": 525,
+      "start": 17.5,
+      "end": 19.16,
+      "sample": 550
+    },
+    {
+      "id": "03C",
+      "frame": 575,
+      "start": 19.16,
+      "end": 21.4,
+      "sample": 608
+    },
+    {
+      "id": "03D",
+      "frame": 642,
+      "start": 21.4,
+      "end": 23,
+      "sample": 666
+    },
+    {
+      "id": "04A",
+      "frame": 690,
+      "start": 23,
+      "end": 25,
+      "sample": 720
+    },
+    {
+      "id": "04B",
+      "frame": 750,
+      "start": 25,
+      "end": 28.5,
+      "sample": 802
+    },
+    {
+      "id": "04C",
+      "frame": 855,
+      "start": 28.5,
+      "end": 33,
+      "sample": 922
+    },
+    {
+      "id": "05A",
+      "frame": 990,
+      "start": 33,
+      "end": 37.4,
+      "sample": 1056
+    },
+    {
+      "id": "05B",
+      "frame": 1122,
+      "start": 37.4,
+      "end": 40.4,
+      "sample": 1167
+    },
+    {
+      "id": "05C",
+      "frame": 1212,
+      "start": 40.4,
+      "end": 43,
+      "sample": 1251
+    },
+    {
+      "id": "06A",
+      "frame": 1290,
+      "start": 43,
+      "end": 47.45,
+      "sample": 1357
+    },
+    {
+      "id": "06B",
+      "frame": 1424,
+      "start": 47.45,
+      "end": 48,
+      "sample": 1432
+    },
+    {
+      "id": "06C",
+      "frame": 1440,
+      "start": 48,
+      "end": 49.8,
+      "sample": 1467
+    },
+    {
+      "id": "06D",
+      "frame": 1494,
+      "start": 49.8,
+      "end": 55,
+      "sample": 1572
+    },
+    {
+      "id": "07A",
+      "frame": 1650,
+      "start": 55,
+      "end": 58.84,
+      "sample": 1708
+    },
+    {
+      "id": "07B",
+      "frame": 1766,
+      "start": 58.84,
+      "end": 63,
+      "sample": 1828
+    },
+    {
+      "id": "08A",
+      "frame": 1890,
+      "start": 63,
+      "end": 66,
+      "sample": 1935
+    },
+    {
+      "id": "08B",
+      "frame": 1980,
+      "start": 66,
+      "end": 68.6,
+      "sample": 2019
+    },
+    {
+      "id": "08C",
+      "frame": 2058,
+      "start": 68.6,
+      "end": 70.15,
+      "sample": 2081
+    },
+    {
+      "id": "08D",
+      "frame": 2105,
+      "start": 70.15,
+      "end": 71.8,
+      "sample": 2129
+    },
+    {
+      "id": "08E",
+      "frame": 2154,
+      "start": 71.8,
+      "end": 74,
+      "sample": 2187
+    },
+    {
+      "id": "09A",
+      "frame": 2220,
+      "start": 74,
+      "end": 76,
+      "sample": 2250
+    },
+    {
+      "id": "09B",
+      "frame": 2280,
+      "start": 76,
+      "end": 78.05,
+      "sample": 2311
+    },
+    {
+      "id": "09C",
+      "frame": 2342,
+      "start": 78.05,
+      "end": 80.1,
+      "sample": 2372
+    },
+    {
+      "id": "09D",
+      "frame": 2403,
+      "start": 80.1,
+      "end": 83,
+      "sample": 2446
+    },
+    {
+      "id": "10A",
+      "frame": 2490,
+      "start": 83,
+      "end": 87.32,
+      "sample": 2555
+    },
+    {
+      "id": "10B",
+      "frame": 2620,
+      "start": 87.32,
+      "end": 90.02,
+      "sample": 2660
+    },
+    {
+      "id": "10C",
+      "frame": 2701,
+      "start": 90.02,
+      "end": 92,
+      "sample": 2730
+    },
+    {
+      "id": "11A",
+      "frame": 2760,
+      "start": 92,
+      "end": 95,
+      "sample": 2805
+    },
+    {
+      "id": "11B",
+      "frame": 2850,
+      "start": 95,
+      "end": 99.02,
+      "sample": 2910
+    },
+    {
+      "id": "11C",
+      "frame": 2971,
+      "start": 99.02,
+      "end": 101,
+      "sample": 3000
+    },
+    {
+      "id": "12A",
+      "frame": 3030,
+      "start": 101,
+      "end": 105.5,
+      "sample": 3097
+    },
+    {
+      "id": "12B",
+      "frame": 3165,
+      "start": 105.5,
+      "end": 108,
+      "sample": 3202
+    },
+    {
+      "id": "12C",
+      "frame": 3240,
+      "start": 108,
+      "end": 111,
+      "sample": 3285
+    },
+    {
+      "id": "13A",
+      "frame": 3330,
+      "start": 111,
+      "end": 112,
+      "sample": 3345
+    },
+    {
+      "id": "13B",
+      "frame": 3360,
+      "start": 112,
+      "end": 113.8,
+      "sample": 3387
+    },
+    {
+      "id": "13C",
+      "frame": 3414,
+      "start": 113.8,
+      "end": 115.5,
+      "sample": 3439
+    },
+    {
+      "id": "13D",
+      "frame": 3465,
+      "start": 115.5,
+      "end": 117,
+      "sample": 3487
+    },
+    {
+      "id": "13E",
+      "frame": 3510,
+      "start": 117,
+      "end": 119,
+      "sample": 3540
+    },
+    {
+      "id": "13F",
+      "frame": 3570,
+      "start": 119,
+      "end": 121.2,
+      "sample": 3603
+    },
+    {
+      "id": "13G",
+      "frame": 3636,
+      "start": 121.2,
+      "end": 126,
+      "sample": 3708
+    },
+    {
+      "id": "14A",
+      "frame": 3780,
+      "start": 126,
+      "end": 131.7,
+      "sample": 3865
+    },
+    {
+      "id": "14B",
+      "frame": 3951,
+      "start": 131.7,
+      "end": 133.35,
+      "sample": 3976
+    },
+    {
+      "id": "14C",
+      "frame": 4001,
+      "start": 133.35,
+      "end": 134,
+      "sample": 4010
+    },
+    {
+      "id": "14D",
+      "frame": 4020,
+      "start": 134,
+      "end": 134.85,
+      "sample": 4033
+    },
+    {
+      "id": "14E",
+      "frame": 4046,
+      "start": 134.85,
+      "end": 136.1,
+      "sample": 4064
+    },
+    {
+      "id": "14F",
+      "frame": 4083,
+      "start": 136.1,
+      "end": 139,
+      "sample": 4126
+    },
+    {
+      "id": "14G",
+      "frame": 4170,
+      "start": 139,
+      "end": 144,
+      "sample": 4245
+    },
+    {
+      "id": "15A",
+      "frame": 4320,
+      "start": 144,
+      "end": 146.45,
+      "sample": 4357
+    },
+    {
+      "id": "15B",
+      "frame": 4394,
+      "start": 146.45,
+      "end": 148.5,
+      "sample": 4424
+    },
+    {
+      "id": "15C",
+      "frame": 4455,
+      "start": 148.5,
+      "end": 154,
+      "sample": 4537
+    },
+    {
+      "id": "16A",
+      "frame": 4620,
+      "start": 154,
+      "end": 158.45,
+      "sample": 4687
+    },
+    {
+      "id": "16B",
+      "frame": 4754,
+      "start": 158.45,
+      "end": 159,
+      "sample": 4762
+    },
+    {
+      "id": "16C",
+      "frame": 4770,
+      "start": 159,
+      "end": 165,
+      "sample": 4805
+    },
+    {
+      "id": "16D",
+      "frame": 4950,
+      "start": 165,
+      "end": 171,
+      "sample": 5040
+    }
+  ]
+}
