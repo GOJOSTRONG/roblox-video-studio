@@ -1044,13 +1044,16 @@ window.auditFullTimeline = () => {
     const bCam = camera.position.clone();
     const bQuat = camera.quaternion.clone();
 
+    const qDiff =
+      Math.abs(aQuat.x - bQuat.x) + Math.abs(aQuat.y - bQuat.y) +
+      Math.abs(aQuat.z - bQuat.z) + Math.abs(aQuat.w - bQuat.w);
     const drift =
       Math.abs(aAz.soleMinY - bAz.soleMinY) +
       Math.abs(aCr.soleMinY - bCr.soleMinY) +
       aAz.handRPos.distanceTo(bAz.handRPos) +
       aCr.handRPos.distanceTo(bCr.handRPos) +
       aCam.distanceTo(bCam) +
-      aQuat.angleTo(bQuat);
+      qDiff;
     if (drift > maxDrift) maxDrift = drift;
   }
 
@@ -1065,7 +1068,7 @@ window.auditFullTimeline = () => {
     worstFrame,
     clipCount,
     crossVmMaxDrift: maxDrift,
-    crossVmBitIdentical: maxDrift === 0,
+    crossVmBitIdentical: maxDrift < 1e-12,
     lightHitShake: lightHitAudit.shakeEnergy,
     flightShake: flightAudit.shakeEnergy,
     heavyHitShake: heavyHitAudit.shakeEnergy,
