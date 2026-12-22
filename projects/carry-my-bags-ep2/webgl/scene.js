@@ -108,7 +108,7 @@ composer.addPass(new OutputPass());
 // ============================================================================
 const texLoader = new THREE.TextureLoader();
 const gltfLoader = new GLTFLoader();
-const windUniforms = { uTime: { value: 0 }, uWindStrength: { value: 1.0 } };
+const windUniforms = { uWindTime: { value: 0 }, uWindStrength: { value: 1.0 } };
 
 function makeContactShadow(size = 2.75, opacity = 0.48) {
   const c = document.createElement('canvas'); c.width = c.height = 128;
@@ -370,7 +370,7 @@ function applyTimeline(t) {
   const { id, u } = sc;
 
   for (const m of SHADERS) { if (m && m.uniforms && m.uniforms.uTime) m.uniforms.uTime.value = t; }
-  windUniforms.uTime.value = t;
+  windUniforms.uWindTime.value = t;
   windUniforms.uWindStrength.value = 1.0;
 
   for (const k of Object.keys(SETS)) SETS[k].visible = false;
@@ -457,8 +457,8 @@ function applyTimeline(t) {
     REFS.sc1CRankMat.uniforms.uGlitch.value = 0.08;
 
     if (u < 0.50) {
-      // 01A: Wide establishing shot of squad striding toward glowing cyan C-Rank gate!
-      camera.position.set(3.4, 4.2, walkZ + 9.2); activeFocalTarget.set(0.0, 3.6, walkZ - 4.0);
+      // 01A: Wide establishing shot of squad striding toward glowing cyan C-Rank gate (clear center lane!)
+      camera.position.set(0.0, 4.6, walkZ + 9.8); activeFocalTarget.set(0.0, 3.6, walkZ);
     } else {
       // 01B: Cocky Briggs close-up grinning "Let's go!" with cyan portal glowing behind!
       camera.position.set(1.2, 3.9, walkZ + 5.6); activeFocalTarget.set(0.0, 3.7, walkZ);
@@ -485,7 +485,7 @@ function applyTimeline(t) {
     briggs.armR.rotation.x = -1.15 * crimU;
     tank.root.visible = true; setCharFace(tank, 'tank_panic'); tank.root.position.set(-3.6, 0, 13.8); tank.root.rotation.y = 0.25;
     rogue.root.visible = true; setCharFace(rogue, 'rogue_panic'); rogue.root.position.set(3.4, 0, 14.2); rogue.root.rotation.y = -0.30;
-    archer.root.visible = true; setCharFace(archer, 'archer_panic'); archer.root.position.set(1.6, 0, 15.6); archer.root.rotation.y = -0.10;
+    archer.root.visible = true; setCharFace(archer, 'archer_panic'); archer.root.position.set(4.4, 0, 15.2); archer.root.rotation.y = -0.22;
 
     const warnU = snap(t, seg('e2_s02_warn').start + 0.10, 0.26);
     REFS.redGatePanel.visible = warnU > 0.05;
