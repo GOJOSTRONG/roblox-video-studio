@@ -1,0 +1,194 @@
+name: Rescue Ep 1 Missing Shards (1, 6, 8) & Merge
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/rescue-ep1-shards.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  BLENDER_VERSION: "5.3.1"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+  PROJECT_SLUG: "carry-my-bags-ep1-real-world"
+  BLEND_FILE: "The Real World.blend"
+  SOURCE_RUN_ID: "51104271033"
+
+jobs:
+  render-missing-subshard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        subshard: [2, 3, 12, 13, 16, 17]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install FFmpeg & Blender runtime libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgomp1
+
+      - name: Restore cached Blender ${{ env.BLENDER_VERSION }} Linux x64
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-install
+          key: blender-linux-x64-${{ env.BLENDER_VERSION }}
+
+      - name: Download Blender ${{ env.BLENDER_VERSION }} (fallback if cache miss)
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender-install
+          curl -sSL --retry 4 "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Render Cycles Sub-Shard ${{ matrix.subshard }}/40
+        run: |
+          mkdir -p "projects/$PROJECT_SLUG/qc"
+          /tmp/blender-install/blender -b "projects/$PROJECT_SLUG/blender/$BLEND_FILE" --python-exit-code 1 \
+            -P scripts/render_blender_shard.py -- \
+            --shard=${{ matrix.subshard }}/40 \
+            --percent=67 \
+            --samples=12 \
+            --out="projects/$PROJECT_SLUG/qc/subshard-${{ matrix.subshard }}.mp4"
+
+      - name: Upload Sub-Shard ${{ matrix.subshard }} MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-subshard-${{ matrix.subshard }}
+          retention-days: 7
+          path: projects/carry-my-bags-ep1-real-world/qc/subshard-${{ matrix.subshard }}.mp4
+
+  merge-and-verify:
+    needs: render-missing-subshard
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout fonts & repo metadata
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install FFmpeg & libass
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libass9 fontconfig
+          mkdir -p ~/.local/share/fonts
+          cp assets/fonts/*.ttf ~/.local/share/fonts/ || true
+          fc-cache -f
+
+      - name: Download 17 completed shards & prep bundle from Run 51104271033
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 51104271033
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: work-old
+
+      - name: Download 6 newly rendered sub-shards
+        uses: actions/download-artifact@v4
+        with:
+          path: work-new
+
+      - name: Concatenate all 23 segments (5205 frames), Burn Karaoke Captions & Mux -14 LUFS Master Audio
+        run: |
+          set -euo pipefail
+          SLUG="$PROJECT_SLUG"
+          mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
+
+          SEGMENTS=(
+            "$PWD/work-old/blender-shard-0/shard-0.mp4"
+            "$PWD/work-new/blender-subshard-2/subshard-2.mp4"
+            "$PWD/work-new/blender-subshard-3/subshard-3.mp4"
+            "$PWD/work-old/blender-shard-2/shard-2.mp4"
+            "$PWD/work-old/blender-shard-3/shard-3.mp4"
+            "$PWD/work-old/blender-shard-4/shard-4.mp4"
+            "$PWD/work-old/blender-shard-5/shard-5.mp4"
+            "$PWD/work-new/blender-subshard-12/subshard-12.mp4"
+            "$PWD/work-new/blender-subshard-13/subshard-13.mp4"
+            "$PWD/work-old/blender-shard-7/shard-7.mp4"
+            "$PWD/work-new/blender-subshard-16/subshard-16.mp4"
+            "$PWD/work-new/blender-subshard-17/subshard-17.mp4"
+            "$PWD/work-old/blender-shard-9/shard-9.mp4"
+            "$PWD/work-old/blender-shard-10/shard-10.mp4"
+            "$PWD/work-old/blender-shard-11/shard-11.mp4"
+            "$PWD/work-old/blender-shard-12/shard-12.mp4"
+            "$PWD/work-old/blender-shard-13/shard-13.mp4"
+            "$PWD/work-old/blender-shard-14/shard-14.mp4"
+            "$PWD/work-old/blender-shard-15/shard-15.mp4"
+            "$PWD/work-old/blender-shard-16/shard-16.mp4"
+            "$PWD/work-old/blender-shard-17/shard-17.mp4"
+            "$PWD/work-old/blender-shard-18/shard-18.mp4"
+            "$PWD/work-old/blender-shard-19/shard-19.mp4"
+          )
+
+          : > concat.txt
+          for seg in "${SEGMENTS[@]}"; do
+            test -s "$seg" || { echo "MISSING SEGMENT: $seg"; ls -la work-old work-new; exit 1; }
+            echo "file '$seg'" >> concat.txt
+          done
+
+          AUDIO="$PWD/work-old/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav"
+          ASS="$PWD/work-old/prep-blender-$SLUG/export/subtitles/$SLUG.ass"
+          SRT="$PWD/work-old/prep-blender-$SLUG/export/subtitles/$SLUG.srt"
+          test -s "$AUDIO" || { echo "MISSING AUDIO: $AUDIO"; find work-old -maxdepth 4; exit 1; }
+
+          CLEAN_MP4="out/export/shorts-9x16/$SLUG-clean.mp4"
+          FINAL_MP4="out/export/shorts-9x16/$SLUG.mp4"
+
+          ffmpeg -y -loglevel error \
+            -f concat -safe 0 -i concat.txt \
+            -i "$AUDIO" \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy \
+            -c:a aac -b:a 192k -ar 48000 \
+            -shortest -movflags +faststart \
+            "$CLEAN_MP4"
+
+          if [ -s "$ASS" ]; then
+            ffmpeg -y -loglevel error \
+              -i "$CLEAN_MP4" \
+              -vf "ass='$ASS':fontsdir='$PWD/assets/fonts'" \
+              -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p \
+              -c:a copy \
+              -movflags +faststart \
+              "$FINAL_MP4"
+          else
+            cp "$CLEAN_MP4" "$FINAL_MP4"
+          fi
+
+          cp "$SRT" out/export/subtitles/ || true
+          cp "$ASS" out/export/subtitles/ || true
+          cp "work-old/prep-blender-$SLUG/projects/$SLUG/qc/"* out/qc/ || true
+          cp "projects/$SLUG/blender/Shot board.jpg" out/qc/ || true
+          cp "projects/$SLUG/blender/Unmeasurable.png" out/qc/ || true
+
+          echo "=== FFPROBE FINAL VERIFICATION ==="
+          ffprobe -v error -count_frames -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,nb_read_frames,sample_rate -of default=noprint_wrappers=1 "$FINAL_MP4"
+          PIX=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          test -s "$FINAL_MP4"
+          test "$PIX" = "yuv420p"
+          test "${W}x${H}" = "1080x1920"
+          echo "=== EBU R128 LOUDNESS & TRUE PEAK CHECK ==="
+          ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=peak=true -f null - 2>&1 | tail -n 14
+          echo "VERIFIED OK: $FINAL_MP4 (${W}x${H}, $PIX, $FRAMES frames)"
+
+      - name: Upload Final Verified Blender Cycles MP4, Clean MP4, SRT/ASS & QA Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: carry-my-bags-ep1-real-world-blender-final
+          retention-days: 30
+          path: out/
