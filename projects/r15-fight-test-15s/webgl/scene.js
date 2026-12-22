@@ -349,9 +349,9 @@ const POSES = {
   },
   azureDiveContact: {
     pelvisOffset: [0, -0.26, 0],
-    pelvisRot: [0.24, 0.22, 0],
-    waistRot: [0.30, 0.28, -0.06],
-    headRot: [-0.16, -0.32, 0],
+    pelvisRot: [0.16, 0.14, 0],
+    waistRot: [0.18, 0.18, -0.06],
+    headRot: [-0.14, -0.26, 0],
     upperArmR: [-1.24, 0.26, 0.18],
     lowerArmR: [-0.34, 0, -0.12],
     handR: [0.46, 0.14, -0.12],

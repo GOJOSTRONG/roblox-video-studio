@@ -523,10 +523,13 @@ export function enforceNonClashBladeSeparation(rigA, rigB, minSep = 0.28, twoHan
     const clash = measureBladeClash(rigA, rigB);
     if (clash.dist >= minSep || clash.uA < 0.04 || clash.uA > 0.96 || clash.uB < 0.04 || clash.uB > 0.96) break;
     const pen = minSep - clash.dist;
-    const nudgeRig = (rig, zSign, twoH) => {
+    const sepVec = clash.pA.clone().sub(clash.pB);
+    if (sepVec.lengthSq() < 1e-6) sepVec.set(0, 0.15, -1);
+    else sepVec.normalize();
+
+    const nudgeRig = (rig, dirVec, twoH) => {
       const seg = getBladeSegment(rig);
-      const esc = new THREE.Vector3(0, 0.15, zSign).normalize();
-      const rotAxis = new THREE.Vector3().crossVectors(seg.dir, esc);
+      const rotAxis = new THREE.Vector3().crossVectors(seg.dir, dirVec);
       if (rotAxis.lengthSq() < 1e-5) rotAxis.set(0, 1, 0);
       else rotAxis.normalize();
       const ang = clamp(Math.atan2(pen * 0.65 + 0.03, 1.5), 0.03, 0.28);
@@ -544,7 +547,7 @@ export function enforceNonClashBladeSeparation(rigA, rigB, minSep = 0.28, twoHan
       if (twoH > 0.01) rig.solveTwoHandGrip(twoH);
       rig.root.updateMatrixWorld(true);
     };
-    nudgeRig(rigA, -1.0, twoHandA);
-    nudgeRig(rigB, +1.0, twoHandB);
+    nudgeRig(rigA, sepVec, twoHandA);
+    nudgeRig(rigB, sepVec.clone().negate(), twoHandB);
   }
 }
