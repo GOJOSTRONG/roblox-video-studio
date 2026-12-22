@@ -1,6 +1,6 @@
 {
   "project": "the-weakest-prince",
-  "title": "The Weakest Summoner In Purrfect Harvest",
+  "title": "The Weakest Summoner In Purrfect Harvest (Part 1)",
   "voice": "en-US-AndrewMultilingualNeural",
   "segments": [
     {
@@ -75,15 +75,23 @@
     {
       "id": "p09",
       "tag": "victory",
-      "text": "Zero hits taken. Crowned beside his loyal cats, Gary proved the tiniest summon runs this server.",
+      "text": "Zero hits taken. Crowned beside his loyal cats, Gary thought the battle was finally over.",
       "rate": "+16%",
       "pitch": "+38Hz",
-      "pause_after": 0.08
+      "pause_after": 0.18
+    },
+    {
+      "id": "p10",
+      "tag": "cliffhanger",
+      "text": "Until humiliated Briggs smashed a forbidden Void Crystal on the floor, and two giant crimson eyes opened behind the throne. Subscribe for Part Two!",
+      "rate": "+18%",
+      "pitch": "+36Hz",
+      "pause_after": 0.10
     },
     {
       "id": "end_hold",
       "tag": "silence",
-      "silence": 0.90
+      "silence": 1.35
     }
   ]
 }

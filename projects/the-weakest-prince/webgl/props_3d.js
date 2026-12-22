@@ -426,3 +426,185 @@ export function buildImpactRing3D(colorHex = '#5cf2ff') {
   ring.visible = false;
   return ring;
 }
+
+/** Forbidden Void Summon Crystal (held by Briggs -> smashed into 10 glowing bouncing crystal shards!) */
+export function buildVoidCrystal3D(scene, scale = 1.0) {
+  const crystal = new THREE.Group();
+  const cMat = new THREE.MeshStandardMaterial({
+    color: '#ff1e56', emissive: '#a80044', emissiveIntensity: 1.4,
+    roughness: 0.15, metalness: 0.35,
+  });
+  const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), cMat);
+  core.scale.set(0.75, 1.55, 0.75);
+  core.castShadow = true;
+  crystal.add(core);
+
+  const glow = new THREE.PointLight('#ff2266', 4.5, 10, 1.5);
+  crystal.add(glow);
+  crystal.scale.setScalar(scale);
+  crystal.visible = false;
+  scene.add(crystal);
+
+  // 10 Ballistic Glowing Void Crystal Shards flying & bouncing on smash!
+  const shards = [];
+  const sMat = new THREE.MeshBasicMaterial({ color: '#ff3377' });
+  const sMat2 = new THREE.MeshBasicMaterial({ color: '#b84dff' });
+  for (let i = 0; i < 10; i++) {
+    const r = 0.09 + hash01(i * 19 + 5) * 0.10;
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(r, 0), i % 2 === 0 ? sMat : sMat2);
+    m.visible = false;
+    scene.add(m);
+    const ang = (i / 10) * Math.PI * 2 + hash01(i * 7) * 0.5;
+    const sp = 2.4 + hash01(i * 11 + 2) * 3.8;
+    shards.push({
+      mesh: m, r,
+      v0: [Math.cos(ang) * sp, 3.8 + hash01(i * 17) * 3.8, Math.sin(ang) * sp],
+      omega: [(hash01(i * 23) - 0.5) * 18, (hash01(i * 29) - 0.5) * 16, (hash01(i * 31) - 0.5) * 18],
+    });
+  }
+
+  return {
+    crystal,
+    hideAll() {
+      crystal.visible = false;
+      for (const s of shards) s.mesh.visible = false;
+    },
+    updateShatter(t, tSmash, origin) {
+      if (t < tSmash) {
+        for (const s of shards) s.mesh.visible = false;
+        return;
+      }
+      crystal.visible = false;
+      const dt = t - tSmash;
+      for (const s of shards) {
+        s.mesh.visible = true;
+        const st = evalBallisticBounce({
+          p0: origin, v0: s.v0, dt, g: 26.0, floorY: s.r * 0.9,
+          restitution: 0.45, friction: 0.62, omega: s.omega, maxBounces: 3,
+        });
+        s.mesh.position.set(st.pos[0], st.pos[1], st.pos[2]);
+        s.mesh.rotation.set(st.rot[0], st.rot[1], st.rot[2]);
+      }
+    },
+  };
+}
+
+/** PART 2 CLIFFHANGER: Spinning 3D Void Rift Portal + Colossal Shadowed Cat Silhouette + Giant Glowing Crimson Eyes! */
+export function buildVoidPortalAndEyes3D() {
+  const grp = new THREE.Group();
+  grp.position.set(0.0, 5.15, -8.5);
+  grp.visible = false;
+
+  // Pitch-black abyss inner vortex disc
+  const abyss = new THREE.Mesh(
+    new THREE.CircleGeometry(3.45, 32),
+    new THREE.MeshBasicMaterial({ color: '#07020c', side: THREE.DoubleSide })
+  );
+  grp.add(abyss);
+
+  // Swirling Crimson-Violet Outer Rift Rings
+  const outerRing = new THREE.Mesh(
+    new THREE.RingGeometry(3.35, 3.95, 32),
+    new THREE.MeshBasicMaterial({ color: '#ff1e56', transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+  );
+  outerRing.position.z = 0.05;
+  grp.add(outerRing);
+
+  const runeRing = new THREE.Mesh(
+    new THREE.RingGeometry(3.95, 4.45, 8),
+    new THREE.MeshBasicMaterial({ color: '#a238ff', transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+  );
+  runeRing.position.z = 0.08;
+  grp.add(runeRing);
+
+  // Colossal Dark Cat Silhouette (Giant Void Head + Towering Pointed Cat Ears emerging from rift!)
+  const silMat = new THREE.MeshStandardMaterial({ color: '#11061c', roughness: 0.85, emissive: '#220624', emissiveIntensity: 0.45 });
+  const titanHead = new THREE.Mesh(new THREE.SphereGeometry(2.35, 18, 14), silMat);
+  titanHead.scale.set(1.18, 0.96, 0.65);
+  titanHead.position.set(0, -0.15, 0.12);
+  grp.add(titanHead);
+
+  for (const sx of [-1.65, 1.65]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.25, 4), silMat);
+    ear.position.set(sx, 2.15, 0.12);
+    ear.rotation.z = -sx * 0.14;
+    grp.add(ear);
+    const earGlow = new THREE.Mesh(
+      new THREE.ConeGeometry(0.45, 1.45, 4),
+      new THREE.MeshBasicMaterial({ color: '#ff245c', transparent: true, opacity: 0.55 })
+    );
+    earGlow.position.set(sx * 0.98, 2.02, 0.52);
+    earGlow.rotation.z = -sx * 0.14;
+    grp.add(earGlow);
+  }
+
+  // TWO GIGANTIC GLOWING CRIMSON FELINE SLIT EYES (blink smoothly open from narrow predator slits!)
+  const makeGiantEye = (side) => {
+    const eyePivot = new THREE.Group();
+    eyePivot.position.set(side * 1.18, 0.25, 1.55);
+    eyePivot.rotation.z = -side * deg(12); // fierce predator angle!
+
+    // Outer blazing crimson almond iris
+    const eyeShape = new THREE.Shape();
+    eyeShape.moveTo(-0.76, 0);
+    eyeShape.quadraticCurveTo(0, 0.56, 0.76, 0);
+    eyeShape.quadraticCurveTo(0, -0.44, -0.76, 0);
+    const iris = new THREE.Mesh(
+      new THREE.ShapeGeometry(eyeShape, 16),
+      new THREE.MeshBasicMaterial({ color: '#ff1840', side: THREE.DoubleSide })
+    );
+    eyePivot.add(iris);
+
+    // Bright fiery inner glow core
+    const inner = new THREE.Mesh(
+      new THREE.ShapeGeometry(eyeShape, 14),
+      new THREE.MeshBasicMaterial({ color: '#ff8855', side: THREE.DoubleSide })
+    );
+    inner.scale.set(0.66, 0.66, 1);
+    inner.position.z = 0.03;
+    eyePivot.add(inner);
+
+    // Razor-sharp black vertical feline slit pupil!
+    const slitShape = new THREE.Shape();
+    slitShape.moveTo(0, 0.34);
+    slitShape.quadraticCurveTo(0.14, 0, 0, -0.32);
+    slitShape.quadraticCurveTo(-0.14, 0, 0, 0.34);
+    const slit = new THREE.Mesh(
+      new THREE.ShapeGeometry(slitShape, 10),
+      new THREE.MeshBasicMaterial({ color: '#09020a', side: THREE.DoubleSide })
+    );
+    slit.position.z = 0.06;
+    eyePivot.add(slit);
+
+    return eyePivot;
+  };
+
+  const eyeL = makeGiantEye(-1);
+  const eyeR = makeGiantEye(1);
+  grp.add(eyeL, eyeR);
+
+  const portalLight = new THREE.PointLight('#ff1848', 0.0, 26, 1.2);
+  portalLight.position.set(0, 0.3, 2.8);
+  grp.add(portalLight);
+
+  return {
+    group: grp,
+    update(t, openP, eyeOpenP) {
+      grp.visible = openP > 0.01;
+      if (!grp.visible) return;
+      const sc = 0.05 + openP * 0.95;
+      grp.scale.setScalar(sc);
+      outerRing.rotation.z = t * 2.2;
+      runeRing.rotation.z = -t * 1.45;
+      const pulse = 0.92 + Math.sin(t * 7.5) * 0.08;
+      portalLight.intensity = openP * 11.0 * pulse;
+
+      // Giant crimson eyes blink open smoothly from razor-thin slits -> fierce blazing glare!
+      const ey = Math.max(0.03, eyeOpenP);
+      eyeL.visible = eyeOpenP > 0.02;
+      eyeR.visible = eyeOpenP > 0.02;
+      eyeL.scale.set(1.0, ey, 1.0);
+      eyeR.scale.set(1.0, ey, 1.0);
+    },
+  };
+}

@@ -1,11 +1,11 @@
 {
   "project": "the-weakest-prince",
   "status": "PASS",
-  "word_count": 169,
+  "word_count": 192,
   "pause_count": 2,
   "checks": [
     "Found spoken scripts: script-tts.txt, script-timed.json",
-    "Spoken word count: 169 words",
+    "Spoken word count: 192 words",
     "Intentional dramatic pauses detected: 2",
     "Cross-episode anti-template originality check complete",
     "Custom visual scene renderer detected",

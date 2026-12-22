@@ -1,5 +1,5 @@
 {
- "duration": 60.69,
+ "duration": 69.794,
  "segments": [
   {
    "id": "p01",
@@ -67,16 +67,23 @@
   {
    "id": "p09",
    "tag": "victory",
-   "text": "Zero hits taken. Crowned beside his loyal cats, Gary proved the tiniest summon runs this server.",
+   "text": "Zero hits taken. Crowned beside his loyal cats, Gary thought the battle was finally over.",
    "start": 53.657,
-   "end": 59.39
+   "end": 58.754
+  },
+  {
+   "id": "p10",
+   "tag": "cliffhanger",
+   "text": "Until humiliated Briggs smashed a forbidden Void Crystal on the floor, and two giant crimson eyes opened behind the throne. Subscribe for Part Two!",
+   "start": 59.154,
+   "end": 68.044
   },
   {
    "id": "end_hold",
    "tag": "silence",
    "text": "",
-   "start": 59.79004166666666,
-   "end": 60.69004166666666
+   "start": 68.44433333333333,
+   "end": 69.79433333333333
   }
  ],
  "words": [
@@ -1140,55 +1147,55 @@
   {
    "text": "Zero",
    "start": 53.707,
-   "end": 53.998,
+   "end": 53.955,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "hits",
-   "start": 53.998,
-   "end": 54.203,
+   "start": 53.955,
+   "end": 54.128,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "taken",
-   "start": 54.203,
-   "end": 54.537,
+   "start": 54.128,
+   "end": 54.451,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "Crowned",
-   "start": 54.893,
-   "end": 55.151,
+   "start": 54.785,
+   "end": 55.044,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "beside",
-   "start": 55.151,
-   "end": 55.496,
+   "start": 55.044,
+   "end": 55.442,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "his",
-   "start": 55.496,
-   "end": 55.593,
+   "start": 55.453,
+   "end": 55.572,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "loyal",
-   "start": 55.593,
-   "end": 55.863,
+   "start": 55.572,
+   "end": 55.841,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "cats",
-   "start": 55.863,
+   "start": 55.852,
    "end": 56.358,
    "seg": "p09",
    "tag": "victory"
@@ -1196,58 +1203,219 @@
   {
    "text": "Gary",
    "start": 56.552,
-   "end": 56.832,
+   "end": 56.768,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "proved",
-   "start": 56.832,
-   "end": 57.231,
+   "text": "thought",
+   "start": 56.779,
+   "end": 57.016,
    "seg": "p09",
    "tag": "victory"
   },
   {
    "text": "the",
-   "start": 57.231,
-   "end": 57.307,
+   "start": 57.016,
+   "end": 57.091,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "tiniest",
-   "start": 57.317,
-   "end": 57.867,
+   "text": "battle",
+   "start": 57.102,
+   "end": 57.479,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "summon",
-   "start": 57.878,
-   "end": 58.309,
+   "text": "was",
+   "start": 57.684,
+   "end": 57.802,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "runs",
-   "start": 58.449,
-   "end": 58.707,
+   "text": "finally",
+   "start": 57.813,
+   "end": 58.287,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "this",
-   "start": 58.707,
-   "end": 58.847,
+   "text": "over",
+   "start": 58.287,
+   "end": 58.664,
    "seg": "p09",
    "tag": "victory"
   },
   {
-   "text": "server",
-   "start": 58.858,
-   "end": 59.3,
-   "seg": "p09",
-   "tag": "victory"
+   "text": "Until",
+   "start": 59.204,
+   "end": 59.469,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "humiliated",
+   "start": 59.469,
+   "end": 60.105,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Briggs",
+   "start": 60.115,
+   "end": 60.613,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "smashed",
+   "start": 60.73,
+   "end": 61.27,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "a",
+   "start": 61.355,
+   "end": 61.418,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "forbidden",
+   "start": 61.418,
+   "end": 61.969,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Void",
+   "start": 61.98,
+   "end": 62.425,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Crystal",
+   "start": 62.435,
+   "end": 62.88,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "on",
+   "start": 62.88,
+   "end": 62.965,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "the",
+   "start": 62.976,
+   "end": 63.028,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "floor",
+   "start": 63.039,
+   "end": 63.442,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "and",
+   "start": 63.834,
+   "end": 63.897,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "two",
+   "start": 63.897,
+   "end": 64.162,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "giant",
+   "start": 64.173,
+   "end": 64.533,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "crimson",
+   "start": 64.533,
+   "end": 64.882,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "eyes",
+   "start": 64.988,
+   "end": 65.391,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "opened",
+   "start": 65.539,
+   "end": 65.814,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "behind",
+   "start": 65.825,
+   "end": 66.122,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "the",
+   "start": 66.122,
+   "end": 66.153,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "throne",
+   "start": 66.164,
+   "end": 66.524,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Subscribe",
+   "start": 66.874,
+   "end": 67.276,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "for",
+   "start": 67.276,
+   "end": 67.414,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Part",
+   "start": 67.414,
+   "end": 67.637,
+   "seg": "p10",
+   "tag": "cliffhanger"
+  },
+  {
+   "text": "Two",
+   "start": 67.647,
+   "end": 67.954,
+   "seg": "p10",
+   "tag": "cliffhanger"
   }
  ]
 }
