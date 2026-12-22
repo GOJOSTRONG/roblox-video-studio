@@ -805,6 +805,16 @@ function strikeClashBlend(ev) {
   return 0;
 }
 
+/**
+ * Physical bounce-back separation along contact normal during overshoot recoil:
+ * pinned flush at 0.026 (dist=0.052) during strike & hitStop, then expands smoothly
+ * outward to 0.42 during recoil so blades bounce apart and NEVER cross on release!
+ */
+function strikeHalfThickness(ev) {
+  if (!ev || ev.phase !== 'overshoot') return 0.026;
+  return 0.026 + 0.40 * easeOutQuad(clamp(ev.u / 0.45, 0, 1));
+}
+
 // ============================================================================
 // 7. STATELESS PURE FRAME EVALUATOR: applyTimeline(t)
 // ============================================================================
@@ -1245,6 +1255,7 @@ function applyTimeline(t) {
       dirA: sClash1.dirA, dirB: sClash1.dirB,
       upA: sClash1.upA, upB: sClash1.upB,
       alongA: sClash1.alongA, alongB: sClash1.alongB,
+      halfThickness: strikeHalfThickness(evClash1),
       blend: b1, twoHandA: b1, twoHandB: b1,
     });
     activeClashId = 'clash1_high_block';
@@ -1257,6 +1268,7 @@ function applyTimeline(t) {
       dirA: sParry2.dirA, dirB: sParry2.dirB,
       upA: sParry2.upA, upB: sParry2.upB,
       alongA: sParry2.alongA, alongB: sParry2.alongB,
+      halfThickness: strikeHalfThickness(evParry2),
       blend: b2, twoHandA: 0.0, twoHandB: 0.0,
     });
     activeClashId = 'parry2_side_parry';
@@ -1269,6 +1281,7 @@ function applyTimeline(t) {
       dirA: sDeflect3.dirA, dirB: sDeflect3.dirB,
       upA: sDeflect3.upA, upB: sDeflect3.upB,
       alongA: sDeflect3.alongA, alongB: sDeflect3.alongB,
+      halfThickness: strikeHalfThickness(evDeflect3),
       blend: b3, twoHandA: b3, twoHandB: b3 * 0.85,
     });
     activeClashId = 'deflect3_low_deflect';
@@ -1281,6 +1294,7 @@ function applyTimeline(t) {
       dirA: sSlam4.dirA, dirB: sSlam4.dirB,
       upA: sSlam4.upA, upB: sSlam4.upB,
       alongA: sSlam4.alongA, alongB: sSlam4.alongB,
+      halfThickness: strikeHalfThickness(evSlam4),
       blend: b4, twoHandA: b4, twoHandB: b4,
     });
     activeClashId = 'slam4_diving_block';
@@ -1307,6 +1321,7 @@ function applyTimeline(t) {
         upA: [-0.38, 0.90, 0.22],
         upB: [0.36, 0.90, -0.22],
         alongA: 2.15, alongB: 2.42,
+        halfThickness: strikeHalfThickness(evBreak5),
         blend: lockBlend, twoHandA: lockBlend, twoHandB: lockBlend,
       });
       activeClashId = t >= 11.64 ? 'break5_guard_break' : 'clash5_blade_lock_grind';
