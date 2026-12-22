@@ -1293,19 +1293,19 @@ function applyTimeline(t) {
       // Dynamic grinding contact point: pushed left by Red (9.55->10.50), then driven up-right by Blue (10.50->11.65)!
       const pushLeft = smoothstep(9.55, 10.50, t);
       const revRight = smoothstep(10.50, 11.58, t);
-      const gx = lerp(lerp(0.24, -0.14, pushLeft), 0.36, revRight);
-      const gy = lerp(lerp(2.90, 2.76, pushLeft), 3.16, revRight);
-      const gz = 0.32;
-      const grindVib = Math.sin(t * 140.0) * 0.012;
-      const tilt = lerp(-0.10, 0.14, revRight);
+      const gx = lerp(lerp(0.24, -0.04, pushLeft), 0.36, revRight);
+      const gy = lerp(lerp(2.92, 2.82, pushLeft), 3.14, revRight);
+      const gz = 0.20;
+      const grindVib = Math.sin(t * 140.0) * 0.010;
+      const tilt = lerp(-0.08, 0.10, revRight);
 
       activeClashResult = solvePairedBladeClash(azure, crimson, {
         contactPos: [gx + grindVib, gy, gz],
-        dirA: [0.80 + tilt * 0.20, 0.58, -0.16],
-        dirB: [-0.80 + tilt * 0.20, 0.58, 0.16],
-        upA: [-0.54, 0.80, 0.26],
-        upB: [0.54, 0.80, 0.26],
-        alongA: 2.05, alongB: 2.25,
+        dirA: [0.76 + tilt * 0.15, 0.52, 0.38],
+        dirB: [-0.76 + tilt * 0.15, 0.52, -0.38],
+        upA: [-0.48, 0.84, 0.24],
+        upB: [0.48, 0.84, -0.24],
+        alongA: 2.15, alongB: 2.42,
         blend: lockBlend, twoHandA: lockBlend, twoHandB: lockBlend,
       });
       activeClashId = t >= 11.64 ? 'break5_guard_break' : 'clash5_blade_lock_grind';
@@ -1327,8 +1327,8 @@ function applyTimeline(t) {
 
   // Deterministic outward clearance guard: prevents own/opponent head & torso clipping on ALL
   // non-pinned frames (mid-air, wind-ups, 2-frame strikes, recoils & finisher!) while keeping
-  // pinned steel-to-steel clashes (activePairBlend >= 0.96) locked at exact P_contact!
-  if (activePairBlend < 0.96) {
+  // pinned steel-to-steel clashes (activePairBlend >= 0.99) locked at exact P_contact!
+  if (activePairBlend < 0.99) {
     enforceBladeClearance(azure, [azure, crimson], { headRadius: 0.56, torsoRadius: 0.46, margin: 0.04, twoHandBlend: Math.max(azTwoHand, b6) });
     enforceBladeClearance(crimson, [crimson, azure], { headRadius: 0.56, torsoRadius: 0.46, margin: 0.04, twoHandBlend: crTwoHand });
   }
@@ -1657,6 +1657,7 @@ window.auditFullTimeline = () => {
   let oppHeadPenetrations = 0;
   let oppTorsoPenetrations = 0;
   let bladePassThroughs = 0;
+  const bladePassThroughFrames = [];
   let prevSignedCross = null;
   let prevCrossN = null;
 
@@ -1676,6 +1677,9 @@ window.auditFullTimeline = () => {
         const signed = clashNow.pA.clone().sub(clashNow.pB).dot(cN);
         if (prevSignedCross !== null && Math.abs(signed) > 0.015 && Math.abs(prevSignedCross) > 0.015 && (signed * prevSignedCross) < 0) {
           bladePassThroughs++;
+          if (bladePassThroughFrames.length < 10) {
+            bladePassThroughFrames.push({ f: Number((ts * 60).toFixed(2)), prev: Number(prevSignedCross.toFixed(4)), cur: Number(signed.toFixed(4)) });
+          }
         }
         prevSignedCross = signed;
         prevCrossN = cN;
@@ -1775,6 +1779,7 @@ window.auditFullTimeline = () => {
     torsoPenetrations,
     oppTorsoPenetrations,
     bladePassThroughs,
+    bladePassThroughFrames,
     crossVmMaxDrift: maxDrift,
     crossVmBitIdentical: maxDrift < 1e-12,
     lightHitShake: lightHitAudit.shakeEnergy,

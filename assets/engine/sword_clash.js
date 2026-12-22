@@ -364,6 +364,8 @@ export function solvePairedBladeClash(rigA, rigB, spec) {
   const crossN = new THREE.Vector3().crossVectors(dA, dB);
   if (crossN.lengthSq() < 1e-5) crossN.set(0, 0, 1);
   else crossN.normalize();
+  // Consistent front-to-back flush ordering so blades never flip sides across clashes!
+  if (crossN.z < 0) crossN.negate();
 
   // Half-thickness flush separation (~0.026 each => ~0.052 center-to-center = touching steel!)
   const sep = spec.halfThickness !== undefined ? spec.halfThickness : 0.026;
