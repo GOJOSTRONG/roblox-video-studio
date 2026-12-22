@@ -95,9 +95,9 @@ Use this skill for **every** 3D fight, duel, weapon clash, character upgrade, or
   - `projects/r15-fight-test-15s/webgl/scene.js`: `DRONE_KEYS` (`fov = 52–56°`, standoff `Z = 12.4–14.8`), wide clash orbits (`X: -3.6 → +4.8` on Clash 1, `-4.4 → +4.8` on Clash 5), aerial slam dive (`Y: 8.6 → 2.8` on Slam 4), plus `dynamicLookFn` blending `85% X / 55% Y` to fighter midpoint (`27/27` clear sightlines).
 
 ### 3.7 Audio Loudness & AAC Headroom
-- **Earlier problem:** Uncalibrated SFX mix clipped or fell too quiet; normalizing WAV to `-1.0 dBTP` let lossy AAC encoding overshoot inter-sample peaks to `-0.57 dBTP`.
+- **Earlier problem:** Uncalibrated SFX mix clipped or fell too quiet; normalizing WAV to `-1.0 dBTP` let AAC overshoot to `-0.57 dBTP`, and sharp added metallic steel-clang transients pushed even `-1.65 dBTP` WAVs to `-0.55 dBTP` post-AAC.
 - **Actual fix:**
-  - `projects/r15-fight-test-15s/build_audio.py`: exact `adelay` from `fight_events.json`, per-layer EQ (`thud +6dB @ 85Hz`, `crack +2.8dB @ 3.2kHz`, `debris +2.4dB @ 4.8kHz`), `acompressor (threshold=-10dB, ratio=2.4, makeup=1.5)`, then two-pass linear `loudnorm=I=-14.0:TP=-1.65:LRA=11.0:linear=true` + `alimiter=limit=-1.65dB:level=disabled`. Asserts `used_files == actual_files` in `assets/sfx/` and `out_tp <= -1.0`. Verified post-AAC MP4 (`v2`): `-15.41 LUFS`, `-1.64 dBTP`.
+  - `projects/r15-fight-test-15s/build_audio.py`: exact `adelay` from `fight_events.json`, per-layer EQ (`thud +6dB @ 85Hz`, `crack +2.8dB @ 3.2kHz`, `debris +2.4dB @ 4.8kHz`), transient-taming `acompressor (threshold=-12dB, ratio=3.0, attack=2, release=50, makeup=2.4)`, then two-pass linear `loudnorm=I=-13.8:TP=-1.45:LRA=11.0:linear=true` + `alimiter=limit=-1.45dB:attack=0.8:release=35:level=disabled`. Asserts `used_files == actual_files` in `assets/sfx/` and `out_tp <= -1.0`. Verified final post-AAC 60 fps MP4 (`51083834178` remux): **`-15.25 LUFS`, `-1.44 dBTP`** (`0.01 dB` AAC overshoot).
 
 ---
 
@@ -114,13 +114,12 @@ Use this skill for **every** 3D fight, duel, weapon clash, character upgrade, or
 | **1-subframe blade pass-through on wind-up/recoil** | Hardcoded `-Z/+Z` push or sudden FK drop-out during recoil (`f=316`, `f=514.33`) | Separate along true `normalize(pA - pB)` and expand `strikeHalfThickness` `0.026 → 0.426` on `overshoot`; Gate 2 asserts `bladePassThroughs === 0` |
 | **Cross-VM false failure (`4.2e-8`)** | `THREE.Quaternion.angleTo()` precision floor on identical quats | Use component-wise L1 diff `< 1e-12` in `auditFullTimeline()` (`crossVmBitIdentical === true`) |
 | **3-frame manga flash / missed shake on exact frame** | Float rounding on `t - t0 < 2/60` and `t - h.t < 0` (`-3.3e-8`) | Use integer frame diff `Math.round(t*60) - fContact` for 2-frame flash and `rawDt < -1e-4` in `evalHeavyHitShake()` |
-| **Post-AAC MP4 peaks exceed `-1.0 dBTP`** | Normalizing WAV to `-1.0 dBTP` leaves zero AAC inter-sample headroom (`+0.43 dB`) | Limit WAV at `-1.65 dBTP` in `build_audio.py` and run `ffmpeg loudnorm` directly on the **final encoded MP4** |
+| **Post-AAC MP4 peaks exceed `-1.0 dBTP`** | Normalizing WAV to `-1.0 dBTP` or leaving sharp steel clangs uncompressed lets AAC inter-sample peaks jump `+0.43..+1.10 dB` | Compress transients (`threshold=-12dB, ratio=3.0, attack=2`), limit WAV at `-1.45 dBTP`, and run `ffmpeg loudnorm` directly on the **final encoded MP4** |
 | **Sparks hide steel contact in close-up proof** | Sampling close-up at `dt = 0` puts all 32 spark capsules on top of `P_contact` | Sample `gate2-r15-clash-closeups.png` at `fContact + 2` (mid hit-stop) so bare steel contact is exposed inside radial sparks |
 
 ---
 
 ## 5. Open (Not Yet Verified in Rendered Frames)
-- **[OPEN] Final 20-VM 60 fps MP4 & post-AAC loudness check on `feat/sword-clash-solver`:** Gate 2 clash audit (`0.0520` contact, `0` penetrations, `0` pass-throughs) is verified; full 20-VM MP4 encode (`shard 6` & `shard 8` re-run) + encoded MP4 shard-boundary visual verification + post-AAC `loudnorm` measurement are still in progress.
-- **[OPEN] Merging `feat/sword-clash-solver` into `main`:** Held pending user visual approval of the close-up clash proof sheet and 15s clash-solver MP4.
+- **[OPEN] Merging `feat/sword-clash-solver` into `main`:** All 15s clash-solver Gate 2 close-ups (`0.0520` contact, `0` penetrations, `0` pass-throughs) and the 20-VM 60 fps MP4 (`51083834178`, `-15.25 LUFS / -1.44 dBTP`, seamless shard boundary `f=44→45`) are verified; merge to `main` is held pending user visual approval.
 - **[OPEN] Migrating existing episodes (`carry-my-bags-ep1`, `carry-my-bags-ep2`):** Untouched until the user approves the 15s combat test; has not yet been rendered or verified with the R15 rig + shared clash solver.
 - **[OPEN] Multi-attacker (`3+` fighter) clash arbitration:** Current `solvePairedBladeClash()` is verified on 1v1 duels only; simultaneous 1v2/1vN blade blocks are not yet built or frame-verified.

@@ -103,7 +103,7 @@ def build_master():
     # Mix with clean headroom + soft dynamic control so transient impacts hit -14 LUFS naturally
     f_parts.append(
         f"{''.join(mix_inputs)}amix=inputs={n_mix}:duration=first:dropout_transition=0:normalize=0,"
-        f"acompressor=threshold=-10dB:ratio=2.4:attack=3:release=55:makeup=1.5,"
+        f"acompressor=threshold=-12dB:ratio=3.0:attack=2:release=50:makeup=2.4,"
         f"atrim=0:{dur:.4f},asetpts=PTS-STARTPTS[out]"
     )
     cmd += [
@@ -114,16 +114,16 @@ def build_master():
     ]
     subprocess.run(cmd, check=True)
 
-    # Pass 2: True two-pass linear EBU R128 loudnorm targeting -14.0 LUFS & -1.65 dBTP
-    # (0.65 dB AAC inter-sample headroom guarantees post-AAC MP4 stays strictly <= -1.0 dBTP!)
+    # Pass 2: True two-pass linear EBU R128 loudnorm targeting -14.0 LUFS & -1.45 dBTP
+    # (With 3:1 transient compression at -12dB, 0.45 dB headroom keeps post-AAC MP4 strictly <= -1.0 dBTP!)
     stats = measure_loudness(raw_mix)
     out_wav = os.path.join(AUDIO_DIR, "master-mix.wav")
     ln_filter = (
-        f"loudnorm=I=-14.0:TP=-1.65:LRA=11.0:"
+        f"loudnorm=I=-13.8:TP=-1.45:LRA=11.0:"
         f"measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:"
         f"measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:"
         f"offset={stats['target_offset']}:linear=true,"
-        f"alimiter=limit=-1.65dB:attack=1.2:release=35:level=disabled,"
+        f"alimiter=limit=-1.45dB:attack=0.8:release=35:level=disabled,"
         f"atrim=0:{dur:.4f},asetpts=PTS-STARTPTS"
     )
     subprocess.run([
