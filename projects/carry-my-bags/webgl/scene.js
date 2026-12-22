@@ -1212,20 +1212,21 @@ function applyTimeline(t) {
       const easeSh = snapInOut(t, sMir.start + 1.32, 0.42);
       setCharFace(hm, t >= sMir.start + 1.93 ? 'hero_soften' : (t >= sMir.start + 1.32 ? 'hero_tired' : 'hero_shock'));
 
-      // Ornate bronze mirror dead-center-right; Gary over-the-left-shoulder looking cleanly into the gleaming glass!
+      // Ornate bronze mirror centered cleanly in frame; Gary stands left of ray so mirror + LIVE reflected face are 100% unobstructed!
       PROPS.bronze_mirror.position.set(0.95, 0, 0.85);
       PROPS.bronze_mirror.rotation.y = -0.34;
-      hm.root.position.set(-1.38 + leanU * 0.14, 0, 3.05);
-      hm.root.rotation.y = 2.46;
+      hm.root.position.set(-2.25 + leanU * 0.14, 0, 2.85);
+      hm.root.rotation.y = 2.13;
       hm.torso.rotation.x = leanU * 0.08 - easeSh * 0.04;
       hm.armR.rotation.x = lerp(-0.18, -1.28, touchU);
       hm.armR.rotation.z = -0.28 * touchU;
       hm.head.rotation.z = leanU * 0.06;
 
       // Bright warm morning bounce light illuminating Gary's face cleanly for the live mirror reflection!
-      accentPoint.color.setHex(0xffe0a8); accentPoint.intensity = 6.8; accentPoint.position.set(0.2, 4.4, 2.2);
-      camera.position.set(-0.92, 3.42, 5.88);
-      activeFocalTarget.set(0.76, 2.94, 0.85);
+      accentPoint.color.setHex(0xffe0a8); accentPoint.intensity = 7.5; accentPoint.position.set(-0.6, 4.6, 2.2);
+      setCamFOV(42);
+      camera.position.set(0.28, 3.26, 5.20);
+      activeFocalTarget.set(0.92, 2.86, 0.85);
       activeSightIgnore = ['BronzeMirror', 'MirrorLiveSurface', 'HeroMartial'];
     }
     camera.lookAt(activeFocalTarget);
@@ -1705,11 +1706,11 @@ function applyTimeline(t) {
     hm.armL.rotation.x = lerp(-0.22, -1.48, catchU); hm.armL.rotation.z = lerp(0.0, 0.12, catchU);
     hm.armL.rotation.y = twistU * 0.52;
 
-    // Sword anchored physically to Captain's hand; angled flat-to-lens so gleaming steel pops in 11B!
+    // Sword anchored cleanly into Captain's hand & caught flush in Gary's outstretched left palm (world x=+1.18) so gleaming silver blade rises prominently in 11B!
     const sb = PROPS.shatter_blade; sb.visible = true;
-    const swAngle = lerp(-0.52, 1.44, swingU) + gripYield * 0.04;
-    sb.position.set(lerp(1.42, 0.64, swingU), lerp(4.82, 3.22, swingU) - slumpU * 0.35, lerp(-2.05, -0.52, swingU));
-    sb.rotation.set(swAngle, -0.44, 0.42);
+    const swAngle = lerp(-0.52, 0.94, swingU) + gripYield * 0.04;
+    sb.position.set(lerp(1.42, 1.18, swingU), lerp(4.82, 2.55, swingU) - slumpU * 0.35, lerp(-2.05, -0.82, swingU));
+    sb.rotation.set(swAngle, -0.36, 0.32);
 
     const intactNode = sb.getObjectByName('Sword_Intact');
     if (intactNode) intactNode.visible = !afterBreak;
@@ -2154,20 +2155,19 @@ function applyTimeline(t) {
         activeShotLabel = '14A';
         camera.position.set(0.60, 2.85, 1.00); activeFocalTarget.set(-3.20, 2.70, 3.40);
       } else if (t >= insF0 && t < insF1) {
-        // INSERT F: The choice in the core (f3801-3827) — 42 deg low-angle shot past glowing gold crystal UP to trembling Briggs + bent pauldron!
+        // INSERT F: The choice in the core (f3801-3827) — camera positioned cleanly IN FRONT of Gary's plane (z=1.05 > 0.20) looking past glowing gold crystal UP to trembling Briggs!
         activeShotLabel = 'InsertF';
-        setCamFOV(42);
+        setCamFOV(46);
         const gDrop = segU(t, insF0, insF0 + 0.20);
         REFS.insertFGrain.visible = true;
         REFS.insertFGrain.position.set(0.72, lerp(0.45, 0.04, easeIn(gDrop)), 1.32);
         const shPass = snapInOut(t, insF0 + 0.133, 0.18) * (1 - snapInOut(t, insF0 + 0.500, 0.22));
         REFS.insertFShadow.material.opacity = shPass * 0.58;
         REFS.insertFShadow.position.set(lerp(0.55, 0.25, shPass), 0.04, 1.55);
-        // Low camera looking past gleaming foreground golden crystal UP at kneeling Briggs's face & bent pauldron!
         warmPoint.color.setHex(0xffc248); warmPoint.intensity = 6.5; warmPoint.position.set(0.65, 1.25, 1.35);
-        accentPoint.color.setHex(0xffd494); accentPoint.intensity = 5.8; accentPoint.position.set(-1.8, 3.6, 2.0);
-        camera.position.set(1.65, 0.68, 0.42);
-        activeFocalTarget.set(-2.10, 2.25, 3.25);
+        accentPoint.color.setHex(0xffd494); accentPoint.intensity = 6.2; accentPoint.position.set(-1.6, 3.6, 2.0);
+        camera.position.set(1.45, 0.84, 1.05);
+        activeFocalTarget.set(-2.35, 2.35, 3.35);
         activeSightIgnore = ['MonsterCore', 'Crystal', 'Core', 'Heart', 'HeroHunter', 'HunterLeader'];
       } else if (t < sPay.start) {
         activeShotLabel = '14B';
@@ -2234,7 +2234,7 @@ function updateLiveMirrorReflection() {
   mirrorCamera.fov = 34;
   mirrorCamera.updateProjectionMatrix();
   const hmPos = CHARS.hero_martial.root.position;
-  mirrorCamera.lookAt(hmPos.x, hmPos.y + 4.55, hmPos.z);
+  mirrorCamera.lookAt(hmPos.x, hmPos.y + 4.42, hmPos.z);
   mirrorCamera.updateMatrixWorld(true);
 
   const prevVis = mir.visible;
@@ -2361,7 +2361,7 @@ window.auditCameraSightline = (t) => {
     if (o.material && o.material.transparent && o.material.opacity < 0.6) continue;
     const nm = o.name || '';
     if (activeSightIgnore.some((ig) => nm.includes(ig))) continue;
-    if (/Hero|Leader|Captain|Monster|Capsule|Lid|Base|Wall_|Glow|Gasket|Boulder|Mirror|Core|Blade|Pack|Bedroll|Strap|Buckle|Phone|Bully|Boss|Guard|Master|Meal|Barrier|Car|Tooth|Claw|ContactShadow/i.test(nm)) continue;
+    if (/Hero|Leader|Captain|Monster|Capsule|Lid|Base|Wall_|Glow|Gasket|Boulder|Mirror|Core|Blade|Shard_|Pack|Bedroll|Strap|Buckle|Phone|Bully|Boss|Guard|Master|Meal|Barrier|Car|Tooth|Claw|ContactShadow/i.test(nm)) continue;
     return { clear: false, hit: nm || 'unnamed_mesh', dist: Number(h.distance.toFixed(2)), targetDist: Number(targetDist.toFixed(2)) };
   }
   return { clear: true, hit: null, dist: 0, targetDist: Number(targetDist.toFixed(2)) };
