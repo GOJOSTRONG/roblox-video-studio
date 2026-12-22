@@ -228,17 +228,18 @@ async function main() {
           `0 HEAD/TORSO PEN | 0 BLADE PASS-THROUGH | BIT-IDENTICAL CROSS-VM!\n`,
         );
 
-        // 2B. DEDICATED 9-PANEL CLASH CLOSE-UP PROOF SHEET (Proves Blades Physically Touch!)
+        // 2B. DEDICATED 9-PANEL CLASH CLOSE-UP PROOF SHEET (Sampled at fContact+2 inside hit-stop
+        //     so radial sparks expand cleanly outward leaving bare steel-on-steel contact 100% visible!)
         console.log('=== RENDERING CLASH CLOSE-UP PROOF SHEET ===');
         const clashCloseups = [
-          ['Clash1 HighBlock f159',   159 / 60, [ 0.2, 0.25, 4.4]],
+          ['Clash1 HighBlock f161',   161 / 60, [ 0.2, 0.25, 4.4]],
           ['Clash1 Recoil f168',      168 / 60, [ 0.2, 0.20, 5.2]],
-          ['Clash2 SideParry f252',   252 / 60, [ 0.1, 0.20, 4.4]],
-          ['Clash3 LowDeflect f324',  324 / 60, [-0.1, 0.20, 4.4]],
-          ['Clash4 DivingBlk f510',   510 / 60, [ 0.1, 0.25, 4.6]],
+          ['Clash2 SideParry f254',   254 / 60, [ 0.1, 0.20, 4.4]],
+          ['Clash3 LowDeflect f326',  326 / 60, [-0.1, 0.20, 4.4]],
+          ['Clash4 DivingBlk f512',   512 / 60, [ 0.1, 0.25, 4.6]],
           ['Clash5 GrindEarly f595',  595 / 60, [-0.6, 0.20, 4.4]],
           ['Clash5 GrindShift f650',  650 / 60, [ 0.4, 0.20, 4.4]],
-          ['Clash5 GuardBreak f699',  699 / 60, [ 0.6, 0.25, 4.5]],
+          ['Clash5 GuardBreak f701',  701 / 60, [ 0.6, 0.25, 4.5]],
           ['Finisher Cleave f815',    815 / 60, [ 0.2, 0.25, 4.8]],
         ];
         const cuTmp = [];
