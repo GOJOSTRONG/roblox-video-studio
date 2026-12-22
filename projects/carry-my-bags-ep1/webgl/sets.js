@@ -200,13 +200,12 @@ function buildInstancedArmies(parent) {
     const jx = Math.sin(i * 19.7) * 0.55;
     const jz = Math.cos(i * 31.3) * 0.55;
     const x = (col - 19.5) * 1.95 + jx;
-    // Leave clean hero combat corridor in center-front (|x| < 4.5 for first 3 rows) so hero duelists NEVER ghost!
-    const xAdj = (row < 4 && Math.abs(x) < 4.8) ? (x < 0 ? x - 4.8 : x + 4.8) : x;
+  const xAdj = (Math.abs(x) < 5.4) ? (x < 0 ? x - 5.4 : x + 5.4) : x;
     const z = -11.5 - row * 2.55 + jz;
     bladeSlots.push({ x: xAdj, z, phase: (i % 17) * 0.37, row });
   }
 
-  // 200 Mount Hua Defenders across 25 cols x 8 rows holding the mountain gate behind Tom & Gary (Z=+8..+26)!
+  // 200 Mount Hua Defenders flanking cleanly outside center hero lane (|x| >= 5.8) so duelists NEVER get blocked!
   const huaSlots = [];
   for (let i = 0; i < HUA_N; i++) {
     const col = i % 25;
@@ -214,8 +213,8 @@ function buildInstancedArmies(parent) {
     const jx = Math.sin(i * 23.1) * 0.42;
     const jz = Math.cos(i * 17.9) * 0.40;
     const x = (col - 12.0) * 1.95 + jx;
-    const xAdj = (row < 2 && Math.abs(x) < 3.6) ? (x < 0 ? x - 3.6 : x + 3.6) : x;
-    const z = 8.2 + row * 2.25 + jz;
+    const xAdj = (Math.abs(x) < 5.8) ? (x < 0 ? x - 5.8 : x + 5.8) : x;
+    const z = 9.5 + row * 2.25 + jz;
     huaSlots.push({ x: xAdj, z, phase: (i % 13) * 0.45, row });
   }
 
@@ -256,7 +255,7 @@ export function updateInstancedArmies(armies, t, advance = 0, huaCharge = 0, ret
   for (let i = 0; i < huaSlots.length; i++) {
     const s = huaSlots[i];
     const march = Math.sin(t * 8.2 + s.phase);
-    const z = s.z - huaCharge * 11.5;
+    const z = s.z - huaCharge * 8.5;
     const hop = huaCharge > 0.02 ? Math.abs(march) * 0.16 : Math.abs(Math.sin(t * 2.4 + s.phase)) * 0.03;
 
     _pos.set(s.x, 1.55 + hop, z);
@@ -291,6 +290,15 @@ export function buildAllSets(scene, texLoader, pbr) {
   const refs = {};
   const vfxUpdaters = [];
 
+  const markIgnore = (grp) => grp.traverse((o) => { o.userData.ignoreSightline = true; });
+  const pushVFX = (vfxObj) => {
+    markIgnore(vfxObj.group);
+    vfxUpdaters.push((t) => {
+      if (vfxObj.group.visible) vfxObj.update(t, 1.0);
+      else vfxObj.update(t, 0.0);
+    });
+  };
+
   // --- SET 1: MUDDY DUNGEON GATE ENTRANCE ---
   {
     const g = new THREE.Group();
@@ -311,7 +319,7 @@ export function buildAllSets(scene, texLoader, pbr) {
     const gatePortal = createDimensionalPortalVFX({ preset: 'cyan', radius: 4.2, intensity: 0.85 });
     gatePortal.group.position.set(0, 5.0, -6.2);
     g.add(gatePortal.group);
-    vfxUpdaters.push((t) => gatePortal.update(t));
+    pushVFX(gatePortal);
     refs.sc1Mist = createDeterministicParticles(90, 0x82caf8, 0.14, 0.36, { x: 14, y: 7, z: 12 }); g.add(refs.sc1Mist);
     g.visible = false; scene.add(g); sets[1] = g;
   }
@@ -401,7 +409,7 @@ export function buildAllSets(scene, texLoader, pbr) {
     vortex.group.visible = false;
     g.add(vortex.group);
     refs.sc4Vortex = vortex.group;
-    vfxUpdaters.push((t) => vortex.update(t));
+    pushVFX(vortex);
     refs.sc4Shards = createDeterministicParticles(120, 0x72dcff, 0.24, 0.85, { x: 10, y: 12, z: 10 }); g.add(refs.sc4Shards);
     g.visible = false; scene.add(g); sets[4] = g;
   }
@@ -512,7 +520,7 @@ export function buildAllSets(scene, texLoader, pbr) {
     cultAura.group.visible = false;
     g.add(cultAura.group);
     refs.sc8CultAura = cultAura;
-    vfxUpdaters.push((t) => cultAura.update(t));
+    pushVFX(cultAura);
 
     // Plum-blossom GLSL sword trail arcs for millisecond form drills!
     const arcMat = createPlumSwordArcMaterial(0xff649e, 0xfff2b8);
@@ -562,13 +570,13 @@ export function buildAllSets(scene, texLoader, pbr) {
     garyWarAura.group.visible = false;
     g.add(garyWarAura.group);
     refs.warGaryAura = garyWarAura;
-    vfxUpdaters.push((t) => garyWarAura.update(t));
+    pushVFX(garyWarAura);
 
     const tomWarAura = createPowerAuraVFX({ preset: 'crimson', intensity: 0.95, scale: 1.15 });
     tomWarAura.group.visible = false;
     g.add(tomWarAura.group);
     refs.warTomAura = tomWarAura;
-    vfxUpdaters.push((t) => tomWarAura.update(t));
+    pushVFX(tomWarAura);
 
     // Plum-Blossom & Crimson Battle Sword Trail Arcs!
     const huaArcMat = createPlumSwordArcMaterial(0xff64a2, 0xfff6cc);
@@ -612,7 +620,7 @@ export function buildAllSets(scene, texLoader, pbr) {
     const outPortal = createDimensionalPortalVFX({ preset: 'cyan', radius: 5.8, intensity: 1.15 });
     outPortal.group.position.set(0, 3.8, -5.5); outPortal.group.visible = false; g.add(outPortal.group);
     refs.sc15Portal = outPortal.group;
-    vfxUpdaters.push((t) => outPortal.update(t));
+    pushVFX(outPortal);
 
     // Spark & Plum-Blossom Petal Particles
     refs.warEmbers = createDeterministicParticles(140, 0xff9a38, 0.16, 0.84, { x: 28, y: 12, z: 32 }, 113); g.add(refs.warEmbers);

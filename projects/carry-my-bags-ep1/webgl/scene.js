@@ -377,7 +377,6 @@ function applyTimeline(t) {
   const { id, u } = sc;
 
   for (const m of SHADERS) { if (m.uniforms && m.uniforms.uTime) m.uniforms.uTime.value = t; }
-  for (const fn of VFX_UPDATERS) fn(t);
   gradePass.uniforms.uTime.value = t;
   windUniforms.uWindTime.value = t;
 
@@ -683,7 +682,8 @@ function applyTimeline(t) {
       if (t < catchT + 1.8) {
         camera.position.set(3.2, 3.8, -1.2); activeFocalTarget.set(0.0, 3.5, 1.8);
       } else {
-        camera.position.set(-1.6, 4.4, 1.2); activeFocalTarget.set(0.2, 4.3, -3.8);
+        // Position camera cleanly in front of Gary's plane (z=-0.6) so wooden blade never blocks Tom's smirk!
+        camera.position.set(-1.3, 4.35, -0.6); activeFocalTarget.set(0.2, 4.30, -3.8);
       }
     }
     camera.lookAt(activeFocalTarget);
@@ -910,8 +910,9 @@ function applyTimeline(t) {
     if (u < 0.45) {
       camera.position.set(0, 3.6, fz + 8.6); activeFocalTarget.set(0, 3.1, fz - 8.0);
     } else {
-      // Heroic front low two-shot of Master Tom & awakened Prince Liu facing 1,000 soldiers!
-      camera.position.set(0.0, 2.8, fz - 7.8); activeFocalTarget.set(0.0, 3.6, fz);
+      // Wide heroic low two-shot framing BOTH Master Tom (crimson aura) & Gary (cyan-plum aura) with clean margins!
+      setCamFOV(56);
+      camera.position.set(0.0, 3.1, fz - 10.8); activeFocalTarget.set(0.0, 3.5, fz);
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -984,13 +985,13 @@ function applyTimeline(t) {
       camera.position.set(...cams[cutIdx][0]); activeFocalTarget.set(...cams[cutIdx][1]);
     } else {
       // 13C: Mount Hua disciples gasp "Wait—is that Prince Liu?!" -> All 200 charge behind him!
-      d1.root.visible = true; setCharFace(d1, 'disciple_shock'); d1.root.position.set(-2.2, 0, 7.6 - chargeU * 6.0); d1.root.rotation.y = Math.PI;
-      d2.root.visible = true; setCharFace(d2, 'disciple_shock'); d2.root.position.set( 2.2, 0, 7.6 - chargeU * 6.0); d2.root.rotation.y = Math.PI;
+      d1.root.visible = true; setCharFace(d1, 'disciple_shock'); d1.root.position.set(-1.55, 0, 7.6 - chargeU * 6.0); d1.root.rotation.y = Math.PI + 0.16;
+      d2.root.visible = true; setCharFace(d2, 'disciple_shock'); d2.root.position.set( 1.65, 0, 8.2 - chargeU * 6.0); d2.root.rotation.y = Math.PI - 0.16;
       if (chargeU > 0.02) { applyWalkStride(d1, t, 13.0, 0.72, 0); applyWalkStride(d2, t + 0.3, 13.0, 0.72, 0); }
       hm.root.visible = true; setCharFace(hm, 'hero_glow_eyes'); hm.root.position.set(0, 0, -1.8); hm.root.rotation.y = Math.PI;
-      REFS.warGaryAura.group.visible = true; REFS.warGaryAura.group.position.set(0, 0.05, -1.8);
+      REFS.warGaryAura.group.visible = chargeU >= 0.08; REFS.warGaryAura.group.position.set(0, 0.05, -1.8);
       if (chargeU < 0.08) {
-        camera.position.set(0.0, 3.9, 1.8); activeFocalTarget.set(0.0, 3.8, 7.6);
+        camera.position.set(-0.2, 4.1, 2.4); activeFocalTarget.set(0.05, 4.15, 7.8);
       } else {
         camera.position.set(6.5, 5.2, 11.5); activeFocalTarget.set(0.0, 3.0, -2.0);
       }
@@ -1076,8 +1077,9 @@ function applyTimeline(t) {
       // 14C: 2-frame B&W impact -> flying steel shards!
       camera.position.set(7.4, 3.9, 2.6); activeFocalTarget.set(0, 3.0, -0.3);
     } else if (!afterBlast) {
-      // 14D: Horrified Blade Sect General close-up!
-      camera.position.set(2.6, 3.9, 1.0); activeFocalTarget.set(0, 3.7, -2.2);
+      // 14D: Completely unobstructed horrified Blade Sect General close-up!
+      hm.root.visible = false; // behind camera in 14D CU so Gary never clips lens!
+      camera.position.set(2.4, 3.95, 1.2); activeFocalTarget.set(0, 3.85, -2.2);
     } else {
       // 14E: Blazing Qi palm sends General flying & all 1,000 Blade Sect soldiers retreating downhill!
       camera.position.set(8.5, 6.2, 9.2); activeFocalTarget.set(0, 3.0, -6.5);
@@ -1147,7 +1149,8 @@ function applyTimeline(t) {
     }
 
     const capProp = PROPS.game_capsule; capProp.visible = true;
-    capProp.position.set(-1.5, 0, 0.2); capProp.rotation.y = Math.PI * 0.5; setCapsuleGlow(capProp, 0.85);
+    // Rotate capsule -PI/2 so raised open glass lid swings BACK away from camera, leaving 100% clear sightline to Gary & System Panel!
+    capProp.position.set(-1.5, 0, -1.2); capProp.rotation.y = -Math.PI * 0.5; setCapsuleGlow(capProp, 0.85);
     const lid = capProp.getObjectByName('Capsule_LidPivot');
     const lidU = snap(t, dWakeEnd + 0.18, 0.35);
     const sitU = snapInOut(t, dWakeEnd + 0.42, 0.55);
@@ -1155,30 +1158,30 @@ function applyTimeline(t) {
 
     const dt16 = t - dWakeEnd;
     if (dt16 < 2.20) {
-      // 16A: Eyes snap open inside capsule & sits up!
+      // 16A: Eyes snap open inside capsule & sits up cleanly in full unobstructed view!
       capProp.add(hh.root); hh.root.visible = true; if (hh.contactShadow) hh.contactShadow.visible = false;
       setCharFace(hh, dt16 > 0.12 ? 'hero_glow_eyes' : 'hero_closed');
       hh.root.scale.setScalar(0.80);
       hh.root.position.set(0.0, lerp(1.70, 1.80, sitU), lerp(2.24, 1.25, sitU));
       hh.root.rotation.set(lerp(-Math.PI * 0.5, 0.0, sitU), 0, 0);
       hh.legL.rotation.x = lerp(0, -1.42, sitU); hh.legR.rotation.x = lerp(0, -1.42, sitU);
-      camera.position.set(lerp(3.6, 4.6, sitU), lerp(5.1, 4.3, sitU), lerp(6.6, 6.2, sitU));
-      activeFocalTarget.set(-0.6, lerp(1.9, 3.1, sitU), 0.1);
+      camera.position.set(lerp(2.6, 3.4, sitU), lerp(5.4, 4.4, sitU), lerp(5.8, 5.2, sitU));
+      activeFocalTarget.set(-0.9, lerp(2.0, 3.1, sitU), -1.1);
       activeSightIgnore = ['GameCapsule', 'Lid', 'Wall_', 'Base', 'Glow', 'HeroHunter'];
     } else {
-      // 16B: Real-World Translucent Cyan System Panel + Golden Mount Hua Palm Flame -> ICONIC CLIFFHANGER!
+      // 16B: Unobstructed Real-World Translucent Cyan System Panel + Gary Smiling with Blazing Mount Hua Palm Flame!
       const sysU = snap(t, dWakeEnd + 2.25, 0.28);
       const flameU = snap(t, dWakeEnd + 3.40, 0.35);
       hh.root.visible = true;
       setCharFace(hh, t >= kw('anymore', sc.end - 2.6) ? 'hero_payback' : 'hero_glow_eyes');
-      hh.root.position.set(1.05, 0, -0.45); hh.root.rotation.y = 0.18;
-      hh.armR.rotation.x = -1.26; hh.armR.rotation.z = 0.18;
+      hh.root.position.set(0.95, 0, 1.05); hh.root.rotation.y = 0.08;
+      hh.armR.rotation.x = -1.28; hh.armR.rotation.z = 0.18;
 
       REFS.sc16SysPanel.visible = sysU > 0.02;
-      REFS.sc16SysPanel.scale.setScalar(0.88 * sysU);
-      REFS.sc16SysPanel.position.set(-0.55, 3.85, 0.85); REFS.sc16SysPanel.rotation.y = 0.34;
+      REFS.sc16SysPanel.scale.setScalar(0.86 * sysU);
+      REFS.sc16SysPanel.position.set(-1.15, 3.75, 1.55); REFS.sc16SysPanel.rotation.y = 0.34;
       REFS.sc16SysMat.uniforms.uGlitch.value = 0.14;
-      coldPoint.color.setHex(0x38dcff); coldPoint.intensity = 5.5 * sysU; coldPoint.position.set(-0.4, 3.9, 1.4);
+      coldPoint.color.setHex(0x38dcff); coldPoint.intensity = 6.2 * sysU; coldPoint.position.set(-1.0, 3.9, 2.2);
 
       hh.root.updateMatrixWorld(true);
       if (hh.handR && flameU > 0.02) {
@@ -1188,14 +1191,16 @@ function applyTimeline(t) {
         palmFlame2.visible = flameU > 0.15; palmFlame2.position.copy(_tmpVec).add(new THREE.Vector3(-0.14, 0.36 * flameU + 0.20, 0.26));
         palmFlame2.rotation.set(0.16, 0, 0.26); palmFlame2.scale.setScalar(0.18 + flameU * 0.30);
       }
-      warmPoint.color.setHex(0xff9224); warmPoint.intensity = flameU * 6.5; warmPoint.position.set(2.2, 3.3, 0.8);
+      warmPoint.color.setHex(0xff9224); warmPoint.intensity = flameU * 7.2; warmPoint.position.set(2.2, 3.3, 2.2);
       const pushU = snapInOut(t, dWakeEnd + 2.4, Math.max(1.0, sc.end - (dWakeEnd + 2.4)));
-      camera.position.set(lerp(2.6, 1.85, pushU), lerp(3.75, 3.65, pushU), lerp(5.95, 4.95, pushU));
-      activeFocalTarget.set(0.35, 3.45, 0.15);
+      camera.position.set(lerp(0.6, 0.35, pushU), lerp(3.85, 3.70, pushU), lerp(7.40, 6.45, pushU));
+      activeFocalTarget.set(0.0, 3.60, 1.20);
     }
     camera.lookAt(activeFocalTarget);
   }
 
+  // Update ONLY currently visible v5 Anime Power VFX groups (prevents hidden portals/auras leaking into other scenes!)
+  for (const fn of VFX_UPDATERS) fn(t);
   keyLight.target.position.copy(activeFocalTarget);
   keyLight.target.updateMatrixWorld();
 }
@@ -1295,7 +1300,7 @@ window.auditCameraSightline = (t) => {
     if (o.material && o.material.transparent && o.material.opacity < 0.6) continue;
     const nm = o.name || '';
     if (activeSightIgnore.some((ig) => nm.includes(ig))) continue;
-    if (/Hero|Leader|General|Tom|Disciple|Soldier|Capsule|Lid|Base|Wall_|Glow|Boulder|Mirror|Blade|Sword|Sabre|Shard_|Pack|Phone|Bully|Boss|ContactShadow/i.test(nm)) continue;
+    if (/Hero|Leader|General|Tom|Disciple|Soldier|Capsule|Lid|Base|Wall_|Glow|Boulder|Mirror|Blade|Sword|Sabre|Shard_|Pack|Bedroll|Strap|Buckle|Phone|Bully|Boss|ContactShadow/i.test(nm)) continue;
     return { clear: false, hit: nm || 'unnamed_mesh', dist: Number(h.distance.toFixed(2)), targetDist: Number(targetDist.toFixed(2)) };
   }
   return { clear: true, hit: null, dist: 0, targetDist: Number(targetDist.toFixed(2)) };

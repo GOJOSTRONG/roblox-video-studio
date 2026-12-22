@@ -1,12 +1,12 @@
 {
   "project": "carry-my-bags-ep1",
   "status": "PASS",
-  "word_count": 550,
-  "pause_count": 13,
+  "word_count": 493,
+  "pause_count": 9,
   "checks": [
     "Found spoken scripts: script-tts.txt, script-timed.json",
-    "Spoken word count: 550 words",
-    "Intentional dramatic pauses detected: 13",
+    "Spoken word count: 493 words",
+    "Intentional dramatic pauses detected: 9",
     "Cross-episode anti-template originality check complete",
     "Custom visual scene renderer detected",
     "Original audio/score builder detected",
