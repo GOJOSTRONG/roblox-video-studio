@@ -172,7 +172,7 @@ export function buildAllSets(scene, texLoader) {
     addBox(g, 3.6, 12.2, 3.6, mWall,  6.2, 6.1, -8.5);
     addBox(g, 16.5, 2.8, 3.8, mWall, 0, 11.4, -8.5);
     // Raid staging caution stanchions
-    for (const sx of (-8.5, 8.5)) {
+    for (const sx of [-8.5, 8.5]) {
       addCyl(g, 0.20, 0.24, 3.4, 8, mSteel, sx, 1.7, -3.5);
       addBox(g, 0.55, 0.55, 0.55, new THREE.MeshStandardMaterial({ color: 0x32b8ff, emissive: 0x1ea8ff, emissiveIntensity: 1.4 }), sx, 3.55, -3.5, 0, 0, 0, false, false);
     }
