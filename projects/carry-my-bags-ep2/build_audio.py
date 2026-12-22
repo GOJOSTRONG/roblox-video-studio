@@ -325,7 +325,7 @@ def main():
         "dead":     round(find_word_time(enriched_words, "e2_s07_leave", "dead", 76.0), 3),
         "snapped":  round(find_word_time(enriched_words, "e2_s09_snap", "snapped", 102.0), 3),
         "quiet":    round(find_word_time(enriched_words, "e2_s11_quiet", "quiet", 118.0), 3),
-        "crown":    round(find_word_time(enriched_words, "e2_s14_crown", "crown", 150.0), 3),
+        "crown":    round(find_word_time(enriched_words, "e2_s14_combo", "crown", 150.0), 3),
         "carry":    round(find_word_time(enriched_words, "e2_s16_payback", "carry", dur - 4.2), 3),
     }
 
@@ -448,9 +448,9 @@ def main():
         # Sc 14: ULTRA-PRECISE MILLISECOND MOUNT HUA COUNTER-COMBO -> IRON CROWN KNOCKED FLYING!
         (sfx("sword_slash_whoosh.wav"),S(14) + 0.55, 0.26, 0.76, 0.005, 0.04, False, 0.0),
         (sfx("sword_slash_whoosh.wav"),S(14) + 1.35, 0.26, 0.78, 0.005, 0.04, False, 0.0),
-        (sfx("boulder_fist_hit.wav"),  sm["e2_s14_crown"]["start"] + 0.25, 0.42, 0.84, 0.005, 0.08, False, 0.0),
-        (sfx("boulder_fist_hit.wav"),  sm["e2_s14_crown"]["start"] + 0.72, 0.42, 0.86, 0.005, 0.08, False, 0.0),
-        (sfx("boulder_fist_hit.wav"),  sm["e2_s14_crown"]["start"] + 1.18, 0.44, 0.88, 0.005, 0.08, False, 0.0),
+        (sfx("boulder_fist_hit.wav"),  sm["e2_s14_combo"]["start"] + 2.35, 0.42, 0.84, 0.005, 0.08, False, 0.0),
+        (sfx("boulder_fist_hit.wav"),  sm["e2_s14_combo"]["start"] + 2.82, 0.42, 0.86, 0.005, 0.08, False, 0.0),
+        (sfx("boulder_fist_hit.wav"),  sm["e2_s14_combo"]["start"] + 3.28, 0.44, 0.88, 0.005, 0.08, False, 0.0),
         (sfx("crown_knock_ping.wav"),  keywords["crown"] - 0.15, 0.75, 0.90, 0.005, 0.10, False, 0.0),
         (sfx("impact-bass-1.mp3"),     keywords["crown"] - 0.10, 1.15, 0.78, 0.005, 0.28, False, 0.045),
         # Sc 15: Enraged lunge -> 600ms SILENCE COIL #2 -> ONE-STRIKE QI PALM CORE DETONATION!
