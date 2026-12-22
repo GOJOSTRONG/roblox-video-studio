@@ -59,6 +59,12 @@ const _qPushW = new THREE.Quaternion();
 const _qParentW = new THREE.Quaternion();
 const _qParentInv = new THREE.Quaternion();
 const _qBoneW = new THREE.Quaternion();
+const _qCurveComp = new THREE.Quaternion();
+const _vLocalBase = new THREE.Vector3(0, 0, 0.22);
+const _vLocalTip = new THREE.Vector3();
+const _vLocalBladePt = new THREE.Vector3();
+const _vTotalHandOffW = new THREE.Vector3();
+const _vXAxis = new THREE.Vector3(1, 0, 0);
 
 function clamp(v, lo, hi) {
   return v < lo ? lo : (v > hi ? hi : v);
@@ -218,32 +224,52 @@ export function solveSwordToContact(rig, spec) {
   const uh = spec.bladeUpHint || [0, 1, 0];
   _vUpHint.set(uh[0], uh[1], uh[2]).normalize();
 
+  // Read exact weapon TipSocket local offset so curved katana/odachi segments hit P_contact to 0.0001!
+  let tipNode = null;
+  if (rig.weapons.R) {
+    rig.weapons.R.traverse((o) => {
+      if (!tipNode && o.name && o.name.endsWith('_TipSocket')) tipNode = o;
+    });
+  }
+  if (tipNode) {
+    _vLocalTip.copy(tipNode.position);
+  } else {
+    _vLocalTip.set(0, 0, (spec.bladeLen || 3.65) + 0.22);
+  }
+  const segDy = _vLocalTip.y - _vLocalBase.y;
+  const segDz = _vLocalTip.z - _vLocalBase.z;
+  const segLen = Math.hypot(segDy, segDz);
+  const curveAngle = Math.atan2(segDy, segDz); // tilts local +Z onto actual base->TipSocket chord
+  _qCurveComp.setFromAxisAngle(_vXAxis, curveAngle);
+
   upperArmR.getWorldPosition(_vShWorld);
   const L1 = R15_DIM.UPPER_ARM_LEN;
   const L2 = R15_DIM.LOWER_ARM_LEN;
   const maxReach = (L1 + L2) - 0.06; // 1.58: guarantees athletic elbow bend!
   const rAllow = maxReach * 0.91;    // 1.44: strict margin inside reach sphere!
   const minReach = 0.56;
-  const bladeLen = spec.bladeLen || 3.65;
   const sMin = 0.90;
-  const sMax = bladeLen - 0.22;
+  const sMax = Math.max(1.4, segLen - 0.22);
   const prefAlong = clamp(spec.preferredAlong !== undefined ? spec.preferredAlong : 2.10, sMin, sMax);
 
-  // 2-pass reachable-cone projection (converges mountOffW & guarantees zero IK clamping!)
+  const computeHandQuat = (dir, upHint, outQ) => {
+    buildHandQuatFromDir(dir, upHint, outQ);
+    outQ.multiply(_qCurveComp); // maps actual base->TipSocket vector onto `dir`!
+  };
+
+  // 2-pass reachable-cone projection (converges mount+base offset & guarantees zero IK clamping!)
+  const _vBaseOffLocal = _vMountOffLocal.clone().add(_vLocalBase);
   for (let iter = 0; iter < 2; iter++) {
-    buildHandQuatFromDir(_vBladeDir, _vUpHint, _qDesHandW);
-    _vMountOffW.copy(_vMountOffLocal).applyQuaternion(_qDesHandW);
+    computeHandQuat(_vBladeDir, _vUpHint, _qDesHandW);
+    _vMountOffW.copy(_vBaseOffLocal).applyQuaternion(_qDesHandW);
     _vVecA.copy(_vContact).sub(_vMountOffW).sub(_vShWorld);
     const distA = _vVecA.length();
 
     if (distA > rAllow && distA > 1e-4) {
       _vUA.copy(_vVecA).divideScalar(distA);
-      // Max angle theta between uA and D so line (P_contact - s*D) passes within rAllow of shoulder
-      // AND intersects valid steel range [sMin, sMax]!
       let sinMax = clamp(rAllow / distA, 0.05, 0.999);
       let cosMin = Math.sqrt(Math.max(0, 1.0 - sinMax * sinMax));
 
-      // Also ensure sClosest isn't so small/large that sMin..sMax falls outside the sphere!
       const cosForMaxS = (distA * distA + sMax * sMax - rAllow * rAllow) / (2 * distA * sMax);
       if (distA > sMax) {
         cosMin = Math.max(cosMin, clamp(cosForMaxS, 0.0, 0.998));
@@ -263,9 +289,9 @@ export function solveSwordToContact(rig, spec) {
     }
   }
 
-  // Final world hand frame & mount offset for converged reachable bladeDir
-  buildHandQuatFromDir(_vBladeDir, _vUpHint, _qDesHandW);
-  _vMountOffW.copy(_vMountOffLocal).applyQuaternion(_qDesHandW);
+  // Final world hand frame & exact curved-segment offset for converged reachable bladeDir
+  computeHandQuat(_vBladeDir, _vUpHint, _qDesHandW);
+  _vMountOffW.copy(_vBaseOffLocal).applyQuaternion(_qDesHandW);
   _vVecA.copy(_vContact).sub(_vMountOffW).sub(_vShWorld);
 
   const sClosest = _vVecA.dot(_vBladeDir);
@@ -283,8 +309,11 @@ export function solveSwordToContact(rig, spec) {
     sChosen = Math.abs(candHi - prefAlong) <= Math.abs(candLo - prefAlong) ? candHi : candLo;
   }
 
-  _vMountPosW.copy(_vContact).addScaledVector(_vBladeDir, -sChosen);
-  _vWristPosW.copy(_vMountPosW).sub(_vMountOffW);
+  // Exact point along actual curved blade segment (localBase -> localTip) at distance sChosen!
+  const uBlade = clamp(sChosen / Math.max(1e-5, segLen), 0.15, 0.92);
+  _vLocalBladePt.copy(_vLocalBase).lerp(_vLocalTip, uBlade).add(_vMountOffLocal);
+  _vTotalHandOffW.copy(_vLocalBladePt).applyQuaternion(_qDesHandW);
+  _vWristPosW.copy(_vContact).sub(_vTotalHandOffW);
 
   // Transform target wrist into UpperTorso local space & solve analytical 2-bone Right Arm IK
   _mChestInv.copy(upperTorso.matrixWorld).invert();
@@ -364,8 +393,9 @@ export function solvePairedBladeClash(rigA, rigB, spec) {
   const crossN = new THREE.Vector3().crossVectors(dA, dB);
   if (crossN.lengthSq() < 1e-5) crossN.set(0, 0, 1);
   else crossN.normalize();
-  // Consistent front-to-back flush ordering so blades never flip sides across clashes!
-  if (crossN.z < 0) crossN.negate();
+  // Natural non-crossing shoulder-side flush ordering: Blue's sword arm is on -Z,
+  // Red's sword arm is on +Z, so keeping offA.z < 0 & offB.z > 0 prevents crossing on approach!
+  if (crossN.z > 0) crossN.negate();
 
   // Half-thickness flush separation (~0.026 each => ~0.052 center-to-center = touching steel!)
   const sep = spec.halfThickness !== undefined ? spec.halfThickness : 0.026;
@@ -481,4 +511,40 @@ export function enforceBladeClearance(rig, targets, opts = {}) {
     rig.root.updateMatrixWorld(true);
   }
   return adjusted;
+}
+
+/**
+ * Deterministic non-crossing blade separation during idle/wind-up frames (when no
+ * clash is active) so opposing blades never accidentally pass through each other
+ * before the 2-frame strike begins! Keeps Blue (-Z) and Red (+Z) on their own sides.
+ */
+export function enforceNonClashBladeSeparation(rigA, rigB, minSep = 0.28, twoHandA = 0, twoHandB = 0) {
+  for (let iter = 0; iter < 4; iter++) {
+    const clash = measureBladeClash(rigA, rigB);
+    if (clash.dist >= minSep || clash.uA < 0.04 || clash.uA > 0.96 || clash.uB < 0.04 || clash.uB > 0.96) break;
+    const pen = minSep - clash.dist;
+    const nudgeRig = (rig, zSign, twoH) => {
+      const seg = getBladeSegment(rig);
+      const esc = new THREE.Vector3(0, 0.15, zSign).normalize();
+      const rotAxis = new THREE.Vector3().crossVectors(seg.dir, esc);
+      if (rotAxis.lengthSq() < 1e-5) rotAxis.set(0, 1, 0);
+      else rotAxis.normalize();
+      const ang = clamp(Math.atan2(pen * 0.65 + 0.03, 1.5), 0.03, 0.28);
+      const applyW = (bone, a) => {
+        bone.parent.getWorldQuaternion(_qParentW);
+        bone.getWorldQuaternion(_qBoneW);
+        _qPushW.setFromAxisAngle(rotAxis, a);
+        _qBoneW.premultiply(_qPushW);
+        _qParentInv.copy(_qParentW).invert();
+        bone.quaternion.multiplyQuaternions(_qParentInv, _qBoneW);
+      };
+      applyW(rig.bones.upperArmR, ang * 0.45);
+      rig.root.updateMatrixWorld(true);
+      applyW(rig.bones.handR, ang * 0.55);
+      if (twoH > 0.01) rig.solveTwoHandGrip(twoH);
+      rig.root.updateMatrixWorld(true);
+    };
+    nudgeRig(rigA, -1.0, twoHandA);
+    nudgeRig(rigB, +1.0, twoHandB);
+  }
 }

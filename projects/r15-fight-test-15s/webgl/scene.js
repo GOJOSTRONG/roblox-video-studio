@@ -31,6 +31,7 @@ import { applyDroneCamera } from '/assets/engine/drone_camera.js';
 import {
   solvePairedBladeClash, solveSwordToContact, getBladeSegment,
   measureBladeClash, measureBladeBodyClearance, enforceBladeClearance,
+  enforceNonClashBladeSeparation,
 } from '/assets/engine/sword_clash.js';
 import { CinematicGradeAOShader, createSlashArcMaterial, createShockRingMaterial } from './shaders.js';
 import { buildArena, updateDebrisBurst, updateSparkBurst } from './arena.js';
@@ -1294,17 +1295,17 @@ function applyTimeline(t) {
       const pushLeft = smoothstep(9.55, 10.50, t);
       const revRight = smoothstep(10.50, 11.58, t);
       const gx = lerp(lerp(0.24, -0.04, pushLeft), 0.36, revRight);
-      const gy = lerp(lerp(2.92, 2.82, pushLeft), 3.14, revRight);
-      const gz = 0.20;
+      const gy = lerp(lerp(2.94, 2.84, pushLeft), 3.16, revRight);
+      const gz = 0.24;
       const grindVib = Math.sin(t * 140.0) * 0.010;
-      const tilt = lerp(-0.08, 0.10, revRight);
+      const tilt = lerp(-0.06, 0.08, revRight);
 
       activeClashResult = solvePairedBladeClash(azure, crimson, {
         contactPos: [gx + grindVib, gy, gz],
-        dirA: [0.76 + tilt * 0.15, 0.52, 0.38],
-        dirB: [-0.76 + tilt * 0.15, 0.52, -0.38],
-        upA: [-0.48, 0.84, 0.24],
-        upB: [0.48, 0.84, -0.24],
+        dirA: [0.74 + tilt * 0.12, 0.42, 0.52],
+        dirB: [-0.74 + tilt * 0.12, 0.38, -0.56],
+        upA: [-0.38, 0.90, 0.22],
+        upB: [0.36, 0.90, -0.22],
         alongA: 2.15, alongB: 2.42,
         blend: lockBlend, twoHandA: lockBlend, twoHandB: lockBlend,
       });
@@ -1329,6 +1330,9 @@ function applyTimeline(t) {
   // non-pinned frames (mid-air, wind-ups, 2-frame strikes, recoils & finisher!) while keeping
   // pinned steel-to-steel clashes (activePairBlend >= 0.99) locked at exact P_contact!
   if (activePairBlend < 0.99) {
+    if (activePairBlend < 0.08) {
+      enforceNonClashBladeSeparation(azure, crimson, 0.30, Math.max(azTwoHand, b6), crTwoHand);
+    }
     enforceBladeClearance(azure, [azure, crimson], { headRadius: 0.56, torsoRadius: 0.46, margin: 0.04, twoHandBlend: Math.max(azTwoHand, b6) });
     enforceBladeClearance(crimson, [crimson, azure], { headRadius: 0.56, torsoRadius: 0.46, margin: 0.04, twoHandBlend: crTwoHand });
   }
