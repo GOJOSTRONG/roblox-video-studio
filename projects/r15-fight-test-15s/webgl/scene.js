@@ -56,37 +56,41 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(RW, RH, false);
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.14;
+renderer.toneMappingExposure = 1.24;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x18243a);
-scene.fog = new THREE.FogExp2(0x283044, 0.0115);
+scene.background = new THREE.Color(0x6e8fb8);
+scene.fog = new THREE.FogExp2(0x98b0cc, 0.0062);
 
 const camera = new THREE.PerspectiveCamera(54, W / H, 0.2, 240);
 
-// 3-Point Sunlit Dusk Martial Lighting (warm sunset key, cool twilight sky fill, crisp rim!)
-const hemi = new THREE.HemisphereLight(0x88a8dc, 0x3c3438, 0.85);
+// Crisp Golden-Hour 3-Point Martial Lighting (bright enough to showcase every R15 joint & planted sole!)
+const hemi = new THREE.HemisphereLight(0xd2e4ff, 0x766c64, 1.55);
 scene.add(hemi);
 
-const sunKey = new THREE.DirectionalLight(0xffdfb6, 2.35);
-sunKey.position.set(14, 22, 16);
+const sunKey = new THREE.DirectionalLight(0xfff1d6, 3.05);
+sunKey.position.set(14, 24, 16);
 sunKey.castShadow = true;
 const shSize = FAST_SHADOW ? 1024 : 2048;
 sunKey.shadow.mapSize.set(shSize, shSize);
 sunKey.shadow.camera.near = 2;
 sunKey.shadow.camera.far = 65;
-sunKey.shadow.camera.left = -14;
-sunKey.shadow.camera.right = 14;
-sunKey.shadow.camera.top = 16;
-sunKey.shadow.camera.bottom = -12;
+sunKey.shadow.camera.left = -16;
+sunKey.shadow.camera.right = 16;
+sunKey.shadow.camera.top = 18;
+sunKey.shadow.camera.bottom = -14;
 sunKey.shadow.bias = -0.0005;
 scene.add(sunKey);
 
-const rimLight = new THREE.DirectionalLight(0x6ecbff, 1.05);
-rimLight.position.set(-14, 10, -14);
+const frontBounce = new THREE.DirectionalLight(0xc2dcff, 1.15);
+frontBounce.position.set(-4, 9, 18);
+scene.add(frontBounce);
+
+const rimLight = new THREE.DirectionalLight(0x92dcff, 1.25);
+rimLight.position.set(-14, 12, -14);
 scene.add(rimLight);
 
 const impactLight = new THREE.PointLight(0xffdf9a, 0, 14, 1.8);
@@ -423,91 +427,91 @@ const YAW_AZ = Math.PI * 0.5;
 const YAW_CR = -Math.PI * 0.5;
 
 const AZURE_FOOT_L = [
-  { tArrive: 2.10, pos: [-1.52, 0, -0.52], yaw: YAW_AZ - 0.12 },
-  // Step 1 forward approach for Clash 1
-  { tLift: 2.25, tArrive: 2.58, pos: [-0.72, 0, -0.50], yaw: YAW_AZ - 0.10, liftH: 0.44 },
-  // Slight anchor shift on Clash 1 recoil
-  { tLift: 3.74, tArrive: 3.98, pos: [-0.88, 0, -0.54], yaw: YAW_AZ - 0.14, liftH: 0.30 },
-  // Deep forward lunge front foot for Slash 2 (f=336, t=5.60s)
-  { tLift: 5.05, tArrive: 5.36, pos: [-0.10, 0, -0.50], yaw: YAW_AZ - 0.08, liftH: 0.48 },
+  { tArrive: 2.10, pos: [-2.52, 0, -0.50], yaw: YAW_AZ - 0.12 },
+  // Step 1 forward approach for Clash 1 (clean 4.6-unit sword-length spacing!)
+  { tLift: 2.25, tArrive: 2.58, pos: [-1.85, 0, -0.48], yaw: YAW_AZ - 0.10, liftH: 0.44 },
+  // Recoil anchor shift after Clash 1 parry
+  { tLift: 3.74, tArrive: 3.98, pos: [-2.05, 0, -0.52], yaw: YAW_AZ - 0.14, liftH: 0.30 },
+  // Forward lunge front foot for Slash 2 (f=336, t=5.60s)
+  { tLift: 5.05, tArrive: 5.36, pos: [-0.90, 0, -0.48], yaw: YAW_AZ - 0.08, liftH: 0.48 },
   // Re-plant for Rising Uppercut Launch 3 (f=420, t=7.00s)
-  { tLift: 6.32, tArrive: 6.62, pos: [-0.28, 0, -0.52], yaw: YAW_AZ - 0.10, liftH: 0.38 },
+  { tLift: 6.32, tArrive: 6.62, pos: [-1.15, 0, -0.50], yaw: YAW_AZ - 0.10, liftH: 0.38 },
   // Step back to coil for Aerial Leap (t=10.75s)
-  { tLift: 9.45, tArrive: 9.85, pos: [-0.78, 0, -0.50], yaw: YAW_AZ - 0.08, liftH: 0.42 },
+  { tLift: 9.45, tArrive: 9.85, pos: [-1.75, 0, -0.48], yaw: YAW_AZ - 0.08, liftH: 0.42 },
 ];
 
 const AZURE_FOOT_R = [
-  { tArrive: 2.10, pos: [-2.48, 0, +0.52], yaw: YAW_AZ + 0.18 },
+  { tArrive: 2.10, pos: [-3.46, 0, +0.50], yaw: YAW_AZ + 0.18 },
   // Step 1 trailing anchor foot up for Clash 1
-  { tLift: 2.66, tArrive: 2.98, pos: [-1.62, 0, +0.52], yaw: YAW_AZ + 0.18, liftH: 0.42 },
+  { tLift: 2.66, tArrive: 2.98, pos: [-2.72, 0, +0.50], yaw: YAW_AZ + 0.18, liftH: 0.42 },
   // Recoil anchor step
-  { tLift: 3.96, tArrive: 4.22, pos: [-1.74, 0, +0.54], yaw: YAW_AZ + 0.20, liftH: 0.32 },
+  { tLift: 3.96, tArrive: 4.22, pos: [-2.90, 0, +0.52], yaw: YAW_AZ + 0.20, liftH: 0.32 },
   // Planted back lunge foot stays ROCK SOLID through Slash 2 (5.05..5.85), then closes up for Launch 3!
-  { tLift: 6.02, tArrive: 6.32, pos: [-1.18, 0, +0.52], yaw: YAW_AZ + 0.18, liftH: 0.40 },
+  { tLift: 6.02, tArrive: 6.32, pos: [-2.05, 0, +0.50], yaw: YAW_AZ + 0.18, liftH: 0.40 },
   // Coil foot for Aerial Leap
-  { tLift: 9.88, tArrive: 10.24, pos: [-1.62, 0, +0.52], yaw: YAW_AZ + 0.16, liftH: 0.42 },
+  { tLift: 9.88, tArrive: 10.24, pos: [-2.62, 0, +0.50], yaw: YAW_AZ + 0.16, liftH: 0.42 },
 ];
 
 const CRIMSON_FOOT_L = [
-  { tArrive: 0.00, pos: [2.42, 0, +0.52], yaw: YAW_CR - 0.12 },
-  // Approach step toward center for Clash 1
-  { tLift: 2.18, tArrive: 2.52, pos: [1.05, 0, +0.50], yaw: YAW_CR - 0.10, liftH: 0.46 },
+  { tArrive: 0.00, pos: [3.25, 0, +0.50], yaw: YAW_CR - 0.12 },
+  // Approach step toward center for Clash 1 (center ~+2.35 => dx=4.65 clean blade clash!)
+  { tLift: 2.18, tArrive: 2.52, pos: [1.92, 0, +0.48], yaw: YAW_CR - 0.10, liftH: 0.46 },
   // Recoil wide after Clash 1 parry
-  { tLift: 3.76, tArrive: 4.02, pos: [1.34, 0, +0.54], yaw: YAW_CR - 0.14, liftH: 0.34 },
+  { tLift: 3.76, tArrive: 4.02, pos: [2.25, 0, +0.52], yaw: YAW_CR - 0.14, liftH: 0.34 },
   // Hit stagger step back after Slash 2 (t=5.60s)
-  { tLift: 5.72, tArrive: 6.00, pos: [1.62, 0, +0.54], yaw: YAW_CR - 0.12, liftH: 0.32 },
+  { tLift: 5.72, tArrive: 6.00, pos: [2.52, 0, +0.52], yaw: YAW_CR - 0.12, liftH: 0.32 },
   // Return stride after recovering from Launch Drop (t=9.00s..10.60s)
-  { tLift: 9.00, tArrive: 9.01, pos: [4.38, 0, +0.62], yaw: YAW_CR - 0.12, liftH: 0.0 },
-  { tLift: 9.15, tArrive: 9.52, pos: [3.10, 0, +0.54], yaw: YAW_CR - 0.10, liftH: 0.46 },
-  { tLift: 9.95, tArrive: 10.32, pos: [1.82, 0, +0.52], yaw: YAW_CR - 0.10, liftH: 0.46 },
-  // Forced slide-brace back after Climax Finisher (11.87s..12.35s)
-  { tLift: 11.88, tArrive: 12.26, pos: [3.22, 0, +0.56], yaw: YAW_CR - 0.12, liftH: 0.18 },
+  { tLift: 9.00, tArrive: 9.01, pos: [5.22, 0, +0.62], yaw: YAW_CR - 0.12, liftH: 0.0 },
+  { tLift: 9.15, tArrive: 9.52, pos: [3.90, 0, +0.52], yaw: YAW_CR - 0.10, liftH: 0.46 },
+  { tLift: 9.95, tArrive: 10.32, pos: [2.65, 0, +0.50], yaw: YAW_CR - 0.10, liftH: 0.46 },
+  // Forced slide-brace back after Climax Finisher (11.87s..12.35s) -> clean open hero framing!
+  { tLift: 11.88, tArrive: 12.26, pos: [3.85, 0, +0.54], yaw: YAW_CR - 0.12, liftH: 0.18 },
 ];
 
 const CRIMSON_FOOT_R = [
-  { tArrive: 0.00, pos: [3.26, 0, -0.52], yaw: YAW_CR + 0.16 },
+  { tArrive: 0.00, pos: [4.12, 0, -0.50], yaw: YAW_CR + 0.16 },
   // Trailing anchor step for Clash 1
-  { tLift: 2.58, tArrive: 2.94, pos: [1.96, 0, -0.52], yaw: YAW_CR + 0.16, liftH: 0.44 },
+  { tLift: 2.58, tArrive: 2.94, pos: [2.80, 0, -0.50], yaw: YAW_CR + 0.16, liftH: 0.44 },
   // Recoil anchor step
-  { tLift: 4.00, tArrive: 4.26, pos: [2.24, 0, -0.54], yaw: YAW_CR + 0.18, liftH: 0.32 },
+  { tLift: 4.00, tArrive: 4.26, pos: [3.12, 0, -0.52], yaw: YAW_CR + 0.18, liftH: 0.32 },
   // Stagger anchor step after Slash 2
-  { tLift: 5.95, tArrive: 6.22, pos: [2.44, 0, -0.54], yaw: YAW_CR + 0.16, liftH: 0.30 },
+  { tLift: 5.95, tArrive: 6.22, pos: [3.38, 0, -0.52], yaw: YAW_CR + 0.16, liftH: 0.30 },
   // Return stride after Launch Drop
-  { tLift: 9.00, tArrive: 9.01, pos: [5.24, 0, -0.34], yaw: YAW_CR + 0.16, liftH: 0.0 },
-  { tLift: 9.55, tArrive: 9.92, pos: [3.95, 0, -0.50], yaw: YAW_CR + 0.16, liftH: 0.44 },
-  { tLift: 10.35, tArrive: 10.70, pos: [2.68, 0, -0.52], yaw: YAW_CR + 0.16, liftH: 0.44 },
+  { tLift: 9.00, tArrive: 9.01, pos: [6.08, 0, -0.34], yaw: YAW_CR + 0.16, liftH: 0.0 },
+  { tLift: 9.55, tArrive: 9.92, pos: [4.78, 0, -0.50], yaw: YAW_CR + 0.16, liftH: 0.44 },
+  { tLift: 10.35, tArrive: 10.70, pos: [3.52, 0, -0.50], yaw: YAW_CR + 0.16, liftH: 0.44 },
   // Forced slide-brace back after Climax Finisher
-  { tLift: 11.92, tArrive: 12.32, pos: [4.14, 0, -0.56], yaw: YAW_CR + 0.16, liftH: 0.16 },
+  { tLift: 11.92, tArrive: 12.32, pos: [4.75, 0, -0.54], yaw: YAW_CR + 0.16, liftH: 0.16 },
 ];
 
 // ============================================================================
-// 4. CINEMATIC DRONE CAMERA WAYPOINTS (Smooth Orbit, Dive, Follow & Banking!)
+// 4. CINEMATIC DRONE CAMERA WAYPOINTS (Full-Body 9:16 Framing, Zero Pillar Block!)
 // ============================================================================
 const DRONE_KEYS = [
-  // Opening high perch establish -> aggressive downward dive following Azure's drop!
-  { t: 0.00, pos: [-9.2, 11.2, 11.2], look: [-4.6, 9.2, 0.0], fov: 50, bankBias:  0.04 },
-  { t: 0.55, pos: [-8.0, 10.6, 10.2], look: [-4.1, 8.2, 0.0], fov: 52, bankBias: -0.08 },
-  { t: 1.20, pos: [-5.6,  2.7,  9.2], look: [-2.1, 2.0, 0.0], fov: 56, bankBias: -0.10 }, // Exact drop impact!
-  { t: 1.70, pos: [-3.4,  2.2,  8.6], look: [-1.6, 1.9, 0.0], fov: 53, bankBias:  0.05 }, // Deep knee-bend close!
-  // Smooth banked combat orbit framing approach & Clash 1 (t=3.60s)
-  { t: 2.65, pos: [-0.6,  3.2,  9.6], look: [ 0.2, 2.5, 0.0], fov: 52, bankBias:  0.07 },
-  { t: 3.60, pos: [ 1.6,  3.4,  8.4], look: [ 0.2, 2.8, 0.0], fov: 50, bankBias:  0.04 }, // Exact Clash 1!
-  { t: 4.55, pos: [ 3.4,  3.1,  8.2], look: [ 0.4, 2.4, 0.0], fov: 52, bankBias: -0.06 },
-  // Banked low follow for Azure's Lunge Slash 2 (5.60s) & Rising Launch 3 (7.00s)
-  { t: 5.60, pos: [-1.4,  2.5,  7.8], look: [ 0.7, 2.4, 0.0], fov: 51, bankBias: -0.07 }, // Exact Slash 2 (0 shake!)
-  { t: 6.95, pos: [ 0.9,  2.3,  7.6], look: [ 0.8, 2.6, 0.0], fov: 53, bankBias:  0.06 }, // Exact Launch 3!
+  // Opening high perch from OPEN FRONT-RIGHT (pillar stays behind-left, NEVER blocking Azure!)
+  { t: 0.00, pos: [-1.4, 11.4, 13.8], look: [-6.0,  9.6, -0.8], fov: 52, bankBias:  0.04 },
+  { t: 0.55, pos: [-1.6, 10.6, 13.4], look: [-5.2,  8.6, -0.5], fov: 53, bankBias: -0.07 },
+  { t: 1.20, pos: [-2.2,  3.2, 12.6], look: [-3.1,  2.4,  0.0], fov: 55, bankBias: -0.10 }, // Exact Drop 1 impact!
+  { t: 1.70, pos: [-1.6,  2.5, 11.8], look: [-2.6,  2.1,  0.0], fov: 53, bankBias:  0.05 }, // Deep knee-bend clear!
+  // Smooth banked full-body combat orbit framing BOTH fighters + planted soles through Clash 1!
+  { t: 2.65, pos: [ 0.2,  3.6, 13.0], look: [ 0.0,  2.6,  0.0], fov: 53, bankBias:  0.07 },
+  { t: 3.60, pos: [ 1.8,  3.6, 12.4], look: [ 0.0,  2.7,  0.0], fov: 52, bankBias:  0.04 }, // Exact Clash 1!
+  { t: 4.55, pos: [ 3.6,  3.4, 12.4], look: [ 0.2,  2.5,  0.0], fov: 53, bankBias: -0.06 },
+  // Banked low follow for Azure's Lunge Slash 2 (5.60s, 0 shake!) & Rising Launch 3 (7.00s)
+  { t: 5.60, pos: [-1.2,  2.9, 12.2], look: [ 0.6,  2.5,  0.0], fov: 52, bankBias: -0.07 },
+  { t: 6.95, pos: [ 0.8,  2.7, 12.2], look: [ 0.7,  2.6,  0.0], fov: 53, bankBias:  0.06 }, // Exact Launch 3!
   // Follow Crimson's ballistic arc -> dive into heavy ground slam (7.967s) & knee-bend (8.38s)
-  { t: 7.55, pos: [ 3.4,  5.6,  9.4], look: [ 3.3, 4.2, 0.0], fov: 54, bankBias:  0.09 },
-  { t: 8.00, pos: [ 5.8,  2.5,  8.6], look: [ 4.5, 1.8, 0.0], fov: 52, bankBias: -0.08 }, // Exact Crimson slam!
-  { t: 8.55, pos: [ 6.4,  2.1,  8.2], look: [ 4.7, 1.8, 0.0], fov: 51, bankBias: -0.05 }, // Deep knee-bend recovery!
-  // Sweep back across arena -> rise high for Azure's sky leap -> steep dive for Finisher!
-  { t: 9.85, pos: [ 1.6,  3.6,  9.8], look: [ 0.8, 2.4, 0.0], fov: 53, bankBias: -0.08 },
-  { t: 11.25, pos: [-3.4, 8.6,  9.6], look: [-0.2, 6.2, 0.0], fov: 56, bankBias:  0.10 }, // Aerial apex dive start!
-  { t: 11.80, pos: [-1.6, 2.6,  8.2], look: [ 1.2, 2.2, 0.0], fov: 54, bankBias:  0.11 }, // Exact Finisher impact!
-  { t: 12.35, pos: [ 0.4, 2.1,  8.0], look: [ 1.4, 1.9, 0.0], fov: 51, bankBias: -0.05 }, // Hero knee-bend settle!
-  // Silky banked hero orbit finale (never passing behind plinth at x=-4.8!)
-  { t: 13.50, pos: [ 5.6, 3.1,  8.0], look: [ 1.8, 2.5, 0.0], fov: 52, bankBias:  0.07 },
-  { t: 15.00, pos: [ 2.4, 3.4, 10.2], look: [ 1.6, 2.5, 0.0], fov: 52, bankBias:  0.04 },
+  { t: 7.55, pos: [ 3.8,  6.2, 13.2], look: [ 3.8,  4.4,  0.0], fov: 54, bankBias:  0.09 },
+  { t: 8.00, pos: [ 6.2,  2.9, 12.2], look: [ 5.1,  2.2,  0.0], fov: 53, bankBias: -0.08 }, // Exact Crimson slam!
+  { t: 8.55, pos: [ 6.8,  2.4, 11.6], look: [ 5.4,  2.0,  0.0], fov: 52, bankBias: -0.05 }, // Deep knee-bend recovery!
+  // Sweep back across arena -> rise high for Azure's sky leap (full headroom!) -> steep dive for Finisher!
+  { t: 9.85, pos: [ 2.2,  4.0, 13.4], look: [ 0.6,  2.6,  0.0], fov: 53, bankBias: -0.08 },
+  { t: 11.25, pos: [-1.8, 9.6, 13.6], look: [-0.8,  6.4,  0.0], fov: 56, bankBias:  0.10 }, // Aerial apex full body!
+  { t: 11.80, pos: [-0.8, 3.0, 12.2], look: [ 1.1,  2.4,  0.0], fov: 54, bankBias:  0.11 }, // Exact Finisher impact!
+  { t: 12.35, pos: [ 0.6, 2.5, 11.8], look: [ 1.4,  2.2,  0.0], fov: 52, bankBias: -0.05 }, // Hero knee-bend settle!
+  // Silky banked hero orbit finale showing both articulated R15 fighters + open arena
+  { t: 13.50, pos: [ 6.2, 3.4, 11.8], look: [ 1.6,  2.5,  0.0], fov: 52, bankBias:  0.07 },
+  { t: 15.00, pos: [ 2.2, 3.6, 13.2], look: [ 1.6,  2.5,  0.0], fov: 52, bankBias:  0.04 },
 ];
 
 // ============================================================================
@@ -613,10 +617,13 @@ function applyTimeline(t) {
       // Coiled ready crouch atop Y=7.70 stone pillar!
       const preU = smoothstep(0.15, 0.50, t);
       const pose = lerpPose(POSES.azureGuard, POSES.deepLandingAbsorb, preU * 0.65);
-      pose.pelvisOffset = [0, -0.14 - preU * 0.36, 0];
+      pose.pelvisOffset = [0, -0.22 - preU * 0.36, 0];
       azure.applyFK(pose);
-      azure.solveLegIK('L', { x: d.x + 0.42, y: 7.70, z: -0.48 }, { floorY: 7.70, footYaw: YAW_AZ - 0.10 });
-      azure.solveLegIK('R', { x: d.x - 0.44, y: 7.70, z: +0.48 }, { floorY: 7.70, footYaw: YAW_AZ + 0.14 });
+      const pfL = { x: d.x + 0.40, y: 7.70, z: d.z - 0.46 };
+      const pfR = { x: d.x - 0.40, y: 7.70, z: d.z + 0.46 };
+      azure.groundPelvisToFeet(pfL, pfR, 7.70);
+      azure.solveLegIK('L', pfL, { floorY: 7.70, footYaw: YAW_AZ - 0.10 });
+      azure.solveLegIK('R', pfR, { floorY: 7.70, footYaw: YAW_AZ + 0.14 });
     } else if (d.phase === 'rise' || d.phase === 'fall' || d.phase === 'bounce') {
       // Mid-air athletic tuck (feet lifted cleanly above floor!)
       const airPose = d.phase === 'bounce'
@@ -628,10 +635,13 @@ function applyTimeline(t) {
       // Exact impact / deep knee-bend / recovery: FEET 100% LOCKED FLAT AT Y=0.0000 via 2-bone IK!
       const c = d.crouchAmount;
       const pose = lerpPose(POSES.azureGuard, POSES.deepLandingAbsorb, c);
-      pose.pelvisOffset = [0, -d.pelvisDip, 0];
+      pose.pelvisOffset = [0, -Math.max(0.22, d.pelvisDip), 0];
       azure.applyFK(pose);
-      azure.solveLegIK('L', { x: d.x + 0.48, y: 0.0, z: -0.52 }, { floorY: 0.0, footYaw: YAW_AZ - 0.12 });
-      azure.solveLegIK('R', { x: d.x - 0.48, y: 0.0, z: +0.52 }, { floorY: 0.0, footYaw: YAW_AZ + 0.18 });
+      const lfL = { x: d.x + 0.46, y: 0.0, z: d.z - 0.48 };
+      const lfR = { x: d.x - 0.46, y: 0.0, z: d.z + 0.48 };
+      azure.groundPelvisToFeet(lfL, lfR, 0.0);
+      azure.solveLegIK('L', lfL, { floorY: 0.0, footYaw: YAW_AZ - 0.12 });
+      azure.solveLegIK('R', lfR, { floorY: 0.0, footYaw: YAW_AZ + 0.18 });
       azure.enforceFloorGuard(0.0);
     }
   } else if (t < 10.75) {
@@ -676,6 +686,7 @@ function applyTimeline(t) {
     }
 
     azure.applyFK(upperPose);
+    azure.groundPelvisToFeet(fL, fR, 0.0);
     azure.solveLegIK('L', fL, { floorY: 0.0, footYaw: fL.yaw, footPitch: fL.pitch });
     azure.solveLegIK('R', fR, { floorY: 0.0, footYaw: fR.yaw, footPitch: fR.pitch });
     azure.enforceFloorGuard(0.0);
@@ -683,13 +694,12 @@ function applyTimeline(t) {
     // Beat 5A: Aerial Sky Leap -> Diving Plunge -> Strike 4 Finisher (tContact=11.80s, 4-frame hit-stop!)
     const t0 = 10.75;
     const tTouch = 11.80;
-    const dt = Math.min(t, tTouch) - t0; // Freeze ballistic drop position during 4-frame hit-stop (11.80..11.867)!
+    const dt = Math.min(t, tTouch) - t0;
     const frac = clamp(dt / (tTouch - t0), 0, 1);
     const g = 44.0;
-    // Solve v0y so y(0)=0, y(1.05)=0.48 -> v0y = (0.48 + 0.5*44*1.05^2)/1.05 = 23.557
     const v0y = 23.557;
     const y = Math.max(0.48 * frac, v0y * dt - 0.5 * g * dt * dt);
-    const x = lerp(-1.20, 0.35, frac);
+    const x = lerp(-2.18, -0.65, frac);
     const z = lerp(0.0, -0.05, frac);
     azure.root.position.set(x, y, z);
     azure.root.rotation.set(0, YAW_AZ, 0);
@@ -726,10 +736,13 @@ function applyTimeline(t) {
       const c = d.crouchAmount;
       const heroBase = addPose(POSES.azureHeroFinish, breathAz, 0.85);
       const pose = lerpPose(heroBase, POSES.deepLandingAbsorb, c);
-      pose.pelvisOffset = [0, lerp(-0.16, -d.pelvisDip, c), 0];
+      pose.pelvisOffset = [0, lerp(-0.22, -d.pelvisDip, c), 0];
       azure.applyFK(pose);
-      azure.solveLegIK('L', { x: d.x + 0.50, y: 0.0, z: -0.52 }, { floorY: 0.0, footYaw: YAW_AZ - 0.12 });
-      azure.solveLegIK('R', { x: d.x - 0.50, y: 0.0, z: +0.52 }, { floorY: 0.0, footYaw: YAW_AZ + 0.18 });
+      const hfL = { x: d.x + 0.48, y: 0.0, z: d.z - 0.48 };
+      const hfR = { x: d.x - 0.48, y: 0.0, z: d.z + 0.48 };
+      azure.groundPelvisToFeet(hfL, hfR, 0.0);
+      azure.solveLegIK('L', hfL, { floorY: 0.0, footYaw: YAW_AZ - 0.12 });
+      azure.solveLegIK('R', hfR, { floorY: 0.0, footYaw: YAW_AZ + 0.18 });
       azure.enforceFloorGuard(0.0);
     }
   }
@@ -753,10 +766,13 @@ function applyTimeline(t) {
     } else {
       const c = d.crouchAmount;
       const pose = lerpPose(POSES.crimsonGuard, POSES.deepLandingAbsorb, c);
-      pose.pelvisOffset = [0, -d.pelvisDip, 0];
+      pose.pelvisOffset = [0, -Math.max(0.22, d.pelvisDip), 0];
       crimson.applyFK(pose);
-      crimson.solveLegIK('L', { x: d.x - 0.44, y: 0.0, z: d.z + 0.50 }, { floorY: 0.0, footYaw: YAW_CR - 0.12 });
-      crimson.solveLegIK('R', { x: d.x + 0.44, y: 0.0, z: d.z - 0.50 }, { floorY: 0.0, footYaw: YAW_CR + 0.16 });
+      const kfL = { x: d.x - 0.44, y: 0.0, z: d.z + 0.48 };
+      const kfR = { x: d.x + 0.44, y: 0.0, z: d.z - 0.48 };
+      crimson.groundPelvisToFeet(kfL, kfR, 0.0);
+      crimson.solveLegIK('L', kfL, { floorY: 0.0, footYaw: YAW_CR - 0.12 });
+      crimson.solveLegIK('R', kfR, { floorY: 0.0, footYaw: YAW_CR + 0.16 });
       crimson.enforceFloorGuard(0.0);
     }
   } else {
@@ -820,6 +836,7 @@ function applyTimeline(t) {
     }
 
     crimson.applyFK(upperPose);
+    crimson.groundPelvisToFeet(fL, fR, 0.0);
     crimson.solveLegIK('L', fL, { floorY: 0.0, footYaw: fL.yaw, footPitch: fL.pitch });
     crimson.solveLegIK('R', fR, { floorY: 0.0, footYaw: fR.yaw, footPitch: fR.pitch });
     crimson.enforceFloorGuard(0.0);
@@ -836,7 +853,7 @@ function applyTimeline(t) {
   // Crimson overhead slash ribbon (Strike 1)
   if (evS1.smearAlpha > 0.02) {
     slashCrimsonMesh.visible = true;
-    slashCrimsonMesh.position.set(0.75, 3.05, 0.15);
+    slashCrimsonMesh.position.set(0.35, 3.15, 0.20);
     slashCrimsonMesh.rotation.set(0.15, 0.10, -0.55);
     slashCrimsonMat.uniforms.uTime.value = t;
     slashCrimsonMat.uniforms.uOpacity.value = evS1.smearAlpha * 0.92;
@@ -847,19 +864,19 @@ function applyTimeline(t) {
   // Azure slash ribbons (Strikes 2, 3, 4)
   if (evS2.smearAlpha > 0.02) {
     slashAzureMesh.visible = true;
-    slashAzureMesh.position.set(0.25, 2.35, 0.18);
+    slashAzureMesh.position.set(0.65, 2.40, 0.22);
     slashAzureMesh.rotation.set(Math.PI * 0.48, 0.08, -0.30);
     slashAzureMat.uniforms.uTime.value = t;
     slashAzureMat.uniforms.uOpacity.value = evS2.smearAlpha * 0.95;
   } else if (evS3.smearAlpha > 0.02) {
     slashAzureMesh.visible = true;
-    slashAzureMesh.position.set(0.35, 2.45, 0.15);
+    slashAzureMesh.position.set(0.65, 2.55, 0.18);
     slashAzureMesh.rotation.set(0.18, 0.12, 0.72);
     slashAzureMat.uniforms.uTime.value = t;
     slashAzureMat.uniforms.uOpacity.value = evS3.smearAlpha * 0.98;
   } else if (evS4.smearAlpha > 0.02) {
     slashAzureMesh.visible = true;
-    slashAzureMesh.position.set(0.95, 2.55, 0.15);
+    slashAzureMesh.position.set(0.70, 2.65, 0.18);
     slashAzureMesh.rotation.set(0.14, -0.10, -0.68);
     slashAzureMat.uniforms.uTime.value = t;
     slashAzureMat.uniforms.uOpacity.value = evS4.smearAlpha * 1.0;
@@ -879,9 +896,9 @@ function applyTimeline(t) {
   // Active ballistic stone debris burst (exact landing & heavy impact frames!)
   const debrisBursts = [
     { t0: drops.azureEntry.tImpact, origin: [drops.azureEntry.xLand, 0, 0], scale: 0.90 },
-    { t0: sLaunch3.tContact, origin: [1.10, 0, 0], scale: 0.78 },
+    { t0: sLaunch3.tContact, origin: [1.55, 0, 0], scale: 0.78 },
     { t0: drops.crimsonKnockback.tImpact, origin: [drops.crimsonKnockback.xLand, 0, 0.15], scale: 1.05 },
-    { t0: sFinisher4.tContact, origin: [1.25, 0, 0.05], scale: 1.28 },
+    { t0: sFinisher4.tContact, origin: [1.35, 0, 0.05], scale: 1.28 },
   ];
   let activeDebris = null;
   for (const b of debrisBursts) {
@@ -892,10 +909,10 @@ function applyTimeline(t) {
   // Expanding ground/clash shockwave ring + point flash light
   const ringEvents = [
     { t0: drops.azureEntry.tImpact, pos: [drops.azureEntry.xLand, 0.05, 0], maxR: 6.2, col: 0x7ce6ff, dur: 0.42 },
-    { t0: sClash1.tContact, pos: [0.10, 2.90, 0.22], maxR: 5.5, col: 0xffde88, dur: 0.34, vertical: true },
-    { t0: sLaunch3.tContact, pos: [1.05, 2.50, 0.18], maxR: 6.0, col: 0x76e8ff, dur: 0.36, vertical: true },
+    { t0: sClash1.tContact, pos: [0.05, 3.10, 0.24], maxR: 5.5, col: 0xffde88, dur: 0.34, vertical: true },
+    { t0: sLaunch3.tContact, pos: [1.55, 2.75, 0.18], maxR: 6.0, col: 0x76e8ff, dur: 0.36, vertical: true },
     { t0: drops.crimsonKnockback.tImpact, pos: [drops.crimsonKnockback.xLand, 0.05, 0.15], maxR: 6.8, col: 0xff8a60, dur: 0.46 },
-    { t0: sFinisher4.tContact, pos: [1.25, 0.08, 0.05], maxR: 9.2, col: 0x8beeff, dur: 0.56 },
+    { t0: sFinisher4.tContact, pos: [1.35, 0.08, 0.05], maxR: 9.2, col: 0x8beeff, dur: 0.56 },
   ];
   let activeRing = null;
   for (const r of ringEvents) {
@@ -918,14 +935,14 @@ function applyTimeline(t) {
     impactLight.intensity = 0;
   }
 
-  // 2-Frame B&W Manga Impact Flash strictly on Finisher Contact (frames 708-709 @ 60fps!)
-  const finDt = t - sFinisher4.tContact;
-  if (finDt >= -0.001 && finDt < (1.0 / 60)) {
-    gradePass.uniforms.uImpactFlash.value = 1.0; // Frame 708: High-contrast white/ink
-  } else if (finDt >= (1.0 / 60) && finDt < (2.0 / 60)) {
-    gradePass.uniforms.uImpactFlash.value = 2.0; // Frame 709: Inverted ink flash!
+  // Exact 2-Frame B&W Manga Impact Flash strictly on Finisher Contact (integer frames 708 & 709 ONLY!)
+  const finFrame = Math.round(t * 60) - sFinisher4.fContact;
+  if (finFrame === 0) {
+    gradePass.uniforms.uImpactFlash.value = 1.0; // Frame 708: High-contrast ink flash
+  } else if (finFrame === 1) {
+    gradePass.uniforms.uImpactFlash.value = 2.0; // Frame 709: Inverted ink flash
   } else {
-    gradePass.uniforms.uImpactFlash.value = 0.0;
+    gradePass.uniforms.uImpactFlash.value = 0.0; // Frame 710+: Full crisp color!
   }
   gradePass.uniforms.uTime.value = t;
 

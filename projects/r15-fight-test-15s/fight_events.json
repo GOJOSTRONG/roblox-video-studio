@@ -6,17 +6,17 @@
     "azureEntry": {
       "label": "Azure Pillar Drop",
       "tLaunch": 0.50,
-      "xStart": -4.80,
+      "xStart": -6.20,
       "yStart": 7.70,
-      "zStart": 0.0,
+      "zStart": -0.80,
       "v0y": 4.40,
       "g": 44.0,
-      "xLand": -2.20,
+      "xLand": -3.20,
       "zLand": 0.0,
-      "xSlide": -2.00,
+      "xSlide": -3.00,
       "zSlide": 0.0,
       "bounceRestitution": 0.25,
-      "crouchDepth": 0.80,
+      "crouchDepth": 0.82,
       "crouchDownDur": 0.15,
       "crouchHoldDur": 0.10,
       "recoverDur": 0.35,
@@ -33,17 +33,17 @@
     "crimsonKnockback": {
       "label": "Crimson Launch Drop",
       "tLaunch": 7.0666667,
-      "xStart": 1.45,
+      "xStart": 2.35,
       "yStart": 0.0,
       "zStart": 0.0,
       "v0y": 19.80,
       "g": 44.0,
-      "xLand": 4.35,
+      "xLand": 5.20,
       "zLand": 0.15,
-      "xSlide": 4.80,
+      "xSlide": 5.65,
       "zSlide": 0.15,
       "bounceRestitution": 0.2777778,
-      "crouchDepth": 0.82,
+      "crouchDepth": 0.84,
       "crouchDownDur": 0.1666667,
       "crouchHoldDur": 0.0833333,
       "recoverDur": 0.4333333,
@@ -60,14 +60,14 @@
     "azureClimaxLand": {
       "label": "Azure Dive Finisher Landing",
       "tLaunch": 11.8666667,
-      "xStart": 0.35,
+      "xStart": -0.65,
       "yStart": 0.48,
       "zStart": -0.05,
       "v0y": -10.50,
       "g": 44.0,
-      "xLand": 0.45,
+      "xLand": -0.55,
       "zLand": -0.05,
-      "xSlide": 0.55,
+      "xSlide": -0.45,
       "zSlide": -0.05,
       "bounceRestitution": 0.36,
       "crouchDepth": 0.82,
@@ -93,7 +93,7 @@
       "settleDur": 0.36,
       "heavy": true,
       "shakeAmp": 0.32,
-      "sparkPos": [0.10, 3.10, 0.22]
+      "sparkPos": [0.05, 3.25, 0.24]
     },
     {
       "id": "slash2",
@@ -108,7 +108,7 @@
       "settleDur": 0.28,
       "heavy": false,
       "shakeAmp": 0.0,
-      "sparkPos": [0.95, 2.55, 0.28]
+      "sparkPos": [1.65, 2.55, 0.26]
     },
     {
       "id": "launch3",
@@ -123,7 +123,7 @@
       "settleDur": 0.38,
       "heavy": true,
       "shakeAmp": 0.34,
-      "sparkPos": [1.05, 2.85, 0.18]
+      "sparkPos": [1.55, 2.95, 0.18]
     },
     {
       "id": "finisher4",
@@ -139,7 +139,7 @@
       "heavy": true,
       "shakeAmp": 0.42,
       "mangaFlash": true,
-      "sparkPos": [1.25, 2.25, 0.15]
+      "sparkPos": [1.35, 2.50, 0.18]
     }
   ],
   "heavyHits": [

@@ -19,7 +19,7 @@ function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1, isColor = true) {
 
 function makeFlagstonePBR() {
   const colorTex = makeCanvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#363b46';
+    ctx.fillStyle = '#525866';
     ctx.fillRect(0, 0, w, h);
     const cols = 4, rows = 4;
     const cw = w / cols, ch = h / rows;
@@ -27,14 +27,13 @@ function makeFlagstonePBR() {
       const offX = (r % 2) * (cw * 0.5);
       for (let c = -1; c <= cols; c++) {
         const seed = Math.abs(Math.sin((r * 17 + c * 31) * 12.9898) * 43758.5453) % 1;
-        const shade = Math.round(74 + seed * 32);
-        const warm = Math.round(seed * 10);
-        ctx.fillStyle = `rgb(${shade + warm},${shade + 4},${shade + 12})`;
+        const shade = Math.round(138 + seed * 34);
+        const warm = Math.round(seed * 12);
+        ctx.fillStyle = `rgb(${shade + warm},${shade + 4},${shade + 6})`;
         const x = c * cw + offX + 4;
         const y = r * ch + 4;
         ctx.fillRect(x, y, cw - 8, ch - 8);
-        // Subtle bevel highlight on stone edge
-        ctx.strokeStyle = 'rgba(215, 224, 240, 0.18)';
+        ctx.strokeStyle = 'rgba(245, 240, 232, 0.28)';
         ctx.lineWidth = 2;
         ctx.strokeRect(x + 2, y + 2, cw - 12, ch - 12);
       }
@@ -77,19 +76,18 @@ function makeFlagstonePBR() {
 function makeSkyDome() {
   const skyTex = makeCanvasTex(512, 512, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0.00, '#0f1b33');
-    g.addColorStop(0.32, '#223a63');
-    g.addColorStop(0.56, '#6e6582');
-    g.addColorStop(0.72, '#db8b58');
-    g.addColorStop(0.84, '#f2bd7c');
-    g.addColorStop(1.00, '#3a3442');
+    g.addColorStop(0.00, '#1e4684');
+    g.addColorStop(0.32, '#4479ba');
+    g.addColorStop(0.56, '#9cb6d4');
+    g.addColorStop(0.72, '#f2c18c');
+    g.addColorStop(0.84, '#fbe0b6');
+    g.addColorStop(1.00, '#726a74');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    // Warm setting sun disc in back horizon
-    const rad = ctx.createRadialGradient(w * 0.72, h * 0.66, 8, w * 0.72, h * 0.66, 130);
-    rad.addColorStop(0, 'rgba(255,244,210,0.95)');
-    rad.addColorStop(0.28, 'rgba(255,196,120,0.45)');
-    rad.addColorStop(1, 'rgba(255,150,80,0.0)');
+    const rad = ctx.createRadialGradient(w * 0.72, h * 0.64, 12, w * 0.72, h * 0.64, 150);
+    rad.addColorStop(0, 'rgba(255,250,232,0.96)');
+    rad.addColorStop(0.30, 'rgba(255,214,148,0.52)');
+    rad.addColorStop(1, 'rgba(255,175,105,0.0)');
     ctx.fillStyle = rad;
     ctx.fillRect(0, 0, w, h);
   }, 1, 1, true);
@@ -135,22 +133,22 @@ export function buildArena(scene) {
   group.add(innerRing);
 
   // Elevated Launch Stone Pillar for Azure's Opening Drop (top face at EXACT Y = 7.700!)
-  // Positioned cleanly at X = -4.80, Z = 0.0 so Azure drops cleanly onto X = -2.20!
+  // Positioned cleanly at X = -6.20, Z = -0.80 (back-left, NEVER obstructing camera sightline!)
   const pillarMat = new THREE.MeshStandardMaterial({
-    color: 0x4f5666, roughness: 0.82, metalness: 0.06,
+    color: 0x7b8292, roughness: 0.78, metalness: 0.06,
   });
   const capMat = new THREE.MeshStandardMaterial({
-    color: 0x677082, roughness: 0.70, metalness: 0.12,
+    color: 0x9aa2b2, roughness: 0.66, metalness: 0.12,
   });
   const plinth = new THREE.Group();
   plinth.name = 'LaunchPlinth';
   const shaft = new THREE.Mesh(new THREE.BoxGeometry(2.5, 7.35, 2.5), pillarMat);
-  shaft.position.set(-4.80, 7.35 * 0.5, 0.0);
+  shaft.position.set(-6.20, 7.35 * 0.5, -0.80);
   shaft.castShadow = true;
   shaft.receiveShadow = true;
   plinth.add(shaft);
   const cap = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.35, 2.9), capMat);
-  cap.position.set(-4.80, 7.35 + 0.175, 0.0); // Top = exact 7.700!
+  cap.position.set(-6.20, 7.35 + 0.175, -0.80); // Top = exact 7.700!
   cap.castShadow = true;
   cap.receiveShadow = true;
   plinth.add(cap);
@@ -190,7 +188,7 @@ export function buildArena(scene) {
 
   // Distant mountain ridge silhouettes for parallax depth during drone orbits & dives
   const mtnMat = new THREE.MeshStandardMaterial({
-    color: 0x262e42, roughness: 0.95, metalness: 0.02,
+    color: 0x546684, roughness: 0.92, metalness: 0.02,
   });
   for (let i = 0; i < 14; i++) {
     const ang = (i / 14) * Math.PI * 2;

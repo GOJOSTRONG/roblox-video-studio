@@ -104,8 +104,9 @@ export function evalHeavyHitShake(t, heavyHits = []) {
 
   for (let i = 0; i < heavyHits.length; i++) {
     const h = heavyHits[i];
-    const dt = t - h.t;
-    if (dt < 0 || dt > 0.65) continue;
+    const rawDt = t - h.t;
+    if (rawDt < -1e-4 || rawDt > 0.65) continue;
+    const dt = Math.max(0, rawDt);
     const decay = h.decay !== undefined ? h.decay : 12.0;
     const freq = h.freq !== undefined ? h.freq : 56.0;
     const amp = h.amp !== undefined ? h.amp : 0.28;

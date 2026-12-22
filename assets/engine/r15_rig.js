@@ -214,6 +214,43 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
     },
 
     /**
+     * Guarantee both planted feet are strictly within 2-bone leg reach BEFORE
+     * calling solveLegIK! If wide martial foot stance + pelvis height would exceed
+     * (L1 + L2) and pull a sole off the floor, smoothly lowers LowerTorso.y just
+     * enough so BOTH soles plant flat at exact floorY = 0.0000 with crisp knee bend.
+     */
+    groundPelvisToFeet(footLPos, footRPos, floorY = 0.0) {
+      root.updateMatrixWorld(true);
+      const maxReach = (R15_DIM.THIGH_LEN + R15_DIM.SHIN_LEN) * 0.978; // leaves natural athletic knee bend!
+      const ankleH = R15_DIM.ANKLE_HEIGHT;
+      let neededDrop = 0;
+
+      for (const [side, fPos] of [['L', footLPos], ['R', footRPos]]) {
+        if (!fPos) continue;
+        // Only pull pelvis down for planted feet (near floorY)
+        if (fPos.y > floorY + 0.08) continue;
+        const upperLeg = side === 'L' ? upperLegL : upperLegR;
+        upperLeg.getWorldPosition(_vHipWorld);
+        const ax = fPos.x;
+        const ay = Math.max(floorY, fPos.y) + ankleH;
+        const az = fPos.z;
+        const dx = ax - _vHipWorld.x;
+        const dz = az - _vHipWorld.z;
+        const horizSq = dx * dx + dz * dz;
+        const maxVert = Math.sqrt(Math.max(0.04, maxReach * maxReach - Math.min(horizSq, maxReach * maxReach * 0.92)));
+        const curVert = _vHipWorld.y - ay;
+        if (curVert > maxVert) {
+          neededDrop = Math.max(neededDrop, curVert - maxVert);
+        }
+      }
+
+      if (neededDrop > 0) {
+        lowerTorso.position.y -= neededDrop;
+        root.updateMatrixWorld(true);
+      }
+    },
+
+    /**
      * Analytical 2-Bone Leg IK Solver (Deterministic, Zero Iteration, Zero Floor Clip).
      * Plants the foot sole at world position (worldFootPos.x, max(floorY, worldFootPos.y), worldFootPos.z)
      * with exact knee bend direction along the character's forward knee pole vector,

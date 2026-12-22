@@ -241,7 +241,7 @@ def build_r15_fighter(
     m_shoe = gb.add_material(f"{name}_ShoeMat", shoe_rgb, roughness=0.48, metallic=0.14)
     m_sole = gb.add_material(f"{name}_SoleMat", sole_rgb, roughness=0.72, metallic=0.05)
     m_joint = gb.add_material(f"{name}_JointMat", joint_rgb, roughness=0.44, metallic=0.32)
-    m_hair = gb.add_material(f"{name}_HairMat", hair_rgb, roughness=0.38, metallic=0.08)
+    m_hair = gb.add_material(f"{name}_HairMat", hair_rgb, roughness=0.66, metallic=0.04)
 
     root = gb.add_node(name)
 
@@ -310,8 +310,8 @@ def build_r15_fighter(
 
     # Molded face-clamped ScalpCap + Catmull-Rom diamond anime hair locks
     hair_root = gb.add_node(f"{name}_Hair", parent=head)
-    scalp_geo = gb.add_mesh(f"{name}_ScalpGeo", make_molded_scalp_dome(rx=0.80, ry=0.63, rz=0.78), m_hair)
-    gb.add_node(f"{name}_ScalpCap", parent=hair_root, mesh_idx=scalp_geo, translation=(0.0, 0.94, -0.07))
+    scalp_geo = gb.add_mesh(f"{name}_ScalpGeo", make_molded_scalp_dome(rx=0.77, ry=0.58, rz=0.75), m_hair)
+    gb.add_node(f"{name}_ScalpCap", parent=hair_root, mesh_idx=scalp_geo, translation=(0.0, 0.90, -0.07))
 
     if hair_style == "spiky_hero":
         # Dynamic swept martial protagonist locks (bangs + crown spikes + nape sweep)
@@ -478,25 +478,25 @@ def build_test_cast(out_dir):
 
     os.makedirs(out_dir, exist_ok=True)
 
-    # 1. Fighter Azure (Mount Hua Azure Bladesman — sleek indigo/ivory + glowing cyan)
+    # 1. Fighter Azure (Mount Hua Azure Bladesman — vibrant cobalt/ivory + glowing cyan)
     gb_az = GLBBuilder(scene_name="FighterAzure_R15")
     build_r15_fighter(
         gb_az,
         name="Azure",
-        skin_255=(244, 212, 186),
+        skin_255=(246, 214, 188),
         face_path=face_azure,
-        torso_rgb=(26, 46, 84),
-        pelvis_rgb=(20, 28, 48),
-        accent_rgb=(228, 236, 248),
+        torso_rgb=(42, 86, 162),
+        pelvis_rgb=(32, 52, 92),
+        accent_rgb=(236, 242, 252),
         emissive_rgb=(64, 224, 255),
-        sleeve_rgb=(32, 58, 104),
-        bracer_rgb=(24, 34, 56),
-        pants_rgb=(24, 30, 44),
-        shin_rgb=(38, 62, 102),
-        shoe_rgb=(22, 26, 36),
-        sole_rgb=(14, 16, 22),
-        joint_rgb=(22, 26, 34),
-        hair_rgb=(20, 24, 38),
+        sleeve_rgb=(54, 104, 184),
+        bracer_rgb=(34, 52, 88),
+        pants_rgb=(38, 50, 74),
+        shin_rgb=(56, 98, 168),
+        shoe_rgb=(26, 32, 46),
+        sole_rgb=(16, 18, 26),
+        joint_rgb=(28, 36, 50),
+        hair_rgb=(26, 34, 58),
         hair_style="spiky_hero",
         shoulder_w=1.0,
         pauldron_rgb=None,
@@ -504,28 +504,28 @@ def build_test_cast(out_dir):
     audit_glb_ground_zero(gb_az, "Azure")
     gb_az.save_glb(os.path.join(out_dir, "fighter_azure_r15.glb"))
 
-    # 2. Fighter Crimson (Obsidian Crimson Vanguard — dark crimson/obsidian + gold pauldrons)
+    # 2. Fighter Crimson (Crimson Vanguard — vivid crimson/slate + bright gold pauldrons)
     gb_cr = GLBBuilder(scene_name="FighterCrimson_R15")
     build_r15_fighter(
         gb_cr,
         name="Crimson",
-        skin_255=(238, 200, 172),
+        skin_255=(240, 204, 176),
         face_path=face_crimson,
-        torso_rgb=(112, 20, 30),
-        pelvis_rgb=(28, 22, 28),
-        accent_rgb=(222, 178, 72),
-        emissive_rgb=(255, 72, 46),
-        sleeve_rgb=(42, 24, 32),
-        bracer_rgb=(156, 32, 42),
-        pants_rgb=(26, 20, 24),
-        shin_rgb=(88, 20, 28),
-        shoe_rgb=(24, 20, 22),
-        sole_rgb=(14, 12, 14),
-        joint_rgb=(26, 22, 26),
-        hair_rgb=(44, 14, 20),
+        torso_rgb=(168, 32, 44),
+        pelvis_rgb=(56, 32, 42),
+        accent_rgb=(236, 192, 78),
+        emissive_rgb=(255, 78, 48),
+        sleeve_rgb=(98, 30, 40),
+        bracer_rgb=(188, 44, 54),
+        pants_rgb=(48, 36, 44),
+        shin_rgb=(136, 30, 42),
+        shoe_rgb=(30, 24, 28),
+        sole_rgb=(16, 14, 16),
+        joint_rgb=(40, 30, 36),
+        hair_rgb=(64, 20, 26),
         hair_style="fierce_rival",
         shoulder_w=1.06,
-        pauldron_rgb=(218, 172, 68),
+        pauldron_rgb=(234, 186, 72),
     )
     audit_glb_ground_zero(gb_cr, "Crimson")
     gb_cr.save_glb(os.path.join(out_dir, "fighter_crimson_r15.glb"))
