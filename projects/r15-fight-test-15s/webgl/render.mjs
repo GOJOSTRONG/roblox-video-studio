@@ -1,9 +1,10 @@
-// Parallel 20-VM Shard & 27-Panel Contact/Landing Gate 2 Renderer for 'r15-fight-test-15s'
+// Parallel 20-VM Shard, 18-Panel Turnaround & 27-Panel Contact/Landing Gate 2 Renderer
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { TURNAROUND_SHEET_1, TURNAROUND_SHEET_2 } from './turnaround.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJ_DIR = path.resolve(__dirname, '..');
@@ -26,7 +27,6 @@ function startServer(port = 0) {
       if (urlPath === '/' || urlPath === '/index.html') filePath = path.join(__dirname, 'index.html');
       else if (urlPath.startsWith('/node_modules/')) filePath = path.join(LOCAL_NM, urlPath.slice('/node_modules/'.length));
       else if (urlPath.startsWith('/assets/') || urlPath.startsWith('/projects/')) {
-        // Prefer project-local /assets if requested relatively, else repo root /assets
         const rootCandidate = path.join(STUDIO_DIR, urlPath.slice(1));
         const projCandidate = path.join(PROJ_DIR, urlPath.slice(1));
         filePath = fs.existsSync(rootCandidate) ? rootCandidate : projCandidate;
@@ -68,6 +68,41 @@ async function openScenePage(browser, port, query = '') {
   return page;
 }
 
+async function tile9(tmpFiles, outSheet) {
+  const ffArgs = ['-y', '-loglevel', 'error'];
+  for (const f of tmpFiles) ffArgs.push('-i', f);
+  ffArgs.push(
+    '-filter_complex',
+    '[0:v]scale=360:640[v0];[1:v]scale=360:640[v1];[2:v]scale=360:640[v2];' +
+    '[3:v]scale=360:640[v3];[4:v]scale=360:640[v4];[5:v]scale=360:640[v5];' +
+    '[6:v]scale=360:640[v6];[7:v]scale=360:640[v7];[8:v]scale=360:640[v8];' +
+    '[v0][v1][v2]hstack=inputs=3[r0];[v3][v4][v5]hstack=inputs=3[r1];[v6][v7][v8]hstack=inputs=3[r2];' +
+    '[r0][r1][r2]vstack=inputs=3[out]',
+    '-map', '[out]', '-frames:v', '1', outSheet,
+  );
+  await new Promise((res, rej) => {
+    const p = spawn('ffmpeg', ffArgs, { stdio: 'inherit' });
+    p.on('exit', (c) => (c === 0 ? res() : rej(new Error('ffmpeg sheet failed ' + c))));
+  });
+  for (const f of tmpFiles) fs.unlinkSync(f);
+}
+
+async function renderTurnaroundGrid(page, presets, outSheet) {
+  const tmpFiles = [];
+  for (let i = 0; i < presets.length; i++) {
+    const p = presets[i];
+    const t0 = Date.now();
+    const b64 = await page.evaluate((id) => window.renderTurnaroundJpg(id, 0.94), p.id);
+    const dt = Date.now() - t0;
+    const f = path.join(QC_DIR, `_ta_${path.basename(outSheet)}_${i}.jpg`);
+    fs.writeFileSync(f, Buffer.from(b64, 'base64'));
+    tmpFiles.push(f);
+    console.log(`  [TURNAROUND] ${i + 1}/9 ${p.id} (${dt}ms) — ${p.label}`);
+  }
+  await tile9(tmpFiles, outSheet);
+  console.log(`[DONE] ${outSheet}`);
+}
+
 async function renderGrid3x3(page, picks, outSheet) {
   const tmpFiles = [];
   let clearCount = 0;
@@ -89,25 +124,11 @@ async function renderGrid3x3(page, picks, outSheet) {
     const clipTag = audit.floorClip ? '[FLOOR_CLIP!]' : '[FLOOR_OK]';
     console.log(
       `  [QA] ${i + 1}/9 f=${Math.round(ts * 60)} (${ts.toFixed(3)}s, ${dt}ms) ${tag} ${clipTag} ` +
-      `azY=${audit.azureSoleMinY} crY=${audit.crimsonSoleMinY} bank=${audit.bankRollDeg}deg shake=${audit.shakeEnergy} (${lbl})`,
+      `azY=${audit.azureSoleMinY} crY=${audit.crimsonSoleMinY} face=${audit.azExpr}/${audit.crExpr} ` +
+      `bank=${audit.bankRollDeg}deg shake=${audit.shakeEnergy} (${lbl})`,
     );
   }
-  const ffArgs = ['-y', '-loglevel', 'error'];
-  for (const f of tmpFiles) ffArgs.push('-i', f);
-  ffArgs.push(
-    '-filter_complex',
-    '[0:v]scale=360:640[v0];[1:v]scale=360:640[v1];[2:v]scale=360:640[v2];' +
-    '[3:v]scale=360:640[v3];[4:v]scale=360:640[v4];[5:v]scale=360:640[v5];' +
-    '[6:v]scale=360:640[v6];[7:v]scale=360:640[v7];[8:v]scale=360:640[v8];' +
-    '[v0][v1][v2]hstack=inputs=3[r0];[v3][v4][v5]hstack=inputs=3[r1];[v6][v7][v8]hstack=inputs=3[r2];' +
-    '[r0][r1][r2]vstack=inputs=3[out]',
-    '-map', '[out]', '-frames:v', '1', outSheet,
-  );
-  await new Promise((res, rej) => {
-    const p = spawn('ffmpeg', ffArgs, { stdio: 'inherit' });
-    p.on('exit', (c) => (c === 0 ? res() : rej(new Error('ffmpeg sheet failed ' + c))));
-  });
-  for (const f of tmpFiles) fs.unlinkSync(f);
+  await tile9(tmpFiles, outSheet);
   const avgMs = Math.round(totalMs / picks.length);
   console.log(`[DONE] ${outSheet} (${clearCount}/9 CLEAR | ${clipCount} floor clips | avg ${avgMs}ms/frame)`);
   return { clearCount, clipCount, avgMs };
@@ -175,6 +196,12 @@ async function main() {
       try {
         const page = await openScenePage(browser, port, query);
 
+        // 1. CHARACTER TURNAROUND STILLS FIRST (Front, Side, Back, 3/4, Expressions, Two-Handed Grips!)
+        console.log('\n=== STAGE 1: CHARACTER TURNAROUND STILLS (FRONT / SIDE / BACK / 3/4 / EXPRESSIONS / GRIPS) ===');
+        await renderTurnaroundGrid(page, TURNAROUND_SHEET_1, path.join(QC_DIR, 'gate2-r15-turnaround-1.png'));
+        await renderTurnaroundGrid(page, TURNAROUND_SHEET_2, path.join(QC_DIR, 'gate2-r15-turnaround-2.png'));
+
+        // 2. FULL 900-FRAME FLOOR-CLIP + HAIR-SPRING + TWO-HAND GRIP CROSS-VM DETERMINISM AUDIT
         console.log('\n=== AUTOMATED 900-FRAME FLOOR-CLIP & CROSS-VM DETERMINISM AUDIT ===');
         const fullAudit = await page.evaluate(() => window.auditFullTimeline());
         console.log(JSON.stringify(fullAudit, null, 2));
@@ -187,43 +214,41 @@ async function main() {
         if (fullAudit.lightHitShake !== 0 || fullAudit.flightShake !== 0 || fullAudit.heavyHitShake <= 0) {
           throw new Error(`Heavy-hit-only shake contract failed! light=${fullAudit.lightHitShake} flight=${fullAudit.flightShake} heavy=${fullAudit.heavyHitShake}`);
         }
-        console.log('[PASS] 900/900 ZERO FLOOR CLIP | BIT-IDENTICAL CROSS-VM | HEAVY-HIT-ONLY SHAKE VERIFIED!\n');
+        console.log('[PASS] 900/900 ZERO FLOOR CLIP | BIT-IDENTICAL CROSS-VM (INCL. HAIR & GRIPS) | HEAVY-HIT-ONLY SHAKE!\n');
 
-        // Sheet 1: All Drops, Fast Falls, Ground Impacts, Bounces & Deep R15 Knee-Bends
+        // 3. CONTACT & LANDING SHEETS (Every Landing, Mid-Air Pose Shift, Clash, Push, Break & Finisher!)
         const sheet1 = [
-          ['Plinth Perch',       24 / 60],
-          ['Drop1 Fast Fall',    57 / 60],
-          ['Drop1 Impact f72',   72 / 60],
-          ['Drop1 Bounce Peak',  81 / 60],
-          ['Drop1 Knee Bend',    99 / 60],
-          ['Drop2 Launch Apex', 451 / 60],
-          ['Drop2 Impact f478', 478 / 60],
-          ['Drop2 Bounce Peak', 485 / 60],
-          ['Drop2 Knee Bend',   503 / 60],
+          ['Drop1 Fast Fall',    42 / 60],
+          ['Drop1 Foot Contact', 54 / 60],
+          ['Drop1 Knee Bend',    69 / 60],
+          ['Knockback Flail',   336 / 60],
+          ['Knockback Tuck',    346 / 60],
+          ['Knockback Brace',   356 / 60],
+          ['Drop2 Foot Contact',361 / 60],
+          ['Drop2 Knee Bend',   377 / 60],
+          ['Leap Tuck->Coil',   490 / 60],
         ];
-        // Sheet 2: All 4 Strikes (Anticipation, Exact Contacts, Hit-Stops, Overshoot, Hero Orbit)
         const sheet2 = [
-          ['Clash1 Anticipation', 208 / 60],
-          ['Clash1 Contact f216', 216 / 60],
-          ['Clash1 Overshoot',    226 / 60],
-          ['Slash2 Contact f336', 336 / 60],
-          ['Launch3 Contact f420',420 / 60],
-          ['Climax Leap Apex',    678 / 60],
-          ['Finisher Manga f709', 709 / 60],
-          ['Finisher Knee Bend',  736 / 60],
-          ['Final Hero Orbit',    852 / 60],
+          ['Clash1 2H Ant',     152 / 60],
+          ['Clash1 2H Contact', 159 / 60],
+          ['Slash2 Lunge Hit',  252 / 60],
+          ['Launch3 2H Hit',    324 / 60],
+          ['Slam4 Dive Hit',    510 / 60],
+          ['Drop3 Foot Contact',516 / 60],
+          ['BladeLock Push 1',  590 / 60],
+          ['BladeLock Push 2',  645 / 60],
+          ['Guard Break Hit',   699 / 60],
         ];
-        // Sheet 3: Frame-by-Frame 2-Frame Strikes, Hit-Stop Hold & Finisher Landing Sequence
         const sheet3 = [
-          ['Clash1 2f-Strike 1',  214 / 60],
-          ['Clash1 2f-Strike 2',  215 / 60],
-          ['Clash1 HitStop f218', 218 / 60],
-          ['Slash2 2f-Strike 1',  334 / 60],
-          ['Launch3 2f-Strike 1', 418 / 60],
-          ['Finisher 2f-Strike',  707 / 60],
-          ['Finisher HitStop f710',710 / 60],
-          ['Finisher Land f715',  715 / 60],
-          ['Finisher Bounce f721',721 / 60],
+          ['Guard Broken Open', 722 / 60],
+          ['Finisher Dash Coil',798 / 60],
+          ['Finisher 2f-Strike',812 / 60],
+          ['Finisher Manga 1',  813 / 60],
+          ['Finisher Color HS', 815 / 60],
+          ['Finisher Overshoot',823 / 60],
+          ['Red Defeat Flail',  831 / 60],
+          ['Red Defeat Land',   841 / 60],
+          ['Final Frame f894',  894 / 60],
         ];
 
         const r1 = await renderGrid3x3(page, sheet1, path.join(QC_DIR, 'gate2-r15-fight-test-15s-1.png'));

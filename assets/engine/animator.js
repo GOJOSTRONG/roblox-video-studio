@@ -517,3 +517,80 @@ export function evalCombatBreathing(t, phaseOffset = 0, intensity = 1.0) {
     headRot: [-b * 0.018 * intensity, 0, 0],
   };
 }
+
+// ============================================================================
+// 5. DETERMINISTIC STATELESS SPRING HAIR PHYSICS (Bit-Identical on Any VM!)
+//    Evaluates multi-joint hair chain angles as a pure closed-form function f(t):
+//      - Dash lag: delayed local horizontal velocity pitches & sways locks back
+//      - Fall lift: downward velocity lifts locks & ponytail cleanly upward
+//      - Landing & Hit bounce: damped harmonic spring impulse convolution
+// ============================================================================
+
+/**
+ * Compute deterministic 3-joint spring rotations `[{ pitch, yaw, roll, spread }, ...]`
+ * purely from timestamp `t`, analytic position sampler `posFn(ts) -> { x, y, z, yaw }`,
+ * and discrete impact/landing impulse list:
+ *   impulses = [{ t, ampY, ampFwd, ampSide, freq, decay }, ...]
+ */
+export function evalHairSpring(t, posFn, impulses = [], numJoints = 3) {
+  const out = [];
+  const h = 0.016; // symmetric velocity finite-difference step
+
+  for (let j = 0; j < numJoints; j++) {
+    // Travelling-wave chain lag: child joints trail parent joints by 30ms each!
+    const delay = j * 0.032;
+    const tj = Math.max(0, t - delay);
+    const p0 = posFn(Math.max(0, tj - h));
+    const p1 = posFn(tj);
+    const p2 = posFn(tj + h);
+    const span = Math.max(1e-4, (tj + h) - Math.max(0, tj - h));
+
+    const vx = (p2.x - p0.x) / span;
+    const vy = (p2.y - p0.y) / span;
+    const vz = (p2.z - p0.z) / span;
+
+    // Transform world velocity into character local frame (character faces local +Z)
+    const yaw = p1.yaw || 0;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const vFwd = vx * sy + vz * cy;    // moving forward (+Z) -> hair trails straight back!
+    const vRight = vx * cy - vz * sy;  // strafing right -> hair trails left!
+
+    const jWeight = 0.65 + j * 0.30; // tips whip & lift slightly more than roots!
+
+    // 1. Fall lift (when falling vy < 0 -> positive pitch lifts -Z hair locks upward!)
+    const fallLift = vy < -0.5 ? clamp(-vy * 0.032, 0, 0.52) : clamp(-vy * 0.014, -0.22, 0.0);
+    // 2. Dash lag (moving forward stretches/lifts locks back; dashing back whips forward!)
+    const dashLift = clamp(vFwd * 0.042, -0.32, 0.38);
+    const lateralSway = clamp(-vRight * 0.048, -0.34, 0.34);
+
+    // 3. Analytical damped spring bounce from landings & hits (exact closed form!)
+    let springPitch = 0;
+    let springYaw = 0;
+    let springRoll = 0;
+    for (let i = 0; i < impulses.length; i++) {
+      const imp = impulses[i];
+      const dt = t - imp.t - j * 0.024;
+      if (dt < 0 || dt > 0.85) continue;
+      const decay = (imp.decay !== undefined ? imp.decay : 6.2) - j * 0.55;
+      const freq = (imp.freq !== undefined ? imp.freq : 21.0) - j * 2.2;
+      const env = Math.exp(-dt * Math.max(2.0, decay));
+      // Negative initial sine dips hair on landing impact, then rebounds upward cleanly!
+      const osc = Math.sin(dt * freq) * env;
+      springPitch += ((imp.ampY || 0) + (imp.ampFwd || 0)) * osc;
+      springYaw += (imp.ampSide || 0) * osc;
+      springRoll += (imp.ampSide || 0) * 0.55 * osc;
+    }
+
+    // 4. Subtle ambient martial wind ripple so hair feels alive even in stances
+    const breeze = Math.sin(t * 4.2 - j * 0.9) * 0.038;
+
+    out.push({
+      pitch: clamp((fallLift + dashLift + springPitch + breeze) * jWeight, -0.68, 0.78),
+      yaw: clamp((lateralSway + springYaw) * jWeight, -0.55, 0.55),
+      roll: clamp((lateralSway * 0.5 + springRoll) * jWeight, -0.45, 0.45),
+      spread: clamp((Math.max(0, fallLift) * 0.35 + Math.abs(springPitch) * 0.25), 0, 0.30),
+    });
+  }
+  return out;
+}
+

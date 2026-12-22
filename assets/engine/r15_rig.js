@@ -1,6 +1,6 @@
 // ============================================================================
-// R15 Articulated Rig + 2-Bone Analytical Leg IK + Wrist-Parented Weapons
-// Pure stateless evaluation for bit-identical 20-VM split rendering.
+// R15 Articulated Rig + 2-Bone Leg IK + Two-Handed Hilt Arm IK + Spring Hair
+// + Dynamic Expressions (Pure stateless evaluation for bit-identical 20-VM CI)
 // ============================================================================
 import * as THREE from 'three';
 
@@ -14,6 +14,7 @@ export const R15_DIM = Object.freeze({
   ANKLE_HEIGHT: 0.24,  // Ankle -> exact sole bottom (world Y=0.0000 at rest)
   UPPER_ARM_LEN: 0.86, // Shoulder -> Elbow
   LOWER_ARM_LEN: 0.78, // Elbow -> Wrist
+  GRIP_OFFSET_Y: 0.22, // Wrist -> wrapped fist grip hollow
 });
 
 const _vHipWorld = new THREE.Vector3();
@@ -23,7 +24,6 @@ const _vHipLocal = new THREE.Vector3();
 const _vRel = new THREE.Vector3();
 const _mPelvisInv = new THREE.Matrix4();
 const _qPelvisWorld = new THREE.Quaternion();
-const _qPelvisInv = new THREE.Quaternion();
 const _qDesiredFootWorld = new THREE.Quaternion();
 const _qShinWorld = new THREE.Quaternion();
 const _qShinInv = new THREE.Quaternion();
@@ -39,17 +39,24 @@ const _vShinDir = new THREE.Vector3();
 const _vMid = new THREE.Vector3();
 const _mBasis = new THREE.Matrix4();
 const _qUpperLocal = new THREE.Quaternion();
-const _qLowerWorldInPelvis = new THREE.Quaternion();
+const _qLowerWorldInParent = new THREE.Quaternion();
 const _qUpperInv = new THREE.Quaternion();
 const _qLowerLocal = new THREE.Quaternion();
+const _vArmTargetW = new THREE.Vector3();
+const _vArmTargetL = new THREE.Vector3();
+const _vShLocal = new THREE.Vector3();
+const _mChestInv = new THREE.Matrix4();
+const _qSavedUpper = new THREE.Quaternion();
+const _qSavedLower = new THREE.Quaternion();
+const _qSavedHand = new THREE.Quaternion();
+const _qWeaponW = new THREE.Quaternion();
+const _qLowerArmW = new THREE.Quaternion();
+const _qChestW = new THREE.Quaternion();
 
 function clamp(v, lo, hi) {
   return v < lo ? lo : (v > hi ? hi : v);
 }
 
-/**
- * Find a child node by exact suffix match (e.g. "_UpperLeg_L").
- */
 function findBone(root, suffix) {
   let found = null;
   root.traverse((obj) => {
@@ -58,6 +65,62 @@ function findBone(root, suffix) {
     }
   });
   return found;
+}
+
+/**
+ * Discover all articulated multi-joint hair chains built with `_HairChain_<Tag>_J0/J1/J2`.
+ */
+function discoverHairChains(root) {
+  const byTag = new Map();
+  root.traverse((obj) => {
+    if (!obj.name) return;
+    const m = obj.name.match(/_HairChain_([A-Za-z0-9]+)_J([0-9]+)$/);
+    if (!m) return;
+    const tag = m[1];
+    const idx = Number(m[2]);
+    if (!byTag.has(tag)) byTag.set(tag, []);
+    byTag.get(tag)[idx] = {
+      node: obj,
+      bindQuat: obj.quaternion.clone(),
+      bindEuler: obj.rotation.clone(),
+    };
+  });
+  const chains = [];
+  for (const [tag, arr] of byTag.entries()) {
+    const clean = arr.filter(Boolean);
+    if (clean.length > 0) chains.push({ tag, joints: clean });
+  }
+  return chains;
+}
+
+/**
+ * Composite a transparent expression PNG onto exact skin tone so UV (0.01,0.01)
+ * on head sides/back always remains pure solid skin (never black!).
+ */
+function makeSkinFaceTexture(img, skinRgb) {
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = `rgb(${skinRgb[0]},${skinRgb[1]},${skinRgb[2]})`;
+  ctx.fillRect(0, 0, size, size);
+  ctx.drawImage(img, 0, 0, size, size);
+  const tex = new THREE.CanvasTexture(c);
+  tex.flipY = false;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function loadImage(url) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = () => res(im);
+    im.onerror = (e) => rej(new Error(`Failed to load face decal: ${url}`));
+    im.src = url;
+  });
 }
 
 /**
@@ -113,17 +176,34 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
     if (!v) throw new Error(`[R15Rig:${name}] Missing required R15 bone: ${k}`);
   }
 
-  // Record exact bind positions for deterministic per-frame reset
+  const hairChains = discoverHairChains(gltfScene);
   const bindPelvisPos = lowerTorso.position.clone();
   const bindHipL = upperLegL.position.clone();
   const bindHipR = upperLegR.position.clone();
 
   const weapons = { L: null, R: null };
+  const weaponSockets = { offHandR: null, tipR: null, midR: null };
+  const faceTextures = new Map();
+  let currentExpr = null;
+
+  const setBoneFrame = (boneDir, fwdHint, outQuat) => {
+    _vAxisY.copy(boneDir).negate().normalize();
+    _vAxisX.crossVectors(_vAxisY, fwdHint);
+    if (_vAxisX.lengthSq() < 1e-6) {
+      _vAxisX.set(1, 0, 0);
+    } else {
+      _vAxisX.normalize();
+    }
+    _vAxisZ.crossVectors(_vAxisX, _vAxisY).normalize();
+    _mBasis.makeBasis(_vAxisX, _vAxisY, _vAxisZ);
+    outQuat.setFromRotationMatrix(_mBasis);
+  };
 
   const rig = {
     name,
     root,
     model: gltfScene,
+    hairChains,
     bones: {
       lowerTorso, upperTorso, neck, head, headMesh,
       upperArmL, lowerArmL, handL, weaponMountL,
@@ -135,8 +215,34 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
     bindPelvisPos,
 
     /**
+     * Preload and skin-composite all expression decals (`neutral`, `blink`, `angry`, `strain`, `hit`).
+     */
+    async loadExpressions(urlMap, skinRgb) {
+      const entries = Object.entries(urlMap);
+      await Promise.all(entries.map(async ([expr, url]) => {
+        const im = await loadImage(url);
+        faceTextures.set(expr, makeSkinFaceTexture(im, skinRgb));
+      }));
+      if (faceTextures.has('neutral')) rig.setExpression('neutral');
+    },
+
+    /**
+     * Switch HeadMesh front decal instantaneously (stateless & bit-identical across VMs!).
+     */
+    setExpression(expr) {
+      if (!headMesh || !faceTextures.has(expr)) return;
+      if (currentExpr === expr) return;
+      const tex = faceTextures.get(expr);
+      const mats = Array.isArray(headMesh.material) ? headMesh.material : [headMesh.material];
+      for (const m of mats) {
+        m.map = tex;
+        m.needsUpdate = true;
+      }
+      currentExpr = expr;
+    },
+
+    /**
      * Truly parent a weapon Object3D onto the wrist's WeaponMount bone!
-     * Weapon inherits full Shoulder -> Elbow -> Wrist rotation automatically.
      */
     attachWeapon(side, weaponObj, localPos = [0, 0, 0], localEuler = [0, 0, 0]) {
       const mount = side === 'L' ? weaponMountL : weaponMountR;
@@ -144,12 +250,17 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       weaponObj.rotation.set(localEuler[0], localEuler[1], localEuler[2]);
       mount.add(weaponObj);
       weapons[side] = weaponObj;
+      if (side === 'R') {
+        weaponSockets.offHandR = findBone(weaponObj, '_OffHandSocket');
+        weaponSockets.tipR = findBone(weaponObj, '_TipSocket');
+        weaponSockets.midR = findBone(weaponObj, '_MidSocket');
+      }
       return weaponObj;
     },
 
     /**
-     * Reset all 15+ bones to neutral rest pose BEFORE evaluating frame t.
-     * Guarantees zero state leakage between frames or across VMs!
+     * Reset all 15+ body bones AND all multi-joint hair chains to exact bind pose
+     * BEFORE evaluating frame t (guarantees zero state leakage across 20 VMs!).
      */
     resetPose() {
       root.position.set(0, 0, 0);
@@ -172,11 +283,16 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       }
       upperLegL.position.copy(bindHipL);
       upperLegR.position.copy(bindHipR);
+
+      for (const ch of hairChains) {
+        for (const j of ch.joints) {
+          j.node.quaternion.copy(j.bindQuat);
+        }
+      }
     },
 
     /**
-     * Apply direct FK Euler pose (radians) for upper body + optional legs.
-     * Uses concise keys so combat poses are crisp & readable.
+     * Apply direct FK Euler pose (radians).
      */
     applyFK(pose) {
       if (!pose) return;
@@ -203,7 +319,6 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       setR(lowerArmR, pose.lowerArmR);
       setR(handR, pose.handR);
 
-      // Optional direct leg FK (overridden cleanly whenever solveLegIK is called!)
       setR(upperLegL, pose.upperLegL);
       setR(lowerLegL, pose.lowerLegL);
       setR(footL, pose.footL);
@@ -214,28 +329,128 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
     },
 
     /**
+     * Apply deterministic spring angles (`[{ pitch, yaw, roll }, ...]`) to all
+     * articulated 2-3 joint hair chains on this character.
+     */
+    applyHairSpring(jointAngles) {
+      if (!jointAngles || hairChains.length === 0) return;
+      for (let c = 0; c < hairChains.length; c++) {
+        const ch = hairChains[c];
+        // Slight deterministic per-lock phase spread for organic volume
+        const sideSign = ch.tag.endsWith('L') ? -1 : (ch.tag.endsWith('R') ? 1 : 0);
+        const isMainTail = ch.tag.includes('TailMain');
+        const ampScale = isMainTail ? 1.15 : 0.95;
+
+        for (let j = 0; j < ch.joints.length; j++) {
+          const jInfo = ch.joints[j];
+          const s = jointAngles[Math.min(j, jointAngles.length - 1)];
+          const dx = (s.pitch || 0) * ampScale;
+          const dy = ((s.yaw || 0) + sideSign * (s.spread || 0)) * ampScale;
+          const dz = (s.roll || 0) * ampScale;
+          jInfo.node.rotation.set(
+            jInfo.bindEuler.x + dx,
+            jInfo.bindEuler.y + dy,
+            jInfo.bindEuler.z + dz,
+          );
+        }
+      }
+    },
+
+    /**
+     * Analytical 2-Bone Arm IK for Two-Handed Heavy Strikes!
+     * Solves Left Shoulder + Left Elbow + Left Wrist so the Left wrapped hand's
+     * grip hollow locks directly onto the Right sword's `_OffHandSocket`!
+     *
+     * @param {number} blend - 0..1 blend weight (1 = full two-handed hilt lock)
+     */
+    solveTwoHandGrip(blend = 1.0) {
+      if (blend <= 0.001 || !weaponSockets.offHandR) return;
+      const w = clamp(blend, 0, 1);
+
+      root.updateMatrixWorld(true);
+
+      // Save current FK left-arm pose for smooth slerp blending
+      _qSavedUpper.copy(upperArmL.quaternion);
+      _qSavedLower.copy(lowerArmL.quaternion);
+      _qSavedHand.copy(handL.quaternion);
+
+      // Target world position = OffHandSocket on extended sword hilt!
+      weaponSockets.offHandR.getWorldPosition(_vArmTargetW);
+      weapons.R.getWorldQuaternion(_qWeaponW);
+
+      // Offset back slightly from palm grip hollow along local +Y of hand (wrist sits ~0.22 above grip)
+      // Transform OffHandSocket into UpperTorso local space
+      _mChestInv.copy(upperTorso.matrixWorld).invert();
+      _vArmTargetL.copy(_vArmTargetW).applyMatrix4(_mChestInv);
+
+      // Shoulder position in UpperTorso local space
+      _vShLocal.copy(upperArmL.position);
+      _vRel.subVectors(_vArmTargetL, _vShLocal);
+
+      const L1 = R15_DIM.UPPER_ARM_LEN;
+      const L2 = R15_DIM.LOWER_ARM_LEN + R15_DIM.GRIP_OFFSET_Y; // Reach straight to wrapped palm hollow!
+      let dist = _vRel.length();
+      const maxReach = (L1 + L2) - 0.015;
+      const minReach = Math.abs(L1 - L2) + 0.08;
+      if (dist < 1e-5) {
+        _vRel.set(0, -minReach, 0.1);
+        dist = _vRel.length();
+      }
+      const dClamped = clamp(dist, minReach, maxReach);
+      if (dist > maxReach) _vRel.multiplyScalar(maxReach / dist);
+
+      const cosA = clamp((L1 * L1 + dClamped * dClamped - L2 * L2) / (2.0 * L1 * dClamped), -1.0, 1.0);
+      const sinA = Math.sqrt(Math.max(0.0, 1.0 - cosA * cosA));
+
+      // Natural martial left-elbow pole: outward-left (-X) and slightly down/back (-Y, -Z)
+      const dirToTarget = _vRel.clone().normalize();
+      _vKneePole.set(-0.85, -0.45, -0.35).normalize();
+      const poleProj = _vKneePole.clone().addScaledVector(dirToTarget, -_vKneePole.dot(dirToTarget));
+      if (poleProj.lengthSq() < 1e-6) poleProj.set(-1, 0, 0);
+      else poleProj.normalize();
+
+      _vThighDir.copy(dirToTarget).multiplyScalar(cosA).addScaledVector(poleProj, sinA).normalize();
+      _vMid.copy(_vShLocal).addScaledVector(_vThighDir, L1);
+      _vShinDir.subVectors(_vArmTargetL, _vMid);
+      if (_vShinDir.lengthSq() < 1e-6) _vShinDir.set(0, -1, 0);
+      else _vShinDir.normalize();
+
+      // Forward hint opposite elbow pole so forearm curls cleanly inward toward chest/hilt
+      const fwdHint = poleProj.clone().negate();
+      setBoneFrame(_vThighDir, fwdHint, _qUpperLocal);
+      setBoneFrame(_vShinDir, fwdHint, _qLowerWorldInParent);
+      _qUpperInv.copy(_qUpperLocal).invert();
+      _qLowerLocal.multiplyQuaternions(_qUpperInv, _qLowerWorldInParent);
+
+      // Align left wrapped hand orientation smoothly with the hilt's world orientation!
+      upperTorso.getWorldQuaternion(_qChestW);
+      _qLowerArmW.multiplyQuaternions(_qChestW, _qLowerWorldInParent);
+      _qShinInv.copy(_qLowerArmW).invert();
+      _qFootLocal.multiplyQuaternions(_qShinInv, _qWeaponW);
+
+      // Blend cleanly between FK and analytical two-hand hilt lock
+      upperArmL.quaternion.copy(_qSavedUpper).slerp(_qUpperLocal, w);
+      lowerArmL.quaternion.copy(_qSavedLower).slerp(_qLowerLocal, w);
+      handL.quaternion.copy(_qSavedHand).slerp(_qFootLocal, w);
+    },
+
+    /**
      * Guarantee both planted feet are strictly within 2-bone leg reach BEFORE
-     * calling solveLegIK! If wide martial foot stance + pelvis height would exceed
-     * (L1 + L2) and pull a sole off the floor, smoothly lowers LowerTorso.y just
-     * enough so BOTH soles plant flat at exact floorY = 0.0000 with crisp knee bend.
+     * calling solveLegIK so BOTH soles sit flat at exact floorY = 0.0000!
      */
     groundPelvisToFeet(footLPos, footRPos, floorY = 0.0) {
       root.updateMatrixWorld(true);
-      const maxReach = (R15_DIM.THIGH_LEN + R15_DIM.SHIN_LEN) * 0.978; // leaves natural athletic knee bend!
+      const maxReach = (R15_DIM.THIGH_LEN + R15_DIM.SHIN_LEN) * 0.978;
       const ankleH = R15_DIM.ANKLE_HEIGHT;
       let neededDrop = 0;
 
       for (const [side, fPos] of [['L', footLPos], ['R', footRPos]]) {
-        if (!fPos) continue;
-        // Only pull pelvis down for planted feet (near floorY)
-        if (fPos.y > floorY + 0.08) continue;
+        if (!fPos || fPos.y > floorY + 0.08) continue;
         const upperLeg = side === 'L' ? upperLegL : upperLegR;
         upperLeg.getWorldPosition(_vHipWorld);
-        const ax = fPos.x;
         const ay = Math.max(floorY, fPos.y) + ankleH;
-        const az = fPos.z;
-        const dx = ax - _vHipWorld.x;
-        const dz = az - _vHipWorld.z;
+        const dx = fPos.x - _vHipWorld.x;
+        const dz = fPos.z - _vHipWorld.z;
         const horizSq = dx * dx + dz * dz;
         const maxVert = Math.sqrt(Math.max(0.04, maxReach * maxReach - Math.min(horizSq, maxReach * maxReach * 0.92)));
         const curVert = _vHipWorld.y - ay;
@@ -251,18 +466,7 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
     },
 
     /**
-     * Analytical 2-Bone Leg IK Solver (Deterministic, Zero Iteration, Zero Floor Clip).
-     * Plants the foot sole at world position (worldFootPos.x, max(floorY, worldFootPos.y), worldFootPos.z)
-     * with exact knee bend direction along the character's forward knee pole vector,
-     * and rotates the ankle so the sole stays 100% flat on floorY!
-     *
-     * @param {'L'|'R'} side
-     * @param {THREE.Vector3|{x:number,y:number,z:number}} worldFootPos - Desired world sole center
-     * @param {object} [opts]
-     * @param {number} [opts.floorY=0.0] - Minimum floor height (strictly prevents clipping)
-     * @param {number} [opts.footYaw] - World yaw of foot (defaults to character root yaw)
-     * @param {number} [opts.footPitch=0] - Foot pitch in radians (0 = flat on floor)
-     * @param {number} [opts.kneeOut=0.14] - Slight natural outward knee turn
+     * Analytical 2-Bone Leg IK Solver (Deterministic, Zero Floor Clip).
      */
     solveLegIK(side, worldFootPos, opts = {}) {
       const floorY = opts.floorY !== undefined ? opts.floorY : 0.0;
@@ -279,20 +483,15 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       const L2 = R15_DIM.SHIN_LEN;
       const ankleH = R15_DIM.ANKLE_HEIGHT;
 
-      // Update pelvis world matrix first so hip transform is exact
       root.updateMatrixWorld(true);
 
-      // Desired ankle world pos: strictly above floorY + ankleH
       const clampedSoleY = Math.max(floorY, worldFootPos.y);
-      // Account for sole toe/heel drop if foot is pitched so no corner dips under floorY
       const pitchLift = Math.abs(Math.sin(footPitch)) * 0.56;
       _vTargetAnkleWorld.set(worldFootPos.x, clampedSoleY + ankleH + pitchLift, worldFootPos.z);
 
-      // Transform target ankle into LowerTorso (pelvis) local space
       _mPelvisInv.copy(lowerTorso.matrixWorld).invert();
       _vTargetAnkleLocal.copy(_vTargetAnkleWorld).applyMatrix4(_mPelvisInv);
 
-      // Hip position in LowerTorso local space
       _vHipLocal.copy(upperLeg.position);
       _vRel.subVectors(_vTargetAnkleLocal, _vHipLocal);
 
@@ -304,65 +503,33 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
         dist = minReach;
       }
       const dClamped = clamp(dist, minReach, maxReach);
-      if (dist > maxReach) {
-        _vRel.multiplyScalar(maxReach / dist);
-      }
+      if (dist > maxReach) _vRel.multiplyScalar(maxReach / dist);
 
-      // Law of Cosines: angle from hip->ankle vector to thigh direction
       const cosA = clamp((L1 * L1 + dClamped * dClamped - L2 * L2) / (2.0 * L1 * dClamped), -1.0, 1.0);
       const sinA = Math.sqrt(Math.max(0.0, 1.0 - cosA * cosA));
 
-      // Knee pole vector in pelvis local space: forward (+Z) with slight athletic outward turn
       _vKneePole.set(sideSign * kneeOut, 0.12, 1.0).normalize();
-
-      // Build orthonormal plane containing _vRel (downward bone axis) and knee pole (forward)
       const dirToAnkle = _vRel.clone().normalize();
-      // Component of knee pole perpendicular to dirToAnkle
       const poleProj = _vKneePole.clone().addScaledVector(dirToAnkle, -_vKneePole.dot(dirToAnkle));
-      if (poleProj.lengthSq() < 1e-6) {
-        poleProj.set(0, 0, 1);
-      } else {
-        poleProj.normalize();
-      }
+      if (poleProj.lengthSq() < 1e-6) poleProj.set(0, 0, 1);
+      else poleProj.normalize();
 
-      // Exact 3D knee position in pelvis local space:
-      // Knee = Hip + dirToAnkle * (L1 * cosA) + poleProj * (L1 * sinA)
       _vThighDir.copy(dirToAnkle).multiplyScalar(cosA).addScaledVector(poleProj, sinA).normalize();
       _vMid.copy(_vHipLocal).addScaledVector(_vThighDir, L1);
       _vShinDir.subVectors(_vTargetAnkleLocal, _vMid);
-      if (_vShinDir.lengthSq() < 1e-6) {
-        _vShinDir.set(0, -1, 0);
-      } else {
-        _vShinDir.normalize();
-      }
+      if (_vShinDir.lengthSq() < 1e-6) _vShinDir.set(0, -1, 0);
+      else _vShinDir.normalize();
 
-      // Build clean orthonormal bone frame where local -Y points along boneDir and local +Z faces knee pole!
-      const setBoneFrame = (boneDir, fwdHint, outQuat) => {
-        _vAxisY.copy(boneDir).negate().normalize(); // local +Y is opposite to hanging bone
-        _vAxisX.crossVectors(_vAxisY, fwdHint);
-        if (_vAxisX.lengthSq() < 1e-6) {
-          _vAxisX.set(1, 0, 0);
-        } else {
-          _vAxisX.normalize();
-        }
-        _vAxisZ.crossVectors(_vAxisX, _vAxisY).normalize();
-        _mBasis.makeBasis(_vAxisX, _vAxisY, _vAxisZ);
-        outQuat.setFromRotationMatrix(_mBasis);
-      };
-
-      // UpperLeg local rotation inside LowerTorso
       setBoneFrame(_vThighDir, poleProj, _qUpperLocal);
       upperLeg.quaternion.copy(_qUpperLocal);
 
-      // LowerLeg rotation relative to UpperLeg
-      setBoneFrame(_vShinDir, poleProj, _qLowerWorldInPelvis);
+      setBoneFrame(_vShinDir, poleProj, _qLowerWorldInParent);
       _qUpperInv.copy(_qUpperLocal).invert();
-      _qLowerLocal.multiplyQuaternions(_qUpperInv, _qLowerWorldInPelvis);
+      _qLowerLocal.multiplyQuaternions(_qUpperInv, _qLowerWorldInParent);
       lowerLeg.quaternion.copy(_qLowerLocal);
 
-      // Foot ankle stabilization: keep sole flat on floorY (or requested footPitch) in world space!
       lowerTorso.getWorldQuaternion(_qPelvisWorld);
-      _qShinWorld.multiplyQuaternions(_qPelvisWorld, _qLowerWorldInPelvis);
+      _qShinWorld.multiplyQuaternions(_qPelvisWorld, _qLowerWorldInParent);
       _qShinInv.copy(_qShinWorld).invert();
 
       _eulerTmp.set(footPitch, footYaw, 0, 'YXZ');
@@ -371,11 +538,6 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       foot.quaternion.copy(_qFootLocal);
     },
 
-    /**
-     * Clamp character root vertically ONLY if any sole vertex ever dipped below floorY
-     * (guarantees 100% ZERO floor clipping even during extreme landings or aerial tilts!).
-     * Returns exact measured soleMinY after safety clamp.
-     */
     enforceFloorGuard(floorY = 0.0) {
       root.updateMatrixWorld(true);
       let minY = Infinity;
@@ -385,17 +547,13 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
         if (_boxTmp.min.y < minY) minY = _boxTmp.min.y;
       }
       if (minY < floorY) {
-        const lift = floorY - minY;
-        root.position.y += lift;
+        root.position.y += (floorY - minY);
         root.updateMatrixWorld(true);
         minY = floorY;
       }
       return minY;
     },
 
-    /**
-     * Measure exact world-space sole minimum Y and weapon tip world position for QA telemetry.
-     */
     measureTelemetry() {
       root.updateMatrixWorld(true);
       const boxL = soleL ? new THREE.Box3().setFromObject(soleL) : null;
@@ -406,13 +564,18 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       lowerTorso.getWorldPosition(hipPos);
       const handRPos = new THREE.Vector3();
       weaponMountR.getWorldPosition(handRPos);
+      const handLPos = new THREE.Vector3();
+      weaponMountL.getWorldPosition(handLPos);
       let weaponTip = null;
-      if (weapons.R) {
-        const tipNode = findBone(weapons.R, '_TipSocket');
-        if (tipNode) {
-          weaponTip = new THREE.Vector3();
-          tipNode.getWorldPosition(weaponTip);
-        }
+      if (weaponSockets.tipR) {
+        weaponTip = new THREE.Vector3();
+        weaponSockets.tipR.getWorldPosition(weaponTip);
+      }
+      let hairTip = null;
+      if (hairChains.length > 0) {
+        const lastJ = hairChains[0].joints[hairChains[0].joints.length - 1].node;
+        hairTip = new THREE.Vector3();
+        lastJ.getWorldPosition(hairTip);
       }
       return {
         soleMinYL: minYL,
@@ -420,7 +583,9 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
         soleMinY: Math.min(minYL, minYR),
         pelvisY: hipPos.y,
         handRPos,
+        handLPos,
         weaponTip,
+        hairTip,
       };
     },
   };
