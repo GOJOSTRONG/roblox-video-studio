@@ -699,7 +699,7 @@ function applyTimeline(t) {
     const g = 44.0;
     const v0y = 23.557;
     const y = Math.max(0.48 * frac, v0y * dt - 0.5 * g * dt * dt);
-    const x = lerp(-2.18, -0.65, frac);
+    const x = lerp(-2.18, -1.35, frac);
     const z = lerp(0.0, -0.05, frac);
     azure.root.position.set(x, y, z);
     azure.root.rotation.set(0, YAW_AZ, 0);
