@@ -114,15 +114,16 @@ def build_master():
     ]
     subprocess.run(cmd, check=True)
 
-    # Pass 2: True two-pass linear EBU R128 loudnorm targeting -14.0 LUFS & strictly -1.0 dBTP!
+    # Pass 2: True two-pass linear EBU R128 loudnorm targeting -14.0 LUFS & -1.65 dBTP
+    # (0.65 dB AAC inter-sample headroom guarantees post-AAC MP4 stays strictly <= -1.0 dBTP!)
     stats = measure_loudness(raw_mix)
     out_wav = os.path.join(AUDIO_DIR, "master-mix.wav")
     ln_filter = (
-        f"loudnorm=I=-14.0:TP=-1.0:LRA=11.0:"
+        f"loudnorm=I=-14.0:TP=-1.65:LRA=11.0:"
         f"measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:"
         f"measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:"
         f"offset={stats['target_offset']}:linear=true,"
-        f"alimiter=limit=-1.05dB:attack=1.5:release=35:level=disabled,"
+        f"alimiter=limit=-1.65dB:attack=1.2:release=35:level=disabled,"
         f"atrim=0:{dur:.4f},asetpts=PTS-STARTPTS"
     )
     subprocess.run([
@@ -137,7 +138,7 @@ def build_master():
     final_stats = measure_loudness(out_wav)
     out_i = float(final_stats["input_i"])
     out_tp = float(final_stats["input_tp"])
-    assert out_tp <= -0.95, f"True peak {out_tp:.2f} dBTP exceeded -1.0 dBTP limit!"
+    assert out_tp <= -1.0, f"True peak {out_tp:.2f} dBTP exceeded -1.0 dBTP limit!"
 
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=sample_rate,channels", "-of", "compact=p=0", out_wav],
