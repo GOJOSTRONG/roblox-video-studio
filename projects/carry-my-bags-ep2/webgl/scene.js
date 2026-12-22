@@ -17,8 +17,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import {
   CinematicGradeAOShader,
-  createFlameMaterial,
-  injectWindClothShader,
+  createFlameAuraMaterial,
+  applyClothWind,
 } from './shaders.js';
 import {
   buildAllSets,
@@ -156,7 +156,7 @@ function enhanceGLB(root, isBoss = false) {
       o.material.roughness = 0.55; o.material.metalness = 0.0;
     }
     if (isBoss && (n.includes('ClothCloak_Strip') || n.includes('GKClS'))) {
-      injectWindClothShader(o.material, windUniforms, 1.35);
+      applyClothWind(o, windUniforms);
     }
   });
 }
@@ -331,8 +331,8 @@ const PROPS = {};
 let palmFlame1 = null, palmFlame2 = null;
 
 function buildPalmFlames() {
-  const m1 = createFlameMaterial(0xffb42a, 0xff5a12); SHADERS.push(m1);
-  const m2 = createFlameMaterial(0x52e4ff, 0xffd862); SHADERS.push(m2);
+  const m1 = createFlameAuraMaterial(0xffb42a, 0xff5a12); SHADERS.push(m1);
+  const m2 = createFlameAuraMaterial(0x52e4ff, 0xffd862); SHADERS.push(m2);
   const geo = new THREE.ConeGeometry(0.32, 1.12, 14, 6, true);
   palmFlame1 = new THREE.Mesh(geo, m1); palmFlame1.visible = false; palmFlame1.userData.ignoreSightline = true; scene.add(palmFlame1);
   palmFlame2 = new THREE.Mesh(geo.clone(), m2); palmFlame2.visible = false; palmFlame2.userData.ignoreSightline = true; scene.add(palmFlame2);
