@@ -1,0 +1,308 @@
+name: Render Blender 5.3 Roblox Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_slug:
+        description: "Project folder inside projects/ (e.g. carry-my-bags-ep1-real-world)"
+        required: true
+        default: "carry-my-bags-ep1-real-world"
+      blend_file:
+        description: "Filename inside projects/<slug>/blender/"
+        required: true
+        default: "The Real World.blend"
+      mode:
+        description: "Render mode: both (verify + audio + 20-VM MP4) or verify (Gate 1 + Blender verify + audio only)"
+        required: true
+        type: choice
+        options:
+          - both
+          - verify
+        default: "both"
+      percent:
+        description: "Cycles internal resolution % (67 = fast 724x1286 -> crisp Lanczos 1080x1920; 100 = native 1080x1920)"
+        required: true
+        default: "67"
+      samples:
+        description: "Cycles adaptive samples with OIDN denoising (12 recommended for ~1h 20-VM cloud render; 16-32 higher)"
+        required: true
+        default: "12"
+      with_voiceover:
+        description: "Synthesize locked channel Edge TTS voiceover & sidechain-duck Review.flac"
+        required: true
+        type: boolean
+        default: true
+      burn_captions:
+        description: "Burn container-less active-word karaoke ASS captions onto final MP4"
+        required: true
+        type: boolean
+        default: true
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/blender-render-request.json"
+
+env:
+  BLENDER_VERSION: "5.3.1"
+  BLENDER_SERIES: "Blender5.3"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      project_slug: ${{ steps.cfg.outputs.project_slug }}
+      blend_file: ${{ steps.cfg.outputs.blend_file }}
+      mode: ${{ steps.cfg.outputs.mode }}
+      percent: ${{ steps.cfg.outputs.percent }}
+      samples: ${{ steps.cfg.outputs.samples }}
+      with_voiceover: ${{ steps.cfg.outputs.with_voiceover }}
+      burn_captions: ${{ steps.cfg.outputs.burn_captions }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Resolve render configuration
+        id: cfg
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "project_slug=${{ inputs.project_slug }}" >> "$GITHUB_OUTPUT"
+            echo "blend_file=${{ inputs.blend_file }}" >> "$GITHUB_OUTPUT"
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "percent=${{ inputs.percent }}" >> "$GITHUB_OUTPUT"
+            echo "samples=${{ inputs.samples }}" >> "$GITHUB_OUTPUT"
+            echo "with_voiceover=${{ inputs.with_voiceover }}" >> "$GITHUB_OUTPUT"
+            echo "burn_captions=${{ inputs.burn_captions }}" >> "$GITHUB_OUTPUT"
+          else
+            python3 - << 'PY'
+          import json, os
+          cfg = json.load(open(".github/blender-render-request.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              for k in ("project_slug", "blend_file", "mode", "percent", "samples", "with_voiceover", "burn_captions"):
+                  v = cfg[k]
+                  if isinstance(v, bool):
+                      v = "true" if v else "false"
+                  f.write(f"{k}={v}\n")
+          PY
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg, Blender runtime libs & Python audio deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgomp1 libass9
+          pip install -q edge-tts numpy pillow
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }} Linux x64
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-install
+          key: blender-linux-x64-${{ env.BLENDER_VERSION }}
+
+      - name: Download & extract Blender ${{ env.BLENDER_VERSION }} (if not cached)
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender-install
+          curl -sSL --retry 4 "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Verify Blender binary
+        run: /tmp/blender-install/blender --version
+
+      - name: Gate 1A — On-Screen Text Hygiene Lint
+        run: python3 .agents/skills/onscreen-text-hygiene/scripts/lint_onscreen_text.py "projects/${{ steps.cfg.outputs.project_slug }}"
+
+      - name: Gate 1B — YPP Quality & Brand-Safety Audit
+        run: |
+          python3 .agents/skills/ypp-quality-story-compliance/scripts/audit_ypp_compliance.py \
+            "projects/${{ steps.cfg.outputs.project_slug }}" \
+            --json-out "projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json"
+
+      - name: Gate 2 — Verify Blender scene integrity (verify.py)
+        run: |
+          SLUG="${{ steps.cfg.outputs.project_slug }}"
+          BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
+          if [ -f "projects/$SLUG/blender/verify.py" ]; then
+            /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 -P "projects/$SLUG/blender/verify.py"
+          fi
+
+      - name: Extract packed Review.flac from .blend & build voiceover + master mix + karaoke captions
+        run: |
+          SLUG="${{ steps.cfg.outputs.project_slug }}"
+          BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
+          mkdir -p "projects/$SLUG/assets/audio" "export/subtitles"
+          /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 --python-expr \
+            "import bpy, pathlib; pathlib.Path('projects/$SLUG/assets/audio/packed-bed.flac').write_bytes(bpy.data.sounds[0].packed_file.data)"
+          SKIP_FLAG=""
+          if [ "${{ steps.cfg.outputs.with_voiceover }}" != "true" ]; then
+            SKIP_FLAG="--skip-tts"
+          fi
+          python3 "projects/$SLUG/build_vo_mix.py" \
+            --timing "projects/$SLUG/blender/Timing.json" \
+            --bed "projects/$SLUG/assets/audio/packed-bed.flac" \
+            --out-dir "projects/$SLUG/assets/audio" \
+            --srt-out "export/subtitles/$SLUG.srt" \
+            --ass-out "export/subtitles/$SLUG.ass" \
+            $SKIP_FLAG
+
+      - name: Upload prepared audio, subtitles & QA audit bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: prep-blender-${{ steps.cfg.outputs.project_slug }}
+          retention-days: 7
+          path: |
+            projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/master-mix.wav
+            projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/vo-words.json
+            projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json
+            export/subtitles/${{ steps.cfg.outputs.project_slug }}.srt
+            export/subtitles/${{ steps.cfg.outputs.project_slug }}.ass
+
+  render-shard:
+    needs: prepare
+    if: ${{ needs.prepare.outputs.mode == 'both' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install FFmpeg & Blender runtime libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgomp1
+
+      - name: Restore cached Blender ${{ env.BLENDER_VERSION }} Linux x64
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-install
+          key: blender-linux-x64-${{ env.BLENDER_VERSION }}
+
+      - name: Download Blender ${{ env.BLENDER_VERSION }} (fallback if cache miss)
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender-install
+          curl -sSL --retry 4 "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Render Cycles Shard ${{ matrix.shard }}/20
+        run: |
+          SLUG="${{ needs.prepare.outputs.project_slug }}"
+          BLEND="projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
+          mkdir -p "projects/$SLUG/qc"
+          /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
+            -P scripts/render_blender_shard.py -- \
+            --shard=${{ matrix.shard }}/20 \
+            --percent=${{ needs.prepare.outputs.percent }} \
+            --samples=${{ needs.prepare.outputs.samples }} \
+            --out="projects/$SLUG/qc/shard-${{ matrix.shard }}.mp4"
+
+      - name: Upload Shard ${{ matrix.shard }} MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-shard-${{ matrix.shard }}
+          retention-days: 2
+          path: projects/${{ needs.prepare.outputs.project_slug }}/qc/shard-${{ matrix.shard }}.mp4
+
+  merge-and-verify:
+    needs: [prepare, render-shard]
+    if: ${{ needs.prepare.outputs.mode == 'both' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout fonts & repo metadata
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install FFmpeg & libass
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libass9 fontconfig
+          mkdir -p ~/.local/share/fonts
+          cp assets/fonts/*.ttf ~/.local/share/fonts/ || true
+          fc-cache -f
+
+      - name: Download prepared bundle & all 20 Blender video shards
+        uses: actions/download-artifact@v4
+        with:
+          path: work
+
+      - name: Concatenate 20 Shards, Burn Karaoke Captions & Mux -14 LUFS Master Audio
+        run: |
+          SLUG="${{ needs.prepare.outputs.project_slug }}"
+          mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
+          for i in $(seq 0 19); do
+            echo "file '$PWD/work/blender-shard-$i/shard-$i.mp4'" >> concat.txt
+          done
+
+          AUDIO="$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav"
+          ASS="$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass"
+          SRT="$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.srt"
+          CLEAN_MP4="out/export/shorts-9x16/$SLUG-clean.mp4"
+          FINAL_MP4="out/export/shorts-9x16/$SLUG.mp4"
+
+          # 1. Clean lossless-concatenated master with audio (zero subtitles burned)
+          ffmpeg -y -loglevel error \
+            -f concat -safe 0 -i concat.txt \
+            -i "$AUDIO" \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy \
+            -c:a aac -b:a 192k -ar 48000 \
+            -shortest -movflags +faststart \
+            "$CLEAN_MP4"
+
+          # 2. Final YouTube Shorts master with native 1080x1920 Lilita One karaoke captions
+          if [ "${{ needs.prepare.outputs.burn_captions }}" = "true" ] && [ -s "$ASS" ]; then
+            ffmpeg -y -loglevel error \
+              -i "$CLEAN_MP4" \
+              -vf "ass='$ASS':fontsdir='$PWD/assets/fonts'" \
+              -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p \
+              -c:a copy \
+              -movflags +faststart \
+              "$FINAL_MP4"
+          else
+            cp "$CLEAN_MP4" "$FINAL_MP4"
+          fi
+
+          cp "$SRT" out/export/subtitles/ || true
+          cp "$ASS" out/export/subtitles/ || true
+          cp "work/prep-blender-$SLUG/projects/$SLUG/qc/"* out/qc/ || true
+          cp "projects/$SLUG/blender/Shot board.jpg" out/qc/ || true
+          cp "projects/$SLUG/blender/Unmeasurable.png" out/qc/ || true
+
+          echo "=== FFPROBE FINAL VERIFICATION ==="
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,sample_rate -of default=noprint_wrappers=1 "$FINAL_MP4"
+          PIX=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
+          test -s "$FINAL_MP4"
+          test "$PIX" = "yuv420p"
+          test "${W}x${H}" = "1080x1920"
+
+          echo "=== EBU R128 LOUDNESS & TRUE PEAK CHECK ==="
+          ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=peak=true -f null - 2>&1 | tail -n 14
+          echo "VERIFIED OK: $FINAL_MP4 (${W}x${H}, $PIX)"
+
+      - name: Upload Final Verified Blender Cycles MP4, Clean MP4, SRT/ASS & QA Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.project_slug }}-blender-final
+          retention-days: 30
+          path: out/

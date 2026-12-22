@@ -1,0 +1,562 @@
+{
+  "duration": 173.5,
+  "shots": [
+    {
+      "id": "01A",
+      "start": 0,
+      "end": 6.6,
+      "frame": 0,
+      "sample": 92
+    },
+    {
+      "id": "01B",
+      "start": 6.6,
+      "end": 10.3,
+      "frame": 198,
+      "sample": 253
+    },
+    {
+      "id": "01C",
+      "start": 10.3,
+      "end": 12.9,
+      "frame": 309,
+      "sample": 348
+    },
+    {
+      "id": "02A",
+      "start": 12.9,
+      "end": 19.45,
+      "frame": 387,
+      "sample": 485
+    },
+    {
+      "id": "02B",
+      "start": 19.45,
+      "end": 22.6,
+      "frame": 584,
+      "sample": 630
+    },
+    {
+      "id": "02C",
+      "start": 22.6,
+      "end": 26.1,
+      "frame": 678,
+      "sample": 730
+    },
+    {
+      "id": "03A",
+      "start": 26.1,
+      "end": 29.4,
+      "frame": 783,
+      "sample": 832
+    },
+    {
+      "id": "03B",
+      "start": 29.4,
+      "end": 32.1,
+      "frame": 882,
+      "sample": 922
+    },
+    {
+      "id": "04A",
+      "start": 32.1,
+      "end": 35.6,
+      "frame": 963,
+      "sample": 1058
+    },
+    {
+      "id": "04B",
+      "start": 35.6,
+      "end": 40.1,
+      "frame": 1068,
+      "sample": 1078
+    },
+    {
+      "id": "05A",
+      "start": 40.1,
+      "end": 45.1,
+      "frame": 1203,
+      "sample": 1278
+    },
+    {
+      "id": "05B",
+      "start": 45.1,
+      "end": 49.9,
+      "frame": 1353,
+      "sample": 1425
+    },
+    {
+      "id": "06A",
+      "start": 49.9,
+      "end": 51.85,
+      "frame": 1497,
+      "sample": 1526
+    },
+    {
+      "id": "06B",
+      "start": 51.85,
+      "end": 52.85,
+      "frame": 1556,
+      "sample": 1569
+    },
+    {
+      "id": "06B2",
+      "start": 52.85,
+      "end": 56.35,
+      "frame": 1586,
+      "sample": 1594
+    },
+    {
+      "id": "06C",
+      "start": 56.35,
+      "end": 62.6,
+      "frame": 1691,
+      "sample": 1784
+    },
+    {
+      "id": "07A",
+      "start": 62.6,
+      "end": 66.6,
+      "frame": 1878,
+      "sample": 1938
+    },
+    {
+      "id": "07B",
+      "start": 66.6,
+      "end": 70.2,
+      "frame": 1998,
+      "sample": 2052
+    },
+    {
+      "id": "07C",
+      "start": 70.2,
+      "end": 77.4,
+      "frame": 2106,
+      "sample": 2214
+    },
+    {
+      "id": "08A",
+      "start": 77.4,
+      "end": 81.25,
+      "frame": 2322,
+      "sample": 2380
+    },
+    {
+      "id": "08B",
+      "start": 81.25,
+      "end": 84.95,
+      "frame": 2438,
+      "sample": 2493
+    },
+    {
+      "id": "09A",
+      "start": 84.95,
+      "end": 89.6,
+      "frame": 2549,
+      "sample": 2618
+    },
+    {
+      "id": "09B",
+      "start": 89.6,
+      "end": 92.1,
+      "frame": 2688,
+      "sample": 2725
+    },
+    {
+      "id": "09C",
+      "start": 92.1,
+      "end": 95,
+      "frame": 2763,
+      "sample": 2806
+    },
+    {
+      "id": "10A",
+      "start": 95,
+      "end": 100.9,
+      "frame": 2850,
+      "sample": 2938
+    },
+    {
+      "id": "10B",
+      "start": 100.9,
+      "end": 104.25,
+      "frame": 3027,
+      "sample": 3077
+    },
+    {
+      "id": "10C",
+      "start": 104.25,
+      "end": 107.55,
+      "frame": 3128,
+      "sample": 3177
+    },
+    {
+      "id": "11A",
+      "start": 107.55,
+      "end": 112,
+      "frame": 3227,
+      "sample": 3293
+    },
+    {
+      "id": "11B",
+      "start": 112,
+      "end": 115.25,
+      "frame": 3360,
+      "sample": 3409
+    },
+    {
+      "id": "11C",
+      "start": 115.25,
+      "end": 119.6,
+      "frame": 3458,
+      "sample": 3523
+    },
+    {
+      "id": "12A",
+      "start": 119.6,
+      "end": 122.75,
+      "frame": 3588,
+      "sample": 3635
+    },
+    {
+      "id": "12B",
+      "start": 122.75,
+      "end": 126.65,
+      "frame": 3683,
+      "sample": 3741
+    },
+    {
+      "id": "12C",
+      "start": 126.65,
+      "end": 133.35,
+      "frame": 3800,
+      "sample": 3900
+    },
+    {
+      "id": "12D",
+      "start": 133.35,
+      "end": 134,
+      "frame": 4001,
+      "sample": 4010
+    },
+    {
+      "id": "13A",
+      "start": 134,
+      "end": 138.75,
+      "frame": 4020,
+      "sample": 4091
+    },
+    {
+      "id": "13B",
+      "start": 138.75,
+      "end": 144.15,
+      "frame": 4163,
+      "sample": 4244
+    },
+    {
+      "id": "13C",
+      "start": 144.15,
+      "end": 149.45,
+      "frame": 4325,
+      "sample": 4404
+    },
+    {
+      "id": "13D",
+      "start": 149.45,
+      "end": 150,
+      "frame": 4484,
+      "sample": 4492
+    },
+    {
+      "id": "14A",
+      "start": 150,
+      "end": 152.9,
+      "frame": 4500,
+      "sample": 4543
+    },
+    {
+      "id": "14B",
+      "start": 152.9,
+      "end": 156.28,
+      "frame": 4587,
+      "sample": 4638
+    },
+    {
+      "id": "15A",
+      "start": 156.28,
+      "end": 157,
+      "frame": 4689,
+      "sample": 4699
+    },
+    {
+      "id": "15B",
+      "start": 157,
+      "end": 160.1,
+      "frame": 4710,
+      "sample": 4738
+    },
+    {
+      "id": "15C",
+      "start": 160.1,
+      "end": 165.25,
+      "frame": 4803,
+      "sample": 4880
+    },
+    {
+      "id": "15D",
+      "start": 165.25,
+      "end": 173.5,
+      "frame": 4958,
+      "sample": 5081
+    }
+  ],
+  "script": [
+    {
+      "id": "rw_s01_hook",
+      "scene": 1,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "In this world, one glowing letter beside your wrist decides whether you live like a king—or carry everyone's bags.",
+      "pause": 0.36,
+      "start": 0,
+      "end": 6.6
+    },
+    {
+      "id": "rw_s01_gates",
+      "scene": 1,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Ten years ago, blue gates tore open across cities, flooding Earth with dungeon beasts and priceless cores.",
+      "pause": 0.38,
+      "start": 6.6,
+      "end": 12.9
+    },
+    {
+      "id": "rw_s02_crystal",
+      "scene": 2,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Every citizen presses a palm to the Awakening Crystal. One pulse measures gate mana and locks your rank forever—S down to E.",
+      "pause": 0.38,
+      "start": 12.9,
+      "end": 19.45
+    },
+    {
+      "id": "rw_s02_gary",
+      "scene": 2,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "When Gary touched it, a tiny gold spark flickered—then died into dull grey. Rank E. Power: twelve.",
+      "pause": 0.42,
+      "start": 19.45,
+      "end": 26.1
+    },
+    {
+      "id": "rw_s03_rule",
+      "scene": 3,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "No retests. High ranks cash cores for penthouses. An E-rank isn't a hunter—he's a pack mule.",
+      "pause": 0.48,
+      "start": 26.1,
+      "end": 32.1
+    },
+    {
+      "id": "rw_s04_morning",
+      "scene": 4,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Every day ran the same loop. Five-thirty in a leaky room—overdue rent beside his dim E-rank window, cold rice, cracked boots.",
+      "pause": 0.38,
+      "start": 32.1,
+      "end": 40.1
+    },
+    {
+      "id": "rw_s05_guild",
+      "scene": 5,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "At the Guild Hall, C-rank leaders strolled past scanner arches while core boards flashed a year's rent. Behind the rail, Briggs picked Gary every morning—because nobody worked cheaper.",
+      "pause": 0.4,
+      "start": 40.1,
+      "end": 49.9
+    },
+    {
+      "id": "rw_s06_pack",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Outside the gate, Briggs hurled an eighty-kilo pack into Gary's chest. Back of the line, trash! Carry my bags!",
+      "pause": 0.36,
+      "start": 49.9,
+      "end": 56.35
+    },
+    {
+      "id": "rw_s06_haul",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary planted his boots in mud and hauled spare blades, torches, and crates twice his weight without trembling.",
+      "pause": 0.38,
+      "start": 56.35,
+      "end": 62.6
+    },
+    {
+      "id": "rw_s07_camp",
+      "scene": 7,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Inside the rift, they feasted by fire and split glowing cores while Gary knelt in shadows, scrubbing monster grime off their blades.",
+      "pause": 0.36,
+      "start": 62.6,
+      "end": 70.2
+    },
+    {
+      "id": "rw_s07_wit",
+      "scene": 7,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "When a hunter flicked a dull coin at his knee, Gary smiled faintly. Keep the pride—rent only takes coin.",
+      "pause": 0.46,
+      "start": 70.2,
+      "end": 77.4
+    },
+    {
+      "id": "rw_s08_payout",
+      "scene": 8,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "At the counter, Briggs cashed forty-eight thousand credits. Gary's screen blinked forty—barely enough for noodles and bus fare.",
+      "pause": 0.48,
+      "start": 77.4,
+      "end": 84.95
+    },
+    {
+      "id": "rw_s09_snap",
+      "scene": 9,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "One stormy afternoon, hauling a double load out, a frayed strap snapped on guild tile. A canteen hit his boss's shoe while Briggs filmed and laughed.",
+      "pause": 0.36,
+      "start": 84.95,
+      "end": 95
+    },
+    {
+      "id": "rw_s10_fire",
+      "scene": 10,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "His boss scattered coins across the tile. Even a stray dog carries more than an E-rank! Get out! Crimson flared on Gary's wrist—Contract Revoked. Nobody helped.",
+      "pause": 0.52,
+      "start": 95,
+      "end": 107.55
+    },
+    {
+      "id": "rw_s11_alley",
+      "scene": 11,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Soaked and broke, Gary spotted a battered game capsule humming cyan in a scrap alley—a faded plum blossom scratched beneath peeling paint. Hoping to sell it, he carried it alone up three stairs.",
+      "pause": 0.38,
+      "start": 107.55,
+      "end": 119.6
+    },
+    {
+      "id": "rw_s12_rest",
+      "scene": 12,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "His clock read eleven forty-two. Exhausted from carrying everyone else, Gary climbed inside just to rest five minutes.",
+      "pause": 0.34,
+      "start": 119.6,
+      "end": 126.65
+    },
+    {
+      "id": "rw_s12_slam",
+      "scene": 12,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "The instant his eyes shut, the lid slammed locked. His E-rank window tore crimson—and the floor vanished into ink.",
+      "pause": 0.1,
+      "start": 126.65,
+      "end": 133.35
+    },
+    {
+      "id": "drop_slam",
+      "scene": 12,
+      "text": "",
+      "silence": 0.65,
+      "silence_drop": true,
+      "start": 133.35,
+      "end": 134
+    },
+    {
+      "id": "rw_s13_sleep",
+      "scene": 13,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Far beyond the system, Gary lay sleeping beneath crimson silk in a moonlit Mount Hua pavilion, wrapped in martial robes.",
+      "pause": 0.38,
+      "start": 134,
+      "end": 141.2
+    },
+    {
+      "id": "rw_s13_qi",
+      "scene": 13,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Golden qi breathed softly around his chest while a red-robed master watched from the mist—an entire lifetime fought inside his sleep.",
+      "pause": 0.12,
+      "start": 141.2,
+      "end": 149.45
+    },
+    {
+      "id": "drop_wake",
+      "scene": 13,
+      "text": "",
+      "silence": 0.55,
+      "silence_drop": true,
+      "start": 149.45,
+      "end": 150
+    },
+    {
+      "id": "rw_s14_hiss",
+      "scene": 14,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Back in his dark room, the clock struck eleven forty-seven. A soft hiss freed the lid into cold mist.",
+      "pause": 0.1,
+      "start": 150,
+      "end": 156.28
+    },
+    {
+      "id": "drop_eyes",
+      "scene": 15,
+      "text": "",
+      "silence": 0.72,
+      "silence_drop": true,
+      "start": 156.28,
+      "end": 157
+    },
+    {
+      "id": "rw_s15_eyes",
+      "scene": 15,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary's eyes snapped open—blazing with blinding golden power. His old E-rank window flickered, cracked in half, and flashed: Rank Unmeasurable.",
+      "pause": 0.42,
+      "start": 157,
+      "end": 165.25
+    },
+    {
+      "id": "rw_s15_end",
+      "scene": 15,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "The system swore an E-rank could never change. It never asked what woke up inside him.",
+      "pause": 1.85,
+      "start": 165.25,
+      "end": 173.5
+    }
+  ]
+}
