@@ -136,12 +136,29 @@ const FACE_NAMES = [
   'tank_grit', 'tank_panic', 'rogue_smirk', 'rogue_panic', 'archer_focus', 'archer_panic', 'squad_awe',
 ];
 
-function preloadFaces() {
-  for (const fn of FACE_NAMES) {
-    const t = texLoader.load(`${FACE_URL}/${fn}.png`);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.flipY = false;
-    FACE_TEX[fn] = t;
+function makeSkinFaceTexture(img, skinHex = '#ecc6aa') {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = skinHex; g.fillRect(0, 0, 512, 512);
+  g.drawImage(img, 0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.needsUpdate = true;
+  return t;
+}
+
+function loadFaceImg(fn) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img); img.onerror = reject;
+    img.src = `${FACE_URL}/${fn}.png`;
+  });
+}
+
+async function preloadFaces() {
+  const imgs = await Promise.all(FACE_NAMES.map((fn) => loadFaceImg(fn).then((im) => [fn, im])));
+  for (const [fn, im] of imgs) {
+    const skinHex = fn.startsWith('briggs_') ? '#e8c0a2' : (fn.startsWith('tank_') ? '#e4bca0' : '#ecc6aa');
+    FACE_TEX[fn] = makeSkinFaceTexture(im, skinHex);
   }
 }
 
@@ -156,10 +173,6 @@ function enhanceGLB(root, isBoss = false) {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = true;
     const n = o.name || '';
-    if (o.material && o.material.map && (n.includes('Face') || (o.material.name || '').includes('Face'))) {
-      o.material.transparent = true; o.material.alphaTest = 0.08;
-      o.material.roughness = 0.55; o.material.metalness = 0.0;
-    }
     if (isBoss && (n.includes('ClothCloak_Strip') || n.includes('GKClS'))) {
       applyClothWind(o, windUniforms);
     }
@@ -168,24 +181,22 @@ function enhanceGLB(root, isBoss = false) {
 
 function parseCharRig(root, name) {
   const parts = {
-    name, root, torso: null, head: null, armL: null, armR: null, handL: null, handR: null,
-    legL: null, legR: null, faceMesh: null, pauldronPivot: null, dentMark: null,
+    name, root, torso: null, head: null, headMesh: null, armL: null, armR: null, handL: null, handR: null,
+    legL: null, legR: null, pauldronPivot: null, dentMark: null,
   };
   root.traverse((o) => {
     const n = o.name || '';
     if (n.endsWith('_Torso')) parts.torso = o;
     else if (n.endsWith('_Head')) parts.head = o;
+    else if (n.endsWith('_HeadMesh')) parts.headMesh = o;
     else if (n.endsWith('_Arm_L')) parts.armL = o;
     else if (n.endsWith('_Arm_R')) parts.armR = o;
-    else if (n.endsWith('_Hand_L')) parts.handL = o;
-    else if (n.endsWith('_Hand_R')) parts.handR = o;
+    else if (n.endsWith('_HandSocket_L') || n.endsWith('_Hand_L')) parts.handL = o;
+    else if (n.endsWith('_HandSocket_R') || n.endsWith('_Hand_R')) parts.handR = o;
     else if (n.endsWith('_Leg_L')) parts.legL = o;
     else if (n.endsWith('_Leg_R')) parts.legR = o;
     else if (n === 'GoldPauldronPivot') parts.pauldronPivot = o;
     else if (n === 'GoldPauldronDentMark') parts.dentMark = o;
-    if (o.isMesh && (n.includes('Face') || (o.material && (o.material.name || '').includes('Face')))) {
-      parts.faceMesh = o;
-    }
   });
   parts.basePos = {};
   for (const k of ['torso', 'head', 'armL', 'armR', 'legL', 'legR']) {
@@ -223,11 +234,12 @@ function parseGoblinKingRig(root) {
 }
 
 function setCharFace(rig, faceKey) {
-  if (!rig || !rig.faceMesh || !FACE_TEX[faceKey]) return;
+  if (!rig || !rig.headMesh || !FACE_TEX[faceKey]) return;
   if (rig._curFace === faceKey) return;
   rig._curFace = faceKey;
-  rig.faceMesh.material.map = FACE_TEX[faceKey];
-  rig.faceMesh.material.needsUpdate = true;
+  rig.headMesh.material = rig.headMesh.material.clone();
+  rig.headMesh.material.map = FACE_TEX[faceKey];
+  rig.headMesh.material.needsUpdate = true;
 }
 
 function resetChar(rig) {
@@ -483,9 +495,9 @@ function applyTimeline(t) {
     briggs.root.visible = true; setCharFace(briggs, crimU > 0.4 ? 'briggs_shock' : 'briggs_swagger');
     briggs.root.position.set(-0.75, 0, 12.2); briggs.root.rotation.y = crimU > 0.4 ? 0.25 : 0.0;
     briggs.armR.rotation.x = -1.15 * crimU;
-    tank.root.visible = true; setCharFace(tank, 'tank_panic'); tank.root.position.set(-3.6, 0, 13.8); tank.root.rotation.y = 0.25;
-    rogue.root.visible = true; setCharFace(rogue, 'rogue_panic'); rogue.root.position.set(3.4, 0, 14.2); rogue.root.rotation.y = -0.30;
-    archer.root.visible = true; setCharFace(archer, 'archer_panic'); archer.root.position.set(4.4, 0, 15.2); archer.root.rotation.y = -0.22;
+    tank.root.visible = true; setCharFace(tank, 'tank_panic'); tank.root.position.set(-4.2, 0, 14.0); tank.root.rotation.y = 0.25;
+    rogue.root.visible = true; setCharFace(rogue, 'rogue_panic'); rogue.root.position.set(3.4, 0, 13.8); rogue.root.rotation.y = -0.30;
+    archer.root.visible = true; setCharFace(archer, 'archer_panic'); archer.root.position.set(6.0, 0, 15.8); archer.root.rotation.y = -0.22;
 
     const warnU = snap(t, seg('e2_s02_warn').start + 0.10, 0.26);
     REFS.redGatePanel.visible = warnU > 0.05;
@@ -495,10 +507,11 @@ function applyTimeline(t) {
     REFS.redGateMat.uniforms.uFlash.value = 0.35 + Math.sin(t * 16) * 0.25;
 
     if (u < 0.46) {
-      // 02A: Looking back at the inverted Crimson Red Gate slamming locked behind the shocked squad!
-      camera.position.set(2.4, 4.2, 6.2); activeFocalTarget.set(0.0, 4.8, 22.8);
+      // 02A: Looking back at the inverted Crimson Red Gate slamming locked inside the archway behind the shocked squad!
+      camera.position.set(0.4, 4.4, 6.2); activeFocalTarget.set(0.0, 5.2, 22.8);
     } else {
       // 02B: Unobstructed A-Rank Red Gate Override Hologram flashing right beside terrified Briggs!
+      briggs.root.rotation.y = Math.PI - 0.24;
       camera.position.set(0.1, 3.7, 5.2); activeFocalTarget.set(0.25, 3.5, 11.8);
     }
     camera.lookAt(activeFocalTarget);
@@ -539,6 +552,7 @@ function applyTimeline(t) {
     if (u < 0.52) {
       // 03A: SWEEPING HIGH 3D AERIAL DRONE VIEW over the entire 76x76 Shattered Obsidian Colosseum!
       setCamFOV(62);
+      hemiLight.intensity = 1.24; keyLight.intensity = 2.65;
       const du = u / 0.52;
       const ang = lerp(-0.62, 0.42, du);
       const rad = lerp(33.0, 25.5, du);
@@ -550,12 +564,14 @@ function applyTimeline(t) {
       const tu = (u - 0.52) / 0.26;
       camera.position.set(lerp(-4.5, 3.8, tu), lerp(2.8, 7.6, tu), lerp(9.2, 7.8, tu));
       activeFocalTarget.set(0.0, lerp(6.8, 10.6, tu), -5.2);
+      activeSightIgnore = ['GoblinKing', 'GK_'];
     } else {
       // 03C: Tight monstrous roaring close-up — molten golden eyes, ivory tusks, rusted iron war-crown!
       setCamFOV(48);
       const sh = Math.sin(t * 54) * 0.14 * roarU;
       camera.position.set(1.8 + sh, 10.6 + Math.cos(t * 48) * 0.10, 3.4);
       activeFocalTarget.set(0.0, 10.8, -5.0);
+      activeSightIgnore = ['GoblinKing', 'GK_'];
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -606,7 +622,7 @@ function applyTimeline(t) {
       applyWalkStride(briggs, t, 11.2, 0.58, 0);
       briggs.armR.rotation.x = -1.15; attachPropToHand(PROPS.hunter_sword, briggs.handR, -0.5, Math.PI, 0.15, 0, 0.1, -0.2);
       REFS.briggsAura.group.position.copy(briggs.root.position);
-      camera.position.set(-7.5, 4.8, 12.2); activeFocalTarget.set(0.0, 4.5, -2.5);
+      camera.position.set(-8.8, 6.2, 13.4); activeFocalTarget.set(0.0, 4.8, -2.5);
     } else {
       // 04B: Briggs vaults airborne off rubble driving his gilded saber down at the giant's wrist!
       const arcY = Math.sin(leapU * Math.PI) * 5.2;
@@ -620,7 +636,8 @@ function applyTimeline(t) {
       REFS.briggsArc.position.set(2.4, 5.2, -2.2); REFS.briggsArc.rotation.set(0.4, 0.3, leapU * 2.2);
       REFS.briggsArcMat.uniforms.uOpacity.value = Math.sin(clamp01((leapU - 0.35) / 0.65) * Math.PI) * 0.95;
       REFS.sparkHalo.position.set(2.6, 5.4, -2.8); REFS.sparkHalo.material.opacity = pulse(leapU, 0.68, 0.18) * 0.92;
-      camera.position.set(8.6, 6.4, 4.2); activeFocalTarget.set(1.2, 5.4, -3.2);
+      camera.position.set(9.4, 7.4, 6.2); activeFocalTarget.set(1.6, 5.8, -2.4);
+      activeSightIgnore = ['GoblinKing', 'GK_'];
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -674,9 +691,10 @@ function applyTimeline(t) {
 
     const sh = afterHit ? Math.exp(-dtH * 10) * 0.42 : 0;
     if (!afterHit) {
-      camera.position.set(6.8, 4.4, 9.5); activeFocalTarget.set(-0.4, 6.5, -3.5);
+      camera.position.set(-7.2, 5.6, 11.4); activeFocalTarget.set(0.0, 6.8, -4.0);
     } else {
-      camera.position.set(7.4 + Math.sin(t * 72) * sh, 5.2 + Math.cos(t * 64) * sh, 11.4); activeFocalTarget.set(-1.0, 2.6, 3.8);
+      camera.position.set(8.4 + Math.sin(t * 72) * sh, 5.8 + Math.cos(t * 64) * sh, 12.2); activeFocalTarget.set(-1.0, 2.8, 3.0);
+      activeSightIgnore = ['TowerShield', 'Plate_', 'Inlay_', 'Rim_'];
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -726,13 +744,14 @@ function applyTimeline(t) {
 
     const sh = pulse(locU, 0.30, 0.10) * 0.24;
     const cams = [
-      [[-7.8, 3.6, 5.4], [-1.2, 3.2, -2.6]],
-      [[ 7.6, 4.2, 4.8], [ 1.0, 3.8, -2.8]],
-      [[-6.8, 5.8, 3.2], [-0.8, 4.2, -3.2]],
-      [[ 6.2, 2.6, 5.8], [ 0.6, 2.8, -2.2]],
+      [[-7.8, 3.8, 5.8], [-2.2, 3.0, 0.2]],
+      [[ 7.8, 4.2, 5.2], [ 2.4, 3.4, -0.4]],
+      [[-6.8, 5.8, 4.2], [-2.8, 4.0, -1.6]],
+      [[ 6.6, 3.0, 6.2], [ 2.0, 2.8, 0.4]],
     ];
     camera.position.set(cams[cutIdx][0][0] + Math.sin(t * 80) * sh, cams[cutIdx][0][1] + Math.cos(t * 72) * sh, cams[cutIdx][0][2]);
     activeFocalTarget.set(...cams[cutIdx][1]);
+    activeSightIgnore = ['HunterLeader'];
     camera.lookAt(activeFocalTarget);
   }
 
@@ -780,7 +799,7 @@ function applyTimeline(t) {
       applyWalkStride(rogue, t + 0.3, 14.0, 0.72, 0);
       archer.root.visible = true; setCharFace(archer, 'archer_panic'); archer.root.position.set(3.2, 0, lerp(11.5, 19.6, fleeU));
       applyWalkStride(archer, t + 0.6, 13.0, 0.70, 0);
-      camera.position.set(-4.8, 4.0, 1.5); activeFocalTarget.set(-0.6, 3.8, 16.5);
+      camera.position.set(5.4, 4.6, 8.2); activeFocalTarget.set(0.2, 4.2, 20.5);
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -820,8 +839,9 @@ function applyTimeline(t) {
       REFS.briggsArcMat.uniforms.uOpacity.value = Math.sin(clamp01(lu / 0.55) * Math.PI) * 0.85;
       REFS.sparkHalo.position.set(bx * 0.5, 3.0, -0.2); REFS.sparkHalo.material.opacity = pulse(lu, 0.35, 0.15) * 0.95;
 
-      const cams = [[[-5.8, 3.4, 6.2], [-0.8, 3.4, -1.8]], [[6.4, 3.8, 5.2], [0.8, 3.2, -1.6]], [[0.4, 2.4, 7.6], [0.0, 4.6, -2.8]]];
+      const cams = [[[-5.8, 3.6, 6.4], [-1.2, 3.2, 1.2]], [[6.4, 3.8, 5.6], [1.8, 3.2, 1.2]], [[0.6, 2.8, 7.8], [-0.4, 3.4, 1.2]]];
       camera.position.set(...cams[ph][0]); activeFocalTarget.set(...cams[ph][1]);
+      activeSightIgnore = ['HunterLeader'];
     } else {
       // 08B: Knees buckling, drenched in sweat & bruised under sheer A-Rank crimson pressure!
       const su = segU(t, sStrain.start, sc.end);
@@ -832,7 +852,8 @@ function applyTimeline(t) {
       briggs.torso.rotation.x = 0.38 * su + Math.sin(t * 8) * 0.05;
       briggs.armR.rotation.x = -0.75; attachPropToHand(PROPS.hunter_sword, briggs.handR, 0.95, 0.24, 0.1, 0, 0.1, 0.1);
       GK.armR.rotation.x = -1.10; attachPropToHand(PROPS.goblin_cleaver, GK.handR, 0.25, 0.1, -0.15, 0, 0.2, 0.3);
-      camera.position.set(1.8, 3.3, 8.8); activeFocalTarget.set(0.0, 3.1, 2.6);
+      camera.position.set(1.8, 3.3, 8.8); activeFocalTarget.set(0.0, 3.3, 3.6);
+      activeSightIgnore = ['HunterLeader'];
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -869,7 +890,7 @@ function applyTimeline(t) {
       briggs.root.position.set(-1.2, 0, 3.2); briggs.root.rotation.y = Math.PI - 0.2;
       briggs.torso.rotation.z = -0.24 * hitU; briggs.armR.rotation.x = -1.45;
       attachPropToHand(PROPS.hunter_sword, briggs.handR, -0.35, Math.PI, 0.45, 0, 0.1, -0.2);
-      camera.position.set(-6.4, 3.8, 8.2); activeFocalTarget.set(-0.5, 3.6, 0.8);
+      camera.position.set(6.4, 4.2, 8.4); activeFocalTarget.set(-0.6, 3.6, 1.4);
     } else {
       // 09B: Gold pauldron visibly CAVED IN + Steel Blade SNAPS IN TWO + Slams into Impact Pillar (-10.8, 10.6)!
       const bx = lerp(-1.2, -9.2, flyU);
@@ -933,13 +954,14 @@ function applyTimeline(t) {
     attachPropToHand(PROPS.goblin_cleaver, GK.handR, lerp(0.45, -1.15, easeOut(raiseU)), -0.68, -0.15, 0, 0.2, 0.3);
 
     if (t < sDoom.start) {
-      // 10A: Terrified bruised Briggs close-up showing visibly DENTED gold pauldron & snapped blade stub!
-      camera.position.set(-3.8, 2.4, 12.8); activeFocalTarget.set(-8.2, 2.2, 9.2);
+      // 10A: FRONT-THREE-QUARTER close-up of terrified bruised Briggs showing visibly DENTED gold left pauldron & snapped blade stub!
+      camera.position.set(-4.6, 2.65, 5.2); activeFocalTarget.set(-8.1, 2.35, 9.1);
+      activeSightIgnore = ['HunterLeader'];
     } else {
-      // 10B: Dramatic ground-level upward shot past terrified Briggs at the colossal Goblin King raising its cleaver!
+      // 10B: Ground-level upward shot past terrified Briggs (left foreground) at the colossal Goblin King raising its cleaver!
       setCamFOV(58);
-      camera.position.set(-10.2, 1.85, 11.4); activeFocalTarget.set(-3.8, 8.2, 4.4);
-      activeSightIgnore = ['ImpactPillar', 'HunterLeader'];
+      camera.position.set(-1.8, 2.4, 13.6); activeFocalTarget.set(-3.6, 7.6, 4.2);
+      activeSightIgnore = ['GoblinKing', 'GK_'];
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -1020,11 +1042,13 @@ function applyTimeline(t) {
     const dashU = snapIn(u, 0.62, 0.36);
     gary.root.visible = true; setCharFace(gary, 'hero_glow_eyes');
     gary.root.position.set(0.4 + dashU * 4.8, 0, 1.2 - dashU * 4.2);
-    gary.root.rotation.y = lerp(0.15, 2.45, snap(u, 0.25, 0.25));
+    gary.root.rotation.y = lerp(0.28, 2.45, snap(u, 0.55, 0.25));
     gary.torso.rotation.x = dashU * 0.45;
-    coldPoint.color.setHex(0x3ce4ff); coldPoint.intensity = 4.5 + dashU * 10.0; coldPoint.position.copy(gary.root.position).add(new THREE.Vector3(0, 3.4, 0.8));
+    coldPoint.color.setHex(0x3ce4ff); coldPoint.intensity = 4.5 + dashU * 10.0; coldPoint.position.copy(gary.root.position).add(new THREE.Vector3(0, 3.4, 1.4));
 
-    camera.position.set(-1.4, 3.85, 6.6); activeFocalTarget.set(0.8, 3.7, -0.4);
+    // Frame Gary's glowing cyan eyes FRONT-ON with strobing blood-red breach window glowing right behind his shoulder!
+    camera.position.set(-1.0, 3.85, 6.4); activeFocalTarget.set(0.4, 3.65, 1.2);
+    activeSightIgnore = ['HeroHunter'];
     camera.lookAt(activeFocalTarget);
   }
 
@@ -1092,12 +1116,14 @@ function applyTimeline(t) {
     } else if (t < dEnd) {
       // 13B: 620ms SILENCE — crisp heroic silhouette right under the descending steel!
       camera.position.set(4.8, 3.8, 7.6); activeFocalTarget.set(0.1, 4.0, 4.1);
+      activeSightIgnore = ['HeroHunter'];
     } else {
       // 13C: POST-IMPACT — Gary holding the giant cleaver barehanded with blazing cyan Mount Hua aura & shockwave!
       const sh = Math.exp(-dtC * 11) * 0.34;
       setCamFOV(56);
       camera.position.set(5.6 + Math.sin(t * 76) * sh, 3.9 + Math.cos(t * 68) * sh, 9.6);
       activeFocalTarget.set(0.0, 4.4, 2.2);
+      activeSightIgnore = ['HeroHunter'];
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -1138,7 +1164,8 @@ function applyTimeline(t) {
       gary.legL.rotation.x = -0.85; gary.legR.rotation.x = 0.65;
       REFS.garyAura.group.position.copy(gary.root.position);
       coldPoint.position.copy(gary.root.position).add(new THREE.Vector3(0, 2, 2));
-      camera.position.set(9.4, lerp(4.2, 8.8, bu), 6.2); activeFocalTarget.set(1.6, lerp(4.5, 8.6, bu), -0.8);
+      camera.position.set(9.8, lerp(4.8, 9.2, bu), 7.2); activeFocalTarget.set(1.8, lerp(4.8, 8.6, bu), 0.2);
+      activeSightIgnore = ['GoblinKing', 'GK_', 'HeroHunter'];
     } else if (u < 0.54) {
       // 14B: Beat 2 — Gary flash-steps across the Goblin King's giant spiked bone shoulder pauldron!
       const bu = (u - 0.26) / 0.28;
@@ -1148,7 +1175,8 @@ function applyTimeline(t) {
       GK.head.rotation.y = lerp(0.0, 0.42, bu); GK.jaw.rotation.x = 0.45;
       REFS.garyAura.group.position.copy(gary.root.position);
       coldPoint.position.copy(gary.root.position).add(new THREE.Vector3(0, 2, 2));
-      camera.position.set(7.8, 12.2, 4.4); activeFocalTarget.set(0.8, 10.6, -2.4);
+      camera.position.set(8.6, 12.6, 5.4); activeFocalTarget.set(1.2, 10.6, -2.0);
+      activeSightIgnore = ['HeroHunter', 'GoblinKing', 'GK_'];
     } else if (!crownOff) {
       // 14C: Beat 3 — Blistering 3-hit mid-air Mount Hua palm barrage hammering the titan's jaw!
       const bu = clamp01((t - (sc.start + sc.dur * 0.54)) / Math.max(0.01, crownT - (sc.start + sc.dur * 0.54)));
@@ -1212,13 +1240,13 @@ function applyTimeline(t) {
     // EXACT 2-FRAME B&W MANGA IMPACT FLASH #2 ON FINAL QI PALM CORE DETONATION!
     gradePass.uniforms.uImpactFlash.value = evalTwoFrameImpact(t, dEnd);
 
-    // Crownless Goblin King lunges -> gets punched straight through chest -> topples flat face-first!
+    // Crownless Goblin King lunges -> gets punched straight through chest -> crashes flat BACKWARD away from Gary & camera!
     GK.root.visible = true;
     GK.crownPivot.visible = false;
     GK.chestCore.visible = !afterStrike; // A-Rank Core blasted out on strike!
     const lungeZ = t < dStart ? lerp(-6.5, -1.5, easeIn(segU(t, sc.start, dStart))) : -1.5;
-    GK.root.position.set(0, 0, lungeZ - (afterStrike ? easeOut(clamp01(dtF / 0.85)) * 3.8 : 0));
-    GK.root.rotation.x = afterStrike ? fallU * (Math.PI * 0.46) : 0.16;
+    GK.root.position.set(0, 0, lungeZ - (afterStrike ? easeOut(clamp01(dtF / 0.85)) * 4.2 : 0));
+    GK.root.rotation.x = afterStrike ? -fallU * (Math.PI * 0.46) : 0.16;
     GK.jaw.rotation.x = afterStrike ? 0.65 * (1 - fallU * 0.6) : 0.52;
     GK.armL.rotation.x = afterStrike ? -0.45 : -1.45;
     GK.armR.rotation.x = afterStrike ? -0.35 : -1.65;
@@ -1282,8 +1310,8 @@ function applyTimeline(t) {
       camera.position.set(9.8 + Math.sin(t * 78) * sh, 6.8 + Math.cos(t * 70) * sh, 11.4);
       activeFocalTarget.set(0.0, 4.2, -1.2);
     } else {
-      // 15D: Blazing Golden A-Rank Monster Core rolling right up to Gary's boot with fallen titan behind!
-      camera.position.set(3.2, 2.2, 9.8); activeFocalTarget.set(0.5, 1.4, 4.5);
+      // 15D: Blazing Golden A-Rank Monster Core rolling right up to Gary's boot with fallen titan lying flat behind!
+      camera.position.set(3.4, 2.3, 10.2); activeFocalTarget.set(0.6, 1.4, 4.6);
     }
     camera.lookAt(activeFocalTarget);
   }
@@ -1302,9 +1330,9 @@ function applyTimeline(t) {
     gradePass.uniforms.uWarmth.value = 0.42; bloomPass.strength = 0.36;
     updateParticles(REFS.plumPetals, t, 'petals');
 
-    // Fallen colossal Goblin King lying defeated flat in background + loose rusted crown on stone!
+    // Fallen colossal Goblin King lying defeated flat BACKWARD in background + loose rusted crown on stone!
     GK.root.visible = true; GK.crownPivot.visible = false; GK.chestCore.visible = false;
-    GK.root.position.set(0.0, 0.0, -10.5); GK.root.rotation.x = Math.PI * 0.46;
+    GK.root.position.set(0.0, 0.0, -7.5); GK.root.rotation.x = -Math.PI * 0.46;
     PROPS.goblin_crown_loose.visible = true; PROPS.goblin_crown_loose.position.set(5.4, 0.25, -4.5); PROPS.goblin_crown_loose.rotation.set(0.2, 0.8, 0.4);
 
     // Kneeling stunned Briggs with VISIBLY DENTED gold left pauldron & snapped hilt!
@@ -1530,7 +1558,7 @@ window.getGate2Picks = () => {
 // ============================================================================
 async function init() {
   try {
-    preloadFaces();
+    await preloadFaces();
     const res = await fetch(`${PROJ_URL}/assets/audio/vo-words.json`);
     if (!res.ok) throw new Error('Missing vo-words.json');
     AUDIO_META = await res.json();

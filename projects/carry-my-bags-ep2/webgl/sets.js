@@ -177,10 +177,11 @@ export function buildAllSets(scene, texLoader) {
       addBox(g, 0.55, 0.55, 0.55, new THREE.MeshStandardMaterial({ color: 0x32b8ff, emissive: 0x1ea8ff, emissiveIntensity: 1.4 }), sx, 3.55, -3.5, 0, 0, 0, false, false);
     }
 
-    // Glowing Blue C-Rank Dimensional Portal!
+    // Glowing Blue C-Rank Dimensional Portal positioned cleanly INSIDE the stone archway!
     const blueGate = pushVFX(createDimensionalPortalVFX({
-      preset: 'cyan', radius: 4.3, position: new THREE.Vector3(0, 5.0, -7.8),
+      preset: 'cyan', radius: 4.3,
     }));
+    blueGate.group.position.set(0, 5.0, -7.8);
     g.add(blueGate.group);
     refs.sc1BlueGate = blueGate;
 
@@ -260,8 +261,9 @@ export function buildAllSets(scene, texLoader) {
     addBox(g, 3.4, 13.0, 3.4, mWall,  6.4, 6.5, 23.5);
     addBox(g, 16.4, 2.8, 3.8, mWall, 0, 12.8, 23.5);
     const redGate = pushVFX(createDimensionalPortalVFX({
-      preset: 'crimson', radius: 4.8, position: new THREE.Vector3(0, 5.4, 22.8),
+      preset: 'crimson', radius: 4.8,
     }));
+    redGate.group.position.set(0, 5.4, 22.8);
     redGate.group.rotation.y = Math.PI;
     g.add(redGate.group);
     refs.redGatePortal = redGate;
@@ -280,7 +282,7 @@ export function buildAllSets(scene, texLoader) {
     const garyAura = pushVFX(createPowerAuraVFX({ preset: 'cyan', radius: 1.75, flameHeight: 4.6, streakCount: 22 }));
     garyAura.group.visible = false; g.add(garyAura.group); refs.garyAura = garyAura;
 
-    const briggsAura = pushVFX(createPowerAuraVFX({ preset: 'gold', radius: 1.35, flameHeight: 3.1, streakCount: 14 }));
+    const briggsAura = pushVFX(createPowerAuraVFX({ preset: 'gold', radius: 1.25, flameHeight: 2.15, streakCount: 10 }));
     briggsAura.group.visible = false; g.add(briggsAura.group); refs.briggsAura = briggsAura;
 
     // Glowing Combat Slash Arcs (Briggs gold saber arc + Gary Mount Hua plum-cyan arc!)

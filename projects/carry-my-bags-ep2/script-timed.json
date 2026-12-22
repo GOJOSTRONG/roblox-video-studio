@@ -21,7 +21,7 @@
       "scene": 1,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Easy gold, easy clear\u2014no deadweight porters slowing us down today. Let's go!",
+      "text": "Easy gold, easy clear, no deadweight porters slowing us down today. Let's go!",
       "pause": 0.34
     },
     {
@@ -37,7 +37,7 @@
       "scene": 2,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Wrist scanners shrieked crimson\u2014rank overridden. Not C-rank. An A-rank Red Gate. Zero exit until the boss falls.",
+      "text": "Wrist scanners shrieked crimson, rank overridden. Not C-rank. An A-rank Red Gate. Zero exit until the boss falls.",
       "pause": 0.36
     },
     {
@@ -53,7 +53,7 @@
       "scene": 3,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Twelve meters of scarred emerald muscle, jagged iron crown, torn crimson war-cloak, blazing chest core, and a notched bone war-cleaver\u2014the Enormous Goblin King.",
+      "text": "Twelve meters of scarred emerald muscle, jagged iron crown, torn crimson war-cloak, blazing chest core, and a notched bone war-cleaver, the Enormous Goblin King.",
       "pause": 0.42
     },
     {
@@ -61,7 +61,7 @@
       "scene": 4,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Briggs roared and charged first\u2014tank lifting a steel tower shield, archer loosing flaming arrows, rogue darting underneath.",
+      "text": "Briggs roared and charged first, tank lifting a steel tower shield, archer loosing flaming arrows, rogue darting underneath.",
       "pause": 0.3
     },
     {
@@ -85,7 +85,7 @@
       "scene": 5,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Obsidian erupted in shockwaves\u2014the tank's steel tower shield cracked dead in half, hurling him tumbling across the arena!",
+      "text": "Obsidian erupted in shockwaves, the tank's steel tower shield cracked dead in half, hurling him tumbling across the arena!",
       "pause": 0.34
     },
     {
@@ -101,7 +101,7 @@
       "scene": 6,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Sparks showered off stone-hard hide\u2014every blow ringing hollow while Briggs's wrists burned from pure impact shock!",
+      "text": "Sparks showered off stone-hard hide, every blow ringing hollow while Briggs's wrists burned from pure impact shock!",
       "pause": 0.32
     },
     {
@@ -125,7 +125,7 @@
       "scene": 8,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Sweat stinging his eyes, Briggs lunged back into the dust\u2014parrying a downward chop, spinning low, hacking desperately at the cleaver.",
+      "text": "Sweat stinging his eyes, Briggs lunged back into the dust, parrying a downward chop, spinning low, hacking desperately at the cleaver.",
       "pause": 0.3
     },
     {
@@ -181,7 +181,7 @@
       "scene": 11,
       "rate": "+12%",
       "pitch": "+34Hz",
-      "text": "He raised one calm palm\u2014golden Mount Hua qi curling cleanly through real-world air. His power came home.",
+      "text": "He raised one calm palm, golden Mount Hua qi curling cleanly through real-world air. His power came home.",
       "pause": 0.36
     },
     {
@@ -189,7 +189,7 @@
       "scene": 12,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Red A-rank sirens flashed across his window. Gary's eyes lit cold\u2014and he vanished into the night.",
+      "text": "Red A-rank sirens flashed across his window. Gary's eyes lit cold, and he vanished into the night.",
       "pause": 0.26
     },
     {
@@ -212,7 +212,7 @@
       "scene": 13,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "A cyan flash tore the dust! Gary caught the colossal cleaver\u2014barehanded!",
+      "text": "A cyan flash tore the dust! Gary caught the colossal cleaver, barehanded!",
       "pause": 0.26
     },
     {
@@ -220,7 +220,7 @@
       "scene": 14,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "In milliseconds, Gary vaulted up the iron shaft, sprinted its shoulder, and landed a spinning plum-blossom kick\u2014blasting the iron crown across the stone!",
+      "text": "In milliseconds, Gary vaulted up the iron shaft, sprinted its shoulder, and landed a spinning plum-blossom kick, blasting the iron crown across the stone!",
       "pause": 0.26
     },
     {
@@ -243,7 +243,7 @@
       "scene": 15,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "One blinding qi palm pierced its core! The Goblin King crashed flat\u2014spitting a blazing golden A-rank core to Gary's boot.",
+      "text": "One blinding qi palm pierced its core! The Goblin King crashed flat, spitting a blazing golden A-rank core to Gary's boot.",
       "pause": 0.36
     },
     {
@@ -259,7 +259,7 @@
       "scene": 16,
       "rate": "+14%",
       "pitch": "+36Hz",
-      "text": "Gary smirked down coldly. Carry my bags, Briggs\u2014and try not to die.",
+      "text": "Gary smirked down coldly. Carry my bags, Briggs, and try not to die.",
       "pause": 1.8
     }
   ]
