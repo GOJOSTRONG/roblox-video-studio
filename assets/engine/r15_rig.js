@@ -378,8 +378,12 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       weaponSockets.offHandR.getWorldPosition(_vArmTargetW);
       weapons.R.getWorldQuaternion(_qWeaponW);
 
-      // Offset back slightly from palm grip hollow along local +Y of hand (wrist sits ~0.22 above grip)
-      // Transform OffHandSocket into UpperTorso local space
+      // Compute exact target WRIST position so the wrapped palm hollow (local [0, -0.22, +0.14])
+      // lands directly around the hilt shaft at OffHandSocket!
+      const wristOff = new THREE.Vector3(0, R15_DIM.GRIP_OFFSET_Y, -0.10).applyQuaternion(_qWeaponW);
+      _vArmTargetW.add(wristOff);
+
+      // Transform target wrist into UpperTorso local space
       _mChestInv.copy(upperTorso.matrixWorld).invert();
       _vArmTargetL.copy(_vArmTargetW).applyMatrix4(_mChestInv);
 
@@ -388,10 +392,10 @@ export function createR15Rig(gltfScene, name = 'Fighter') {
       _vRel.subVectors(_vArmTargetL, _vShLocal);
 
       const L1 = R15_DIM.UPPER_ARM_LEN;
-      const L2 = R15_DIM.LOWER_ARM_LEN + R15_DIM.GRIP_OFFSET_Y; // Reach straight to wrapped palm hollow!
+      const L2 = R15_DIM.LOWER_ARM_LEN;
       let dist = _vRel.length();
-      const maxReach = (L1 + L2) - 0.015;
-      const minReach = Math.abs(L1 - L2) + 0.08;
+      const maxReach = (L1 + L2) - 0.008;
+      const minReach = Math.abs(L1 - L2) + 0.06;
       if (dist < 1e-5) {
         _vRel.set(0, -minReach, 0.1);
         dist = _vRel.length();

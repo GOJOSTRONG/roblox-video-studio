@@ -59,13 +59,14 @@ const RED_AGGRESSIVE = {
 };
 
 const TWO_HAND_OVERHEAD = {
-  pelvisOffset: [0, -0.24, 0],
-  pelvisRot: [0.08, -0.14, 0],
-  waistRot: [0.10, 0.22, 0],
-  headRot: [-0.08, -0.14, 0],
-  upperArmR: [-1.42, 0.28, 0.22],
-  lowerArmR: [-0.86, 0, -0.24],
-  handR: [0.34, 0.18, -0.26],
+  pelvisOffset: [0, -0.22, 0],
+  pelvisRot: [0.06, -0.12, 0],
+  waistRot: [0.08, 0.16, 0],
+  headRot: [-0.06, -0.16, 0],
+  // Right hand crosses squarely in front of sternum so BOTH wrapped fists clamp cleanly on the hilt!
+  upperArmR: [-1.28, 0.56, 0.24],
+  lowerArmR: [-0.94, 0, -0.26],
+  handR: [0.36, 0.34, -0.46],
   upperArmL: [-1.10, 0.30, -0.20],
   lowerArmL: [-0.90, 0, 0.20],
   handL: [0.10, 0, 0],

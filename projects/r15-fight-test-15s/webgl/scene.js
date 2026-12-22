@@ -504,14 +504,14 @@ const AZURE_FOOT_L = [
   { tLift: 4.80, tArrive: 5.06, pos: [-1.05, 0, -0.48], yaw: YAW_AZ - 0.10, liftH: 0.38 },
   // Dash setup for Snappy Aerial Leap (t=7.90s)
   { tLift: 6.75, tArrive: 7.12, pos: [-1.65, 0, -0.48], yaw: YAW_AZ - 0.08, liftH: 0.42 },
-  // Post Slam 4 landing (t >= 9.02s) -> surge into Blade-Lock PUSH!
-  { tLift: 9.02, tArrive: 9.03, pos: [-0.62, 0, -0.48], yaw: YAW_AZ - 0.10, liftH: 0.0 },
+  // Post Slam 4 landing (t >= 9.02s) -> clean wide 4.4-unit Blade-Lock PUSH!
+  { tLift: 9.02, tArrive: 9.03, pos: [-1.18, 0, -0.48], yaw: YAW_AZ - 0.10, liftH: 0.0 },
   // Pushed back slightly by Red's broad power (9.65..10.45)
-  { tLift: 9.85, tArrive: 10.18, pos: [-1.02, 0, -0.50], yaw: YAW_AZ - 0.12, liftH: 0.22 },
+  { tLift: 9.85, tArrive: 10.18, pos: [-1.52, 0, -0.50], yaw: YAW_AZ - 0.12, liftH: 0.22 },
   // Plant forward to reverse leverage & execute Guard Break (10.75..11.65)
-  { tLift: 10.78, tArrive: 11.10, pos: [-0.72, 0, -0.46], yaw: YAW_AZ - 0.08, liftH: 0.32 },
+  { tLift: 10.78, tArrive: 11.10, pos: [-1.22, 0, -0.46], yaw: YAW_AZ - 0.08, liftH: 0.32 },
   // Explosive Climax Dash Forward into Finisher 6 (f=813, t=13.55s)!
-  { tLift: 12.82, tArrive: 13.18, pos: [0.35, 0, -0.46], yaw: YAW_AZ - 0.06, liftH: 0.46 },
+  { tLift: 12.82, tArrive: 13.18, pos: [0.05, 0, -0.46], yaw: YAW_AZ - 0.06, liftH: 0.46 },
 ];
 
 const AZURE_FOOT_R = [
@@ -521,10 +521,10 @@ const AZURE_FOOT_R = [
   // Stays planted rock-solid through Slash 2, then steps up for Launch 3!
   { tLift: 4.54, tArrive: 4.82, pos: [-1.96, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.40 },
   { tLift: 7.12, tArrive: 7.46, pos: [-2.52, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.42 },
-  { tLift: 9.02, tArrive: 9.03, pos: [-1.58, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.0 },
-  { tLift: 10.12, tArrive: 10.42, pos: [-1.96, 0, +0.50], yaw: YAW_AZ + 0.18, liftH: 0.24 },
-  { tLift: 11.08, tArrive: 11.38, pos: [-1.62, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.28 },
-  { tLift: 13.14, tArrive: 13.44, pos: [-0.62, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.42 },
+  { tLift: 9.02, tArrive: 9.03, pos: [-2.12, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.0 },
+  { tLift: 10.12, tArrive: 10.42, pos: [-2.46, 0, +0.50], yaw: YAW_AZ + 0.18, liftH: 0.24 },
+  { tLift: 11.08, tArrive: 11.38, pos: [-2.16, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.28 },
+  { tLift: 13.14, tArrive: 13.44, pos: [-0.90, 0, +0.48], yaw: YAW_AZ + 0.16, liftH: 0.42 },
 ];
 
 const CRIMSON_FOOT_L = [
@@ -537,11 +537,11 @@ const CRIMSON_FOOT_L = [
   { tLift: 6.62, tArrive: 6.63, pos: [4.95, 0, +0.62], yaw: YAW_CR - 0.12, liftH: 0.0 },
   { tLift: 6.72, tArrive: 7.06, pos: [3.55, 0, +0.58], yaw: YAW_CR - 0.10, liftH: 0.46 },
   { tLift: 7.36, tArrive: 7.70, pos: [2.35, 0, +0.56], yaw: YAW_CR - 0.10, liftH: 0.44 },
-  // Step forward aggressively into Blade-Lock PUSH!
-  { tLift: 9.15, tArrive: 9.48, pos: [1.75, 0, +0.56], yaw: YAW_CR - 0.10, liftH: 0.38 },
-  { tLift: 9.88, tArrive: 10.22, pos: [1.40, 0, +0.56], yaw: YAW_CR - 0.10, liftH: 0.24 },
+  // Step into clean 4.4-unit Blade-Lock PUSH!
+  { tLift: 9.15, tArrive: 9.48, pos: [2.05, 0, +0.56], yaw: YAW_CR - 0.10, liftH: 0.38 },
+  { tLift: 9.88, tArrive: 10.22, pos: [1.75, 0, +0.56], yaw: YAW_CR - 0.10, liftH: 0.24 },
   // Pushed back on Guard Break (t=11.65s)!
-  { tLift: 11.74, tArrive: 12.06, pos: [2.10, 0, +0.60], yaw: YAW_CR - 0.14, liftH: 0.34 },
+  { tLift: 11.74, tArrive: 12.06, pos: [2.40, 0, +0.60], yaw: YAW_CR - 0.14, liftH: 0.34 },
 ];
 
 const CRIMSON_FOOT_R = [
@@ -552,9 +552,9 @@ const CRIMSON_FOOT_R = [
   { tLift: 6.62, tArrive: 6.63, pos: [5.95, 0, -0.44], yaw: YAW_CR + 0.18, liftH: 0.0 },
   { tLift: 7.06, tArrive: 7.38, pos: [4.58, 0, -0.56], yaw: YAW_CR + 0.18, liftH: 0.44 },
   { tLift: 7.68, tArrive: 8.00, pos: [3.40, 0, -0.58], yaw: YAW_CR + 0.18, liftH: 0.42 },
-  { tLift: 9.44, tArrive: 9.74, pos: [2.78, 0, -0.58], yaw: YAW_CR + 0.18, liftH: 0.34 },
-  { tLift: 10.20, tArrive: 10.50, pos: [2.44, 0, -0.58], yaw: YAW_CR + 0.18, liftH: 0.24 },
-  { tLift: 12.02, tArrive: 12.36, pos: [3.15, 0, -0.60], yaw: YAW_CR + 0.18, liftH: 0.30 },
+  { tLift: 9.44, tArrive: 9.74, pos: [3.10, 0, -0.58], yaw: YAW_CR + 0.18, liftH: 0.34 },
+  { tLift: 10.20, tArrive: 10.50, pos: [2.80, 0, -0.58], yaw: YAW_CR + 0.18, liftH: 0.24 },
+  { tLift: 12.02, tArrive: 12.36, pos: [3.45, 0, -0.60], yaw: YAW_CR + 0.18, liftH: 0.30 },
 ];
 
 // ============================================================================
@@ -616,9 +616,9 @@ const DRONE_KEYS = [
   { t: 2.15, pos: [-3.6,  3.6, 13.0], look: [ 0.0,  2.6,  0.0], fov: 54, bankBias:  0.08 },
   { t: 2.65, pos: [ 0.4,  3.8, 13.2], look: [ 0.1,  2.7,  0.0], fov: 53, bankBias:  0.07 }, // Clash 1 apex!
   { t: 3.30, pos: [ 4.8,  3.5, 12.6], look: [ 0.2,  2.5,  0.0], fov: 54, bankBias:  0.06 },
-  // Slash 2 (4.20s, 0 shake!) & Launch 3 (5.40s) keeping BOTH fighters framed!
-  { t: 4.20, pos: [ 1.0,  3.1, 13.2], look: [ 0.6,  2.5,  0.0], fov: 53, bankBias: -0.06 },
-  { t: 5.40, pos: [-0.8,  2.9, 13.4], look: [ 0.8,  2.6,  0.0], fov: 54, bankBias: -0.05 }, // Launch 3!
+  // Slash 2 (4.20s, 0 shake!) & Launch 3 (5.40s) keeping BOTH fighters comfortably framed in 9:16!
+  { t: 4.20, pos: [ 0.6,  3.2, 14.4], look: [ 0.5,  2.5,  0.0], fov: 54, bankBias: -0.06 },
+  { t: 5.40, pos: [-0.2,  3.0, 14.8], look: [ 0.6,  2.6,  0.0], fov: 54, bankBias: -0.05 }, // Launch 3!
   // Crimson snappy gravity knockback (5.47..6.02s) -> Drop 2 landing (6.017s)
   { t: 5.75, pos: [ 2.2,  4.8, 14.2], look: [ 2.4,  3.3,  0.0], fov: 55, bankBias:  0.08 },
   { t: 6.02, pos: [ 3.4,  3.0, 13.8], look: [ 2.8,  2.3,  0.0], fov: 54, bankBias: -0.07 }, // Drop 2 impact!
@@ -1314,8 +1314,8 @@ function applyTimeline(t) {
       const pCr = getCrimsonPos(ts);
       const midX = (pAz.x + pCr.x) * 0.5;
       const midY = Math.max(2.3, (pAz.y + pCr.y) * 0.5 + 2.35);
-      baseLook.x = lerp(baseLook.x, midX, w * 0.65);
-      baseLook.y = lerp(baseLook.y, midY, w * 0.50);
+      baseLook.x = lerp(baseLook.x, midX, w * 0.85);
+      baseLook.y = lerp(baseLook.y, midY, w * 0.55);
     },
   });
 

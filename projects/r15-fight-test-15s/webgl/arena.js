@@ -143,12 +143,12 @@ export function buildArena(scene) {
   const plinth = new THREE.Group();
   plinth.name = 'LaunchPlinth';
   const shaft = new THREE.Mesh(new THREE.BoxGeometry(2.5, 7.35, 2.5), pillarMat);
-  shaft.position.set(-6.20, 7.35 * 0.5, -0.80);
+  shaft.position.set(-6.60, 7.35 * 0.5, -0.80);
   shaft.castShadow = true;
   shaft.receiveShadow = true;
   plinth.add(shaft);
   const cap = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.35, 2.9), capMat);
-  cap.position.set(-6.20, 7.35 + 0.175, -0.80); // Top = exact 7.700!
+  cap.position.set(-6.60, 7.35 + 0.175, -0.80); // Top = exact 7.700!
   cap.castShadow = true;
   cap.receiveShadow = true;
   plinth.add(cap);

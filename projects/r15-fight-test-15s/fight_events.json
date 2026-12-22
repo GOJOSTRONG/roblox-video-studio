@@ -6,9 +6,9 @@
     "azureEntry": {
       "label": "Azure Pillar Drop",
       "tLaunch": 0.40,
-      "xStart": -6.20,
+      "xStart": -5.80,
       "yStart": 7.70,
-      "zStart": -0.80,
+      "zStart": -0.55,
       "v0y": 2.60,
       "g": 72.0,
       "xLand": -3.15,

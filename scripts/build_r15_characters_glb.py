@@ -316,9 +316,9 @@ def build_blue_hair_blocky(gb, head_node, name, m_hair, m_hair_hi):
     hair_root = gb.add_node(f"{name}_Hair", parent=head_node)
 
     # 1. SOLID BLOCKY BASE CAP (HeadMesh spans X:±0.68, Y:+0.01..+1.31, Z:±0.64)
-    # Top crown cap: sits cleanly from Y=+0.95..+1.45, wrapping X:±0.75, Z:-0.72..+0.64!
-    top_cap = gb.add_mesh(f"{name}_HairTopCap", make_beveled_box(1.50, 0.48, 1.38, bevel=0.14, segs=3), m_hair)
-    gb.add_node(f"{name}_HairTopCapN", parent=hair_root, mesh_idx=top_cap, translation=(0.0, 1.21, -0.04))
+    # Sleek tapered crown cap (less flat top-block) so pointed top locks define the crisp silhouette!
+    top_cap = gb.add_mesh(f"{name}_HairTopCap", make_tapered_beveled_box(1.38, 1.50, 0.38, 1.24, 1.36, bevel=0.14, segs=3), m_hair)
+    gb.add_node(f"{name}_HairTopCapN", parent=hair_root, mesh_idx=top_cap, translation=(0.0, 1.17, -0.04))
 
     # Full solid back wrap: wraps back of head seamlessly from Y=+0.24..+1.26, X:±0.75, Z:-0.74..-0.14!
     back_cap = gb.add_mesh(f"{name}_HairBackCap", make_beveled_box(1.50, 1.04, 0.62, bevel=0.13, segs=3), m_hair)
