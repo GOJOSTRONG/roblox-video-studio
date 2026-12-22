@@ -1,0 +1,59 @@
+{
+  "project": "carry-my-bags-ep2",
+  "title": "Carry My Bags (Episode 2: The Red Gate & The Goblin King)",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "defaults": {
+    "rate": "+16%",
+    "pitch": "+38Hz"
+  },
+  "target_max_sec": 178.0,
+  "segments": [
+    {"id": "e2_s01_gate",   "scene": 1,  "rate": "+16%", "pitch": "+38Hz", "text": "Briggs swaggered toward a shimmering blue C-rank gate with his handpicked hunter squad.", "pause": 0.42},
+    {"id": "e2_s01_brag",   "scene": 1,  "rate": "+16%", "pitch": "+38Hz", "text": "Easy gold, easy clear—no deadweight porters slowing us down today. Let's go!", "pause": 0.46},
+
+    {"id": "e2_s02_red",    "scene": 2,  "rate": "+16%", "pitch": "+38Hz", "text": "The moment their boots touched obsidian stone, the blue portal inverted blood-crimson and slammed shut.", "pause": 0.40},
+    {"id": "e2_s02_warn",   "scene": 2,  "rate": "+16%", "pitch": "+38Hz", "text": "Wrist scanners shrieked crimson—rank overridden. Not C-rank. An A-rank Red Gate. Zero exit until the boss falls.", "pause": 0.48},
+
+    {"id": "e2_s03_drone",  "scene": 3,  "rate": "+16%", "pitch": "+38Hz", "text": "High above the shattered colosseum, magma fissures split the stone as a colossal shadow rose from smoke.", "pause": 0.44},
+    {"id": "e2_s03_king",   "scene": 3,  "rate": "+16%", "pitch": "+38Hz", "text": "Twelve meters of scarred emerald muscle, jagged iron crown, torn crimson war-cloak, blazing chest core, and a notched bone war-cleaver—the Enormous Goblin King.", "pause": 0.54},
+
+    {"id": "e2_s04_charge", "scene": 4,  "rate": "+16%", "pitch": "+38Hz", "text": "Briggs roared and charged first—tank lifting a steel tower shield, archer loosing flaming arrows, rogue darting underneath.", "pause": 0.42},
+    {"id": "e2_s04_clash",  "scene": 4,  "rate": "+16%", "pitch": "+38Hz", "text": "Briggs vaulted off basalt rubble and drove his gilded saber straight down at the titan's wrist!", "pause": 0.42},
+
+    {"id": "e2_s05_slam",   "scene": 5,  "rate": "+16%", "pitch": "+38Hz", "text": "The Goblin King snarled and brought its colossal cleaver crashing down like a falling tower.", "pause": 0.38},
+    {"id": "e2_s05_break",  "scene": 5,  "rate": "+16%", "pitch": "+38Hz", "text": "Obsidian erupted in shockwaves—the tank's steel tower shield cracked dead in half, hurling him tumbling across the arena!", "pause": 0.46},
+
+    {"id": "e2_s06_flurry", "scene": 6,  "rate": "+16%", "pitch": "+38Hz", "text": "Refusing to fold, Briggs rolled under the recoil and unleashed a frantic ten-slash combo across the monster's shins and gauntlets.", "pause": 0.42},
+    {"id": "e2_s06_sparks", "scene": 6,  "rate": "+16%", "pitch": "+38Hz", "text": "Sparks showered off stone-hard hide—every blow ringing hollow while Briggs's wrists burned from pure impact shock!", "pause": 0.44},
+
+    {"id": "e2_s07_flee",   "scene": 7,  "rate": "+16%", "pitch": "+38Hz", "text": "One monstrous backhand swatted both rogue and archer into shattered rubble. Pure panic swallowed the squad.", "pause": 0.40},
+    {"id": "e2_s07_leave",  "scene": 7,  "rate": "+16%", "pitch": "+38Hz", "text": "We're dead! they screamed, scrambling toward the locked red vortex and leaving Briggs completely alone!", "pause": 0.46},
+
+    {"id": "e2_s08_solo",   "scene": 8,  "rate": "+16%", "pitch": "+38Hz", "text": "Sweat stinging his eyes, Briggs lunged back into the dust—parrying a downward chop, spinning low, hacking desperately at the cleaver.", "pause": 0.42},
+    {"id": "e2_s08_strain", "scene": 8,  "rate": "+16%", "pitch": "+38Hz", "text": "His knees buckled under A-rank pressure, lungs burning, muscles tearing just to survive two brutal minutes!", "pause": 0.46},
+
+    {"id": "e2_s09_crush",  "scene": 9,  "rate": "+16%", "pitch": "+38Hz", "text": "Then his boot slipped on loose basalt. The Goblin King whipped a brutal sideways sweep right into Briggs's guard.", "pause": 0.38},
+    {"id": "e2_s09_snap",   "scene": 9,  "rate": "+16%", "pitch": "+38Hz", "text": "His prized gold pauldron caved inward, his steel blade snapped cleanly in two, and his body slammed into a pillar!", "pause": 0.46},
+
+    {"id": "e2_s10_crawl",  "scene": 10, "rate": "+16%", "pitch": "+38Hz", "text": "Coughing dust beside his broken hilt, Briggs dragged himself backward as thunderous footsteps closed in.", "pause": 0.42},
+    {"id": "e2_s10_doom",   "scene": 10, "rate": "+16%", "pitch": "+38Hz", "text": "The Goblin King towered overhead, roaring tusks gleaming, lifting its colossal war-cleaver for the kill.", "pause": 0.56},
+
+    {"id": "e2_s11_quiet",  "scene": 11, "rate": "+12%", "pitch": "+34Hz", "text": "In a quiet dark room, a soft hiss opened Gary's capsule lid.", "pause": 0.48},
+    {"id": "e2_s11_power",  "scene": 11, "rate": "+12%", "pitch": "+34Hz", "text": "He raised one calm palm—golden Mount Hua qi curling cleanly through real-world air. His power came home.", "pause": 0.48},
+
+    {"id": "e2_s12_alarm",  "scene": 12, "rate": "+16%", "pitch": "+38Hz", "text": "Red A-rank sirens flashed across his window. Gary's eyes lit cold—and he vanished into the night.", "pause": 0.38},
+
+    {"id": "e2_s13_drop",   "scene": 13, "rate": "+16%", "pitch": "+38Hz", "text": "Back inside the arena, the cleaver plunged inches from Briggs's skull.", "pause": 0.10},
+    {"id": "drop_catch",    "scene": 13, "text": "", "silence": 0.62, "silence_drop": true},
+    {"id": "e2_s13_save",   "scene": 13, "rate": "+16%", "pitch": "+38Hz", "text": "A cyan flash tore the dust! Gary caught the colossal cleaver—barehanded!", "pause": 0.38},
+
+    {"id": "e2_s14_combo",  "scene": 14, "rate": "+16%", "pitch": "+38Hz", "text": "In milliseconds, Gary vaulted up the iron shaft, sprinted its shoulder, and landed a spinning plum-blossom kick—blasting the iron crown across the stone!", "pause": 0.38},
+
+    {"id": "e2_s15_lunge",  "scene": 15, "rate": "+16%", "pitch": "+38Hz", "text": "Furious, the crownless giant lunged. Gary dropped into one calm Mount Hua stance.", "pause": 0.10},
+    {"id": "drop_strike",   "scene": 15, "text": "", "silence": 0.60, "silence_drop": true},
+    {"id": "e2_s15_finish", "scene": 15, "rate": "+16%", "pitch": "+38Hz", "text": "One blinding qi palm pierced its core! The Goblin King crashed flat—spitting a blazing golden A-rank core to Gary's boot.", "pause": 0.48},
+
+    {"id": "e2_s16_dawn",   "scene": 16, "rate": "+16%", "pitch": "+38Hz", "text": "Golden sunrise poured through the shattering gate as trembling Briggs stared up beside his dented pauldron.", "pause": 0.42},
+    {"id": "e2_s16_payback","scene": 16, "rate": "+14%", "pitch": "+36Hz", "text": "Gary smirked down coldly. Carry my bags, Briggs—and try not to die.", "pause": 1.80}
+  ]
+}
