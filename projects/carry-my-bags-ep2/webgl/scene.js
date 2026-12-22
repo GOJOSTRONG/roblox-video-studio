@@ -47,16 +47,19 @@ const evalTwoFrameImpact = (t, tImpact) => (t >= tImpact && t < tImpact + 0.068)
 // ============================================================================
 // RENDERER, SCENE, 3-POINT LIGHTING & POST-PROCESSING
 // ============================================================================
-const glCanvas = document.getElementById('gl');
+const GL_W = Math.round(W * GL_SCALE);
+const GL_H = Math.round(H * GL_SCALE);
 const outCanvas = document.getElementById('out');
 outCanvas.width = W; outCanvas.height = H;
 const ctx = outCanvas.getContext('2d', { alpha: false });
+const glCanvas = document.createElement('canvas');
+glCanvas.width = GL_W; glCanvas.height = GL_H;
 
 const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-renderer.setSize(Math.round(W * GL_SCALE), Math.round(H * GL_SCALE), false);
+renderer.setSize(GL_W, GL_H, false);
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 1.10;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -91,10 +94,12 @@ const coldPoint = new THREE.PointLight(0x38d8ff, 0, 28, 1.5); scene.add(coldPoin
 const accentPoint = new THREE.PointLight(0xffe092, 0, 26, 1.5); scene.add(accentPoint);
 
 const composer = new EffectComposer(renderer);
+composer.setSize(GL_W, GL_H);
 composer.addPass(new RenderPass(scene, camera));
-const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.round(W * GL_SCALE), Math.round(H * GL_SCALE)), 0.36, 0.45, 0.84);
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.floor(GL_W * 0.35), Math.floor(GL_H * 0.35)), 0.34, 0.38, 0.88);
 composer.addPass(bloomPass);
 const gradePass = new ShaderPass(CinematicGradeAOShader);
+gradePass.uniforms.uResolution.value.set(GL_W, GL_H);
 composer.addPass(gradePass);
 composer.addPass(new OutputPass());
 
