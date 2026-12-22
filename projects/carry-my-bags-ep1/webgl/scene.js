@@ -682,8 +682,8 @@ function applyTimeline(t) {
       if (t < catchT + 1.8) {
         camera.position.set(3.2, 3.8, -1.2); activeFocalTarget.set(0.0, 3.5, 1.8);
       } else {
-        // Position camera cleanly in front of Gary's plane (z=-0.6) so wooden blade never blocks Tom's smirk!
-        camera.position.set(-1.3, 4.35, -0.6); activeFocalTarget.set(0.2, 4.30, -3.8);
+        // Position camera cleanly in front of Gary's plane (z=0.35) with full headroom for Tom's topknot & smirk!
+        camera.position.set(-1.35, 4.70, 0.35); activeFocalTarget.set(0.2, 4.68, -3.8);
       }
     }
     camera.lookAt(activeFocalTarget);
@@ -1108,15 +1108,26 @@ function applyTimeline(t) {
     tom.root.visible = true; setCharFace(tom, 'tom_smirk'); tom.root.position.set(-2.4, 0, 0.8); tom.root.rotation.y = 0.55;
     tom.head.rotation.x = Math.sin(clamp01((t - sNod.start) / 0.55) * Math.PI) * 0.24;
 
-    if (t < sNod.start + 1.8) {
-      // 15A/15B: Golden dawn + floating UNLOCKED [LOG OUT] System Panel + quiet nod with Tom!
+    if (t < sNod.start) {
+      // 15A: Golden dawn + UNOBSTRUCTED glowing [CONDITION MET | LOG OUT] System Panel foreground right beside Gary!
+      hm.root.position.set(-0.82, 0, 0.85); hm.root.rotation.y = 0.28;
+      tom.root.position.set(-3.4, 0, -0.4); tom.root.rotation.y = 0.55;
       REFS.sc15SysPanel.visible = popU > 0.02;
-      REFS.sc15SysPanel.scale.setScalar(0.95 * popU);
-      REFS.sc15SysPanel.position.set(0.8, 4.1, -1.6); REFS.sc15SysPanel.rotation.y = -0.12;
-      coldPoint.color.setHex(0x4ee6ff); coldPoint.intensity = 6.5 * popU; coldPoint.position.set(0.8, 4.1, -0.5);
+      REFS.sc15SysPanel.scale.setScalar(0.88 * popU);
+      REFS.sc15SysPanel.position.set(1.25, 3.55, 1.65); REFS.sc15SysPanel.rotation.y = -0.28;
+      coldPoint.color.setHex(0x4ee6ff); coldPoint.intensity = 7.0 * popU; coldPoint.position.set(1.2, 3.6, 2.3);
+      camera.position.set(-0.25, 3.65, 8.20); activeFocalTarget.set(0.22, 3.45, 0.90);
+    } else if (t < sNod.start + 1.8) {
+      // 15B: Warm golden two-shot — Master Tom & Gary sharing one last respectful nod as Gary taps [LOG OUT]!
+      hm.root.position.set(1.42, 0, 0.95); hm.root.rotation.y = -0.62;
+      tom.root.position.set(-1.62, 0, 0.85); tom.root.rotation.y = 0.62;
+      REFS.sc15SysPanel.visible = true;
+      REFS.sc15SysPanel.scale.setScalar(0.70);
+      REFS.sc15SysPanel.position.set(0.0, 5.05, -0.65); REFS.sc15SysPanel.rotation.y = 0.0;
+      coldPoint.color.setHex(0x4ee6ff); coldPoint.intensity = 6.2; coldPoint.position.set(0.0, 4.9, 0.4);
       const tapU = snap(t, sNod.start + 1.0, 0.35);
       hm.armR.rotation.x = -1.35 * tapU;
-      camera.position.set(-0.6, 3.9, 7.8); activeFocalTarget.set(-0.3, 3.6, 0.2);
+      camera.position.set(0.0, 3.85, 8.50); activeFocalTarget.set(-0.08, 3.65, 0.85);
     } else {
       // 15C: Giant Swirling Cyan Dimensional Logout Vortex -> 550ms Silence Drop!
       REFS.sc15Portal.visible = true; REFS.sc15Portal.position.set(0.6, 3.6, -4.5);
@@ -1169,32 +1180,32 @@ function applyTimeline(t) {
       activeFocalTarget.set(-0.9, lerp(2.0, 3.1, sitU), -1.1);
       activeSightIgnore = ['GameCapsule', 'Lid', 'Wall_', 'Base', 'Glow', 'HeroHunter'];
     } else {
-      // 16B: Unobstructed Real-World Translucent Cyan System Panel + Gary Smiling with Blazing Mount Hua Palm Flame!
+      // 16B: Unobstructed Real-World Translucent Cyan System Panel (left) + Gary Smiling with Blazing Mount Hua Palm Flame (raised handL on right)!
       const sysU = snap(t, dWakeEnd + 2.25, 0.28);
       const flameU = snap(t, dWakeEnd + 3.40, 0.35);
       hh.root.visible = true;
       setCharFace(hh, t >= kw('anymore', sc.end - 2.6) ? 'hero_payback' : 'hero_glow_eyes');
-      hh.root.position.set(0.95, 0, 1.05); hh.root.rotation.y = 0.08;
-      hh.armR.rotation.x = -1.28; hh.armR.rotation.z = 0.18;
+      hh.root.position.set(0.88, 0, 0.95); hh.root.rotation.y = -0.12;
+      hh.armL.rotation.x = -1.30; hh.armL.rotation.z = -0.24;
 
       REFS.sc16SysPanel.visible = sysU > 0.02;
-      REFS.sc16SysPanel.scale.setScalar(0.86 * sysU);
-      REFS.sc16SysPanel.position.set(-1.15, 3.75, 1.55); REFS.sc16SysPanel.rotation.y = 0.34;
+      REFS.sc16SysPanel.scale.setScalar(0.88 * sysU);
+      REFS.sc16SysPanel.position.set(-1.12, 3.68, 1.72); REFS.sc16SysPanel.rotation.y = 0.26;
       REFS.sc16SysMat.uniforms.uGlitch.value = 0.14;
-      coldPoint.color.setHex(0x38dcff); coldPoint.intensity = 6.2 * sysU; coldPoint.position.set(-1.0, 3.9, 2.2);
+      coldPoint.color.setHex(0x38dcff); coldPoint.intensity = 6.8 * sysU; coldPoint.position.set(-1.1, 3.8, 2.5);
 
       hh.root.updateMatrixWorld(true);
-      if (hh.handR && flameU > 0.02) {
-        hh.handR.getWorldPosition(_tmpVec);
-        palmFlame1.visible = true; palmFlame1.position.copy(_tmpVec).add(new THREE.Vector3(0.06, 0.45 * flameU + 0.24, 0.18));
-        palmFlame1.scale.setScalar(0.24 + flameU * 0.40);
-        palmFlame2.visible = flameU > 0.15; palmFlame2.position.copy(_tmpVec).add(new THREE.Vector3(-0.14, 0.36 * flameU + 0.20, 0.26));
-        palmFlame2.rotation.set(0.16, 0, 0.26); palmFlame2.scale.setScalar(0.18 + flameU * 0.30);
+      if (hh.handL && flameU > 0.02) {
+        hh.handL.getWorldPosition(_tmpVec);
+        palmFlame1.visible = true; palmFlame1.position.copy(_tmpVec).add(new THREE.Vector3(0.04, 0.42 * flameU + 0.24, 0.18));
+        palmFlame1.scale.setScalar(0.28 + flameU * 0.42);
+        palmFlame2.visible = flameU > 0.15; palmFlame2.position.copy(_tmpVec).add(new THREE.Vector3(-0.12, 0.34 * flameU + 0.20, 0.24));
+        palmFlame2.rotation.set(0.16, 0, 0.26); palmFlame2.scale.setScalar(0.20 + flameU * 0.32);
       }
-      warmPoint.color.setHex(0xff9224); warmPoint.intensity = flameU * 7.2; warmPoint.position.set(2.2, 3.3, 2.2);
+      warmPoint.color.setHex(0xff9224); warmPoint.intensity = flameU * 8.0; warmPoint.position.set(2.3, 3.3, 2.3);
       const pushU = snapInOut(t, dWakeEnd + 2.4, Math.max(1.0, sc.end - (dWakeEnd + 2.4)));
-      camera.position.set(lerp(0.6, 0.35, pushU), lerp(3.85, 3.70, pushU), lerp(7.40, 6.45, pushU));
-      activeFocalTarget.set(0.0, 3.60, 1.20);
+      camera.position.set(lerp(0.35, 0.15, pushU), lerp(3.85, 3.72, pushU), lerp(7.85, 7.05, pushU));
+      activeFocalTarget.set(0.05, 3.58, 1.15);
     }
     camera.lookAt(activeFocalTarget);
   }
