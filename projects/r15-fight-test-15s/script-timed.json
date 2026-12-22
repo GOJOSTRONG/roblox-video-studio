@@ -1,0 +1,20 @@
+{
+  "title": "R15 60fps Combat Kinematics and Layered Foley Benchmark",
+  "segments": [
+    {
+      "id": "beat_drop_entry",
+      "text": "An azure swordsman drops cleanly from the dusk pillar, absorbing gravity with a crisp bounce and deep bent-knee landing across weathered temple flagstones.",
+      "pause_after": 0.50
+    },
+    {
+      "id": "beat_clash_combo",
+      "text": "Steel meets steel above the bronze ring as two articulated fighters trade coiled strikes, crisp impact freezes, and balanced planted-foot footwork.",
+      "pause_after": 0.50
+    },
+    {
+      "id": "beat_launch_finisher",
+      "text": "A rising counter launches the crimson rival skyward into a heavy stone slam before an aerial diving cleave seals the duel beneath a sweeping banked horizon.",
+      "pause_after": 0.50
+    }
+  ]
+}
