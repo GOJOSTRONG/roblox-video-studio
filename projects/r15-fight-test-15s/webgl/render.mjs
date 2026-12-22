@@ -201,12 +201,15 @@ async function main() {
         await renderTurnaroundGrid(page, TURNAROUND_SHEET_1, path.join(QC_DIR, 'gate2-r15-turnaround-1.png'));
         await renderTurnaroundGrid(page, TURNAROUND_SHEET_2, path.join(QC_DIR, 'gate2-r15-turnaround-2.png'));
 
-        // 2. FULL 900-FRAME FLOOR-CLIP + HAIR-SPRING + TWO-HAND GRIP CROSS-VM DETERMINISM AUDIT
-        console.log('\n=== AUTOMATED 900-FRAME FLOOR-CLIP & CROSS-VM DETERMINISM AUDIT ===');
+        // 2. FULL 900-FRAME FLOOR-CLIP + SWORD CONTACT + 180Hz SWEPT PENETRATION + CROSS-VM AUDIT
+        console.log('\n=== AUTOMATED 900-FRAME FLOOR, BLADE-CONTACT, SWEPT PENETRATION & CROSS-VM AUDIT ===');
         const fullAudit = await page.evaluate(() => window.auditFullTimeline());
         console.log(JSON.stringify(fullAudit, null, 2));
         if (fullAudit.clipCount > 0) {
           throw new Error(`Floor clipping detected on ${fullAudit.clipCount} frames (worst=${fullAudit.worstSoleY} @ f=${fullAudit.worstFrame})`);
+        }
+        if (fullAudit.maxClashGap > 0.12) {
+          throw new Error(`Sword clash contact gap too large: maxClashGap=${fullAudit.maxClashGap}`);
         }
         if (!fullAudit.crossVmBitIdentical) {
           throw new Error(`Cross-VM determinism failed! maxDrift=${fullAudit.crossVmMaxDrift}`);
@@ -214,7 +217,39 @@ async function main() {
         if (fullAudit.lightHitShake !== 0 || fullAudit.flightShake !== 0 || fullAudit.heavyHitShake <= 0) {
           throw new Error(`Heavy-hit-only shake contract failed! light=${fullAudit.lightHitShake} flight=${fullAudit.flightShake} heavy=${fullAudit.heavyHitShake}`);
         }
-        console.log('[PASS] 900/900 ZERO FLOOR CLIP | BIT-IDENTICAL CROSS-VM (INCL. HAIR & GRIPS) | HEAVY-HIT-ONLY SHAKE!\n');
+        console.log(
+          `[PASS] 900/900 ZERO FLOOR CLIP | MAX CLASH GAP=${fullAudit.maxClashGap} | ` +
+          `HEAD PEN=${fullAudit.headPenetrations} TORSO PEN=${fullAudit.torsoPenetrations} | BIT-IDENTICAL CROSS-VM!\n`,
+        );
+
+        // 2B. DEDICATED 9-PANEL CLASH CLOSE-UP PROOF SHEET (Proves Blades Physically Touch!)
+        console.log('=== RENDERING CLASH CLOSE-UP PROOF SHEET ===');
+        const clashCloseups = [
+          ['Clash1 HighBlock f159',   159 / 60, [ 0.2, 0.25, 4.4]],
+          ['Clash1 Recoil f168',      168 / 60, [ 0.2, 0.20, 5.2]],
+          ['Clash2 SideParry f252',   252 / 60, [ 0.1, 0.20, 4.4]],
+          ['Clash3 LowDeflect f324',  324 / 60, [-0.1, 0.20, 4.4]],
+          ['Clash4 DivingBlk f510',   510 / 60, [ 0.1, 0.25, 4.6]],
+          ['Clash5 GrindEarly f595',  595 / 60, [-0.6, 0.20, 4.4]],
+          ['Clash5 GrindShift f650',  650 / 60, [ 0.4, 0.20, 4.4]],
+          ['Clash5 GuardBreak f699',  699 / 60, [ 0.6, 0.25, 4.5]],
+          ['Finisher Cleave f815',    815 / 60, [ 0.2, 0.25, 4.8]],
+        ];
+        const cuTmp = [];
+        for (let i = 0; i < clashCloseups.length; i++) {
+          const [lbl, ts, off] = clashCloseups[i];
+          const res = await page.evaluate(([t, o]) => window.renderClashCloseupJpg(t, o, true, 0.95), [ts, off]);
+          const f = path.join(QC_DIR, `_cu_${i}.jpg`);
+          fs.writeFileSync(f, Buffer.from(res.b64, 'base64'));
+          cuTmp.push(f);
+          console.log(
+            `  [CLOSEUP] ${i + 1}/9 f=${Math.round(ts * 60)} (${lbl}) bladeDist=${res.bladeDist} ` +
+            `uA=${res.uA} uB=${res.uB} mid=${JSON.stringify(res.midpoint)}`,
+          );
+        }
+        const cuOut = path.join(QC_DIR, 'gate2-r15-clash-closeups.png');
+        await tile9(cuTmp, cuOut);
+        console.log(`[DONE] ${cuOut}\n`);
 
         // 3. CONTACT & LANDING SHEETS (Every Landing, Mid-Air Pose Shift, Clash, Push, Break & Finisher!)
         const sheet1 = [
