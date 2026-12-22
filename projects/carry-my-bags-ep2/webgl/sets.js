@@ -185,7 +185,7 @@ export function buildAllSets(scene, texLoader) {
     refs.sc1BlueGate = blueGate;
 
     // Floating C-Rank Safe Blue Scanner Hologram!
-    const cMat = createSystemWindowMaterial(loadDecal('c_rank_board.png')); shaders.push(cMat);
+    const cMat = createSystemWindowMaterial(loadDecal('c_rank_board.png'), 0x36c2ff); shaders.push(cMat);
     const cPanel = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.4), cMat);
     cPanel.position.set(2.4, 3.7, 1.4); cPanel.rotation.y = -0.32; cPanel.userData.ignoreSightline = true;
     g.add(cPanel);
@@ -300,7 +300,7 @@ export function buildAllSets(scene, texLoader) {
     shock.rotation.x = -Math.PI * 0.5; shock.position.set(0, 0.35, 0); shock.userData.ignoreSightline = true; g.add(shock);
     refs.shockRing = shock; refs.shockMat = shockMat;
 
-    const sparkHalo = createGlowSprite(0xffd864, 5.2, 0.0); sparkHalo.userData.ignoreSightline = true; g.add(sparkHalo);
+    const sparkHalo = createGlowSprite('#ffd864', 5.2, 0.0); sparkHalo.userData.ignoreSightline = true; g.add(sparkHalo);
     refs.sparkHalo = sparkHalo;
 
     // Flying Basalt Rock Debris Shards (for cleaver slams, pillar impact, and final boss detonation!)
@@ -357,7 +357,7 @@ export function buildAllSets(scene, texLoader) {
     refs.aptWindowMat = winMat;
 
     // Translucent Real-World Mount Hua System Panel (Sc 11 quiet awakening!)
-    const sysMat = createSystemWindowMaterial(loadDecal('system_realworld_sync.png')); shaders.push(sysMat);
+    const sysMat = createSystemWindowMaterial(loadDecal('system_realworld_sync.png'), 0x38dcff); shaders.push(sysMat);
     const sysPanel = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 2.25), sysMat);
     sysPanel.position.set(-1.35, 3.65, 1.55); sysPanel.rotation.y = 0.26; sysPanel.visible = false; sysPanel.userData.ignoreSightline = true;
     g.add(sysPanel);
