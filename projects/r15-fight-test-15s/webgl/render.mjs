@@ -208,8 +208,14 @@ async function main() {
         if (fullAudit.clipCount > 0) {
           throw new Error(`Floor clipping detected on ${fullAudit.clipCount} frames (worst=${fullAudit.worstSoleY} @ f=${fullAudit.worstFrame})`);
         }
-        if (fullAudit.maxClashGap > 0.12) {
+        if (fullAudit.maxClashGap > 0.10) {
           throw new Error(`Sword clash contact gap too large: maxClashGap=${fullAudit.maxClashGap}`);
+        }
+        if (fullAudit.headPenetrations > 0 || fullAudit.torsoPenetrations > 0) {
+          throw new Error(`Swept blade-body penetration detected: head=${fullAudit.headPenetrations} torso=${fullAudit.torsoPenetrations}`);
+        }
+        if (fullAudit.bladePassThroughs > 0) {
+          throw new Error(`Swept blade-through-blade pass-through detected: count=${fullAudit.bladePassThroughs}`);
         }
         if (!fullAudit.crossVmBitIdentical) {
           throw new Error(`Cross-VM determinism failed! maxDrift=${fullAudit.crossVmMaxDrift}`);
@@ -219,7 +225,7 @@ async function main() {
         }
         console.log(
           `[PASS] 900/900 ZERO FLOOR CLIP | MAX CLASH GAP=${fullAudit.maxClashGap} | ` +
-          `HEAD PEN=${fullAudit.headPenetrations} TORSO PEN=${fullAudit.torsoPenetrations} | BIT-IDENTICAL CROSS-VM!\n`,
+          `0 HEAD/TORSO PEN | 0 BLADE PASS-THROUGH | BIT-IDENTICAL CROSS-VM!\n`,
         );
 
         // 2B. DEDICATED 9-PANEL CLASH CLOSE-UP PROOF SHEET (Proves Blades Physically Touch!)

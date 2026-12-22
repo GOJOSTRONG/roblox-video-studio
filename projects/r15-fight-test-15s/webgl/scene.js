@@ -30,7 +30,7 @@ import {
 import { applyDroneCamera } from '/assets/engine/drone_camera.js';
 import {
   solvePairedBladeClash, solveSwordToContact, getBladeSegment,
-  measureBladeClash, measureBladeBodyClearance,
+  measureBladeClash, measureBladeBodyClearance, enforceBladeClearance,
 } from '/assets/engine/sword_clash.js';
 import { CinematicGradeAOShader, createSlashArcMaterial, createShockRingMaterial } from './shaders.js';
 import { buildArena, updateDebrisBurst, updateSparkBurst } from './arena.js';
@@ -134,9 +134,9 @@ const POSES = {
     upperArmL: [-0.54, 0.24, -0.30],
     lowerArmL: [-1.14, 0, 0.16],
     handL: [0.10, 0, 0.08],
-    upperArmR: [-0.78, -0.26, 0.28],
-    lowerArmR: [-0.94, 0, -0.14],
-    handR: [-0.28, -0.18, -0.14], // Blade points cleanly upward-forward, well clear of own body!
+    upperArmR: [-0.62, -0.34, 0.56],
+    lowerArmR: [-0.68, 0, -0.18],
+    handR: [0.24, -0.22, -0.18], // Blade points cleanly upward-forward, well clear of own body!
   },
   crimsonGuard: {
     pelvisOffset: [0, -0.34, 0],
@@ -147,9 +147,9 @@ const POSES = {
     upperArmL: [-0.62, -0.20, -0.44],
     lowerArmL: [-1.10, 0, 0.14],
     handL: [0.08, 0, 0],
-    upperArmR: [-0.76, -0.38, 0.48],
-    lowerArmR: [-0.94, 0, -0.20],
-    handR: [-0.24, -0.16, -0.20],
+    upperArmR: [-0.62, -0.42, 0.62],
+    lowerArmR: [-0.68, 0, -0.20],
+    handR: [0.22, -0.18, -0.20],
   },
 
   // --- CLASH 1 (HIGH BLOCK): Red Overhead Chop vs Blue Braced High Cross-Block ---
@@ -158,9 +158,9 @@ const POSES = {
     pelvisRot: [-0.06, -0.20, 0],
     waistRot: [-0.20, -0.30, -0.06],
     headRot: [0.10, 0.34, 0],
-    upperArmR: [-2.35, -0.26, 0.42], // Raised high & outside right shoulder -> zero head clip!
-    lowerArmR: [-0.72, 0, -0.20],
-    handR: [-0.34, -0.10, 0.12],
+    upperArmR: [-1.95, -0.42, 0.72], // Raised high & outside right shoulder -> zero head clip!
+    lowerArmR: [-0.42, 0, -0.18],
+    handR: [0.36, -0.14, 0.14],
   },
   crimsonChopContact: {
     pelvisOffset: [0, -0.40, 0],
@@ -342,9 +342,9 @@ const POSES = {
     pelvisRot: [0.18, -0.14, 0],
     waistRot: [-0.20, -0.20, 0],
     headRot: [0.16, -0.14, 0],
-    upperArmR: [-2.38, -0.22, 0.44], // Coiled high outside right shoulder -> zero head clip!
-    lowerArmR: [-0.74, 0, -0.18],
-    handR: [-0.36, -0.08, 0.10],
+    upperArmR: [-1.98, -0.40, 0.74], // Coiled high outside right shoulder -> zero head clip!
+    lowerArmR: [-0.44, 0, -0.18],
+    handR: [0.34, -0.12, 0.14],
   },
   azureDiveContact: {
     pelvisOffset: [0, -0.26, 0],
@@ -472,9 +472,9 @@ const POSES = {
     upperArmL: [-1.22, 0.30, -0.52],
     lowerArmL: [-1.32, 0, 0.22],
     handL: [0.18, 0, 0],
-    upperArmR: [-1.36, -0.30, 0.52],
-    lowerArmR: [-1.14, 0, -0.20],
-    handR: [-0.20, -0.20, -0.20],
+    upperArmR: [-0.88, -0.38, 0.80],
+    lowerArmR: [-0.56, 0, -0.18],
+    handR: [0.42, -0.28, -0.20],
     upperLegL: [-1.20, 0, -0.12],
     lowerLegL: [1.72, 0, 0],
     footL: [0.26, 0, 0],
@@ -506,9 +506,9 @@ const POSES = {
     upperArmL: [-0.88, 0.20, -0.78],
     lowerArmL: [-0.82, 0, 0.16],
     handL: [0.22, 0, 0],
-    upperArmR: [-0.96, -0.34, 0.72],
-    lowerArmR: [-0.74, 0, -0.16],
-    handR: [-0.22, -0.16, -0.18],
+    upperArmR: [-0.76, -0.42, 0.82],
+    lowerArmR: [-0.52, 0, -0.16],
+    handR: [0.34, -0.22, -0.18],
     upperLegL: [-0.56, 0, -0.10],
     lowerLegL: [0.78, 0, 0],
     footL: [-0.14, 0, 0],
@@ -1227,6 +1227,7 @@ function applyTimeline(t) {
   // --------------------------------------------------------------------------
   let activeClashResult = null;
   let activeClashId = null;
+  let activePairBlend = 0.0;
 
   const b1 = strikeClashBlend(evClash1);
   const b2 = strikeClashBlend(evParry2);
@@ -1236,7 +1237,7 @@ function applyTimeline(t) {
   const b6 = strikeClashBlend(evFin6);
 
   if (b1 > 0.01) {
-    // CLASH 1: High Block vs Overhead Chop
+    // CLASH 1: High Cross-Block vs Overhead Chop
     const vib = evClash1.isHitStop ? evClash1.hitVib * 0.016 : 0;
     activeClashResult = solvePairedBladeClash(azure, crimson, {
       contactPos: [sClash1.contactPos[0] + vib, sClash1.contactPos[1], sClash1.contactPos[2]],
@@ -1246,6 +1247,7 @@ function applyTimeline(t) {
       blend: b1, twoHandA: b1, twoHandB: b1,
     });
     activeClashId = 'clash1_high_block';
+    activePairBlend = b1;
   } else if (b2 > 0.01) {
     // CLASH 2: Vertical Side Parry vs Horizontal Lunge
     const vib = evParry2.isHitStop ? evParry2.hitVib * 0.014 : 0;
@@ -1257,6 +1259,7 @@ function applyTimeline(t) {
       blend: b2, twoHandA: 0.0, twoHandB: 0.0,
     });
     activeClashId = 'parry2_side_parry';
+    activePairBlend = b2;
   } else if (b3 > 0.01) {
     // CLASH 3: Low Angled Deflect vs Thrust
     const vib = evDeflect3.isHitStop ? evDeflect3.hitVib * 0.016 : 0;
@@ -1268,6 +1271,7 @@ function applyTimeline(t) {
       blend: b3, twoHandA: b3, twoHandB: b3 * 0.85,
     });
     activeClashId = 'deflect3_low_deflect';
+    activePairBlend = b3;
   } else if (b4 > 0.01) {
     // CLASH 4: Diving Slam High Cross-Block
     const vib = evSlam4.isHitStop ? evSlam4.hitVib * 0.018 : 0;
@@ -1279,6 +1283,7 @@ function applyTimeline(t) {
       blend: b4, twoHandA: b4, twoHandB: b4,
     });
     activeClashId = 'slam4_diving_block';
+    activePairBlend = b4;
   } else if (t >= 9.35 && t < 11.72) {
     // CLASH 5: CONTINUOUS BLADE-LOCK GRIND (9.45..11.45s) -> GUARD BREAK (f=699, 11.65s)!
     const lockIn = smoothstep(9.35, 9.52, t);
@@ -1288,22 +1293,23 @@ function applyTimeline(t) {
       // Dynamic grinding contact point: pushed left by Red (9.55->10.50), then driven up-right by Blue (10.50->11.65)!
       const pushLeft = smoothstep(9.55, 10.50, t);
       const revRight = smoothstep(10.50, 11.58, t);
-      const gx = lerp(lerp(0.24, -0.18, pushLeft), 0.36, revRight);
-      const gy = lerp(lerp(2.84, 2.68, pushLeft), 3.16, revRight);
+      const gx = lerp(lerp(0.24, -0.14, pushLeft), 0.36, revRight);
+      const gy = lerp(lerp(2.90, 2.76, pushLeft), 3.16, revRight);
       const gz = 0.32;
       const grindVib = Math.sin(t * 140.0) * 0.012;
-      const tilt = lerp(-0.12, 0.16, revRight);
+      const tilt = lerp(-0.10, 0.14, revRight);
 
       activeClashResult = solvePairedBladeClash(azure, crimson, {
         contactPos: [gx + grindVib, gy, gz],
-        dirA: [0.58 + tilt * 0.3, 0.80, -0.16],
-        dirB: [-0.64 + tilt * 0.2, -0.74, 0.20],
-        upA: [-0.65, 0.55, 0.52],
-        upB: [0.65, -0.55, 0.52],
+        dirA: [0.80 + tilt * 0.20, 0.58, -0.16],
+        dirB: [-0.80 + tilt * 0.20, 0.58, 0.16],
+        upA: [-0.54, 0.80, 0.26],
+        upB: [0.54, 0.80, 0.26],
         alongA: 2.05, alongB: 2.25,
         blend: lockBlend, twoHandA: lockBlend, twoHandB: lockBlend,
       });
       activeClashId = t >= 11.64 ? 'break5_guard_break' : 'clash5_blade_lock_grind';
+      activePairBlend = lockBlend;
     }
   } else if (b6 > 0.01) {
     // FINISHER 6: Unblocked two-handed horizontal dash cleave solved cleanly on front spark plane (zero torso/head clip!)
@@ -1317,6 +1323,14 @@ function applyTimeline(t) {
       twoHandBlend: b6,
     });
     activeClashId = 'finisher6_cleave';
+  }
+
+  // Deterministic outward clearance guard: prevents own/opponent head & torso clipping on ALL
+  // non-pinned frames (mid-air, wind-ups, 2-frame strikes, recoils & finisher!) while keeping
+  // pinned steel-to-steel clashes (activePairBlend >= 0.96) locked at exact P_contact!
+  if (activePairBlend < 0.96) {
+    enforceBladeClearance(azure, [azure, crimson], { headRadius: 0.56, torsoRadius: 0.46, margin: 0.04, twoHandBlend: Math.max(azTwoHand, b6) });
+    enforceBladeClearance(crimson, [crimson, azure], { headRadius: 0.56, torsoRadius: 0.46, margin: 0.04, twoHandBlend: crTwoHand });
   }
 
   // Apply expressions & deterministic 3-joint spring hair chains!
@@ -1521,7 +1535,9 @@ window.renderClashCloseupJpg = (t, camOffset = [0.4, 0.35, 4.6], hideFlash = tru
   const clash = measureBladeClash(azure, crimson);
   const target = state.clashMid
     ? new THREE.Vector3(...state.clashMid)
-    : clash.midpoint.clone();
+    : (state.activeClashId === 'finisher6_cleave'
+      ? new THREE.Vector3(...EVENTS.strikes[5].contactPos)
+      : clash.midpoint.clone());
 
   if (hideFlash) {
     // Keep steel contact clearly readable in close-up proof even on bright spark/flash frames!
@@ -1630,29 +1646,55 @@ window.auditFullTimeline = () => {
     });
   }
 
-  // 3. 360 Hz SWEPT BETWEEN-FRAME PENETRATION AUDIT (6x oversampling between 60fps frames!)
-  //    Checks BOTH blades against BOTH heads and BOTH torsos across 5,400 sub-frames!
-  const subStep = 3; // 180 Hz continuous sweep (2,700 samples across 15s, fast & thorough!)
+  // 3. 180 Hz SWEPT BETWEEN-FRAME PENETRATION & BLADE-PASS-THROUGH AUDIT (2,700 samples!)
+  const subStep = 3;
   let worstHeadClear = Infinity;
   let worstTorsoClear = Infinity;
   let worstHeadInfo = null;
   let worstTorsoInfo = null;
   let headPenetrations = 0;
   let torsoPenetrations = 0;
+  let oppHeadPenetrations = 0;
+  let oppTorsoPenetrations = 0;
+  let bladePassThroughs = 0;
+  let prevSignedCross = null;
+  let prevCrossN = null;
 
   for (let s = 0; s < total * subStep; s++) {
     const ts = s / (fps * subStep);
     applyTimeline(ts);
-    const segAz = getBladeSegment(azure);
-    const segCr = getBladeSegment(crimson);
+    const clashNow = measureBladeClash(azure, crimson);
+    const segAz = clashNow.segA;
+    const segCr = clashNow.segB;
+
+    // Detect if Blade A passed through Blade B between sub-frames!
+    if (clashNow.dist < 0.22 && clashNow.uA > 0.08 && clashNow.uA < 0.92 && clashNow.uB > 0.08 && clashNow.uB < 0.92) {
+      const cN = new THREE.Vector3().crossVectors(segAz.dir, segCr.dir);
+      if (cN.lengthSq() > 0.04) {
+        cN.normalize();
+        if (prevCrossN && cN.dot(prevCrossN) < 0) cN.negate();
+        const signed = clashNow.pA.clone().sub(clashNow.pB).dot(cN);
+        if (prevSignedCross !== null && Math.abs(signed) > 0.015 && Math.abs(prevSignedCross) > 0.015 && (signed * prevSignedCross) < 0) {
+          bladePassThroughs++;
+        }
+        prevSignedCross = signed;
+        prevCrossN = cN;
+      } else {
+        prevSignedCross = null;
+        prevCrossN = null;
+      }
+    } else {
+      prevSignedCross = null;
+      prevCrossN = null;
+    }
 
     const checks = [
-      ['AzBlade->Cr', segAz, crimson],
-      ['CrBlade->Az', segCr, azure],
-      ['AzBlade->Az', segAz, azure],
-      ['CrBlade->Cr', segCr, crimson],
+      ['AzBlade->Cr', segAz, crimson, true],
+      ['CrBlade->Az', segCr, azure, true],
+      ['AzBlade->Az', segAz, azure, false],
+      ['CrBlade->Cr', segCr, crimson, false],
     ];
-    for (const [lbl, seg, tgt] of checks) {
+    for (const [lbl, seg, tgt, isOpp] of checks) {
       const clr = measureBladeBodyClearance(seg, tgt, 0.56, 0.46);
       if (clr.headClearance < worstHeadClear) {
         worstHeadClear = clr.headClearance;
@@ -1662,8 +1704,14 @@ window.auditFullTimeline = () => {
         worstTorsoClear = clr.torsoClearance;
         worstTorsoInfo = { lbl, t: Number(ts.toFixed(3)), f: Number((ts * 60).toFixed(2)), dist: Number(clr.torsoDist.toFixed(3)) };
       }
-      if (clr.headClearance < -0.02) headPenetrations++;
-      if (clr.torsoClearance < -0.02) torsoPenetrations++;
+      if (clr.headClearance < -0.02) {
+        headPenetrations++;
+        if (isOpp) oppHeadPenetrations++;
+      }
+      if (clr.torsoClearance < -0.02) {
+        torsoPenetrations++;
+        if (isOpp) oppTorsoPenetrations++;
+      }
     }
   }
 
@@ -1721,9 +1769,12 @@ window.auditFullTimeline = () => {
     worstHeadClear: Number(worstHeadClear.toFixed(4)),
     worstHeadInfo,
     headPenetrations,
+    oppHeadPenetrations,
     worstTorsoClear: Number(worstTorsoClear.toFixed(4)),
     worstTorsoInfo,
     torsoPenetrations,
+    oppTorsoPenetrations,
+    bladePassThroughs,
     crossVmMaxDrift: maxDrift,
     crossVmBitIdentical: maxDrift < 1e-12,
     lightHitShake: lightHitAudit.shakeEnergy,
