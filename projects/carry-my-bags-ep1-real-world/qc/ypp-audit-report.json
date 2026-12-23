@@ -1,11 +1,11 @@
 {
   "project": "carry-my-bags-ep1-real-world",
   "status": "PASS",
-  "word_count": 480,
+  "word_count": 494,
   "pause_count": 8,
   "checks": [
     "Found spoken scripts: script-tts.txt, script-timed.json",
-    "Spoken word count: 480 words",
+    "Spoken word count: 494 words",
     "Intentional dramatic pauses detected: 8",
     "Cross-episode anti-template originality check complete",
     "Custom visual scene renderer detected",

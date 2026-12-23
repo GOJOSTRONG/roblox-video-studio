@@ -15,7 +15,8 @@ import {
 import {
   createRankStatusPanel,
   createRankLadderPanel,
-  createUnmeasurablePanel,
+  createQuestPanel,
+  createPart2Card,
   createPayoutPanel,
   createNeonClockPanel,
 } from './system_ui.js';
@@ -294,22 +295,26 @@ export function buildAllSets(scene, texLoader, pbr) {
   const iconGuildTex = loadIconTex('hunter_guild_crest.png');
   const iconQiSealTex = loadIconTex('mount_hua_qi_seal.png');
 
-  // Shared Holographic Gradient System UI Instances (repositioned per scene!)
-  ui.garyRankE = createRankStatusPanel('E', { width: 3.35, height: 1.65, locked: true, title: 'E-RANK PORTER', powerText: 'POWER: 12  •  PORTER', sub: 'SENSOR: GATE MANA ONLY  •  LOCKED' });
+  // Shared Container-less Pure-Letter Rank VFX & Holographic System UI Instances
+  ui.garyRankE = createRankStatusPanel('E', { size: 2.35 });
   ui.garyRankE.mesh.visible = false;
   scene.add(ui.garyRankE.mesh);
 
-  ui.briggsRankC = createRankStatusPanel('C', { width: 3.15, height: 1.55, locked: false, title: 'C-RANK SQUAD', powerText: 'GATE MANA: 340', sub: 'VIP CLEARANCE  •  ACTIVE RAID' });
+  ui.briggsRankC = createRankStatusPanel('C', { size: 2.25 });
   ui.briggsRankC.mesh.visible = false;
   scene.add(ui.briggsRankC.mesh);
 
-  ui.hunterRankB = createRankStatusPanel('B', { width: 3.80, height: 1.88, locked: false, title: 'B-RANK VANGUARD', powerText: 'POWER: 420  •  VANGUARD', sub: 'AWAKENING CONFIRMED  •  ELITE TIER' });
+  ui.hunterRankB = createRankStatusPanel('B', { size: 2.75 });
   ui.hunterRankB.mesh.visible = false;
   scene.add(ui.hunterRankB.mesh);
 
-  ui.unmeasurable = createUnmeasurablePanel(3.90, 1.98);
-  ui.unmeasurable.mesh.visible = false;
-  scene.add(ui.unmeasurable.mesh);
+  ui.questPanel = createQuestPanel(3.95, 2.72);
+  ui.questPanel.mesh.visible = false;
+  scene.add(ui.questPanel.mesh);
+
+  ui.part2Card = createPart2Card(4.10, 1.68);
+  ui.part2Card.mesh.visible = false;
+  scene.add(ui.part2Card.mesh);
 
   ui.payoutRich = createPayoutPanel(true, 3.6, 1.88);
   ui.payoutRich.mesh.visible = false;
@@ -504,7 +509,9 @@ export function buildAllSets(scene, texLoader, pbr) {
     goldCore.userData.ignoreSightline = true;
     pedGrp.add(goldCore);
 
-    const crystalHalo = createGlowSprite('#38bdf8', 5.2, 0.50);
+    // Neutral white radial glow sprite so material.color dynamically tints to exact B-Rank Violet / Gold Clue / Grey Lock!
+    const crystalHalo = createGlowSprite('#ffffff', 4.6, 0.44);
+    crystalHalo.material.color.setHex(0x38bdf8);
     crystalHalo.position.set(0, 3.85, 0);
     crystalHalo.userData.ignoreSightline = true;
     pedGrp.add(crystalHalo);
@@ -516,8 +523,8 @@ export function buildAllSets(scene, texLoader, pbr) {
     refs.crystalGoldCore = goldCore;
     refs.crystalHalo = crystalHalo;
 
-    // Towering Animated Multi-Stop Gradient S->E Rank Ladder Wall (Sc 03A!)
-    ui.rankLadder = createRankLadderPanel(5.1, 8.2);
+    // Towering Container-less Pure Floating Rank Letters S -> A -> B -> C -> D -> E (Sc 03A!)
+    ui.rankLadder = createRankLadderPanel(4.2, 9.2);
     ui.rankLadder.mesh.position.set(0, 5.2, -7.8);
     g.add(ui.rankLadder.mesh);
 
@@ -531,7 +538,8 @@ export function buildAllSets(scene, texLoader, pbr) {
     g.add(hallCrest);
     refs.hallGuildCrest = hallCrest;
 
-    addGodRay(g, 0x8be4ff, 0.16, 1.6, 3.8, 13.0, 0, 6.2, -1.6, 0, 0, 0, animatedShaders);
+    const hallGodRay = addGodRay(g, 0x8be4ff, 0.16, 1.6, 3.8, 13.0, 0, 6.2, -1.6, 0, 0, 0, animatedShaders);
+    refs.hallGodRayMat = hallGodRay.material;
     refs.hallDust = createDeterministicParticles(70, 0xbbeeff, 0.08, 0.44, { x: 12, y: 10, z: 12 });
     g.add(refs.hallDust);
 
@@ -998,13 +1006,20 @@ export function buildAllSets(scene, texLoader, pbr) {
     g.add(qiSeal);
     refs.mountHuaQiSeal = qiSeal;
 
-    // 2. Raging Golden Qi Awakening Aura strictly BEHIND Murim Gary on the Mount Hua terrace (ZERO streak over eyes!)
-    const wakeAura = createPowerAuraVFX({ preset: 'gold', radius: 1.95, height: 5.1, lightIntensity: 13.5 });
+    // 2. Dual Raging Awakening Auras (Molten Gold + Neon Quest Blue) strictly BEHIND Murim Gary on the Mount Hua terrace!
+    const wakeAura = createPowerAuraVFX({ preset: 'gold', radius: 1.95, height: 5.1, lightIntensity: 12.5 });
     wakeAura.group.position.set(7.4, 0.25, -8.85);
     wakeAura.group.visible = false;
     wakeAura.group.traverse((o) => { o.userData.ignoreSightline = true; });
     g.add(wakeAura.group);
     vfx.wakeAura = wakeAura;
+
+    const wakeAuraBlue = createPowerAuraVFX({ preset: 'cyan', radius: 2.35, height: 5.4, lightIntensity: 10.5 });
+    wakeAuraBlue.group.position.set(7.4, 0.20, -9.25);
+    wakeAuraBlue.group.visible = false;
+    wakeAuraBlue.group.traverse((o) => { o.userData.ignoreSightline = true; });
+    g.add(wakeAuraBlue.group);
+    vfx.wakeAuraBlue = wakeAuraBlue;
 
     // 3. Swirling Crimson Mount Hua Plum Petals + Rising Golden Embers for Sc 14 & Sc 15!
     refs.huaSwirlPetals = createDeterministicParticles(140, 0xff426a, 0.16, 0.86, { x: 14, y: 10, z: 14 });

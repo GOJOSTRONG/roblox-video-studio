@@ -1,25 +1,26 @@
 // ============================================================================
-// ANIME SOLO-LEVELING HOLOGRAPHIC GRADIENT SYSTEM UI ENGINE (High-DPI 2D -> 3D)
+// ANIME PURE-LETTER RANK VFX & SOLO-LEVELING SYSTEM QUEST PANEL ENGINE
 // ============================================================================
-// Replaces ugly flat dark boxes with animated gradient color-changing Rank HUDs:
-//   - Chamfered hexagonal-cut translucent cyber glass + neon glow borders
-//   - Multi-stop animated color gradients per rank:
-//       S (Crimson -> Solar Gold -> White), A (Amber -> Gold), B (Violet -> Magenta),
-//       C (Azure -> Electric Cyan -> Ice), D (Emerald -> Mint), E (Slate -> Silver + Locked),
-//       REVOKED (Flashing Crimson Glitch), UNMEASURABLE (Blazing Gold -> White -> Cyan Shatter!)
-//   - 4 glowing L-shaped corner tech brackets, scanline circuit accents, animated power bars,
-//     rolling +48,000 CR vs +40 CR payout terminals, and glowing 05:30 / 11:42 / 11:47 clocks!
+// - Rank Indicators (S, A, B, C, D, E): ZERO container boxes! Pure floating
+//   stylized Rank Letters with saturated multi-stop gradients, orbiting anime
+//   energy arcs, crackling sparks, and clean dark outlines (maintains vivid
+//   rank colors without white washout!).
+// - System Quest Panel (Act V): Holographic trapped-world quest window with
+//   LOCKED LOGOUT warning and intense electric NEON + BLUE flickering "????"
+//   reward display!
+// - Payout Terminals (+48,000 CR / +40 CR), Neon Wall Clocks (05:30 / 11:42),
+//   and container-less glowing "PART 2" cliffhanger emblem.
 // ============================================================================
 import * as THREE from 'three';
 import { createHoloPanelMaterial } from './shaders.js';
 
 export const RANK_PALETTES = {
-  S: { stops: ['#ff1e56', '#ffb800', '#fff7c2'], glow: '#ff8a2b', border: '#ff5266', tag: 'SOVEREIGN', fill: 1.00, mana: '10,000+ MANA' },
-  A: { stops: ['#ff6b00', '#ffe14d', '#fffbeb'], glow: '#ffd43b', border: '#ffba24', tag: 'ELITE',     fill: 0.86, mana: '3,500+ MANA' },
-  B: { stops: ['#7c3aed', '#e879f9', '#fdf4ff'], glow: '#d946ef', border: '#c084fc', tag: 'VANGUARD',  fill: 0.70, mana: '1,200+ MANA' },
-  C: { stops: ['#0284c7', '#22d3ee', '#ecfeff'], glow: '#22d3ee', border: '#38e8ff', tag: 'SQUAD LEADER', fill: 0.54, mana: '340 MANA' },
-  D: { stops: ['#059669', '#34d399', '#ecfdf5'], glow: '#34d399', border: '#34d399', tag: 'SUPPORT',   fill: 0.34, mana: '85 MANA' },
-  E: { stops: ['#64748b', '#cbd5e1', '#94a3b8'], glow: '#6498b8', border: '#7aa8c8', tag: 'PORTER',    fill: 0.08, mana: '12 MANA' },
+  S: { stops: ['#ff1744', '#ff8c00', '#ffe14d'], glow: '#ff3d5a', spark: '#ffe46b', rim: '#ff9e40', power: 1.00 },
+  A: { stops: ['#ea580c', '#f59e0b', '#fde047'], glow: '#f59e0b', spark: '#fef08a', rim: '#fbbf24', power: 0.90 },
+  B: { stops: ['#6d28d9', '#c026d3', '#e879f9'], glow: '#c026d3', spark: '#f0abfc', rim: '#d946ef', power: 0.86 },
+  C: { stops: ['#0369a1', '#06b6d4', '#67e8f9'], glow: '#00c8ff', spark: '#a5f3fc', rim: '#22d3ee', power: 0.76 },
+  D: { stops: ['#047857', '#10b981', '#6ee7b7'], glow: '#10b981', spark: '#a7f3d0', rim: '#34d399', power: 0.62 },
+  E: { stops: ['#475569', '#8898aa', '#64748b'], glow: '#64748b', spark: '#94a3b8', rim: '#94a3b8', power: 0.28 },
 };
 
 function chamferPath(ctx, x, y, w, h, cut = 28) {
@@ -61,9 +62,9 @@ function drawTechBrackets(ctx, x, y, w, h, color, len = 46, lw = 7) {
 function makeGrad(ctx, x0, y0, x1, y1, stops, shift = 0) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
   const s0 = stops[0], s1 = stops[1], s2 = stops[2] || stops[1];
-  const mid = 0.5 + 0.18 * Math.sin(shift);
+  const mid = 0.5 + 0.16 * Math.sin(shift);
   g.addColorStop(0.0, s0);
-  g.addColorStop(Math.max(0.15, Math.min(0.85, mid)), s1);
+  g.addColorStop(Math.max(0.18, Math.min(0.82, mid)), s1);
   g.addColorStop(1.0, s2);
   return g;
 }
@@ -73,7 +74,6 @@ function drawHoloFrame(ctx, W, H, paletteStops, glowCol, t, tintBg = ['rgba(6,14
   const pad = 28;
   const x = pad, y = pad, w = W - pad * 2, h = H - pad * 2;
 
-  // Translucent cyber glass fill
   ctx.save();
   chamferPath(ctx, x, y, w, h, 34);
   const bg = ctx.createLinearGradient(x, y, x + w, y + h);
@@ -83,7 +83,6 @@ function drawHoloFrame(ctx, W, H, paletteStops, glowCol, t, tintBg = ['rgba(6,14
   ctx.fillStyle = bg;
   ctx.fill();
 
-  // Clip inner decorative sheen & fine circuit grid
   ctx.clip();
   ctx.strokeStyle = glowCol + '22';
   ctx.lineWidth = 2;
@@ -93,17 +92,15 @@ function drawHoloFrame(ctx, W, H, paletteStops, glowCol, t, tintBg = ['rgba(6,14
   for (let gy = y; gy < y + h; gy += 36) {
     ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke();
   }
-  // Animated glass highlight band
   const sweepX = x - 200 + ((t * 280) % (w + 500));
   const sheen = ctx.createLinearGradient(sweepX, y, sweepX + 180, y + h);
   sheen.addColorStop(0, 'rgba(255,255,255,0)');
-  sheen.addColorStop(0.5, 'rgba(255,255,255,0.11)');
+  sheen.addColorStop(0.5, 'rgba(255,255,255,0.10)');
   sheen.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = sheen;
   ctx.fillRect(x, y, w, h);
   ctx.restore();
 
-  // Glowing animated gradient outer frame
   ctx.save();
   chamferPath(ctx, x, y, w, h, 34);
   ctx.strokeStyle = makeGrad(ctx, x, y, x + w, y + h, paletteStops, t * 2.4);
@@ -120,7 +117,7 @@ function drawHoloFrame(ctx, W, H, paletteStops, glowCol, t, tintBg = ['rgba(6,14
 /**
  * Create a live-updatable 3D Holographic Panel Mesh backed by a Canvas2D renderer.
  */
-function makeDynamicPanel(width3D, height3D, cw, ch, drawFn) {
+function makeDynamicPanel(width3D, height3D, cw, ch, drawFn, fpsRate = 15, defaultGlow = 1.06) {
   const canvas = document.createElement('canvas');
   canvas.width = cw;
   canvas.height = ch;
@@ -131,6 +128,7 @@ function makeDynamicPanel(width3D, height3D, cw, ch, drawFn) {
   tex.magFilter = THREE.LinearFilter;
 
   const mat = createHoloPanelMaterial(tex);
+  mat.uniforms.uGlow.value = defaultGlow;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width3D, height3D), mat);
   mesh.userData.ignoreSightline = true;
   mesh.renderOrder = 10;
@@ -140,306 +138,474 @@ function makeDynamicPanel(width3D, height3D, cw, ch, drawFn) {
     mat.uniforms.uTime.value = t;
     mat.uniforms.uGlitch.value = extra.glitch || 0;
     mat.uniforms.uOpacity.value = extra.opacity !== undefined ? extra.opacity : 1.0;
-    mat.uniforms.uGlow.value = extra.glow !== undefined ? extra.glow : 1.18;
-    // Redraw canvas smoothly (~15fps or on state change) for zero overhead + silky gradient sweeps
-    const qt = Math.floor(t * 15);
-    const key = `${qt}_${extra.state || ''}_${extra.val || ''}_${extra.crack || 0}`;
+    mat.uniforms.uGlow.value = extra.glow !== undefined ? extra.glow : defaultGlow;
+    const qt = Math.floor(t * fpsRate);
+    const key = `${qt}_${extra.state || ''}_${extra.val || ''}_${extra.tryLogout || 0}`;
     if (key !== lastKey) {
       lastKey = key;
       drawFn(ctx, cw, ch, t, extra);
       tex.needsUpdate = true;
     }
   };
-  // Initial draw
   drawFn(ctx, cw, ch, 0, {});
   tex.needsUpdate = true;
   return { mesh, mat, update };
 }
 
-// ----------------------------------------------------------------------------
-// 1. RANK STATUS CARD (Gary RANK E, Briggs RANK C, B-Rank Awakening, REVOKED!)
-// ----------------------------------------------------------------------------
-export function createRankStatusPanel(rankKey, opts = {}) {
-  const w3 = opts.width || 3.4;
-  const h3 = opts.height || 1.7;
+// ============================================================================
+// CORE: CONTAINER-LESS PURE FLOATING RANK LETTER WITH ANIME ENERGY VFX!
+// ============================================================================
+function drawPureRankLetter(ctx, cx, cy, fontSize, rankKey, t, extra = {}) {
   const pal = RANK_PALETTES[rankKey] || RANK_PALETTES.E;
+  const isRevoked = extra.state === 'revoked';
+  const isOverride = extra.state === 'override';
+  const isCrimson = isRevoked || isOverride;
 
-  return makeDynamicPanel(w3, h3, 1024, 512, (ctx, W, H, t, extra) => {
-    const isRevoked = extra.state === 'revoked';
-    const isOverride = extra.state === 'override';
-    const stops = (isRevoked || isOverride) ? ['#ff1a40', '#ff6b4a', '#ffd0d8'] : pal.stops;
-    const glow = (isRevoked || isOverride) ? '#ff2248' : pal.glow;
-    const tint = (isRevoked || isOverride)
-      ? ['rgba(36,6,14,0.92)', 'rgba(64,12,24,0.88)', 'rgba(22,4,10,0.94)']
-      : ['rgba(6,14,32,0.88)', 'rgba(14,28,58,0.82)', 'rgba(5,10,24,0.90)'];
+  const stops = isCrimson ? ['#b91c1c', '#ff1e42', '#ff6b81'] : pal.stops;
+  const glow  = isCrimson ? '#ff1e42' : pal.glow;
+  const spark = isCrimson ? '#ff7a8f' : pal.spark;
+  const rim   = isCrimson ? '#ff4264' : pal.rim;
+  const pwr   = isCrimson ? 0.95 : pal.power;
 
-    const { x, y, w, h } = drawHoloFrame(ctx, W, H, stops, glow, t, tint);
+  const auraR = fontSize * 0.72;
+  const ringR = fontSize * 0.56;
 
-    // Header strip
-    ctx.save();
-    chamferPath(ctx, x + 24, y + 20, w - 48, 62, 12);
-    ctx.fillStyle = (isRevoked || isOverride) ? 'rgba(220,24,56,0.34)' : 'rgba(24,52,96,0.48)';
-    ctx.fill();
-    ctx.font = '900 28px "Arial Black", "Lilita One", sans-serif';
-    ctx.fillStyle = (isRevoked || isOverride) ? '#ffb4be' : '#cbeaff';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.fillText(
-      isOverride ? '⚠  SIGNAL OVERRIDE  //  TRANSFER' : (isRevoked ? '⚠  GUILD ALERT  //  TERMINATED' : '◆  HUNTER SYSTEM  //  STATUS'),
-      x + 44, y + 52
-    );
+  // 1. Soft radial energy aura behind the pure letter (zero box, smooth alpha -> 0!)
+  ctx.save();
+  const aura = ctx.createRadialGradient(cx, cy, fontSize * 0.08, cx, cy, auraR);
+  const pulse = 0.88 + 0.12 * Math.sin(t * 5.2 + cx * 0.01);
+  aura.addColorStop(0.0, glow + (pwr > 0.5 ? '78' : '38'));
+  aura.addColorStop(0.46, glow + (pwr > 0.5 ? '36' : '16'));
+  aura.addColorStop(1.0, 'rgba(0,0,0,0)');
+  ctx.globalAlpha = pulse;
+  ctx.fillStyle = aura;
+  ctx.beginPath();
+  ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 
-    // Status pill right
-    const pillW = 215, pillH = 42, px = x + w - pillW - 36, py = y + 30;
-    chamferPath(ctx, px, py, pillW, pillH, 10);
-    const pillGrad = ctx.createLinearGradient(px, py, px + pillW, py);
-    if (isRevoked || isOverride || opts.locked) {
-      pillGrad.addColorStop(0, '#dc2638'); pillGrad.addColorStop(1, '#991b24');
-    } else {
-      pillGrad.addColorStop(0, stops[0]); pillGrad.addColorStop(1, stops[1]);
-    }
-    ctx.fillStyle = pillGrad;
-    ctx.fill();
-    ctx.font = '900 24px "Arial Black", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-      isOverride ? 'LOCKED IN' : (isRevoked ? 'REVOKED' : (opts.locked ? 'LOCKED' : 'ACTIVE VIP')),
-      px + pillW / 2, py + pillH / 2 + 1
-    );
-    ctx.restore();
+  // 2. Orbiting anime energy arcs & subtle magic ring wisps hugging the pure letter!
+  ctx.save();
+  ctx.translate(cx, cy);
+  const rot1 = t * (1.2 + pwr * 1.4);
+  const rot2 = -t * (0.9 + pwr * 1.1) + 1.2;
 
-    // Left beveled Rank Emblem Box
-    const ex = x + 32, ey = y + 104, ew = 250, eh = h - 134;
-    ctx.save();
-    chamferPath(ctx, ex, ey, ew, eh, 22);
-    ctx.fillStyle = 'rgba(8,14,28,0.84)';
-    ctx.fill();
-    ctx.strokeStyle = makeGrad(ctx, ex, ey, ex, ey + eh, stops, t * 2.8);
-    ctx.shadowColor = glow;
-    ctx.shadowBlur = 20;
-    ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = glow;
+  ctx.shadowBlur = pwr > 0.4 ? 18 : 8;
+
+  // Outer sweeping neon energy crescent arcs
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = Math.max(3, fontSize * (pwr > 0.4 ? 0.026 : 0.014));
+  ctx.globalAlpha = pwr > 0.4 ? 0.86 : 0.42;
+  for (let i = 0; i < (pwr > 0.4 ? 3 : 2); i++) {
+    const a0 = rot1 + (i * Math.PI * 2) / (pwr > 0.4 ? 3 : 2);
+    const span = pwr > 0.4 ? 0.95 : 0.55;
+    ctx.beginPath();
+    ctx.arc(0, 0, ringR, a0, a0 + span);
     ctx.stroke();
+  }
 
-    ctx.shadowBlur = 0;
-    ctx.font = '800 24px "Arial Black", sans-serif';
-    ctx.fillStyle = '#94b8d8';
-    ctx.textAlign = 'center';
-    ctx.fillText('RANK TIER', ex + ew / 2, ey + 36);
+  // Inner counter-rotating fine spark arc
+  if (pwr > 0.45) {
+    ctx.strokeStyle = spark;
+    ctx.lineWidth = Math.max(2, fontSize * 0.014);
+    ctx.globalAlpha = 0.72;
+    for (let i = 0; i < 2; i++) {
+      const a0 = rot2 + i * Math.PI;
+      ctx.beginPath();
+      ctx.arc(0, 0, ringR * 0.82, a0, a0 + 0.72);
+      ctx.stroke();
+    }
+  }
 
-    // Giant Color-Gradient Rank Letter
-    ctx.font = '215px "Lilita One", "Arial Black", Impact, sans-serif';
-    ctx.textBaseline = 'middle';
-    ctx.lineWidth = 10;
-    ctx.strokeStyle = '#060a14';
-    ctx.strokeText(rankKey, ex + ew / 2, ey + eh * 0.60);
-    ctx.fillStyle = makeGrad(ctx, ex, ey + 55, ex, ey + eh - 15, stops, t * 3.0);
+  // 3. Rising & orbiting energy sparks / crackling micro-bolts around the letter!
+  const sparkCount = pwr > 0.5 ? 14 : 6;
+  for (let i = 0; i < sparkCount; i++) {
+    const seed = i * 2.39996;
+    const phase = (t * (0.75 + (i % 4) * 0.28) + i * 0.19) % 1.0;
+    const ang = seed + t * (i % 2 === 0 ? 0.7 : -0.55);
+    const dist = ringR * (0.72 + phase * 0.46);
+    const sx = Math.cos(ang) * dist;
+    const sy = Math.sin(ang) * dist - phase * fontSize * 0.20;
+    const alpha = Math.sin(phase * Math.PI) * (pwr > 0.4 ? 0.95 : 0.45);
+    const r = Math.max(2.2, fontSize * (0.014 + (i % 3) * 0.008) * (1.0 - phase * 0.4));
+
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = i % 3 === 0 ? '#ffffff' : spark;
     ctx.shadowColor = glow;
-    ctx.shadowBlur = 26;
-    ctx.fillText(rankKey, ex + ew / 2, ey + eh * 0.60);
-    ctx.restore();
+    ctx.shadowBlur = 12;
+    // Crisp 4-point diamond energy spark
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - r * 1.9);
+    ctx.lineTo(sx + r * 0.75, sy);
+    ctx.lineTo(sx, sy + r * 1.9);
+    ctx.lineTo(sx - r * 0.75, sy);
+    ctx.closePath();
+    ctx.fill();
+  }
 
-    // Right column: Gradient Role Title + Mana Readout + Animated Gradient Bar
-    const rx = ex + ew + 38;
-    const rw = w - (rx - x) - 36;
-    ctx.save();
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-
-    const titleTxt = isOverride ? 'CAPSULE LOCKED' : (isRevoked ? 'CONTRACT REVOKED' : (opts.title || `${rankKey}-RANK ${pal.tag}`));
-    ctx.font = '60px "Lilita One", "Arial Black", sans-serif';
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = '#050811';
-    ctx.strokeText(titleTxt, rx, ey + 52);
-    ctx.fillStyle = makeGrad(ctx, rx, ey + 20, rx + rw, ey + 80, stops, t * 2.5);
+  // Jagged lightning arcs for high-tier ranks (S, A, B) or Crimson Revoked/Override!
+  if (pwr >= 0.80 || isCrimson) {
+    const bolts = isCrimson ? 4 : 3;
+    ctx.strokeStyle = isCrimson ? '#ff6b81' : spark;
+    ctx.lineWidth = Math.max(2.5, fontSize * 0.015);
     ctx.shadowColor = glow;
     ctx.shadowBlur = 16;
-    ctx.fillText(titleTxt, rx, ey + 52);
+    for (let b = 0; b < bolts; b++) {
+      const bt = Math.floor(t * 14) * 1.7 + b * 2.1;
+      const ba = (b / bolts) * Math.PI * 2 + Math.sin(bt) * 0.8;
+      const r0 = ringR * 0.62;
+      const r1 = ringR * 1.08;
+      ctx.globalAlpha = 0.55 + 0.35 * Math.abs(Math.sin(t * 16 + b * 3.1));
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ba) * r0, Math.sin(ba) * r0);
+      const midA = ba + 0.14 * Math.sin(bt * 3.7);
+      const midR = (r0 + r1) * 0.52;
+      ctx.lineTo(Math.cos(midA) * midR, Math.sin(midA) * midR);
+      ctx.lineTo(Math.cos(ba - 0.06) * r1, Math.sin(ba - 0.06) * r1);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
 
-    ctx.shadowBlur = 0;
-    ctx.font = '900 36px "Arial Black", sans-serif';
-    ctx.fillStyle = isRevoked ? '#ff8fa3' : '#e2f2ff';
-    const powerLine = isOverride ? 'REALITY TRANSFER ACTIVE' : (isRevoked ? 'GUILD STATUS: TERMINATED' : (opts.powerText || `GATE MANA : ${pal.mana}`));
-    ctx.fillText(powerLine, rx, ey + 132);
+  // 4. PURE BOLD STYLIZED RANK LETTER (Thick dark ink outline + rich saturated metallic gradient + neon halo!)
+  ctx.save();
+  ctx.font = `900 ${Math.round(fontSize)}px "Lilita One", "Arial Black", Impact, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
 
-    // Glowing Gradient Power Bar
-    const bx = rx, by = ey + 186, bw = rw, bh = 38;
-    chamferPath(ctx, bx, by, bw, bh, 10);
-    ctx.fillStyle = 'rgba(14,24,44,0.92)';
+  // Deep shadow + thick ink outline so pure letter reads 100% crisp over bright marble OR dark night!
+  ctx.shadowColor = 'rgba(2, 4, 10, 0.92)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = Math.round(fontSize * 0.032);
+  ctx.strokeStyle = '#05070e';
+  ctx.lineWidth = Math.max(10, Math.round(fontSize * 0.095));
+  ctx.strokeText(rankKey, cx, cy);
+
+  // Colored outer neon aura glow around letter silhouette
+  ctx.shadowOffsetY = 0;
+  ctx.shadowColor = glow;
+  ctx.shadowBlur = pwr > 0.4 ? 30 : 12;
+  ctx.fillStyle = makeGrad(ctx, cx - fontSize * 0.25, cy - fontSize * 0.42, cx + fontSize * 0.25, cy + fontSize * 0.42, stops, t * 2.8);
+  ctx.fillText(rankKey, cx, cy);
+
+  // Crisp bright color-matched inner highlight edge (keeps vivid color instead of whitewash!)
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = Math.max(2.5, fontSize * 0.018);
+  ctx.strokeStyle = spark;
+  ctx.globalAlpha = pwr > 0.4 ? 0.62 : 0.30;
+  ctx.strokeText(rankKey, cx, cy);
+
+  // Subtle weathered fracture crack lines across dull E-rank or crimson states
+  if (rankKey === 'E' || isCrimson) {
+    ctx.globalAlpha = isCrimson ? 0.92 : 0.55;
+    ctx.strokeStyle = isCrimson ? '#ffe0e6' : '#1e293b';
+    ctx.lineWidth = Math.max(2.5, fontSize * 0.015);
+    ctx.beginPath();
+    ctx.moveTo(cx - fontSize * 0.16, cy - fontSize * 0.24);
+    ctx.lineTo(cx + fontSize * 0.02, cy - fontSize * 0.02);
+    ctx.lineTo(cx - fontSize * 0.08, cy + fontSize * 0.12);
+    ctx.lineTo(cx + fontSize * 0.14, cy + fontSize * 0.28);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 5. Container-less floating glowing crimson sub-stamp ONLY when Revoked or Override!
+  if (isRevoked || isOverride) {
+    const tag = isRevoked ? 'REVOKED' : 'LOCKED';
+    ctx.save();
+    ctx.translate(cx, cy + fontSize * 0.48);
+    ctx.rotate(-0.07);
+    ctx.font = `900 ${Math.round(fontSize * 0.24)}px "Lilita One", "Arial Black", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#090205';
+    ctx.lineWidth = Math.max(8, Math.round(fontSize * 0.055));
+    ctx.strokeText(tag, 0, 0);
+    ctx.shadowColor = '#ff1a40';
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = makeGrad(ctx, -140, 0, 140, 0, ['#ff1e42', '#ff758f', '#ff1e42'], t * 6.0);
+    ctx.fillText(tag, 0, 0);
+    ctx.restore();
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 1. PURE CONTAINER-LESS FLOATING RANK LETTER (B, C, E, REVOKED, OVERRIDE!)
+// ----------------------------------------------------------------------------
+export function createRankStatusPanel(rankKey, opts = {}) {
+  const size3D = opts.size || 2.35;
+  return makeDynamicPanel(size3D, size3D, 512, 512, (ctx, W, H, t, extra) => {
+    ctx.clearRect(0, 0, W, H);
+    drawPureRankLetter(ctx, W * 0.5, H * 0.5, 275, rankKey, t, extra);
+  }, 15, 1.05);
+}
+
+// ----------------------------------------------------------------------------
+// 2. PURE CONTAINER-LESS FLOATING RANK LADDER (S -> A -> B -> C -> D -> E)
+// ----------------------------------------------------------------------------
+export function createRankLadderPanel(w3 = 3.8, h3 = 8.4) {
+  return makeDynamicPanel(w3, h3, 512, 1280, (ctx, W, H, t) => {
+    ctx.clearRect(0, 0, W, H);
+    const tiers = [
+      { rk: 'S', sz: 186 },
+      { rk: 'A', sz: 170 },
+      { rk: 'B', sz: 158 },
+      { rk: 'C', sz: 146 },
+      { rk: 'D', sz: 132 },
+      { rk: 'E', sz: 112 },
+    ];
+    const topY = 128;
+    const stepY = 204;
+    tiers.forEach((item, i) => {
+      const cy = topY + i * stepY;
+      // Subtle horizontal floating offset creates a dynamic floating cascade
+      const swayX = Math.sin(t * 1.8 + i * 0.9) * 8;
+      drawPureRankLetter(ctx, W * 0.5 + swayX, cy, item.sz, item.rk, t + i * 0.4);
+    });
+  }, 15, 1.06);
+}
+
+// ----------------------------------------------------------------------------
+// 3. ACT V TRAPPED-WORLD SYSTEM QUEST PANEL — LOGOUT LOCKED + FLICKERING NEON-BLUE "????"
+// ----------------------------------------------------------------------------
+export function createQuestPanel(w3 = 3.85, h3 = 2.65) {
+  return makeDynamicPanel(w3, h3, 1024, 704, (ctx, W, H, t, extra) => {
+    // High-frequency neon-cyan <-> deep electric-blue flicker engine!
+    const fastSin = 0.5 + 0.5 * Math.sin(t * 36.0 + Math.sin(t * 13.0) * 2.6);
+    const arcPulse = Math.abs(Math.sin(t * 59.0 + 0.7)) > 0.66 ? 1.0 : 0.0;
+    const flick = Math.min(1.0, Math.max(0.0, fastSin * 0.72 + arcPulse * 0.48));
+    const isCyanPhase = flick > 0.52;
+
+    const frameStops = isCyanPhase
+      ? ['#00f5ff', '#2563eb', '#38bdf8']
+      : ['#1d4ed8', '#00e5ff', '#1e40af'];
+    const frameGlow = isCyanPhase ? '#00f0ff' : '#2563eb';
+
+    const { x, y, w, h } = drawHoloFrame(
+      ctx, W, H, frameStops, frameGlow, t,
+      ['rgba(4,12,34,0.92)', 'rgba(8,24,62,0.88)', 'rgba(3,9,26,0.94)'],
+    );
+
+    // 1. Top System Quest Header Bar
+    ctx.save();
+    chamferPath(ctx, x + 24, y + 20, w - 48, 72, 14);
+    const hGrad = ctx.createLinearGradient(x + 24, y, x + w - 24, y);
+    hGrad.addColorStop(0, 'rgba(0, 224, 255, 0.34)');
+    hGrad.addColorStop(0.5, 'rgba(37, 99, 235, 0.44)');
+    hGrad.addColorStop(1, 'rgba(0, 224, 255, 0.34)');
+    ctx.fillStyle = hGrad;
     ctx.fill();
-    ctx.strokeStyle = glow + '88';
+    ctx.strokeStyle = isCyanPhase ? '#00f5ff' : '#3b82f6';
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    const fillPct = isRevoked ? 0.0 : (isOverride ? 0.96 : (opts.fill !== undefined ? opts.fill : pal.fill));
-    if (fillPct > 0.01) {
-      ctx.save();
-      chamferPath(ctx, bx + 4, by + 4, Math.max(24, (bw - 8) * fillPct), bh - 8, 7);
-      ctx.fillStyle = makeGrad(ctx, bx, by, bx + bw, by, stops, t * 3.5);
-      ctx.shadowColor = glow;
-      ctx.shadowBlur = 14;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    ctx.font = '700 22px monospace';
-    ctx.fillStyle = isRevoked ? '#ff6b80' : '#8cb4d8';
-    ctx.fillText(
-      opts.sub || (opts.locked ? 'SENSOR: GATE MANA ONLY  •  PERMANENT LOCK' : 'GUILD CLEARANCE VERIFIED  •  CORE BONUS'),
-      rx, ey + 264
-    );
-    ctx.restore();
-  });
-}
-
-// ----------------------------------------------------------------------------
-// 2. FULL COLOR-CHANGING GRADIENT RANK LADDER (S -> A -> B -> C -> D -> E)
-// ----------------------------------------------------------------------------
-export function createRankLadderPanel(w3 = 4.6, h3 = 7.4) {
-  return makeDynamicPanel(w3, h3, 768, 1240, (ctx, W, H, t) => {
-    const { x, y, w, h } = drawHoloFrame(ctx, W, H, ['#ff2a5f', '#ffe14d', '#22d3ee'], '#38bdf8', t);
-
-    // Header
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '46px "Lilita One", "Arial Black", sans-serif';
-    ctx.fillStyle = makeGrad(ctx, x + 60, y + 30, x + w - 60, y + 80, ['#ffe14d', '#ffffff', '#22d3ee'], t * 2.2);
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 18;
-    ctx.fillText('HUNTER RANK HIERARCHY', W / 2, y + 60);
-    ctx.restore();
-
-    const tiers = ['S', 'A', 'B', 'C', 'D', 'E'];
-    const rowH = 158, gap = 18, topY = y + 114;
-    tiers.forEach((rk, i) => {
-      const pal = RANK_PALETTES[rk];
-      const ry = topY + i * (rowH + gap);
-      const rx = x + 28, rw = w - 56;
-
-      ctx.save();
-      chamferPath(ctx, rx, ry, rw, rowH, 20);
-      ctx.fillStyle = rk === 'E' ? 'rgba(18,24,38,0.88)' : 'rgba(12,24,46,0.84)';
-      ctx.fill();
-      ctx.strokeStyle = makeGrad(ctx, rx, ry, rx + rw, ry, pal.stops, t * 2.6 + i * 0.7);
-      ctx.shadowColor = pal.glow;
-      ctx.shadowBlur = rk === 'E' ? 8 : 18;
-      ctx.lineWidth = rk === 'S' ? 5 : 4;
-      ctx.stroke();
-
-      // Left vertical glowing accent bar
-      ctx.fillStyle = makeGrad(ctx, rx, ry, rx, ry + rowH, pal.stops, t * 3.0 + i);
-      ctx.fillRect(rx + 18, ry + 20, 14, rowH - 40);
-
-      // Giant gradient rank letter
-      ctx.font = '126px "Lilita One", "Arial Black", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 7;
-      ctx.strokeStyle = '#060a14';
-      ctx.strokeText(rk, rx + 104, ry + rowH * 0.54);
-      ctx.fillStyle = makeGrad(ctx, rx + 50, ry + 15, rx + 150, ry + rowH - 15, pal.stops, t * 3.2 + i);
-      ctx.fillText(rk, rx + 104, ry + rowH * 0.54);
-
-      // Role name in matching rank gradient
-      ctx.shadowBlur = 10;
-      ctx.textAlign = 'left';
-      ctx.font = '50px "Lilita One", "Arial Black", sans-serif';
-      ctx.fillStyle = makeGrad(ctx, rx + 184, ry, rx + rw - 30, ry, pal.stops, t * 2.4 + i);
-      ctx.fillText(pal.tag, rx + 184, ry + 48);
-
-      // Power level & gradient fill bar
-      ctx.shadowBlur = 0;
-      ctx.font = '800 24px monospace';
-      ctx.fillStyle = rk === 'E' ? '#ff7c8e' : '#c6e4ff';
-      ctx.fillText(rk === 'E' ? 'POWER: 12  [LOCKED]' : pal.mana, rx + 184, ry + 92);
-
-      const bx = rx + 184, by = ry + 114, bw = rw - 216, bh = 22;
-      chamferPath(ctx, bx, by, bw, bh, 6);
-      ctx.fillStyle = 'rgba(22,34,54,0.92)';
-      ctx.fill();
-      chamferPath(ctx, bx + 2, by + 2, Math.max(18, (bw - 4) * pal.fill), bh - 4, 5);
-      ctx.fillStyle = makeGrad(ctx, bx, by, bx + bw, by, pal.stops, t * 3.5 + i);
-      ctx.fill();
-      ctx.restore();
-    });
-  });
-}
-
-// ----------------------------------------------------------------------------
-// 3. CLIMAX SHATTERED AWAKENING PANEL: ERROR // RANK UNMEASURABLE!
-// ----------------------------------------------------------------------------
-export function createUnmeasurablePanel(w3 = 3.8, h3 = 1.95) {
-  return makeDynamicPanel(w3, h3, 1024, 520, (ctx, W, H, t) => {
-    const stops = ['#ff2a5f', '#ffe14d', '#22d3ee'];
-    const { x, y, w, h } = drawHoloFrame(
-      ctx, W, H, stops, '#ffe14d', t,
-      ['rgba(26,10,20,0.93)', 'rgba(38,16,32,0.88)', 'rgba(10,18,34,0.93)']
-    );
-
-    // Flashing Crimson Critical Header
-    ctx.save();
-    chamferPath(ctx, x + 26, y + 22, w - 52, 68, 12);
-    const hGrad = ctx.createLinearGradient(x + 26, y, x + w - 26, y);
-    hGrad.addColorStop(0, '#ff1e56');
-    hGrad.addColorStop(0.5, '#b91c34');
-    hGrad.addColorStop(1, '#ff7b29');
-    ctx.fillStyle = hGrad;
-    ctx.shadowColor = '#ff2a5f';
-    ctx.shadowBlur = 22;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.font = '900 32px "Arial Black", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('⚠  SYSTEM OVERRIDE  //  CRITICAL ERROR  ⚠', W / 2, y + 56);
-    ctx.restore();
-
-    // Blazing Animated Solar-Gold -> Pure White -> Hyper Cyan UNMEASURABLE Title
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '112px "Lilita One", "Arial Black", Impact, sans-serif';
-    ctx.lineWidth = 12;
-    ctx.strokeStyle = '#120810';
-    ctx.strokeText('UNMEASURABLE', W / 2, y + 206);
-    ctx.fillStyle = makeGrad(ctx, x + 60, y + 140, x + w - 60, y + 260, ['#ffb800', '#ffffff', '#22d3ee'], t * 5.0);
-    ctx.shadowColor = '#ffe14d';
-    ctx.shadowBlur = 32;
-    ctx.fillText('UNMEASURABLE', W / 2, y + 206);
-
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = '#22d3ee';
     ctx.font = '900 34px "Arial Black", sans-serif';
-    ctx.fillStyle = '#fff0a8';
-    ctx.fillText('RANK: [ ??? ]   •   ENERGY: OVERFLOW', W / 2, y + 306);
-
-    // Overflowing Rainbow-Gold Bar
-    const bx = x + 56, by = y + 356, bw = w - 112, bh = 42;
-    chamferPath(ctx, bx, by, bw, bh, 12);
-    ctx.fillStyle = makeGrad(ctx, bx, by, bx + bw, by, ['#ff2a5f', '#ffe14d', '#22d3ee'], t * 6.0);
-    ctx.shadowColor = '#ffe14d';
-    ctx.shadowBlur = 24;
-    ctx.fill();
-
-    // Crack lightning fracture lines slashing diagonally across the panel
-    ctx.strokeStyle = '#ffffff';
-    ctx.shadowColor = '#ffe14d';
+    ctx.fillStyle = isCyanPhase ? '#c8ffff' : '#93c5fd';
+    ctx.shadowColor = frameGlow;
     ctx.shadowBlur = 16;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(W * 0.48, y + 10);
-    ctx.lineTo(W * 0.44, y + 140);
-    ctx.lineTo(W * 0.52, y + 240);
-    ctx.lineTo(W * 0.47, y + h - 10);
-    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('[ ! ]  SYSTEM QUEST  //  NEW WORLD', W / 2, y + 56);
     ctx.restore();
-  });
+
+    // 2. Quest Objective Title
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 46px "Lilita One", "Arial Black", sans-serif';
+    ctx.strokeStyle = '#040814';
+    ctx.lineWidth = 7;
+    ctx.strokeText('SURVIVE MOUNT HUA', W / 2, y + 144);
+    ctx.fillStyle = '#e0f2fe';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 14;
+    ctx.fillText('SURVIVE MOUNT HUA', W / 2, y + 144);
+
+    ctx.shadowBlur = 0;
+    ctx.font = '800 25px monospace';
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText('QUEST ACCEPTED AUTOMATICALLY  •  NO ESCAPE', W / 2, y + 194);
+    ctx.restore();
+
+    // 3. CANNOT LOG OUT Warning Strip (flashes stronger crimson when Gary taps it!)
+    const tryDeny = extra.tryLogout || 0;
+    const denyPulse = tryDeny > 0.05 ? (0.65 + 0.35 * Math.sin(t * 42.0)) : 0.0;
+    ctx.save();
+    const lx = x + 46, ly = y + 228, lw = w - 92, lh = 72;
+    const shakeX = tryDeny > 0.05 ? Math.sin(t * 75.0) * 10 * tryDeny : 0;
+    ctx.translate(shakeX, 0);
+    chamferPath(ctx, lx, ly, lw, lh, 12);
+    ctx.fillStyle = tryDeny > 0.05
+      ? `rgba(220, 20, 56, ${0.42 + denyPulse * 0.36})`
+      : 'rgba(153, 27, 45, 0.36)';
+    ctx.fill();
+    ctx.strokeStyle = tryDeny > 0.05 ? '#ff335c' : '#ef4444';
+    ctx.shadowColor = '#ff1e42';
+    ctx.shadowBlur = 16 + denyPulse * 18;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.font = '900 32px "Arial Black", sans-serif';
+    ctx.fillStyle = '#ffd0d8';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(
+      tryDeny > 0.25 ? '✕  LOGOUT DENIED  //  CANNOT LOG OUT' : '✕  LOGOUT :  LOCKED  —  CANNOT LOG OUT',
+      W / 2, ly + lh / 2 + 1,
+    );
+    ctx.restore();
+
+    // 4. SHOWSTOPPER REWARD ZONE: "REWARD: ????" (INTENSE NEON CYAN & DEEP BLUE FLICKERING!)
+    const rBoxX = x + 46, rBoxY = y + 324, rBoxW = w - 92, rBoxH = h - 356;
+    ctx.save();
+    chamferPath(ctx, rBoxX, rBoxY, rBoxW, rBoxH, 18);
+    const rBg = ctx.createLinearGradient(rBoxX, rBoxY, rBoxX + rBoxW, rBoxY + rBoxH);
+    rBg.addColorStop(0, isCyanPhase ? 'rgba(0, 72, 118, 0.62)' : 'rgba(12, 34, 96, 0.72)');
+    rBg.addColorStop(0.5, isCyanPhase ? 'rgba(0, 128, 168, 0.44)' : 'rgba(29, 78, 216, 0.48)');
+    rBg.addColorStop(1, isCyanPhase ? 'rgba(4, 48, 96, 0.62)' : 'rgba(15, 23, 72, 0.74)');
+    ctx.fillStyle = rBg;
+    ctx.fill();
+    ctx.strokeStyle = isCyanPhase ? '#00fff2' : '#3b82f6';
+    ctx.shadowColor = isCyanPhase ? '#00f5ff' : '#2563eb';
+    ctx.shadowBlur = 22 + flick * 18;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    // Label: REWARD
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = isCyanPhase ? '#00f5ff' : '#3b82f6';
+    ctx.shadowBlur = 12;
+    ctx.font = '900 32px "Arial Black", sans-serif';
+    ctx.fillStyle = isCyanPhase ? '#7ef9ff' : '#60a5fa';
+    ctx.fillText('◆  QUEST REWARD  ◆', W / 2, rBoxY + 46);
+
+    // Crackling Neon-Cyan & Electric-Blue Lightning Arcs around "????"
+    const qY = rBoxY + rBoxH * 0.60;
+    for (let b = 0; b < 6; b++) {
+      const seed = Math.floor(t * 24) * 3.1 + b * 1.9;
+      const bx0 = W * 0.24 + (b / 5) * W * 0.52;
+      const by0 = qY + (b % 2 === 0 ? -56 : 56);
+      const bx1 = bx0 + Math.sin(seed * 2.3) * 78;
+      const by1 = by0 + Math.cos(seed * 1.7) * 28;
+      ctx.strokeStyle = b % 2 === 0 ? '#00fff0' : '#3b82f6';
+      ctx.shadowColor = b % 2 === 0 ? '#00f5ff' : '#1d4ed8';
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 3.5;
+      ctx.globalAlpha = 0.55 + 0.45 * flick;
+      ctx.beginPath();
+      ctx.moveTo(bx0, by0);
+      ctx.lineTo((bx0 + bx1) * 0.5 + Math.sin(seed * 5.1) * 18, (by0 + by1) * 0.5 + Math.cos(seed * 4.7) * 14);
+      ctx.lineTo(bx1, by1);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1.0;
+
+    // Chromatic electric-blue / neon-cyan flicker ghost offsets behind "????"
+    const qText = '????';
+    const qFont = '900 156px "Lilita One", "Arial Black", Impact, sans-serif';
+    const jitterX = (arcPulse > 0.5 ? (Math.sin(t * 110.0) * 6) : 0);
+    const splitOff = 4 + flick * 7;
+
+    ctx.font = qFont;
+    // Deep electric blue ghost right
+    ctx.globalAlpha = 0.78;
+    ctx.fillStyle = '#1d4ed8';
+    ctx.shadowColor = '#1d4ed8';
+    ctx.shadowBlur = 28;
+    ctx.fillText(qText, W / 2 + splitOff + jitterX, qY);
+
+    // Bright neon cyan ghost left
+    ctx.globalAlpha = 0.82;
+    ctx.fillStyle = '#00f7ff';
+    ctx.shadowColor = '#00f7ff';
+    ctx.shadowBlur = 30;
+    ctx.fillText(qText, W / 2 - splitOff + jitterX, qY);
+
+    // Main razor-sharp flickering neon <-> blue "????" body
+    ctx.globalAlpha = 1.0;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = '#030a1c';
+    ctx.shadowBlur = 0;
+    ctx.strokeText(qText, W / 2 + jitterX, qY);
+
+    const qStops = isCyanPhase
+      ? ['#00fff2', '#38f8ff', '#2563eb']
+      : ['#1d4ed8', '#3b82f6', '#00f5ff'];
+    ctx.fillStyle = makeGrad(ctx, W * 0.25, qY - 65, W * 0.75, qY + 65, qStops, t * 14.0);
+    ctx.shadowColor = isCyanPhase ? '#00fff2' : '#2563eb';
+    ctx.shadowBlur = 32 + flick * 18;
+    ctx.fillText(qText, W / 2 + jitterX, qY);
+
+    // Inner electric neon edge stroke
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = isCyanPhase ? '#a5ffff' : '#60a5fa';
+    ctx.strokeText(qText, W / 2 + jitterX, qY);
+    ctx.restore();
+  }, 30, 1.12);
 }
 
 // ----------------------------------------------------------------------------
-// 4. PAYOUT TERMINAL DISPLAY (+48,000 CR Gold vs +40 CR Dim Porter Screen)
+// 4. CONTAINER-LESS CINEMATIC "PART 2" CLIFFHANGER EMBLEM
+// ----------------------------------------------------------------------------
+export function createPart2Card(w3 = 3.9, h3 = 1.6) {
+  return makeDynamicPanel(w3, h3, 1024, 420, (ctx, W, H, t) => {
+    ctx.clearRect(0, 0, W, H);
+    const pulse = 0.85 + 0.15 * Math.sin(t * 7.5);
+
+    // Soft neon-blue & gold radial glow backdrop (zero box!)
+    ctx.save();
+    const g = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 420);
+    g.addColorStop(0.0, 'rgba(0, 224, 255, 0.34)');
+    g.addColorStop(0.45, 'rgba(37, 99, 235, 0.18)');
+    g.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+
+    // Top line: TO BE CONTINUED
+    ctx.font = '900 44px "Arial Black", sans-serif';
+    ctx.strokeStyle = '#04070f';
+    ctx.lineWidth = 10;
+    ctx.strokeText('TO BE CONTINUED', W / 2, 108);
+    ctx.shadowColor = '#00e5ff';
+    ctx.shadowBlur = 18 * pulse;
+    ctx.fillStyle = '#bfefff';
+    ctx.fillText('TO BE CONTINUED', W / 2, 108);
+
+    // Giant container-less glowing PART 2
+    ctx.font = '900 182px "Lilita One", "Arial Black", Impact, sans-serif';
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#050812';
+    ctx.lineWidth = 18;
+    ctx.strokeText('PART 2', W / 2, 258);
+    ctx.fillStyle = makeGrad(ctx, 220, 170, 804, 340, ['#ffd84d', '#00f5ff', '#3b82f6'], t * 4.5);
+    ctx.shadowColor = '#00e5ff';
+    ctx.shadowBlur = 32 * pulse;
+    ctx.fillText('PART 2', W / 2, 258);
+
+    // Thin tapered electric streak underline
+    const ug = ctx.createLinearGradient(160, 0, 864, 0);
+    ug.addColorStop(0, 'rgba(0,245,255,0)');
+    ug.addColorStop(0.5, '#00f5ff');
+    ug.addColorStop(1, 'rgba(0,245,255,0)');
+    ctx.fillStyle = ug;
+    ctx.fillRect(160, 356, 704, 6);
+    ctx.restore();
+  }, 15, 1.08);
+}
+
+// ----------------------------------------------------------------------------
+// 5. PAYOUT TERMINAL DISPLAY (+48,000 CR Gold vs +40 CR Dim Porter Screen)
 // ----------------------------------------------------------------------------
 export function createPayoutPanel(isRich, w3 = 3.2, h3 = 1.7) {
   const stops = isRich ? ['#ff8c00', '#ffe14d', '#fff8cc'] : ['#64748b', '#94a3b8', '#cbd5e1'];
@@ -469,11 +635,11 @@ export function createPayoutPanel(isRich, w3 = 3.2, h3 = 1.7) {
     ctx.fillStyle = isRich ? '#ffd858' : '#7c94ae';
     ctx.fillText(isRich ? 'STATUS: INSTANT TRANSFER COMPLETE' : 'DAILY WAGE: MINIMUM TIER', W / 2, y + h - 56);
     ctx.restore();
-  });
+  }, 15, 1.10);
 }
 
 // ----------------------------------------------------------------------------
-// 5. GLOWING DIGITAL WALL CLOCK (05:30, 11:42, 11:46 -> 11:47)
+// 6. GLOWING DIGITAL WALL CLOCK (05:30, 11:42)
 // ----------------------------------------------------------------------------
 export function createNeonClockPanel(w3 = 2.6, h3 = 1.2) {
   return makeDynamicPanel(w3, h3, 640, 290, (ctx, W, H, t, extra) => {
@@ -491,5 +657,5 @@ export function createNeonClockPanel(w3 = 2.6, h3 = 1.2) {
     ctx.shadowBlur = 26;
     ctx.fillText(label, W / 2, H / 2 + 6);
     ctx.restore();
-  });
+  }, 15, 1.12);
 }

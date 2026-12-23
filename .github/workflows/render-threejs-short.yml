@@ -47,7 +47,7 @@ jobs:
       - name: Install FFmpeg, Python deps & WebGL packages
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q edge-tts pillow
+          pip install -q edge-tts pillow numpy
           cd "projects/${{ inputs.project_slug }}/webgl" && npm install --no-audit --no-fund
 
       - name: Gate 1A — On-Screen Text Hygiene Lint

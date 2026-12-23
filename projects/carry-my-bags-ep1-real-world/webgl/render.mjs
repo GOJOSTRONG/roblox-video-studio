@@ -75,14 +75,14 @@ function buildChromeArgs(useSwiftShader) {
     '--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage',
     '--enable-webgl', '--ignore-gpu-blocklist', '--window-size=1080,1920',
   ];
-  if (useSwiftShader) {
+  if (useSwiftShader || process.env.CI || process.platform === 'linux') {
     return [...base, '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
   }
   if (process.platform === 'win32') {
     // Hardware ANGLE D3D11 WebGL on local Intel UHD / NVIDIA / AMD GPU!
     return [...base, '--use-gl=angle', '--use-angle=d3d11', '--enable-gpu-rasterization', '--disable-gpu-sandbox'];
   }
-  return [...base, '--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan'];
+  return [...base, '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 }
 
 async function openScenePage(browser, port, query = '') {

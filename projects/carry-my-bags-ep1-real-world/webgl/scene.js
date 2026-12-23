@@ -125,8 +125,9 @@ const HEAVY_HITS = [
   { t: 52.17, amp: 0.34, decay: 11.0, freq: 52.0 }, // 80kg pack chest slam!
   { t: 89.38, amp: 0.18, decay: 13.0, freq: 48.0 }, // crate crash on tile
   { t: 127.31, amp: 0.30, decay: 11.0, freq: 54.0 }, // capsule canopy slam!
-  { t: 157.00, amp: 0.40, decay: 9.5,  freq: 56.0 }, // blazing golden eyes snap!
-  { t: 162.35, amp: 0.36, decay: 10.5, freq: 58.0 }, // E-rank HUD shatter!
+  { t: 157.00, amp: 0.40, decay: 9.5,  freq: 56.0 }, // blazing glowing eyes snap!
+  { t: 164.80, amp: 0.22, decay: 12.0, freq: 50.0 }, // Master Tom shocked jolt!
+  { t: 169.85, amp: 0.30, decay: 10.5, freq: 54.0 }, // Part 2 cliffhanger slam!
 ];
 
 function setCam(pos, look, fov = 54, t = 0, bankRad = 0) {
@@ -413,8 +414,12 @@ async function init() {
         payback:   `${F_EP1}/hero_payback.png`,
       }, [244, 210, 184]),
       RIGS.garyMurim.loadExpressions({
-        neutral:   `${F_EP1}/hero_closed.png`,
+        neutral:   `${F_EP1}/hero_stoic.png`,
         closed:    `${F_EP1}/hero_closed.png`,
+        shock:     `${F_EP1}/hero_shock.png`,
+        stoic:     `${F_EP1}/hero_stoic.png`,
+        wry:       `${F_NEW}/hero_wry.png`,
+        grit:      `${F_EP1}/hero_grit.png`,
         gold_eyes: `${F_NEW}/gary_eyes_gold.png`,
       }, [244, 210, 184]),
       RIGS.briggs.loadExpressions({
@@ -424,7 +429,10 @@ async function init() {
       RIGS.squad1.loadExpressions({ neutral: `${F_EP1}/bully_mock.png` }, [234, 196, 170]),
       RIGS.squad2.loadExpressions({ neutral: `${F_EP1}/bully_mock.png` }, [234, 196, 170]),
       RIGS.boss.loadExpressions({ neutral: `${F_EP1}/boss_sneer.png` }, [238, 206, 186]),
-      RIGS.masterTom.loadExpressions({ neutral: `${F_EP1}/master_wise.png` }, [232, 198, 174]),
+      RIGS.masterTom.loadExpressions({
+        neutral: `${F_EP1}/master_wise.png`,
+        shock:   `${F_NEW}/master_tom_shock.png`,
+      }, [232, 198, 174]),
     ]);
 
     // Attach razor-sharp pinpoint additive golden iris gleams onto BOTH GaryEarth & GaryMurim head bones!
@@ -523,7 +531,11 @@ function hideAll() {
     p.rotation.set(0, 0, 0);
     p.scale.set(1, 1, 1);
   }
-  for (const u of Object.values(UI)) u.mesh.visible = false;
+  for (const u of Object.values(UI)) {
+    u.mesh.visible = false;
+    u.mesh.rotation.set(0, 0, 0);
+    u.mesh.scale.set(1, 1, 1);
+  }
   for (const v of Object.values(VFX)) v.group.visible = false;
   REFS.shatterGroup.visible = false;
   if (REFS.crystalGrp) REFS.crystalGrp.visible = true;
@@ -689,8 +701,10 @@ function updateScene(t) {
     updateParticles(REFS.hallDust, t, 'drift');
     UI.rankLadder.mesh.visible = false; // Keep back wall clean during Crystal scans so RANK B & RANK E pop razor-sharp!
 
-    // Crystal glow state (15.30 = B-rank violet/gold burst; 20.97 = 3-frame Clue 1 GOLD spark; 22.60 = flat dull grey!)
-    const bBurst = pulse(t, 15.35, 0.85);
+    // Crystal glow state — B-Rank smoothly locks & MAINTAINS vivid violet-magenta across the ENTIRE 15.10->19.45 showcase!
+    const bActive = t >= 15.10 && t < 19.45;
+    const bRamp = bActive ? snap(t, 15.10, 0.25) : 0.0;
+    const bPulse = bRamp * (0.90 + 0.10 * Math.sin((t - 15.10) * 6.5));
     const goldClue = (t >= 20.94 && t <= 21.18) ? 1.0 : pulse(t, 20.97, 0.07);
     const isGreyLock = t >= 22.40;
     REFS.crystalGoldCore.material.opacity = clamp(goldClue * 0.95, 0, 1);
@@ -699,19 +713,44 @@ function updateScene(t) {
       REFS.crystalMat.color.setHex(0xffdf6b);
       REFS.crystalMat.emissive.setHex(0xff9f0a);
       REFS.crystalMat.emissiveIntensity = 1.08;
+      REFS.crystalHalo.material.color.setHex(0xffd040);
+      REFS.crystalHalo.material.opacity = 0.56;
+      REFS.hallGodRayMat.uniforms.uColor.value.setHex(0xffd858);
       accentPoint.color.setHex(0xffd84d); accentPoint.position.set(0, 3.8, -0.5); accentPoint.intensity = 9.5;
     } else if (isGreyLock) {
       REFS.crystalMat.color.setHex(0x7c8a9a);
       REFS.crystalMat.emissive.setHex(0x263242);
       REFS.crystalMat.emissiveIntensity = 0.35;
+      REFS.crystalHalo.material.color.setHex(0x64748b);
+      REFS.crystalHalo.material.opacity = 0.24;
+      REFS.hallGodRayMat.uniforms.uColor.value.setHex(0x64748b);
       accentPoint.color.setHex(0x64748b); accentPoint.position.set(0, 3.8, -0.5); accentPoint.intensity = 3.5;
-    } else {
-      REFS.crystalMat.color.setHex(bBurst > 0.2 ? 0xf0abfc : 0x9ce8ff);
-      REFS.crystalMat.emissive.setHex(bBurst > 0.2 ? 0xc026d3 : 0x2299dd);
-      REFS.crystalMat.emissiveIntensity = 0.65 + bBurst * 0.85;
-      accentPoint.color.setHex(bBurst > 0.2 ? 0xe879f9 : 0x38bdf8);
+    } else if (bActive) {
+      // Smooth lock & persistent HOLD in vivid B-Rank Violet-Magenta (zero drop back to blue!)
+      const cBase = new THREE.Color(0x9ce8ff).lerp(new THREE.Color(0xd946ef), bRamp);
+      const cEmis = new THREE.Color(0x2299dd).lerp(new THREE.Color(0xa21caf), bRamp);
+      const cHalo = new THREE.Color(0x38bdf8).lerp(new THREE.Color(0xc026d3), bRamp);
+      const cBeam = new THREE.Color(0x8be4ff).lerp(new THREE.Color(0xd946ef), bRamp);
+      REFS.crystalMat.color.copy(cBase);
+      REFS.crystalMat.emissive.copy(cEmis);
+      REFS.crystalMat.emissiveIntensity = 0.72 + bPulse * 0.62;
+      REFS.crystalHalo.material.color.copy(cHalo);
+      REFS.crystalHalo.material.opacity = 0.48 + bPulse * 0.14;
+      REFS.hallGodRayMat.uniforms.uColor.value.copy(cBeam);
+      rimLight.color.copy(cHalo);
+      accentPoint.color.copy(cHalo);
       accentPoint.position.set(0, 3.8, -0.5);
-      accentPoint.intensity = 6.0 + bBurst * 7.5;
+      accentPoint.intensity = 7.2 + bPulse * 4.8;
+    } else {
+      REFS.crystalMat.color.setHex(0x9ce8ff);
+      REFS.crystalMat.emissive.setHex(0x2299dd);
+      REFS.crystalMat.emissiveIntensity = 0.68;
+      REFS.crystalHalo.material.color.setHex(0x38bdf8);
+      REFS.crystalHalo.material.opacity = 0.44;
+      REFS.hallGodRayMat.uniforms.uColor.value.setHex(0x8be4ff);
+      accentPoint.color.setHex(0x38bdf8);
+      accentPoint.position.set(0, 3.8, -0.5);
+      accentPoint.intensity = 6.0;
     }
 
     focusShadowAt(0, 3.0, -1.0);
@@ -725,12 +764,15 @@ function updateScene(t) {
         lowerArmR: [lerp(-0.25, -0.22, reachU), 0, 0],
         headRot: [-0.14, 0, 0],
       });
+      if (t >= 15.10) {
+        REFS.hallGuildCrest.visible = false; // Keep backdrop clean behind pure floating B letter!
+      }
       if (t >= 15.20) {
-        const popU = snap(t, 15.20, 0.32);
+        const popU = snap(t, 15.20, 0.30);
         UI.hunterRankB.mesh.visible = true;
-        UI.hunterRankB.mesh.position.set(0.05, 6.25, -1.2);
-        UI.hunterRankB.mesh.scale.setScalar(0.90 * popU);
-        UI.hunterRankB.update(t, { opacity: popU });
+        UI.hunterRankB.mesh.position.set(0.0, 6.45 + Math.sin(t * 3.2) * 0.08, -1.25);
+        UI.hunterRankB.mesh.scale.setScalar(1.04 * popU);
+        UI.hunterRankB.update(t, { opacity: popU, glow: 1.05 });
       }
       if (t < 15.10) {
         const u = segU(t, 12.90, 15.10);
@@ -753,7 +795,8 @@ function updateScene(t) {
       setCam([lerp(1.4, 0.95, u), 3.65, lerp(5.8, 5.2, u)], [-0.65, 3.65, -0.95], 50, t);
       activeSightIgnore = ['GaryEarth'];
     } else {
-      // Sc 02D (22.45-26.10): Cold Grey RANK E | POWER: 12 [LOCKED] fully inside frame next to Gary!
+      // Sc 02D (22.45-26.10): Pure container-less dull slate letter E floating cleanly beside Gary!
+      REFS.hallGuildCrest.visible = false;
       garyEarth.setExpression('tired');
       placeStance(garyEarth, t, -0.75, 0.75, 0.18, {
         headRot: [0.10, 0.08, 0],
@@ -763,9 +806,9 @@ function updateScene(t) {
       });
       const popU = snap(t, 22.55, 0.25);
       UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(0.32, 5.38, 1.05);
+      UI.garyRankE.mesh.position.set(0.88, 5.05 + Math.sin(t * 2.6) * 0.06, 1.05);
       UI.garyRankE.mesh.rotation.y = -0.06;
-      UI.garyRankE.mesh.scale.setScalar(0.76 * popU);
+      UI.garyRankE.mesh.scale.setScalar(0.92 * popU);
       UI.garyRankE.update(t, { glitch: pulse(t, 22.62, 0.18) * 1.4 });
       const u = segU(t, 22.45, 26.10);
       setCam([lerp(0.3, 0.0, u), 4.05, lerp(7.4, 6.4, u)], [-0.15, 4.15, 0.85], 54, t);
@@ -889,10 +932,10 @@ function updateScene(t) {
     }
 
     UI.garyRankE.mesh.visible = true;
-    UI.garyRankE.mesh.position.set(1.65, 3.85, -1.6);
+    UI.garyRankE.mesh.position.set(0.65, 3.75 + Math.sin(t * 2.5) * 0.05, -0.85);
     UI.garyRankE.mesh.rotation.y = -0.25;
-    UI.garyRankE.mesh.scale.setScalar(0.62);
-    UI.garyRankE.update(t, { opacity: 0.90 });
+    UI.garyRankE.mesh.scale.setScalar(0.78);
+    UI.garyRankE.update(t, { opacity: 0.92 });
 
     focusShadowAt(0.5, 2.2, -1.0);
     if (t < 35.85) {
@@ -935,8 +978,8 @@ function updateScene(t) {
 
       const bp = bWalk(t);
       UI.briggsRankC.mesh.visible = true;
-      UI.briggsRankC.mesh.position.set(bp.x + 1.95, 5.15, bp.z);
-      UI.briggsRankC.mesh.scale.setScalar(0.74);
+      UI.briggsRankC.mesh.position.set(bp.x + 1.50, 5.25 + Math.sin(t * 3.0) * 0.06, bp.z);
+      UI.briggsRankC.mesh.scale.setScalar(0.86);
       UI.briggsRankC.update(t);
 
       focusShadowAt(-2.6, 2.5, -2.5);
@@ -958,8 +1001,8 @@ function updateScene(t) {
         lowerArmR: [lerp(-0.35, -0.08, ptU), 0, 0],
       });
       UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(2.25, 5.35, -0.55);
-      UI.garyRankE.mesh.scale.setScalar(0.68);
+      UI.garyRankE.mesh.position.set(2.35, 5.42 + Math.sin(t * 2.6) * 0.05, -0.55);
+      UI.garyRankE.mesh.scale.setScalar(0.80);
       UI.garyRankE.update(t);
 
       focusShadowAt(0.8, 2.6, 0.6);
@@ -1156,10 +1199,10 @@ function updateScene(t) {
 
     if (t >= 72.10) {
       UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(-1.75, 4.35, 0.65);
+      UI.garyRankE.mesh.position.set(-1.12, 4.05 + Math.sin(t * 2.5) * 0.04, 0.72);
       UI.garyRankE.mesh.rotation.y = 0.10;
-      UI.garyRankE.mesh.scale.setScalar(0.56);
-      UI.garyRankE.update(t, { opacity: 0.90 });
+      UI.garyRankE.mesh.scale.setScalar(0.68);
+      UI.garyRankE.update(t, { opacity: 0.92 });
     }
 
     focusShadowAt(0, 2.0, 0.5);
@@ -1382,12 +1425,12 @@ function updateScene(t) {
       }
     }
 
-    // Crimson CONTRACT REVOKED HUD explodes cleanly centered at 101.68s!
+    // Pure container-less letter E turns violent crimson + REVOKED at 101.68s!
     const isRev = t >= 101.68;
     UI.garyRankE.mesh.visible = true;
-    UI.garyRankE.mesh.position.set(-0.15, 2.25, 2.05);
+    UI.garyRankE.mesh.position.set(-0.10, 2.35, 2.15);
     UI.garyRankE.mesh.rotation.y = -0.04;
-    UI.garyRankE.mesh.scale.setScalar(0.68);
+    UI.garyRankE.mesh.scale.setScalar(isRev ? 0.86 : 0.78);
     UI.garyRankE.update(t, {
       state: isRev ? 'revoked' : '',
       glitch: isRev ? 0.72 + pulse(t, 101.72, 0.22) * 1.4 : 0,
@@ -1541,9 +1584,9 @@ function updateScene(t) {
 
     if (t >= 127.45) {
       UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(0, 3.05, -0.35);
-      UI.garyRankE.mesh.rotation.x = -0.35;
-      UI.garyRankE.mesh.scale.setScalar(0.84);
+      UI.garyRankE.mesh.position.set(0, 3.12, -0.35);
+      UI.garyRankE.mesh.rotation.x = -0.32;
+      UI.garyRankE.mesh.scale.setScalar(0.95);
       UI.garyRankE.update(t, { state: 'override', glitch: 1.4 });
       accentPoint.color.setHex(0xff1e42); accentPoint.position.set(0, 2.8, 0.6); accentPoint.intensity = 10.0;
     }
@@ -1605,191 +1648,277 @@ function updateScene(t) {
   }
 
   // ==========================================================================
-  // SC 13 (134.00 – 149.45): MOUNT HUA CRIMSON SILK SLEEP, BREATHING QI & MASTER TOM
+  // SC 13 (134.00 – 149.45): WAKING UP IN ANOTHER WORLD -> TRAPPED QUEST PANEL ("REWARD: ????" NEON-BLUE FLICKER!)
   // ==========================================================================
   if (t < 149.45) {
     SETS.mountHua.visible = true;
-    scene.background.setHex(0x0b1224);
-    scene.fog.color.setHex(0x0b1224);
-    scene.fog.density = 0.014;
-    hemiLight.color.setHex(0xb8d4f8); hemiLight.groundColor.setHex(0x3a1c24); hemiLight.intensity = 0.92;
-    keyLight.color.setHex(0xdceaff); keyLight.intensity = 1.65;
-    rimLight.color.setHex(0xffc864); rimLight.intensity = 1.25;
-    gradePass.uniforms.uWarmth.value = 0.16;
-
-    updateParticles(REFS.huaPetals, t, 'drift');
-
-    // Murim Gary (jet-black hair + gold clasp + Mount Hua navy/crimson robes) sleeping centered on crimson silk bed!
-    // zRoot=+2.15 puts his head squarely on the bolster pillow at z=-1.75 and chest at z=-0.25!
-    garyMurim.setExpression('closed');
-    placeSleeping(garyMurim, t, 0.0, 1.66, 2.15, 0, 0.88);
-
-    // Mount Hua Sword resting gracefully flat along the left bed rail (zero sightline blockage!)
-    PROPS.mount_hua_sword.visible = true;
-    PROPS.mount_hua_sword.position.set(-1.65, 1.48, 0.45);
-    PROPS.mount_hua_sword.rotation.set(Math.PI * 0.5, 0.0, 0.12);
-    PROPS.mount_hua_sword.scale.setScalar(0.75);
-
-    // Breathing golden meridian Qi rings centered cleanly over sleeping Gary's chest (z=-0.25)!
-    const qiOn = smoothstep(136.15, 137.40, t);
-    const breath = 0.85 + 0.22 * Math.sin((t - 136.35) * 2.4);
-    REFS.qiRings.forEach((r, idx) => {
-      r.material.opacity = qiOn * (0.68 - idx * 0.16) * (0.75 + 0.25 * Math.sin(t * 2.4 - idx * 0.8));
-      r.scale.setScalar(breath + idx * 0.06);
-      r.position.set(0, 2.38 + idx * 0.26 + Math.sin(t * 2.0 + idx) * 0.08, -0.35);
-    });
-    if (qiOn > 0.05) {
-      warmPoint.color.setHex(0xffcc44); warmPoint.position.set(0, 3.2, -0.2); warmPoint.intensity = qiOn * 7.5;
-    }
-
-    // Crimson-robed Master Tom standing silently on the moonlit Mount Hua terrace rail!
-    masterTom.setExpression('neutral');
-    placeStance(masterTom, t, 8.4, -8.2, -0.52, {
-      upperArmL: [0.22, 0, -0.14], lowerArmL: [-0.95, 0, 0], // hands clasped serenely behind back
-      upperArmR: [0.22, 0,  0.14], lowerArmR: [-0.95, 0, 0],
-      headRot: [0.06, -0.15, 0],
-    });
-
-    focusShadowAt(0, 2.2, 0);
-    if (t < 137.40) {
-      // Shot 13A: Graphic match cut from capsule curve -> carved mahogany Mount Hua canopy bed!
-      const u = segU(t, 134.00, 137.40);
-      setCam([lerp(0.0, 2.6, u), lerp(5.2, 4.3, u), lerp(2.6, 3.6, u)], [0.0, 1.9, -0.75], 50, t);
-      activeSightIgnore = ['MountHua', 'Bed'];
-    } else if (t < 142.80) {
-      // Shot 13B: Medium dolly framing Murim Gary's sleeping face, black hair, navy/crimson robes & breathing golden Qi rings!
-      const u = segU(t, 137.40, 142.80);
-      setCam([lerp(2.7, 3.6, u), lerp(4.0, 3.5, u), lerp(2.2, 0.8, u)], [0.0, 2.05, -0.85], 50, t);
-    } else {
-      // Shot 13C: Graceful drone glide onto moonlit Mount Hua terrace & Master Tom silhouette!
-      applyDroneCamera(camera, t, {
-        keys: [
-          { t: 142.80, pos: [5.4, 3.5, -1.6], look: [8.4, 3.4, -8.2], fov: 50 },
-          { t: 146.20, pos: [6.8, 3.3, -3.2], look: [8.6, 3.6, -8.4], fov: 48 },
-          { t: 149.45, pos: [7.6, 3.2, -4.4], look: [8.8, 4.0, -9.2], fov: 46 },
-        ],
-        heavyHits: [],
-      });
-      activeFocalTarget.set(8.4, 3.5, -8.2);
-    }
-    return;
-  }
-
-  // ==========================================================================
-  // SILENCE DROP #2 (149.45 – 150.00): 0.000000 RMS HARD SMASH TO BLACK
-  // ==========================================================================
-  if (t < 150.00) {
-    SETS.voidSilence.visible = true;
-    REFS.voidPetal.visible = false;
-    scene.background.setHex(0x000000);
-    gradePass.uniforms.uBlackFade.value = 1.0;
-    setCam([0, 0, 5], [0, 0, 0], 50, t);
-    return;
-  }
-
-  // ==========================================================================
-  // SC 14 (150.00 – 156.28): STAYING IN MOUNT HUA SECT — PLUM BLOSSOMS SWIRL & ANCIENT SWORD HUMS!
-  // ==========================================================================
-  if (t < 156.28) {
-    SETS.mountHua.visible = true;
-    scene.background.setHex(0x0a1122);
-    scene.fog.color.setHex(0x0a1122);
+    scene.background.setHex(0x091226);
+    scene.fog.color.setHex(0x091226);
     scene.fog.density = 0.013;
-    hemiLight.color.setHex(0xc4dcf8); hemiLight.groundColor.setHex(0x3a1c24); hemiLight.intensity = 0.94;
-    keyLight.color.setHex(0xe8f2ff); keyLight.intensity = 1.70;
-    rimLight.color.setHex(0xffc864); rimLight.intensity = 1.45;
-    gradePass.uniforms.uWarmth.value = 0.14;
+    hemiLight.color.setHex(0xb8d6fa); hemiLight.groundColor.setHex(0x301824); hemiLight.intensity = 0.94;
+    keyLight.color.setHex(0xdcecff); keyLight.intensity = 1.65;
+    rimLight.color.setHex(0x38bdf8); rimLight.intensity = 1.30;
+    gradePass.uniforms.uWarmth.value = 0.08;
 
     updateParticles(REFS.huaPetals, t, 'drift');
     REFS.huaSwirlPetals.visible = true;
     updateParticles(REFS.huaSwirlPetals, t, 'petals');
 
-    // Murim Gary sleeping beneath crimson silk as Qi rings intensify
-    garyMurim.setExpression('closed');
-    placeSleeping(garyMurim, t, 0.0, 1.66, 2.15, 0, 0.88);
-    REFS.qiRings.forEach((r, idx) => {
-      r.material.opacity = (0.78 - idx * 0.15) * (0.75 + 0.25 * Math.sin(t * 4.5 - idx));
-      r.scale.setScalar(0.95 + idx * 0.08 + Math.sin(t * 4.5) * 0.12);
-      r.position.set(0, 2.38 + idx * 0.26, -0.35);
-    });
-
-    // Mount Hua Sword cleanly isolated beside bed rail vibrating & glowing intensely at 153.20s (ZERO fist blockage!)
-    const humU = smoothstep(153.10, 154.20, t);
-    const vib = humU * Math.sin(t * 64.0) * 0.032;
+    // Mount Hua Sword resting cleanly beside the crimson silk bed
     PROPS.mount_hua_sword.visible = true;
-    PROPS.mount_hua_sword.position.set(-2.65 + vib, 1.85 + Math.abs(vib) * 0.6, 0.15);
-    PROPS.mount_hua_sword.rotation.set(0.18, 0.35 + vib, Math.PI * 0.5);
-    PROPS.mount_hua_sword.scale.setScalar(0.95);
-    REFS.huaSwordGlow.position.set(-2.65, 1.85, 0.15);
-    REFS.huaSwordGlow.material.opacity = humU * (0.55 + 0.20 * Math.sin(t * 14.0));
-    warmPoint.color.setHex(0xffd048); warmPoint.position.set(-2.65, 2.65, 1.25); warmPoint.intensity = 4.5 + humU * 9.5;
+    PROPS.mount_hua_sword.position.set(-1.55, 1.50, 0.35);
+    PROPS.mount_hua_sword.rotation.set(Math.PI * 0.5, 0.0, 0.12);
+    PROPS.mount_hua_sword.scale.setScalar(0.80);
 
-    // Master Tom turns sharply on the moonlit Mount Hua terrace sensing the awakening Qi!
-    const turnU = snapIO(t, 150.40, 1.35);
+    // Master Tom standing quietly on far moonlit terrace rail in distance
     masterTom.setExpression('neutral');
-    placeStance(masterTom, t, 8.4, -8.2, lerp(-0.52, -0.15, turnU), {
-      waistRot: [0, lerp(0, 0.25, turnU), 0],
-      headRot: [-0.04, lerp(-0.15, 0.28, turnU), 0],
-      upperArmL: [0.18, 0, -0.15], lowerArmL: [-0.85, 0, 0],
-      upperArmR: [0.18, 0,  0.15], lowerArmR: [-0.85, 0, 0],
+    placeStance(masterTom, t, 10.6, -9.2, -0.58, {
+      upperArmL: [0.22, 0, -0.14], lowerArmL: [-0.95, 0, 0],
+      upperArmR: [0.22, 0,  0.14], lowerArmR: [-0.95, 0, 0],
+      headRot: [0.04, -0.18, 0],
     });
 
-    if (t < 153.15) {
-      // Shot 14A: Sweeping view framing the carved Mount Hua Archway + glowing AI Plum Blossom Crest + swirling petals + Master Tom!
-      focusShadowAt(8.4, 4.0, -7.2);
-      const u = segU(t, 150.00, 153.15);
-      setCam([lerp(7.6, 8.2, u), lerp(4.8, 4.4, u), lerp(2.2, 0.6, u)], [8.4, lerp(5.4, 4.6, u), -6.8], 54, t);
+    if (t < 135.10) {
+      // Shot 13A-1: Murim Gary's eyes snap open on crimson Mount Hua silk bed realizing he's in another world!
+      const woke = t >= 134.65;
+      garyMurim.setExpression(woke ? 'shock' : 'closed');
+      placeSleeping(garyMurim, t, 0.0, 1.66, 2.15, 0, 0.88, {
+        headRot: [0, woke ? Math.sin((t - 134.65) * 7.0) * 0.12 : 0, 0],
+      });
+      warmPoint.color.setHex(0xffc864); warmPoint.position.set(1.5, 3.2, -0.8); warmPoint.intensity = 5.5;
+      focusShadowAt(0, 1.9, -1.4);
+      const u = segU(t, 134.00, 135.10);
+      setCam([lerp(0.0, 0.45, u), lerp(4.15, 3.75, u), lerp(0.45, 0.15, u)], [0.0, 1.92, -1.65], 46, t);
+      activeSightIgnore = ['MountHua', 'Bed', 'GaryMurim'];
+    } else if (t < 138.00) {
+      // Shot 13A-2: Gary bolts upright sitting on the crimson silk bed, looking down at his martial robes & moonlit pavilion!
+      const lookSweep = Math.sin((t - 135.10) * 2.2) * 0.34;
+      garyMurim.setExpression('shock');
+      placeSeated(garyMurim, t, 1.55, 1.48, 0.15, 1.25, {
+        waistRot: [0.10, lookSweep * 0.35, 0],
+        headRot: [-0.06, lookSweep, 0],
+        upperArmL: [-0.32, 0.18, -0.24], lowerArmL: [-0.62, 0, 0],
+        upperArmR: [-0.72, -0.18, 0.22], lowerArmR: [-0.88, 0, 0],
+      });
+      warmPoint.color.setHex(0xffc864); warmPoint.position.set(3.2, 3.6, 1.8); warmPoint.intensity = 6.0;
+      focusShadowAt(1.55, 2.5, 0.15);
+      const u = segU(t, 135.10, 138.00);
+      setCam([lerp(6.4, 5.6, u), lerp(3.55, 3.35, u), lerp(4.2, 3.4, u)], [1.55, 2.75, 0.10], 52, t);
+      activeSightIgnore = ['MountHua', 'Bed', 'GaryMurim'];
+    } else if (t < 141.20) {
+      // Shot 13A-3: Gary steps toward the open moonlit Mount Hua pavilion looking out at another world!
+      const walkU = segU(t, 138.00, 141.20);
+      garyMurim.setExpression('shock');
+      placeStance(garyMurim, t, 6.35, -4.60, lerp(0.45, -0.25, walkU), {
+        waistRot: [-0.04, lerp(0.18, -0.14, walkU), 0],
+        headRot: [-0.14, lerp(0.24, -0.22, walkU), 0],
+        upperArmL: [-0.35, 0.12, -0.20], lowerArmL: [-0.82, 0, 0],
+        upperArmR: [-0.18, 0, 0.16], lowerArmR: [-0.38, 0, 0],
+      });
+      warmPoint.color.setHex(0xffd078); warmPoint.position.set(6.35, 4.2, -2.5); warmPoint.intensity = 5.5;
+      focusShadowAt(6.35, 2.8, -4.6);
+      setCam([lerp(4.6, 6.2, walkU), lerp(3.45, 3.65, walkU), lerp(3.8, 3.0, walkU)], [6.8, 3.65, -5.2], 54, t);
+      activeSightIgnore = ['GaryMurim'];
     } else {
-      // Shot 14B: Clean dramatic macro on the full gleaming Mount Hua sword vibrating with golden Qi aura!
-      focusShadowAt(-2.65, 1.9, 0.15);
-      const u = segU(t, 153.15, 156.28);
-      setCam([lerp(-2.35, -2.65, u), lerp(2.55, 2.30, u), lerp(3.55, 2.95, u)], [-2.65, 1.85, 0.15], 44, t);
-      activeSightIgnore = ['MountHua', 'Bed'];
+      // Shot 13B (141.20-149.45): SYSTEM QUEST PANEL SNAPS OPEN — CANNOT LOG OUT + NEON-BLUE FLICKERING "REWARD: ????"!
+      const popU = snap(t, 141.32, 0.26);
+      const reachU = t >= 143.00 && t < 145.65 ? Math.sin(clamp((t - 143.00) / 2.65, 0, 1) * Math.PI) : 0;
+      const tryLogout = t >= 143.75 && t < 145.45 ? pulse(t, 144.40, 0.65) : 0;
+
+      // Flickering neon-cyan <-> deep electric-blue illumination washing over Gary's face!
+      const flick = 0.5 + 0.5 * Math.sin(t * 36.0 + Math.sin(t * 13.0) * 2.6);
+      const isCyan = flick > 0.52;
+      coldPoint.color.setHex(isCyan ? 0x00f5ff : 0x2563eb);
+      coldPoint.position.set(6.55, 4.85, -2.45);
+      coldPoint.intensity = popU * (7.5 + flick * 6.5);
+      rimLight.color.setHex(isCyan ? 0x00f0ff : 0x3b82f6);
+      if (tryLogout > 0.15) {
+        accentPoint.color.setHex(0xff1e42);
+        accentPoint.position.set(6.55, 4.5, -2.2);
+        accentPoint.intensity = tryLogout * 7.5;
+      }
+
+      garyMurim.setExpression(t < 146.20 ? 'shock' : 'stoic');
+      placeStance(garyMurim, t, 6.35, -4.65, 0.08, {
+        waistRot: [-0.04, -0.06 * reachU, 0],
+        headRot: [-0.18, 0.04, 0],
+        upperArmR: [lerp(-0.18, -1.65, reachU), 0.10, 0.14],
+        lowerArmR: [lerp(-0.35, -0.45, reachU), 0, 0],
+        upperArmL: [-0.12, 0, -0.14],
+        lowerArmL: [-0.30, 0, 0],
+      });
+
+      UI.questPanel.mesh.visible = t >= 141.30;
+      UI.questPanel.mesh.position.set(6.55, 5.42 + Math.sin(t * 2.8) * 0.05, -3.95);
+      UI.questPanel.mesh.scale.setScalar(0.84 * popU);
+      UI.questPanel.update(t, {
+        opacity: popU,
+        tryLogout,
+        glitch: pulse(t, 141.38, 0.14) * 1.1 + tryLogout * 0.65,
+        glow: 1.10 + flick * 0.14,
+      });
+
+      focusShadowAt(6.35, 3.2, -4.6);
+      if (t < 146.10) {
+        // Shot 13B-1: Clean 9:16 composition — Murim Gary reaching up below unobstructed SYSTEM QUEST Panel!
+        const u = segU(t, 141.20, 146.10);
+        setCam([lerp(6.45, 6.55, u), lerp(4.05, 4.18, u), lerp(3.75, 3.15, u)], [6.50, 4.25, -4.25], 54, t);
+        activeSightIgnore = ['GaryMurim'];
+      } else {
+        // Shot 13B-2: Intense dramatic push-in right onto the flickering neon-and-blue "REWARD: ????" Quest Panel!
+        const u = segU(t, 146.10, 149.45);
+        setCam([6.55, lerp(5.15, 5.25, u), lerp(1.55, 0.35, u)], [6.55, 5.32, -3.95], 50, t);
+        activeSightIgnore = ['GaryMurim'];
+      }
     }
     return;
   }
 
   // ==========================================================================
-  // SILENCE DROP #3 (156.28 – 157.00): 0.000000 RMS DEAD SILENCE OVER MURIM GARY'S CLOSED EYES
+  // SILENCE DROP #2 (149.45 – 150.00): 0.000000 RMS SILENCE ON FLICKERING NEON-BLUE "????"
   // ==========================================================================
-  if (t < 157.00) {
+  if (t < 150.00) {
     SETS.mountHua.visible = true;
-    scene.background.setHex(0x050812);
-    scene.fog.color.setHex(0x050812);
-    hemiLight.intensity = 0.52;
-    keyLight.color.setHex(0xb8d4ff); keyLight.intensity = 1.15;
-    warmPoint.color.setHex(0xffc844); warmPoint.position.set(1.2, 3.2, -1.2); warmPoint.intensity = 4.2;
-
-    garyMurim.setExpression('closed');
-    placeSleeping(garyMurim, t, 0.0, 1.66, 2.15, 0, 0.88);
-    focusShadowAt(0, 1.9, -1.6);
-
-    // Tight dramatic overhead push straight down onto Murim Gary's closed eyes on crimson Mount Hua silk!
-    const u = segU(t, 156.28, 157.00);
-    setCam([0.0, lerp(3.95, 3.25, u), lerp(-0.25, -0.58, u)], [0.0, 1.92, -1.72], 42, t);
-    activeSightIgnore = ['MountHua', 'Bed', 'GaryMurim'];
+    scene.background.setHex(0x030816);
+    scene.fog.color.setHex(0x030816);
+    hemiLight.intensity = 0.25;
+    keyLight.intensity = 0.35;
+    const flick = 0.5 + 0.5 * Math.sin(t * 42.0);
+    UI.questPanel.mesh.visible = true;
+    UI.questPanel.mesh.position.set(6.55, 5.32, -3.95);
+    UI.questPanel.mesh.scale.setScalar(0.92);
+    UI.questPanel.update(t, { opacity: 1.0, glow: 1.15 + flick * 0.22 });
+    const u = segU(t, 149.45, 150.00);
+    setCam([6.55, 5.05, lerp(0.35, -0.35, u)], [6.55, 5.02, -3.95], 46, t);
     return;
   }
 
   // ==========================================================================
-  // SC 15 (157.00 – 173.50): MOUNT HUA SECT CLIFFHANGER — 2-FRAME MANGA IMPACT -> GOLDEN EYES -> RANK UNMEASURABLE!
+  // SC 14 (150.00 – 156.28): HE DECIDES TO GRIND IT — CONFIDENT SMIRK & GRIPPING THE SWORD!
+  // ==========================================================================
+  if (t < 156.28) {
+    SETS.mountHua.visible = true;
+    scene.background.setHex(0x091124);
+    scene.fog.color.setHex(0x091124);
+    scene.fog.density = 0.013;
+    hemiLight.color.setHex(0xc0daf8); hemiLight.groundColor.setHex(0x361824); hemiLight.intensity = 0.92;
+    keyLight.color.setHex(0xe8f2ff); keyLight.intensity = 1.65;
+    rimLight.color.setHex(0x00e5ff); rimLight.intensity = 1.45;
+    gradePass.uniforms.uWarmth.value = 0.08;
+
+    updateParticles(REFS.huaPetals, t, 'drift');
+    REFS.huaSwirlPetals.visible = true;
+    updateParticles(REFS.huaSwirlPetals, t, 'petals');
+
+    const flick = 0.5 + 0.5 * Math.sin(t * 36.0);
+    coldPoint.color.setHex(flick > 0.5 ? 0x00f5ff : 0x2563eb);
+    coldPoint.position.set(7.4, 4.6, -5.2);
+    coldPoint.intensity = 6.5 + flick * 4.5;
+
+    // Master Tom watching from back-right terrace rail sensing the shift
+    masterTom.setExpression('neutral');
+    placeStance(masterTom, t, 10.6, -9.2, -0.52, {
+      upperArmL: [0.18, 0, -0.14], lowerArmL: [-0.85, 0, 0],
+      upperArmR: [0.18, 0,  0.14], lowerArmR: [-0.85, 0, 0],
+      headRot: [-0.04, -0.22, 0],
+    });
+
+    if (t < 153.15) {
+      // Shot 14A: Tight hero close-up — Gary doesn't panic; he stares at the flickering reward and flashes a fearless grinder's smirk!
+      const smirkOn = t >= 151.15;
+      garyMurim.setExpression(smirkOn ? 'wry' : 'stoic');
+      placeStance(garyMurim, t, 7.4, -7.6, 0.04, {
+        waistRot: [-0.02, 0.06, 0],
+        headRot: [lerp(-0.14, -0.04, snap(t, 151.15, 0.40)), 0.06, 0],
+        upperArmR: [-0.30, 0, 0.16], lowerArmR: [-0.45, 0, 0],
+      });
+      focusShadowAt(7.4, 3.5, -7.6);
+      const u = segU(t, 150.00, 153.15);
+      setCam([lerp(7.05, 7.35, u), 3.68, lerp(-3.15, -3.75, u)], [7.4, 3.65, -7.6], 44, t);
+      activeSightIgnore = ['GaryMurim'];
+    } else {
+      // Shot 14B: Gary grips the gleaming Mount Hua sword and swings it cleanly into battle grinding readiness!
+      const drawU = snapIO(t, 153.25, 0.85);
+      garyMurim.setExpression('grit');
+      placeStance(garyMurim, t, 7.4, -7.6, 0.0, {
+        pelvisOffset: [0, -0.12 * drawU, 0],
+        waistRot: [0.08 * drawU, lerp(0.22, -0.18, drawU), 0],
+        headRot: [-0.04, lerp(-0.12, 0.06, drawU), 0],
+        upperArmR: [lerp(-0.15, -1.05, drawU), lerp(0.15, -0.22, drawU), lerp(0.18, 0.36, drawU)],
+        lowerArmR: [lerp(-0.35, -0.58, drawU), 0, 0],
+        upperArmL: [lerp(-0.10, -0.45, drawU), 0.18, -0.28],
+        lowerArmL: [-0.65, 0, 0],
+      });
+      garyMurim.bones.weaponMountR.add(PROPS.mount_hua_sword);
+      PROPS.mount_hua_sword.visible = true;
+      PROPS.mount_hua_sword.position.set(0.0, -0.18, 0.08);
+      PROPS.mount_hua_sword.rotation.set(1.42, 0.0, 0.0);
+      PROPS.mount_hua_sword.scale.setScalar(0.92);
+      garyMurim.root.updateMatrixWorld(true);
+
+      garyMurim.bones.weaponMountR.getWorldPosition(_handW);
+      REFS.huaSwordGlow.position.set(_handW.x, _handW.y + 0.15, _handW.z + 0.25);
+      REFS.huaSwordGlow.material.opacity = drawU * (0.58 + 0.18 * Math.sin(t * 16.0));
+      warmPoint.color.setHex(0xffd048); warmPoint.position.set(_handW.x + 0.5, _handW.y + 0.6, _handW.z + 1.2); warmPoint.intensity = 4.5 + drawU * 8.5;
+
+      focusShadowAt(7.4, 2.9, -7.6);
+      const u = segU(t, 153.15, 156.28);
+      setCam([lerp(9.1, 8.3, u), lerp(2.85, 3.15, u), lerp(-2.2, -2.8, u)], [7.4, 2.95, -7.4], 48, t);
+      activeSightIgnore = ['GaryMurim'];
+    }
+    return;
+  }
+
+  // ==========================================================================
+  // SILENCE DROP #3 (156.28 – 157.00): 0.000000 RMS DEAD SILENCE BEFORE HIS EYES IGNITE!
+  // ==========================================================================
+  if (t < 157.00) {
+    SETS.mountHua.visible = true;
+    scene.background.setHex(0x040712);
+    scene.fog.color.setHex(0x040712);
+    hemiLight.intensity = 0.45;
+    keyLight.color.setHex(0xa8d4ff); keyLight.intensity = 1.05;
+    coldPoint.color.setHex(0x00d4ff); coldPoint.position.set(7.4, 4.4, -5.2); coldPoint.intensity = 4.8;
+
+    const tiltU = segU(t, 156.28, 157.00);
+    garyMurim.setExpression('stoic');
+    placeStance(garyMurim, t, 7.4, -7.6, 0.0, {
+      headRot: [lerp(0.24, 0.06, tiltU), 0, 0],
+      upperArmR: [-0.85, -0.18, 0.30], lowerArmR: [-0.55, 0, 0],
+      upperArmL: [-0.42, 0.15, -0.25], lowerArmL: [-0.62, 0, 0],
+    });
+    garyMurim.bones.weaponMountR.add(PROPS.mount_hua_sword);
+    PROPS.mount_hua_sword.visible = true;
+    PROPS.mount_hua_sword.position.set(0.0, -0.18, 0.08);
+    PROPS.mount_hua_sword.rotation.set(1.42, 0.0, 0.0);
+    PROPS.mount_hua_sword.scale.setScalar(0.92);
+    garyMurim.root.updateMatrixWorld(true);
+
+    focusShadowAt(7.4, 3.6, -7.6);
+    setCam([7.4, 3.74, lerp(-3.45, -4.10, tiltU)], [7.4, 3.72, -7.6], 44, t);
+    activeSightIgnore = ['GaryMurim'];
+    return;
+  }
+
+  // ==========================================================================
+  // SC 15 (157.00 – 173.50): EYES GLOWING TO GRIND IT -> MASTER TOM TOTALLY SHOCKED -> PART 2!
   // ==========================================================================
   SETS.mountHua.visible = true;
-  scene.background.setHex(0x090e1c);
-  scene.fog.color.setHex(0x090e1c);
+  scene.background.setHex(0x080e1e);
+  scene.fog.color.setHex(0x080e1e);
   scene.fog.density = 0.012;
-  hemiLight.color.setHex(0xffe6b0); hemiLight.groundColor.setHex(0x281418); hemiLight.intensity = 0.90;
-  keyLight.color.setHex(0xfff0c4); keyLight.intensity = 1.65;
-  rimLight.color.setHex(0xffb800); rimLight.intensity = 1.75;
-  gradePass.uniforms.uWarmth.value = 0.22;
-  bloomPass.strength = 0.28;
+  hemiLight.color.setHex(0xffe6b0); hemiLight.groundColor.setHex(0x281418); hemiLight.intensity = 0.92;
+  keyLight.color.setHex(0xfff0c8); keyLight.intensity = 1.65;
+  rimLight.color.setHex(0xffb800); rimLight.intensity = 1.80;
+  gradePass.uniforms.uWarmth.value = 0.18;
+  bloomPass.strength = 0.30;
 
   // EXACT 2-FRAME B&W MANGA IMPACT FLASH AT 157.00s (f=4710-4711)!
   gradePass.uniforms.uImpactFlash.value = evalTwoFrameImpact(t, 157.00);
 
-  // Murim Gary snaps open BLAZING MOLTEN-GOLD EYES + pinpoint iris gleams!
+  // Murim Gary's eyes IGNITE BLAZING WITH POWER + pinpoint additive iris flares!
   garyMurim.setExpression('gold_eyes');
-  const flarePulse = 0.44 + 0.14 * Math.sin(t * 14.0);
+  const flarePulse = 0.56 + 0.18 * Math.sin(t * 16.0);
   murimEyeFlareL.material.opacity = flarePulse;
   murimEyeFlareR.material.opacity = flarePulse;
 
@@ -1798,101 +1927,98 @@ function updateScene(t) {
   REFS.aptEmbers.visible = true;
   updateParticles(REFS.aptEmbers, t, 'embers');
 
-  if (t < 157.90) {
-    // 157.00-157.90: Explosive tight snap on Murim Gary's blazing golden eyes opening on crimson Mount Hua silk!
-    placeSleeping(garyMurim, t, 0.0, 1.66, 2.15, 0, 0.88, {}, [{ t: 157.00, ampY: 0.72, ampFwd: 0.55 }]);
-    warmPoint.color.setHex(0xffc424); warmPoint.position.set(1.6, 3.2, -1.0); warmPoint.intensity = 6.5;
-    focusShadowAt(0, 1.9, -1.6);
-    const u = segU(t, 157.00, 157.90);
-    setCam([0.0, lerp(3.25, 3.55, u), lerp(-0.58, -0.35, u)], [0.0, 1.92, -1.72], 42, t);
-    activeSightIgnore = ['MountHua', 'Bed', 'GaryMurim'];
+  // Dual blazing auras (molten gold + quest neon-blue) + rotating Mount Hua Qi Seal behind Gary!
+  const auraOn = smoothstep(157.00, 157.45, t);
+  VFX.wakeAura.update(t, auraOn * 0.80);
+  if (VFX.wakeAuraBlue) VFX.wakeAuraBlue.update(t, auraOn * 0.65);
+  REFS.mountHuaQiSeal.material.opacity = auraOn * (0.74 + 0.10 * Math.sin(t * 5.0));
+  REFS.mountHuaQiSeal.rotation.z = (t - 157.00) * 0.42;
+
+  const flick15 = 0.5 + 0.5 * Math.sin(t * 36.0 + Math.sin(t * 13.0) * 2.6);
+  warmPoint.color.setHex(0xffc024); warmPoint.position.set(8.6, 3.8, -5.8); warmPoint.intensity = 6.2 + Math.sin(t * 11.0) * 0.9;
+  coldPoint.color.setHex(flick15 > 0.5 ? 0x00f5ff : 0x2563eb); coldPoint.position.set(8.4, 4.5, -5.6); coldPoint.intensity = 4.5 + flick15 * 4.5;
+
+  // Murim Gary locked in fierce sword-grinding battle readiness on the moonlit terrace!
+  placeStance(garyMurim, t, 7.4, -7.6, 0.0, {
+    pelvisOffset: [0, -0.10, 0],
+    waistRot: [0.04, -0.14, 0],
+    headRot: [-0.06, 0.04, 0],
+    upperArmL: [-0.38, 0.16, -0.26], lowerArmL: [-0.62, 0, 0],
+    upperArmR: [-0.95, -0.22, 0.34], lowerArmR: [-0.52, 0, 0],
+  }, {
+    breath: 1.5,
+    impulses: [
+      { t: 157.00, ampY: 0.72, ampFwd: 0.52 },
+      { t: 169.85, ampY: 0.45, ampSide: 0.25 },
+    ],
+  });
+  garyMurim.bones.weaponMountR.add(PROPS.mount_hua_sword);
+  PROPS.mount_hua_sword.visible = true;
+  PROPS.mount_hua_sword.position.set(0.0, -0.18, 0.08);
+  PROPS.mount_hua_sword.rotation.set(1.42, 0.0, 0.0);
+  PROPS.mount_hua_sword.scale.setScalar(0.92);
+  garyMurim.root.updateMatrixWorld(true);
+
+  // Master Tom — TOTALLY SHOCKED (brand-new wide-eyed jaw-dropped master_tom_shock.png + jolting recoil!)
+  const joltU = snap(t, 164.80, 0.26);
+  const tomShock = t >= 164.60;
+  masterTom.setExpression(tomShock ? 'shock' : 'neutral');
+  placeStance(masterTom, t, 10.6, lerp(-9.2, -9.55, joltU), -0.32, {
+    waistRot: [-0.14 * joltU, 0.06 * joltU, 0],
+    headRot: [-0.08 * joltU, -0.10, 0],
+    upperArmL: [lerp(0.18, -0.82, joltU), 0.12 * joltU, lerp(-0.14, -0.34, joltU)],
+    lowerArmL: [lerp(-0.85, -0.78, joltU), 0, 0],
+    upperArmR: [lerp(0.18, -0.82, joltU), -0.12 * joltU, lerp(0.14, 0.34, joltU)],
+    lowerArmR: [lerp(-0.85, -0.78, joltU), 0, 0],
+  }, {
+    breath: 1.35,
+    impulses: [{ t: 164.80, ampY: 0.42, ampFwd: -0.35 }],
+  });
+
+  if (t < 159.50) {
+    // Shot 15A-1 (157.00-159.50): Explosive tight snap on Murim Gary's BLAZING GLOWING EYES ready to grind!
+    focusShadowAt(7.4, 3.6, -7.6);
+    const u = segU(t, 157.00, 159.50);
+    setCam([7.4, lerp(3.74, 3.70, u), lerp(-4.10, -3.55, u)], [7.4, 3.72, -7.6], 44, t);
+    activeSightIgnore = ['GaryMurim'];
+  } else if (t < 164.80) {
+    // Shot 15A-2 (159.50-164.80): Heroic full grinding stance with blazing glowing eyes + flickering neon-blue REWARD: ???? Quest Panel!
+    UI.questPanel.mesh.visible = true;
+    UI.questPanel.mesh.position.set(7.4, 5.95, -7.30);
+    UI.questPanel.mesh.scale.setScalar(0.68);
+    UI.questPanel.update(t, { opacity: 0.96, glow: 1.12 + flick15 * 0.16 });
+    focusShadowAt(7.4, 3.2, -7.6);
+    const u = segU(t, 159.50, 164.80);
+    setCam([lerp(7.55, 7.20, u), lerp(3.95, 4.18, u), lerp(-1.1, -1.8, u)], [7.4, 4.15, -7.6], 52, t);
+    activeSightIgnore = ['GaryMurim'];
+  } else if (t < 167.35) {
+    // Shot 15B-1 (164.80-167.35): HARD CUT to MASTER TOM COMPLETELY SHOCKED jolting back on the moonlit terrace!
+    focusShadowAt(10.6, 3.3, -9.5);
+    const u = segU(t, 164.80, 167.35);
+    setCam([lerp(9.85, 10.15, u), 3.55, lerp(-4.45, -5.20, u)], [10.6, 3.45, -9.5], 50, t);
+    activeSightIgnore = ['MasterTom'];
+  } else if (t < 169.85) {
+    // Shot 15B-2 (167.35-169.85): Dramatic snap push-in straight onto Master Tom's wide-eyed SHOCKED face!
+    focusShadowAt(10.6, 3.6, -9.5);
+    const u = segU(t, 167.35, 169.85);
+    setCam([lerp(10.30, 10.48, u), 3.68, lerp(-5.70, -6.30, u)], [10.6, 3.66, -9.55], 44, t);
+    activeSightIgnore = ['MasterTom'];
   } else {
-    // 157.90-173.50: HEROIC MOUNT HUA SECT TERRACE CLIFFHANGER!
-    // Murim Gary stands on the moonlit Mount Hua terrace holding Mount Hua Sword, with rotating AI Qi Seal & Master Tom behind!
-    VFX.wakeAura.update(t, smoothstep(157.90, 158.35, t) * 0.76);
-    REFS.mountHuaQiSeal.material.opacity = smoothstep(157.90, 158.60, t) * (0.72 + 0.10 * Math.sin(t * 5.0));
-    REFS.mountHuaQiSeal.rotation.z = (t - 157.90) * 0.35;
-    warmPoint.color.setHex(0xffb824); warmPoint.position.set(9.6, 3.6, -5.6); warmPoint.intensity = 5.4 + Math.sin(t * 10.0) * 0.8;
+    // Shot 15C (169.85-173.50): EPIC "TO BE CONTINUED — PART 2" CLIFFHANGER framing glowing-eyed Gary & shocked Master Tom!
+    const p2Pop = snap(t, 169.85, 0.28);
+    UI.part2Card.mesh.visible = true;
+    UI.part2Card.mesh.position.set(8.85, 5.75, -6.25);
+    UI.part2Card.mesh.scale.setScalar(0.84 * p2Pop);
+    UI.part2Card.update(t, { opacity: p2Pop, glow: 1.15 });
+    focusShadowAt(8.8, 3.3, -8.4);
+    const u = segU(t, 169.85, 173.50);
+    setCam([lerp(8.95, 8.75, u), lerp(4.15, 4.05, u), lerp(0.45, -0.35, u)], [8.85, 4.25, -8.3], 52, t);
+    activeSightIgnore = ['GaryMurim', 'MasterTom'];
+  }
 
-    placeStance(garyMurim, t, 7.4, -7.6, 0.0, {
-      waistRot: [-0.04, -0.06, 0],
-      headRot: [-0.05, 0.04, 0],
-      upperArmL: [0.08, 0, -0.22], lowerArmL: [-0.36, 0, 0],
-      upperArmR: [0.14, 0,  0.26], lowerArmR: [-0.26, 0, 0],
-    }, {
-      breath: 1.4,
-      impulses: [
-        { t: 157.00, ampY: 0.65, ampFwd: 0.45 },
-        { t: 162.35, ampY: 0.58, ampSide: 0.38 },
-      ],
-    });
-    // Mount Hua Sword gripped cleanly inside Murim Gary's right hand socket (ZERO floating/pass-through!)
-    garyMurim.bones.weaponMountR.add(PROPS.mount_hua_sword);
-    PROPS.mount_hua_sword.visible = true;
-    PROPS.mount_hua_sword.position.set(0.0, -0.18, 0.08);
-    PROPS.mount_hua_sword.rotation.set(1.42, 0.0, 0.0);
-    PROPS.mount_hua_sword.scale.setScalar(0.88);
-    garyMurim.root.updateMatrixWorld(true);
-
-    // Master Tom standing back-right on the terrace watching in quiet awe (>= 3.4 units clear!)
-    masterTom.setExpression('neutral');
-    placeStance(masterTom, t, 10.6, -9.2, -0.58, {
-      upperArmL: [0.18, 0, -0.14], lowerArmL: [-0.85, 0, 0],
-      upperArmR: [0.18, 0,  0.14], lowerArmR: [-0.85, 0, 0],
-      headRot: [-0.06, -0.22, 0],
-    });
-
-    // Earth's old ghosted grey RANK E window flickers in the Mount Hua mist -> CRACKS IN TWO (162.35s) -> ERROR // RANK UNMEASURABLE!
-    if (t >= 159.30 && t < 162.35) {
-      const popU = snap(t, 159.30, 0.28);
-      const glAmt = t >= 161.45 ? 1.85 : 0.28;
-      UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(7.4, 5.60, -7.15);
-      UI.garyRankE.mesh.scale.setScalar(0.74 * popU);
-      UI.garyRankE.update(t, { glitch: glAmt });
-    } else if (t >= 162.35 && t < 163.55) {
-      const dt = t - 162.35;
-      const u = clamp(dt / 1.15, 0, 1);
-      REFS.shatterGroup.visible = true;
-      REFS.shatterGroup.position.set(7.4, 5.60, -7.15);
-      UI.garyRankE.update(t, { glitch: 2.2, opacity: 1.0 - u });
-      REFS.shHalfL.position.set(-0.84 - u * 2.25, -u * 1.15, u * 0.9);
-      REFS.shHalfL.rotation.set(u * 0.6, -u * 1.2, u * 0.85);
-      REFS.shHalfR.position.set( 0.84 + u * 2.25, -u * 1.05, u * 0.9);
-      REFS.shHalfR.rotation.set(-u * 0.5, u * 1.2, -u * 0.85);
-      for (const s of REFS.shatterShards) {
-        s.position.set(s.userData.vx * dt, s.userData.vy * dt - 3.6 * dt * dt, s.userData.vz * dt);
-        s.rotation.set(dt * s.userData.spin, dt * s.userData.spin * 0.7, 0);
-        s.scale.setScalar(Math.max(0.01, 1.0 - u));
-      }
-    }
-
-    if (t >= 162.55) {
-      const popU = snap(t, 162.55, 0.28);
-      UI.unmeasurable.mesh.visible = true;
-      UI.unmeasurable.mesh.position.set(7.4, 5.68, -7.20);
-      UI.unmeasurable.mesh.scale.setScalar(0.74 * popU);
-      UI.unmeasurable.update(t, { glitch: pulse(t, 162.62, 0.16) * 1.4, glow: 1.18 });
-    }
-
-    focusShadowAt(7.4, 3.0, -7.6);
-    if (t < 162.30) {
-      const u = segU(t, 157.90, 162.30);
-      setCam([lerp(7.9, 7.4, u), lerp(3.65, 4.05, u), lerp(-0.8, -1.6, u)], [7.4, 4.05, -7.6], 52, t);
-    } else if (t < 167.20) {
-      // Explosive shatter & blazing ERROR // RANK UNMEASURABLE against moonlit Mount Hua mountain peaks!
-      const u = segU(t, 162.30, 167.20);
-      setCam([lerp(7.4, 7.25, u), 4.15, lerp(-1.3, -1.9, u)], [7.4, 4.28, -7.6], 52, t);
-    } else {
-      // Dead-steady chilling Mount Hua Sect hero close-up holding on blazing golden eyes, Qi Seal & UNMEASURABLE!
-      const u = segU(t, 167.20, 173.50);
-      setCam([7.4, lerp(4.15, 4.05, u), lerp(-2.5, -3.1, u)], [7.4, 4.25, -7.6], 50, t);
-    }
-
-    // Crisp fade-to-black tail (172.70 -> 173.45s)
-    if (t > 172.70) {
-      gradePass.uniforms.uBlackFade.value = clamp((t - 172.70) / 0.72, 0, 1);
-    }
+  // Crisp fade-to-black tail (172.80 -> 173.48s)
+  if (t > 172.80) {
+    gradePass.uniforms.uBlackFade.value = clamp((t - 172.80) / 0.68, 0, 1);
   }
 }
 
@@ -1903,6 +2029,8 @@ const IMPACT_WORDS = new Set([
   'TRASH', 'BAGS', 'REVOKED', 'UNMEASURABLE', 'ERROR', 'LOCKED', 'TWELVE',
   'FORTY', 'POWER', 'GOLDEN', 'STRAY', 'DOG', 'NEVER', 'WOKE', 'PACK',
   'MULE', 'INK', 'QI', 'SYSTEM', 'CRIMSON', 'KING', 'CONTRACT', 'BLAZING',
+  'QUEST', 'LOGOUT', 'REWARD', 'NEON', 'BLUE', 'GRIND', 'GRINDER', 'SHOCK',
+  'BLAZED', 'PART', 'TWO', 'WORLD', 'MOUNT', 'HUA', 'QUESTION', 'MARKS',
 ]);
 
 function cleanWord(s) {
@@ -2082,25 +2210,25 @@ window.getGate2Picks = function getGate2Picks() {
   return {
     sheet1: [
       ['01A Hidden Rank Wrist Glow',  2.15],
-      ['01A Gary vs Briggs No Card',  4.50],
       ['01B Pure Cyan Portal Open',   8.65],
       ['01C Glowing Monster Core',   10.80],
-      ['02B B-Rank Gradient HUD',    16.50],
+      ['02B Pure B-Rank Early',      15.80],
+      ['02B Pure B-Rank Color Hold', 18.60],
       ['02C Clue 1 Gold Spark',      20.97],
-      ['02D Rank E Power 12 Lock',   24.20],
-      ['03A Gradient S->E Ladder',   27.40],
+      ['02D Pure Letter E Lock',     24.20],
+      ['03A Pure Letters S->E',      27.40],
       ['03B Pack Shoulder Swing',    30.80],
     ],
     sheet2: [
       ['04A 05:30 Clock & Drip',     33.20],
-      ['04B Bootlaces on Mattress',  38.05],
-      ['05A VIP Arch Green Pass',    42.40],
-      ['05B Porter Rail Point',      47.60],
+      ['04B Bootlaces + Pure E',     38.05],
+      ['05A VIP Arch + Pure C',      42.40],
+      ['05B Porter Rail + Pure E',   47.60],
       ['06B 80kg Chest Impact IK',   52.20],
       ['06C Heroic Gate Mud March',  59.20],
       ['07A Split-Temp Cave Wide',   64.20],
       ['07B Blade Scrubbing Close',  68.00],
-      ['07D Coin Wry Half-Smile',    74.20],
+      ['07D Coin Wry + Pure E',      74.20],
     ],
     sheet3: [
       ['08A Briggs +48,000 CR',      79.50],
@@ -2109,20 +2237,20 @@ window.getGate2Picks = function getGate2Picks() {
       ['09B Canteen at Boss Shoe',   91.35],
       ['09C Briggs Phone Flash',     93.62],
       ['10A Boss Scatters Coins',    96.65],
-      ['10B Crimson REVOKED HUD',   102.60],
+      ['10B Pure E Crimson REVOKED',102.60],
       ['11A Rainy Alley Capsule',   109.80],
       ['11B Clue 3 Plum Blossom',   113.50],
     ],
     sheet4: [
-      ['11C Clue 2 Stairwell Haul', 117.40],
-      ['12A 11:42 Wall Clock',      120.40],
-      ['12C Lid Slam + Override',   127.80],
-      ['12C Ink Mountain Vortex',   131.50],
-      ['13B Mount Hua Qi Sleep',    139.50],
-      ['13C Master Tom Terrace',    146.50],
-      ['14A Mount Hua Plum & Tom',   151.60],
-      ['14B Vibrating Sword Hum',    154.60],
-      ['15C Mount Hua Golden Wake',  165.80],
+      ['12C Lid Slam + Pure E Lock',127.80],
+      ['13A Waking Up Other World', 136.40],
+      ['13B Quest Logout Locked',   144.30],
+      ['13B Reward ???? Neon-Blue', 148.40],
+      ['14A Grinder Wry Smirk',     152.00],
+      ['15A Glowing Eyes Close',    158.20],
+      ['15A Grind Stance + Quest',  162.20],
+      ['15B Master Tom Shocked',    168.50],
+      ['15C Epic Part 2 Cliffhanger',171.20],
     ],
   };
 };

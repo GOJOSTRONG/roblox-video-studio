@@ -48,6 +48,8 @@ IMPACT_WORDS = {
     "TRASH", "BAGS", "REVOKED", "UNMEASURABLE", "ERROR", "LOCKED", "TWELVE",
     "FORTY", "POWER", "GOLDEN", "STRAY", "DOG", "NEVER", "WOKE", "PACK",
     "MULE", "INK", "QI", "SYSTEM", "CRIMSON", "KING", "CONTRACT", "BLAZING",
+    "QUEST", "LOGOUT", "REWARD", "NEON", "BLUE", "GRIND", "GRINDER", "SHOCK",
+    "BLAZED", "PART", "TWO", "WORLD", "MOUNT", "HUA", "QUESTION", "MARKS",
 }
 
 
@@ -675,8 +677,8 @@ def main():
                 trimmed[-fade:] = (trimmed[-fade:].astype(np.float32) * np.linspace(1.0, 0.0, fade)[:, None]).astype("<i2")
                 dur_s = len(trimmed) / SR
 
-            # Slight natural offset on final line so it lands cleanly after 15C shatter
-            offset_in_slot = 0.25 if seg["id"] == "rw_s15_end" else 0.0
+            # Slight natural offset on final line so it lands cleanly after the 164.80s Master Tom shock cut
+            offset_in_slot = 0.14 if seg["id"] == "rw_s15_end" else 0.0
             pos0 = int(round((s_start + offset_in_slot) * SR))
             pos1 = min(total_samples, pos0 + len(trimmed))
             if pos1 > pos0:
@@ -854,36 +856,40 @@ def main():
 
         # --- [SILENCE DROP #1: 133.35-134.00] ---
 
-        # --- Sc 13 (134.00-149.45): Moonlit Mount Hua Sleep & Breathing Golden Qi Rings ---
-        (sfx("qi_pulse.wav"),       136.35,  3.20, 0.44, 0.35,  0.65, False, 0.0),   # EXACT Qi rings fade-in (136.31)
-        (sfx("crystal_shimmer.wav"),136.50,  1.30, 0.34, 0.05,  0.30, False, 0.0),   # Ethereal Qi chime overtone
-        (sfx("qi_pulse.wav"),       141.40,  3.20, 0.42, 0.35,  0.65, False, 0.0),
+        # --- Sc 13 (134.00-149.45): Waking Up in Another World -> Trapped Quest Panel (Logout Locked + Neon-Blue ????!) ---
+        (sfx("cloth_pull.wav"),     134.72,  0.24, 0.56, 0.005, 0.04, False, 0.0),   # Gary jolts awake on crimson silk!
+        (sfx("temple_bell.wav"),    135.20,  2.80, 0.54, 0.005, 0.45, False, 0.0),   # Ethereal Mount Hua other-world bell!
         (sfx("portal_hum.mp3"),     135.00, 14.30, 0.12, 0.50,  0.40, True, 0.15),
+        (sfx("holo_pop.wav"),       141.32,  0.38, 0.68, 0.005, 0.08, False, 0.0),   # SYSTEM QUEST panel snaps open!
+        (sfx("notification.mp3"),   141.36,  0.85, 0.58, 0.01,  0.20, False, 0.0),   # Quest chime!
+        (sfx("error.mp3"),          143.80,  0.76, 1.05, 0.005, 0.14, False, 0.52),  # LOGOUT DENIED / CANNOT LOG OUT buzz!
+        (sfx("glitch-2.mp3"),       143.85,  0.85, 0.56, 0.01,  0.18, False, 0.02),
+        (sfx("electric_spark.mp3"), 146.15,  0.42, 0.72, 0.005, 0.08, False, 0.0),   # Neon-blue REWARD: ???? flicker surge!
+        (sfx("crystal_shimmer.wav"),146.20,  1.35, 0.58, 0.01,  0.25, False, 0.0),
+        (sfx("electric_spark.mp3"), 147.85,  0.42, 0.66, 0.005, 0.08, False, 0.0),   # Continued neon-blue electrical crackle!
 
         # --- [SILENCE DROP #2: 149.45-150.00] ---
 
-        # --- Sc 14 (150.00-156.28): Mount Hua Sect Temple Bell -> Swirling Plum Blossoms -> Ancient Sword Vibrating Hum ---
-        (sfx("temple_bell.wav"),    150.25,  2.80, 0.62, 0.005, 0.45, False, 0.0),   # Mythic Mount Hua Sect temple bell!
-        (sfx("whoosh-short.mp3"),   151.60,  0.65, 0.42, 0.05,  0.15, False, 0.05),  # Swirling crimson plum petals
-        (sfx("sword_hum.wav"),      153.25,  2.60, 0.72, 0.12,  0.22, False, 0.0),   # Vibrating Mount Hua ancient sword hum!
-        (sfx("crystal_shimmer.wav"),153.55,  1.35, 0.55, 0.02,  0.25, False, 0.0),   # Golden Qi spark around sword!
+        # --- Sc 14 (150.00-156.28): Fearless Grinder Smirk -> Gripping & Drawing Mount Hua Sword ---
+        (sfx("qi_pulse.wav"),       150.20,  3.00, 0.46, 0.25,  0.55, False, 0.0),   # Quiet simmering resolve
+        (sfx("whoosh-short.mp3"),   153.20,  0.45, 0.58, 0.005, 0.10, False, 0.08),  # Gripping & lifting sword!
+        (sfx("sword_hum.wav"),      153.30,  2.60, 0.76, 0.10,  0.22, False, 0.0),   # Vibrating Mount Hua ancient sword hum!
+        (sfx("crystal_shimmer.wav"),153.55,  1.35, 0.54, 0.02,  0.25, False, 0.0),
         (sfx("chime.mp3"),          154.70,  0.90, 0.46, 0.01,  0.20, False, 0.0),
 
         # --- [SILENCE DROP #3: 156.28-157.00] ---
 
-        # --- Sc 15 (157.00-173.50): 2-Frame Impact Golden Eyes (157.00) -> HUD Shatter (162.35) -> Crystal Resonance ---
-        (sfx("impact-bass-1.mp3"),  157.00,  1.65, 0.96, 0.005, 0.35, False, 0.045), # EXACT 2-frame B&W golden eyes snap!
-        (sfx("electric_spark.mp3"), 157.00,  0.42, 0.65, 0.005, 0.08, False, 0.0),
-        (sfx("qi_pulse.wav"),       157.05,  3.20, 0.66, 0.08,  0.65, False, 0.0),
-        (sfx("holo_pop.wav"),       159.30,  0.38, 0.56, 0.005, 0.08, False, 0.0),
-        (sfx("glitch-1.mp3"),       161.45,  0.85, 0.58, 0.01,  0.12, False, 0.0),   # HUD flickering before crack
-        (sfx("metal_shatter.mp3"),  162.35,  0.72, 0.96, 0.005, 0.12, False, 0.105), # EXACT E-rank HUD fracture (f=4871)!
-        (sfx("impact-bass-2.mp3"),  162.35,  1.70, 0.88, 0.005, 0.35, False, 0.02),
-        (sfx("electric_spark.mp3"), 162.36,  0.42, 0.72, 0.005, 0.08, False, 0.0),
-        (sfx("holo_pop.wav"),       162.55,  0.38, 0.68, 0.005, 0.08, False, 0.0),   # ERROR // RANK UNMEASURABLE locks!
-        (sfx("crystal_shimmer.wav"),162.60,  1.35, 0.62, 0.01,  0.28, False, 0.0),
-        (sfx("sparkle.mp3"),        162.62,  1.10, 0.48, 0.01,  0.28, False, 0.0),
-        (sfx("impact-bass-1.mp3"),  170.35,  2.20, 0.68, 0.01,  0.75, False, 0.045), # Final resonance after "inside him."
+        # --- Sc 15 (157.00-173.50): 2-Frame Glowing Eyes Grind (157.00) -> Master Tom Shocked (164.80) -> Part 2 (169.85)! ---
+        (sfx("impact-bass-1.mp3"),  157.00,  1.65, 0.96, 0.005, 0.35, False, 0.045), # EXACT 2-frame B&W glowing eyes snap!
+        (sfx("electric_spark.mp3"), 157.00,  0.42, 0.72, 0.005, 0.08, False, 0.0),
+        (sfx("qi_pulse.wav"),       157.05,  3.20, 0.68, 0.08,  0.65, False, 0.0),
+        (sfx("holo_pop.wav"),       159.55,  0.38, 0.56, 0.005, 0.08, False, 0.0),   # Flickering Quest Panel beside grinding stance
+        (sfx("electric_spark.mp3"), 160.20,  0.42, 0.58, 0.005, 0.08, False, 0.0),
+        (sfx("impact-bass-2.mp3"),  164.80,  1.50, 0.86, 0.005, 0.32, False, 0.02),  # Hard cut SHOCK sting on Master Tom!
+        (sfx("whoosh-cinematic.mp3"), 164.80, 1.40, 0.52, 0.02, 0.25, False, 1.60),
+        (sfx("impact-bass-1.mp3"),  169.85,  2.40, 0.92, 0.005, 0.75, False, 0.045), # EPIC PART 2 cliffhanger bass slam!
+        (sfx("crystal_shimmer.wav"),169.90,  1.35, 0.64, 0.01,  0.28, False, 0.0),
+        (sfx("temple_bell.wav"),    170.00,  2.80, 0.58, 0.005, 0.65, False, 0.0),
     ]
     render_track_bus(sfx_cues, duration, sfx_wav, "SFX")
 

@@ -217,12 +217,12 @@ export function createHoloPanelMaterial(tex) {
         vec4 sG = texture2D(uMap, uv);
         vec4 sB = texture2D(uMap, uv - vec2(rgbOff, 0.0));
         vec3 col = vec3(sR.r, sG.g, sB.b) * uGlow;
-        // Subtle animated holographic scanline & diagonal light sheen
-        float scan = 0.95 + 0.05 * sin(uv.y * 190.0 - uTime * 9.0);
-        float sweep = exp(-pow((uv.x + uv.y * 0.45 - fract(uTime * 0.32) * 1.8 + 0.25) * 5.0, 2.0)) * 0.24;
-        col = col * scan + vec3(sweep);
         float a = max(sG.a, max(sR.a, sB.a)) * uOpacity;
         if (a < 0.01) discard;
+        // Subtle animated holographic scanline & color-preserving sheen (zero white washout on pure letters!)
+        float scan = 0.96 + 0.04 * sin(uv.y * 190.0 - uTime * 9.0);
+        float sweep = exp(-pow((uv.x + uv.y * 0.45 - fract(uTime * 0.32) * 1.8 + 0.25) * 5.0, 2.0)) * 0.16 * smoothstep(0.35, 0.95, sG.a);
+        col = col * scan + col * sweep;
         gl_FragColor = vec4(col, a);
       }
     `,
