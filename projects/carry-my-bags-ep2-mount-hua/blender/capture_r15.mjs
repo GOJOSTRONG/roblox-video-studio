@@ -1,6 +1,6 @@
 // ============================================================================
 // Headless Three.js -> Blender 5.3 Compiler + Zero-Stutter Motion Auditor
-// Runs directly in Node.js (zero Chrome/GPU needed!) for all 5,130 frames.
+// Runs directly in Node.js (zero Chrome/GPU needed!) for all 60fps frames (10,560).
 // Outputs: blender/cache/cut.json + Fight keys.csv + Fight samples.csv + foley.json
 // ============================================================================
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { score, out } from './score.mjs';
 import { createPart2Scene } from '../webgl/scene.js';
-import { DUEL_FIRST, DUEL_LAST } from '../webgl/r15_duel.js';
+import { DUEL_START_SEC, DUEL_END_SEC } from '../webgl/r15_duel.js';
 
 const __dir = path.dirname(fileURLToPath(import.meta.url));
 const PROJ_DIR = path.resolve(__dir, '..');
@@ -65,16 +65,24 @@ async function loadGLB(name) {
   return root;
 }
 
-console.log('[capture_r15] Building Episode 2 Option B x A R15 scene...');
-const S = await createPart2Scene({ loadGLB, loadTex });
+const FPS = score.fps || 60;
+console.log(`[capture_r15] Building Episode 2 Ultra ${FPS} FPS Director's Cut (${score.shots.length} shots)...`);
+const S = await createPart2Scene({ loadGLB, loadTex, shots: score.shots });
 const { scene, camera, CHARS, SETS, gradePass, windUniforms } = S;
 
-const totalFrames = Math.round(score.duration * 30);
+const totalFrames = Math.round(score.duration * FPS);
 const shotStartSet = new Set(score.shots.map((s) => s.frame));
-const sampleFrameSet = new Set(score.shots.map((s) => s.sample));
+const duelCutFrames = new Set([
+  Math.round(DUEL_START_SEC * FPS),
+  Math.round((DUEL_START_SEC + 51 / 30) * FPS),
+  Math.round((DUEL_START_SEC + 73 / 30) * FPS),
+  Math.round((DUEL_START_SEC + 96 / 30) * FPS),
+  Math.round(DUEL_END_SEC * FPS),
+]);
 
 const data = {
   ep: 2,
+  fps: FPS,
   frames: totalFrames,
   objects: [],
   geometry: {},
@@ -146,6 +154,10 @@ function register(o, group, overrideName = null, parent = -1) {
     if (!data.materials[d.mat]) {
       const skinMap = {
         BladeGeneral: [0.74, 0.48, 0.34],
+        BladeSoldierA: [0.78, 0.54, 0.40],
+        BladeSoldierB: [0.78, 0.54, 0.40],
+        MountHuaGuardA: [0.86, 0.62, 0.46],
+        MountHuaGuardB: [0.86, 0.62, 0.46],
         MountHuaElderA: [0.84, 0.60, 0.46],
         MountHuaElderB: [0.84, 0.60, 0.46],
         MasterTom: [0.82, 0.56, 0.42],
@@ -211,12 +223,13 @@ const sc = new T.Vector3();
 const tmpV = new T.Vector3();
 
 for (let f = 0; f < totalFrames; f++) {
-  const t = f / 30;
+  if (f > 0 && f % 2500 === 0) console.log(`[capture_r15] ...captured ${f}/${totalFrames} frames`);
+  const t = f / FPS;
   S.applyTimeline(t, f);
   scene.updateMatrixWorld(true);
 
   // 1. Check mid-shot camera smoothness (ZERO unintentional stutters/snaps!)
-  const isShotCut = shotStartSet.has(f) || f === DUEL_FIRST || f === DUEL_LAST + 1 || f === 3465 || f === 3487 || f === 3510;
+  const isShotCut = shotStartSet.has(f) || duelCutFrames.has(f);
   if (prevCamPos && !isShotCut) {
     const dp = camera.position.distanceTo(prevCamPos);
     if (dp > maxMidShotCamDelta) maxMidShotCamDelta = dp;

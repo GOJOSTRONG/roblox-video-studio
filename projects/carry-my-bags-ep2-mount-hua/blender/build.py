@@ -10,9 +10,10 @@ ROOT = TOOLS if EP == 2 else (TOOLS / '../../carry-my-bags-ep3-red-gate/blender'
 TITLE = 'Mount Hua' if EP == 2 else 'Red Gate'
 REPO = ROOT.parents[2]
 
-# Search asset roots in strict priority order: Ep 2 -> Ep 1 R15 -> Legacy Ep 1
+# Search asset roots in strict priority order: Ep 2 -> Global Library -> Ep 1 R15 -> Legacy Ep 1
 ASSET_ROOTS = [
     ROOT.parent / 'assets',
+    REPO / 'assets',
     REPO / 'projects' / 'carry-my-bags-ep1-real-world' / 'assets',
     REPO / 'projects' / 'carry-my-bags-ep1' / 'assets',
 ]
@@ -34,13 +35,13 @@ s.frame_start = 0
 s.frame_end = CUT['frames'] - 1
 
 r = s.render
-r.fps = 30
+r.fps = int(CUT.get('fps', 60))
 r.resolution_x = 1080
 r.resolution_y = 1920
 r.resolution_percentage = 100
 r.engine = 'CYCLES'
 s.cycles.device = 'CPU'
-s.cycles.samples = 10
+s.cycles.samples = 14
 s.cycles.max_bounces = 2
 s.cycles.diffuse_bounces = 1
 s.cycles.glossy_bounces = 1
@@ -50,7 +51,7 @@ s.cycles.volume_bounces = 0
 s.cycles.use_denoising = True
 s.cycles.sample_clamp_indirect = 4.0
 s.cycles.use_adaptive_sampling = True
-s.cycles.adaptive_threshold = 0.04
+s.cycles.adaptive_threshold = 0.03
 r.use_persistent_data = True
 r.image_settings.file_format = 'PNG'
 r.filepath = '//frames/CMB_'
@@ -160,7 +161,7 @@ def faces(nt, b, d, skin_rgb):
         nt.links.new(tex.outputs[1], skin.inputs[0])
         nt.links.new(tex.outputs[0], skin.inputs[2])
         # Boost glowing golden eyes emission cleanly in Cycles AgX so Fog Glow halos pop!
-        if expr in ('gary_eyes_gold', 'gary_gold_grit', 'hero_glow_eyes'):
+        if expr in ('gary_eyes_gold', 'gary_gold_grit', 'gary_gold_smirk', 'gary_gold_battle_shout', 'gary_gold_blink', 'hero_glow_eyes'):
             sep = node(nt, 'ShaderNodeSeparateColor', -1170, -j * 320 - 260)
             nt.links.new(tex.outputs[0], sep.inputs[0])
             # Golden iris pixels have high Red (>0.82) & Green (>0.55) & low Blue (<0.42)
@@ -214,7 +215,9 @@ def energy(nt, b, m):
     tex.inputs['Scale'].default_value = 3.4 if k != 'water' else 11.0
     tex.inputs['Detail'].default_value = 4.0
     tex.inputs['Distortion'].default_value = 1.4
-    animate(tex.inputs['W'], 'default_value', [(0, 0.0), (2565, 85.5), (5130, 171.0)])
+    total_f = CUT['frames']
+    dur_sec = total_f / float(CUT.get('fps', 60))
+    animate(tex.inputs['W'], 'default_value', [(0, 0.0), (total_f // 2, dur_sec * 0.5), (total_f, dur_sec)])
     link = nt.links.new
     link(uv.outputs['UV'], tex.inputs['Vector'])
     ramp = node(nt, 'ShaderNodeValToRGB', -265, 130)
@@ -233,7 +236,7 @@ def energy(nt, b, m):
         wave.inputs['Scale'].default_value = 3.2
         wave.inputs['Distortion'].default_value = 6.5
         wave.inputs['Detail'].default_value = 5.0
-        animate(wave.inputs['Phase Offset'], 'default_value', [(0, 0.0), (2565, 640.0), (5130, 1280.0)])
+        animate(wave.inputs['Phase Offset'], 'default_value', [(0, 0.0), (total_f // 2, dur_sec * 3.74), (total_f, dur_sec * 7.48)])
         sub = node(nt, 'ShaderNodeVectorMath', -1080, -180)
         sub.operation = 'SUBTRACT'
         sub.inputs[1].default_value = (0.5, 0.5, 0.0)

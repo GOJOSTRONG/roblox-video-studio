@@ -12,7 +12,7 @@ on:
         required: true
         default: "Mount Hua.blend"
       mode:
-        description: "Render mode: both (verify + audio + 32-VM MP4) or verify (Gate 1 + rebuild/verify + 18-panel Cycles Shot Board + audio)"
+        description: "Render mode: both (verify + audio + 64-shard native 1080p 60fps MP4) or verify (Gate 1 + rebuild/verify + 24-panel Cycles Shot Board + audio)"
         required: true
         type: choice
         options:
@@ -25,13 +25,13 @@ on:
         type: boolean
         default: true
       percent:
-        description: "Cycles internal resolution % (67 = fast 724x1286 -> crisp Lanczos 1080x1920; 100 = native 1080x1920)"
+        description: "Cycles internal resolution % (100 = native crisp 1080x1920; 67 = fast preview)"
         required: true
-        default: "67"
+        default: "100"
       samples:
-        description: "Cycles adaptive samples with OIDN denoising (10 recommended for ~45m 32-VM cloud render; 12-16 higher)"
+        description: "Cycles adaptive samples with OIDN denoising (14 recommended for ultra-clear native 1080p master)"
         required: true
-        default: "10"
+        default: "14"
       with_voiceover:
         description: "Synthesize locked channel Edge TTS voiceover & 3-bus studio mix"
         required: true
@@ -52,12 +52,12 @@ env:
   BLENDER_VERSION: "5.3.1"
   BLENDER_SERIES: "Blender5.3"
   BLENDER_URL: "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
-  TOTAL_SHARDS: "32"
+  TOTAL_SHARDS: "64"
 
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     outputs:
       project_slug: ${{ steps.cfg.outputs.project_slug }}
       blend_file: ${{ steps.cfg.outputs.blend_file }}
@@ -143,7 +143,7 @@ jobs:
             "projects/${{ steps.cfg.outputs.project_slug }}" \
             --json-out "projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json"
 
-      - name: Capture R15 Three.js Timeline (cut.json + fight foley)
+      - name: Capture R15 Three.js Timeline (60fps cut.json + fight foley)
         if: steps.cfg.outputs.rebuild_blend == 'true'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
@@ -175,7 +175,7 @@ jobs:
             /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build.py" -- 2
           fi
 
-      - name: Gate 2A — Verify Blender Scene & Anti-Stutter Continuity (verify.py)
+      - name: Gate 2A — Verify Blender Scene & 60fps Anti-Stutter Continuity (verify.py)
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
@@ -183,7 +183,7 @@ jobs:
             /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 -P "projects/$SLUG/blender/verify.py"
           fi
 
-      - name: Gate 2B — Render 18-Panel Blender Cycles Shot Board
+      - name: Gate 2B — Render 24-Panel Blender Cycles Shot Board
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
@@ -210,11 +210,11 @@ jobs:
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'both' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -247,7 +247,7 @@ jobs:
           tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
           rm -f /tmp/blender.tar.xz
 
-      - name: Render Cycles Shard ${{ matrix.shard }}/32
+      - name: Render Cycles Shard ${{ matrix.shard }}/64
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           BLEND="prep-dl/projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
@@ -257,7 +257,7 @@ jobs:
           mkdir -p "projects/$SLUG/qc"
           /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
             -P scripts/render_blender_shard.py -- \
-            --shard=${{ matrix.shard }}/32 \
+            --shard=${{ matrix.shard }}/64 \
             --percent=${{ needs.prepare.outputs.percent }} \
             --samples=${{ needs.prepare.outputs.samples }} \
             --out="projects/$SLUG/qc/shard-${{ matrix.shard }}.mp4"
@@ -273,7 +273,7 @@ jobs:
     needs: [prepare, render-shard]
     if: ${{ needs.prepare.outputs.mode == 'both' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout fonts & repo metadata
         uses: actions/checkout@v4
@@ -288,18 +288,22 @@ jobs:
           cp assets/fonts/*.ttf ~/.local/share/fonts/ || true
           fc-cache -f
 
-      - name: Download prepared bundle & all 32 Blender video shards
+      - name: Download prepared bundle & all 64 Blender video shards
         uses: actions/download-artifact@v4
         with:
           path: work
 
-      - name: Concatenate 32 Shards, Burn Karaoke Captions & Mux -14 LUFS Master Audio
+      - name: Concatenate 64 Shards, Burn Karaoke Captions & Mux -14 LUFS Master Audio
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
-          for i in $(seq 0 31); do
+          for i in $(seq 0 63); do
             echo "file '$PWD/work/blender-shard-$i/shard-$i.mp4'" >> concat.txt
           done
+
+          # Auto-detect exact target FPS (60/1 or 30/1) directly from shard-0.mp4!
+          FPS_RATE=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 "$PWD/work/blender-shard-0/shard-0.mp4" | tr -d '[:space:]')
+          echo "Detected native shard CFR rate: $FPS_RATE"
 
           AUDIO="$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav"
           ASS="$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass"
@@ -307,7 +311,7 @@ jobs:
           CLEAN_MP4="out/export/shorts-9x16/$SLUG-clean.mp4"
           FINAL_MP4="out/export/shorts-9x16/$SLUG.mp4"
 
-          # 1. Clean lossless-concatenated master with audio (zero subtitles burned)
+          # 1. Clean lossless-concatenated native 1080p master with studio audio (zero subtitles burned)
           ffmpeg -y -loglevel error \
             -f concat -safe 0 -i concat.txt \
             -i "$AUDIO" \
@@ -317,13 +321,13 @@ jobs:
             -shortest -movflags +faststart \
             "$CLEAN_MP4"
 
-          # 2. Final YouTube Shorts master with native 1080x1920 Lilita One karaoke captions (strict 30fps CFR)
+          # 2. Final Ultra-Clear YouTube Shorts Master (CRF 13, strict CFR 60fps, Lilita One karaoke captions)
           if [ "${{ needs.prepare.outputs.burn_captions }}" = "true" ] && [ -s "$ASS" ]; then
             ffmpeg -y -loglevel error \
               -i "$CLEAN_MP4" \
               -vf "ass='$ASS':fontsdir='$PWD/assets/fonts'" \
-              -r 30 -vsync cfr \
-              -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p \
+              -r "$FPS_RATE" -vsync cfr \
+              -c:v libx264 -crf 13 -preset medium -pix_fmt yuv420p \
               -c:a copy \
               -movflags +faststart \
               "$FINAL_MP4"
@@ -346,7 +350,7 @@ jobs:
 
           echo "=== EBU R128 LOUDNESS & TRUE PEAK CHECK ==="
           ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=peak=true -f null - 2>&1 | tail -n 14
-          echo "VERIFIED OK: $FINAL_MP4 (${W}x${H}, $PIX)"
+          echo "VERIFIED OK: $FINAL_MP4 (${W}x${H}, $PIX, $FPS_RATE)"
 
       - name: Upload Final Verified Blender Cycles MP4, Clean MP4, SRT/ASS & QA Bundle
         uses: actions/upload-artifact@v4

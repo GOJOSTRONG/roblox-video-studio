@@ -1,4 +1,4 @@
-"""Render a 16-panel Blender 5.3 Cycles Shot Board covering every key Episode 2 hero beat."""
+"""Render a 24-panel (6x4) Blender 5.3 Cycles Shot Board showcasing every Ultra 60fps v2 upgrade."""
 import bpy
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -11,39 +11,45 @@ tmp_dir.mkdir(parents=True, exist_ok=True)
 
 s = bpy.context.scene
 r = s.render
-r.resolution_percentage = 35   # crisp 378x672 per panel -> 4x4 grid = 1512x2688!
-s.cycles.samples = 8
+r.resolution_percentage = 35   # crisp 378x672 per panel -> 6x4 grid = 2268x2688!
+s.cycles.samples = 10
 s.cycles.use_denoising = True
 s.cycles.use_adaptive_sampling = True
+s.cycles.adaptive_threshold = 0.03
 r.use_persistent_data = True
 r.image_settings.file_format = 'PNG'
 
 PANELS = [
-    (36,   "01A Ep1 Tom Shock + ????"),
-    (110,  "01B Blazing Gold Eyes"),
-    (200,  "02A Locked Quest Panel"),
-    (310,  "02B Bronze Mirror"),
-    (565,  "03B Courtyard Shove"),
-    (908,  "04B Shrine + 5-Petal Seal"),
-    (1476, "06C Wooden Blade Catch"),
-    (1828, "07B Midnight Qi Rings"),
-    (2031, "08B Cliff Posts Clash"),
-    (2182, "08D Sunset Boulder Split"),
-    (2446, "09C Split Plum Petal"),
-    (2812, "11A Horned General Slam"),
-    (3247, "12B Gate Opens Tom+Gary"),
-    (3475, "13C 4-Move R15 Spin Kick"),
-    (4033, "14D Barehand Shatter 18"),
-    (4435, "15B Decoded Qi Reward"),
-    (4860, "16C 11:47 Cracking E"),
-    (4980, "16D Red Gate + Gold Eyes"),
+    (39,    "01A Ep1 Tom Shock + ????"),
+    (189,   "01C Blazing Gold Eyes"),
+    (558,   "02C Bronze Mirror Prince"),
+    (996,   "03B Armored Guard Shove"),
+    (1113,  "03C Mocking Elders Laugh"),
+    (1575,  "03H Uncapped Grind Smile"),
+    (2046,  "04E AI 5-Petal Stone Seal"),
+    (3090,  "06E Barehand Wood Catch"),
+    (3318,  "06G Tom Hearty Laugh"),
+    (3690,  "07C Meridian Break Rings"),
+    (4194,  "08C Cliff Posts Clash"),
+    (4581,  "08H Sunset Boulder Split"),
+    (5085,  "09E Split Plum Petal"),
+    (5364,  "10B War-Armored Soldier"),
+    (5988,  "11C Horned General Roar"),
+    (6564,  "12C Red Gate + Guards"),
+    (6852,  "12F Tom & Gary Step Out"),
+    (7095,  "13C Vanguard Steel Clash"),
+    (7256,  "13E 60fps R15 Spin Kick"),
+    (8360,  "14F Barehand 18 Shards"),
+    (8472,  "14G General Horrified"),
+    (9145,  "15C Decoded Gold Qi Core"),
+    (10068, "16F 11:47 Cracking E"),
+    (10278, "16G Red Gate + Gold Eyes"),
 ]
 
-# Render 16 core panels (4x4) + 2 extra finale panels saved separately for ultra-clear inspection
 imgs = []
 for f, label in PANELS:
     s.frame_set(f)
-    fp = tmp_dir / f'f_{f:04d}.png'
+    fp = tmp_dir / f'f_{f:05d}.png'
     r.filepath = str(fp)
     bpy.ops.render.render(write_still=True)
     im = Image.open(fp).convert('RGB')
@@ -51,16 +57,16 @@ for f, label in PANELS:
     d.rectangle((0, 0, im.width, 34), fill=(10, 14, 24))
     d.text((10, 8), f'f={f} | {label}', fill=(255, 224, 96))
     imgs.append(im)
-    print(f'[ShotBoard] Rendered f={f:04d} ({label})', flush=True)
+    print(f'[ShotBoard] Rendered f={f:05d} ({label})', flush=True)
 
-# 6x3 landscape contact sheet (2268x2016) so every single one of all 18 panels is crystal clear!
+# 6x4 contact sheet (2268x2688) covering all 24 showcase panels!
 pw, ph = imgs[0].size
-cols, rows = 6, 3
+cols, rows = 6, 4
 board = Image.new('RGB', (pw * cols, ph * rows), (8, 10, 16))
 for i, im in enumerate(imgs):
     board.paste(im, ((i % cols) * pw, (i // cols) * ph))
 
 out_jpg = qc_dir / 'ep2-blender-shot-board.jpg'
-board.save(out_jpg, quality=92)
-board.save(root / 'Shot board.jpg', quality=92)
-print(f'[ShotBoard DONE] Saved 18-panel Cycles QA board -> {out_jpg}', flush=True)
+board.save(out_jpg, quality=94)
+board.save(root / 'Shot board.jpg', quality=94)
+print(f'[ShotBoard DONE] Saved 24-panel Ultra 60fps Cycles QA board -> {out_jpg}', flush=True)

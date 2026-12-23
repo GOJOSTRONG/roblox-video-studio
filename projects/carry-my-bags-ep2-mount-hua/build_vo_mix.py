@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 """
-3-Bus Studio Audio Engine, Locked Channel Voiceover & Active-Word Karaoke
-Generator for 'Carry My Bags — Episode 2: Mount Hua' (171.0s, 30 fps).
+3-Bus Studio Audio Engine (v2 — Ultra Director's Cut with 19 New Real Recorded SFX!)
+====================================================================================
+Integrates the user's newly downloaded real studio SFX (`assets/sfx/studio/`):
+  - Mocking elders/guards laughing (`universfield-men-laughing-03-242216.mp3`)
+  - Dashing / flash-steps (`dragon-studio-whoosh-effect-382717.mp3`)
+  - Crystal / Qi decode sparkle (`humordome-fairy-sparkle-451415.mp3`)
+  - Super long sword unsheathing scrape (`daviddumaisaudio-super-long-unsheathing-sword-scrape-185436.mp3`)
+  - Sword swing, slice & ring (`daviddumaisaudio-sword-slash-and-swing-185432.mp3`, `dragon-studio-sword-slice-2-393845.mp3`, `musicholder-sword-sound-260274.mp3`)
+  - Metallic sword clash & sword-on-armor impact (`u_fe12rqkbth-sword-clash-241729.mp3`, `dragon-studio-armor-impact-from-sword-393843.mp3`)
+  - Hard & heavy ground/palm impacts (`dragon-studio-hard-heavy-impact-515256.mp3`, `dragon-studio-heavy-impact-loud-515259.mp3`)
+  - Wooden catch smash, boulder/steel shatter & falling stones (`floraphonic-wood-smash-3-170418.mp3`, `stu9-large-break-363165.mp3`, `freesound_community-stones-falling-6375.mp3`)
+  - Massive creaking Grand Gate door opening (`dragon-studio-opening-door-450444.mp3`)
+  - Siege war horn & drums + soldier war chant (`soundmarker33-war-horn-and-drums-512545.mp3`, `freesound_community-us-soldier-war-chant-88647.mp3`)
+  - Portal close snap & dark Red Gate demonic drone (`chisper-magic-portal-close-645306.mp3`, `alesiadavina-dark-portal-opening-sound-effect-demonic-drone-543157.mp3`)
 
-Matches Episode 1's exact broadcast channel sound:
-  1. Bus 1 (VO_SIG): en-US-AndrewMultilingualNeural (+16% rate, +38Hz pitch),
-     EXACTLY resampled to 48 kHz stereo BEFORE the 1.09x sparkle pitch lift,
-     slot-locked to blender/Timing.json with the em-dash attach_punctuation fix.
-  2. Bus 2 (BGM_BED): Orchestral/wuxia stems (bamboo_flute, soft_synth,
-     lonely_piano, uneasy_strings, war_drums, epic_heroic, riser) — ONLY BGM
-     is sidechain-ducked under VO_SIG.
-  3. Bus 3 (SFX_BUS): UNDUCKED studio foley & frame-exact combat SFX synced to
-     both Episode 2 story beats AND fight-score.mjs (`blender/cache/foley.json`).
-  4. Mastering: -14 LUFS / -1.65 dBTP (guaranteeing post-AAC <= -1.0 dBTP)
-     with sample-accurate 0.000000 RMS enforcement on all 3 silence drops.
+Masters to -14 LUFS / -1.65 dBTP with exact 0.000000 RMS silence across all 3 drops!
 """
 import argparse
 import asyncio
 import hashlib
 import json
-import os
 import re
 import subprocess
 import wave
@@ -37,12 +38,13 @@ BANNED_SFX = {
 }
 
 IMPACT_WORDS = {
-    "FROZE", "BLAZED", "REWARD", "LOCKED", "DEATH", "REAL", "QUESTION", "MARKS",
-    "COWARD", "KNEELING", "MONSTER", "HEART", "BLINKED", "TRAIN", "QI", "GOLDEN",
-    "BOULDER", "SLICED", "THOUSAND", "BURN", "GENERAL", "GATE", "SINGING",
-    "SPARKS", "PARRY", "PIVOT", "THUNDER", "CHARGED", "SKULL", "BAREHANDED",
-    "SHATTERED", "LAUNCHED", "UNLOCKED", "CARRYOVER", "VORTEX", "CRACKING",
-    "SIRENS", "TRAP", "PART", "THREE",
+    "FROZE", "BLAZED", "REWARD", "LOCKED", "DEATH", "REAL", "RUINED", "FAILURE",
+    "LAUGHTER", "FROZEN", "STRONGER", "GRIND", "GRANDMASTER", "HEART", "BLINKED",
+    "TRAIN", "BROKE", "MERIDIANS", "QI", "GOLDEN", "BOULDER", "GRANITE", "SLICED",
+    "THOUSAND", "WAR-ARMORED", "BURN", "GENERAL", "GATE", "SINGING", "SPARKS",
+    "DASHED", "PARRY", "SPIN-KICK", "VANISH", "SKY-SLAM", "SHATTERING", "THUNDER",
+    "CHARGED", "SKULL", "BAREHANDED", "SHATTERED", "LAUNCHED", "UNLOCKED",
+    "CARRYOVER", "VORTEX", "SIRENS", "TRAP", "PART", "THREE",
 }
 
 
@@ -112,7 +114,6 @@ def energy_bounds(pcm_i16, thresh_db=-42.0, win_s=0.01):
 
 
 def build_mount_hua_foley(foley_dir):
-    """Synthesize crisp 48 kHz martial & atmospheric micro-foley WAVs."""
     foley_dir = Path(foley_dir)
     foley_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(77)
@@ -126,45 +127,14 @@ def build_mount_hua_foley(foley_dir):
         write_wav(p, np.clip(st * 32767.0, -32767, 32767).astype("<i2"))
         return str(p)
 
-    # 1. Holographic quest panel pop & flicker zap (0.40s)
+    # Holographic panel pop
     t = np.arange(int(SR * 0.40)) / SR
     f_sw = 560.0 + 1780.0 * (1.0 - np.exp(-t * 15.0))
     sw = np.sin(2 * np.pi * np.cumsum(f_sw) / SR) * np.minimum(1.0, t / 0.015) * np.exp(-t * 11.0) * 0.65
     ch = np.sin(2 * np.pi * 2480.0 * t) * np.exp(-((t - 0.09) / 0.08) ** 2) * 0.45
     save_mono("holo_pop.wav", sw + ch)
 
-    # 2. Barehanded wooden blade catch (sharp dry cedar clap + palm thud, 0.28s)
-    t = np.arange(int(SR * 0.28)) / SR
-    n = rng.standard_normal(len(t))
-    clap = n * np.exp(-t * 58.0) * 0.95
-    wood = (
-        0.75 * np.sin(2 * np.pi * 410 * t) * np.exp(-t * 28.0)
-        + 0.55 * np.sin(2 * np.pi * 890 * t) * np.exp(-t * 36.0)
-        + 0.35 * np.sin(2 * np.pi * 1620 * t) * np.exp(-t * 48.0)
-    )
-    save_mono("wood_catch.wav", clap + wood)
-
-    # 3. Sharp Mount Hua sword steel ring / clash (metallic harmonic shimmer, 0.72s)
-    t = np.arange(int(SR * 0.72)) / SR
-    n = rng.standard_normal(len(t))
-    hit = n * np.exp(-t * 90.0) * 0.65
-    ring = (
-        0.80 * np.sin(2 * np.pi * 2180 * t) * np.exp(-t * 6.5)
-        + 0.65 * np.sin(2 * np.pi * 3490 * t) * np.exp(-t * 9.5)
-        + 0.45 * np.sin(2 * np.pi * 5620 * t) * np.exp(-t * 13.0)
-        + 0.30 * np.sin(2 * np.pi * 7940 * t) * np.exp(-t * 18.0)
-    )
-    save_mono("steel_clash.wav", hit + ring)
-
-    # 4. Razor wind-slice of a single falling plum petal (silky high whip, 0.36s)
-    t = np.arange(int(SR * 0.36)) / SR
-    n = rng.standard_normal(len(t))
-    air = np.convolve(np.diff(n, prepend=0), np.ones(6) / 6.0, mode="same")
-    env = np.exp(-((t - 0.10) / 0.045) ** 2)
-    zing = 0.55 * np.sin(2 * np.pi * (4200 - 1400 * t) * t) * np.exp(-t * 14.0)
-    save_mono("petal_slice.wav", air * env * 1.4 + zing)
-
-    # 5. Deep Mount Hua bronze temple bell (2.8s)
+    # Mount Hua bronze temple bell
     t = np.arange(int(SR * 2.8)) / SR
     bell = (
         0.65 * np.sin(2 * np.pi * 196.0 * t) * np.exp(-t * 1.15)
@@ -174,7 +144,7 @@ def build_mount_hua_foley(foley_dir):
     ) * np.minimum(1.0, t / 0.006)
     save_mono("temple_bell.wav", bell)
 
-    # 6. Golden Mount Hua Qi cultivation resonance hum (3.2s)
+    # Golden Qi harmonic meridian resonance hum
     t = np.arange(int(SR * 3.2)) / SR
     env = np.minimum(1.0, t / 0.35) * np.minimum(1.0, (3.2 - t) / 0.70)
     trem = 0.88 + 0.12 * np.sin(2 * np.pi * 2.6 * t)
@@ -183,27 +153,13 @@ def build_mount_hua_foley(foley_dir):
         + 0.38 * np.sin(2 * np.pi * 220.0 * t)
         + 0.28 * np.sin(2 * np.pi * 293.66 * t)
         + 0.18 * np.sin(2 * np.pi * 440.0 * t)
-        + 0.10 * np.sin(2 * np.pi * 587.33 * t)
     ) * env * trem
     save_mono("qi_pulse.wav", qi)
 
-    # 7. Vibrating Mount Hua sword Qi hum (2.4s)
-    t = np.arange(int(SR * 2.4)) / SR
-    env = np.minimum(1.0, t / 0.18) * np.minimum(1.0, (2.4 - t) / 0.35)
-    trem = 0.78 + 0.22 * np.sin(2 * np.pi * 14.5 * t)
-    sw = (
-        0.55 * np.sin(2 * np.pi * 440.0 * t)
-        + 0.40 * np.sin(2 * np.pi * 659.25 * t)
-        + 0.30 * np.sin(2 * np.pi * 1318.5 * t)
-        + 0.20 * np.sin(2 * np.pi * 1760.0 * t)
-    ) * env * trem
-    save_mono("sword_hum.wav", sw)
-
-    # 8. Greatsword shatter into 18 flying shards (sub crunch + cascading metallic shards, 1.35s)
+    # 18-shard metallic cascade layer
     t = np.arange(int(SR * 1.35)) / SR
     n = rng.standard_normal(len(t))
-    sh = np.sin(2 * np.pi * (110 * np.exp(-t * 8) + 36) * t) * np.exp(-t * 5.0) * 0.9
-    sh += n * np.exp(-t * 36.0) * 0.85
+    sh = np.sin(2 * np.pi * (110 * np.exp(-t * 8) + 36) * t) * np.exp(-t * 5.0) * 0.8 + n * np.exp(-t * 36.0) * 0.75
     for idx in range(16):
         ht = 0.01 + idx * 0.048 + (idx % 3) * 0.012
         m = t >= ht
@@ -211,41 +167,6 @@ def build_mount_hua_foley(foley_dir):
         f0 = 3100.0 + (idx * 570) % 4200
         sh[m] += (0.55 - 0.025 * idx) * np.sin(2 * np.pi * f0 * dt) * np.exp(-dt * 18.0)
     save_mono("blade_shatter.wav", sh)
-
-    # 9. Quest Reward Decode Golden Shimmer Cascade (1.45s)
-    t = np.arange(int(SR * 1.45)) / SR
-    crys = np.zeros_like(t)
-    notes = [(0.00, 1567.98, 0.72), (0.08, 2093.00, 0.85), (0.16, 2637.02, 0.92), (0.25, 3135.96, 0.84), (0.35, 4186.01, 0.70)]
-    for st_n, freq, amp in notes:
-        m = t >= st_n
-        dt = t[m] - st_n
-        bell = (
-            np.sin(2 * np.pi * freq * dt) * np.exp(-dt * 3.8)
-            + 0.45 * np.sin(2 * np.pi * (freq * 2.003) * dt) * np.exp(-dt * 7.2)
-        )
-        crys[m] += amp * bell * np.minimum(1.0, dt / 0.003)
-    save_mono("reward_decode.wav", crys)
-
-    # 10. Cyan Logout Vortex Plunge (2.35s)
-    t = np.arange(int(SR * 2.35)) / SR
-    sub_f = 104.0 * np.exp(-t * 1.2) + 34.0
-    sub_tear = np.sin(2 * np.pi * np.cumsum(sub_f) / SR) * np.minimum(1.0, t / 0.04) * np.exp(-t * 1.3)
-    swirl_f = 220.0 + 580.0 * (1.0 - np.exp(-t * 1.7))
-    vortex = (0.45 * np.sin(2 * np.pi * np.cumsum(swirl_f) / SR)) * np.sin(np.pi * np.minimum(1.0, t / 2.25)) ** 1.1
-    n = rng.standard_normal(len(t))
-    whoosh_air = np.convolve(np.diff(n, prepend=0), np.ones(16) / 16.0, mode="same") * np.minimum(1.0, t / 0.16) * np.exp(-t * 1.1) * 1.2
-    save_mono("vortex_plunge.wav", sub_tear * 0.9 + vortex * 0.65 + whoosh_air)
-
-    # 11. Cracking E-Rank Stone/Glass Seal Fracture (0.65s)
-    t = np.arange(int(SR * 0.65)) / SR
-    n = rng.standard_normal(len(t))
-    crack = n * np.exp(-t * 48.0) * 0.9
-    for ht, f0 in [(0.0, 2900), (0.09, 3650), (0.19, 4420), (0.31, 5180)]:
-        m = t >= ht
-        dt = t[m] - ht
-        crack[m] += 0.6 * np.sin(2 * np.pi * f0 * dt) * np.exp(-dt * 26.0)
-    save_mono("seal_crack.wav", crack)
-
     return foley_dir
 
 
@@ -283,11 +204,7 @@ async def synth_all_segments(segments, voice, default_rate, default_pitch, cache
                                 elif chunk["type"] == "WordBoundary":
                                     st = chunk["offset"] / 1e7
                                     words.append(
-                                        {
-                                            "text": chunk["text"],
-                                            "start": st,
-                                            "end": st + chunk["duration"] / 1e7,
-                                        }
+                                        {"text": chunk["text"], "start": st, "end": st + chunk["duration"] / 1e7}
                                     )
 
                     await asyncio.wait_for(_stream(), timeout=22.0)
@@ -306,7 +223,6 @@ async def synth_all_segments(segments, voice, default_rate, default_pitch, cache
 
 
 def attach_punctuation(words, text):
-    # Em-dash fix: split "world—high" -> "world—", "high" so WordBoundary never duplicates the second word!
     toks = [t for t in re.split(r"\s+", (text or "").replace("—", "— ")) if t]
     ci = 0
     out = []
@@ -411,8 +327,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     )
                 else:
                     parts.append(f"{{\\c&H00FFFFFF&\\fscx{scale_fit}\\fscy{scale_fit}}}{esc}")
-            text_line = " ".join(parts)
-            events.append(f"Dialogue: 0,{fmt_ass_time(st)},{fmt_ass_time(en)},Karaoke,,0,0,0,,{text_line}")
+            events.append(f"Dialogue: 0,{fmt_ass_time(st)},{fmt_ass_time(en)},Karaoke,,0,0,0,,{' '.join(parts)}")
     ass_path.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
 
 
@@ -467,12 +382,12 @@ def render_track_bus(cues, total_dur, out_wav, label):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Build Ep 2 Mount Hua 3-bus VO + BGM + SFX master mix")
-    ap.add_argument("--timing", required=True, help="Path to blender/Timing.json")
-    ap.add_argument("--bed", default="", help="Optional unused legacy bed arg for workflow compatibility")
-    ap.add_argument("--out-dir", required=True, help="Output directory for master-mix.wav & vo-words.json")
-    ap.add_argument("--srt-out", required=True, help="Output SRT path")
-    ap.add_argument("--ass-out", required=True, help="Output ASS karaoke path")
+    ap = argparse.ArgumentParser(description="Build Ep 2 Ultra Director's Cut 3-bus audio mix")
+    ap.add_argument("--timing", required=True)
+    ap.add_argument("--bed", default="")
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--srt-out", required=True)
+    ap.add_argument("--ass-out", required=True)
     ap.add_argument("--voice", default="en-US-AndrewMultilingualNeural")
     ap.add_argument("--rate", default="+16%")
     ap.add_argument("--pitch", default="+38Hz")
@@ -487,6 +402,7 @@ def main():
 
     proj_dir = Path(__file__).resolve().parent
     repo = proj_dir.parent.parent
+    studio_sfx_dir = repo / "assets" / "sfx" / "studio"
     bgm_dir = repo / "projects" / "carry-my-bags-ep1" / "assets" / "bgm"
     sfx_dir = repo / "projects" / "carry-my-bags-ep1" / "assets" / "sfx"
     ui_sfx_dir = repo / ".agents" / "skills" / "media-use" / "audio" / "assets" / "sfx"
@@ -497,10 +413,11 @@ def main():
 
     def sfx(name):
         assert name not in BANNED_SFX, f"Banned SFX: {name}"
-        for d in (sfx_dir, ui_sfx_dir, foley_dir):
+        for d in (studio_sfx_dir, sfx_dir, ui_sfx_dir, foley_dir):
             p = d / name
             if p.exists() and p.stat().st_size > 200:
                 return str(p)
+        print(f"  [WARN] SFX missing: {name}", flush=True)
         return None
 
     timing = json.loads(timing_path.read_text(encoding="utf-8"))
@@ -513,8 +430,29 @@ def main():
         if s.get("silence") or s.get("silence_drop")
     ]
 
-    print("[0/4] Generating crisp 48 kHz Mount Hua martial foley WAVs...", flush=True)
+    print("[0/4] Generating subtle resonance foley + loading 19 new user studio SFX...", flush=True)
     build_mount_hua_foley(foley_dir)
+
+    # Shorthand aliases for the newly downloaded user studio SFX!
+    S_LAUGH      = "universfield-men-laughing-03-242216.mp3"
+    S_DASH       = "dragon-studio-whoosh-effect-382717.mp3"
+    S_SPARKLE    = "humordome-fairy-sparkle-451415.mp3"
+    S_UNSHEATHE  = "daviddumaisaudio-super-long-unsheathing-sword-scrape-185436.mp3"
+    S_SWING      = "daviddumaisaudio-sword-slash-and-swing-185432.mp3"
+    S_SLICE      = "dragon-studio-sword-slice-2-393845.mp3"
+    S_SWORD_RING = "musicholder-sword-sound-260274.mp3"
+    S_CLASH      = "u_fe12rqkbth-sword-clash-241729.mp3"
+    S_ARMOR_HIT  = "dragon-studio-armor-impact-from-sword-393843.mp3"
+    S_HARD_HIT   = "dragon-studio-hard-heavy-impact-515256.mp3"
+    S_HEAVY_LOUD = "dragon-studio-heavy-impact-loud-515259.mp3"
+    S_WOOD_SMASH = "floraphonic-wood-smash-3-170418.mp3"
+    S_BREAK      = "stu9-large-break-363165.mp3"
+    S_STONES     = "freesound_community-stones-falling-6375.mp3"
+    S_DOOR       = "dragon-studio-opening-door-450444.mp3"
+    S_WAR_HORN   = "soundmarker33-war-horn-and-drums-512545.mp3"
+    S_WAR_CHANT  = "freesound_community-us-soldier-war-chant-88647.mp3"
+    S_PORTAL_END = "chisper-magic-portal-close-645306.mp3"
+    S_DARK_GATE  = "alesiadavina-dark-portal-opening-sound-effect-demonic-drone-543157.mp3"
 
     # -----------------------------------------------------------------------
     # [1/4] BUS 1: LOCKED CHANNEL VOICEOVER (TRUE 48 kHz BEFORE 1.09x LIFT)
@@ -526,7 +464,7 @@ def main():
     if args.skip_tts:
         write_wav(vo_wav, np.zeros((total_samples, CH), dtype="<i2"))
     else:
-        print(f"[1/4] Synthesizing {sum(1 for s in segments if (s.get('text') or '').strip())} Ep 2 segments...", flush=True)
+        print(f"[1/4] Synthesizing {sum(1 for s in segments if (s.get('text') or '').strip())} Ep 2 Ultra segments...", flush=True)
         synthed = asyncio.run(synth_all_segments(segments, args.voice, args.rate, args.pitch, cache_dir))
         vo_canvas = np.zeros((total_samples, CH), dtype=np.float32)
         base_chain = "aresample=48000,aformat=channel_layouts=stereo,asetrate=48000*1.09,aresample=48000"
@@ -541,7 +479,7 @@ def main():
             next_is_silence = idx + 1 < len(segments) and bool(
                 segments[idx + 1].get("silence") or segments[idx + 1].get("silence_drop")
             )
-            guard = 0.08 if (next_is_silence or idx == len(segments) - 1) else min(0.24, float(seg.get("pause", 0.35)) * 0.55)
+            guard = 0.08 if (next_is_silence or idx == len(segments) - 1) else min(0.22, float(seg.get("pause", 0.35)) * 0.55)
             max_slot = max(0.40, (s_end - s_start) - guard)
 
             pcm = decode_audio(mp3, f"{base_chain},atempo=0.91743119")
@@ -579,17 +517,9 @@ def main():
                 abs_st = min(s_start + max_slot - 0.05, s_start + wst)
                 abs_en = min(s_start + max_slot, s_start + wen)
                 all_words.append(
-                    {
-                        "text": w["text"],
-                        "display": w["display"],
-                        "start": round(abs_st, 3),
-                        "end": round(abs_en, 3),
-                        "seg": seg["id"],
-                    }
+                    {"text": w["text"], "display": w["display"], "start": round(abs_st, 3), "end": round(abs_en, 3), "seg": seg["id"]}
                 )
-            seg_report.append(
-                {"id": seg["id"], "start": s_start, "end": s_end, "speech_dur": round(dur_s, 3), "tempo": round(tempo, 3)}
-            )
+            seg_report.append({"id": seg["id"], "start": s_start, "end": s_end, "speech_dur": round(dur_s, 3), "tempo": round(tempo, 3)})
             print(f"  [slot] {seg['id']:16s} {s_start:6.2f}-{s_end:6.2f}s (slot={s_end-s_start:5.2f}s | speech={dur_s:5.2f}s | tempo={tempo:.3f}x)", flush=True)
 
         write_wav(vo_wav, np.clip(vo_canvas, -32767, 32767).astype("<i2"))
@@ -600,164 +530,167 @@ def main():
     print("[2/4] Building Mount Hua orchestral/wuxia BGM bed...", flush=True)
     bgm_wav = out_dir / "bgm-bed.wav"
     bgm_cues = [
-        # Act I: Ep 1 Continuation Terrace -> Trapped Panel -> Courtyard Mockery -> Steps (0 -> 33)
-        (bgm("soft_synth.mp3"),     0.00, 15.20, 0.22, 0.15, 1.10, True, 0.0),
-        (bgm("lonely_piano.mp3"),  14.40, 18.80, 0.22, 0.90, 1.10, True, 0.0),
-        # Act II: Master Tom Sweep -> Wooden Catch -> Midnight Qi -> Cliff Forms -> Return (33 -> 83)
-        (bgm("bamboo_flute.mp3"),  32.40, 23.00, 0.25, 0.80, 0.90, True, 0.0),
-        (bgm("soft_synth.mp3"),    54.60, 20.00, 0.23, 0.80, 1.00, True, 0.0),
-        (bgm("uneasy_strings.mp3"),73.80, 10.20, 0.23, 0.70, 0.80, True, 0.0),
-        # Act III: War Horns -> Blade Sect Siege -> 4-Move Counterattack -> General Leap (83 -> 133.35)
-        (bgm("war_drums.mp3"),     83.00, 50.33, 0.27, 0.50, 0.04, True, 0.0),
-        (sfx("riser.mp3"),        129.00,  4.33, 0.34, 0.35, 0.03, False, 2.0),
-        # Act IV: Barehanded Shatter -> Sunrise Reward Decode -> Vortex -> Earth 11:47 Red Gate (134 -> 171)
-        (bgm("epic_heroic.mp3"),  134.02, 20.50, 0.30, 0.05, 1.10, True, 0.0),
-        (bgm("soft_synth.mp3"),   154.00,  4.43, 0.24, 0.35, 0.04, True, 0.0),
-        (bgm("uneasy_strings.mp3"),159.02, 11.95, 0.28, 0.08, 1.40, True, 0.0),
+        (bgm("soft_synth.mp3"),      0.00, 15.20, 0.22, 0.15, 1.10, True, 0.0),
+        (bgm("lonely_piano.mp3"),   14.40, 22.00, 0.22, 0.90, 1.10, True, 0.0),
+        (bgm("bamboo_flute.mp3"),   35.40, 23.00, 0.25, 0.80, 0.90, True, 0.0),
+        (bgm("soft_synth.mp3"),     57.60, 21.00, 0.23, 0.80, 1.00, True, 0.0),
+        (bgm("uneasy_strings.mp3"), 77.80, 10.20, 0.23, 0.70, 0.80, True, 0.0),
+        (bgm("war_drums.mp3"),      87.00, 51.33, 0.26, 0.50, 0.04, True, 0.0),
+        (sfx("riser.mp3"),         134.00,  4.33, 0.34, 0.35, 0.03, False, 2.0),
+        (bgm("epic_heroic.mp3"),   139.02, 20.50, 0.30, 0.05, 1.10, True, 0.0),
+        (bgm("soft_synth.mp3"),    159.00,  4.43, 0.24, 0.35, 0.04, True, 0.0),
+        (bgm("uneasy_strings.mp3"),164.02, 11.95, 0.26, 0.08, 1.40, True, 0.0),
     ]
     render_track_bus(bgm_cues, duration, bgm_wav, "BGM")
 
     # -----------------------------------------------------------------------
-    # [3/4] BUS 3: UNDUCKED FRAME-EXACT STUDIO & COMBAT FOLEY
+    # [3/4] BUS 3: UNDUCKED REAL RECORDED STUDIO SFX (SYNCED TO 113 SHOTS!)
     # -----------------------------------------------------------------------
-    print("[3/4] Placing frame-exact Mount Hua & fight-score foley...", flush=True)
+    print("[3/4] Mixing 19 real recorded user studio SFX synced to 113 shots & fight-score...", flush=True)
     sfx_wav = out_dir / "sfx-bus.wav"
     sfx_cues = [
-        # Sc 01 (0-5): Direct Ep 1 continuation — Master Tom shock + flickering neon-blue REWARD: ????
-        (sfx("temple_bell.wav"),       0.05,  2.80, 0.56, 0.005, 0.55, False, 0.0),
-        (sfx("holo_pop.wav"),          1.20,  0.40, 0.62, 0.005, 0.08, False, 0.0),
-        (sfx("electric_spark.mp3"),    1.35,  0.45, 0.60, 0.005, 0.08, False, 0.0),
-        (sfx("qi_pulse.wav"),          2.40,  2.40, 0.44, 0.15,  0.45, False, 0.0),
+        # Sc 01 (0-5): Ep 1 Continuation — Temple Bell + Flickering Neon-Blue Crystal Sparkle!
+        (sfx("temple_bell.wav"),     0.05,  2.80, 0.54, 0.005, 0.55, False, 0.0),
+        (sfx("holo_pop.wav"),        1.15,  0.40, 0.62, 0.005, 0.08, False, 0.0),
+        (sfx(S_SPARKLE),             1.25,  1.80, 0.66, 0.01,  0.30, False, 0.0),
+        (sfx("electric_spark.mp3"),  2.55,  0.45, 0.54, 0.005, 0.08, False, 0.0),
 
-        # Sc 02 (5-15): Trapped Quest Panel (Logout Locked / Neon-Blue ????) + Bronze Mirror
-        (sfx("error.mp3"),             5.10,  0.72, 0.92, 0.005, 0.12, False, 0.52),
-        (sfx("glitch-2.mp3"),          5.20,  0.80, 0.52, 0.01,  0.16, False, 0.02),
-        (sfx("electric_spark.mp3"),    7.60,  0.42, 0.58, 0.005, 0.08, False, 0.0),
-        (sfx("morning_birds.mp3"),     8.40,  6.20, 0.16, 0.35,  0.50, True,  0.0),
-        (sfx("whoosh-short.mp3"),     12.90,  0.38, 0.46, 0.005, 0.08, False, 0.10),
+        # Sc 02 (5-15): Locked Quest Panel Error + Crystal Shimmer + Mirror!
+        (sfx("error.mp3"),           5.10,  0.72, 0.88, 0.005, 0.12, False, 0.52),
+        (sfx(S_SPARKLE),             6.75,  1.50, 0.55, 0.01,  0.25, False, 0.0),
+        (sfx("morning_birds.mp3"),   8.40,  6.20, 0.16, 0.35,  0.50, True,  0.0),
+        (sfx(S_DASH),               12.00,  0.55, 0.52, 0.005, 0.08, False, 0.0),
 
-        # Sc 03 (15-23): Vermilion Courtyard Mockery & Stone Shove
-        (sfx("mock_laugh.mp3"),       16.40,  1.80, 0.34, 0.08,  0.30, False, 0.05),
-        (sfx("whoosh-short.mp3"),     17.55,  0.32, 0.52, 0.005, 0.06, False, 0.10),
-        (sfx("bag_thud.mp3"),         17.90,  0.65, 0.78, 0.005, 0.14, False, 0.01),
-        (sfx("impact-bass-2.mp3"),    17.92,  1.10, 0.62, 0.005, 0.25, False, 0.02),
-        (sfx("mock_laugh.mp3"),       19.80,  1.65, 0.32, 0.08,  0.28, False, 0.05),
+        # Sc 03 (15-27): Armored Guards Shove + Real Men Laughing + Why Gary Smiles!
+        (sfx(S_DASH),               16.10,  0.50, 0.62, 0.005, 0.08, False, 0.0),
+        (sfx(S_HARD_HIT),           16.45,  1.25, 0.88, 0.002, 0.25, False, 0.0),
+        (sfx(S_LAUGH),              17.85,  2.45, 0.64, 0.05,  0.35, False, 0.0),
+        (sfx(S_LAUGH),              19.85,  2.10, 0.52, 0.08,  0.30, False, 0.3),
+        (sfx("qi_pulse.wav"),       22.40,  3.20, 0.52, 0.20,  0.55, False, 0.0),
+        (sfx(S_SPARKLE),            24.10,  1.65, 0.58, 0.01,  0.30, False, 0.0),
 
-        # Sc 04 (23-33): 1,000 Misty Steps & Forgotten Shrine Stone Seal
-        (sfx("gravel_crunch.mp3"),    24.10,  0.34, 0.44, 0.005, 0.06, False, 0.0),
-        (sfx("gravel_crunch.mp3"),    25.25,  0.34, 0.44, 0.005, 0.06, False, 0.0),
-        (sfx("gravel_crunch.mp3"),    26.40,  0.34, 0.44, 0.005, 0.06, False, 0.0),
-        (sfx("temple_bell.wav"),      28.50,  2.80, 0.48, 0.01,  0.55, False, 0.0),
-        (sfx("qi_pulse.wav"),         29.60,  3.10, 0.44, 0.25,  0.55, False, 0.0),
+        # Sc 04 (27-36): 1,000 Mist Steps + Shrine Seal Awakening!
+        (sfx("gravel_crunch.mp3"),  27.80,  0.34, 0.46, 0.005, 0.06, False, 0.0),
+        (sfx("gravel_crunch.mp3"),  28.95,  0.34, 0.46, 0.005, 0.06, False, 0.0),
+        (sfx("gravel_crunch.mp3"),  30.10,  0.34, 0.46, 0.005, 0.06, False, 0.0),
+        (sfx("temple_bell.wav"),    31.90,  2.80, 0.48, 0.01,  0.55, False, 0.0),
+        (sfx(S_SPARKLE),            33.50,  1.60, 0.50, 0.02,  0.28, False, 0.0),
 
-        # Sc 05 (33-43): Master Tom's Granite-Slicing Petal Sweep
-        (sfx("whoosh-short.mp3"),     36.10,  0.38, 0.56, 0.005, 0.08, False, 0.10),
-        (sfx("rock_crack.mp3"),       36.45,  0.75, 0.62, 0.005, 0.18, False, 0.0),
-        (sfx("electric_spark.mp3"),   36.50,  0.40, 0.48, 0.005, 0.08, False, 0.0),
-        (sfx("whoosh-short.mp3"),     40.50,  0.38, 0.60, 0.005, 0.08, False, 0.10),
-        (sfx("rock_crack.mp3"),       40.85,  0.80, 0.66, 0.005, 0.18, False, 0.0),
+        # Sc 05 (36-46): Master Tom Granite-Carving Sword Sweep!
+        (sfx(S_SWING),              38.90,  1.15, 0.72, 0.005, 0.15, False, 0.0),
+        (sfx(S_SLICE),              39.35,  1.10, 0.68, 0.005, 0.18, False, 0.0),
+        (sfx(S_STONES),             39.55,  1.80, 0.54, 0.02,  0.35, False, 0.0),
+        (sfx(S_SWING),              43.10,  1.15, 0.76, 0.005, 0.15, False, 0.0),
+        (sfx(S_BREAK),              43.55,  1.30, 0.70, 0.005, 0.25, False, 0.0),
 
-        # Sc 06 (43-55): Wooden Blade Thrust -> SILENCE #1 (47.45-48.00) -> Barehanded Catch!
-        (sfx("whoosh-cinematic.mp3"), 46.15,  1.25, 0.68, 0.02,  0.04, False, 1.50),
-        # --- [SILENCE DROP #1: 47.45-48.00] ---
-        (sfx("wood_catch.wav"),       48.02,  0.28, 0.96, 0.002, 0.04, False, 0.0),
-        (sfx("impact-bass-2.mp3"),    48.02,  1.20, 0.72, 0.005, 0.26, False, 0.02),
-        (sfx("temple_bell.wav"),      51.80,  2.60, 0.42, 0.01,  0.50, False, 0.0),
+        # Sc 06 (46-58): Wooden Blade Whip -> SILENCE #1 (50.45-51.00) -> Wood Smash Catch + Hearty Laugh!
+        (sfx(S_SWING),              48.90,  1.25, 0.78, 0.005, 0.08, False, 0.0),
+        (sfx(S_DASH),               49.75,  0.55, 0.72, 0.005, 0.04, False, 0.0),
+        # --- [SILENCE DROP #1: 50.45-51.00] ---
+        (sfx(S_WOOD_SMASH),         51.02,  1.15, 0.94, 0.002, 0.18, False, 0.0),
+        (sfx(S_HARD_HIT),           51.02,  1.20, 0.78, 0.002, 0.22, False, 0.0),
+        (sfx(S_LAUGH),              54.45,  1.65, 0.48, 0.05,  0.30, False, 0.2),
 
-        # Sc 07 (55-63): Midnight Cultivation on Carved 5-Petal Stone Seal
-        (sfx("qi_pulse.wav"),         55.40,  3.20, 0.60, 0.20,  0.55, False, 0.0),
-        (sfx("reward_decode.wav"),    58.85,  1.40, 0.56, 0.01,  0.25, False, 0.0),
-        (sfx("qi_pulse.wav"),         59.30,  3.20, 0.64, 0.20,  0.55, False, 0.0),
+        # Sc 07 (58-66): Breaking Blocked Meridians + Crystal Sparkle & Golden Qi!
+        (sfx("qi_pulse.wav"),       58.30,  3.20, 0.64, 0.20,  0.55, False, 0.0),
+        (sfx(S_BREAK),              60.85,  1.45, 0.76, 0.002, 0.22, False, 0.0),
+        (sfx(S_SPARKLE),            61.10,  1.80, 0.76, 0.01,  0.28, False, 0.0),
+        (sfx("qi_pulse.wav"),       62.40,  3.20, 0.68, 0.15,  0.55, False, 0.0),
 
-        # Sc 08 (63-74): Cliff Posts Sparring (sword_clash.js!) + Petal Slice + Boulder Split
-        (sfx("alley_rain.mp3"),       65.80,  4.40, 0.24, 0.25,  0.35, True,  8.10),
-        (sfx("steel_clash.wav"),      64.20,  0.65, 0.78, 0.002, 0.12, False, 0.0),
-        (sfx("whoosh-short.mp3"),     65.10,  0.35, 0.54, 0.005, 0.08, False, 0.10),
-        (sfx("steel_clash.wav"),      66.45,  0.65, 0.82, 0.002, 0.12, False, 0.0),
-        (sfx("steel_clash.wav"),      67.65,  0.65, 0.82, 0.002, 0.12, False, 0.0),
-        (sfx("petal_slice.wav"),      69.10,  0.36, 0.74, 0.002, 0.05, False, 0.0),
-        (sfx("whoosh-short.mp3"),     71.40,  0.32, 0.62, 0.005, 0.06, False, 0.10),
-        (sfx("rock_crack.mp3"),       71.80,  1.25, 0.94, 0.005, 0.22, False, 0.0),
-        (sfx("impact-bass-1.mp3"),    71.80,  1.50, 0.86, 0.005, 0.30, False, 0.04),
+        # Sc 08 (66-78): Dawn Sword Swings -> Rain Cliff Posts Real Steel Clashes -> Boulder Split + Falling Stones!
+        (sfx(S_SWING),              66.40,  1.20, 0.72, 0.005, 0.15, False, 0.0),
+        (sfx(S_SLICE),              67.85,  1.10, 0.74, 0.005, 0.18, False, 0.0),
+        (sfx("alley_rain.mp3"),     69.20,  5.60, 0.24, 0.25,  0.35, True,  8.10),
+        (sfx(S_CLASH),              69.55,  1.20, 0.88, 0.002, 0.18, False, 0.0),
+        (sfx(S_SWORD_RING),         70.75,  0.80, 0.74, 0.002, 0.12, False, 0.0),
+        (sfx(S_CLASH),              71.95,  1.20, 0.90, 0.002, 0.18, False, 0.0),
+        (sfx(S_CLASH),              73.25,  1.20, 0.90, 0.002, 0.18, False, 0.0),
+        (sfx(S_DASH),               75.20,  0.52, 0.68, 0.005, 0.08, False, 0.0),
+        (sfx(S_HEAVY_LOUD),         75.80,  1.95, 0.96, 0.002, 0.30, False, 0.0),
+        (sfx(S_BREAK),              75.82,  1.80, 0.92, 0.002, 0.25, False, 0.0),
+        (sfx(S_STONES),             76.10,  2.40, 0.72, 0.02,  0.40, False, 0.0),
 
-        # Sc 09 (74-83): Courtyard Return & Silent Split Plum Petal
-        (sfx("morning_birds.mp3"),    74.20,  5.50, 0.18, 0.30,  0.45, True,  0.0),
-        (sfx("gravel_crunch.mp3"),    76.20,  0.32, 0.42, 0.005, 0.06, False, 0.0),
-        (sfx("gravel_crunch.mp3"),    77.10,  0.32, 0.42, 0.005, 0.06, False, 0.0),
-        (sfx("petal_slice.wav"),      80.15,  0.36, 0.88, 0.002, 0.05, False, 0.0),
-        (sfx("chime.mp3"),            80.22,  0.90, 0.52, 0.005, 0.20, False, 0.0),
+        # Sc 09 (78-87): Courtyard Return — Armored Guards & Elders Freeze -> Razor Petal Slice!
+        (sfx("morning_birds.mp3"),  78.20,  5.50, 0.18, 0.30,  0.45, True,  0.0),
+        (sfx(S_LAUGH),              78.40,  1.35, 0.42, 0.05,  0.22, False, 0.0),
+        (sfx(S_SWORD_RING),         83.95,  0.84, 0.72, 0.002, 0.15, False, 0.0),
+        (sfx(S_SLICE),              84.08,  1.25, 0.92, 0.002, 0.20, False, 0.0),
 
-        # Sc 10-11 (83-101): War Horns, Dragon Braziers & General Greatsword Stone Slam
-        (sfx("war_horn.mp3"),         83.10,  3.20, 0.82, 0.05,  0.45, False, 0.0),
-        (sfx("fire_roar.mp3"),        85.50, 15.00, 0.22, 0.40,  0.50, True,  0.0),
-        (sfx("whoosh-short.mp3"),     93.65,  0.36, 0.68, 0.005, 0.06, False, 0.10),
-        (sfx("rock_crack.mp3"),       94.00,  1.20, 0.92, 0.005, 0.22, False, 0.0),
-        (sfx("impact-bass-2.mp3"),    94.00,  1.35, 0.84, 0.005, 0.28, False, 0.02),
-        (sfx("war_horn.mp3"),         98.80,  2.40, 0.68, 0.05,  0.40, False, 0.0),
+        # Sc 10-11 (87-105): War Horn & Drums + Soldier War Chant + General Greatsword Ground Slam!
+        (sfx(S_WAR_HORN),           87.05, 16.50, 0.62, 0.10,  0.85, False, 0.0),
+        (sfx("fire_roar.mp3"),      88.50, 16.00, 0.22, 0.40,  0.50, True,  0.0),
+        (sfx(S_WAR_CHANT),          91.85,  1.87, 0.62, 0.05,  0.25, False, 0.0),
+        (sfx(S_SWING),              97.25,  1.15, 0.76, 0.005, 0.12, False, 0.0),
+        (sfx(S_HEAVY_LOUD),         97.60,  2.10, 0.96, 0.002, 0.35, False, 0.0),
+        (sfx(S_STONES),             97.85,  2.60, 0.74, 0.02,  0.40, False, 0.0),
+        (sfx(S_WAR_CHANT),         102.25,  1.87, 0.64, 0.05,  0.25, False, 0.0),
 
-        # Sc 12 (101-111): Red Gates Swing Open + Master Tom & Gary Step Out
-        (sfx("whoosh-cinematic.mp3"),104.80,  1.80, 0.62, 0.05,  0.25, False, 1.50),
-        (sfx("sword_hum.wav"),       106.20,  2.40, 0.68, 0.12,  0.30, False, 0.0),
-        (sfx("petal_slice.wav"),     109.10,  0.36, 0.62, 0.002, 0.05, False, 0.0),
+        # Sc 12 (105-115): Massive Creaking Red Doors Open + Super Long Sword Unsheathing Scrape!
+        (sfx(S_DOOR),              108.55,  1.63, 0.92, 0.02,  0.22, False, 0.0),
+        (sfx(S_UNSHEATHE),         110.20,  4.40, 0.86, 0.04,  0.38, False, 0.0),
+        (sfx(S_SLICE),             113.50,  1.15, 0.66, 0.005, 0.18, False, 0.0),
 
-        # Sc 13 (111-126): Vanguard Clashes + 4-Move Counterattack + Mountain Charge
-        (sfx("steel_clash.wav"),     111.35,  0.65, 0.82, 0.002, 0.12, False, 0.0),
-        (sfx("steel_clash.wav"),     112.60,  0.65, 0.80, 0.002, 0.12, False, 0.0),
-        (sfx("war_horn.mp3"),        120.80,  2.40, 0.64, 0.05,  0.35, False, 0.0),
-        (sfx("gravel_crunch.mp3"),   122.00,  0.42, 0.56, 0.005, 0.08, False, 0.0),
-        (sfx("gravel_crunch.mp3"),   123.10,  0.42, 0.56, 0.005, 0.08, False, 0.0),
+        # Sc 13 (115-131): Vanguard Armor & Steel Clashes + 60fps 4-Move Duel + Mountain War Chant!
+        (sfx(S_CLASH),             115.25,  1.25, 0.90, 0.002, 0.18, False, 0.0),
+        (sfx(S_ARMOR_HIT),         116.45,  1.25, 0.88, 0.002, 0.18, False, 0.0),
+        (sfx(S_CLASH),             117.65,  1.25, 0.90, 0.002, 0.18, False, 0.0),
+        (sfx(S_WAR_CHANT),         126.20,  1.87, 0.78, 0.05,  0.25, False, 0.0),
+        (sfx(S_WAR_CHANT),         128.40,  1.87, 0.72, 0.05,  0.28, False, 0.0),
 
-        # Sc 14 (126-144): General Leap -> SILENCE #2 (133.35-134.00) -> Barehanded Shatter & Qi Palm Launch!
-        (sfx("fire_roar.mp3"),       126.50,  6.80, 0.26, 0.25,  0.04, True,  0.0),
-        (sfx("whoosh-cinematic.mp3"),131.70,  1.62, 0.72, 0.04,  0.04, False, 1.50),
-        # --- [SILENCE DROP #2: 133.35-134.00] ---
-        (sfx("impact-bass-1.mp3"),   134.02,  1.60, 0.96, 0.002, 0.35, False, 0.04),
-        (sfx("blade_shatter.wav"),   134.05,  1.35, 0.95, 0.002, 0.15, False, 0.0),
-        (sfx("metal_shatter.mp3"),   134.12,  1.15, 0.82, 0.005, 0.22, False, 0.0),
-        (sfx("whoosh-short.mp3"),    135.75,  0.38, 0.68, 0.005, 0.06, False, 0.10),
-        (sfx("impact-bass-2.mp3"),   136.10,  1.45, 0.92, 0.002, 0.30, False, 0.02),
-        (sfx("qi_pulse.wav"),        136.15,  2.80, 0.62, 0.05,  0.55, False, 0.0),
+        # Sc 14 (131-149): General Leap -> SILENCE #2 (138.35-139.00) -> Shatter + Qi Palm Ground Impact!
+        (sfx("fire_roar.mp3"),     131.20,  7.10, 0.25, 0.25,  0.04, True,  0.0),
+        (sfx(S_DASH),              135.40,  0.55, 0.78, 0.005, 0.08, False, 0.0),
+        (sfx(S_SWING),             136.95,  1.30, 0.84, 0.005, 0.05, False, 0.0),
+        # --- [SILENCE DROP #2: 138.35-139.00] ---
+        (sfx(S_HEAVY_LOUD),        139.02,  2.20, 0.96, 0.002, 0.35, False, 0.0),
+        (sfx(S_BREAK),             139.04,  1.90, 0.96, 0.002, 0.24, False, 0.0),
+        (sfx("blade_shatter.wav"), 139.08,  1.35, 0.92, 0.002, 0.18, False, 0.0),
+        (sfx(S_CLASH),             139.15,  1.15, 0.80, 0.002, 0.20, False, 0.0),
+        (sfx(S_DASH),              141.45,  0.55, 0.78, 0.005, 0.08, False, 0.0),
+        (sfx(S_HARD_HIT),          142.02,  1.85, 0.96, 0.002, 0.30, False, 0.0),
+        (sfx(S_ARMOR_HIT),         142.05,  1.40, 0.86, 0.002, 0.22, False, 0.0),
+        (sfx(S_STONES),            142.45,  2.80, 0.68, 0.02,  0.40, False, 0.0),
 
-        # Sc 15 (144-154): Golden Sunrise + REWARD: ???? -> PLUM BLOSSOM QI Decode!
-        (sfx("morning_birds.mp3"),   144.20,  6.50, 0.22, 0.40,  0.50, True,  0.0),
-        (sfx("holo_pop.wav"),        146.45,  0.40, 0.68, 0.005, 0.08, False, 0.0),
-        (sfx("reward_decode.wav"),   146.50,  1.45, 0.86, 0.005, 0.25, False, 0.0),
-        (sfx("sparkle.mp3"),         146.65,  1.30, 0.60, 0.01,  0.25, False, 0.0),
-        (sfx("temple_bell.wav"),     148.55,  2.80, 0.56, 0.005, 0.60, False, 0.0),
+        # Sc 15 (149-159): Golden Sunrise + Crystal Fairy Sparkle Gold Qi Decode!
+        (sfx("morning_birds.mp3"), 149.20,  6.50, 0.20, 0.40,  0.50, True,  0.0),
+        (sfx("holo_pop.wav"),      151.40,  0.40, 0.68, 0.005, 0.08, False, 0.0),
+        (sfx(S_SPARKLE),           151.45,  1.80, 0.92, 0.005, 0.28, False, 0.0),
+        (sfx("temple_bell.wav"),   153.50,  2.80, 0.56, 0.005, 0.60, False, 0.0),
 
-        # Sc 16 (154-171): Cyan Vortex -> SILENCE #3 (158.45-159.00) -> 11:47 Cracking E + Red Gate Sirens -> PART 3!
-        (sfx("vortex_plunge.wav"),   154.30,  2.35, 0.82, 0.02,  0.25, False, 0.0),
-        (sfx("whoosh-cinematic.mp3"),155.80,  2.60, 0.64, 0.05,  0.04, False, 1.50),
-        # --- [SILENCE DROP #3: 158.45-159.00] ---
-        (sfx("alley_rain.mp3"),      159.05, 11.80, 0.22, 0.25,  0.45, True,  8.10),
-        (sfx("qi_pulse.wav"),        159.25,  3.10, 0.58, 0.10,  0.55, False, 0.0),
-        (sfx("seal_crack.wav"),      161.20,  0.65, 0.92, 0.002, 0.10, False, 0.0),
-        (sfx("electric_spark.mp3"),  161.22,  0.45, 0.70, 0.005, 0.08, False, 0.0),
-        (sfx("city_sirens.mp3"),     163.80,  7.00, 0.34, 0.35,  0.65, True,  0.0),
-        (sfx("error.mp3"),           165.05,  0.76, 0.92, 0.005, 0.14, False, 0.52),
-        (sfx("impact-bass-1.mp3"),   168.40,  2.40, 0.92, 0.005, 0.70, False, 0.04),
+        # Sc 16 (159-176): Vortex Plunge + Portal Close -> SILENCE #3 (163.45-164.00) -> 11:47 Shattering E + Dark Red Gate Drone!
+        (sfx(S_DASH),              160.80,  0.55, 0.76, 0.005, 0.08, False, 0.0),
+        (sfx(S_PORTAL_END),        161.20,  2.22, 0.88, 0.02,  0.04, False, 0.0),
+        # --- [SILENCE DROP #3: 163.45-164.00] ---
+        (sfx("alley_rain.mp3"),    164.05, 11.80, 0.20, 0.25,  0.45, True,  8.10),
+        (sfx(S_SPARKLE),           164.30,  1.70, 0.65, 0.02,  0.28, False, 0.0),
+        (sfx(S_BREAK),             166.20,  1.75, 0.94, 0.002, 0.25, False, 0.0),
+        (sfx(S_STONES),            166.40,  1.80, 0.56, 0.02,  0.35, False, 0.0),
+        (sfx(S_DARK_GATE),         168.40,  7.50, 0.56, 0.35,  0.80, False, 0.0),
+        (sfx("city_sirens.mp3"),   169.20,  6.70, 0.32, 0.30,  0.65, True,  0.0),
+        (sfx(S_HEAVY_LOUD),        173.20,  2.60, 0.92, 0.002, 0.70, False, 0.0),
     ]
 
-    # Inject frame-exact fight-score.mjs foley events (parries, rushes, spin-kick, aerial slam!)
+    # Inject frame-exact 60fps fight-score.mjs contact cues using REAL recorded SFX!
     foley_json = proj_dir / "blender" / "cache" / "foley.json"
     if foley_json.exists():
         fight_events = json.loads(foley_json.read_text(encoding="utf-8"))
         ev_map = {
-            "steel":  ("steel_clash.wav", 0.65, 0.86),
-            "rush":   ("whoosh-short.mp3", 0.32, 0.62),
-            "plant":  ("bag_thud.mp3", 0.36, 0.52),
-            "strike": ("bag_thud.mp3", 0.42, 0.78),
-            "heavy":  ("impact-bass-2.mp3", 0.95, 0.88),
-            "slam":   ("rock_crack.mp3", 1.15, 0.94),
+            "steel":  (S_CLASH,      1.05, 0.90),
+            "rush":   (S_DASH,       0.55, 0.76),
+            "plant":  (S_HARD_HIT,   0.45, 0.54),
+            "strike": (S_ARMOR_HIT,  0.95, 0.88),
+            "heavy":  (S_HARD_HIT,   1.25, 0.92),
+            "slam":   (S_HEAVY_LOUD, 1.85, 0.96),
         }
+        duel_offset = float(timing.get("duel_start_sec", 118.8)) - (3414.0 / 30.0)
         for frame_i, ev in fight_events:
             if ev in ev_map:
                 fn, d_s, g = ev_map[ev]
-                t_s = float(frame_i) / 30.0
-                sfx_cues.append((sfx(fn), t_s, d_s, g, 0.002, 0.10, False, 0.0))
+                t_s = (float(frame_i) / 30.0) + duel_offset
+                sfx_cues.append((sfx(fn), t_s, d_s, g, 0.002, 0.12, False, 0.0))
                 if ev == "slam":
-                    sfx_cues.append((sfx("impact-bass-1.mp3"), t_s, 1.35, 0.88, 0.002, 0.28, False, 0.04))
-        print(f"  [FIGHT FOLEY] Injected {len(fight_events)} exact fight-score.mjs contact cues!", flush=True)
+                    sfx_cues.append((sfx(S_STONES), t_s + 0.08, 1.80, 0.72, 0.02, 0.35, False, 0.0))
+        print(f"  [FIGHT FOLEY] Injected {len(fight_events)} exact real-SFX fight-score contact cues!", flush=True)
 
     render_track_bus(sfx_cues, duration, sfx_wav, "SFX")
 
@@ -766,14 +699,14 @@ def main():
     # -----------------------------------------------------------------------
     print("[4/4] Mixing 3 buses & mastering to -14 LUFS / -1.65 dBTP...", flush=True)
     if args.skip_tts:
-        fc = "[1:a]volume=0.84[bgm_lv];[2:a]volume=0.92[sfx_lv];[bgm_lv][sfx_lv]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.65:LRA=11,aresample=48000[out]"
+        fc = "[1:a]volume=0.84[bgm_lv];[2:a]volume=0.94[sfx_lv];[bgm_lv][sfx_lv]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.65:LRA=11,aresample=48000[out]"
     else:
         fc = (
             "[0:a]asplit=2[vo_main][vo_sc];"
             "[1:a][vo_sc]sidechaincompress=threshold=0.022:ratio=4.8:attack=22:release=300:makeup=1.0[bgm_duck];"
             "[vo_main]volume=1.18[vo_lv];"
-            "[bgm_duck]volume=0.84[bgm_lv];"
-            "[2:a]volume=0.94[sfx_lv];"
+            "[bgm_duck]volume=0.82[bgm_lv];"
+            "[2:a]volume=0.96[sfx_lv];"
             "[vo_lv][bgm_lv][sfx_lv]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95,"
             "loudnorm=I=-14:TP=-1.65:LRA=11,aresample=48000[out]"
         )
@@ -816,8 +749,6 @@ def main():
 
     master_wav = out_dir / "master-mix.wav"
     write_wav(master_wav, master)
-
-    # Also write Review.flac inside blender/ so build.py & verify.py pack the exact updated audio!
     review_flac = proj_dir / "blender" / "Review.flac"
     subprocess.run(
         ["ffmpeg", "-y", "-nostdin", "-v", "error", "-i", str(master_wav), "-c:a", "flac", str(review_flac)],
@@ -828,7 +759,6 @@ def main():
         chunks = build_karaoke_chunks(all_words, silence_windows)
         write_srt(chunks, Path(args.srt_out))
         write_karaoke_ass(chunks, Path(args.ass_out))
-        # Also mirror Episode 2.srt inside blender/
         write_srt(chunks, proj_dir / "blender" / "Episode 2.srt")
         meta_out = {
             "duration": duration,
@@ -839,9 +769,9 @@ def main():
             "silence_windows": silence_windows,
         }
         (out_dir / "vo-words.json").write_text(json.dumps(meta_out, indent=2), encoding="utf-8")
-        print(f"[DONE] Ep 2 Master audio: {master_wav} ({duration:.2f}s, {len(all_words)} words, {len(chunks)} chunks)")
+        print(f"[DONE] Ep 2 Ultra Master audio: {master_wav} ({duration:.2f}s, {len(all_words)} words, {len(chunks)} chunks)")
     else:
-        print(f"[DONE] Ep 2 BGM/SFX master: {master_wav} ({duration:.2f}s)")
+        print(f"[DONE] Ep 2 Ultra BGM/SFX master: {master_wav} ({duration:.2f}s)")
 
 
 if __name__ == "__main__":

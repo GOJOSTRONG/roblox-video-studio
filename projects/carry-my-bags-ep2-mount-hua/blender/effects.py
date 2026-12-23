@@ -54,9 +54,10 @@ def motes():
         b['Alpha'].default_value=.8 if spark or leaf else .38
         mat.diffuse_color=(*info['color'],1)
         w,h,z=[info['area'][a] for a in 'xyz']
+        fps_scale=max(1,round(s.render.fps/30))
         for layer in range(3):
             verts=[];tri=[]
-            period=(17 if rain else 81 if spark else 207 if leaf else 408)+layer*(3 if rain else 21)
+            period=((17 if rain else 81 if spark else 207 if leaf else 408)+layer*(3 if rain else 21))*fps_scale
             sign=-1 if rain or leaf else 1
             for _ in range(min(110,info['count']//3)):
                 a=rng.uniform(-w*.5,w*.5)
