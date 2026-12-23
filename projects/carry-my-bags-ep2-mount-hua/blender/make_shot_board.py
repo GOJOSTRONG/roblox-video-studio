@@ -32,7 +32,7 @@ PANELS = [
     (2446, "09C Split Plum Petal"),
     (2812, "11A Horned General Slam"),
     (3247, "12B Gate Opens Tom+Gary"),
-    (3478, "13C 4-Move R15 Spin Kick"),
+    (3475, "13C 4-Move R15 Spin Kick"),
     (4033, "14D Barehand Shatter 18"),
     (4435, "15B Decoded Qi Reward"),
     (4860, "16C 11:47 Cracking E"),

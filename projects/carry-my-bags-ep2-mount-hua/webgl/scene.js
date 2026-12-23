@@ -321,43 +321,47 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
       setFace(masterTom, 'master_tom_shock');
 
       if (t < 5.0) {
-        // 01A (0.0-2.4s): Exact Ep 1 finale continuity — shocked Master Tom & blazing Gary + flickering blue ????
-        applyBreathingPose(garyMurim, t, -1.65, 1.2, 0.32, {
+        // 01A (0.0-2.4s): Exact Ep 1 finale continuity — shocked Master Tom + blazing Gary + overhead neon-blue ????
+        applyBreathingPose(garyMurim, t, -1.55, 1.0, 0.28, {
           armR: [-0.72, 0.18, 0.22], elbowR: [-0.88, 0, 0], armL: [0.16, 0, -0.18], lean: 0.06, wind: 0.24,
         });
-        applyBreathingPose(masterTom, t, 2.35, -0.8, -0.58, {
-          armL: [-0.45, 0, -0.32], elbowL: [-0.65, 0, 0], armR: [-0.35, 0, 0.28], lean: -0.06, headYaw: -0.22,
+        applyBreathingPose(masterTom, t, 1.85, 0.3, -0.45, {
+          armL: [-0.45, 0, -0.32], elbowL: [-0.65, 0, 0], armR: [-0.35, 0, 0.28], lean: -0.06, headYaw: -0.18,
         });
         UI.updateQuestPanel(t, 'locked');
-        UI.questPanel.root.position.set(0.35, 4.45 + 0.08 * sin(t * 2.6), 2.8);
-        UI.questPanel.root.rotation.set(0, -0.18, 0);
-        UI.questPanel.root.scale.setScalar(0.68);
         if (t < 2.4) {
+          // Float panel cleanly ABOVE both heads so Tom's shocked face & Gary's golden eyes are 100% clear!
+          UI.questPanel.root.position.set(0.15, 6.75 + 0.08 * sin(t * 2.6), 0.6);
+          UI.questPanel.root.rotation.set(0, 0, 0);
+          UI.questPanel.root.scale.setScalar(0.64);
           const p = seg(t, 0, 2.4);
-          setCam(1.2 - 0.8 * p, 4.15, 9.6 - 1.4 * p, 0.2, 3.85, 0.4, 52);
+          setCam(0.2 - 0.3 * p, 4.65, 11.4 - 1.1 * p, 0.15, 4.65, 0.6, 54);
         } else {
-          // 01B (2.4-5.0s): Hero push onto Gary's blazing golden eyes with neon-blue ???? glow!
+          // 01B (2.4-5.0s): Hero close-up on Gary's blazing golden eyes with panel floating clear ABOVE!
+          UI.questPanel.root.position.set(-1.55, 6.65 + 0.06 * sin(t * 2.8), 1.1);
+          UI.questPanel.root.rotation.set(0, 0.16, 0);
+          UI.questPanel.root.scale.setScalar(0.46);
           const p = seg(t, 2.4, 5.0);
-          setCam(-0.4 - 0.5 * p, 4.65, 5.8 - 1.1 * p, -1.55, 4.55, 1.2, 46);
+          setCam(-0.8 - 0.3 * p, 4.85, 6.8 - 0.9 * p, -1.55, 4.85, 1.0, 48);
         }
       } else if (t < 8.4) {
-        // 02A (5.0-8.4s): Hero close-up on trapped Quest Panel (X LOGOUT: LOCKED + flickering blue ????)
+        // 02A (5.0-8.4s): Full 9:16-safe close-up on trapped Quest Panel (X LOGOUT: LOCKED + flickering blue ????)
         const p = seg(t, 5.0, 8.4);
-        applyBreathingPose(garyMurim, t, -2.2, 0.8, 0.45, { armR: [-0.95, 0.22, 0.12], elbowR: [-0.65, 0, 0] });
+        applyBreathingPose(garyMurim, t, -2.6, 0.2, 0.45, { armR: [-0.95, 0.22, 0.12], elbowR: [-0.65, 0, 0] });
         masterTom.root.visible = false;
         UI.updateQuestPanel(t, 'locked');
-        UI.questPanel.root.position.set(0.2, 4.2 + 0.06 * sin(t * 3.0), 2.4);
-        UI.questPanel.root.rotation.set(0, -0.06, 0);
-        UI.questPanel.root.scale.setScalar(0.92);
-        setCam(0.15, 4.2, 7.2 - 0.9 * p, 0.15, 4.15, 2.4, 48);
+        UI.questPanel.root.position.set(0.15, 4.35 + 0.06 * sin(t * 3.0), 2.2);
+        UI.questPanel.root.rotation.set(0, 0, 0);
+        UI.questPanel.root.scale.setScalar(0.76);
+        setCam(0.15, 4.35, 9.6 - 0.8 * p, 0.15, 4.35, 2.2, 52);
       } else if (t < 12.2) {
-        // 02B (8.4-12.2s): Bronze Mirror reflection reveal — Third Prince Liu!
+        // 02B (8.4-12.2s): Clean 3/4 over-the-shoulder Bronze Mirror reflection reveal!
         const p = seg(t, 8.4, 12.2);
         masterTom.root.visible = false;
-        applyBreathingPose(garyMurim, t, -2.55, 3.0, -2.42, {
-          armR: [-0.78, 0.24, 0.12], elbowR: [-0.92, 0, 0], headPitch: 0.05,
+        applyBreathingPose(garyMurim, t, -1.75, 3.25, -2.25, {
+          armR: [-0.72, 0.20, 0.12], elbowR: [-0.85, 0, 0], headPitch: 0.04,
         });
-        setCam(-1.2 + 0.4 * p, 4.35, 6.2 - 0.7 * p, -3.5, 3.85, 2.2, 49);
+        setCam(0.8 - 0.5 * p, 4.1, 5.6 - 0.6 * p, -3.5, 3.55, 2.1, 52);
       } else {
         // 02C (12.2-15.0s): Gary clenches fists — golden eyes ignite with grinder resolve!
         const p = seg(t, 12.2, 15.0);
@@ -441,17 +445,16 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         applyWalkCycle(garyMurim, t, 0, walkZ, PI, 2.3, stepY, 0.12);
         setCam(4.8 - 1.2 * p, stepY + 3.6 + 1.2 * p, walkZ - 5.2, 0, stepY + 3.4, walkZ - 0.8, 56);
       } else {
-        // 04B: Arriving at Forgotten Shrine dais & glowing 5-petal stone seal!
+        // 04B: High-wide arrival framing ENTIRE glowing AI 5-Petal Stone Seal, Gary & Sweeper Tom!
         const p = seg(t, 27.6, 33.0);
         const stopU = seg(t, 27.6, 29.5);
-        const gZ = 5.4 - stopU * 2.2;
-        if (stopU < 0.95) applyWalkCycle(garyMurim, t, 0, gZ, PI, 2.2, 0, 0.08);
-        else applyBreathingPose(garyMurim, t, 0, 3.2, PI, { headPitch: 0.18 });
-        // Master Tom dimly silhouetted sweeping in background!
+        const gZ = 5.6 - stopU * 1.9;
+        if (stopU < 0.95) applyWalkCycle(garyMurim, t, -1.2, gZ, PI, 2.2, 0, 0.08);
+        else applyBreathingPose(garyMurim, t, -1.2, 3.7, PI, { headPitch: 0.16 });
         masterTom.root.visible = true;
         setFace(masterTom, 'master_wise');
-        applyBreathingPose(masterTom, t, -1.6, -2.4, 0.35, { armR: [-0.4, 0, 0.2] });
-        setCam(3.2 - 1.4 * p, 3.8 - 0.8 * p, 7.6 - 1.2 * p, -0.3, 2.2, -0.8, 56);
+        applyBreathingPose(masterTom, t, 1.4, -2.2, -0.35, { armR: [-0.4, 0, 0.2] });
+        setCam(5.4 - 1.2 * p, 5.4 - 0.7 * p, 9.6 - 1.1 * p, 0.0, 1.9, -0.2, 56);
       }
 
     // =======================================================================
@@ -547,10 +550,10 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         const p = seg(t, 47.45, 48.0);
         setCam(2.35 - 0.2 * p, 4.15, 2.75, 0, 4.05, 3.1, 40);
       } else if (t < 50.4) {
-        // 06C: CLAP! Barehanded palm lock!
+        // 06C: CLAP! Clean side-3/4 hero frame showing Gary's face & BOTH palms clamping the wooden blade!
         const p = seg(t, 48.0, 50.4);
         const jolt = 0.14 * pulse(t, 48.06, 0.09) * sin(t * 80);
-        setCam(3.2 + jolt, 3.85, 4.8 - 0.6 * p, 0, 3.7, 2.6, 48);
+        setCam(6.2 + jolt, 4.05, 1.4 - 0.5 * p, 0, 3.7, 2.45, 50);
       } else {
         // 06D: Master Tom grins proudly! "Good—the spoiled prince is gone. Now train."
         const p = seg(t, 50.4, 55.0);
@@ -705,7 +708,7 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         REFS.boulder.right.rotation.set(0, -0.12 * split, -0.26 * split);
         const p = seg(t, 71.5, 74.0);
         const jolt = 0.20 * pulse(t, 71.84, 0.12) * sin(t * 78);
-        setCam(5.4 - 0.8 * p + jolt, 3.2, 6.2 - 0.6 * p, 0, 2.3, 2.8, 52);
+        setCam(7.6 - 0.9 * p + jolt, 3.8, 7.8 - 0.6 * p, 0, 2.7, 2.9, 56);
       }
     } else if (t < 83.0) {
       // SC 09: Courtyard Return — Calm Gold-Eyed Swordsman & Clue 3 Split Plum Petal!
@@ -723,20 +726,20 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
       setFace(elderA, shocked ? 'elder_shock' : 'elder_sneer');
       setFace(elderB, shocked ? 'elder_shock' : 'elder_sneer');
 
-      const walkZ = 8.4 - seg(t, 74.0, 81.8) * 13.5;
+      const walkZ = 8.4 - seg(t, 74.0, 81.8) * 18.5;
       applyWalkCycle(garyMurim, t, 0, walkZ, PI, 2.1, 0, 0.04);
-      applyBreathingPose(elderA, t, -2.55, 1.2, 1.32, { headYaw: shocked ? -0.35 : 0.1 });
-      applyBreathingPose(elderB, t, 2.55, 1.2, -1.32, { headYaw: shocked ? 0.35 : -0.1 });
+      applyBreathingPose(elderA, t, -2.35, 1.2, 0.72, { headYaw: shocked ? -0.25 : 0.1 });
+      applyBreathingPose(elderB, t, 2.35, 1.2, -0.72, { headYaw: shocked ? 0.25 : -0.1 });
 
-      // Clue 3: Drifting AI plum blossom petal slices cleanly into 2 halves at t=80.15s!
+      // Clue 3: Drifting AI plum blossom petal slices cleanly into 2 halves right between shocked elders!
       if (t >= 78.6) {
-        const sp = seg(t, 80.15, 81.6);
+        const sp = seg(t, 80.15, 81.8);
         REFS.splitPetal.group.visible = true;
-        REFS.splitPetal.group.position.set(0, 4.15 - (t - 78.6) * 0.24, 1.2);
-        REFS.splitPetal.left.position.set(-0.02 - 0.65 * sp, -0.18 * sp, 0);
-        REFS.splitPetal.left.rotation.z = 0.55 * sp;
-        REFS.splitPetal.right.position.set(0.02 + 0.65 * sp, -0.22 * sp, 0);
-        REFS.splitPetal.right.rotation.z = -0.55 * sp;
+        REFS.splitPetal.group.position.set(0, 4.35 - (t - 78.6) * 0.14, 1.6);
+        REFS.splitPetal.left.position.set(-0.02 - 0.46 * sp, -0.14 * sp, 0);
+        REFS.splitPetal.left.rotation.z = 0.45 * sp;
+        REFS.splitPetal.right.position.set(0.02 + 0.46 * sp, -0.16 * sp, 0);
+        REFS.splitPetal.right.rotation.z = -0.45 * sp;
       }
 
       if (t < 77.2) {
@@ -744,10 +747,10 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         setCam(2.8 - 0.8 * p, 3.9, walkZ - 5.2, 0, 3.8, walkZ, 50);
       } else if (t < 80.1) {
         const p = seg(t, 77.2, 80.1);
-        setCam(0.2, 4.25, 6.2 - 0.8 * p, -1.2, 4.25, 1.2, 48);
+        setCam(0.2, 4.25, 6.8 - 0.8 * p, 0.0, 4.15, 1.2, 52);
       } else {
         const p = seg(t, 80.1, 83.0);
-        setCam(0.0, 3.85, 4.4 - 0.7 * p, 0, 3.65, 1.2, 42);
+        setCam(0.0, 4.15, 7.2 - 0.7 * p, 0, 4.05, 1.4, 52);
       }
 
     // =======================================================================
@@ -996,10 +999,10 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
           const p = seg(t, 133.35, 134.0);
           setCam(-3.4 + 0.25 * p, 4.25, 2.85, 0, 4.25, 2.85, 42);
         } else if (t < 136.0) {
-          // 14D: Steel shatters into 18 shards past General's horrified face!
+          // 14D: Dramatic wide hero profile showing Gary's bare palm, 18 flying steel shards & General's horrified face!
           const p = seg(t, 134.0, 136.0);
           const jolt = 0.22 * pulse(t, 134.06, 0.12) * sin(t * 82);
-          setCam(3.8 - 0.6 * p + jolt, 4.35, 2.2 + 0.8 * p, 0, 4.45, 4.8, 48);
+          setCam(7.4 - 0.8 * p + jolt, 4.35, 3.1 + 0.5 * p, 0, 4.05, 3.6, 56);
         } else if (t < 139.2) {
           // 14E: Blazing Qi palm launches General across the plaza!
           const p = seg(t, 136.0, 139.2);
@@ -1030,21 +1033,21 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
       setFace(masterTom, 'tom_smirk');
 
       if (t < 149.2) {
-        // 15A-15B: Flickering neon-blue REWARD: ???? DECODES into blazing gold PLUM BLOSSOM QI!
+        // 15A-15B: Flickering neon-blue REWARD: ???? DECODES into blazing gold PLUM BLOSSOM QI (100% inside 9:16 margins!)
         const decoded = t >= 146.45;
-        applyBreathingPose(garyMurim, t, -1.5, 2.2, 0.22, { headPitch: -0.18, wind: 0.25 });
-        applyBreathingPose(masterTom, t, 2.1, 1.4, -0.35, { headPitch: -0.12, wind: 0.25 });
+        applyBreathingPose(garyMurim, t, -1.65, 1.8, 0.22, { headPitch: -0.18, wind: 0.25 });
+        applyBreathingPose(masterTom, t, 2.05, 1.4, -0.35, { headPitch: -0.12, wind: 0.25 });
         UI.updateQuestPanel(t, decoded ? 'decoded' : 'locked');
-        UI.questPanel.root.position.set(0, 4.9 + 0.08 * sin(t * 2.4), 3.2);
+        UI.questPanel.root.position.set(0, 5.25 + 0.08 * sin(t * 2.4), 2.8);
         UI.questPanel.root.rotation.set(0, 0, 0);
-        UI.questPanel.root.scale.setScalar(decoded ? 0.94 + 0.08 * pulse(t, 146.5, 0.25) : 0.86);
+        UI.questPanel.root.scale.setScalar(decoded ? 0.78 + 0.06 * pulse(t, 146.5, 0.25) : 0.74);
         if (t >= 146.45 && t < 147.0) {
           clashSpark.visible = true;
-          clashSpark.position.set(0, 4.9, 3.35);
+          clashSpark.position.set(0, 5.25, 2.95);
           clashSpark.scale.setScalar(1.4 * (1 - (t - 146.45) / 0.55));
         }
         const p = seg(t, 144.0, 149.2);
-        setCam(0.4 - 0.4 * p, 4.65, 8.8 - 1.2 * p, 0, 4.75, 3.2, 50);
+        setCam(0.2 - 0.2 * p, 5.05, 10.6 - 0.9 * p, 0, 5.05, 2.8, 54);
       } else if (t < 154.0) {
         // 15C: Quiet sunlit farewell bow to Master Tom!
         const p = seg(t, 149.2, 154.0);
@@ -1117,38 +1120,39 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
       palmFlame1.scale.setScalar(0.68 + 0.12 * sin(t * 12));
 
       // Pure container-less floating `E` rank seal CRACKS with golden Qi fissures at t = 161.20s!
-      if (t < 165.4) {
+      if (t < 164.8) {
         const crackU = seg(t, 161.20, 162.8);
         UI.rankESeal.root.visible = true;
-        UI.rankESeal.root.position.set(2.05, 4.35 + 0.06 * sin(t * 3.0), 1.4);
-        UI.rankESeal.root.rotation.set(0, -0.22, 0);
-        const shakeE = crackU > 0 && crackU < 0.7 ? 0.07 * sin(t * 95) : 0;
+        UI.rankESeal.root.position.set(1.55, 4.55 + 0.06 * sin(t * 3.0), 1.35);
+        UI.rankESeal.root.rotation.set(0, -0.14, 0);
+        UI.rankESeal.root.scale.setScalar(0.76);
+        const shakeE = crackU > 0 && crackU < 0.7 ? 0.06 * sin(t * 95) : 0;
         UI.rankESeal.letter.position.set(shakeE, 0, 0);
-        UI.rankESeal.cracks.forEach((cr, idx) => {
+        UI.rankESeal.cracks.forEach((cr) => {
           cr.visible = t >= 161.20;
-          if (cr.visible) cr.scale.setScalar(0.35 + 0.85 * crackU);
+          if (cr.visible) cr.scale.setScalar(0.35 + 0.82 * crackU);
         });
       }
 
-      // Red Gate A-Rank Warning Crest pulses outside the rainy window!
+      // Red Gate A-Rank Warning Crest pulses right beside blazing-eyed Gary in 16D!
       if (t >= 164.8 && t < 168.4) {
         UI.redGateAlert.root.visible = true;
-        UI.redGateAlert.root.position.set(5.4, 4.65, 0.4);
-        UI.redGateAlert.root.rotation.set(0, -0.78, 0);
-        UI.redGateAlert.root.scale.setScalar(0.85 + 0.08 * sin(t * 10));
+        UI.redGateAlert.root.position.set(1.95, 4.85, -0.4);
+        UI.redGateAlert.root.rotation.set(0, -0.22, 0);
+        UI.redGateAlert.root.scale.setScalar(0.56 + 0.04 * sin(t * 10));
         accentPoint.color.setHex(0xff1426);
-        accentPoint.position.set(6.2, 4.8, 0.8);
-        accentPoint.intensity = 4.2 * sirenFlash;
+        accentPoint.position.set(3.2, 4.8, 0.8);
+        accentPoint.intensity = 4.6 * sirenFlash;
       }
 
       if (t < 164.8) {
-        // 16C: 11:47 Room, Golden Palm Flame & Cracking Container-less `E`!
+        // 16C: 11:47 Room, Golden Palm Flame & Cracking Container-less `E` centered cleanly inside 9:16!
         const p = seg(t, 159.0, 164.8);
-        setCam(1.2 - 0.4 * p, 4.25, 6.8 - 1.2 * p, 0.8, 4.15, 0.6, 50);
+        setCam(0.75 - 0.25 * p, 4.35, 8.6 - 0.9 * p, 0.75, 4.25, 0.6, 54);
       } else if (t < 168.4) {
-        // 16D-a: Crimson Red Gate Sirens flash across Gary's blazing golden eyes!
+        // 16D: Gary's FULL blazing golden-eyed face left + Red Gate A-Rank Crest right!
         const p = seg(t, 164.8, 168.4);
-        setCam(-1.4 + 0.8 * p, 4.45, 5.8 - 0.9 * p, 1.4, 4.4, 0.5, 48);
+        setCam(0.45 + 0.25 * p, 4.55, 8.2 - 0.8 * p, 0.95, 4.45, 0.2, 52);
       } else {
         // 16D-b (168.4-171.0s): Crisp dark fade + TO BE CONTINUED — PART 3!
         const p = seg(t, 168.4, 171.0);

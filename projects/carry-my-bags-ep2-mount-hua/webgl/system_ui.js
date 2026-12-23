@@ -36,79 +36,80 @@ export function buildSystemUI(scene, tex) {
   const ui = {};
 
   // =========================================================================
-  // 1. TRAPPED QUEST PANEL (Sc 01-02 Neon-Blue REWARD: ???? -> Sc 15 Gold Decode!)
+  // 1. TRAPPED QUEST PANEL (Portrait-Safe 9:16 Dimensions — Zero Edge Clip!)
   // =========================================================================
   const qp = new THREE.Group();
   qp.name = 'QuestPanel_Root';
   const mBacking = new THREE.MeshStandardMaterial({
-    color: 0x071122,
-    emissive: 0x061630,
-    emissiveIntensity: 0.55,
+    color: 0x040b18,
+    emissive: 0x030c1e,
+    emissiveIntensity: 0.45,
     roughness: 0.18,
     metalness: 0.35,
     transparent: true,
-    opacity: 0.86,
+    opacity: 0.90,
     name: 'QuestPanelGlass',
   });
-  const backing = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.05, 0.08), mBacking);
+  const backing = new THREE.Mesh(new THREE.BoxGeometry(3.65, 3.45, 0.08), mBacking);
   backing.name = 'QuestPanelBacking';
   qp.add(backing);
 
   // Glowing perimeter rails (flicker cyan <-> deep blue in Sc 01-02, turn gold in Sc 15!)
   const mBorder = glowMat(0x22d3ee, 0.96, 2.8, 'QuestBorderMat');
-  const bTop = new THREE.Mesh(new THREE.BoxGeometry(4.52, 0.09, 0.11), mBorder);
-  bTop.position.set(0, 1.54, 0); bTop.name = 'BorderTop'; qp.add(bTop);
-  const bBot = new THREE.Mesh(new THREE.BoxGeometry(4.52, 0.09, 0.11), mBorder);
-  bBot.position.set(0, -1.54, 0); bBot.name = 'BorderBot'; qp.add(bBot);
-  const bL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 3.16, 0.11), mBorder);
-  bL.position.set(-2.22, 0, 0); bL.name = 'BorderL'; qp.add(bL);
-  const bR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 3.16, 0.11), mBorder);
-  bR.position.set(2.22, 0, 0); bR.name = 'BorderR'; qp.add(bR);
+  const bTop = new THREE.Mesh(new THREE.BoxGeometry(3.77, 0.09, 0.11), mBorder);
+  bTop.position.set(0, 1.74, 0); bTop.name = 'BorderTop'; qp.add(bTop);
+  const bBot = new THREE.Mesh(new THREE.BoxGeometry(3.77, 0.09, 0.11), mBorder);
+  bBot.position.set(0, -1.74, 0); bBot.name = 'BorderBot'; qp.add(bBot);
+  const bL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 3.56, 0.11), mBorder);
+  bL.position.set(-1.84, 0, 0); bL.name = 'BorderL'; qp.add(bL);
+  const bR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 3.56, 0.11), mBorder);
+  bR.position.set(1.84, 0, 0); bR.name = 'BorderR'; qp.add(bR);
 
-  // Header & Quest objective (shared across locked & decoded states)
-  qp.add(typeNode('QP_Title', 'SYSTEM QUEST', 3.4, 0.34, [0.40, 0.92, 1.0], 2.6, 0, 1.12, 0.06));
-  qp.add(typeNode('QP_Goal', 'SURVIVE MOUNT HUA', 3.7, 0.28, [0.92, 0.96, 1.0], 1.5, 0, 0.64, 0.06));
+  // Header & Quest objective (sleek 9:16 margins — 100% readable!)
+  qp.add(typeNode('QP_Title', 'SYSTEM QUEST', 3.05, 0.31, [0.35, 0.94, 1.0], 2.5, 0, 1.32, 0.06));
+  qp.add(typeNode('QP_Goal', 'SURVIVE MOUNT HUA', 3.15, 0.25, [0.92, 0.96, 1.0], 1.4, 0, 0.84, 0.06));
 
   // --- LOCKED MODE GROUP (Sc 01-02: Ep 1 Finale Continuation!) ---
   const lockedGrp = new THREE.Group();
   lockedGrp.name = 'QP_LockedState';
-  lockedGrp.add(typeNode('QP_LogoutLocked', 'X LOGOUT: LOCKED', 3.5, 0.29, [1.0, 0.22, 0.28], 3.2, 0, 0.14, 0.06));
-  lockedGrp.add(typeNode('QP_RewardLabel', 'REWARD:', 2.2, 0.24, [0.76, 0.92, 1.0], 1.8, 0, -0.34, 0.06));
+  lockedGrp.add(typeNode('QP_LogoutLocked', 'X LOGOUT: LOCKED', 3.05, 0.27, [1.0, 0.18, 0.24], 3.2, 0, 0.30, 0.06));
+  lockedGrp.add(typeNode('QP_RewardLabel', 'REWARD:', 1.95, 0.24, [0.76, 0.92, 1.0], 1.6, 0, -0.22, 0.06));
 
-  // Dual-layer alternating 30fps neon-cyan & deep-electric-blue "????" + pulsing glow backing!
-  const qMarksCyan = typeNode('QP_QMarks_Cyan', '????', 2.8, 0.68, [0.10, 0.96, 1.0], 4.6, 0, -0.94, 0.07);
-  const qMarksBlue = typeNode('QP_QMarks_Blue', '????', 2.8, 0.68, [0.14, 0.42, 1.0], 4.4, 0.03, -0.94, 0.065);
+  // Dual-layer alternating 30fps BLAZING NEON-CYAN <-> DEEP ELECTRIC BLUE "????" on dark obsidian!
+  const qMarksCyan = typeNode('QP_QMarks_Cyan', '????', 2.45, 0.72, [0.02, 0.96, 1.0], 5.2, 0, -0.96, 0.08);
+  const qMarksBlue = typeNode('QP_QMarks_Blue', '????', 2.45, 0.72, [0.06, 0.28, 1.0], 5.4, 0.03, -0.96, 0.075);
   lockedGrp.add(qMarksCyan);
   lockedGrp.add(qMarksBlue);
 
-  const mRewardBar = glowMat(0x22d3ee, 0.48, 3.2, 'RewardFlickerHalo');
-  const rewardHalo = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.84), mRewardBar);
-  rewardHalo.position.set(0, -0.92, 0.052);
+  // Subtle dark-blue thin glow underline (NO opaque box washing out the neon ????)
+  const mRewardBar = glowMat(0x0ea5e9, 0.85, 3.2, 'RewardFlickerHalo');
+  const rewardHalo = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.06, 0.04), mRewardBar);
+  rewardHalo.position.set(0, -1.44, 0.06);
   rewardHalo.name = 'RewardFlickerPlane';
   lockedGrp.add(rewardHalo);
   qp.add(lockedGrp);
 
-  // --- DECODED GOLD MODE GROUP (Sc 15 Payoff: AI Plum-Blossom Qi Core!) ---
+  // --- DECODED GOLD MODE GROUP (Sc 15 Payoff: AI Plum-Blossom Qi Core Centered!) ---
   const decodedGrp = new THREE.Group();
   decodedGrp.name = 'QP_DecodedState';
-  decodedGrp.add(typeNode('QP_LogoutUnlocked', 'LOGOUT: UNLOCKED', 3.6, 0.30, [1.0, 0.85, 0.28], 3.6, 0, 0.18, 0.06));
-  // AI-generated Decoded Plum-Blossom Qi Core Icon!
+  decodedGrp.add(typeNode('QP_LogoutUnlocked', 'LOGOUT: UNLOCKED', 3.15, 0.27, [1.0, 0.84, 0.24], 3.4, 0, 0.36, 0.06));
+  // AI-generated Decoded Plum-Blossom Qi Core Icon centered prominently!
   const mQiIcon = new THREE.MeshStandardMaterial({
     map: tex.rewardQiIcon,
     color: 0xffffff,
     emissive: 0xffffff,
-    emissiveIntensity: 1.35,
+    emissiveIntensity: 1.15,
     transparent: true,
     roughness: 0.2,
     name: 'RewardQiIconMat',
   });
   mQiIcon.userData.shader = 'panel';
-  const qiIconMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), mQiIcon);
-  qiIconMesh.position.set(-1.35, -0.78, 0.065);
+  const qiIconMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 1.12), mQiIcon);
+  qiIconMesh.position.set(0, -0.34, 0.07);
   qiIconMesh.name = 'RewardQiIconMesh';
   decodedGrp.add(qiIconMesh);
-  decodedGrp.add(typeNode('QP_DecodedTitle', 'PLUM BLOSSOM QI', 2.45, 0.28, [1.0, 0.86, 0.32], 3.4, 0.56, -0.58, 0.07));
-  decodedGrp.add(typeNode('QP_DecodedSub', 'REAL-WORLD CARRYOVER', 2.55, 0.21, [0.42, 0.94, 1.0], 2.6, 0.56, -1.00, 0.07));
+  decodedGrp.add(typeNode('QP_DecodedTitle', 'PLUM BLOSSOM QI', 3.05, 0.25, [1.0, 0.84, 0.28], 3.2, 0, -1.08, 0.07));
+  decodedGrp.add(typeNode('QP_DecodedSub', 'REAL-WORLD CARRYOVER', 3.10, 0.20, [0.36, 0.94, 1.0], 2.4, 0, -1.42, 0.07));
   decodedGrp.visible = false;
   qp.add(decodedGrp);
 
@@ -130,8 +131,8 @@ export function buildSystemUI(scene, tex) {
   // =========================================================================
   const eRoot = new THREE.Group();
   eRoot.name = 'PureRankE_Root';
-  // ZERO box/card container — pure floating 3D extruded letter `E` matching Episode 1!
-  const eLetter = typeNode('PureRankE_Letter', 'E', 1.9, 1.65, [0.76, 0.82, 0.90], 2.2, 0, 0, 0);
+  // ZERO box/card container — pure floating 3D metallic-slate letter `E` so golden cracks POP!
+  const eLetter = typeNode('PureRankE_Letter', 'E', 1.6, 1.45, [0.42, 0.48, 0.58], 0.85, 0, 0, 0);
   eRoot.add(eLetter);
   // 6 blazing golden fracture shards / lightning cracks bursting across the E at t=161.20s!
   const mCrack = glowMat(0xffd244, 0.96, 4.8, 'RankECrackMat');
