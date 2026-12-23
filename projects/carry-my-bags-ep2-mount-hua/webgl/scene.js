@@ -337,12 +337,10 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
           const p = seg(t, 0, 2.4);
           setCam(0.2 - 0.3 * p, 4.65, 11.4 - 1.1 * p, 0.15, 4.65, 0.6, 54);
         } else {
-          // 01B (2.4-5.0s): Hero close-up on Gary's blazing golden eyes with panel floating clear ABOVE!
-          UI.questPanel.root.position.set(-1.55, 6.65 + 0.06 * sin(t * 2.8), 1.1);
-          UI.questPanel.root.rotation.set(0, 0.16, 0);
-          UI.questPanel.root.scale.setScalar(0.46);
+          // 01B (2.4-5.0s): Pure unobstructed hero close-up on Gary's blazing golden eyes with neon-blue glow on cheek!
+          UI.questPanel.root.visible = false;
           const p = seg(t, 2.4, 5.0);
-          setCam(-0.8 - 0.3 * p, 4.85, 6.8 - 0.9 * p, -1.55, 4.85, 1.0, 48);
+          setCam(-0.8 - 0.3 * p, 4.75, 6.4 - 0.9 * p, -1.55, 4.65, 1.0, 46);
         }
       } else if (t < 8.4) {
         // 02A (5.0-8.4s): Full 9:16-safe close-up on trapped Quest Panel (X LOGOUT: LOCKED + flickering blue ????)
@@ -355,13 +353,13 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         UI.questPanel.root.scale.setScalar(0.76);
         setCam(0.15, 4.35, 9.6 - 0.8 * p, 0.15, 4.35, 2.2, 52);
       } else if (t < 12.2) {
-        // 02B (8.4-12.2s): Clean 3/4 over-the-shoulder Bronze Mirror reflection reveal!
+        // 02B (8.4-12.2s): Clean front-3/4 shot showing BOTH Gary's shocked face & gleaming Bronze Mirror beside him!
         const p = seg(t, 8.4, 12.2);
         masterTom.root.visible = false;
-        applyBreathingPose(garyMurim, t, -1.75, 3.25, -2.25, {
+        applyBreathingPose(garyMurim, t, -1.65, 2.85, -1.15, {
           armR: [-0.72, 0.20, 0.12], elbowR: [-0.85, 0, 0], headPitch: 0.04,
         });
-        setCam(0.8 - 0.5 * p, 4.1, 5.6 - 0.6 * p, -3.5, 3.55, 2.1, 52);
+        setCam(-3.9 + 0.35 * p, 4.15, 7.6 - 0.7 * p, -2.85, 3.85, 2.2, 50);
       } else {
         // 02C (12.2-15.0s): Gary clenches fists — golden eyes ignite with grinder resolve!
         const p = seg(t, 12.2, 15.0);
@@ -527,14 +525,14 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         elbowR: [-0.62, 0, 0],
       });
 
-      // Thrown wooden sword flies straight from Tom (-3.2) to Gary's clamped palms (+2.35)!
+      // Thrown wooden sword flies straight from Tom (-3.2) so blade tip (+3.65z) locks right between Gary's clamped palms (z=2.35)!
       if (t < 46.15) {
         PROPS.tom_wooden_jian.visible = true;
       } else {
         thrownWood.visible = true;
-        const swordZ = -1.8 + flight * 4.05;
-        thrownWood.position.set(0, 3.45, swordZ);
-        thrownWood.rotation.set(0, 0, caught ? 0 : flight * 12.0);
+        const swordZ = -4.2 + flight * 3.15;
+        thrownWood.position.set(0, 3.52, swordZ);
+        thrownWood.rotation.set(0, 0, caught ? 0 : flight * 10.0);
       }
       if (t >= 48.0 && t < 48.45) {
         clashSpark.visible = true;
@@ -1134,14 +1132,14 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         });
       }
 
-      // Red Gate A-Rank Warning Crest pulses right beside blazing-eyed Gary in 16D!
+      // Red Gate A-Rank Warning Crest pulses cleanly upper-right beside blazing-eyed Gary in 16D (zero cheek overlap!)
       if (t >= 164.8 && t < 168.4) {
         UI.redGateAlert.root.visible = true;
-        UI.redGateAlert.root.position.set(1.95, 4.85, -0.4);
-        UI.redGateAlert.root.rotation.set(0, -0.22, 0);
-        UI.redGateAlert.root.scale.setScalar(0.56 + 0.04 * sin(t * 10));
+        UI.redGateAlert.root.position.set(2.15, 5.45, -0.3);
+        UI.redGateAlert.root.rotation.set(0, -0.18, 0);
+        UI.redGateAlert.root.scale.setScalar(0.46 + 0.03 * sin(t * 10));
         accentPoint.color.setHex(0xff1426);
-        accentPoint.position.set(3.2, 4.8, 0.8);
+        accentPoint.position.set(3.2, 5.0, 0.8);
         accentPoint.intensity = 4.6 * sirenFlash;
       }
 
@@ -1150,9 +1148,9 @@ export async function createPart2Scene({ loadGLB, loadTex }) {
         const p = seg(t, 159.0, 164.8);
         setCam(0.75 - 0.25 * p, 4.35, 8.6 - 0.9 * p, 0.75, 4.25, 0.6, 54);
       } else if (t < 168.4) {
-        // 16D: Gary's FULL blazing golden-eyed face left + Red Gate A-Rank Crest right!
+        // 16D: Gary's FULL blazing golden-eyed face left + Red Gate A-Rank Crest cleanly framed upper-right!
         const p = seg(t, 164.8, 168.4);
-        setCam(0.45 + 0.25 * p, 4.55, 8.2 - 0.8 * p, 0.95, 4.45, 0.2, 52);
+        setCam(0.55 + 0.20 * p, 4.65, 8.6 - 0.8 * p, 0.85, 4.55, 0.2, 54);
       } else {
         // 16D-b (168.4-171.0s): Crisp dark fade + TO BE CONTINUED — PART 3!
         const p = seg(t, 168.4, 171.0);

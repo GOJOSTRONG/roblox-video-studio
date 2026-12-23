@@ -183,8 +183,7 @@ jobs:
             /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 -P "projects/$SLUG/blender/verify.py"
           fi
 
-      - name: Gate 2B — Render 18-Panel Blender Cycles Shot Board (mode=verify)
-        if: steps.cfg.outputs.mode == 'verify'
+      - name: Gate 2B — Render 18-Panel Blender Cycles Shot Board
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
