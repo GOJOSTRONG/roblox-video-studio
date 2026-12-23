@@ -4,31 +4,36 @@ on:
   workflow_dispatch:
     inputs:
       project_slug:
-        description: "Project folder inside projects/ (e.g. carry-my-bags-ep1-real-world)"
+        description: "Project folder inside projects/ (e.g. carry-my-bags-ep2-mount-hua)"
         required: true
-        default: "carry-my-bags-ep1-real-world"
+        default: "carry-my-bags-ep2-mount-hua"
       blend_file:
         description: "Filename inside projects/<slug>/blender/"
         required: true
-        default: "The Real World.blend"
+        default: "Mount Hua.blend"
       mode:
-        description: "Render mode: both (verify + audio + 20-VM MP4) or verify (Gate 1 + Blender verify + audio only)"
+        description: "Render mode: both (verify + audio + 32-VM MP4) or verify (Gate 1 + rebuild/verify + 18-panel Cycles Shot Board + audio)"
         required: true
         type: choice
         options:
           - both
           - verify
-        default: "both"
+        default: "verify"
+      rebuild_blend:
+        description: "Compile fresh .blend from webgl/scene.js + capture_r15.mjs + build.py + 3-bus audio before rendering"
+        required: true
+        type: boolean
+        default: true
       percent:
         description: "Cycles internal resolution % (67 = fast 724x1286 -> crisp Lanczos 1080x1920; 100 = native 1080x1920)"
         required: true
         default: "67"
       samples:
-        description: "Cycles adaptive samples with OIDN denoising (12 recommended for ~1h 20-VM cloud render; 16-32 higher)"
+        description: "Cycles adaptive samples with OIDN denoising (10 recommended for ~45m 32-VM cloud render; 12-16 higher)"
         required: true
-        default: "12"
+        default: "10"
       with_voiceover:
-        description: "Synthesize locked channel Edge TTS voiceover & sidechain-duck Review.flac"
+        description: "Synthesize locked channel Edge TTS voiceover & 3-bus studio mix"
         required: true
         type: boolean
         default: true
@@ -47,15 +52,17 @@ env:
   BLENDER_VERSION: "5.3.1"
   BLENDER_SERIES: "Blender5.3"
   BLENDER_URL: "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+  TOTAL_SHARDS: "32"
 
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     outputs:
       project_slug: ${{ steps.cfg.outputs.project_slug }}
       blend_file: ${{ steps.cfg.outputs.blend_file }}
       mode: ${{ steps.cfg.outputs.mode }}
+      rebuild_blend: ${{ steps.cfg.outputs.rebuild_blend }}
       percent: ${{ steps.cfg.outputs.percent }}
       samples: ${{ steps.cfg.outputs.samples }}
       with_voiceover: ${{ steps.cfg.outputs.with_voiceover }}
@@ -73,6 +80,7 @@ jobs:
             echo "project_slug=${{ inputs.project_slug }}" >> "$GITHUB_OUTPUT"
             echo "blend_file=${{ inputs.blend_file }}" >> "$GITHUB_OUTPUT"
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "rebuild_blend=${{ inputs.rebuild_blend }}" >> "$GITHUB_OUTPUT"
             echo "percent=${{ inputs.percent }}" >> "$GITHUB_OUTPUT"
             echo "samples=${{ inputs.samples }}" >> "$GITHUB_OUTPUT"
             echo "with_voiceover=${{ inputs.with_voiceover }}" >> "$GITHUB_OUTPUT"
@@ -82,8 +90,8 @@ jobs:
           import json, os
           cfg = json.load(open(".github/blender-render-request.json", encoding="utf-8"))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              for k in ("project_slug", "blend_file", "mode", "percent", "samples", "with_voiceover", "burn_captions"):
-                  v = cfg[k]
+              for k in ("project_slug", "blend_file", "mode", "rebuild_blend", "percent", "samples", "with_voiceover", "burn_captions"):
+                  v = cfg.get(k, "true" if k == "rebuild_blend" else "")
                   if isinstance(v, bool):
                       v = "true" if v else "false"
                   f.write(f"{k}={v}\n")
@@ -94,7 +102,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg, Blender runtime libs & Python audio deps
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg, Blender runtime libs & Python audio/image deps
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgomp1 libass9
@@ -115,19 +127,55 @@ jobs:
           tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
           rm -f /tmp/blender.tar.xz
 
-      - name: Verify Blender binary
-        run: /tmp/blender-install/blender --version
+      - name: Verify Blender binary & install Pillow inside Blender Python
+        run: |
+          /tmp/blender-install/blender --version
+          BL_PY=$(ls /tmp/blender-install/*/python/bin/python3* | head -n 1)
+          "$BL_PY" -m pip install -q pillow || true
 
       - name: Gate 1A — On-Screen Text Hygiene Lint
         run: python3 .agents/skills/onscreen-text-hygiene/scripts/lint_onscreen_text.py "projects/${{ steps.cfg.outputs.project_slug }}"
 
       - name: Gate 1B — YPP Quality & Brand-Safety Audit
         run: |
+          mkdir -p "projects/${{ steps.cfg.outputs.project_slug }}/qc"
           python3 .agents/skills/ypp-quality-story-compliance/scripts/audit_ypp_compliance.py \
             "projects/${{ steps.cfg.outputs.project_slug }}" \
             --json-out "projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json"
 
-      - name: Gate 2 — Verify Blender scene integrity (verify.py)
+      - name: Capture R15 Three.js Timeline (cut.json + fight foley)
+        if: steps.cfg.outputs.rebuild_blend == 'true'
+        run: |
+          SLUG="${{ steps.cfg.outputs.project_slug }}"
+          if [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
+            npm install --no-audit --no-fund --no-save three@0.170.0
+            node "projects/$SLUG/blender/capture_r15.mjs" 2
+          fi
+
+      - name: Build 3-Bus Studio Audio, Locked VO & Karaoke Captions
+        run: |
+          SLUG="${{ steps.cfg.outputs.project_slug }}"
+          mkdir -p "projects/$SLUG/assets/audio" "export/subtitles"
+          SKIP_FLAG=""
+          if [ "${{ steps.cfg.outputs.with_voiceover }}" != "true" ]; then
+            SKIP_FLAG="--skip-tts"
+          fi
+          python3 "projects/$SLUG/build_vo_mix.py" \
+            --timing "projects/$SLUG/blender/Timing.json" \
+            --out-dir "projects/$SLUG/assets/audio" \
+            --srt-out "export/subtitles/$SLUG.srt" \
+            --ass-out "export/subtitles/$SLUG.ass" \
+            $SKIP_FLAG
+
+      - name: Compile Native Blender 5.3 Scene (build.py)
+        if: steps.cfg.outputs.rebuild_blend == 'true'
+        run: |
+          SLUG="${{ steps.cfg.outputs.project_slug }}"
+          if [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
+            /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build.py" -- 2
+          fi
+
+      - name: Gate 2A — Verify Blender Scene & Anti-Stutter Continuity (verify.py)
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
@@ -135,26 +183,16 @@ jobs:
             /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 -P "projects/$SLUG/blender/verify.py"
           fi
 
-      - name: Extract packed Review.flac from .blend & build voiceover + master mix + karaoke captions
+      - name: Gate 2B — Render 18-Panel Blender Cycles Shot Board (mode=verify)
+        if: steps.cfg.outputs.mode == 'verify'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           BLEND="projects/$SLUG/blender/${{ steps.cfg.outputs.blend_file }}"
-          mkdir -p "projects/$SLUG/assets/audio" "export/subtitles"
-          /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 --python-expr \
-            "import bpy, pathlib; pathlib.Path('projects/$SLUG/assets/audio/packed-bed.flac').write_bytes(bpy.data.sounds[0].packed_file.data)"
-          SKIP_FLAG=""
-          if [ "${{ steps.cfg.outputs.with_voiceover }}" != "true" ]; then
-            SKIP_FLAG="--skip-tts"
+          if [ -f "projects/$SLUG/blender/make_shot_board.py" ]; then
+            /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 -P "projects/$SLUG/blender/make_shot_board.py"
           fi
-          python3 "projects/$SLUG/build_vo_mix.py" \
-            --timing "projects/$SLUG/blender/Timing.json" \
-            --bed "projects/$SLUG/assets/audio/packed-bed.flac" \
-            --out-dir "projects/$SLUG/assets/audio" \
-            --srt-out "export/subtitles/$SLUG.srt" \
-            --ass-out "export/subtitles/$SLUG.ass" \
-            $SKIP_FLAG
 
-      - name: Upload prepared audio, subtitles & QA audit bundle
+      - name: Upload prepared audio, subtitles, Shot Board & compiled .blend
         uses: actions/upload-artifact@v4
         with:
           name: prep-blender-${{ steps.cfg.outputs.project_slug }}
@@ -163,23 +201,32 @@ jobs:
             projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/master-mix.wav
             projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/vo-words.json
             projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json
+            projects/${{ steps.cfg.outputs.project_slug }}/qc/ep2-blender-shot-board.jpg
+            projects/${{ steps.cfg.outputs.project_slug }}/blender/${{ steps.cfg.outputs.blend_file }}
             export/subtitles/${{ steps.cfg.outputs.project_slug }}.srt
             export/subtitles/${{ steps.cfg.outputs.project_slug }}.ass
+          if-no-files-found: ignore
 
   render-shard:
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'both' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 240
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           lfs: false
+
+      - name: Download freshly compiled .blend from prepare job
+        uses: actions/download-artifact@v4
+        with:
+          name: prep-blender-${{ needs.prepare.outputs.project_slug }}
+          path: prep-dl
 
       - name: Install FFmpeg & Blender runtime libs
         run: |
@@ -201,14 +248,17 @@ jobs:
           tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
           rm -f /tmp/blender.tar.xz
 
-      - name: Render Cycles Shard ${{ matrix.shard }}/20
+      - name: Render Cycles Shard ${{ matrix.shard }}/32
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
-          BLEND="projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
+          BLEND="prep-dl/projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
+          if [ ! -f "$BLEND" ]; then
+            BLEND="projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
+          fi
           mkdir -p "projects/$SLUG/qc"
           /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
             -P scripts/render_blender_shard.py -- \
-            --shard=${{ matrix.shard }}/20 \
+            --shard=${{ matrix.shard }}/32 \
             --percent=${{ needs.prepare.outputs.percent }} \
             --samples=${{ needs.prepare.outputs.samples }} \
             --out="projects/$SLUG/qc/shard-${{ matrix.shard }}.mp4"
@@ -239,16 +289,16 @@ jobs:
           cp assets/fonts/*.ttf ~/.local/share/fonts/ || true
           fc-cache -f
 
-      - name: Download prepared bundle & all 20 Blender video shards
+      - name: Download prepared bundle & all 32 Blender video shards
         uses: actions/download-artifact@v4
         with:
           path: work
 
-      - name: Concatenate 20 Shards, Burn Karaoke Captions & Mux -14 LUFS Master Audio
+      - name: Concatenate 32 Shards, Burn Karaoke Captions & Mux -14 LUFS Master Audio
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
-          for i in $(seq 0 19); do
+          for i in $(seq 0 31); do
             echo "file '$PWD/work/blender-shard-$i/shard-$i.mp4'" >> concat.txt
           done
 
@@ -268,11 +318,12 @@ jobs:
             -shortest -movflags +faststart \
             "$CLEAN_MP4"
 
-          # 2. Final YouTube Shorts master with native 1080x1920 Lilita One karaoke captions
+          # 2. Final YouTube Shorts master with native 1080x1920 Lilita One karaoke captions (strict 30fps CFR)
           if [ "${{ needs.prepare.outputs.burn_captions }}" = "true" ] && [ -s "$ASS" ]; then
             ffmpeg -y -loglevel error \
               -i "$CLEAN_MP4" \
               -vf "ass='$ASS':fontsdir='$PWD/assets/fonts'" \
+              -r 30 -vsync cfr \
               -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p \
               -c:a copy \
               -movflags +faststart \
@@ -284,11 +335,9 @@ jobs:
           cp "$SRT" out/export/subtitles/ || true
           cp "$ASS" out/export/subtitles/ || true
           cp "work/prep-blender-$SLUG/projects/$SLUG/qc/"* out/qc/ || true
-          cp "projects/$SLUG/blender/Shot board.jpg" out/qc/ || true
-          cp "projects/$SLUG/blender/Unmeasurable.png" out/qc/ || true
 
           echo "=== FFPROBE FINAL VERIFICATION ==="
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,sample_rate -of default=noprint_wrappers=1 "$FINAL_MP4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,avg_frame_rate,sample_rate -of default=noprint_wrappers=1 "$FINAL_MP4"
           PIX=$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
           W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')
           H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 "$FINAL_MP4" | tr -d '[:space:]')

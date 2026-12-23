@@ -1,456 +1,495 @@
-﻿"""Build the native Blender 5.3 cut from the project score. Run after capture.mjs."""
+﻿"""Build native Blender 5.3 Cycles Mount Hua.blend from Option B x A capture_r15.mjs cut.json."""
 import bpy, math, json, random, sys
 from pathlib import Path
 from mathutils import Vector, Quaternion
 import numpy as np
 
-TOOLS=Path(__file__).resolve().parent
-EP=int(sys.argv[sys.argv.index('--')+1])
-ROOT=TOOLS if EP==2 else (TOOLS/'../../carry-my-bags-ep3-red-gate/blender').resolve()
-TITLE='Mount Hua' if EP==2 else 'Red Gate'
-ASSETS=ROOT.parents[1]/f'carry-my-bags-ep{EP-1}'/'assets'
-CUT=json.loads((ROOT/'cache/cut.json').read_text())
+TOOLS = Path(__file__).resolve().parent
+EP = int(sys.argv[sys.argv.index('--') + 1]) if '--' in sys.argv else 2
+ROOT = TOOLS if EP == 2 else (TOOLS / '../../carry-my-bags-ep3-red-gate/blender').resolve()
+TITLE = 'Mount Hua' if EP == 2 else 'Red Gate'
+REPO = ROOT.parents[2]
+
+# Search asset roots in strict priority order: Ep 2 -> Ep 1 R15 -> Legacy Ep 1
+ASSET_ROOTS = [
+    ROOT.parent / 'assets',
+    REPO / 'projects' / 'carry-my-bags-ep1-real-world' / 'assets',
+    REPO / 'projects' / 'carry-my-bags-ep1' / 'assets',
+]
+
+def find_asset(rel_path):
+    for r in ASSET_ROOTS:
+        p = r / rel_path
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"Asset not found in any root: {rel_path}")
+
+CUT = json.loads((ROOT / 'cache' / 'cut.json').read_text(encoding='utf-8'))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.context.preferences.filepaths.save_version=0
-s=bpy.context.scene
-s.name=TITLE
-s.frame_start=0
-s.frame_end=CUT['frames']-1
-r=s.render
-r.fps=30
-r.resolution_x=1080
-r.resolution_y=1920
-r.resolution_percentage=100
-r.engine='CYCLES'
-s.cycles.samples=32
-s.cycles.max_bounces=4
-s.cycles.diffuse_bounces=2
-s.cycles.glossy_bounces=2
-s.cycles.use_denoising=True
-s.cycles.sample_clamp_indirect=4
-s.cycles.use_adaptive_sampling=True
-r.use_persistent_data=True
-r.image_settings.file_format='PNG'
-r.filepath='//frames/CMB_'
-s.view_settings.view_transform='AgX'
-s.view_settings.look='AgX - Medium High Contrast'
-s.view_settings.exposure=.48
-s.sync_mode='AUDIO_SYNC'
-r.use_sequencer=False
-s.sequence_editor_create().strips.new_sound('Carry My Bags | music and effects',str(ROOT/'Review.flac'),1,0)
-for i,(f,label) in enumerate(CUT['shots']):
-    s.timeline_markers.new(f'{i+1:02}  {label}',frame=f)
-cols={}
+bpy.context.preferences.filepaths.save_version = 0
+
+s = bpy.context.scene
+s.name = TITLE
+s.frame_start = 0
+s.frame_end = CUT['frames'] - 1
+
+r = s.render
+r.fps = 30
+r.resolution_x = 1080
+r.resolution_y = 1920
+r.resolution_percentage = 100
+r.engine = 'CYCLES'
+s.cycles.device = 'CPU'
+s.cycles.samples = 10
+s.cycles.max_bounces = 2
+s.cycles.diffuse_bounces = 1
+s.cycles.glossy_bounces = 1
+s.cycles.transmission_bounces = 2
+s.cycles.transparent_max_bounces = 4
+s.cycles.volume_bounces = 0
+s.cycles.use_denoising = True
+s.cycles.sample_clamp_indirect = 4.0
+s.cycles.use_adaptive_sampling = True
+s.cycles.adaptive_threshold = 0.04
+r.use_persistent_data = True
+r.image_settings.file_format = 'PNG'
+r.filepath = '//frames/CMB_'
+
+s.view_settings.view_transform = 'AgX'
+s.view_settings.look = 'AgX - Medium High Contrast'
+s.view_settings.exposure = 0.42
+s.sync_mode = 'AUDIO_SYNC'
+r.use_sequencer = False
+
+review_flac = ROOT / 'Review.flac'
+if review_flac.exists():
+    s.sequence_editor_create().strips.new_sound('Carry My Bags Ep2 | master audio', str(review_flac), 1, 0)
+
+for i, (f, label) in enumerate(CUT['shots']):
+    s.timeline_markers.new(f'{i + 1:02}  {label}', frame=f)
+
+cols = {}
 def coll(name):
     if name not in cols:
-        col=bpy.data.collections.new('COL_'+name)
-        upper=coll(name.split()[0]) if ' ' in name else s.collection
+        col = bpy.data.collections.new('COL_' + name)
+        upper = coll(name.split()[0]) if ' ' in name else s.collection
         upper.children.link(col)
-        cols[name]=col
+        cols[name] = col
     return cols[name]
-def obj(group,name,data=None,parent=None):
-    o=bpy.data.objects.new(name,data)
+
+def obj(group, name, data=None, parent=None):
+    o = bpy.data.objects.new(name, data)
     coll(group).objects.link(o)
-    o.parent=parent
+    o.parent = parent
     if data is None:
-        o.empty_display_size=.18
-        o.empty_display_type='PLAIN_AXES'
+        o.empty_display_size = 0.16
+        o.empty_display_type = 'PLAIN_AXES'
     return o
-stage=obj('Stage','Stage | source Y up')
-stage.rotation_euler.x=math.pi/2
-def animate(owner,path,keys,step=False):
-    # Seed the correct action slot, then fill the curves in bulk.
-    v=keys[0][1]
-    setattr(owner,path,v)
-    if len(keys)<2:return
-    multi=isinstance(v,(list,tuple))
-    idb=owner.id_data
-    full=owner.path_from_id(path) if owner!=idb else path
+
+stage = obj('Stage', 'Stage | source Y up')
+stage.rotation_euler.x = math.pi / 2
+
+cuts = set(f for f, _ in CUT['shots'])
+
+def animate(owner, path, keys, step=False):
+    v = keys[0][1]
+    setattr(owner, path, v)
+    if len(keys) < 2:
+        return
+    multi = isinstance(v, (list, tuple))
+    idb = owner.id_data
+    full = owner.path_from_id(path) if owner != idb else path
     for i in range(len(v) if multi else 1):
-        values=[(f,float(x[i] if multi else x)) for f,x in keys]
-        if all(x==values[0][1] for _,x in values):continue
-        keep=[values[0]]
-        for j in range(1,len(values)-1):
-            if values[j-1][1]==values[j][1]==values[j+1][1]:continue
+        values = [(f, float(x[i] if multi else x)) for f, x in keys]
+        if all(x == values[0][1] for _, x in values):
+            continue
+        keep = [values[0]]
+        for j in range(1, len(values) - 1):
+            if values[j - 1][1] == values[j][1] == values[j + 1][1]:
+                continue
             keep.append(values[j])
         keep.append(values[-1])
-        idb.keyframe_insert(data_path=full,index=i if multi else -1,frame=keep[0][0])
-        a=idb.animation_data.action
-        a.name='AN_'+idb.name[:57]
-        fc=a.fcurve_ensure_for_datablock(idb,full,index=i)
-        pts=fc.keyframe_points
-        pts.add(len(keep)-1)
-        pts.foreach_set('co',np.asarray(keep,dtype='f').ravel())
-        # Start stepped. Keep holds on switches and split the action at editorial cuts.
-        for pt in pts:pt.interpolation='CONSTANT'
+        idb.keyframe_insert(data_path=full, index=i if multi else -1, frame=keep[0][0])
+        a = idb.animation_data.action
+        a.name = 'AN_' + idb.name[:57]
+        fc = a.fcurve_ensure_for_datablock(idb, full, index=i)
+        pts = fc.keyframe_points
+        pts.add(len(keep) - 1)
+        pts.foreach_set('co', np.asarray(keep, dtype='f').ravel())
+        for pt in pts:
+            pt.interpolation = 'CONSTANT'
         if not step:
-            for j,pt in enumerate(pts):
-                if j+1<len(keep) and keep[j+1][0] in cuts:continue
-                pt.interpolation='BEZIER'
-                pt.handle_left_type=pt.handle_right_type='AUTO_CLAMPED'
+            for j, pt in enumerate(pts):
+                if j + 1 < len(keep) and keep[j + 1][0] in cuts:
+                    continue
+                pt.interpolation = 'BEZIER'
+                pt.handle_left_type = pt.handle_right_type = 'AUTO_CLAMPED'
         fc.update()
-cuts=set(f for f,_ in CUT['shots'])
-def node(tree,typ,x,y):
-    n=tree.nodes.new(typ)
-    n.location=(x,y)
+
+def node(tree, typ, x, y):
+    n = tree.nodes.new(typ)
+    n.location = (x, y)
     return n
+
 def setup(name):
-    mat=bpy.data.materials.new(name)
-    mat.use_nodes=True
-    nt=mat.node_tree
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
     nt.nodes.clear()
-    out=node(nt,'ShaderNodeOutputMaterial',660,0)
-    b=node(nt,'ShaderNodeBsdfPrincipled',300,0)
-    nt.links.new(b.outputs[0],out.inputs[0])
-    return mat,nt,b.inputs
-def image(nt,path,x,y,data=False):
-    n=node(nt,'ShaderNodeTexImage',x,y)
-    n.image=bpy.data.images.load(str(ASSETS/path),check_existing=True)
-    if data:n.image.colorspace_settings.name='Non-Color'
+    out = node(nt, 'ShaderNodeOutputMaterial', 660, 0)
+    b = node(nt, 'ShaderNodeBsdfPrincipled', 300, 0)
+    nt.links.new(b.outputs[0], out.inputs[0])
+    return mat, nt, b.inputs
+
+def image(nt, rel_path, x, y, data=False):
+    n = node(nt, 'ShaderNodeTexImage', x, y)
+    n.image = bpy.data.images.load(str(find_asset(rel_path)), check_existing=True)
+    if data:
+        n.image.colorspace_settings.name = 'Non-Color'
     return n
-def faces(nt,b,d):
-    # Expression changes are discrete and stay packed with the blend.
-    src=None
-    power=None
-    for j,expr in enumerate(dict.fromkeys(k for f,k in d['look'])):
-        tex=image(nt,'textures/faces/'+expr+'.png',-1500,-j*320)
-        skin=node(nt,'ShaderNodeMixRGB',-1170,-j*320)
-        skin.inputs[1].default_value=(.84,.565,.403,1)
-        nt.links.new(tex.outputs[1],skin.inputs[0])
-        nt.links.new(tex.outputs[0],skin.inputs[2])
-        if expr=='hero_glow_eyes':
-            # Threshold the blue iris ink, leaving the whites, brows and skin alone.
-            sep=node(nt,'ShaderNodeSeparateColor',-1170,-j*320-315)
-            nt.links.new(tex.outputs[0],sep.inputs[0])
-            mask=node(nt,'ShaderNodeMath',-970,-j*320-370)
-            mask.operation='SUBTRACT'
-            nt.links.new(sep.outputs[2],mask.inputs[0])
-            nt.links.new(sep.outputs[0],mask.inputs[1])
-            isolate=node(nt,'ShaderNodeMath',-780,-j*320-380)
-            isolate.operation='GREATER_THAN'
-            nt.links.new(mask.outputs[0],isolate.inputs[0])
-            isolate.inputs[1].default_value=.18
-            hue=node(nt,'ShaderNodeValToRGB',-730,-j*320-590)
-            hue.color_ramp.elements[0].position=.59
-            hue.color_ramp.elements[0].color=(1,.21,.003,1)
-            hue.color_ramp.elements[1].position=.775
-            hue.color_ramp.elements[1].color=(.02,.58,1,1)
-            nt.links.new(sep.outputs[1],hue.inputs[0])
-            tint=node(nt,'ShaderNodeMixRGB',-375,-j*320-430)
-            nt.links.new(isolate.outputs[0],tint.inputs[0])
-            nt.links.new(skin.outputs[0],tint.inputs[1])
-            nt.links.new(hue.outputs[0],tint.inputs[2])
-            skin=tint
-            power=node(nt,'ShaderNodeMath',10,-j*320-350)
-            power.operation='MULTIPLY_ADD'
-            nt.links.new(isolate.outputs[0],power.inputs[0])
-            animate(power.inputs[1],'default_value',[(f,1.75 if key==expr else 0.) for f,key in d['look']],True)
-            power.inputs[2].default_value=.085
-        if src is None:src=skin.outputs[0]
+
+def faces(nt, b, d, skin_rgb):
+    src = None
+    glow_power = None
+    unique_exprs = list(dict.fromkeys(k for _, k in d['look'])) or ['hero_stoic']
+    for j, expr in enumerate(unique_exprs):
+        tex = image(nt, f'textures/faces/{expr}.png', -1500, -j * 320)
+        tex.extension = 'CLIP'
+        skin = node(nt, 'ShaderNodeMixRGB', -1170, -j * 320)
+        skin.inputs[1].default_value = (*skin_rgb, 1.0)
+        nt.links.new(tex.outputs[1], skin.inputs[0])
+        nt.links.new(tex.outputs[0], skin.inputs[2])
+        # Boost glowing golden eyes emission cleanly in Cycles AgX so Fog Glow halos pop!
+        if expr in ('gary_eyes_gold', 'gary_gold_grit', 'hero_glow_eyes'):
+            sep = node(nt, 'ShaderNodeSeparateColor', -1170, -j * 320 - 260)
+            nt.links.new(tex.outputs[0], sep.inputs[0])
+            # Golden iris pixels have high Red (>0.82) & Green (>0.55) & low Blue (<0.42)
+            sub_rb = node(nt, 'ShaderNodeMath', -960, -j * 320 - 280)
+            sub_rb.operation = 'SUBTRACT'
+            nt.links.new(sep.outputs[0], sub_rb.inputs[0])
+            nt.links.new(sep.outputs[2], sub_rb.inputs[1])
+            gt = node(nt, 'ShaderNodeMath', -760, -j * 320 - 280)
+            gt.operation = 'GREATER_THAN'
+            nt.links.new(sub_rb.outputs[0], gt.inputs[0])
+            gt.inputs[1].default_value = 0.32
+            mul_a = node(nt, 'ShaderNodeMath', -560, -j * 320 - 280)
+            mul_a.operation = 'MULTIPLY'
+            nt.links.new(gt.outputs[0], mul_a.inputs[0])
+            nt.links.new(tex.outputs[1], mul_a.inputs[1])
+            p_add = node(nt, 'ShaderNodeMath', -220, -j * 320 - 260)
+            p_add.operation = 'MULTIPLY_ADD'
+            nt.links.new(mul_a.outputs[0], p_add.inputs[0])
+            animate(p_add.inputs[1], 'default_value', [(f, 2.8 if key == expr else 0.0) for f, key in d['look']], True)
+            p_add.inputs[2].default_value = 0.09
+            if glow_power is None:
+                glow_power = p_add.outputs[0]
+            else:
+                mx = node(nt, 'ShaderNodeMath', 40, -j * 220 - 240)
+                mx.operation = 'MAXIMUM'
+                nt.links.new(glow_power, mx.inputs[0])
+                nt.links.new(p_add.outputs[0], mx.inputs[1])
+                glow_power = mx.outputs[0]
+
+        if src is None:
+            src = skin.outputs[0]
         else:
-            switch=node(nt,'ShaderNodeMixRGB',-935+j*110,-j*200)
-            nt.links.new(src,switch.inputs[1])
-            nt.links.new(skin.outputs[0],switch.inputs[2])
-            animate(switch.inputs[0],'default_value',[(f,float(key==expr)) for f,key in d['look']],True)
-            src=switch.outputs[0]
-    nt.links.new(src,b['Base Color'])
-    nt.links.new(src,b['Emission Color'])
-    b['Emission Strength'].default_value=.085
-    if power:nt.links.new(power.outputs[0],b['Emission Strength'])
-    b['Roughness'].default_value=.58
-def energy(nt,b,m):
-    k=m['kind']
-    uv=node(nt,'ShaderNodeTexCoord',-1350,100)
-    tex=node(nt,'ShaderNodeTexNoise',-855,170)
-    tex.noise_dimensions='4D'
-    tex.inputs['Scale'].default_value=3.4 if k!='water' else 11
-    tex.inputs['Detail'].default_value=4
-    tex.inputs['Distortion'].default_value=2.6 if k=='arc' else 1.15
-    animate(tex.inputs['W'],'default_value',[(0,0.),(2602,86.74),(5204,173.47)])
-    link=nt.links.new
-    link(uv.outputs['UV'],tex.inputs['Vector'])
-    ramp=node(nt,'ShaderNodeValToRGB',-265,130)
-    grad=ramp.color_ramp
-    a,z=grad.elements
-    link(tex.outputs[0],ramp.inputs[0])
-    col=m['col']
-    a.position=.28
-    a.color=(.002,.003,.01,1)
-    z.position=.73
-    z.color=(*col,1)
-    power=1
-    if k in ('gate','ink'):
-        wave=node(nt,'ShaderNodeTexWave',-585,-180)
-        wave.wave_type='RINGS'
-        wave.rings_direction='Z'
-        wave.inputs['Scale'].default_value=2.5 if k=='gate' else 6
-        wave.inputs['Distortion'].default_value=6.5
-        wave.inputs['Detail'].default_value=5
-        animate(wave.inputs['Phase Offset'],'default_value',[(0,0.),(2602,662.),(5204,1324.)])
-        sub=node(nt,'ShaderNodeVectorMath',-1080,-180)
-        sub.operation='SUBTRACT'
-        sub.inputs[1].default_value=(.5,.5,0)
-        link(uv.outputs['UV'],sub.inputs[0])
-        link(sub.outputs[0],wave.inputs[0])
-        mul=node(nt,'ShaderNodeMath',-390,-100)
-        mul.operation='MULTIPLY'
-        link(wave.outputs[0],mul.inputs[0])
-        link(tex.outputs[0],mul.inputs[1])
-        link(mul.outputs[0],ramp.inputs[0])
-        a.position=.06
-        z.position=.66
-        if k=='ink':z.color=(.038,.067,.19,1)
-        grad.elements.new(.42).color=tuple(c*.20 for c in z.color[:3])+(1,)
-        power=2.3
-    if k=='flame':
-        a.color=(.78,.018,.001,1)
-        grad.elements.new(.53).color=(1,.21,.006,1)
-        z.color=(1,.81,.19,1)
-        power=4.2
-        fade=node(nt,'ShaderNodeMath',-340,-345)
-        fade.operation='SUBTRACT'
-        sep=node(nt,'ShaderNodeSeparateXYZ',-900,-350)
-        link(uv.outputs['UV'],sep.inputs[0])
-        link(tex.outputs[0],fade.inputs[0])
-        scale=node(nt,'ShaderNodeMath',-610,-390)
-        scale.operation='MULTIPLY'
-        scale.inputs[1].default_value=.72
-        link(sep.outputs[1],scale.inputs[0])
-        link(scale.outputs[0],fade.inputs[1])
-        alpha=node(nt,'ShaderNodeMath',-88,-265)
-        alpha.operation='MULTIPLY'
-        alpha.use_clamp=True
-        alpha.inputs[1].default_value=6
-        link(fade.outputs[0],alpha.inputs[0])
-        link(alpha.outputs[0],b['Alpha'])
-    if k=='water':
-        bump=node(nt,'ShaderNodeBump',-110,-200)
-        bump.inputs['Strength'].default_value=.24
-        bump.inputs['Distance'].default_value=.045
-        link(tex.outputs[0],bump.inputs['Height'])
-        link(bump.outputs[0],b['Normal'])
-        b['Roughness'].default_value=.12
-        b['Metallic'].default_value=.72
-        animate(b['Emission Strength'],'default_value',[(f,.08+v*.55) for f,_,_,v,*_ in m['keys']])
-        b['Emission Color'].default_value=(.019,.091,.16,1)
-    else:
-        link(ramp.outputs[0],b['Emission Color'])
-        b['Emission Strength'].default_value=power
-    link(ramp.outputs[0],b['Base Color'])
-materials={}
+            sw = node(nt, 'ShaderNodeMixRGB', -880 + j * 110, -j * 200)
+            nt.links.new(src, sw.inputs[1])
+            nt.links.new(skin.outputs[0], sw.inputs[2])
+            animate(sw.inputs[0], 'default_value', [(f, float(key == expr)) for f, key in d['look']], True)
+            src = sw.outputs[0]
+
+    nt.links.new(src, b['Base Color'])
+    nt.links.new(src, b['Emission Color'])
+    b['Emission Strength'].default_value = 0.09
+    if glow_power is not None:
+        nt.links.new(glow_power, b['Emission Strength'])
+    b['Roughness'].default_value = 0.54
+
+def energy(nt, b, m):
+    k = m['kind']
+    uv = node(nt, 'ShaderNodeTexCoord', -1350, 100)
+    tex = node(nt, 'ShaderNodeTexNoise', -855, 170)
+    tex.noise_dimensions = '4D'
+    tex.inputs['Scale'].default_value = 3.4 if k != 'water' else 11.0
+    tex.inputs['Detail'].default_value = 4.0
+    tex.inputs['Distortion'].default_value = 1.4
+    animate(tex.inputs['W'], 'default_value', [(0, 0.0), (2565, 85.5), (5130, 171.0)])
+    link = nt.links.new
+    link(uv.outputs['UV'], tex.inputs['Vector'])
+    ramp = node(nt, 'ShaderNodeValToRGB', -265, 130)
+    a, z = ramp.color_ramp.elements
+    link(tex.outputs[0], ramp.inputs[0])
+    col = m['col']
+    a.position = 0.25
+    a.color = (0.004, 0.006, 0.015, 1.0)
+    z.position = 0.72
+    z.color = (*col, 1.0)
+    power = 1.8
+    if k == 'gate':
+        wave = node(nt, 'ShaderNodeTexWave', -585, -180)
+        wave.wave_type = 'RINGS'
+        wave.rings_direction = 'Z'
+        wave.inputs['Scale'].default_value = 3.2
+        wave.inputs['Distortion'].default_value = 6.5
+        wave.inputs['Detail'].default_value = 5.0
+        animate(wave.inputs['Phase Offset'], 'default_value', [(0, 0.0), (2565, 640.0), (5130, 1280.0)])
+        sub = node(nt, 'ShaderNodeVectorMath', -1080, -180)
+        sub.operation = 'SUBTRACT'
+        sub.inputs[1].default_value = (0.5, 0.5, 0.0)
+        link(uv.outputs['UV'], sub.inputs[0])
+        link(sub.outputs[0], wave.inputs[0])
+        mul = node(nt, 'ShaderNodeMath', -390, -100)
+        mul.operation = 'MULTIPLY'
+        link(wave.outputs[0], mul.inputs[0])
+        link(tex.outputs[0], mul.inputs[1])
+        link(mul.outputs[0], ramp.inputs[0])
+        a.position = 0.06
+        z.position = 0.65
+        power = 3.2
+    elif k == 'flame':
+        a.color = (0.85, 0.06, 0.005, 1.0)
+        ramp.color_ramp.elements.new(0.50).color = (1.0, 0.34, 0.02, 1.0)
+        z.color = (1.0, 0.88, 0.28, 1.0)
+        power = 4.5
+        sep = node(nt, 'ShaderNodeSeparateXYZ', -900, -350)
+        link(uv.outputs['UV'], sep.inputs[0])
+        fade = node(nt, 'ShaderNodeMath', -340, -345)
+        fade.operation = 'SUBTRACT'
+        link(tex.outputs[0], fade.inputs[0])
+        sc = node(nt, 'ShaderNodeMath', -610, -390)
+        sc.operation = 'MULTIPLY'
+        sc.inputs[1].default_value = 0.68
+        link(sep.outputs[1], sc.inputs[0])
+        link(sc.outputs[0], fade.inputs[1])
+        alp = node(nt, 'ShaderNodeMath', -88, -265)
+        alp.operation = 'MULTIPLY'
+        alp.use_clamp = True
+        alp.inputs[1].default_value = 5.5
+        link(fade.outputs[0], alp.inputs[0])
+        link(alp.outputs[0], b['Alpha'])
+    elif k == 'water':
+        bump = node(nt, 'ShaderNodeBump', -110, -200)
+        bump.inputs['Strength'].default_value = 0.22
+        bump.inputs['Distance'].default_value = 0.04
+        link(tex.outputs[0], bump.inputs['Height'])
+        link(bump.outputs[0], b['Normal'])
+        b['Roughness'].default_value = 0.10
+        b['Metallic'].default_value = 0.72
+        b['Emission Color'].default_value = (0.02, 0.09, 0.16, 1.0)
+        b['Emission Strength'].default_value = 0.14
+    if k != 'water':
+        link(ramp.outputs[0], b['Emission Color'])
+        b['Emission Strength'].default_value = power
+    link(ramp.outputs[0], b['Base Color'])
+
+materials = {}
 def material(d):
-    key=str(d['mat'])
-    if key in materials:return materials[key]
-    m=CUT['materials'][key]
-    k=m['kind']
-    mat,nt,b=setup('MAT_'+(Path(m['map']).stem or m['name']))
-    materials[key]=mat
-    col=m['col']
-    mat.diffuse_color=(*col,1)
-    b['Base Color'].default_value=(*col,1)
-    b['Roughness'].default_value=m['rough']
-    b['Metallic'].default_value=m['metal']
-    link=nt.links.new
-    if k=='face':
-        mat.diffuse_color=(.84,.565,.403,1)
-        faces(nt,b,d)
+    key = str(d['mat'])
+    if key in materials:
+        return materials[key]
+    m = CUT['materials'][key]
+    k = m['kind']
+    mat, nt, b = setup('MAT_' + (Path(m['map']).stem or m['name']))
+    materials[key] = mat
+    col = m['col']
+    mat.diffuse_color = (*col, 1.0)
+    b['Base Color'].default_value = (*col, 1.0)
+    b['Roughness'].default_value = m['rough']
+    b['Metallic'].default_value = m['metal']
+    link = nt.links.new
+
+    if k == 'face':
+        skin_rgb = m.get('skin', [0.88, 0.64, 0.48])
+        mat.diffuse_color = (*skin_rgb, 1.0)
+        faces(nt, b, d, skin_rgb)
         return mat
-    rows=m['keys']
-    if k=='mirror':
-        b['Metallic'].default_value=1
-        b['Roughness'].default_value=.025
-        b['Base Color'].default_value=(.99,.87,.78,1)
-    elif k in ('flame','water','gate','ink'):
-        energy(nt,b,m)
-    else:
-        if m['map']:
-            tex=image(nt,m['map'],-600,350)
-            link(tex.outputs[0],b['Base Color'])
-            if m.get('normal'):
-                nrm=image(nt,m['normal'],-640,-335,True)
-                norm=node(nt,'ShaderNodeNormalMap',-220,-325)
-                norm.inputs[0].default_value=.53
-                link(nrm.outputs[0],norm.inputs[1])
-                link(norm.outputs[0],b['Normal'])
-                rough=image(nt,m['roughMap'],-645,0,True)
-                link(rough.outputs[0],b['Roughness'])
-            if '/decals/' in m['map'] and k=='surface':
-                link(tex.outputs[1],b['Alpha'])
-            if k in ('flat','panel'):
-                link(tex.outputs[0],b['Emission Color'])
-                animate(b['Emission Strength'],'default_value',[(r[0],.78+r[3]*3) for r in rows])
-                link(tex.outputs[1],b['Alpha'])
-        elif k in ('flat','rays','arc'):
-            b['Emission Color'].default_value=(*col,1)
-            b['Emission Strength'].default_value=1.15
+
+    rows = m['keys']
+    if k == 'mirror':
+        b['Metallic'].default_value = 1.0
+        b['Roughness'].default_value = 0.025
+        b['Base Color'].default_value = (0.98, 0.87, 0.78, 1.0)
+    elif k in ('flame', 'water', 'gate'):
+        energy(nt, b, m)
+    elif m['map']:
+        tex = image(nt, m['map'], -600, 350)
+        link(tex.outputs[0], b['Base Color'])
+        # Crisp RGBA alpha cutout for AI icons, sculpted plum blossom foliage & hanging scrolls!
+        if m.get('transparent') or m.get('alphaMask') or k in ('panel', 'foliage') or any(t in m['map'] for t in ('/icons/', '/vfx/', '/decals/')):
+            if k != 'lantern':
+                link(tex.outputs[1], b['Alpha'])
+        if k in ('panel', 'lantern'):
+            link(tex.outputs[0], b['Emission Color'])
+            if rows:
+                animate(b['Emission Strength'], 'default_value', [(r[0], max(0.35, r[2])) for r in rows])
+            else:
+                b['Emission Strength'].default_value = 1.65
+        elif max(m['emit']) > 0 and rows:
+            link(tex.outputs[0], b['Emission Color'])
+            animate(b['Emission Strength'], 'default_value', [(r[0], r[2]) for r in rows])
+    elif k == 'flat':
+        if rows:
+            animate(b['Base Color'], 'default_value', [(r[0], r[4:7] + [1.0]) for r in rows])
+            animate(b['Emission Color'], 'default_value', [(r[0], r[7:10] + [1.0]) for r in rows])
+            animate(b['Emission Strength'], 'default_value', [(r[0], max(0.8, r[2])) for r in rows])
+            animate(b['Alpha'], 'default_value', [(r[0], r[1]) for r in rows])
         else:
-            animate(b['Base Color'],'default_value',[(r[0],r[4:7]+[1]) for r in rows])
-            if max(m['emit'])>0:
-                animate(b['Emission Color'],'default_value',[(r[0],r[7:10]+[1]) for r in rows])
-                animate(b['Emission Strength'],'default_value',[(r[0],r[2]*1.8) for r in rows])
-        if not b['Alpha'].is_linked:
-            animate(b['Alpha'],'default_value',[(r[0],r[1]*(.16 if k=='rays' else 1)) for r in rows])
+            b['Emission Color'].default_value = (*col, 1.0)
+            b['Emission Strength'].default_value = 2.0
+    else:
+        if rows:
+            animate(b['Base Color'], 'default_value', [(r[0], r[4:7] + [1.0]) for r in rows])
+            if max(m['emit']) > 0 or any(r[2] > 0.01 for r in rows):
+                animate(b['Emission Color'], 'default_value', [(r[0], r[7:10] + [1.0]) for r in rows])
+                animate(b['Emission Strength'], 'default_value', [(r[0], r[2] * 1.4) for r in rows])
+            if m.get('transparent') or any(r[1] < 0.99 for r in rows):
+                animate(b['Alpha'], 'default_value', [(r[0], r[1]) for r in rows])
     return mat
+
 def mesh(d):
-    g=CUT['geometry'][str(d['geo'])]
-    me=bpy.data.meshes.new(d['name'])
-    v=np.asarray(g['v'],dtype='f').reshape((-1,3))
-    indices=np.array(g['i'] or range(len(v))).reshape((-1,3))
-    me.from_pydata(v.tolist(),[],indices.tolist())
+    g = CUT['geometry'][str(d['geo'])]
+    me = bpy.data.meshes.new(d['name'])
+    v = np.asarray(g['v'], dtype='f').reshape((-1, 3))
+    indices = np.array(g['i'] or range(len(v))).reshape((-1, 3))
+    me.from_pydata(v.tolist(), [], indices.tolist())
     me.update()
     if g['uv']:
-        uv=np.asarray(g['uv'],dtype='f').reshape((-1,2))
-        m=CUT['materials'][str(d['mat'])]
-        if m['flip']:uv[:,1]=1-uv[:,1]
-        uv*=m['repeat']
-        me.uv_layers.new().data.foreach_set('uv',uv[indices.ravel()].ravel())
+        uv = np.asarray(g['uv'], dtype='f').reshape((-1, 2))
+        m = CUT['materials'][str(d['mat'])]
+        if m['flip']:
+            uv[:, 1] = 1.0 - uv[:, 1]
+        uv *= m['repeat']
+        me.uv_layers.new().data.foreach_set('uv', uv[indices.ravel()].ravel())
     if g['n']:
-        me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),dtype=bool))
-        me.normals_split_custom_set_from_vertices(np.asarray(g['n']).reshape((-1,3)).tolist())
+        me.polygons.foreach_set('use_smooth', np.ones(len(me.polygons), dtype=bool))
+        me.normals_split_custom_set_from_vertices(np.asarray(g['n']).reshape((-1, 3)).tolist())
     me.materials.append(material(d))
     return me
-def transform(o,d):
-    rows=d['tr']
-    o.rotation_mode='QUATERNION'
-    animate(o,'location',[(r[0],r[1:4]) for r in rows])
-    rot=[]
+
+def transform(o, d):
+    rows = d['tr']
+    if not rows:
+        return
+    o.rotation_mode = 'QUATERNION'
+    animate(o, 'location', [(r[0], r[1:4]) for r in rows])
+    rot = []
     for row in rows:
-        q=Quaternion([row[7],*row[4:7]])
-        if rot and row[0] not in cuts and q.dot(Quaternion(rot[-1][1]))<0:q.negate()
-        rot.append((row[0],tuple(q)))
-    animate(o,'rotation_quaternion',rot)
-    animate(o,'scale',[(r[0],r[8:11]) for r in rows])
-def visibility(o,d):
-    for prop in ('hide_viewport','hide_render'):
-        animate(o,prop,[(f,not on) for f,on in d['on']],True)
-font=bpy.data.fonts.load(str(ROOT.parents[2]/'assets/fonts/LilitaOne-Regular.ttf'))
+        q = Quaternion([row[7], *row[4:7]])
+        if rot and row[0] not in cuts and q.dot(Quaternion(rot[-1][1])) < 0:
+            q.negate()
+        rot.append((row[0], tuple(q)))
+    animate(o, 'rotation_quaternion', rot)
+    animate(o, 'scale', [(r[0], r[8:11]) for r in rows])
+
+def visibility(o, d):
+    if not d['on']:
+        return
+    for prop in ('hide_viewport', 'hide_render'):
+        animate(o, prop, [(f, not on) for f, on in d['on']], True)
+
+font = bpy.data.fonts.load(str(REPO / 'assets' / 'fonts' / 'LilitaOne-Regular.ttf'))
 def lettering(info):
-    label=info['label']
-    data=bpy.data.curves.new('Lettering '+label,'FONT')
-    data.body=label
-    data.font=font
-    data.align_x='CENTER'
-    data.align_y='CENTER'
-    data.size=min(info['height']*1.32,info['width']/(.58*len(label)))
-    data.extrude=.003
-    data.bevel_depth=.001
-    m,nt,b=setup('MAT_Type '+label)
-    m.diffuse_color=(*info['color'],1)
-    b['Base Color'].default_value=m.diffuse_color
-    b['Emission Color'].default_value=m.diffuse_color
-    b['Emission Strength'].default_value=max(.04,info['power'])
+    label = info['label']
+    data = bpy.data.curves.new('Lettering ' + label, 'FONT')
+    data.body = label
+    data.font = font
+    data.align_x = 'CENTER'
+    data.align_y = 'CENTER'
+    data.size = min(info['height'] * 1.28, info['width'] / max(0.55, 0.56 * len(label)))
+    data.extrude = 0.018 if label == 'E' else 0.005
+    data.bevel_depth = 0.005 if label == 'E' else 0.0015
+    m, nt, b = setup('MAT_Type ' + label)
+    m.diffuse_color = (*info['color'], 1.0)
+    b['Base Color'].default_value = m.diffuse_color
+    b['Emission Color'].default_value = m.diffuse_color
+    b['Emission Strength'].default_value = max(0.08, info['power'])
     data.materials.append(m)
     return data
-objects=[]
-for idx,d in enumerate(CUT['objects']):
-    group=d['group']
-    parent=stage if d['parent']==-1 else objects[d['parent']]
-    if group=='Camera':
-        data=bpy.data.cameras.new('Portrait | variable lens')
-        data.sensor_fit='VERTICAL'
-        data.sensor_height=36
-        data.clip_start=.055
-        data.clip_end=200
-        animate(data,'lens',[(r[0],18/math.tan(math.radians(r[3])/2)) for r in CUT['grade']])
-    elif 'line' in d:data=lettering(d['line'])
-    elif 'geo' in d:data=mesh(d)
-    else:data=None
-    o=obj(group,d['name'],data,parent)
-    objects.append(o)
-    transform(o,d)
-    visibility(o,d)
-    if group=='Camera':s.camera=o
-    if 'line' in d:o.visible_shadow=False
-    if data is None and group.startswith(('Cast','Prop','Fight')):
-        o.show_in_front=True
-        if parent==stage:
-            o.empty_display_type='CIRCLE'
-            o.empty_display_size=.65
-        elif 'Socket' in o.name or 'Pivot' in o.name:
-            o.empty_display_type='SPHERE'
-            o.empty_display_size=.12
-    if 'geo' in d and CUT['materials'][str(d['mat'])]['kind'] in ('rays','flame','flat'):
-        o.visible_shadow=False
-print('Built',len(objects),'nodes',flush=True)
-lights=CUT['lights']
-world=s.world=bpy.data.worlds.new('Horizon | scene lighting')
-world.use_nodes=True
-nt=world.node_tree
-bg=nt.nodes.get('Background')
-ambient=node(nt,'ShaderNodeBackground',-250,380)
-lp=node(nt,'ShaderNodeLightPath',-500,0)
-mix=node(nt,'ShaderNodeMixShader',300,390)
-nt.links.new(lp.outputs[0],mix.inputs[0])
-nt.links.new(ambient.outputs[0],mix.inputs[1])
-nt.links.new(bg.outputs[0],mix.inputs[2])
-nt.links.new(mix.outputs[0],nt.nodes.get('World Output').inputs[0])
-animate(bg.inputs[0],'default_value',[(r[0],r[1:4]+[1]) for r in lights])
-animate(ambient.inputs[0],'default_value',[(r[0],r[4:7]+[1]) for r in lights])
-animate(ambient.inputs[1],'default_value',[(r[0],r[7]*.56) for r in lights])
-for i,name in enumerate(['Key','Edge','Amber','Cyan','Accent']):
-    a=8+i*7
-    data=bpy.data.lights.new(name,'SUN' if i<2 else 'POINT')
-    o=obj('Lighting',name,data,stage)
-    animate(data,'color',[(r[0],r[a:a+3]) for r in lights])
-    animate(data,'energy',[(r[0],r[a+3]*[1.,1.45,15,16,16][i]) for r in lights])
-    animate(o,'location',[(r[0],r[a+4:a+7]) for r in lights])
-    if i<2:
-        data.angle=.19 if not i else .12
-        o.rotation_mode='QUATERNION'
-        animate(o,'rotation_quaternion',[(r[0],tuple(Vector(r[a+4:a+7]).to_track_quat('Z','Y'))) for r in lights])
+
+objects = []
+for idx, d in enumerate(CUT['objects']):
+    group = d['group']
+    parent = stage if d['parent'] == -1 else objects[d['parent']]
+    if group == 'Camera':
+        data = bpy.data.cameras.new('Portrait | variable lens')
+        data.sensor_fit = 'VERTICAL'
+        data.sensor_height = 36
+        data.clip_start = 0.055
+        data.clip_end = 240
+        animate(data, 'lens', [(r[0], 18.0 / math.tan(math.radians(r[3]) / 2.0)) for r in CUT['grade']])
+    elif 'line' in d:
+        data = lettering(d['line'])
+    elif 'geo' in d:
+        data = mesh(d)
     else:
-        data.shadow_soft_size=.53
-        data.specular_factor=.08
-        o.visible_glossy=False
-# Large soft travelling camera fill keeps the eyes readable in the roofed sets.
-ld=bpy.data.lights.new('Portrait bounce','AREA')
-ld.shape='DISK'
-ld.size=5
-animate(ld,'energy',[(0,84.)])
-ld.color=(1,.867,.75)
-fill=obj('Lighting','Portrait bounce',ld,s.camera)
-fill.visible_glossy=False
-fill.location=(-1.6,1.5,.38)
-fill.rotation_euler=(.19,-.22,0)
-exec(compile((TOOLS/'effects.py').read_text(encoding='utf-8-sig'),'effects.py','exec'))
-# Clip-sized strips on prop controllers keep their pivot channels together.
-for target in objects:
-    key=target.name
-    if not (target.parent==stage and target.users_collection[0].name.startswith('COL_Prop') or key in ['Capsule_LidPivot','Capsule_LatchPivot','ShieldHalf_L','ShieldHalf_R','GoblinKing_CrownPivot','GoldPauldronPivot']):continue
-    ad=target.animation_data
-    if not ad or not ad.action:continue
-    act=ad.action
-    ad.action=None
-    track=ad.nla_tracks.new()
-    track.name='Performance | '+key
-    strip=track.strips.new(act.name,int(act.frame_range[0]),act)
-    strip.extrapolation='HOLD'
-    strip.blend_type='REPLACE'
-    strip.blend_in=strip.blend_out=0
-for ob in objects:
-    if ob.type=='EMPTY' and ob.parent==stage and ob.users_collection[0].name.startswith(('COL_Cast','COL_Prop')):
-        ob['Control']='Floor root' if ob.users_collection[0].name.startswith('COL_Cast') else 'Prop placement'
-notes=bpy.data.texts.new('START HERE | '+TITLE)
-notes.write(f"""Episode {EP} / {TITLE}
-30 fps. Start at frame zero. Jump by shot marker. F12 renders the active frame.
-Toggle overlays for local controls. Edit weapons in the NLA editor.
-The music and sound effects are packed. Subtitle timing is a script guide.""")
-for sheet in ('Fight keys.csv','Fight samples.csv'):
-    bpy.data.texts.new(sheet).write((ROOT/sheet).read_text())
-notes.write("\nGary.Root and its 14 child joints are in COL_Fight Gary. See Fight keys.csv in this Text Editor for seconds and easing.")
-s.frame_set(3478 if EP==2 else 4701)
-for screen in bpy.data.screens:
-    for area in screen.areas:
-        if area.type=='VIEW_3D':
-            space=area.spaces.active
-            space.region_3d.view_perspective='CAMERA'
-            space.region_3d.view_camera_zoom=7
-            space.overlay.show_overlays=False
-            space.shading.color_type='MATERIAL'
-            space.shading.show_cavity=True
-            space.shading.cavity_type='WORLD'
-            space.shading.light='STUDIO'
-            space.clip_end=300
+        data = None
+    o = obj(group, d['name'], data, parent)
+    objects.append(o)
+    transform(o, d)
+    visibility(o, d)
+    if group == 'Camera':
+        s.camera = o
+    if 'line' in d:
+        o.visible_shadow = False
+    if 'geo' in d and CUT['materials'][str(d['mat'])]['kind'] in ('flame', 'flat', 'panel', 'gate'):
+        o.visible_shadow = False
+
+print('Built', len(objects), 'nodes', flush=True)
+
+# World & 3-point + accent Cycles lighting rig
+lights = CUT['lights']
+world = s.world = bpy.data.worlds.new('Horizon | Mount Hua')
+world.use_nodes = True
+nt = world.node_tree
+bg = nt.nodes.get('Background')
+ambient = node(nt, 'ShaderNodeBackground', -250, 380)
+lp = node(nt, 'ShaderNodeLightPath', -500, 0)
+mix = node(nt, 'ShaderNodeMixShader', 300, 390)
+nt.links.new(lp.outputs[0], mix.inputs[0])
+nt.links.new(ambient.outputs[0], mix.inputs[1])
+nt.links.new(bg.outputs[0], mix.inputs[2])
+nt.links.new(mix.outputs[0], nt.nodes.get('World Output').inputs[0])
+animate(bg.inputs[0], 'default_value', [(r[0], r[1:4] + [1.0]) for r in lights])
+animate(ambient.inputs[0], 'default_value', [(r[0], r[4:7] + [1.0]) for r in lights])
+animate(ambient.inputs[1], 'default_value', [(r[0], r[7] * 0.56) for r in lights])
+
+for i, name in enumerate(['Key', 'Edge', 'Amber', 'Cyan', 'Accent']):
+    a = 8 + i * 7
+    ldata = bpy.data.lights.new(name, 'SUN' if i < 2 else 'POINT')
+    lo = obj('Lighting', name, ldata, stage)
+    animate(ldata, 'color', [(r[0], r[a:a + 3]) for r in lights])
+    animate(ldata, 'energy', [(r[0], r[a + 3] * [1.15, 1.45, 22, 22, 26][i]) for r in lights])
+    animate(lo, 'location', [(r[0], r[a + 4:a + 7]) for r in lights])
+    if i < 2:
+        ldata.angle = 0.18 if not i else 0.12
+        lo.rotation_mode = 'QUATERNION'
+        animate(lo, 'rotation_quaternion', [(r[0], tuple(Vector(r[a + 4:a + 7]).to_track_quat('Z', 'Y'))) for r in lights])
+    else:
+        ldata.shadow_soft_size = 0.52
+        ldata.specular_factor = 0.10
+        lo.visible_glossy = False
+
+# Soft portrait camera bounce fill so eyes remain expressive in every shadow/night shot
+ld = bpy.data.lights.new('Portrait bounce', 'AREA')
+ld.shape = 'DISK'
+ld.size = 5.0
+ld.energy = 78.0
+ld.color = (1.0, 0.89, 0.78)
+fill = obj('Lighting', 'Portrait bounce', ld, s.camera)
+fill.visible_glossy = False
+fill.location = (-1.4, 1.4, 0.35)
+fill.rotation_euler = (0.18, -0.20, 0.0)
+
+# Attach Fog Glow + 2-Frame B&W Impact Compositor + Looping Atmospheric Motes
+exec(compile((TOOLS / 'effects.py').read_text(encoding='utf-8-sig'), 'effects.py', 'exec'))
+
+for sheet in ('Fight keys.csv', 'Fight samples.csv'):
+    p = ROOT / sheet
+    if p.exists():
+        bpy.data.texts.new(sheet).write(p.read_text(encoding='utf-8'))
+
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/(TITLE+'.blend')),compress=True)
-print('Saved cut',flush=True)
+out_blend = ROOT / (TITLE + '.blend')
+bpy.ops.wm.save_as_mainfile(filepath=str(out_blend), compress=True)
+print(f'Saved Option B x A native Blender 5.3 scene -> {out_blend} ({out_blend.stat().st_size / 1e6:.2f} MB)', flush=True)

@@ -59,6 +59,14 @@ def main():
         s.cycles.samples = args.samples
         s.cycles.use_denoising = True
         s.cycles.use_adaptive_sampling = True
+        s.cycles.adaptive_threshold = 0.04
+        s.cycles.max_bounces = 2
+        s.cycles.diffuse_bounces = 1
+        s.cycles.glossy_bounces = 1
+        s.cycles.transmission_bounces = 2
+        s.cycles.transparent_max_bounces = 4
+        s.cycles.volume_bounces = 0
+        s.cycles.sample_clamp_indirect = 4.0
 
     out_mp4 = Path(args.out).resolve()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -99,6 +107,8 @@ def main():
             "-start_number", str(f_start),
             "-i", str(tmp_dir / "%05d.png"),
             "-vf", vf,
+            "-r", str(r.fps),
+            "-vsync", "cfr",
             "-c:v", "libx264", "-crf", "15", "-preset", "medium",
             "-pix_fmt", "yuv420p",
             str(out_mp4),

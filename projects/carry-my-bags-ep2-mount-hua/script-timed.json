@@ -1,141 +1,182 @@
 {
   "project": "carry-my-bags-ep2-mount-hua",
-  "title": "Carry My Bags (Episode 2: The Mount Hua Sect & The War of One Thousand Blades)",
   "voice": "en-US-AndrewMultilingualNeural",
-  "defaults": {
-    "rate": "+16%",
-    "pitch": "+38Hz"
+  "rate": "+16%",
+  "pitch": "+38Hz",
+  "duration": 171,
+  "silence_drops": {
+    "catch": [
+      47.45,
+      48.0
+    ],
+    "blade": [
+      133.35,
+      134.0
+    ],
+    "return": [
+      158.45,
+      159.0
+    ]
   },
-  "target_max_sec": 178.0,
   "segments": [
     {
       "id": "mh_s01_hook",
       "scene": 1,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Five minutes passed on Earth—yet inside that battered capsule, Gary lived an entire lifetime.",
-      "pause": 0.36
+      "text": "Master Tom froze as Gary's golden eyes locked onto a flickering blue reward.",
+      "pause": 0.36,
+      "start": 0,
+      "end": 5
     },
     {
       "id": "mh_s02_wake",
       "scene": 2,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "He gasped awake under crimson silk amid spilled wine jars and morning incense. In a bronze mirror stared a stranger—Third Prince Liu, Mount Hua's disgraced heir.",
-      "pause": 0.40
+      "text": "Logout locked. Death was real. Four neon question marks pulsed overhead as the system dropped him into Third Prince Liu\u2014Mount Hua's disgraced heir.",
+      "pause": 0.4,
+      "start": 5,
+      "end": 15
     },
     {
       "id": "mh_s03_court",
       "scene": 3,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "In the red-pillar courtyard, guards shoved him into stone while elders sneered above. Look—the wine-soaked coward, our sect's shame.",
-      "pause": 0.40
+      "text": "In the vermilion courtyard, elders sneered and disciples shoved him into stone. Wine-soaked coward. Gary didn't flinch\u2014done kneeling in two worlds.",
+      "pause": 0.4,
+      "start": 15,
+      "end": 23
     },
     {
       "id": "mh_s04_panel",
       "scene": 4,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "By a moonlit pond, a crimson window burned in air. Logout locked. Death is real. Survive the war to escape. Gary clenched his fists—done kneeling in two worlds.",
-      "pause": 0.48
+      "text": "At dusk he climbed a thousand misty steps to a forgotten shrine carved with his capsule's five-petal seal\u2014where the man who saw his eyes waited.",
+      "pause": 0.42,
+      "start": 23,
+      "end": 33
     },
-
     {
       "id": "mh_s05_shrine",
       "scene": 5,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Climbing a thousand misty steps, he reached a forgotten shrine carved with his capsule's five-petal blossom—where a red-robed elder swept petals, every lazy stroke slicing grooves into rock.",
-      "pause": 0.38
+      "text": "Master Tom swept drifting petals beside the shrine, every lazy stroke carving clean grooves through solid granite. Elders saw a caretaker. Gary knew a grandmaster.",
+      "pause": 0.38,
+      "start": 33,
+      "end": 43
     },
     {
       "id": "mh_s06_test",
       "scene": 6,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Without warning, Master Tom flicked a wooden blade straight at Gary's heart.",
-      "pause": 0.10
+      "text": "Without warning, Master Tom whipped a wooden blade straight at Gary's heart.",
+      "pause": 0.1,
+      "start": 43,
+      "end": 47.45
     },
     {
       "id": "drop_catch",
       "scene": 6,
       "text": "",
       "silence": 0.55,
-      "silence_drop": true
+      "silence_drop": true,
+      "start": 47.45,
+      "end": 48
     },
     {
       "id": "mh_s06_catch",
       "scene": 6,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Gary never flinched. Calloused palms snapped shut around the wood. Tom smirked. Good—the spoiled prince is gone. Now train.",
-      "pause": 0.44
+      "text": "Gary never blinked. Calloused palms clamped the wood dead still. Tom grinned. Good\u2014the spoiled prince is gone. Now train.",
+      "pause": 0.44,
+      "start": 48,
+      "end": 55
     },
     {
       "id": "mh_s07_qi",
       "scene": 7,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "That night cultivation began. Seated on the carved blossom, Gary pulled mountain qi through burning veins until golden rings hummed beneath his knees.",
-      "pause": 0.40
+      "text": "That night cultivation began. Seated on the carved five-petal seal, Gary drew mountain qi until golden rings hummed beneath his knees.",
+      "pause": 0.4,
+      "start": 55,
+      "end": 63
     },
     {
       "id": "mh_s08_forms",
       "scene": 8,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Dawn after dawn, Tom drilled Mount Hua's lost sword forms—slicing falling petals midair, balancing on rain-slick cliff posts, hammering granite until one palm split the boulder clean.",
-      "pause": 0.44
+      "text": "Dawn after dawn, Tom drilled Mount Hua's lost sword forms\u2014clashing steel across rain-slick cliff posts, slicing falling petals midair, until one palm split granite clean.",
+      "pause": 0.44,
+      "start": 63,
+      "end": 74
     },
     {
       "id": "mh_s09_pass",
       "scene": 9,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Weeks later in the square, mocking elders froze speechless as a calm, steel-eyed swordsman glided past—and a drifting petal between them sliced silently in two.",
-      "pause": 0.50
+      "text": "Weeks later in the square, mocking elders froze speechless as a calm, gold-eyed swordsman glided past\u2014and a drifting petal sliced silently in two.",
+      "pause": 0.5,
+      "start": 74,
+      "end": 83
     },
-
     {
       "id": "mh_s10_horns",
       "scene": 10,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Then iron war horns tore the mist. Up the terraced mountain surged one thousand crimson Blade Sect soldiers marching to seize Mount Hua's peak.",
-      "pause": 0.36
+      "text": "Then iron war horns tore the mist. Up the terraced mountain surged one thousand crimson Blade Sect soldiers marching to burn Mount Hua's peak.",
+      "pause": 0.36,
+      "start": 83,
+      "end": 92
     },
     {
       "id": "mh_s11_gen",
       "scene": 11,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "At their front, the horned General slammed his greatsword into stone. Five-to-one odds—and Mount Hua hides behind a drunkard prince! Break their gate!",
-      "pause": 0.40
+      "text": "At their front, the horned General slammed his greatsword into stone. Five-to-one odds\u2014and Mount Hua hides behind a drunkard prince! Break their gate!",
+      "pause": 0.4,
+      "start": 92,
+      "end": 101
     },
     {
       "id": "mh_s12_stand",
       "scene": 12,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Two hundred defenders trembled behind the red doors—until the gates swung wide, and two figures stepped out. Master Tom left, Gary right, plum-blossom steel singing as petals raced downhill.",
-      "pause": 0.38
+      "text": "Two hundred defenders trembled behind the red doors\u2014until the gates swung wide, and two figures stepped out. Master Tom left, Gary right, steel singing downhill.",
+      "pause": 0.38,
+      "start": 101,
+      "end": 111
     },
     {
       "id": "mh_s13_clash",
       "scene": 13,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Steel erupted in sparks! Tom carved the flank while Gary flickered in three blinding flash-steps—parry, pivot, crescent bloom—throwing vanguard elites backward!",
-      "pause": 0.36
+      "text": "Steel erupted in sparks! Tom carved the flank while Gary flickered in blinding flash-steps\u2014parry, pivot, sky-bloom\u2014throwing vanguard elites backward!",
+      "pause": 0.36,
+      "start": 111,
+      "end": 119
     },
     {
       "id": "mh_s13_charge",
       "scene": 13,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "The two hundred defenders stared wide-eyed. Is that Prince Liu? Fear turned to thunder as the whole mountain charged behind him!",
-      "pause": 0.36
+      "text": "Two hundred defenders stared wide-eyed. Is that Prince Liu? Fear turned to thunder as the whole mountain charged behind him!",
+      "pause": 0.36,
+      "start": 119,
+      "end": 126
     },
     {
       "id": "mh_s14_swing",
@@ -143,31 +184,38 @@
       "rate": "+16%",
       "pitch": "+38Hz",
       "text": "Enraged, the General leaped through burning banners and swung his greatsword straight down at Gary's skull. Know your place, coward!",
-      "pause": 0.10
+      "pause": 0.1,
+      "start": 126,
+      "end": 133.35
     },
     {
       "id": "drop_blade",
       "scene": 14,
       "text": "",
       "silence": 0.65,
-      "silence_drop": true
+      "silence_drop": true,
+      "start": 133.35,
+      "end": 134
     },
     {
       "id": "mh_s14_shatter",
       "scene": 14,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Gary stopped the blade barehanded—zero step back. One twist shattered steel into flying shards, and a blazing qi palm launched the General through his banners as every invader fled!",
-      "pause": 0.50
+      "text": "Gary stopped the blade barehanded\u2014zero step back. One twist shattered steel into flying shards, and a blazing qi palm launched the General through his banners!",
+      "pause": 0.5,
+      "start": 134,
+      "end": 144
     },
-
     {
       "id": "mh_s15_unlock",
       "scene": 15,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Golden sunrise broke the smoke. Overhead, the lock turned gold: Mount Hua stands. Logout unlocked. Gary bowed once to Master Tom. Don't waste my lessons down there.",
-      "pause": 0.42
+      "text": "Golden sunrise broke the smoke. The blue question marks unlocked in gold: Plum Blossom Qi carryover. Logout unlocked. Don't waste my lessons down there.",
+      "pause": 0.42,
+      "start": 144,
+      "end": 154
     },
     {
       "id": "mh_s16_vortex",
@@ -175,22 +223,28 @@
       "rate": "+16%",
       "pitch": "+38Hz",
       "text": "Gary tapped Logout and plunged into a roaring cyan vortex.",
-      "pause": 0.10
+      "pause": 0.1,
+      "start": 154,
+      "end": 158.45
     },
     {
       "id": "drop_return",
       "scene": 16,
       "text": "",
       "silence": 0.55,
-      "silence_drop": true
+      "silence_drop": true,
+      "start": 158.45,
+      "end": 159
     },
     {
       "id": "mh_s16_siren",
       "scene": 16,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "At eleven forty-seven, golden flame curled above his palm in his dark room—just as red A-rank sirens lit his window. Briggs had walked straight into a trap.",
-      "pause": 1.85
+      "text": "At eleven forty-seven, golden flame curled above his palm\u2014cracking his E-rank seal as red A-rank sirens lit his window. Briggs had walked straight into a trap.",
+      "pause": 1.85,
+      "start": 159,
+      "end": 171
     }
   ]
 }
