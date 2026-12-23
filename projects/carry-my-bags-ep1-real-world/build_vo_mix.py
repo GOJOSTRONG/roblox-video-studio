@@ -415,7 +415,8 @@ async def synth_all_segments(segments, voice, default_rate, default_pitch, cache
 
 
 def attach_punctuation(words, text):
-    toks = text.split()
+    # Split em-dash compounds ("world—high" -> "world—", "high") so WordBoundary never duplicates the second word!
+    toks = [t for t in re.split(r"\s+", (text or "").replace("—", "— ")) if t]
     ci = 0
     out = []
     for w in words:
@@ -887,9 +888,9 @@ def main():
         (sfx("electric_spark.mp3"), 160.20,  0.42, 0.58, 0.005, 0.08, False, 0.0),
         (sfx("impact-bass-2.mp3"),  164.80,  1.50, 0.86, 0.005, 0.32, False, 0.02),  # Hard cut SHOCK sting on Master Tom!
         (sfx("whoosh-cinematic.mp3"), 164.80, 1.40, 0.52, 0.02, 0.25, False, 1.60),
-        (sfx("impact-bass-1.mp3"),  169.85,  2.40, 0.92, 0.005, 0.75, False, 0.045), # EPIC PART 2 cliffhanger bass slam!
-        (sfx("crystal_shimmer.wav"),169.90,  1.35, 0.64, 0.01,  0.28, False, 0.0),
-        (sfx("temple_bell.wav"),    170.00,  2.80, 0.58, 0.005, 0.65, False, 0.0),
+        (sfx("impact-bass-1.mp3"),  170.55,  2.40, 0.92, 0.005, 0.75, False, 0.045), # EPIC PART 2 cliffhanger bass slam!
+        (sfx("crystal_shimmer.wav"),170.60,  1.35, 0.64, 0.01,  0.28, False, 0.0),
+        (sfx("temple_bell.wav"),    170.65,  2.80, 0.58, 0.005, 0.65, False, 0.0),
     ]
     render_track_bus(sfx_cues, duration, sfx_wav, "SFX")
 

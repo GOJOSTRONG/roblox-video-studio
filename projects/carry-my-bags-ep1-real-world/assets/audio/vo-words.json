@@ -125,35 +125,35 @@
       "id": "rw_s13_sleep",
       "start": 134.0,
       "end": 141.2,
-      "speech_dur": 6.642,
-      "tempo": 1.0
+      "speech_dur": 6.945,
+      "tempo": 1.141
     },
     {
       "id": "rw_s13_qi",
       "start": 141.2,
       "end": 149.45,
-      "speech_dur": 7.986,
-      "tempo": 1.0
+      "speech_dur": 8.072,
+      "tempo": 1.045
     },
     {
       "id": "rw_s14_hiss",
       "start": 150.0,
       "end": 156.28,
-      "speech_dur": 6.166,
-      "tempo": 1.172
+      "speech_dur": 6.155,
+      "tempo": 1.029
     },
     {
       "id": "rw_s15_eyes",
       "start": 157.0,
-      "end": 165.25,
-      "speech_dur": 7.971,
-      "tempo": 1.15
+      "end": 164.8,
+      "speech_dur": 7.222,
+      "tempo": 1.0
     },
     {
       "id": "rw_s15_end",
-      "start": 165.25,
+      "start": 164.8,
       "end": 173.5,
-      "speech_dur": 5.356,
+      "speech_dur": 7.0,
       "tempo": 1.0
     }
   ],
@@ -265,7 +265,7 @@
     },
     {
       "text": "king",
-      "display": "king\u2014or",
+      "display": "king\u2014",
       "start": 4.202,
       "end": 4.602,
       "seg": "rw_s01_hook"
@@ -545,7 +545,7 @@
     },
     {
       "text": "forever",
-      "display": "forever\u2014S",
+      "display": "forever\u2014",
       "start": 17.721,
       "end": 18.182,
       "seg": "rw_s02_crystal"
@@ -636,7 +636,7 @@
     },
     {
       "text": "flickered",
-      "display": "flickered\u2014then",
+      "display": "flickered\u2014",
       "start": 21.729,
       "end": 22.169,
       "seg": "rw_s02_gary"
@@ -790,7 +790,7 @@
     },
     {
       "text": "hunter",
-      "display": "hunter\u2014he's",
+      "display": "hunter\u2014",
       "start": 30.183,
       "end": 30.593,
       "seg": "rw_s03_rule"
@@ -895,7 +895,7 @@
     },
     {
       "text": "room",
-      "display": "room\u2014overdue",
+      "display": "room\u2014",
       "start": 35.087,
       "end": 35.352,
       "seg": "rw_s04_morning"
@@ -1147,7 +1147,7 @@
     },
     {
       "text": "morning",
-      "display": "morning\u2014because",
+      "display": "morning\u2014",
       "start": 47.711,
       "end": 48.12,
       "seg": "rw_s05_guild"
@@ -1700,7 +1700,7 @@
     },
     {
       "text": "pride",
-      "display": "pride\u2014rent",
+      "display": "pride\u2014",
       "start": 74.111,
       "end": 74.478,
       "seg": "rw_s07_wit"
@@ -1812,7 +1812,7 @@
     },
     {
       "text": "forty",
-      "display": "forty\u2014barely",
+      "display": "forty\u2014",
       "start": 81.796,
       "end": 82.238,
       "seg": "rw_s08_payout"
@@ -2204,7 +2204,7 @@
     },
     {
       "text": "wrist",
-      "display": "wrist\u2014Contract",
+      "display": "wrist\u2014",
       "start": 102.383,
       "end": 102.825,
       "seg": "rw_s10_fire"
@@ -2337,14 +2337,14 @@
     },
     {
       "text": "alley",
-      "display": "alley\u2014a",
+      "display": "alley\u2014",
       "start": 112.0,
       "end": 112.313,
       "seg": "rw_s11_alley"
     },
     {
       "text": "a",
-      "display": "faded",
+      "display": "a",
       "start": 112.679,
       "end": 112.729,
       "seg": "rw_s11_alley"
@@ -2694,7 +2694,7 @@
     },
     {
       "text": "crimson",
-      "display": "crimson\u2014and",
+      "display": "crimson\u2014",
       "start": 131.174,
       "end": 131.612,
       "seg": "rw_s12_slam"
@@ -2742,738 +2742,815 @@
       "seg": "rw_s12_slam"
     },
     {
-      "text": "Far",
-      "display": "Far",
+      "text": "When",
+      "display": "When",
       "start": 134.0,
-      "end": 134.157,
-      "seg": "rw_s13_sleep"
-    },
-    {
-      "text": "beyond",
-      "display": "beyond",
-      "start": 134.157,
-      "end": 134.448,
-      "seg": "rw_s13_sleep"
-    },
-    {
-      "text": "the",
-      "display": "the",
-      "start": 134.448,
-      "end": 134.498,
-      "seg": "rw_s13_sleep"
-    },
-    {
-      "text": "system",
-      "display": "system,",
-      "start": 134.491,
-      "end": 134.911,
+      "end": 134.053,
       "seg": "rw_s13_sleep"
     },
     {
       "text": "Gary",
       "display": "Gary",
-      "start": 135.245,
-      "end": 135.493,
+      "start": 134.053,
+      "end": 134.318,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "lay",
-      "display": "lay",
-      "start": 135.493,
-      "end": 135.676,
+      "text": "opened",
+      "display": "opened",
+      "start": 134.318,
+      "end": 134.497,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "sleeping",
-      "display": "sleeping",
-      "start": 135.687,
-      "end": 136.107,
+      "text": "his",
+      "display": "his",
+      "start": 134.497,
+      "end": 134.582,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "beneath",
-      "display": "beneath",
-      "start": 136.107,
-      "end": 136.441,
+      "text": "eyes",
+      "display": "eyes,",
+      "start": 134.582,
+      "end": 134.979,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "crimson",
-      "display": "crimson",
-      "start": 136.441,
-      "end": 136.872,
+      "text": "his",
+      "display": "his",
+      "start": 135.263,
+      "end": 135.376,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "silk",
-      "display": "silk",
-      "start": 136.872,
-      "end": 137.228,
+      "text": "leaky",
+      "display": "leaky",
+      "start": 135.376,
+      "end": 135.659,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "in",
-      "display": "in",
-      "start": 137.239,
-      "end": 137.325,
+      "text": "room",
+      "display": "room",
+      "start": 135.659,
+      "end": 135.839,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "a",
-      "display": "a",
-      "start": 137.325,
-      "end": 137.375,
+      "text": "was",
+      "display": "was",
+      "start": 135.839,
+      "end": 135.933,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "moonlit",
-      "display": "moonlit",
-      "start": 137.368,
-      "end": 137.928,
+      "text": "gone",
+      "display": "gone.",
+      "start": 135.933,
+      "end": 136.217,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "Mount",
-      "display": "Mount",
-      "start": 137.928,
-      "end": 138.155,
-      "seg": "rw_s13_sleep"
-    },
-    {
-      "text": "Hua",
-      "display": "Hua",
-      "start": 138.165,
-      "end": 138.37,
-      "seg": "rw_s13_sleep"
-    },
-    {
-      "text": "pavilion",
-      "display": "pavilion,",
-      "start": 138.381,
-      "end": 138.812,
-      "seg": "rw_s13_sleep"
-    },
-    {
-      "text": "wrapped",
-      "display": "wrapped",
-      "start": 139.265,
-      "end": 139.609,
+      "text": "Wrapped",
+      "display": "Wrapped",
+      "start": 136.529,
+      "end": 136.85,
       "seg": "rw_s13_sleep"
     },
     {
       "text": "in",
       "display": "in",
-      "start": 139.717,
-      "end": 139.814,
+      "start": 136.888,
+      "end": 136.973,
       "seg": "rw_s13_sleep"
     },
     {
       "text": "martial",
       "display": "martial",
-      "start": 139.814,
-      "end": 140.17,
+      "start": 136.973,
+      "end": 137.284,
       "seg": "rw_s13_sleep"
     },
     {
       "text": "robes",
-      "display": "robes.",
-      "start": 140.181,
-      "end": 140.655,
+      "display": "robes,",
+      "start": 137.284,
+      "end": 137.681,
       "seg": "rw_s13_sleep"
     },
     {
-      "text": "Golden",
-      "display": "Golden",
+      "text": "he",
+      "display": "he",
+      "start": 137.984,
+      "end": 138.05,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "woke",
+      "display": "woke",
+      "start": 138.05,
+      "end": 138.276,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "up",
+      "display": "up",
+      "start": 138.286,
+      "end": 138.447,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "in",
+      "display": "in",
+      "start": 138.532,
+      "end": 138.598,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "another",
+      "display": "another",
+      "start": 138.598,
+      "end": 138.872,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "world",
+      "display": "world\u2014",
+      "start": 138.881,
+      "end": 139.221,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "high",
+      "display": "high",
+      "start": 139.618,
+      "end": 139.873,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "on",
+      "display": "on",
+      "start": 139.873,
+      "end": 140.015,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "moonlit",
+      "display": "moonlit",
+      "start": 140.015,
+      "end": 140.431,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "Mount",
+      "display": "Mount",
+      "start": 140.431,
+      "end": 140.591,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "Hua",
+      "display": "Hua.",
+      "start": 140.591,
+      "end": 140.894,
+      "seg": "rw_s13_sleep"
+    },
+    {
+      "text": "Then",
+      "display": "Then",
       "start": 141.2,
-      "end": 141.523,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "qi",
-      "display": "qi",
-      "start": 141.523,
-      "end": 141.965,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "breathed",
-      "display": "breathed",
-      "start": 142.04,
-      "end": 142.493,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "softly",
-      "display": "softly",
-      "start": 142.504,
-      "end": 142.989,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "around",
-      "display": "around",
-      "start": 142.989,
-      "end": 143.215,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "his",
-      "display": "his",
-      "start": 143.215,
-      "end": 143.301,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "chest",
-      "display": "chest",
-      "start": 143.301,
-      "end": 143.711,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "while",
-      "display": "while",
-      "start": 144.066,
-      "end": 144.195,
+      "end": 141.25,
       "seg": "rw_s13_qi"
     },
     {
       "text": "a",
       "display": "a",
-      "start": 144.195,
-      "end": 144.249,
+      "start": 141.247,
+      "end": 141.298,
       "seg": "rw_s13_qi"
     },
     {
-      "text": "red-robed",
-      "display": "red-robed",
-      "start": 144.26,
-      "end": 144.939,
+      "text": "quest",
+      "display": "quest",
+      "start": 141.298,
+      "end": 141.577,
       "seg": "rw_s13_qi"
     },
     {
-      "text": "master",
-      "display": "master",
-      "start": 144.95,
-      "end": 145.467,
+      "text": "panel",
+      "display": "panel",
+      "start": 141.587,
+      "end": 141.897,
       "seg": "rw_s13_qi"
     },
     {
-      "text": "watched",
-      "display": "watched",
-      "start": 145.467,
-      "end": 145.833,
+      "text": "flashed",
+      "display": "flashed",
+      "start": 142.051,
+      "end": 142.567,
       "seg": "rw_s13_qi"
     },
     {
-      "text": "from",
-      "display": "from",
-      "start": 145.833,
-      "end": 145.952,
+      "text": "right",
+      "display": "right",
+      "start": 142.701,
+      "end": 142.866,
       "seg": "rw_s13_qi"
-    },
-    {
-      "text": "the",
-      "display": "the",
-      "start": 145.952,
-      "end": 146.002,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "mist",
-      "display": "mist\u2014an",
-      "start": 145.995,
-      "end": 146.361,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "an",
-      "display": "an",
-      "start": 146.803,
-      "end": 146.853,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "entire",
-      "display": "entire",
-      "start": 146.846,
-      "end": 147.245,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "lifetime",
-      "display": "lifetime",
-      "start": 147.256,
-      "end": 147.762,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "fought",
-      "display": "fought",
-      "start": 147.773,
-      "end": 148.204,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "inside",
-      "display": "inside",
-      "start": 148.333,
-      "end": 148.818,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "his",
-      "display": "his",
-      "start": 148.818,
-      "end": 148.904,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "sleep",
-      "display": "sleep.",
-      "start": 148.904,
-      "end": 149.249,
-      "seg": "rw_s13_qi"
-    },
-    {
-      "text": "Outside",
-      "display": "Outside",
-      "start": 150.0,
-      "end": 150.418,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "the",
-      "display": "the",
-      "start": 150.602,
-      "end": 150.666,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "Mount",
-      "display": "Mount",
-      "start": 150.666,
-      "end": 150.914,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "Hua",
-      "display": "Hua",
-      "start": 150.914,
-      "end": 151.153,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "pavilion",
-      "display": "pavilion,",
-      "start": 151.162,
-      "end": 151.594,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "crimson",
-      "display": "crimson",
-      "start": 151.806,
-      "end": 152.164,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "plum",
-      "display": "plum",
-      "start": 152.174,
-      "end": 152.385,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "blossoms",
-      "display": "blossoms",
-      "start": 152.385,
-      "end": 152.835,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "swirled",
-      "display": "swirled",
-      "start": 152.955,
-      "end": 153.424,
-      "seg": "rw_s14_hiss"
     },
     {
       "text": "in",
       "display": "in",
-      "start": 153.424,
-      "end": 153.507,
+      "start": 142.866,
+      "end": 142.918,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "front",
+      "display": "front",
+      "start": 142.918,
+      "end": 143.093,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "of",
+      "display": "of",
+      "start": 143.103,
+      "end": 143.153,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "him",
+      "display": "him.",
+      "start": 143.145,
+      "end": 143.299,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "Logout",
+      "display": "Logout:",
+      "start": 143.619,
+      "end": 143.98,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "locked",
+      "display": "locked.",
+      "start": 143.991,
+      "end": 144.352,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "He",
+      "display": "He",
+      "start": 144.692,
+      "end": 144.744,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "couldn't",
+      "display": "couldn't",
+      "start": 144.744,
+      "end": 144.95,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "leave",
+      "display": "leave\u2014",
+      "start": 144.95,
+      "end": 145.27,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "but",
+      "display": "but",
+      "start": 145.445,
+      "end": 145.538,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "the",
+      "display": "the",
+      "start": 145.538,
+      "end": 145.589,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "reward",
+      "display": "reward",
+      "start": 145.589,
+      "end": 146.012,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "line",
+      "display": "line",
+      "start": 146.012,
+      "end": 146.373,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "flickered",
+      "display": "flickered",
+      "start": 146.435,
+      "end": 146.889,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "neon",
+      "display": "neon",
+      "start": 146.899,
+      "end": 147.353,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "blue",
+      "display": "blue:",
+      "start": 147.353,
+      "end": 147.714,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "four",
+      "display": "four",
+      "start": 148.096,
+      "end": 148.23,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "glowing",
+      "display": "glowing",
+      "start": 148.23,
+      "end": 148.54,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "question",
+      "display": "question",
+      "start": 148.55,
+      "end": 148.87,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "marks",
+      "display": "marks.",
+      "start": 148.87,
+      "end": 149.282,
+      "seg": "rw_s13_qi"
+    },
+    {
+      "text": "Anyone",
+      "display": "Anyone",
+      "start": 150.0,
+      "end": 150.216,
       "seg": "rw_s14_hiss"
     },
     {
-      "text": "moonlight",
-      "display": "moonlight\u2014and",
-      "start": 153.507,
-      "end": 153.939,
+      "text": "else",
+      "display": "else",
+      "start": 150.226,
+      "end": 150.404,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "would",
+      "display": "would",
+      "start": 150.404,
+      "end": 150.53,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "panic",
+      "display": "panic",
+      "start": 150.54,
+      "end": 150.928,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "with",
+      "display": "with",
+      "start": 150.938,
+      "end": 151.054,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "no",
+      "display": "no",
+      "start": 151.064,
+      "end": 151.253,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "way",
+      "display": "way",
+      "start": 151.263,
+      "end": 151.452,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "out",
+      "display": "out.",
+      "start": 151.452,
+      "end": 151.703,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "Gary",
+      "display": "Gary",
+      "start": 152.038,
+      "end": 152.237,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "only",
+      "display": "only",
+      "start": 152.237,
+      "end": 152.446,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "stared",
+      "display": "stared",
+      "start": 152.446,
+      "end": 152.75,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "at",
+      "display": "at",
+      "start": 152.75,
+      "end": 152.803,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "that",
+      "display": "that",
+      "start": 152.803,
+      "end": 152.939,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "flickering",
+      "display": "flickering",
+      "start": 152.949,
+      "end": 153.462,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "reward",
+      "display": "reward,",
+      "start": 153.462,
+      "end": 153.923,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "gripped",
+      "display": "gripped",
+      "start": 154.175,
+      "end": 154.436,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "his",
+      "display": "his",
+      "start": 154.436,
+      "end": 154.552,
+      "seg": "rw_s14_hiss"
+    },
+    {
+      "text": "sword",
+      "display": "sword\u2014",
+      "start": 154.562,
+      "end": 154.96,
       "seg": "rw_s14_hiss"
     },
     {
       "text": "and",
       "display": "and",
-      "start": 154.316,
-      "end": 154.366,
+      "start": 155.379,
+      "end": 155.463,
       "seg": "rw_s14_hiss"
     },
     {
-      "text": "the",
-      "display": "the",
-      "start": 154.343,
-      "end": 154.407,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "ancient",
-      "display": "ancient",
-      "start": 154.463,
-      "end": 154.729,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "sword",
-      "display": "sword",
-      "start": 154.729,
-      "end": 154.987,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "beside",
-      "display": "beside",
-      "start": 154.987,
-      "end": 155.281,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "his",
-      "display": "his",
-      "start": 155.281,
-      "end": 155.364,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "bed",
-      "display": "bed",
-      "start": 155.364,
-      "end": 155.575,
-      "seg": "rw_s14_hiss"
-    },
-    {
-      "text": "began",
-      "display": "began",
-      "start": 155.584,
-      "end": 155.851,
+      "text": "chose",
+      "display": "chose",
+      "start": 155.473,
+      "end": 155.735,
       "seg": "rw_s14_hiss"
     },
     {
       "text": "to",
       "display": "to",
-      "start": 155.86,
-      "end": 155.91,
+      "start": 155.746,
+      "end": 155.808,
       "seg": "rw_s14_hiss"
     },
     {
-      "text": "hum",
-      "display": "hum.",
-      "start": 155.915,
-      "end": 156.173,
+      "text": "grind",
+      "display": "grind.",
+      "start": 155.808,
+      "end": 156.2,
       "seg": "rw_s14_hiss"
     },
     {
-      "text": "Then",
-      "display": "Then",
+      "text": "Just",
+      "display": "Just",
       "start": 157.0,
-      "end": 157.146,
+      "end": 157.131,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "Gary's",
-      "display": "Gary's",
-      "start": 157.156,
-      "end": 157.455,
+      "text": "like",
+      "display": "like",
+      "start": 157.131,
+      "end": 157.292,
+      "seg": "rw_s15_eyes"
+    },
+    {
+      "text": "that",
+      "display": "that,",
+      "start": 157.303,
+      "end": 157.572,
+      "seg": "rw_s15_eyes"
+    },
+    {
+      "text": "his",
+      "display": "his",
+      "start": 157.583,
+      "end": 157.745,
       "seg": "rw_s15_eyes"
     },
     {
       "text": "eyes",
       "display": "eyes",
-      "start": 157.465,
-      "end": 157.802,
+      "start": 157.756,
+      "end": 158.111,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "snapped",
-      "display": "snapped",
-      "start": 157.886,
-      "end": 158.224,
+      "text": "blazed",
+      "display": "blazed",
+      "start": 158.122,
+      "end": 158.596,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "open",
-      "display": "open\u2014blazing",
-      "start": 158.233,
-      "end": 158.495,
+      "text": "with",
+      "display": "with",
+      "start": 158.596,
+      "end": 158.704,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "blazing",
-      "display": "blazing",
-      "start": 158.776,
-      "end": 159.142,
+      "text": "terrifying",
+      "display": "terrifying",
+      "start": 158.715,
+      "end": 159.329,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "golden",
-      "display": "golden",
-      "start": 159.151,
-      "end": 159.451,
+      "text": "power",
+      "display": "power\u2014",
+      "start": 159.34,
+      "end": 159.76,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "qi",
-      "display": "qi!",
-      "start": 159.451,
-      "end": 159.788,
+      "text": "ready",
+      "display": "ready",
+      "start": 160.277,
+      "end": 160.396,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "Earth's",
-      "display": "Earth's",
-      "start": 160.088,
-      "end": 160.303,
+      "text": "to",
+      "display": "to",
+      "start": 160.406,
+      "end": 160.46,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "E-rank",
-      "display": "E-rank",
-      "start": 160.387,
-      "end": 160.725,
+      "text": "grind",
+      "display": "grind",
+      "start": 160.46,
+      "end": 160.87,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "window",
-      "display": "window",
-      "start": 160.734,
-      "end": 161.071,
+      "text": "every",
+      "display": "every",
+      "start": 161.021,
+      "end": 161.312,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "flickered",
-      "display": "flickered",
-      "start": 161.071,
-      "end": 161.399,
+      "text": "impossible",
+      "display": "impossible",
+      "start": 161.312,
+      "end": 161.958,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "in",
-      "display": "in",
-      "start": 161.399,
-      "end": 161.449,
+      "text": "quest",
+      "display": "quest",
+      "start": 161.958,
+      "end": 162.422,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "the",
-      "display": "the",
-      "start": 161.446,
-      "end": 161.496,
+      "text": "this",
+      "display": "this",
+      "start": 162.529,
+      "end": 162.712,
       "seg": "rw_s15_eyes"
     },
     {
-      "text": "mist",
-      "display": "mist,",
-      "start": 161.493,
-      "end": 161.858,
+      "text": "new",
+      "display": "new",
+      "start": 162.713,
+      "end": 162.971,
       "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "cracked",
-      "display": "cracked",
-      "start": 162.017,
-      "end": 162.317,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "in",
-      "display": "in",
-      "start": 162.327,
-      "end": 162.377,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "half",
-      "display": "half,",
-      "start": 162.373,
-      "end": 162.739,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "and",
-      "display": "and",
-      "start": 163.048,
-      "end": 163.104,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "flashed",
-      "display": "flashed:",
-      "start": 163.104,
-      "end": 163.61,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "Rank",
-      "display": "Rank",
-      "start": 164.05,
-      "end": 164.285,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "Unmeasurable",
-      "display": "Unmeasurable!",
-      "start": 164.378,
-      "end": 165.006,
-      "seg": "rw_s15_eyes"
-    },
-    {
-      "text": "The",
-      "display": "The",
-      "start": 165.5,
-      "end": 165.55,
-      "seg": "rw_s15_end"
-    },
-    {
-      "text": "real",
-      "display": "real",
-      "start": 165.543,
-      "end": 165.78,
-      "seg": "rw_s15_end"
     },
     {
       "text": "world",
       "display": "world",
-      "start": 165.78,
-      "end": 166.006,
+      "start": 162.971,
+      "end": 163.435,
+      "seg": "rw_s15_eyes"
+    },
+    {
+      "text": "threw",
+      "display": "threw",
+      "start": 163.445,
+      "end": 163.919,
+      "seg": "rw_s15_eyes"
+    },
+    {
+      "text": "at",
+      "display": "at",
+      "start": 163.919,
+      "end": 164.092,
+      "seg": "rw_s15_eyes"
+    },
+    {
+      "text": "him",
+      "display": "him!",
+      "start": 164.092,
+      "end": 164.286,
+      "seg": "rw_s15_eyes"
+    },
+    {
+      "text": "From",
+      "display": "From",
+      "start": 164.94,
+      "end": 164.99,
       "seg": "rw_s15_end"
     },
     {
-      "text": "swore",
-      "display": "swore",
-      "start": 166.006,
-      "end": 166.329,
+      "text": "the",
+      "display": "the",
+      "start": 164.986,
+      "end": 165.051,
       "seg": "rw_s15_end"
     },
     {
-      "text": "an",
-      "display": "an",
-      "start": 166.329,
-      "end": 166.427,
+      "text": "terrace",
+      "display": "terrace,",
+      "start": 165.051,
+      "end": 165.611,
       "seg": "rw_s15_end"
     },
     {
-      "text": "E-rank",
-      "display": "E-rank",
-      "start": 166.534,
-      "end": 167.062,
+      "text": "Master",
+      "display": "Master",
+      "start": 165.805,
+      "end": 166.225,
       "seg": "rw_s15_end"
     },
     {
-      "text": "could",
-      "display": "could",
-      "start": 167.127,
-      "end": 167.278,
+      "text": "Tom",
+      "display": "Tom",
+      "start": 166.225,
+      "end": 166.516,
       "seg": "rw_s15_end"
     },
     {
-      "text": "never",
-      "display": "never",
-      "start": 167.278,
-      "end": 167.483,
+      "text": "froze",
+      "display": "froze",
+      "start": 166.516,
+      "end": 167.023,
       "seg": "rw_s15_end"
     },
     {
-      "text": "change",
-      "display": "change.",
-      "start": 167.493,
-      "end": 167.946,
+      "text": "in",
+      "display": "in",
+      "start": 167.023,
+      "end": 167.109,
       "seg": "rw_s15_end"
     },
     {
-      "text": "Now",
-      "display": "Now",
-      "start": 168.28,
-      "end": 168.442,
+      "text": "sheer",
+      "display": "sheer",
+      "start": 167.12,
+      "end": 167.367,
+      "seg": "rw_s15_end"
+    },
+    {
+      "text": "shock",
+      "display": "shock\u2014",
+      "start": 167.378,
+      "end": 167.766,
+      "seg": "rw_s15_end"
+    },
+    {
+      "text": "as",
+      "display": "as",
+      "start": 168.208,
+      "end": 168.294,
       "seg": "rw_s15_end"
     },
     {
       "text": "Mount",
       "display": "Mount",
-      "start": 168.452,
-      "end": 168.636,
+      "start": 168.294,
+      "end": 168.51,
       "seg": "rw_s15_end"
     },
     {
       "text": "Hua",
       "display": "Hua",
-      "start": 168.636,
-      "end": 168.905,
+      "start": 168.51,
+      "end": 168.768,
       "seg": "rw_s15_end"
     },
     {
-      "text": "was",
-      "display": "was",
-      "start": 168.905,
-      "end": 169.023,
+      "text": "met",
+      "display": "met",
+      "start": 168.779,
+      "end": 168.962,
       "seg": "rw_s15_end"
     },
     {
-      "text": "about",
-      "display": "about",
-      "start": 169.034,
-      "end": 169.271,
+      "text": "its",
+      "display": "its",
+      "start": 168.973,
+      "end": 169.113,
       "seg": "rw_s15_end"
     },
     {
-      "text": "to",
-      "display": "to",
-      "start": 169.271,
-      "end": 169.347,
+      "text": "deadliest",
+      "display": "deadliest",
+      "start": 169.199,
+      "end": 169.706,
       "seg": "rw_s15_end"
     },
     {
-      "text": "wake",
-      "display": "wake",
-      "start": 169.347,
-      "end": 169.702,
+      "text": "grinder",
+      "display": "grinder.",
+      "start": 169.706,
+      "end": 170.245,
       "seg": "rw_s15_end"
     },
     {
-      "text": "what",
-      "display": "what",
-      "start": 169.821,
-      "end": 169.929,
+      "text": "To",
+      "display": "To",
+      "start": 170.6,
+      "end": 170.65,
       "seg": "rw_s15_end"
     },
     {
-      "text": "slept",
-      "display": "slept",
-      "start": 169.939,
-      "end": 170.327,
+      "text": "be",
+      "display": "be",
+      "start": 170.643,
+      "end": 170.762,
       "seg": "rw_s15_end"
     },
     {
-      "text": "inside",
-      "display": "inside",
-      "start": 170.327,
-      "end": 170.737,
+      "text": "continued",
+      "display": "continued",
+      "start": 170.773,
+      "end": 171.268,
       "seg": "rw_s15_end"
     },
     {
-      "text": "him",
-      "display": "him.",
-      "start": 170.748,
-      "end": 170.92,
+      "text": "in",
+      "display": "in",
+      "start": 171.268,
+      "end": 171.354,
+      "seg": "rw_s15_end"
+    },
+    {
+      "text": "Part",
+      "display": "Part",
+      "start": 171.365,
+      "end": 171.613,
+      "seg": "rw_s15_end"
+    },
+    {
+      "text": "Two",
+      "display": "Two.",
+      "start": 171.613,
+      "end": 171.904,
       "seg": "rw_s15_end"
     }
   ],
@@ -3619,7 +3696,7 @@
       "words": [
         {
           "text": "king",
-          "display": "king\u2014or",
+          "display": "king\u2014",
           "start": 4.202,
           "end": 4.602,
           "seg": "rw_s01_hook"
@@ -3989,7 +4066,7 @@
       "words": [
         {
           "text": "forever",
-          "display": "forever\u2014S",
+          "display": "forever\u2014",
           "start": 17.721,
           "end": 18.182,
           "seg": "rw_s02_crystal"
@@ -4116,7 +4193,7 @@
         },
         {
           "text": "flickered",
-          "display": "flickered\u2014then",
+          "display": "flickered\u2014",
           "start": 21.729,
           "end": 22.169,
           "seg": "rw_s02_gary"
@@ -4330,7 +4407,7 @@
         },
         {
           "text": "hunter",
-          "display": "hunter\u2014he's",
+          "display": "hunter\u2014",
           "start": 30.183,
           "end": 30.593,
           "seg": "rw_s03_rule"
@@ -4471,7 +4548,7 @@
         },
         {
           "text": "room",
-          "display": "room\u2014overdue",
+          "display": "room\u2014",
           "start": 35.087,
           "end": 35.352,
           "seg": "rw_s04_morning"
@@ -4801,7 +4878,7 @@
         },
         {
           "text": "morning",
-          "display": "morning\u2014because",
+          "display": "morning\u2014",
           "start": 47.711,
           "end": 48.12,
           "seg": "rw_s05_guild"
@@ -5534,7 +5611,7 @@
         },
         {
           "text": "pride",
-          "display": "pride\u2014rent",
+          "display": "pride\u2014",
           "start": 74.111,
           "end": 74.478,
           "seg": "rw_s07_wit"
@@ -5690,28 +5767,28 @@
     },
     {
       "start": 81.796,
-      "end": 82.788,
+      "end": 82.238,
       "words": [
         {
           "text": "forty",
-          "display": "forty\u2014barely",
+          "display": "forty\u2014",
           "start": 81.796,
           "end": 82.238,
           "seg": "rw_s08_payout"
-        },
+        }
+      ]
+    },
+    {
+      "start": 82.508,
+      "end": 83.143,
+      "words": [
         {
           "text": "barely",
           "display": "barely",
           "start": 82.508,
           "end": 82.788,
           "seg": "rw_s08_payout"
-        }
-      ]
-    },
-    {
-      "start": 82.788,
-      "end": 83.704,
-      "words": [
+        },
         {
           "text": "enough",
           "display": "enough",
@@ -5725,20 +5802,20 @@
           "start": 83.014,
           "end": 83.143,
           "seg": "rw_s08_payout"
-        },
+        }
+      ]
+    },
+    {
+      "start": 83.154,
+      "end": 84.296,
+      "words": [
         {
           "text": "noodles",
           "display": "noodles",
           "start": 83.154,
           "end": 83.704,
           "seg": "rw_s08_payout"
-        }
-      ]
-    },
-    {
-      "start": 83.801,
-      "end": 84.695,
-      "words": [
+        },
         {
           "text": "and",
           "display": "and",
@@ -5752,7 +5829,13 @@
           "start": 83.93,
           "end": 84.296,
           "seg": "rw_s08_payout"
-        },
+        }
+      ]
+    },
+    {
+      "start": 84.307,
+      "end": 84.695,
+      "words": [
         {
           "text": "fare",
           "display": "fare.",
@@ -6212,7 +6295,7 @@
         },
         {
           "text": "wrist",
-          "display": "wrist\u2014Contract",
+          "display": "wrist\u2014",
           "start": 102.383,
           "end": 102.825,
           "seg": "rw_s10_fire"
@@ -6387,7 +6470,7 @@
         },
         {
           "text": "alley",
-          "display": "alley\u2014a",
+          "display": "alley\u2014",
           "start": 112.0,
           "end": 112.313,
           "seg": "rw_s11_alley"
@@ -6400,7 +6483,7 @@
       "words": [
         {
           "text": "a",
-          "display": "faded",
+          "display": "a",
           "start": 112.679,
           "end": 112.729,
           "seg": "rw_s11_alley"
@@ -6853,7 +6936,7 @@
     },
     {
       "start": 130.897,
-      "end": 131.977,
+      "end": 131.612,
       "words": [
         {
           "text": "tore",
@@ -6864,24 +6947,24 @@
         },
         {
           "text": "crimson",
-          "display": "crimson\u2014and",
+          "display": "crimson\u2014",
           "start": 131.174,
           "end": 131.612,
           "seg": "rw_s12_slam"
-        },
+        }
+      ]
+    },
+    {
+      "start": 131.927,
+      "end": 132.403,
+      "words": [
         {
           "text": "and",
           "display": "and",
           "start": 131.927,
           "end": 131.977,
           "seg": "rw_s12_slam"
-        }
-      ]
-    },
-    {
-      "start": 131.965,
-      "end": 132.86,
-      "words": [
+        },
         {
           "text": "the",
           "display": "the",
@@ -6895,20 +6978,20 @@
           "start": 132.022,
           "end": 132.403,
           "seg": "rw_s12_slam"
-        },
+        }
+      ]
+    },
+    {
+      "start": 132.403,
+      "end": 133.27,
+      "words": [
         {
           "text": "vanished",
           "display": "vanished",
           "start": 132.403,
           "end": 132.86,
           "seg": "rw_s12_slam"
-        }
-      ]
-    },
-    {
-      "start": 132.87,
-      "end": 133.27,
-      "words": [
+        },
         {
           "text": "into",
           "display": "into",
@@ -6927,975 +7010,1088 @@
     },
     {
       "start": 134.0,
-      "end": 134.498,
+      "end": 134.497,
       "words": [
         {
-          "text": "Far",
-          "display": "Far",
+          "text": "When",
+          "display": "When",
           "start": 134.0,
-          "end": 134.157,
-          "seg": "rw_s13_sleep"
-        },
-        {
-          "text": "beyond",
-          "display": "beyond",
-          "start": 134.157,
-          "end": 134.448,
-          "seg": "rw_s13_sleep"
-        },
-        {
-          "text": "the",
-          "display": "the",
-          "start": 134.448,
-          "end": 134.498,
-          "seg": "rw_s13_sleep"
-        }
-      ]
-    },
-    {
-      "start": 134.491,
-      "end": 135.676,
-      "words": [
-        {
-          "text": "system",
-          "display": "system,",
-          "start": 134.491,
-          "end": 134.911,
+          "end": 134.053,
           "seg": "rw_s13_sleep"
         },
         {
           "text": "Gary",
           "display": "Gary",
-          "start": 135.245,
-          "end": 135.493,
+          "start": 134.053,
+          "end": 134.318,
           "seg": "rw_s13_sleep"
         },
         {
-          "text": "lay",
-          "display": "lay",
-          "start": 135.493,
-          "end": 135.676,
+          "text": "opened",
+          "display": "opened",
+          "start": 134.318,
+          "end": 134.497,
           "seg": "rw_s13_sleep"
         }
       ]
     },
     {
-      "start": 135.687,
-      "end": 136.441,
+      "start": 134.497,
+      "end": 135.376,
       "words": [
         {
-          "text": "sleeping",
-          "display": "sleeping",
-          "start": 135.687,
-          "end": 136.107,
+          "text": "his",
+          "display": "his",
+          "start": 134.497,
+          "end": 134.582,
           "seg": "rw_s13_sleep"
         },
         {
-          "text": "beneath",
-          "display": "beneath",
-          "start": 136.107,
-          "end": 136.441,
+          "text": "eyes",
+          "display": "eyes,",
+          "start": 134.582,
+          "end": 134.979,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "his",
+          "display": "his",
+          "start": 135.263,
+          "end": 135.376,
           "seg": "rw_s13_sleep"
         }
       ]
     },
     {
-      "start": 136.441,
-      "end": 137.325,
+      "start": 135.376,
+      "end": 135.933,
       "words": [
         {
-          "text": "crimson",
-          "display": "crimson",
-          "start": 136.441,
-          "end": 136.872,
+          "text": "leaky",
+          "display": "leaky",
+          "start": 135.376,
+          "end": 135.659,
           "seg": "rw_s13_sleep"
         },
         {
-          "text": "silk",
-          "display": "silk",
-          "start": 136.872,
-          "end": 137.228,
+          "text": "room",
+          "display": "room",
+          "start": 135.659,
+          "end": 135.839,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "was",
+          "display": "was",
+          "start": 135.839,
+          "end": 135.933,
+          "seg": "rw_s13_sleep"
+        }
+      ]
+    },
+    {
+      "start": 135.933,
+      "end": 136.217,
+      "words": [
+        {
+          "text": "gone",
+          "display": "gone.",
+          "start": 135.933,
+          "end": 136.217,
+          "seg": "rw_s13_sleep"
+        }
+      ]
+    },
+    {
+      "start": 136.529,
+      "end": 137.284,
+      "words": [
+        {
+          "text": "Wrapped",
+          "display": "Wrapped",
+          "start": 136.529,
+          "end": 136.85,
           "seg": "rw_s13_sleep"
         },
         {
           "text": "in",
           "display": "in",
-          "start": 137.239,
-          "end": 137.325,
-          "seg": "rw_s13_sleep"
-        }
-      ]
-    },
-    {
-      "start": 137.325,
-      "end": 138.155,
-      "words": [
-        {
-          "text": "a",
-          "display": "a",
-          "start": 137.325,
-          "end": 137.375,
-          "seg": "rw_s13_sleep"
-        },
-        {
-          "text": "moonlit",
-          "display": "moonlit",
-          "start": 137.368,
-          "end": 137.928,
-          "seg": "rw_s13_sleep"
-        },
-        {
-          "text": "Mount",
-          "display": "Mount",
-          "start": 137.928,
-          "end": 138.155,
-          "seg": "rw_s13_sleep"
-        }
-      ]
-    },
-    {
-      "start": 138.165,
-      "end": 138.812,
-      "words": [
-        {
-          "text": "Hua",
-          "display": "Hua",
-          "start": 138.165,
-          "end": 138.37,
-          "seg": "rw_s13_sleep"
-        },
-        {
-          "text": "pavilion",
-          "display": "pavilion,",
-          "start": 138.381,
-          "end": 138.812,
-          "seg": "rw_s13_sleep"
-        }
-      ]
-    },
-    {
-      "start": 139.265,
-      "end": 140.17,
-      "words": [
-        {
-          "text": "wrapped",
-          "display": "wrapped",
-          "start": 139.265,
-          "end": 139.609,
-          "seg": "rw_s13_sleep"
-        },
-        {
-          "text": "in",
-          "display": "in",
-          "start": 139.717,
-          "end": 139.814,
+          "start": 136.888,
+          "end": 136.973,
           "seg": "rw_s13_sleep"
         },
         {
           "text": "martial",
           "display": "martial",
-          "start": 139.814,
-          "end": 140.17,
+          "start": 136.973,
+          "end": 137.284,
           "seg": "rw_s13_sleep"
         }
       ]
     },
     {
-      "start": 140.181,
-      "end": 140.655,
+      "start": 137.284,
+      "end": 138.276,
       "words": [
         {
           "text": "robes",
-          "display": "robes.",
-          "start": 140.181,
-          "end": 140.655,
+          "display": "robes,",
+          "start": 137.284,
+          "end": 137.681,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "he",
+          "display": "he",
+          "start": 137.984,
+          "end": 138.05,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "woke",
+          "display": "woke",
+          "start": 138.05,
+          "end": 138.276,
+          "seg": "rw_s13_sleep"
+        }
+      ]
+    },
+    {
+      "start": 138.286,
+      "end": 138.872,
+      "words": [
+        {
+          "text": "up",
+          "display": "up",
+          "start": 138.286,
+          "end": 138.447,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "in",
+          "display": "in",
+          "start": 138.532,
+          "end": 138.598,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "another",
+          "display": "another",
+          "start": 138.598,
+          "end": 138.872,
+          "seg": "rw_s13_sleep"
+        }
+      ]
+    },
+    {
+      "start": 138.881,
+      "end": 139.221,
+      "words": [
+        {
+          "text": "world",
+          "display": "world\u2014",
+          "start": 138.881,
+          "end": 139.221,
+          "seg": "rw_s13_sleep"
+        }
+      ]
+    },
+    {
+      "start": 139.618,
+      "end": 140.431,
+      "words": [
+        {
+          "text": "high",
+          "display": "high",
+          "start": 139.618,
+          "end": 139.873,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "on",
+          "display": "on",
+          "start": 139.873,
+          "end": 140.015,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "moonlit",
+          "display": "moonlit",
+          "start": 140.015,
+          "end": 140.431,
+          "seg": "rw_s13_sleep"
+        }
+      ]
+    },
+    {
+      "start": 140.431,
+      "end": 140.894,
+      "words": [
+        {
+          "text": "Mount",
+          "display": "Mount",
+          "start": 140.431,
+          "end": 140.591,
+          "seg": "rw_s13_sleep"
+        },
+        {
+          "text": "Hua",
+          "display": "Hua.",
+          "start": 140.591,
+          "end": 140.894,
           "seg": "rw_s13_sleep"
         }
       ]
     },
     {
       "start": 141.2,
-      "end": 142.493,
+      "end": 141.577,
       "words": [
         {
-          "text": "Golden",
-          "display": "Golden",
+          "text": "Then",
+          "display": "Then",
           "start": 141.2,
-          "end": 141.523,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "qi",
-          "display": "qi",
-          "start": 141.523,
-          "end": 141.965,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "breathed",
-          "display": "breathed",
-          "start": 142.04,
-          "end": 142.493,
-          "seg": "rw_s13_qi"
-        }
-      ]
-    },
-    {
-      "start": 142.504,
-      "end": 143.301,
-      "words": [
-        {
-          "text": "softly",
-          "display": "softly",
-          "start": 142.504,
-          "end": 142.989,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "around",
-          "display": "around",
-          "start": 142.989,
-          "end": 143.215,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "his",
-          "display": "his",
-          "start": 143.215,
-          "end": 143.301,
-          "seg": "rw_s13_qi"
-        }
-      ]
-    },
-    {
-      "start": 143.301,
-      "end": 143.711,
-      "words": [
-        {
-          "text": "chest",
-          "display": "chest",
-          "start": 143.301,
-          "end": 143.711,
-          "seg": "rw_s13_qi"
-        }
-      ]
-    },
-    {
-      "start": 144.066,
-      "end": 144.939,
-      "words": [
-        {
-          "text": "while",
-          "display": "while",
-          "start": 144.066,
-          "end": 144.195,
+          "end": 141.25,
           "seg": "rw_s13_qi"
         },
         {
           "text": "a",
           "display": "a",
-          "start": 144.195,
-          "end": 144.249,
+          "start": 141.247,
+          "end": 141.298,
           "seg": "rw_s13_qi"
         },
         {
-          "text": "red-robed",
-          "display": "red-robed",
-          "start": 144.26,
-          "end": 144.939,
+          "text": "quest",
+          "display": "quest",
+          "start": 141.298,
+          "end": 141.577,
           "seg": "rw_s13_qi"
         }
       ]
     },
     {
-      "start": 144.95,
-      "end": 145.952,
+      "start": 141.587,
+      "end": 142.866,
       "words": [
         {
-          "text": "master",
-          "display": "master",
+          "text": "panel",
+          "display": "panel",
+          "start": 141.587,
+          "end": 141.897,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "flashed",
+          "display": "flashed",
+          "start": 142.051,
+          "end": 142.567,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "right",
+          "display": "right",
+          "start": 142.701,
+          "end": 142.866,
+          "seg": "rw_s13_qi"
+        }
+      ]
+    },
+    {
+      "start": 142.866,
+      "end": 143.153,
+      "words": [
+        {
+          "text": "in",
+          "display": "in",
+          "start": 142.866,
+          "end": 142.918,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "front",
+          "display": "front",
+          "start": 142.918,
+          "end": 143.093,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "of",
+          "display": "of",
+          "start": 143.103,
+          "end": 143.153,
+          "seg": "rw_s13_qi"
+        }
+      ]
+    },
+    {
+      "start": 143.145,
+      "end": 143.299,
+      "words": [
+        {
+          "text": "him",
+          "display": "him.",
+          "start": 143.145,
+          "end": 143.299,
+          "seg": "rw_s13_qi"
+        }
+      ]
+    },
+    {
+      "start": 143.619,
+      "end": 143.98,
+      "words": [
+        {
+          "text": "Logout",
+          "display": "Logout:",
+          "start": 143.619,
+          "end": 143.98,
+          "seg": "rw_s13_qi"
+        }
+      ]
+    },
+    {
+      "start": 143.991,
+      "end": 144.352,
+      "words": [
+        {
+          "text": "locked",
+          "display": "locked.",
+          "start": 143.991,
+          "end": 144.352,
+          "seg": "rw_s13_qi"
+        }
+      ]
+    },
+    {
+      "start": 144.692,
+      "end": 145.27,
+      "words": [
+        {
+          "text": "He",
+          "display": "He",
+          "start": 144.692,
+          "end": 144.744,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "couldn't",
+          "display": "couldn't",
+          "start": 144.744,
+          "end": 144.95,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "leave",
+          "display": "leave\u2014",
           "start": 144.95,
-          "end": 145.467,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "watched",
-          "display": "watched",
-          "start": 145.467,
-          "end": 145.833,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "from",
-          "display": "from",
-          "start": 145.833,
-          "end": 145.952,
+          "end": 145.27,
           "seg": "rw_s13_qi"
         }
       ]
     },
     {
-      "start": 145.952,
-      "end": 146.361,
+      "start": 145.445,
+      "end": 146.012,
       "words": [
+        {
+          "text": "but",
+          "display": "but",
+          "start": 145.445,
+          "end": 145.538,
+          "seg": "rw_s13_qi"
+        },
         {
           "text": "the",
           "display": "the",
-          "start": 145.952,
-          "end": 146.002,
+          "start": 145.538,
+          "end": 145.589,
           "seg": "rw_s13_qi"
         },
         {
-          "text": "mist",
-          "display": "mist\u2014an",
-          "start": 145.995,
-          "end": 146.361,
+          "text": "reward",
+          "display": "reward",
+          "start": 145.589,
+          "end": 146.012,
           "seg": "rw_s13_qi"
         }
       ]
     },
     {
-      "start": 146.803,
-      "end": 147.762,
+      "start": 146.012,
+      "end": 147.353,
       "words": [
         {
-          "text": "an",
-          "display": "an",
-          "start": 146.803,
-          "end": 146.853,
+          "text": "line",
+          "display": "line",
+          "start": 146.012,
+          "end": 146.373,
           "seg": "rw_s13_qi"
         },
         {
-          "text": "entire",
-          "display": "entire",
-          "start": 146.846,
-          "end": 147.245,
+          "text": "flickered",
+          "display": "flickered",
+          "start": 146.435,
+          "end": 146.889,
           "seg": "rw_s13_qi"
         },
         {
-          "text": "lifetime",
-          "display": "lifetime",
-          "start": 147.256,
-          "end": 147.762,
+          "text": "neon",
+          "display": "neon",
+          "start": 146.899,
+          "end": 147.353,
           "seg": "rw_s13_qi"
         }
       ]
     },
     {
-      "start": 147.773,
-      "end": 148.904,
+      "start": 147.353,
+      "end": 147.714,
       "words": [
         {
-          "text": "fought",
-          "display": "fought",
-          "start": 147.773,
-          "end": 148.204,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "inside",
-          "display": "inside",
-          "start": 148.333,
-          "end": 148.818,
-          "seg": "rw_s13_qi"
-        },
-        {
-          "text": "his",
-          "display": "his",
-          "start": 148.818,
-          "end": 148.904,
+          "text": "blue",
+          "display": "blue:",
+          "start": 147.353,
+          "end": 147.714,
           "seg": "rw_s13_qi"
         }
       ]
     },
     {
-      "start": 148.904,
-      "end": 149.249,
+      "start": 148.096,
+      "end": 148.87,
       "words": [
         {
-          "text": "sleep",
-          "display": "sleep.",
-          "start": 148.904,
-          "end": 149.249,
+          "text": "four",
+          "display": "four",
+          "start": 148.096,
+          "end": 148.23,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "glowing",
+          "display": "glowing",
+          "start": 148.23,
+          "end": 148.54,
+          "seg": "rw_s13_qi"
+        },
+        {
+          "text": "question",
+          "display": "question",
+          "start": 148.55,
+          "end": 148.87,
+          "seg": "rw_s13_qi"
+        }
+      ]
+    },
+    {
+      "start": 148.87,
+      "end": 149.282,
+      "words": [
+        {
+          "text": "marks",
+          "display": "marks.",
+          "start": 148.87,
+          "end": 149.282,
           "seg": "rw_s13_qi"
         }
       ]
     },
     {
       "start": 150.0,
-      "end": 150.914,
+      "end": 150.53,
       "words": [
         {
-          "text": "Outside",
-          "display": "Outside",
+          "text": "Anyone",
+          "display": "Anyone",
           "start": 150.0,
-          "end": 150.418,
+          "end": 150.216,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "the",
-          "display": "the",
-          "start": 150.602,
-          "end": 150.666,
+          "text": "else",
+          "display": "else",
+          "start": 150.226,
+          "end": 150.404,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "Mount",
-          "display": "Mount",
-          "start": 150.666,
-          "end": 150.914,
+          "text": "would",
+          "display": "would",
+          "start": 150.404,
+          "end": 150.53,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 150.914,
-      "end": 152.164,
+      "start": 150.54,
+      "end": 151.253,
       "words": [
         {
-          "text": "Hua",
-          "display": "Hua",
-          "start": 150.914,
-          "end": 151.153,
+          "text": "panic",
+          "display": "panic",
+          "start": 150.54,
+          "end": 150.928,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "pavilion",
-          "display": "pavilion,",
-          "start": 151.162,
-          "end": 151.594,
+          "text": "with",
+          "display": "with",
+          "start": 150.938,
+          "end": 151.054,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "crimson",
-          "display": "crimson",
-          "start": 151.806,
-          "end": 152.164,
+          "text": "no",
+          "display": "no",
+          "start": 151.064,
+          "end": 151.253,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 152.174,
-      "end": 153.424,
+      "start": 151.263,
+      "end": 151.703,
       "words": [
         {
-          "text": "plum",
-          "display": "plum",
-          "start": 152.174,
-          "end": 152.385,
+          "text": "way",
+          "display": "way",
+          "start": 151.263,
+          "end": 151.452,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "blossoms",
-          "display": "blossoms",
-          "start": 152.385,
-          "end": 152.835,
-          "seg": "rw_s14_hiss"
-        },
-        {
-          "text": "swirled",
-          "display": "swirled",
-          "start": 152.955,
-          "end": 153.424,
+          "text": "out",
+          "display": "out.",
+          "start": 151.452,
+          "end": 151.703,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 153.424,
-      "end": 153.939,
+      "start": 152.038,
+      "end": 152.75,
       "words": [
         {
-          "text": "in",
-          "display": "in",
-          "start": 153.424,
-          "end": 153.507,
+          "text": "Gary",
+          "display": "Gary",
+          "start": 152.038,
+          "end": 152.237,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "moonlight",
-          "display": "moonlight\u2014and",
-          "start": 153.507,
-          "end": 153.939,
+          "text": "only",
+          "display": "only",
+          "start": 152.237,
+          "end": 152.446,
+          "seg": "rw_s14_hiss"
+        },
+        {
+          "text": "stared",
+          "display": "stared",
+          "start": 152.446,
+          "end": 152.75,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 154.316,
-      "end": 154.729,
+      "start": 152.75,
+      "end": 153.462,
       "words": [
         {
-          "text": "and",
-          "display": "and",
-          "start": 154.316,
-          "end": 154.366,
+          "text": "at",
+          "display": "at",
+          "start": 152.75,
+          "end": 152.803,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "the",
-          "display": "the",
-          "start": 154.343,
-          "end": 154.407,
+          "text": "that",
+          "display": "that",
+          "start": 152.803,
+          "end": 152.939,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "ancient",
-          "display": "ancient",
-          "start": 154.463,
-          "end": 154.729,
+          "text": "flickering",
+          "display": "flickering",
+          "start": 152.949,
+          "end": 153.462,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 154.729,
-      "end": 155.364,
+      "start": 153.462,
+      "end": 154.552,
       "words": [
         {
-          "text": "sword",
-          "display": "sword",
-          "start": 154.729,
-          "end": 154.987,
+          "text": "reward",
+          "display": "reward,",
+          "start": 153.462,
+          "end": 153.923,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "beside",
-          "display": "beside",
-          "start": 154.987,
-          "end": 155.281,
+          "text": "gripped",
+          "display": "gripped",
+          "start": 154.175,
+          "end": 154.436,
           "seg": "rw_s14_hiss"
         },
         {
           "text": "his",
           "display": "his",
-          "start": 155.281,
-          "end": 155.364,
+          "start": 154.436,
+          "end": 154.552,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 155.364,
-      "end": 155.91,
+      "start": 154.562,
+      "end": 154.96,
       "words": [
         {
-          "text": "bed",
-          "display": "bed",
-          "start": 155.364,
-          "end": 155.575,
+          "text": "sword",
+          "display": "sword\u2014",
+          "start": 154.562,
+          "end": 154.96,
+          "seg": "rw_s14_hiss"
+        }
+      ]
+    },
+    {
+      "start": 155.379,
+      "end": 155.808,
+      "words": [
+        {
+          "text": "and",
+          "display": "and",
+          "start": 155.379,
+          "end": 155.463,
           "seg": "rw_s14_hiss"
         },
         {
-          "text": "began",
-          "display": "began",
-          "start": 155.584,
-          "end": 155.851,
+          "text": "chose",
+          "display": "chose",
+          "start": 155.473,
+          "end": 155.735,
           "seg": "rw_s14_hiss"
         },
         {
           "text": "to",
           "display": "to",
-          "start": 155.86,
-          "end": 155.91,
+          "start": 155.746,
+          "end": 155.808,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
-      "start": 155.915,
-      "end": 156.173,
+      "start": 155.808,
+      "end": 156.2,
       "words": [
         {
-          "text": "hum",
-          "display": "hum.",
-          "start": 155.915,
-          "end": 156.173,
+          "text": "grind",
+          "display": "grind.",
+          "start": 155.808,
+          "end": 156.2,
           "seg": "rw_s14_hiss"
         }
       ]
     },
     {
       "start": 157.0,
-      "end": 157.802,
+      "end": 157.572,
       "words": [
         {
-          "text": "Then",
-          "display": "Then",
+          "text": "Just",
+          "display": "Just",
           "start": 157.0,
-          "end": 157.146,
+          "end": 157.131,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "Gary's",
-          "display": "Gary's",
-          "start": 157.156,
-          "end": 157.455,
+          "text": "like",
+          "display": "like",
+          "start": 157.131,
+          "end": 157.292,
+          "seg": "rw_s15_eyes"
+        },
+        {
+          "text": "that",
+          "display": "that,",
+          "start": 157.303,
+          "end": 157.572,
+          "seg": "rw_s15_eyes"
+        }
+      ]
+    },
+    {
+      "start": 157.583,
+      "end": 158.596,
+      "words": [
+        {
+          "text": "his",
+          "display": "his",
+          "start": 157.583,
+          "end": 157.745,
           "seg": "rw_s15_eyes"
         },
         {
           "text": "eyes",
           "display": "eyes",
-          "start": 157.465,
-          "end": 157.802,
+          "start": 157.756,
+          "end": 158.111,
+          "seg": "rw_s15_eyes"
+        },
+        {
+          "text": "blazed",
+          "display": "blazed",
+          "start": 158.122,
+          "end": 158.596,
           "seg": "rw_s15_eyes"
         }
       ]
     },
     {
-      "start": 157.886,
-      "end": 158.495,
+      "start": 158.596,
+      "end": 159.76,
       "words": [
         {
-          "text": "snapped",
-          "display": "snapped",
-          "start": 157.886,
-          "end": 158.224,
+          "text": "with",
+          "display": "with",
+          "start": 158.596,
+          "end": 158.704,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "open",
-          "display": "open\u2014blazing",
-          "start": 158.233,
-          "end": 158.495,
+          "text": "terrifying",
+          "display": "terrifying",
+          "start": 158.715,
+          "end": 159.329,
+          "seg": "rw_s15_eyes"
+        },
+        {
+          "text": "power",
+          "display": "power\u2014",
+          "start": 159.34,
+          "end": 159.76,
           "seg": "rw_s15_eyes"
         }
       ]
     },
     {
-      "start": 158.776,
-      "end": 159.788,
+      "start": 160.277,
+      "end": 160.87,
       "words": [
         {
-          "text": "blazing",
-          "display": "blazing",
-          "start": 158.776,
-          "end": 159.142,
+          "text": "ready",
+          "display": "ready",
+          "start": 160.277,
+          "end": 160.396,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "golden",
-          "display": "golden",
-          "start": 159.151,
-          "end": 159.451,
+          "text": "to",
+          "display": "to",
+          "start": 160.406,
+          "end": 160.46,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "qi",
-          "display": "qi!",
-          "start": 159.451,
-          "end": 159.788,
+          "text": "grind",
+          "display": "grind",
+          "start": 160.46,
+          "end": 160.87,
           "seg": "rw_s15_eyes"
         }
       ]
     },
     {
-      "start": 160.088,
-      "end": 161.071,
+      "start": 161.021,
+      "end": 162.422,
       "words": [
         {
-          "text": "Earth's",
-          "display": "Earth's",
-          "start": 160.088,
-          "end": 160.303,
+          "text": "every",
+          "display": "every",
+          "start": 161.021,
+          "end": 161.312,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "E-rank",
-          "display": "E-rank",
-          "start": 160.387,
-          "end": 160.725,
+          "text": "impossible",
+          "display": "impossible",
+          "start": 161.312,
+          "end": 161.958,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "window",
-          "display": "window",
-          "start": 160.734,
-          "end": 161.071,
+          "text": "quest",
+          "display": "quest",
+          "start": 161.958,
+          "end": 162.422,
           "seg": "rw_s15_eyes"
         }
       ]
     },
     {
-      "start": 161.071,
-      "end": 161.496,
+      "start": 162.529,
+      "end": 163.435,
       "words": [
         {
-          "text": "flickered",
-          "display": "flickered",
-          "start": 161.071,
-          "end": 161.399,
+          "text": "this",
+          "display": "this",
+          "start": 162.529,
+          "end": 162.712,
           "seg": "rw_s15_eyes"
         },
         {
-          "text": "in",
-          "display": "in",
-          "start": 161.399,
-          "end": 161.449,
+          "text": "new",
+          "display": "new",
+          "start": 162.713,
+          "end": 162.971,
           "seg": "rw_s15_eyes"
-        },
-        {
-          "text": "the",
-          "display": "the",
-          "start": 161.446,
-          "end": 161.496,
-          "seg": "rw_s15_eyes"
-        }
-      ]
-    },
-    {
-      "start": 161.493,
-      "end": 162.377,
-      "words": [
-        {
-          "text": "mist",
-          "display": "mist,",
-          "start": 161.493,
-          "end": 161.858,
-          "seg": "rw_s15_eyes"
-        },
-        {
-          "text": "cracked",
-          "display": "cracked",
-          "start": 162.017,
-          "end": 162.317,
-          "seg": "rw_s15_eyes"
-        },
-        {
-          "text": "in",
-          "display": "in",
-          "start": 162.327,
-          "end": 162.377,
-          "seg": "rw_s15_eyes"
-        }
-      ]
-    },
-    {
-      "start": 162.373,
-      "end": 163.61,
-      "words": [
-        {
-          "text": "half",
-          "display": "half,",
-          "start": 162.373,
-          "end": 162.739,
-          "seg": "rw_s15_eyes"
-        },
-        {
-          "text": "and",
-          "display": "and",
-          "start": 163.048,
-          "end": 163.104,
-          "seg": "rw_s15_eyes"
-        },
-        {
-          "text": "flashed",
-          "display": "flashed:",
-          "start": 163.104,
-          "end": 163.61,
-          "seg": "rw_s15_eyes"
-        }
-      ]
-    },
-    {
-      "start": 164.05,
-      "end": 165.006,
-      "words": [
-        {
-          "text": "Rank",
-          "display": "Rank",
-          "start": 164.05,
-          "end": 164.285,
-          "seg": "rw_s15_eyes"
-        },
-        {
-          "text": "Unmeasurable",
-          "display": "Unmeasurable!",
-          "start": 164.378,
-          "end": 165.006,
-          "seg": "rw_s15_eyes"
-        }
-      ]
-    },
-    {
-      "start": 165.5,
-      "end": 166.006,
-      "words": [
-        {
-          "text": "The",
-          "display": "The",
-          "start": 165.5,
-          "end": 165.55,
-          "seg": "rw_s15_end"
-        },
-        {
-          "text": "real",
-          "display": "real",
-          "start": 165.543,
-          "end": 165.78,
-          "seg": "rw_s15_end"
         },
         {
           "text": "world",
           "display": "world",
-          "start": 165.78,
-          "end": 166.006,
+          "start": 162.971,
+          "end": 163.435,
+          "seg": "rw_s15_eyes"
+        }
+      ]
+    },
+    {
+      "start": 163.445,
+      "end": 164.286,
+      "words": [
+        {
+          "text": "threw",
+          "display": "threw",
+          "start": 163.445,
+          "end": 163.919,
+          "seg": "rw_s15_eyes"
+        },
+        {
+          "text": "at",
+          "display": "at",
+          "start": 163.919,
+          "end": 164.092,
+          "seg": "rw_s15_eyes"
+        },
+        {
+          "text": "him",
+          "display": "him!",
+          "start": 164.092,
+          "end": 164.286,
+          "seg": "rw_s15_eyes"
+        }
+      ]
+    },
+    {
+      "start": 164.94,
+      "end": 165.611,
+      "words": [
+        {
+          "text": "From",
+          "display": "From",
+          "start": 164.94,
+          "end": 164.99,
+          "seg": "rw_s15_end"
+        },
+        {
+          "text": "the",
+          "display": "the",
+          "start": 164.986,
+          "end": 165.051,
+          "seg": "rw_s15_end"
+        },
+        {
+          "text": "terrace",
+          "display": "terrace,",
+          "start": 165.051,
+          "end": 165.611,
           "seg": "rw_s15_end"
         }
       ]
     },
     {
-      "start": 166.006,
-      "end": 167.062,
+      "start": 165.805,
+      "end": 167.023,
       "words": [
         {
-          "text": "swore",
-          "display": "swore",
-          "start": 166.006,
-          "end": 166.329,
+          "text": "Master",
+          "display": "Master",
+          "start": 165.805,
+          "end": 166.225,
           "seg": "rw_s15_end"
         },
         {
-          "text": "an",
-          "display": "an",
-          "start": 166.329,
-          "end": 166.427,
+          "text": "Tom",
+          "display": "Tom",
+          "start": 166.225,
+          "end": 166.516,
           "seg": "rw_s15_end"
         },
         {
-          "text": "E-rank",
-          "display": "E-rank",
-          "start": 166.534,
-          "end": 167.062,
+          "text": "froze",
+          "display": "froze",
+          "start": 166.516,
+          "end": 167.023,
           "seg": "rw_s15_end"
         }
       ]
     },
     {
-      "start": 167.127,
-      "end": 167.946,
+      "start": 167.023,
+      "end": 167.766,
       "words": [
         {
-          "text": "could",
-          "display": "could",
-          "start": 167.127,
-          "end": 167.278,
+          "text": "in",
+          "display": "in",
+          "start": 167.023,
+          "end": 167.109,
           "seg": "rw_s15_end"
         },
         {
-          "text": "never",
-          "display": "never",
-          "start": 167.278,
-          "end": 167.483,
+          "text": "sheer",
+          "display": "sheer",
+          "start": 167.12,
+          "end": 167.367,
           "seg": "rw_s15_end"
         },
         {
-          "text": "change",
-          "display": "change.",
-          "start": 167.493,
-          "end": 167.946,
+          "text": "shock",
+          "display": "shock\u2014",
+          "start": 167.378,
+          "end": 167.766,
           "seg": "rw_s15_end"
         }
       ]
     },
     {
-      "start": 168.28,
-      "end": 168.905,
+      "start": 168.208,
+      "end": 168.768,
       "words": [
         {
-          "text": "Now",
-          "display": "Now",
-          "start": 168.28,
-          "end": 168.442,
+          "text": "as",
+          "display": "as",
+          "start": 168.208,
+          "end": 168.294,
           "seg": "rw_s15_end"
         },
         {
           "text": "Mount",
           "display": "Mount",
-          "start": 168.452,
-          "end": 168.636,
+          "start": 168.294,
+          "end": 168.51,
           "seg": "rw_s15_end"
         },
         {
           "text": "Hua",
           "display": "Hua",
-          "start": 168.636,
-          "end": 168.905,
+          "start": 168.51,
+          "end": 168.768,
           "seg": "rw_s15_end"
         }
       ]
     },
     {
-      "start": 168.905,
-      "end": 169.347,
+      "start": 168.779,
+      "end": 169.706,
       "words": [
         {
-          "text": "was",
-          "display": "was",
-          "start": 168.905,
-          "end": 169.023,
+          "text": "met",
+          "display": "met",
+          "start": 168.779,
+          "end": 168.962,
           "seg": "rw_s15_end"
         },
         {
-          "text": "about",
-          "display": "about",
-          "start": 169.034,
-          "end": 169.271,
+          "text": "its",
+          "display": "its",
+          "start": 168.973,
+          "end": 169.113,
           "seg": "rw_s15_end"
         },
         {
-          "text": "to",
-          "display": "to",
-          "start": 169.271,
-          "end": 169.347,
+          "text": "deadliest",
+          "display": "deadliest",
+          "start": 169.199,
+          "end": 169.706,
           "seg": "rw_s15_end"
         }
       ]
     },
     {
-      "start": 169.347,
-      "end": 170.327,
+      "start": 169.706,
+      "end": 170.245,
       "words": [
         {
-          "text": "wake",
-          "display": "wake",
-          "start": 169.347,
-          "end": 169.702,
-          "seg": "rw_s15_end"
-        },
-        {
-          "text": "what",
-          "display": "what",
-          "start": 169.821,
-          "end": 169.929,
-          "seg": "rw_s15_end"
-        },
-        {
-          "text": "slept",
-          "display": "slept",
-          "start": 169.939,
-          "end": 170.327,
+          "text": "grinder",
+          "display": "grinder.",
+          "start": 169.706,
+          "end": 170.245,
           "seg": "rw_s15_end"
         }
       ]
     },
     {
-      "start": 170.327,
-      "end": 170.92,
+      "start": 170.6,
+      "end": 171.268,
       "words": [
         {
-          "text": "inside",
-          "display": "inside",
-          "start": 170.327,
-          "end": 170.737,
+          "text": "To",
+          "display": "To",
+          "start": 170.6,
+          "end": 170.65,
           "seg": "rw_s15_end"
         },
         {
-          "text": "him",
-          "display": "him.",
-          "start": 170.748,
-          "end": 170.92,
+          "text": "be",
+          "display": "be",
+          "start": 170.643,
+          "end": 170.762,
+          "seg": "rw_s15_end"
+        },
+        {
+          "text": "continued",
+          "display": "continued",
+          "start": 170.773,
+          "end": 171.268,
+          "seg": "rw_s15_end"
+        }
+      ]
+    },
+    {
+      "start": 171.268,
+      "end": 171.904,
+      "words": [
+        {
+          "text": "in",
+          "display": "in",
+          "start": 171.268,
+          "end": 171.354,
+          "seg": "rw_s15_end"
+        },
+        {
+          "text": "Part",
+          "display": "Part",
+          "start": 171.365,
+          "end": 171.613,
+          "seg": "rw_s15_end"
+        },
+        {
+          "text": "Two",
+          "display": "Two.",
+          "start": 171.613,
+          "end": 171.904,
           "seg": "rw_s15_end"
         }
       ]

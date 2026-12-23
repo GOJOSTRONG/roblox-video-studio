@@ -127,7 +127,7 @@ const HEAVY_HITS = [
   { t: 127.31, amp: 0.30, decay: 11.0, freq: 54.0 }, // capsule canopy slam!
   { t: 157.00, amp: 0.40, decay: 9.5,  freq: 56.0 }, // blazing glowing eyes snap!
   { t: 164.80, amp: 0.22, decay: 12.0, freq: 50.0 }, // Master Tom shocked jolt!
-  { t: 169.85, amp: 0.30, decay: 10.5, freq: 54.0 }, // Part 2 cliffhanger slam!
+  { t: 170.55, amp: 0.30, decay: 10.5, freq: 54.0 }, // Part 2 cliffhanger slam!
 ];
 
 function setCam(pos, look, fov = 54, t = 0, bankRad = 0) {
@@ -1949,7 +1949,7 @@ function updateScene(t) {
     breath: 1.5,
     impulses: [
       { t: 157.00, ampY: 0.72, ampFwd: 0.52 },
-      { t: 169.85, ampY: 0.45, ampSide: 0.25 },
+      { t: 170.55, ampY: 0.45, ampSide: 0.25 },
     ],
   });
   garyMurim.bones.weaponMountR.add(PROPS.mount_hua_sword);
@@ -1997,21 +1997,21 @@ function updateScene(t) {
     const u = segU(t, 164.80, 167.35);
     setCam([lerp(9.85, 10.15, u), 3.55, lerp(-4.45, -5.20, u)], [10.6, 3.45, -9.5], 50, t);
     activeSightIgnore = ['MasterTom'];
-  } else if (t < 169.85) {
-    // Shot 15B-2 (167.35-169.85): Dramatic snap push-in straight onto Master Tom's wide-eyed SHOCKED face!
+  } else if (t < 170.55) {
+    // Shot 15B-2 (167.35-170.55): Dramatic snap push-in straight onto Master Tom's wide-eyed SHOCKED face!
     focusShadowAt(10.6, 3.6, -9.5);
-    const u = segU(t, 167.35, 169.85);
+    const u = segU(t, 167.35, 170.55);
     setCam([lerp(10.30, 10.48, u), 3.68, lerp(-5.70, -6.30, u)], [10.6, 3.66, -9.55], 44, t);
     activeSightIgnore = ['MasterTom'];
   } else {
-    // Shot 15C (169.85-173.50): EPIC "TO BE CONTINUED — PART 2" CLIFFHANGER framing glowing-eyed Gary & shocked Master Tom!
-    const p2Pop = snap(t, 169.85, 0.28);
+    // Shot 15C (170.55-173.50): EPIC "TO BE CONTINUED — PART 2" CLIFFHANGER framing glowing-eyed Gary & shocked Master Tom!
+    const p2Pop = snap(t, 170.55, 0.28);
     UI.part2Card.mesh.visible = true;
     UI.part2Card.mesh.position.set(8.85, 5.75, -6.25);
     UI.part2Card.mesh.scale.setScalar(0.84 * p2Pop);
     UI.part2Card.update(t, { opacity: p2Pop, glow: 1.15 });
     focusShadowAt(8.8, 3.3, -8.4);
-    const u = segU(t, 169.85, 173.50);
+    const u = segU(t, 170.55, 173.50);
     setCam([lerp(8.95, 8.75, u), lerp(4.15, 4.05, u), lerp(0.45, -0.35, u)], [8.85, 4.25, -8.3], 52, t);
     activeSightIgnore = ['GaryMurim', 'MasterTom'];
   }
