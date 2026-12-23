@@ -438,8 +438,8 @@ export async function createPart2Scene({ loadGLB, loadTex, shots = [] }) {
       else if (t < 24.0) setFace(garyMurim, 'gary_calm_smirk');
       else setFace(garyMurim, 'gary_gold_smirk');
 
-      applyBreathingPose(elderA, t, -2.4, -10.4, 0.18, { floorY: 3.6, armR: [-0.55 - 0.15 * sin(t * 7), 0.2, 0.25], headPitch: 0.22 });
-      applyBreathingPose(elderB, t, 2.2, -10.4, -0.18, { floorY: 3.6, armL: [-0.45 - 0.15 * cos(t * 7), -0.2, -0.25], headPitch: 0.22 });
+      applyBreathingPose(elderA, t, -1.65, -10.4, 0.14, { floorY: 3.6, armR: [-0.55 - 0.15 * sin(t * 7), 0.2, 0.25], headPitch: 0.18 });
+      applyBreathingPose(elderB, t, 1.65, -10.4, -0.14, { floorY: 3.6, armL: [-0.45 - 0.15 * cos(t * 7), -0.2, -0.25], headPitch: 0.18 });
       applyBreathingPose(discipleA, t, 3.9, -2.6, -0.68, { armR: [-0.45, 0, 0.2] });
 
       const shove = seg(t, 16.0, 16.65);
@@ -462,12 +462,12 @@ export async function createPart2Scene({ loadGLB, loadTex, shots = [] }) {
 
       if (id === '03A') setCam(0.4 - 0.6 * p, 3.8 + 0.4 * p, 10.2 - 0.9 * p, -0.2, 4.0, -3.5, 58);
       else if (id === '03B') { const j = 0.16 * pulse(t, 16.48, 0.10) * sin(t * 78); setCam(-0.4 + j, 3.4, 7.6 - 0.8 * p, gX + 0.5, 3.3, 1.4, 54); } // Guard shove impact!
-      else if (id === '03C') setCam(-0.2, 7.8, -4.6 - 0.6 * p, 0.0, 7.6, -10.4, 48); // Elders roaring with laughter on balcony!
+      else if (id === '03C') setCam(-0.2, 8.1, -1.4 - 0.6 * p, 0.0, 7.8, -10.4, 54); // Both mocking elders roaring with laughter on balcony!
       else if (id === '03D') setCam(-1.4, 4.35, 4.8 - 0.6 * p, 0.85, 4.25, 1.55, 46); // Armored Guard A laughing close-up!
       else if (id === '03E') setCam(gX + 2.2, 2.2, gZ + 4.4 - 0.6 * p, gX, 2.6, gZ, 50); // Low angle Gary rising from stone!
       else if (id === '03F') setCam(gX + 1.5 - 0.3 * p, 4.25, gZ + 4.2 - 0.7 * p, gX, 4.3, gZ, 44); // Gary calm smirk — "Yet Gary smiled"!
       else if (id === '03G') setCam(gX - 2.4, 3.9, gZ + 4.6 - 0.6 * p, 0, 4.2, -2.0, 56); // Wide framing Gary vs armored guards!
-      else setCam(gX + 1.1 - 0.3 * p, 4.45, gZ + 3.8 - 0.7 * p, gX, 4.45, gZ, 42); // Golden-eyed smirk — "could grow stronger"!
+      else setCam(gX + 3.4 - 0.3 * p, 4.45, gZ + 2.7 - 0.4 * p, gX, 4.35, gZ, 46); // Golden-eyed smirk — facing straight into lens!
     } else if (t < 36.0) {
       // SC 04 (04A-04F, 6 shots): 1,000 Mist Steps & Forgotten Shrine AI 5-Petal Stone Seal!
       setActiveSet(3);
@@ -496,7 +496,7 @@ export async function createPart2Scene({ loadGLB, loadTex, shots = [] }) {
         setFace(masterTom, blinkExpr(t, 'tom_narrow_eyes', 'tom_blink', 3.5));
         applyBreathingPose(masterTom, t, 1.4, -2.2, -0.35, { armR: [-0.4, 0, 0.2] });
         if (id === '04D') setCam(5.4 - 0.9 * p, 5.4 - 0.4 * p, 9.6 - 0.9 * p, 0, 1.9, -0.2, 56);
-        else if (id === '04E') setCam(0.2, 4.6, 4.8 - 0.6 * p, 0, 0.2, 0.2, 48); // Hero macro on glowing AI 5-Petal Stone Seal!
+        else if (id === '04E') setCam(2.4, 5.6, 3.4 - 0.4 * p, 0, 0.05, 0.2, 52); // Unobstructed hero macro on glowing AI 5-Petal Stone Seal!
         else setCam(-2.2, 4.4, 2.4 - 0.5 * p, 1.4, 4.3, -2.2, 46); // Spotting Master Tom waiting!
       }
 
@@ -734,7 +734,7 @@ export async function createPart2Scene({ loadGLB, loadTex, shots = [] }) {
       const duelClear = (t >= DUEL_START_SEC && t < DUEL_END_SEC) ? 8.5 : 0.0;
       animateWarArmies(t, chargeU, fleeU, chantPulse, duelClear);
 
-      const doorOpen = seg(t, 108.55, 111.0);
+      const doorOpen = seg(t, 107.6, 110.2);
       REFS.gateDoors.left.rotation.y = -doorOpen * 1.72;
       REFS.gateDoors.right.rotation.y = doorOpen * 1.72;
 
@@ -922,8 +922,8 @@ export async function createPart2Scene({ loadGLB, loadTex, shots = [] }) {
         else if (id === '14C') setCam(2.8, 4.3, 5.6, 0, 4.3, 2.0, 44); // Gary calm eyes looking straight up!
         else if (id === '14D') setCam(-4.4, 3.8 + 0.4 * p, 4.2, 0, 4.2, 3.2, 50); // Descending greatsword!
         else if (id === '14E') setCam(-3.4 + 0.25 * p, 4.25, 2.85, 0, 4.25, 2.85, 42); // Silence #2 freeze on bare palm!
-        else if (id === '14F') setCam(7.4 - 0.6 * p + jolt, 4.35, 3.1 + 0.4 * p, 0, 4.05, 3.6, 56); // 18 steel shards shatter!
-        else if (id === '14G') setCam(2.6, 4.7, 1.4, 0, 4.6, 5.0, 42); // Blade General horrified face close-up!
+        else if (id === '14F') setCam(8.4 - 0.6 * p + jolt, 4.45, 3.4 + 0.4 * p, 0, 4.10, 3.4, 58); // 18 steel shards shatter!
+        else if (id === '14G') setCam(0.45 - 0.25 * p, 4.95, -0.2 + 0.4 * p, 0, 4.85, 5.0, 46); // Blade General horrified face + horns dead-center!
         else if (id === '14H') setCam(7.4 - 1.2 * p, 4.2 + 0.8 * p, 5.2 + 3.4 * p, 0, 3.8, 3.5 + 8.0 * p, 58); // Blazing Qi palm launches General!
         else if (id === '14I') setCam(-6.8, 3.6, 11.2, 0, 3.2, 13.0, 56); // General crashing through banners!
         else setCam(8.5 - 3.2 * p, 9.2 - 1.5 * p, 2.0 + 3.8 * p, 0, 2.6, 18.0 + 6.0 * p, 62); // 1,000 armored invaders fleeing!

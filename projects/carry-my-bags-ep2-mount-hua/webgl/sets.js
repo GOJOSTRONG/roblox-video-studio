@@ -625,11 +625,11 @@ export function buildAllEp2Sets(scene, { PROPS, tex, protoSoldiers }) {
   } else {
     addBox(s6, 2.6, 2.2, 5.2, mat(0x465060, 0.38, 0.68, { name: 'CapsuleShell' }), -3.2, 1.1, -2.6, 'AptCapsule');
   }
-  // Glowing digital wall clock showing 11:47!
-  addBox(s6, 2.6, 1.05, 0.24, mat(0x141822, 0.4, 0.4, { name: 'ClockCase' }), 0.2, 6.2, -5.85, 'WallClockBox');
+  // Glowing digital wall clock showing 11:47 clearly above Gary's silhouette!
+  addBox(s6, 2.6, 1.05, 0.24, mat(0x141822, 0.4, 0.4, { name: 'ClockCase' }), -0.35, 7.25, -5.85, 'WallClockBox');
   const clockText = new THREE.Group();
   clockText.name = 'Clock_1147';
-  clockText.position.set(0.2, 6.2, -5.68);
+  clockText.position.set(-0.35, 7.25, -5.68);
   clockText.userData.typeLine = { label: '11:47', width: 2.2, height: 0.72, color: [0.22, 0.88, 1.0], power: 3.4 };
   s6.add(clockText);
   // Desk & lamp silhouette
