@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Detailed R15 Character — Thin Textured Hair Cards (Three.js)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1d273b 0%, #0d1320 65%, #070a12 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #e6eefb;
+      user-select: none;
+    }
+    #viewport { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #hud {
+      position: fixed; left: 16px; bottom: 16px; z-index: 20;
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(10, 16, 28, 0.78);
+      border: 1px solid rgba(110, 195, 255, 0.28);
+      backdrop-filter: blur(8px);
+      font-size: 12px; line-height: 1.5;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    #hud strong { color: #7cd8ff; font-weight: 700; }
+    .part-label {
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(8, 15, 28, 0.86);
+      border: 1px solid rgba(86, 208, 255, 0.72);
+      color: #e8f6ff;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      transform: translateY(-4px);
+    }
+  </style>
+
+  <!-- Pinned Three.js r175 & lil-gui 0.20.0 CDN Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.175.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.175.0/examples/jsm/",
+      "lil-gui": "https://cdn.jsdelivr.net/npm/lil-gui@0.20.0/dist/lil-gui.esm.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="hud">
+    <div><strong>Detailed R15 Studio</strong> · Thin Textured Hair Cards</div>
+    <div id="stats">Loading scene...</div>
+  </div>
+
+  <script type="module">
+    // =========================================================================
+    // 1. IMPORTS & RENDERER / CAMERA / STUDIO ENVIRONMENT SETUP
+    // =========================================================================
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+    import GUI from 'lil-gui';
+
+    const container = document.getElementById('viewport');
+    const statsEl = document.getElementById('stats');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0f1626');
+    scene.fog = new THREE.FogExp2('#0f1626', 0.055);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 80);
+    camera.position.set(0.45, 1.48, 3.55);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    // Subtle studio IBL via PMREM RoomEnvironment so hair sheen & shoe clearcoat shine cleanly
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.42;
+
+    // CSS2DRenderer for crisp floating 15-part labels (non-blocking pointer-events)
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.setSize(window.innerWidth, window.innerHeight);
+    labelRenderer.domElement.style.position = 'fixed';
+    labelRenderer.domElement.style.inset = '0';
+    labelRenderer.domElement.style.pointerEvents = 'none';
+    container.appendChild(labelRenderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 1.04, 0);
+    controls.minDistance = 1.1;
+    controls.maxDistance = 8.5;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.update();
+
+    // 3-Point Studio Lighting Rig
+    const hemiLight = new THREE.HemisphereLight('#b8d6ff', '#1e2433', 0.72);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight('#fff4e4', 2.15);
+    keyLight.position.set(2.8, 5.2, 3.6);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1.0;
+    keyLight.shadow.camera.far = 14.0;
+    keyLight.shadow.camera.left = -1.7;
+    keyLight.shadow.camera.right = 1.7;
+    keyLight.shadow.camera.top = 2.4;
+    keyLight.shadow.camera.bottom = -0.4;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.018;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight('#5fd2ff', 1.45);
+    rimLight.position.set(-2.6, 3.2, -3.2);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight('#ffd3a8', 0.55);
+    fillLight.position.set(-2.4, 1.4, 2.2);
+    scene.add(fillLight);
+
+    // Ground Stage Disc + Subtle Tech Pedestal Ring (exact y = 0.000 floor)
+    const stageFloor = new THREE.Mesh(
+      new THREE.CircleGeometry(6.5, 64),
+      new THREE.MeshStandardMaterial({ color: '#141c2e', roughness: 0.78, metalness: 0.12 }),
+    );
+    stageFloor.rotation.x = -Math.PI / 2;
+    stageFloor.receiveShadow = true;
+    scene.add(stageFloor);
+
+    const pedestalRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.72, 0.76, 64),
+      new THREE.MeshBasicMaterial({ color: '#46c8ff', transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
+    );
+    pedestalRing.rotation.x = -Math.PI / 2;
+    pedestalRing.position.y = 0.002;
+    scene.add(pedestalRing);
+
+    const grid = new THREE.GridHelper(10, 20, '#2a4566', '#19253a');
+    grid.position.y = 0.001;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.42;
+    scene.add(grid);
+
+    // =========================================================================
+    // 2. PROCEDURAL CANVAS TEXTURES (FABRIC WEAVE, EYES, THIN HAIR STRANDS)
+    // =========================================================================
+    function createFabricBumpTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#808080';
+      g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 4) {
+        for (let x = 0; x < 256; x += 4) {
+          const v = ((x + y) % 8 === 0) ? 148 : 112;
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(x, y, 2, 3);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+
+    function createEyeTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      // Crisp sclera
+      g.fillStyle = '#f8f9fc';
+      g.fillRect(0, 0, 256, 256);
+      // Soft upper eyelid shadow
+      const sh = g.createLinearGradient(0, 0, 0, 96);
+      sh.addColorStop(0, 'rgba(30,44,68,0.42)');
+      sh.addColorStop(1, 'rgba(30,44,68,0)');
+      g.fillStyle = sh;
+      g.fillRect(0, 0, 256, 96);
+
+      // Stylized multi-ring sapphire-steel iris
+      const cx = 128, cy = 132;
+      const iris = g.createRadialGradient(cx, cy + 12, 10, cx, cy, 68);
+      iris.addColorStop(0.0, '#0f172a');
+      iris.addColorStop(0.32, '#1d4ed8');
+      iris.addColorStop(0.68, '#38bdf8');
+      iris.addColorStop(0.92, '#1e3a8a');
+      iris.addColorStop(1.0, '#0b1120');
+      g.fillStyle = iris;
+      g.beginPath(); g.arc(cx, cy, 68, 0, Math.PI * 2); g.fill();
+
+      // Radial iris fibers
+      g.strokeStyle = 'rgba(186, 230, 253, 0.28)';
+      g.lineWidth = 2;
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26);
+        g.lineTo(cx + Math.cos(a) * 62, cy + Math.sin(a) * 62);
+        g.stroke();
+      }
+      // Deep pupil + twin anime specular catchlights
+      g.fillStyle = '#070b14';
+      g.beginPath(); g.arc(cx, cy, 26, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(cx - 22, cy - 22, 14, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(cx + 18, cy + 20, 7, 0, Math.PI * 2); g.fill();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    /**
+     * Generates paired 512x512 CanvasTextures for thin, wispy, fiber-detailed hair cards:
+     *   - colorMap: grayscale/neutral strand variation + root AO + anisotropic sheen band (tinted by GUI color)
+     *   - alphaMap: solid root splitting into 6 thin feathered hair wisps at the tip (clean alphaTest cutout!)
+     *   - bumpMap:  fine vertical micro-strand grooves for realistic studio rim highlights
+     */
+    function createHairCardTextures() {
+      const W = 512, H = 512;
+      const cCol = document.createElement('canvas'); cCol.width = W; cCol.height = H;
+      const gCol = cCol.getContext('2d');
+
+      const cAlp = document.createElement('canvas'); cAlp.width = W; cAlp.height = H;
+      const gAlp = cAlp.getContext('2d');
+
+      const cBmp = document.createElement('canvas'); cBmp.width = W; cBmp.height = H;
+      const gBmp = cBmp.getContext('2d');
+
+      // Base color neutral mid-high gray so material.color tints cleanly without desaturating
+      gCol.fillStyle = '#c8c8c8';
+      gCol.fillRect(0, 0, W, H);
+      gAlp.fillStyle = '#000000';
+      gAlp.fillRect(0, 0, W, H);
+      gBmp.fillStyle = '#606060';
+      gBmp.fillRect(0, 0, W, H);
+
+      // Deterministic pseudo-random helper so hair texture is crisp and repeatable
+      let seed = 1337;
+      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+      // Paint 6 primary feathered sub-wisps + 95 fine micro-strands along Y (0=root, H=tip)
+      const wispCenters = [0.18, 0.31, 0.44, 0.56, 0.69, 0.82];
+      const wispTips =    [0.72, 0.88, 0.98, 0.94, 0.84, 0.68];
+
+      // 1. Alpha base core (solid near root, tapering cleanly into separated wispy tips)
+      for (let i = 0; i < wispCenters.length; i++) {
+        const cx = wispCenters[i] * W;
+        const tipY = wispTips[i] * H;
+        const halfW = (0.095 + (i === 2 || i === 3 ? 0.025 : 0)) * W;
+
+        gAlp.save();
+        gAlp.fillStyle = '#ffffff';
+        gAlp.beginPath();
+        gAlp.moveTo(cx - halfW * 0.95, 0);
+        gAlp.quadraticCurveTo(cx - halfW * 1.1, tipY * 0.42, cx, tipY);
+        gAlp.quadraticCurveTo(cx + halfW * 1.1, tipY * 0.42, cx + halfW * 0.95, 0);
+        gAlp.closePath();
+        gAlp.fill();
+        gAlp.restore();
+      }
+      // Unify upper 28% root anchor smoothly so root never shows split pinholes
+      const rootFill = gAlp.createLinearGradient(0, 0, 0, H * 0.36);
+      rootFill.addColorStop(0.0, 'rgba(255,255,255,1)');
+      rootFill.addColorStop(0.75, 'rgba(255,255,255,1)');
+      rootFill.addColorStop(1.0, 'rgba(255,255,255,0)');
+      gAlp.fillStyle = rootFill;
+      gAlp.beginPath();
+      gAlp.ellipse(W * 0.5, H * 0.14, W * 0.40, H * 0.22, 0, 0, Math.PI * 2);
+      gAlp.fill();
+
+      // 2. Draw 110 fine individual fiber strokes into Color, Alpha & Bump maps!
+      for (let i = 0; i < 110; i++) {
+        const u = 0.09 + rand() * 0.82;
+        const x0 = u * W;
+        const distCenter = Math.abs(u - 0.5) * 2.0; // 0 center, 1 edge
+        const endFrac = Math.min(0.99, Math.max(0.50, 1.0 - distCenter * 0.34 + (rand() - 0.5) * 0.24));
+        const endY = endFrac * H;
+        const sway = (rand() - 0.5) * 22;
+        const lw = 2.2 + rand() * 4.8;
+
+        // Color strand luminance variation
+        const lum = Math.round(165 + rand() * 82);
+        gCol.strokeStyle = `rgb(${lum},${lum},${lum})`;
+        gCol.lineWidth = lw;
+        gCol.lineCap = 'round';
+        gCol.beginPath();
+        gCol.moveTo(x0, 0);
+        gCol.bezierCurveTo(x0 + sway * 0.4, endY * 0.35, x0 - sway * 0.5, endY * 0.70, x0 + (0.5 - u) * 34, endY);
+        gCol.stroke();
+
+        // Thin whisker fibers extending slightly past base alpha silhouette
+        gAlp.strokeStyle = 'rgba(255,255,255,0.92)';
+        gAlp.lineWidth = Math.max(1.8, lw * 0.82);
+        gAlp.lineCap = 'round';
+        gAlp.beginPath();
+        gAlp.moveTo(x0, 0);
+        gAlp.bezierCurveTo(x0 + sway * 0.4, endY * 0.35, x0 - sway * 0.5, endY * 0.70, x0 + (0.5 - u) * 34, endY);
+        gAlp.stroke();
+
+        // Fine vertical groove in bump map
+        const bv = Math.round(120 + rand() * 135);
+        gBmp.strokeStyle = `rgb(${bv},${bv},${bv})`;
+        gBmp.lineWidth = Math.max(1.5, lw * 0.65);
+        gBmp.beginPath();
+        gBmp.moveTo(x0, 0);
+        gBmp.bezierCurveTo(x0 + sway * 0.4, endY * 0.35, x0 - sway * 0.5, endY * 0.70, x0 + (0.5 - u) * 34, endY);
+        gBmp.stroke();
+      }
+
+      // 3. Dark root AO + Kajiya-Kay-style anisotropic specular band baked softly into color map
+      const shade = gCol.createLinearGradient(0, 0, 0, H);
+      shade.addColorStop(0.00, 'rgba(20, 16, 14, 0.56)');
+      shade.addColorStop(0.18, 'rgba(20, 16, 14, 0.10)');
+      shade.addColorStop(0.36, 'rgba(255, 255, 255, 0.24)');
+      shade.addColorStop(0.46, 'rgba(255, 255, 255, 0.04)');
+      shade.addColorStop(0.85, 'rgba(255, 255, 255, 0.14)');
+      shade.addColorStop(1.00, 'rgba(255, 255, 255, 0.22)');
+      gCol.fillStyle = shade;
+      gCol.fillRect(0, 0, W, H);
+
+      // Clean edge fade on extreme left/right borders so UV edges never show hard card seams
+      gAlp.globalCompositeOperation = 'destination-in';
+      const edgeFade = gAlp.createLinearGradient(0, 0, W, 0);
+      edgeFade.addColorStop(0.00, 'rgba(0,0,0,0)');
+      edgeFade.addColorStop(0.08, 'rgba(255,255,255,1)');
+      edgeFade.addColorStop(0.92, 'rgba(255,255,255,1)');
+      edgeFade.addColorStop(1.00, 'rgba(0,0,0,0)');
+      gAlp.fillStyle = edgeFade;
+      gAlp.fillRect(0, 0, W, H);
+
+      const colorMap = new THREE.CanvasTexture(cCol);
+      colorMap.colorSpace = THREE.SRGBColorSpace;
+      colorMap.flipY = false;
+      colorMap.anisotropy = 4;
+
+      const alphaMap = new THREE.CanvasTexture(cAlp);
+      alphaMap.flipY = false;
+      alphaMap.anisotropy = 4;
+
+      const bumpMap = new THREE.CanvasTexture(cBmp);
+      bumpMap.flipY = false;
+      bumpMap.anisotropy = 4;
+
+      return { colorMap, alphaMap, bumpMap };
+    }
+
+    const fabricBump = createFabricBumpTexture();
+    const eyeTexture = createEyeTexture();
+    const hairTextures = createHairCardTextures();
+
+    // =========================================================================
+    // 3. SCULPTED GEOMETRY HELPERS (TAPERED LATHE, ROUNDED BOXES & SEAMS)
+    // =========================================================================
+
+    /**
+     * Builds a smooth tapered limb using LatheGeometry with optional elliptical
+     * cross-section scale (`sx, sz`), anchored so top pivot is near y = 0 and
+     * extends downward to y = -length (matching parent->child R15 joint hierarchy).
+     */
+    function createTaperedLimbGeo(length, rTop, rMid, rBot, sx = 1.0, sz = 1.0, radialSegs = 22) {
+      const pts = [
+        new THREE.Vector2(0.0001, 0.032),
+        new THREE.Vector2(rTop * 0.80, 0.024),
+        new THREE.Vector2(rTop * 0.99, 0.004),
+        new THREE.Vector2(rTop, -length * 0.16),
+        new THREE.Vector2(rMid, -length * 0.50),
+        new THREE.Vector2(rBot * 1.02, -length * 0.85),
+        new THREE.Vector2(rBot * 0.92, -length * 0.97),
+        new THREE.Vector2(rBot * 0.62, -length - 0.018),
+        new THREE.Vector2(0.0001, -length - 0.024),
+      ];
+      const geo = new THREE.LatheGeometry(pts, radialSegs);
+      geo.scale(sx, 1.0, sz);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /**
+     * Builds a sculpted, subtly tapered RoundedBoxGeometry (wider shoulders -> cinched waist).
+     */
+    function createTaperedRoundedBox(w, h, d, radius, segs, topScaleX = 1.0, botScaleX = 1.0, topScaleZ = 1.0, botScaleZ = 1.0) {
+      const geo = new RoundedBoxGeometry(w, h, d, segs, radius);
+      const pos = geo.attributes.position;
+      const halfH = h * 0.5;
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i);
+        const u = THREE.MathUtils.clamp((y + halfH) / h, 0, 1);
+        const sx = THREE.MathUtils.lerp(botScaleX, topScaleX, u);
+        const sz = THREE.MathUtils.lerp(botScaleZ, topScaleZ, u);
+        // Subtle ergonomic chest/pelvis curve on front/back
+        const chestCurve = Math.sin(u * Math.PI) * 0.015;
+        pos.setX(i, pos.getX(i) * sx);
+        pos.setZ(i, pos.getZ(i) * sz + (pos.getZ(i) > 0 ? chestCurve : -chestCurve * 0.4));
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /**
+     * Builds a stylized Roblox-anime sculpted Head using LatheGeometry:
+     * rounded crown, softly tapered cheeks and chin, clean UVs.
+     */
+    function createSculptedHeadGeo() {
+      const pts = [
+        new THREE.Vector2(0.0001, -0.195), // chin base
+        new THREE.Vector2(0.088, -0.188),
+        new THREE.Vector2(0.155, -0.155),
+        new THREE.Vector2(0.196, -0.095),
+        new THREE.Vector2(0.212, -0.015),  // cheek mid
+        new THREE.Vector2(0.214,  0.068),  // temple
+        new THREE.Vector2(0.200,  0.145),  // forehead curve
+        new THREE.Vector2(0.155,  0.196),
+        new THREE.Vector2(0.085,  0.222),
+        new THREE.Vector2(0.0001, 0.228),  // crown apex
+      ];
+      const geo = new THREE.LatheGeometry(pts, 32);
+      // Slight natural cranial oval (slightly deeper front-to-back than wide)
+      geo.scale(0.98, 1.0, 0.99);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // =========================================================================
+    // 4. PBR MATERIALS REGISTRY (MESHSTANDARD & MESHPHYSICAL + WIREFRAME LIST)
+    // =========================================================================
+    const allMaterials = [];
+    const registerMat = (m) => { allMaterials.push(m); return m; };
+
+    const matSkin = registerMat(new THREE.MeshPhysicalMaterial({
+      color: '#f4cfb3', roughness: 0.56, metalness: 0.0,
+      sheen: 0.25, sheenColor: '#ffe8d8', sheenRoughness: 0.72,
+    }));
+    const matJacket = registerMat(new THREE.MeshStandardMaterial({
+      color: '#253147', roughness: 0.64, metalness: 0.08,
+      bumpMap: fabricBump, bumpScale: 0.008,
+    }));
+    const matJacketTrim = registerMat(new THREE.MeshPhysicalMaterial({
+      color: '#38bdf8', roughness: 0.30, metalness: 0.25,
+      emissive: '#0c4a6e', emissiveIntensity: 0.35, clearcoat: 0.35,
+    }));
+    const matShirtInner = registerMat(new THREE.MeshStandardMaterial({
+      color: '#151b28', roughness: 0.72, metalness: 0.05,
+    }));
+    const matPants = registerMat(new THREE.MeshStandardMaterial({
+      color: '#1e2432', roughness: 0.74, metalness: 0.04,
+      bumpMap: fabricBump, bumpScale: 0.009,
+    }));
+    const matSeam = registerMat(new THREE.MeshStandardMaterial({
+      color: '#3b4a66', roughness: 0.55, metalness: 0.14,
+    }));
+    const matBelt = registerMat(new THREE.MeshStandardMaterial({
+      color: '#2d211a', roughness: 0.48, metalness: 0.12,
+    }));
+    const matBuckle = registerMat(new THREE.MeshStandardMaterial({
+      color: '#e5bc54', roughness: 0.24, metalness: 0.88,
+    }));
+    const matShoeUpper = registerMat(new THREE.MeshPhysicalMaterial({
+      color: '#222d42', roughness: 0.36, metalness: 0.08,
+      clearcoat: 0.28, clearcoatRoughness: 0.40,
+    }));
+    const matShoeSole = registerMat(new THREE.MeshPhysicalMaterial({
+      color: '#eef2f8', roughness: 0.32, metalness: 0.04, clearcoat: 0.22,
+    }));
+    const matShoeAccent = registerMat(new THREE.MeshStandardMaterial({
+      color: '#38bdf8', roughness: 0.35, metalness: 0.15,
+    }));
+    const matEye = registerMat(new THREE.MeshPhysicalMaterial({
+      map: eyeTexture, roughness: 0.10, metalness: 0.0,
+      clearcoat: 1.0, clearcoatRoughness: 0.06,
+    }));
+    const matDarkInk = registerMat(new THREE.MeshStandardMaterial({
+      color: '#1c181a', roughness: 0.55, metalness: 0.05,
+    }));
+    const matScalpCap = registerMat(new THREE.MeshStandardMaterial({
+      color: '#6b4f1b', roughness: 0.82, metalness: 0.02,
+    }));
+
+    // =========================================================================
+    // 5. BUILD ALL 15 NAMED R15 BODY PARTS IN NESTED JOINT PIVOT HIERARCHY
+    // =========================================================================
+    const characterRoot = new THREE.Group();
+    characterRoot.name = 'CharacterRoot';
+    scene.add(characterRoot);
+
+    const joints = {};
+    const r15Meshes = {}; // Exact 15 named R15 meshes for inspection & part labels
+    const partLabels = [];
+
+    function makePartLabel(mesh, labelText, offset = [0, 0, 0]) {
+      const div = document.createElement('div');
+      div.className = 'part-label';
+      div.textContent = labelText;
+      const obj = new CSS2DObject(div);
+      obj.position.set(offset[0], offset[1], offset[2]);
+      obj.visible = false;
+      mesh.add(obj);
+      partLabels.push(obj);
+      return obj;
+    }
+
+    function enableShadows(obj) {
+      obj.traverse((c) => {
+        if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; }
+      });
+    }
+
+    // --- HumanoidRootPivot (controls vertical walk bob & stance shift; exact soles at y=0.000) ---
+    const rootPivot = new THREE.Group();
+    rootPivot.name = 'HumanoidRootPivot';
+    rootPivot.position.set(0, 0.90, 0);
+    characterRoot.add(rootPivot);
+    joints.root = rootPivot;
+
+    // --- 1. LowerTorso (Pelvis + Belt + Buckle + Pocket Seams) ---
+    const lowerTorsoPivot = new THREE.Group();
+    lowerTorsoPivot.name = 'LowerTorsoPivot';
+    rootPivot.add(lowerTorsoPivot);
+    joints.lowerTorso = lowerTorsoPivot;
+
+    const lowerTorsoMesh = new THREE.Mesh(
+      createTaperedRoundedBox(0.50, 0.24, 0.29, 0.055, 4, 0.96, 1.03, 0.96, 1.02),
+      matPants,
+    );
+    lowerTorsoMesh.name = 'LowerTorso';
+    lowerTorsoMesh.position.set(0, 0.02, 0);
+    lowerTorsoPivot.add(lowerTorsoMesh);
+    r15Meshes.LowerTorso = lowerTorsoMesh;
+    makePartLabel(lowerTorsoMesh, 'LowerTorso', [0, 0.0, 0.19]);
+
+    // Belt + metallic buckle + stitched fly seam
+    const beltBand = new THREE.Mesh(new RoundedBoxGeometry(0.515, 0.068, 0.308, 3, 0.018), matBelt);
+    beltBand.position.set(0, 0.088, 0);
+    lowerTorsoMesh.add(beltBand);
+    const beltBuckle = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.082, 0.036, 3, 0.010), matBuckle);
+    beltBuckle.position.set(0, 0.088, 0.150);
+    lowerTorsoMesh.add(beltBuckle);
+    const flySeam = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.12, 0.014), matSeam);
+    flySeam.position.set(0, -0.02, 0.145);
+    lowerTorsoMesh.add(flySeam);
+
+    // --- 2. UpperTorso (Tapered Jacket + Collar + Zipper Placket + Seam Piping) ---
+    const waistPivot = new THREE.Group();
+    waistPivot.name = 'WaistPivot';
+    waistPivot.position.set(0, 0.14, 0);
+    lowerTorsoPivot.add(waistPivot);
+    joints.waist = waistPivot;
+
+    const upperTorsoMesh = new THREE.Mesh(
+      createTaperedRoundedBox(0.56, 0.50, 0.31, 0.068, 4, 1.08, 0.88, 1.04, 0.92),
+      matJacket,
+    );
+    upperTorsoMesh.name = 'UpperTorso';
+    upperTorsoMesh.position.set(0, 0.25, 0);
+    waistPivot.add(upperTorsoMesh);
+    r15Meshes.UpperTorso = upperTorsoMesh;
+    makePartLabel(upperTorsoMesh, 'UpperTorso', [0, 0.04, 0.21]);
+
+    // Jacket standing collar, inner shirt V-neck, tailored center placket, shoulder epaulettes & clean stitched seams
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.148, 0.168, 0.10, 24, 1, false), matJacket);
+    collar.position.set(0, 0.258, -0.008);
+    upperTorsoMesh.add(collar);
+    const collarRim = new THREE.Mesh(new THREE.TorusGeometry(0.148, 0.012, 10, 24), matJacketTrim);
+    collarRim.rotation.x = Math.PI * 0.5;
+    collarRim.position.set(0, 0.304, -0.008);
+    upperTorsoMesh.add(collarRim);
+    const innerNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.138, 0.11, 20), matShirtInner);
+    innerNeck.position.set(0, 0.260, -0.005);
+    upperTorsoMesh.add(innerNeck);
+
+    const placket = new THREE.Mesh(new RoundedBoxGeometry(0.062, 0.46, 0.020, 2, 0.007), matShirtInner);
+    placket.position.set(0, -0.005, 0.155);
+    upperTorsoMesh.add(placket);
+    const zipLine = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.44, 0.024), matBuckle);
+    zipLine.position.set(0, -0.005, 0.157);
+    upperTorsoMesh.add(zipLine);
+
+    // Tailored front lapels, subtle stitched hem & angled welt pockets
+    const hemBand = new THREE.Mesh(new RoundedBoxGeometry(0.495, 0.036, 0.295, 3, 0.012), matSeam);
+    hemBand.position.set(0, -0.228, 0);
+    upperTorsoMesh.add(hemBand);
+
+    for (const sx of [-1, 1]) {
+      const lapel = new THREE.Mesh(new RoundedBoxGeometry(0.062, 0.20, 0.018, 2, 0.006), matSeam);
+      lapel.position.set(sx * 0.056, 0.14, 0.154);
+      lapel.rotation.z = sx * 0.16;
+      upperTorsoMesh.add(lapel);
+      const epaulette = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.020, 0.072, 2, 0.007), matSeam);
+      epaulette.position.set(sx * 0.22, 0.246, 0.0);
+      epaulette.rotation.z = -sx * 0.10;
+      upperTorsoMesh.add(epaulette);
+      const pocket = new THREE.Mesh(new RoundedBoxGeometry(0.105, 0.020, 0.018, 2, 0.006), matSeam);
+      pocket.position.set(sx * 0.155, -0.10, 0.149);
+      pocket.rotation.z = sx * 0.18;
+      upperTorsoMesh.add(pocket);
+    }
+
+    // --- 3. Head (Sculpted Lathe Head + 3D Facial Features + Ears + Inset Scalp Cap) ---
+    const neckPivot = new THREE.Group();
+    neckPivot.name = 'NeckPivot';
+    neckPivot.position.set(0, 0.50, 0);
+    waistPivot.add(neckPivot);
+    joints.neck = neckPivot;
+
+    const neckCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.098, 0.12, 16), matSkin);
+    neckCyl.position.set(0, 0.04, 0);
+    neckPivot.add(neckCyl);
+
+    const headPivot = new THREE.Group();
+    headPivot.name = 'HeadPivot';
+    headPivot.position.set(0, 0.08, 0);
+    neckPivot.add(headPivot);
+    joints.head = headPivot;
+
+    const headMesh = new THREE.Mesh(createSculptedHeadGeo(), matSkin);
+    headMesh.name = 'Head';
+    headMesh.position.set(0, 0.21, 0);
+    headPivot.add(headMesh);
+    r15Meshes.Head = headMesh;
+    makePartLabel(headMesh, 'Head', [0, 0.29, 0]);
+
+    // Dark base scalp undercap nestled cleanly inside hairline (prevents bald spots from top/side!)
+    const scalpCap = new THREE.Mesh(
+      new THREE.SphereGeometry(0.214, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.62),
+      matScalpCap,
+    );
+    scalpCap.scale.set(0.985, 1.04, 0.995);
+    scalpCap.position.set(0, 0.014, -0.012);
+    scalpCap.rotation.x = -0.22;
+    headMesh.add(scalpCap);
+
+    // 3D Sculpted Facial Features (glossy eyes + lashes + angled brows + nose + smile + ears)
+    const eyeGroups = [];
+    for (const sx of [-1, 1]) {
+      const eyeG = new THREE.Group();
+      eyeG.position.set(sx * 0.076, 0.012, 0.184);
+      eyeG.rotation.y = sx * 0.22;
+
+      const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.042, 20, 16), matEye);
+      eyeball.scale.set(1.05, 1.08, 0.52);
+      eyeball.rotation.y = -Math.PI * 0.5; // Align canvas center cleanly forward!
+      eyeG.add(eyeball);
+
+      // Bold upper anime lash rim
+      const lash = new THREE.Mesh(new RoundedBoxGeometry(0.094, 0.016, 0.026, 2, 0.005), matDarkInk);
+      lash.position.set(0, 0.042, 0.012);
+      lash.rotation.z = -sx * 0.08;
+      eyeG.add(lash);
+
+      headMesh.add(eyeG);
+      eyeGroups.push(eyeG);
+
+      // Sculpted expressive eyebrow
+      const brow = new THREE.Mesh(new RoundedBoxGeometry(0.092, 0.017, 0.024, 2, 0.005), matDarkInk);
+      brow.position.set(sx * 0.078, 0.082, 0.190);
+      brow.rotation.set(0.06, sx * 0.24, -sx * 0.12);
+      headMesh.add(brow);
+
+      // Subtle sculpted side ears
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), matSkin);
+      ear.scale.set(0.45, 1.15, 0.72);
+      ear.position.set(sx * 0.212, -0.012, -0.010);
+      headMesh.add(ear);
+    }
+
+    // Subtle nose bridge & clean mouth curve
+    const nose = new THREE.Mesh(new THREE.CapsuleGeometry(0.013, 0.024, 6, 10), matSkin);
+    nose.position.set(0, -0.028, 0.210);
+    nose.rotation.x = 0.24;
+    headMesh.add(nose);
+
+    const mouthCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.042, -0.096, 0.193),
+      new THREE.Vector3( 0.000, -0.104, 0.200),
+      new THREE.Vector3( 0.044, -0.092, 0.193),
+    ]);
+    const mouth = new THREE.Mesh(new THREE.TubeGeometry(mouthCurve, 12, 0.0075, 8, false), matDarkInk);
+    headMesh.add(mouth);
+
+    // --- 4–9. Arms & Sculpted 5-Finger Hands (Left & Right) ---
+    function buildArm(side) {
+      const s = side === 'Left' ? -1 : 1;
+      const shoulder = new THREE.Group();
+      shoulder.name = `${side}ShoulderPivot`;
+      shoulder.position.set(s * 0.345, 0.425, 0);
+      waistPivot.add(shoulder);
+      joints[`${side}Shoulder`] = shoulder;
+
+      // Flush deltoid sleeve blend (no oversized robot ball!)
+      const shCap = new THREE.Mesh(new THREE.SphereGeometry(0.078, 16, 12), matJacket);
+      shCap.scale.set(0.96, 0.96, 0.96);
+      shoulder.add(shCap);
+
+      const upperArm = new THREE.Mesh(createTaperedLimbGeo(0.28, 0.082, 0.078, 0.070, 1.0, 0.98), matJacket);
+      upperArm.name = `${side}UpperArm`;
+      shoulder.add(upperArm);
+      r15Meshes[`${side}UpperArm`] = upperArm;
+      makePartLabel(upperArm, `${side}UpperArm`, [s * 0.13, -0.14, 0]);
+
+      // Elbow pivot nested inside shoulder
+      const elbow = new THREE.Group();
+      elbow.name = `${side}ElbowPivot`;
+      elbow.position.set(0, -0.28, 0);
+      shoulder.add(elbow);
+      joints[`${side}Elbow`] = elbow;
+
+      const elCap = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), matJacket);
+      elbow.add(elCap);
+
+      const lowerArm = new THREE.Mesh(createTaperedLimbGeo(0.26, 0.068, 0.065, 0.056, 0.98, 0.96), matJacket);
+      lowerArm.name = `${side}LowerArm`;
+      elbow.add(lowerArm);
+      r15Meshes[`${side}LowerArm`] = lowerArm;
+      makePartLabel(lowerArm, `${side}LowerArm`, [s * 0.12, -0.13, 0]);
+
+      // Rolled jacket sleeve cuff seam
+      const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.064, 0.042, 18), matSeam);
+      cuff.position.set(0, -0.235, 0);
+      lowerArm.add(cuff);
+      const cuffTrim = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.012, 18), matJacketTrim);
+      cuffTrim.position.set(0, -0.214, 0);
+      lowerArm.add(cuffTrim);
+
+      // Wrist pivot & Sculpted Hand + 5 Tapered Fingers!
+      const wrist = new THREE.Group();
+      wrist.name = `${side}WristPivot`;
+      wrist.position.set(0, -0.265, 0);
+      elbow.add(wrist);
+      joints[`${side}Wrist`] = wrist;
+
+      const hand = new THREE.Mesh(new RoundedBoxGeometry(0.095, 0.105, 0.056, 3, 0.018), matSkin);
+      hand.name = `${side}Hand`;
+      hand.position.set(0, -0.052, 0);
+      wrist.add(hand);
+      r15Meshes[`${side}Hand`] = hand;
+      makePartLabel(hand, `${side}Hand`, [s * 0.12, -0.04, 0]);
+
+      // 4 fingers with anatomical length progression & gentle relaxed inward curl
+      const fSpecs = [
+        { x: -0.033 * s, len: 0.062, r: 0.0115 }, // Index
+        { x: -0.011 * s, len: 0.068, r: 0.0118 }, // Middle
+        { x:  0.012 * s, len: 0.063, r: 0.0112 }, // Ring
+        { x:  0.034 * s, len: 0.050, r: 0.0102 }, // Pinky
+      ];
+      for (const f of fSpecs) {
+        const fg = new THREE.Mesh(new THREE.CapsuleGeometry(f.r, f.len, 6, 10), matSkin);
+        fg.position.set(f.x, -0.072, 0.008);
+        fg.rotation.x = 0.22;
+        hand.add(fg);
+      }
+      // Opposable thumb angled naturally on inner palm side
+      const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.013, 0.046, 6, 10), matSkin);
+      thumb.position.set(-s * 0.052, -0.018, 0.020);
+      thumb.rotation.set(0.32, 0, s * 0.62);
+      hand.add(thumb);
+    }
+
+    buildArm('Left');
+    buildArm('Right');
+
+    // --- 10–15. Legs & Sculpted Multi-Part Sneakers (Exact Ground-Zero soleMinY === 0.000) ---
+    function buildLeg(side) {
+      const s = side === 'Left' ? -1 : 1;
+      const hip = new THREE.Group();
+      hip.name = `${side}HipPivot`;
+      hip.position.set(s * 0.145, -0.07, 0);
+      lowerTorsoPivot.add(hip);
+      joints[`${side}Hip`] = hip;
+
+      const hipCap = new THREE.Mesh(new THREE.SphereGeometry(0.096, 16, 12), matPants);
+      hip.add(hipCap);
+
+      const upperLeg = new THREE.Mesh(createTaperedLimbGeo(0.38, 0.104, 0.096, 0.082, 1.0, 1.02), matPants);
+      upperLeg.name = `${side}UpperLeg`;
+      hip.add(upperLeg);
+      r15Meshes[`${side}UpperLeg`] = upperLeg;
+      makePartLabel(upperLeg, `${side}UpperLeg`, [s * 0.15, -0.19, 0]);
+
+      // Outer trouser seam stripe
+      const thighSeam = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.34, 0.018), matSeam);
+      thighSeam.position.set(s * 0.092, -0.19, 0);
+      upperLeg.add(thighSeam);
+
+      // Knee pivot nested under hip
+      const knee = new THREE.Group();
+      knee.name = `${side}KneePivot`;
+      knee.position.set(0, -0.38, 0);
+      hip.add(knee);
+      joints[`${side}Knee`] = knee;
+
+      const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.076, 14, 10), matPants);
+      knee.add(kneeCap);
+
+      const lowerLeg = new THREE.Mesh(createTaperedLimbGeo(0.35, 0.080, 0.078, 0.066, 0.98, 1.01), matPants);
+      lowerLeg.name = `${side}LowerLeg`;
+      knee.add(lowerLeg);
+      r15Meshes[`${side}LowerLeg`] = lowerLeg;
+      makePartLabel(lowerLeg, `${side}LowerLeg`, [s * 0.15, -0.18, 0]);
+
+      const shinSeam = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.31, 0.022), matSeam);
+      shinSeam.position.set(s * 0.078, -0.17, 0);
+      lowerLeg.add(shinSeam);
+      const ankleCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.076, 0.072, 0.042, 18), matSeam);
+      ankleCuff.position.set(0, -0.325, 0);
+      lowerLeg.add(ankleCuff);
+
+      // Ankle pivot at y = 0.90 - 0.07 - 0.38 - 0.35 = +0.100 above floor!
+      const ankle = new THREE.Group();
+      ankle.name = `${side}AnklePivot`;
+      ankle.position.set(0, -0.35, 0);
+      knee.add(ankle);
+      joints[`${side}Ankle`] = ankle;
+
+      // Sculpted High-Top Sneaker (sole bottom sits at local y = -0.100 -> world y = 0.000!)
+      const foot = new THREE.Mesh(new RoundedBoxGeometry(0.148, 0.082, 0.275, 4, 0.026), matShoeUpper);
+      foot.name = `${side}Foot`;
+      foot.position.set(0, -0.042, 0.045);
+      ankle.add(foot);
+      r15Meshes[`${side}Foot`] = foot;
+      makePartLabel(foot, `${side}Foot`, [s * 0.14, 0.0, 0.08]);
+
+      // Vulcanized white rubber outsole (exact bottom: -0.042 - 0.041 - 0.017 = -0.100!)
+      const outsole = new THREE.Mesh(new RoundedBoxGeometry(0.156, 0.034, 0.288, 3, 0.010), matShoeSole);
+      outsole.position.set(0, -0.041, 0);
+      foot.add(outsole);
+
+      // Rounded toe bumper + raised collar + tongue + 4 criss-cross laces
+      const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 12), matShoeSole);
+      toeCap.scale.set(1.06, 0.56, 0.85);
+      toeCap.position.set(0, -0.018, 0.115);
+      foot.add(toeCap);
+
+      const shoeCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.082, 0.056, 18), matShoeUpper);
+      shoeCollar.position.set(0, 0.038, -0.045);
+      foot.add(shoeCollar);
+
+      const heelStripe = new THREE.Mesh(new RoundedBoxGeometry(0.152, 0.018, 0.18, 2, 0.005), matShoeAccent);
+      heelStripe.position.set(0, -0.015, -0.032);
+      foot.add(heelStripe);
+
+      for (let li = 0; li < 4; li++) {
+        const lace = new THREE.Mesh(new RoundedBoxGeometry(0.076, 0.010, 0.014, 2, 0.003), matShoeSole);
+        lace.position.set(0, 0.040 - li * 0.006, 0.008 + li * 0.025);
+        lace.rotation.x = 0.28;
+        foot.add(lace);
+      }
+    }
+
+    buildLeg('Left');
+    buildLeg('Right');
+
+    enableShadows(characterRoot);
+
+    // =========================================================================
+    // 6. LAYERED THIN TEXTURED HAIR-CARD SYSTEM (CatmullRomCurve3 -> 1 MESH)
+    // =========================================================================
+    const params = {
+      hairCount: 196,
+      hairWidth: 0.082,
+      hairLength: 0.36,
+      hairCurl: 0.22,
+      hairColor: '#e6b84c',
+      animation: 'Idle',
+      animSpeed: 1.0,
+      wireframe: false,
+      partNames: false,
+    };
+
+    const hairMaterial = registerMat(new THREE.MeshPhysicalMaterial({
+      map: hairTextures.colorMap,
+      alphaMap: hairTextures.alphaMap,
+      bumpMap: hairTextures.bumpMap,
+      bumpScale: 0.012,
+      color: new THREE.Color(params.hairColor),
+      roughness: 0.44,
+      metalness: 0.04,
+      sheen: 0.62,
+      sheenRoughness: 0.42,
+      sheenColor: new THREE.Color('#fff5d8'),
+      alphaTest: 0.44,
+      transparent: false,
+      side: THREE.DoubleSide,
+      vertexColors: true,
+    }));
+
+    // Custom depth material so thin feathered hair cards cast crisp alpha-cutout shadows!
+    const hairDepthMaterial = new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking,
+      alphaMap: hairTextures.alphaMap,
+      alphaTest: 0.44,
+      side: THREE.DoubleSide,
+    });
+
+    const hairMesh = new THREE.Mesh(new THREE.BufferGeometry(), hairMaterial);
+    hairMesh.name = 'HairCards';
+    hairMesh.castShadow = true;
+    hairMesh.receiveShadow = true;
+    hairMesh.customDepthMaterial = hairDepthMaterial;
+    headMesh.add(hairMesh); // Parented directly to Head so it follows every head tilt/nod!
+
+    /**
+     * Enforces an analytical collision ellipsoid around the head/face/ears so
+     * curved hair ribbons NEVER clip through forehead, cheeks, or ears!
+     */
+    function pushOutsideHead(pt, clearance) {
+      const rx = 0.214 + clearance;
+      const ry = 0.228 + clearance;
+      const rz = 0.214 + clearance;
+      const nx = pt.x / rx, ny = pt.y / ry, nz = pt.z / rz;
+      const d2 = nx * nx + ny * ny + nz * nz;
+      if (d2 < 1.0 && d2 > 1e-6) {
+        const inv = 1.0 / Math.sqrt(d2);
+        pt.set(pt.x * inv, pt.y * inv, pt.z * inv);
+      }
+      // Extra ear-clearance bulge at side ears (x = ±0.212, y = -0.012, z = -0.010)
+      for (const sx of [-1, 1]) {
+        const ex = pt.x - sx * 0.205, ey = pt.y + 0.012, ez = pt.z + 0.010;
+        const ed = Math.sqrt(ex * ex + ey * ey + ez * ez);
+        const minEarR = 0.056 + clearance;
+        if (ed < minEarR && ed > 1e-5) {
+          const push = (minEarR - ed) / ed;
+          pt.x += ex * push;
+          pt.y += ey * push;
+          pt.z += ez * push;
+        }
+      }
+      return pt;
+    }
+
+    /**
+     * Builds a single V-cambered, tapered BufferGeometry ribbon along a CatmullRomCurve3,
+     * with baked vertex colors for per-strand tonal depth and zero edge-on flattening.
+     */
+    function buildCurvedRibbonGeometry(curve, baseWidth, segs, shadeFactor, camberRatio = 0.16) {
+      const pts = curve.getPoints(segs);
+      const tangents = [];
+      for (let i = 0; i <= segs; i++) {
+        tangents.push(curve.getTangent(i / segs).normalize());
+      }
+
+      const positions = [];
+      const uvs = [];
+      const colors = [];
+      const indices = [];
+
+      const radial = new THREE.Vector3();
+      const side = new THREE.Vector3();
+      const outward = new THREE.Vector3();
+
+      for (let i = 0; i <= segs; i++) {
+        const u = i / segs; // 0 = scalp root, 1 = strand tip
+        const p = pts[i];
+        const tan = tangents[i];
+
+        // Anchor ribbon surface normal outward from head center so cards shingle smoothly!
+        radial.set(p.x, Math.max(0.05, p.y * 0.65), p.z);
+        if (radial.lengthSq() < 1e-5) radial.set(0, 0, 1);
+        radial.normalize();
+
+        side.crossVectors(tan, radial);
+        if (side.lengthSq() < 1e-5) side.set(1, 0, 0);
+        else side.normalize();
+        outward.crossVectors(side, tan).normalize();
+
+        // Natural sleek anime-strand taper: snug root -> smooth body -> razor-thin wispy tip
+        const widthProfile = Math.pow(1.0 - u, 0.55) * (0.68 + 0.42 * Math.sin(u * Math.PI * 0.72));
+        const halfW = baseWidth * 0.5 * Math.max(0.10, widthProfile);
+        const ridgeLift = halfW * camberRatio * (1.0 - u * 0.55);
+
+        // 3 cross-section vertices: Left edge, slightly raised Center ridge (V-camber), Right edge
+        const vL = p.clone().addScaledVector(side, -halfW);
+        const vM = p.clone().addScaledVector(outward, ridgeLift);
+        const vR = p.clone().addScaledVector(side,  halfW);
+
+        // Subtle vertical gradient tint baked into vertex color
+        const cMul = shadeFactor * (0.82 + 0.22 * u);
+        for (const [v, ux] of [[vL, 0.0], [vM, 0.5], [vR, 1.0]]) {
+          positions.push(v.x, v.y, v.z);
+          uvs.push(ux, u);
+          colors.push(cMul, cMul, cMul);
+        }
+      }
+
+      for (let i = 0; i < segs; i++) {
+        const r0 = i * 3;
+        const r1 = (i + 1) * 3;
+        // Left quad strip
+        indices.push(r0, r0 + 1, r1 + 1, r0, r1 + 1, r1);
+        // Right quad strip
+        indices.push(r0 + 1, r0 + 2, r1 + 2, r0 + 1, r1 + 2, r1 + 1);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /**
+     * Rebuilds the complete 4-layer thin hair-card system from current GUI parameters
+     * and merges all ribbons into 1 single draw call (`hairMesh`), disposing old GPU buffers.
+     */
+    function rebuildHair() {
+      const count = Math.max(32, Math.round(params.hairCount));
+      const baseW = params.hairWidth;
+      const baseLen = params.hairLength;
+      const curl = params.hairCurl;
+
+      // Update scalp cap color to harmonize seamlessly with selected hair color (slightly darker root tone)
+      const baseCol = new THREE.Color(params.hairColor);
+      hairMaterial.color.copy(baseCol);
+      matScalpCap.color.copy(baseCol).multiplyScalar(0.55);
+
+      let seed = 4242;
+      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+      const strandGeos = [];
+
+      function addStrand({ azimuth, polar, length, width, crownLift, clearance, sweepBias, curlPhase, shade, tipFlare = 0.014 }) {
+        // Compute scalp root anchored cleanly on the crown ellipsoid (polar can be 0.00 -> zero bald apex!)
+        const sinP = Math.sin(polar), cosP = Math.cos(polar);
+        const dirX = Math.sin(azimuth) * sinP;
+        const dirY = cosP;
+        const dirZ = Math.cos(azimuth) * sinP;
+
+        const p0 = new THREE.Vector3(dirX * 0.206, dirY * 0.222, dirZ * 0.206);
+        // Horizontal radial outward unit vector around the skull cylinder
+        const radH = new THREE.Vector3(Math.sin(azimuth), 0, Math.cos(azimuth)).normalize();
+        const sideH = new THREE.Vector3(Math.cos(azimuth), 0, -Math.sin(azimuth)).normalize();
+
+        // Build 5 gravity-draped skull-hugging control points along CatmullRomCurve3!
+        // Instead of flaring outward like an umbrella, strands arch softly off the crown,
+        // hug smoothly around the temples/occiput, and fall gracefully straight down!
+        const ctrl = [p0];
+        const steps = 4;
+        const startPolar = polar;
+        const maxSkullArc = Math.min(Math.PI * 0.54, startPolar + length * 2.15);
+
+        for (let k = 1; k <= steps; k++) {
+          const u = k / steps;
+          const dist = length * u;
+          // Follow spherical skull contour from startPolar down to equator (~pi/2), then drape vertically downward!
+          const curAz = azimuth + sweepBias * u * 0.72;
+          const curRad = new THREE.Vector3(Math.sin(curAz), 0, Math.cos(curAz));
+          const curSide = new THREE.Vector3(Math.cos(curAz), 0, -Math.sin(curAz));
+
+          const arcSpan = Math.max(0.01, (maxSkullArc - startPolar) * 0.22);
+          let pt;
+          if (dist <= arcSpan) {
+            const frac = dist / arcSpan;
+            const pAng = THREE.MathUtils.lerp(startPolar, maxSkullArc, frac);
+            const rOut = 0.214 + clearance + Math.sin(frac * Math.PI * 0.75) * crownLift;
+            pt = new THREE.Vector3(
+              curRad.x * Math.sin(pAng) * rOut,
+              Math.cos(pAng) * (0.228 + clearance + crownLift * 0.65),
+              curRad.z * Math.sin(pAng) * rOut,
+            );
+          } else {
+            // Smooth vertical drape past the widest contour of the head with subtle sleek tip flare!
+            const hang = dist - arcSpan;
+            const eqR = (0.214 + clearance + crownLift * 0.55) * Math.sin(maxSkullArc);
+            const eqY = Math.cos(maxSkullArc) * (0.228 + clearance + crownLift * 0.45);
+            const sleekTaperIn = -Math.sin(Math.min(1, hang * 2.6) * Math.PI * 0.5) * 0.012 + tipFlare * (u * u);
+            pt = new THREE.Vector3(
+              curRad.x * (eqR + sleekTaperIn),
+              eqY - hang * 0.96,
+              curRad.z * (eqR + sleekTaperIn),
+            );
+          }
+
+          // Smooth spiral curl wave intensifying cleanly toward the lower tips
+          if (curl > 0.005) {
+            const cAmp = curl * 0.042 * Math.pow(u, 1.35);
+            pt.addScaledVector(curSide, Math.sin(u * Math.PI * 2.4 + curlPhase) * cAmp);
+            pt.addScaledVector(curRad,  Math.cos(u * Math.PI * 2.1 + curlPhase) * cAmp * 0.45);
+          }
+
+          pushOutsideHead(pt, clearance + 0.004);
+          ctrl.push(pt);
+        }
+
+        const curve = new THREE.CatmullRomCurve3(ctrl);
+        strandGeos.push(buildCurvedRibbonGeometry(curve, width, 10, shade));
+      }
+
+      // Layer budgets summing cleanly to `count` (including explicit Crown Whorl Cap!)
+      const nCrown  = Math.max(16, Math.round(count * 0.14)); // Layer 0: Top crown whorl (ZERO top bald spot!)
+      const nUnder  = Math.round(count * 0.20);               // Layer 1: Inner dense scalp underfill
+      const nBack   = Math.round(count * 0.30);               // Layer 2: Back & nape layered cascade
+      const nSides  = Math.round(count * 0.20);               // Layer 3: Sleek temple & cheek framing locks
+      const nFringe = Math.max(12, count - nCrown - nUnder - nBack - nSides); // Layer 4: Delicate parted bangs
+
+      // --- Layer 0: Crown Whorl Cap radiating seamlessly from exact top apex (polar 0.01..0.18) ---
+      for (let i = 0; i < nCrown; i++) {
+        const az = (i / nCrown) * Math.PI * 2 + (rand() - 0.5) * 0.12;
+        const isFront = Math.cos(az) > 0.55;
+        addStrand({
+          azimuth: az,
+          polar: 0.02 + (i % 3) * 0.06,
+          length: baseLen * (isFront ? 0.54 : 0.88 + rand() * 0.14),
+          width: baseW * (1.18 + rand() * 0.22),
+          crownLift: 0.022 + rand() * 0.010,
+          clearance: 0.012,
+          sweepBias: isFront ? (Math.sin(az) >= -0.15 ? 0.38 : -0.38) : (rand() - 0.5) * 0.14,
+          curlPhase: rand() * Math.PI * 2,
+          shade: 0.94 + rand() * 0.12,
+          tipFlare: 0.010,
+        });
+      }
+
+      // --- Layer 1: Inner Dense Scalp Underfill (hug closely for dark root volume & zero gaps) ---
+      for (let i = 0; i < nUnder; i++) {
+        const az = (i / nUnder) * Math.PI * 2 + (rand() - 0.5) * 0.15;
+        const isFront = Math.cos(az) > 0.65;
+        const polar = isFront ? (0.18 + rand() * 0.22) : (0.18 + rand() * 0.55);
+        addStrand({
+          azimuth: az,
+          polar,
+          length: baseLen * (isFront ? 0.44 : 0.78 + rand() * 0.20),
+          width: baseW * (1.20 + rand() * 0.20),
+          crownLift: 0.012 + rand() * 0.008,
+          clearance: 0.005,
+          sweepBias: isFront ? (Math.sin(az) >= -0.15 ? 0.32 : -0.32) : (rand() - 0.5) * 0.14,
+          curlPhase: rand() * Math.PI * 2,
+          shade: 0.74 + rand() * 0.12,
+          tipFlare: 0.004,
+        });
+      }
+
+      // --- Layer 2: Shingled Back & Nape Cascade (azimuth ~ 115°..245°) ---
+      for (let i = 0; i < nBack; i++) {
+        const tier = i % 3;
+        const az = Math.PI + ((i / nBack) - 0.5) * 2.25 + (rand() - 0.5) * 0.12;
+        const polar = 0.22 + tier * 0.34 + rand() * 0.12;
+        const lenScale = 1.04 - tier * 0.20 + (rand() - 0.5) * 0.14;
+        addStrand({
+          azimuth: az,
+          polar,
+          length: baseLen * Math.max(0.38, lenScale),
+          width: baseW * (0.88 + rand() * 0.22),
+          crownLift: 0.024 + (2 - tier) * 0.008,
+          clearance: 0.014 + (2 - tier) * 0.005,
+          sweepBias: (rand() - 0.5) * 0.18,
+          curlPhase: rand() * Math.PI * 2,
+          shade: 0.88 + (2 - tier) * 0.06 + (rand() - 0.5) * 0.10,
+          tipFlare: 0.018 + (2 - tier) * 0.008,
+        });
+      }
+
+      // --- Layer 3: Sleek Left & Right Temple / Cheek Framing Locks ---
+      for (let i = 0; i < nSides; i++) {
+        const sideSign = i % 2 === 0 ? 1 : -1;
+        const localU = Math.floor(i / 2) / Math.max(1, Math.floor(nSides / 2));
+        const az = sideSign * (0.68 + localU * 1.10) + (rand() - 0.5) * 0.10;
+        const polar = 0.24 + (i % 3) * 0.22 + rand() * 0.10;
+        addStrand({
+          azimuth: az,
+          polar,
+          length: baseLen * (0.66 + localU * 0.24 + (rand() - 0.5) * 0.12),
+          width: baseW * (0.76 + rand() * 0.20),
+          crownLift: 0.024 + rand() * 0.010,
+          clearance: 0.016 + (i % 2) * 0.005,
+          sweepBias: sideSign * (0.14 - localU * 0.12),
+          curlPhase: rand() * Math.PI * 2,
+          shade: 0.94 + rand() * 0.12,
+          tipFlare: 0.016,
+        });
+      }
+
+      // --- Layer 4: Thin Wispy Parted Fringe / Bangs + Center Micro-Wisps draping cleanly over forehead ---
+      for (let i = 0; i < nFringe; i++) {
+        const u = (i + 0.5) / nFringe;
+        const az = (u - 0.5) * 1.44 + (rand() - 0.5) * 0.06;
+        const polar = 0.14 + rand() * 0.18;
+        // Soft natural anime side-part: center strands curve gently across forehead above brows!
+        const isCenter = Math.abs(u - 0.5) < 0.24;
+        const sweepDir = isCenter ? (u < 0.44 ? -0.14 : 0.18) : (u < 0.36 ? -0.34 : 0.32);
+        const centerLen = isCenter ? (0.48 + rand() * 0.08) : (0.50 + Math.abs(u - 0.5) * 0.28 + rand() * 0.08);
+        addStrand({
+          azimuth: az,
+          polar,
+          length: baseLen * centerLen,
+          width: baseW * (isCenter ? 0.56 : 0.64 + rand() * 0.16),
+          crownLift: 0.028 + rand() * 0.008,
+          clearance: 0.018,
+          sweepBias: sweepDir + (rand() - 0.5) * 0.08,
+          curlPhase: rand() * Math.PI * 2,
+          shade: 0.96 + rand() * 0.12,
+          tipFlare: 0.020,
+        });
+      }
+
+      const merged = mergeGeometries(strandGeos, false);
+      for (const g of strandGeos) g.dispose();
+
+      if (hairMesh.geometry) hairMesh.geometry.dispose();
+      hairMesh.geometry = merged;
+    }
+
+    rebuildHair();
+
+    // =========================================================================
+    // 7. LIL-GUI CONTROLS (HAIR, ANIMATIONS, WIREFRAME & PART-NAME TOGGLES)
+    // =========================================================================
+    const gui = new GUI({ title: 'R15 Character Studio', width: 270 });
+
+    let rebuildScheduled = false;
+    function scheduleHairRebuild() {
+      if (rebuildScheduled) return;
+      rebuildScheduled = true;
+      requestAnimationFrame(() => {
+        rebuildScheduled = false;
+        rebuildHair();
+      });
+    }
+
+    const fHair = gui.addFolder('Thin Textured Hair');
+    fHair.add(params, 'hairCount', 40, 320, 4).name('Hair Count').onChange(scheduleHairRebuild);
+    fHair.add(params, 'hairWidth', 0.04, 0.16, 0.004).name('Strand Width').onChange(scheduleHairRebuild);
+    fHair.add(params, 'hairLength', 0.20, 0.80, 0.02).name('Strand Length').onChange(scheduleHairRebuild);
+    fHair.add(params, 'hairCurl', 0.0, 1.0, 0.02).name('Curl').onChange(scheduleHairRebuild);
+    fHair.addColor(params, 'hairColor').name('Color').onChange((hex) => {
+      hairMaterial.color.set(hex);
+      matScalpCap.color.set(hex).multiplyScalar(0.55);
+    });
+    fHair.open();
+
+    const fAnim = gui.addFolder('Animation');
+    fAnim.add(params, 'animation', ['Idle', 'Walk', 'Wave']).name('Pose / Clip');
+    fAnim.add(params, 'animSpeed', 0.0, 2.0, 0.05).name('Speed');
+    fAnim.open();
+
+    const fDebug = gui.addFolder('Inspection');
+    fDebug.add(params, 'wireframe').name('Wireframe').onChange((v) => {
+      for (const m of allMaterials) m.wireframe = v;
+    });
+    fDebug.add(params, 'partNames').name('Part Names (15)').onChange((v) => {
+      for (const lbl of partLabels) lbl.visible = v;
+    });
+    fDebug.open();
+
+    // =========================================================================
+    // 8. PROCEDURAL R15 ANIMATIONS (IDLE, WALK, WAVE) + NATURAL EYE BLINK
+    // =========================================================================
+    function resetJoints() {
+      joints.root.position.set(0, 0.90, 0);
+      joints.root.rotation.set(0, 0, 0);
+      for (const k of Object.keys(joints)) {
+        if (k === 'root') continue;
+        joints[k].rotation.set(0, 0, 0);
+      }
+    }
+
+    function evaluateAnimation(t) {
+      resetJoints();
+      const s = params.animSpeed;
+      const tm = t * s;
+
+      // Subtle natural eye blink every ~4.2 seconds
+      const blinkCycle = tm % 4.2;
+      const blinkScale = (blinkCycle > 3.98 && blinkCycle < 4.14)
+        ? Math.max(0.08, Math.abs(Math.cos(((blinkCycle - 3.98) / 0.16) * Math.PI)))
+        : 1.0;
+      for (const eg of eyeGroups) eg.scale.y = blinkScale;
+
+      if (params.animation === 'Idle') {
+        const b = Math.sin(tm * 2.4);
+        const sway = Math.sin(tm * 1.15);
+        joints.root.position.y = 0.90 + b * 0.008;
+        joints.lowerTorso.rotation.y = sway * 0.04;
+        joints.waist.rotation.set(b * 0.022, -sway * 0.03, sway * 0.015);
+        joints.head.rotation.set(-b * 0.025, Math.sin(tm * 0.72) * 0.12, Math.sin(tm * 0.55) * 0.03);
+
+        joints.LeftShoulder.rotation.set(0.05 + b * 0.03, 0, -0.10 - b * 0.02);
+        joints.LeftElbow.rotation.set(-0.22 - b * 0.04, 0, 0);
+        joints.RightShoulder.rotation.set(0.05 + b * 0.03, 0, 0.10 + b * 0.02);
+        joints.RightElbow.rotation.set(-0.22 - b * 0.04, 0, 0);
+
+        joints.LeftHip.rotation.set(-0.04, 0, -0.025);
+        joints.LeftKnee.rotation.set(0.08, 0, 0);
+        joints.LeftAnkle.rotation.set(-0.04, 0, 0);
+        joints.RightHip.rotation.set(-0.04, 0, 0.025);
+        joints.RightKnee.rotation.set(0.08, 0, 0);
+        joints.RightAnkle.rotation.set(-0.04, 0, 0);
+
+      } else if (params.animation === 'Walk') {
+        const w = tm * 5.6;
+        const sinW = Math.sin(w);
+        const cosW = Math.cos(w);
+
+        // Grounded pelvic bounce + athletic hip/shoulder counter-twist
+        joints.root.position.y = 0.875 + Math.abs(sinW) * 0.042;
+        joints.lowerTorso.rotation.set(0.05, sinW * 0.14, cosW * 0.035);
+        joints.waist.rotation.set(0.08, -sinW * 0.18, -cosW * 0.04);
+        joints.head.rotation.set(-0.06, sinW * 0.05, 0);
+
+        // Left & right leg stride with true knee bend & toe push-off
+        const lHip = sinW * 0.58;
+        const rHip = -sinW * 0.58;
+        const lKnee = Math.max(0.05, -cosW * 0.68 + 0.24);
+        const rKnee = Math.max(0.05,  cosW * 0.68 + 0.24);
+
+        joints.LeftHip.rotation.set(lHip, 0, -0.02);
+        joints.LeftKnee.rotation.set(lKnee, 0, 0);
+        joints.LeftAnkle.rotation.set(-lHip * 0.42 - lKnee * 0.35, 0, 0);
+
+        joints.RightHip.rotation.set(rHip, 0, 0.02);
+        joints.RightKnee.rotation.set(rKnee, 0, 0);
+        joints.RightAnkle.rotation.set(-rHip * 0.42 - rKnee * 0.35, 0, 0);
+
+        // Natural bent-elbow counter-swing arms
+        joints.LeftShoulder.rotation.set(-sinW * 0.56, 0, -0.10);
+        joints.LeftElbow.rotation.set(-0.34 - Math.max(0, sinW) * 0.48, 0, 0);
+        joints.RightShoulder.rotation.set(sinW * 0.56, 0, 0.10);
+        joints.RightElbow.rotation.set(-0.34 - Math.max(0, -sinW) * 0.48, 0, 0);
+
+      } else if (params.animation === 'Wave') {
+        const wave = Math.sin(tm * 8.2);
+        const b = Math.sin(tm * 2.5);
+        joints.root.position.y = 0.895 + b * 0.008;
+        joints.lowerTorso.rotation.set(0, -0.08, 0.04);
+        joints.waist.rotation.set(-0.04 + b * 0.02, 0.12, -0.08);
+        joints.head.rotation.set(-0.05, -0.08, 0.09 + wave * 0.03);
+
+        // Relaxed left arm on hip / side
+        joints.LeftShoulder.rotation.set(0.12, 0, -0.22);
+        joints.LeftElbow.rotation.set(-0.48, 0, 0);
+
+        // Raised greeting right arm with brisk friendly forearm + wrist wave!
+        joints.RightShoulder.rotation.set(-0.22, 0.18, 2.58 + wave * 0.12);
+        joints.RightElbow.rotation.set(-0.12, 0, 0.42 + wave * 0.36);
+        joints.RightWrist.rotation.set(0, 0, wave * 0.28);
+
+        // Weight-shifted relaxed stance legs
+        joints.LeftHip.rotation.set(-0.06, 0.06, -0.06);
+        joints.LeftKnee.rotation.set(0.10, 0, 0);
+        joints.LeftAnkle.rotation.set(-0.04, 0, 0.05);
+        joints.RightHip.rotation.set(0.05, -0.08, 0.08);
+        joints.RightKnee.rotation.set(0.06, 0, 0);
+        joints.RightAnkle.rotation.set(-0.11, 0, -0.06);
+      }
+
+      // Enforce exact ground-zero contact on lowest shoe sole during walk/idle!
+      characterRoot.position.y = 0;
+      characterRoot.updateMatrixWorld(true);
+      const boxL = new THREE.Box3().setFromObject(r15Meshes.LeftFoot);
+      const boxR = new THREE.Box3().setFromObject(r15Meshes.RightFoot);
+      const minSoleY = Math.min(boxL.min.y, boxR.min.y);
+      if (minSoleY < 0.0) {
+        characterRoot.position.y = -minSoleY;
+        characterRoot.updateMatrixWorld(true);
+      }
+    }
+
+    // =========================================================================
+    // 9. RESIZE HANDLING, 60 FPS LOOP & AUTOMATED INSPECTION HOOKS
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      labelRenderer.setSize(w, h);
+    });
+
+    const clock = new THREE.Clock();
+    let frameCount = 0;
+    let fpsAccum = 0;
+    let currentFps = 60;
+    let manualMode = false;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, clock.getDelta());
+      if (!manualMode) {
+        evaluateAnimation(clock.elapsedTime);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+
+      frameCount++;
+      fpsAccum += dt;
+      if (fpsAccum >= 0.4) {
+        currentFps = Math.round(frameCount / fpsAccum);
+        const info = renderer.info.render;
+        statsEl.textContent = `${currentFps} FPS · ${info.calls} draw calls · ${info.triangles.toLocaleString()} tris · ${params.hairCount} strands (${params.animation})`;
+        frameCount = 0;
+        fpsAccum = 0;
+      }
+    }
+
+    // Programmatic QA hooks (used by automated turnaround & 60 FPS verification)
+    window.__R15_STUDIO__ = {
+      setState(opts = {}) {
+        manualMode = true;
+        let needHair = false;
+        for (const k of ['hairCount', 'hairWidth', 'hairLength', 'hairCurl']) {
+          if (opts[k] !== undefined && params[k] !== opts[k]) { params[k] = opts[k]; needHair = true; }
+        }
+        if (opts.hairColor !== undefined) {
+          params.hairColor = opts.hairColor;
+          hairMaterial.color.set(opts.hairColor);
+          matScalpCap.color.set(opts.hairColor).multiplyScalar(0.55);
+        }
+        if (needHair) rebuildHair();
+        if (opts.animation !== undefined) params.animation = opts.animation;
+        if (opts.wireframe !== undefined) {
+          params.wireframe = opts.wireframe;
+          for (const m of allMaterials) m.wireframe = opts.wireframe;
+        }
+        if (opts.partNames !== undefined) {
+          params.partNames = opts.partNames;
+          for (const lbl of partLabels) lbl.visible = opts.partNames;
+        }
+        if (opts.camPos) camera.position.set(...opts.camPos);
+        if (opts.camLook) controls.target.set(...opts.camLook);
+        evaluateAnimation(opts.t ?? 0);
+        controls.update();
+        renderer.render(scene, camera);
+        labelRenderer.render(scene, camera);
+      },
+      audit() {
+        evaluateAnimation(0);
+        const names = Object.keys(r15Meshes);
+        const boxAll = new THREE.Box3().setFromObject(characterRoot);
+        const boxL = new THREE.Box3().setFromObject(r15Meshes.LeftFoot);
+        const boxR = new THREE.Box3().setFromObject(r15Meshes.RightFoot);
+        return {
+          r15Count: names.length,
+          r15Names: names,
+          soleMinY: Number(Math.min(boxL.min.y, boxR.min.y).toFixed(4)),
+          totalHeight: Number((boxAll.max.y - boxAll.min.y).toFixed(3)),
+          drawCalls: renderer.info.render.calls,
+          triangles: renderer.info.render.triangles,
+          hairVertices: hairMesh.geometry.attributes.position.count,
+        };
+      },
+    };
+
+    evaluateAnimation(0);
+    animate();
+    window.STUDIO_READY = true;
+  </script>
+</body>
+</html>

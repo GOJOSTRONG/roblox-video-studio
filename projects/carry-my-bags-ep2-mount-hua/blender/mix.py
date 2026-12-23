@@ -35,6 +35,16 @@ for k,times in cues.items():
         cue(k,t,4.3 if bed else 2.1 if k in ['monster_roar','war_horn','impact-bass-2'] else .8,.13 if bed else .67 if k in ['impact-bass-2','bag_thud'] else .31,rate=1+(i%4)*.036,pan=.19*(-1)**i)
 
 
+# Time the transients to the same Blender contact frames as the actors.
+impacts={'steel':('electric_spark',.42), 'rush':('whoosh-short',.24),
+         'plant':('bag_thud',.21),'strike':('bag_thud',.46),
+         'heavy':('impact-bass-2',.55),'slam':('rock_crack',.61)}
+for j,(f,event) in enumerate(json.loads(Path('cache/foley.json').read_text())):
+    name,gain=impacts[event]
+    cue(name,f/30,.38 if event!='slam' else .8,gain,rate=1.07+(j%3)*.093,pan=.17*(-1)**j)
+    if event in ('heavy','slam','steel','strike'):
+        cue('whoosh-short', (f-4)/30,.19,.18,rate=1.64,fade=.04)
+    if event=='slam':cue('impact-bass-2',f/30,.86,.58)
 for row in score['script']:
     if 'silence' in row:
         a,b=map(sample,(row['start'],row['end']))

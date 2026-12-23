@@ -1,0 +1,103 @@
+Move,Frame,Episode seconds,Move seconds,From pose,Master curve
+Dash forward,4620,154.0000,0.0000,Guard,smooth
+Dash forward,4621,154.0333,0.0333,Guard,smooth
+Dash forward,4622,154.0667,0.0667,Load against travel,inQuad
+Dash forward,4623,154.1000,0.1000,Load against travel,inQuad
+Dash forward,4624,154.1333,0.1333,Push off,outCubic
+Dash forward,4625,154.1667,0.1667,Push off,outCubic
+Dash forward,4626,154.2000,0.2000,Push off,outCubic
+Dash forward,4627,154.2333,0.2333,Brake,hold
+Dash forward,4628,154.2667,0.2667,Follow through,outCubic
+Dash forward,4629,154.3000,0.3000,Follow through,outCubic
+Dash forward,4630,154.3333,0.3333,Absorb,smooth
+Dash forward,4631,154.3667,0.3667,Absorb,smooth
+Dash left,4632,154.4000,0.0000,Guard,smooth
+Dash left,4633,154.4333,0.0333,Guard,smooth
+Dash left,4634,154.4667,0.0667,Load against travel,inQuad
+Dash left,4635,154.5000,0.1000,Load against travel,inQuad
+Dash left,4636,154.5333,0.1333,Push off,outCubic
+Dash left,4637,154.5667,0.1667,Push off,outCubic
+Dash left,4638,154.6000,0.2000,Push off,outCubic
+Dash left,4639,154.6333,0.2333,Brake,hold
+Dash left,4640,154.6667,0.2667,Follow through,outCubic
+Dash left,4641,154.7000,0.3000,Follow through,outCubic
+Dash left,4642,154.7333,0.3333,Absorb,smooth
+Dash left,4643,154.7667,0.3667,Absorb,smooth
+Dash right,4644,154.8000,0.0000,Guard,smooth
+Dash right,4645,154.8333,0.0333,Guard,smooth
+Dash right,4646,154.8667,0.0667,Load against travel,inQuad
+Dash right,4647,154.9000,0.1000,Load against travel,inQuad
+Dash right,4648,154.9333,0.1333,Push off,outCubic
+Dash right,4649,154.9667,0.1667,Push off,outCubic
+Dash right,4650,155.0000,0.2000,Push off,outCubic
+Dash right,4651,155.0333,0.2333,Brake,hold
+Dash right,4652,155.0667,0.2667,Follow through,outCubic
+Dash right,4653,155.1000,0.3000,Follow through,outCubic
+Dash right,4654,155.1333,0.3333,Absorb,smooth
+Dash right,4655,155.1667,0.3667,Absorb,smooth
+Dash back,4656,155.2000,0.0000,Guard,smooth
+Dash back,4657,155.2333,0.0333,Guard,smooth
+Dash back,4658,155.2667,0.0667,Load against travel,inQuad
+Dash back,4659,155.3000,0.1000,Load against travel,inQuad
+Dash back,4660,155.3333,0.1333,Push off,outCubic
+Dash back,4661,155.3667,0.1667,Push off,outCubic
+Dash back,4662,155.4000,0.2000,Push off,outCubic
+Dash back,4663,155.4333,0.2333,Brake,hold
+Dash back,4664,155.4667,0.2667,Follow through,outCubic
+Dash back,4665,155.5000,0.3000,Follow through,outCubic
+Dash back,4666,155.5333,0.3333,Absorb,smooth
+Dash back,4667,155.5667,0.3667,Absorb,smooth
+M1 1 - Left jab,4668,155.6000,0.0000,Guard,smooth
+M1 1 - Left jab,4669,155.6333,0.0333,Guard,smooth
+M1 1 - Left jab,4670,155.6667,0.0667,Guard,smooth
+M1 1 - Left jab,4671,155.7000,0.1000,Load,inQuad
+M1 1 - Left jab,4672,155.7333,0.1333,Load,inQuad
+M1 1 - Left jab,4673,155.7667,0.1667,Drive,outCubic
+M1 1 - Left jab,4674,155.8000,0.2000,Drive,outCubic
+M1 1 - Left jab,4675,155.8333,0.2333,Left jab,hold
+M1 1 - Left jab,4676,155.8667,0.2667,Left jab,hold
+M1 1 - Left jab,4677,155.9000,0.3000,Follow through,outCubic
+M1 1 - Left jab,4678,155.9333,0.3333,Follow through,outCubic
+M1 1 - Left jab,4679,155.9667,0.3667,Retract,smooth
+M1 1 - Left jab,4680,156.0000,0.4000,Retract,smooth
+M1 2 - Right cross,4681,156.0333,0.0000,Guard,smooth
+M1 2 - Right cross,4682,156.0667,0.0333,Guard,smooth
+M1 2 - Right cross,4683,156.1000,0.0667,Guard,smooth
+M1 2 - Right cross,4684,156.1333,0.1000,Load,inQuad
+M1 2 - Right cross,4685,156.1667,0.1333,Load,inQuad
+M1 2 - Right cross,4686,156.2000,0.1667,Drive,outCubic
+M1 2 - Right cross,4687,156.2333,0.2000,Drive,outCubic
+M1 2 - Right cross,4688,156.2667,0.2333,Right cross,hold
+M1 2 - Right cross,4689,156.3000,0.2667,Right cross,hold
+M1 2 - Right cross,4690,156.3333,0.3000,Follow through,outCubic
+M1 2 - Right cross,4691,156.3667,0.3333,Follow through,outCubic
+M1 2 - Right cross,4692,156.4000,0.3667,Retract,smooth
+M1 2 - Right cross,4693,156.4333,0.4000,Retract,smooth
+M1 3 - Left hook,4694,156.4667,0.0000,Guard,smooth
+M1 3 - Left hook,4695,156.5000,0.0333,Guard,smooth
+M1 3 - Left hook,4696,156.5333,0.0667,Guard,smooth
+M1 3 - Left hook,4697,156.5667,0.1000,Load,inQuad
+M1 3 - Left hook,4698,156.6000,0.1333,Load,inQuad
+M1 3 - Left hook,4699,156.6333,0.1667,Drive,outCubic
+M1 3 - Left hook,4700,156.6667,0.2000,Drive,outCubic
+M1 3 - Left hook,4701,156.7000,0.2333,Left hook,hold
+M1 3 - Left hook,4702,156.7333,0.2667,Left hook,hold
+M1 3 - Left hook,4703,156.7667,0.3000,Follow through,outCubic
+M1 3 - Left hook,4704,156.8000,0.3333,Follow through,outCubic
+M1 3 - Left hook,4705,156.8333,0.3667,Retract,smooth
+M1 3 - Left hook,4706,156.8667,0.4000,Retract,smooth
+M1 4 - Heavy right,4707,156.9000,0.0000,Guard,smooth
+M1 4 - Heavy right,4708,156.9333,0.0333,Guard,smooth
+M1 4 - Heavy right,4709,156.9667,0.0667,Guard,smooth
+M1 4 - Heavy right,4710,157.0000,0.1000,Load,inQuad
+M1 4 - Heavy right,4711,157.0333,0.1333,Load,inQuad
+M1 4 - Heavy right,4712,157.0667,0.1667,Drive,outCubic
+M1 4 - Heavy right,4713,157.1000,0.2000,Drive,outCubic
+M1 4 - Heavy right,4714,157.1333,0.2333,Drive,outCubic
+M1 4 - Heavy right,4715,157.1667,0.2667,Heavy right,hold
+M1 4 - Heavy right,4716,157.2000,0.3000,Heavy right,hold
+M1 4 - Heavy right,4717,157.2333,0.3333,Follow through,outCubic
+M1 4 - Heavy right,4718,157.2667,0.3667,Follow through,outCubic
+M1 4 - Heavy right,4719,157.3000,0.4000,Retract,smooth
+M1 4 - Heavy right,4720,157.3333,0.4333,Retract,smooth
+M1 4 - Heavy right,4721,157.3667,0.4667,Recovery,end

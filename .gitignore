@@ -30,8 +30,9 @@ audio/**/*
 !.agents/skills/roblox-shorts-skill-suite/template/audio/sfx-kit/*.wav
 !.agents/skills/roblox-shorts-skill-suite/template/audio/*.mp3
 
-# Intermediate TTS caches & scratch QC frames
+# Intermediate TTS caches, tactile foley & scratch QC frames
 **/.tts-cache/
+**/.tactile-foley/
 projects/million-cps-cat/qc/f[1-6].png
 projects/million-cps-cat/qc/final_[1-6].png
 projects/million-cps-cat/qc/qc-*.png

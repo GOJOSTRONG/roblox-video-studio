@@ -21,11 +21,28 @@ Gary fights in his Earth body with blonde hair. The cut returns briefly to the c
 | 4230–4231 | Catch | Two monochrome frames mark the stop. The cleaver runs from the King’s grip to Gary’s raised hand |
 | 4350–4495 | Vault | Gary turns over the shaft and crosses the King’s shoulder |
 | 4534 | Crown release | The right foot reaches the crown. The separate crown prop takes over its flight |
+| 4620–4667 | Evasion | Forward, left, right and back dashes. Each takes 0.400 seconds |
+| 4668–4721 | M1 combination | Left jab, right cross, left hook and heavy right hit the core |
 | 4722–4739 | The coil | 600 ms silence before the palm strike |
 | 4740–4741 | Final hit | Two monochrome frames, core ejection, stagger and fall |
 | 4980–5309 | Payback | Core, pack, bruised Briggs and Gary’s reaction |
 
 The strike controls are the hand sockets, the two pieces of the tower shield, the intact and broken swords, the King’s crown pivot, the loose crown and the chest core. The cleaver uses a two-point alignment between its grip and its cutting edge during the catch. The effect controls appear under Strike burst and Cleaver fault lines.
+
+## Gary’s four-hit combination
+
+| Move | Start (s) | Contact (s) | Recovery (s) | Duration (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Jab | 155.6000 | 155.8333 | 156.0333 | 0.4333 |
+| Cross | 156.0333 | 156.2667 | 156.4667 | 0.4333 |
+| Hook | 156.4667 | 156.7000 | 156.9000 | 0.4333 |
+| Heavy right | 156.9000 | 157.1667 | 157.3667 | 0.4667 |
+
+The [fight review](Fight%20review.mp4) plays the continuous exchange at 30 fps. [Fight keys](Fight%20keys.csv) lists every authored pose, absolute and move-local seconds, outgoing easing and sound cue. [Fight samples](Fight%20samples.csv) lists the per-frame bake. Both tables are also in Blender’s Text Editor. Adjacent moves share their guard frame.
+
+In the Outliner, expand COL_Fight Gary. Gary.Root drives the pelvis. Waist, Neck and the paired Shoulder, Elbow, Wrist, Hip, Knee and Ankle objects use local rotations. The original costume meshes are split at the limb hinges on this action rig. Shot boundaries switch between it and the dialogue rig. These are Blender object pivots following the R15 joint layout. Roblox animation import would require retargeting.
+
+The master curves use cubic smoothstep (smooth), quadratic acceleration (inQuad), cubic deceleration (outCubic), constant speed (linear) and frozen contact (hold). Waist and arm rotations start later than the pelvis and converge at contact. The solver counters leg rotation at the ankle during plants. Blender stores the resulting transforms at 30 Hz with auto-clamped Bézier interpolation between samples. A hold freezes the fighter while sparks and trails continue moving.
 
 ## Editing in Blender
 

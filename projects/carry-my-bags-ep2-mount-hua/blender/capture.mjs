@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {score,legacy,source,out,hua,ep} from './score.mjs';
+import {prepare} from './duel.mjs';
 import {dress,direct} from './direct.mjs';
 // Compile only the local asset loader and performance functions from the series masters.
 const read=name=>fs.readFileSync(source+'/webgl/'+name+'.js','utf8').replaceAll('\r','');
@@ -37,6 +38,7 @@ const S=await import('./'+moduleName+'.mjs');await S.init();if(!S.window.SCENE_R
 const {scene,camera,CHARS,PROPS,SETS,REFS}=S;
 if(!hua)CHARS.goblin_king=S.GK;
 dress(S);
+const duel=prepare(S);
 const data={objects:[],geometry:{},materials:{},shots:score.shots.map(s=>[s.frame,s.id]),grade:[],lights:[],frames:score.duration*30};
 const refs=new Map();
 for(const [k,v] of Object.entries(REFS))for(const x of [v].flat())if(x?.isObject3D)refs.set(x,k);
@@ -80,14 +82,18 @@ for(const [k,o] of Object.entries(SETS))if(names[k])register(o,'Set '+k.padStart
 for(const [k,p] of Object.entries(CHARS)) register(p.root,'Cast '+k,k);
 for(const [k,o] of Object.entries(PROPS))register(o,'Prop '+k,k);
 register(S.palmFlame1,'FX','Fire palm');register(S.palmFlame2,'FX','Fire tip');
+register(duel.r.root,'Fight Gary','Gary.Root');
+register(duel.fx.root,'Fight Effects','Duel trails');
+if(duel.blade)register(duel.blade,'Fight Props','Vanguard sabre');
 register(camera,'Camera','Carry My Bags');
 const heads=new Map(Object.entries(CHARS).map(([k,p])=>[p.headMesh,p]));
+heads.set(duel.r.headMesh,duel.r);
 const visible=[];
 const q=new T.Quaternion(),pos=new T.Vector3(),scale=new T.Vector3();
 for(let f=0;f<data.frames;f++){
   const t=f/30;
   S.applyTimeline(t);
-  direct(S,t,f);
+  direct(S,t,f,duel);
   scene.updateMatrixWorld(true);
 
   if(score.shots.some(shot=>shot.sample===f)){

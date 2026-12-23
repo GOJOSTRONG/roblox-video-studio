@@ -1,4 +1,5 @@
-﻿import {design} from './design.mjs';
+﻿import {fight} from './duel.mjs';
+import {design} from './design.mjs';
 import * as T from 'three';
 import {score,hua,legacy} from './score.mjs';
 legacy.segments.push({id:'e1_s03_slam',start:-.3,end:5});
@@ -12,13 +13,13 @@ export function dress(S){
  });
  for(const ch of Object.values(S.CHARS))ch.root.traverse(o=>{if(o.name.endsWith('_Hair'))o.position.y+=.083});
 }
-export function direct(S,t,f){
- action(S,t,f);
+export function direct(S,t,f,duel){
+ action(S,t,f,duel);
  for(const end of hua?[134]:[141,158])if(f>=end*30&&f<=end*30+2)S.gradePass.uniforms.uImpactFlash.value=[1,2,0][f-end*30];
 }
 const {sin,cos,PI,abs,max,min}=Math,V=(...v)=>new T.Vector3(...v),wp=o=>o.getWorldPosition(V());
 const cl=x=>max(0,min(x,1)),ease=x=>(x=cl(x),x*x*(3-2*x));
-function action(S,t,f){
+function action(S,t,f,duel){
  const {camera:C,PROPS:P,CHARS:A,REFS:R,GK:g,SETS:B}=S,{design:D}=R;
  const {hero_mount_hua:m,hero_hunter:h,blade_general:j,master_tom:tom,hunter_leader:b}=A;
  const shot=score.shots.findLast(s=>f>=s.frame),id=shot.id,p=ease((t-shot.start)/(shot.end-shot.start));
@@ -252,7 +253,8 @@ function action(S,t,f){
       S.accentPoint.color.setHex(0xff1324);S.accentPoint.position.set(4.21,4.51,1);S.accentPoint.intensity=12*(.5+.5*sin(t*8))
     }
   }
- }else combat(S,t,id,p,q,hit,view,follow,burst)
+ }else combat(S,t,id,p,q,hit,view,follow,burst);
+ fight(S,duel,f,burst);
 }
 // Keep the cleaver's grip and cutting edge on the two actors.
 function cleave(weapon,hand,edge){

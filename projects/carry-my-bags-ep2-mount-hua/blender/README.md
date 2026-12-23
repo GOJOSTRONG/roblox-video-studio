@@ -20,6 +20,21 @@ The opening rewinds the five minutes Gary spent in the capsule. His Earth rig ha
 
 The army uses 25 rows of 40 Blade Sect warriors and eight rows of 25 defenders. Distant fighters share geometry within each row. Use the row pivots for the march and retreat. Foreground fighters have individual controls. The thousand steps are represented by a shorter staircase and a moving camera.
 
+## Gary’s counterattack
+
+| Frames | Action |
+| --- | --- |
+| 3414–3464 | Steel parry at 3425. Orbit outside the attacker, plant behind him and cut at 3451 |
+| 3465–3486 | Rotate on the left sole and land the right heel at 3478 |
+| 3487–3509 | Dash in, vanish for 3494–3496, reappear facing the back, pivot and strike at 3503 |
+| 3510–3569 | Launch at 3520, overtake, cut down at 3546 and slam at 3554 |
+
+The [fight review](Fight%20review.mp4) plays the continuous exchange at 30 fps. [Fight keys](Fight%20keys.csv) lists every authored pose, absolute and move-local seconds, outgoing easing and sound cue. [Fight samples](Fight%20samples.csv) lists the per-frame bake. Both tables are also in Blender’s Text Editor. Adjacent moves share their guard frame.
+
+In the Outliner, expand COL_Fight Gary. Gary.Root drives the pelvis. Waist, Neck and the paired Shoulder, Elbow, Wrist, Hip, Knee and Ankle objects use local rotations. The original costume meshes are split at the limb hinges on this action rig. Shot boundaries switch between it and the dialogue rig. These are Blender object pivots following the R15 joint layout. Roblox animation import would require retargeting.
+
+The master curves use cubic smoothstep (smooth), quadratic acceleration (inQuad), cubic deceleration (outCubic), constant speed (linear) and frozen contact (hold). Waist and arm rotations start later than the pelvis and converge at contact. The solver counters leg rotation at the ankle during plants. Blender stores the resulting transforms at 30 Hz with auto-clamped Bézier interpolation between samples. A hold freezes the fighter while sparks and trails continue moving.
+
 ## Editing in Blender
 
 Open the .blend in Blender 5.3 and jump to frame 0 to start. The timeline markers identify the shots. Press Space to play. F12 shows the final lighting, facial expressions, transparency and impact effects. Solid mode uses simplified materials. Enable overlays to see the local controls.
@@ -57,6 +72,11 @@ node deliver.mjs $ep board
 $frames = node deliver.mjs $ep
 & $blender -b $movie --python-exit-code 1 -P review.py -- 20 3 cache/reel $frames
 node deliver.mjs $ep reel
+$range = node fight-reel.mjs $ep range
+& $blender -b $movie --python-exit-code 1 -P review.py -- 20 3 cache/action $range
+node fight-reel.mjs $ep
 ```
+
+Edit the combat score in fight-score.mjs, joint geometry and IK in duel-rig.mjs and stage direction in duel.mjs. The fight-check.py tests run from verify.py.
 
 Change shot and narration timings in score.mjs. The set additions live in design.mjs, the performance and contact adjustments in direct.mjs, and the packed scene construction in build.py. The score adapter expects the current local scene.js structure. A future rewrite of either legacy project may require changes to capture.mjs.

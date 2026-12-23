@@ -361,7 +361,7 @@ for idx,d in enumerate(CUT['objects']):
     visibility(o,d)
     if group=='Camera':s.camera=o
     if 'line' in d:o.visible_shadow=False
-    if data is None and group.startswith(('Cast','Prop')):
+    if data is None and group.startswith(('Cast','Prop','Fight')):
         o.show_in_front=True
         if parent==stage:
             o.empty_display_type='CIRCLE'
@@ -435,7 +435,10 @@ notes.write(f"""Episode {EP} / {TITLE}
 30 fps. Start at frame zero. Jump by shot marker. F12 renders the active frame.
 Toggle overlays for local controls. Edit weapons in the NLA editor.
 The music and sound effects are packed. Subtitle timing is a script guide.""")
-s.frame_set(4028 if EP==2 else 4242)
+for sheet in ('Fight keys.csv','Fight samples.csv'):
+    bpy.data.texts.new(sheet).write((ROOT/sheet).read_text())
+notes.write("\nGary.Root and its 14 child joints are in COL_Fight Gary. See Fight keys.csv in this Text Editor for seconds and easing.")
+s.frame_set(3478 if EP==2 else 4701)
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type=='VIEW_3D':

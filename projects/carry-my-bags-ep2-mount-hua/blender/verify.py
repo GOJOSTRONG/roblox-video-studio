@@ -71,5 +71,5 @@ else:
     s.frame_set(4740)
     near(point('HeroHunter_HandSocket_R'),point('GoblinKing_ChestCore')+Vector((0,0,.42)))
     print('Verified shield split, cleaver grip and catch, crown release, palm strike')
+exec(compile(Path(__file__).with_name('fight-check.py').read_text(encoding='utf-8-sig'),'fight-check.py','exec'))
 print('Episode',ep,'PASS')
-
