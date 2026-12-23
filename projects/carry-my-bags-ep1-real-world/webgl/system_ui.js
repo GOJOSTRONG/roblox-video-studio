@@ -505,50 +505,62 @@ export function createQuestPanel(w3 = 3.85, h3 = 2.65) {
     }
     ctx.globalAlpha = 1.0;
 
-    // Chromatic electric-blue / neon-cyan flicker ghost offsets behind "????"
-    const qText = '????';
-    const qFont = '900 156px "Lilita One", "Arial Black", Impact, sans-serif';
-    const jitterX = (arcPulse > 0.5 ? (Math.sin(t * 110.0) * 6) : 0);
+    // Chromatic electric-blue / neon-cyan flicker ghost offsets + per-character alternating NEON & BLUE flicker on "????"!
+    const qChars = ['?', '?', '?', '?'];
+    const qFont = '900 158px "Lilita One", "Arial Black", Impact, sans-serif';
+    const jitterX = (arcPulse > 0.5 ? (Math.sin(t * 110.0) * 5) : 0);
     const splitOff = 4 + flick * 7;
+    const spacing = 104;
+    const startX = W / 2 - spacing * 1.5;
 
     ctx.font = qFont;
-    // Deep electric blue ghost right
-    ctx.globalAlpha = 0.78;
-    ctx.fillStyle = '#1d4ed8';
-    ctx.shadowColor = '#1d4ed8';
-    ctx.shadowBlur = 28;
-    ctx.fillText(qText, W / 2 + splitOff + jitterX, qY);
-
-    // Bright neon cyan ghost left
-    ctx.globalAlpha = 0.82;
-    ctx.fillStyle = '#00f7ff';
-    ctx.shadowColor = '#00f7ff';
-    ctx.shadowBlur = 30;
-    ctx.fillText(qText, W / 2 - splitOff + jitterX, qY);
-
-    // Main razor-sharp flickering neon <-> blue "????" body
-    ctx.globalAlpha = 1.0;
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 12;
-    ctx.strokeStyle = '#030a1c';
-    ctx.shadowBlur = 0;
-    ctx.strokeText(qText, W / 2 + jitterX, qY);
+    for (let i = 0; i < 4; i++) {
+      const ch = qChars[i];
+      const cx = startX + i * spacing + jitterX;
+      // Asynchronous high-frequency per-glyph flicker between blazing NEON CYAN and deep ELECTRIC BLUE!
+      const cPhase = 0.5 + 0.5 * Math.sin(t * 40.0 + i * 1.85 + Math.sin(t * 14.0 + i) * 1.9);
+      const isNeon = cPhase > 0.48;
+      const yJit = (Math.abs(Math.sin(t * 62.0 + i * 2.7)) > 0.78) ? (i % 2 === 0 ? -4 : 4) : 0;
 
-    const qStops = isCyanPhase
-      ? ['#00fff2', '#38f8ff', '#2563eb']
-      : ['#1d4ed8', '#3b82f6', '#00f5ff'];
-    ctx.fillStyle = makeGrad(ctx, W * 0.25, qY - 65, W * 0.75, qY + 65, qStops, t * 14.0);
-    ctx.shadowColor = isCyanPhase ? '#00fff2' : '#2563eb';
-    ctx.shadowBlur = 32 + flick * 18;
-    ctx.fillText(qText, W / 2 + jitterX, qY);
+      // Deep electric blue offset ghost
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = '#0044ff';
+      ctx.shadowColor = '#0055ff';
+      ctx.shadowBlur = 28;
+      ctx.fillText(ch, cx + splitOff, qY + yJit);
 
-    // Inner electric neon edge stroke
-    ctx.shadowBlur = 0;
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = isCyanPhase ? '#a5ffff' : '#60a5fa';
-    ctx.strokeText(qText, W / 2 + jitterX, qY);
+      // Blazing neon cyan offset ghost
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = '#00fff2';
+      ctx.shadowColor = '#00f7ff';
+      ctx.shadowBlur = 30;
+      ctx.fillText(ch, cx - splitOff, qY + yJit);
+
+      // Bold dark outline for maximum legibility
+      ctx.globalAlpha = 1.0;
+      ctx.lineWidth = 13;
+      ctx.strokeStyle = '#02081a';
+      ctx.shadowBlur = 0;
+      ctx.strokeText(ch, cx, qY + yJit);
+
+      // Saturated alternating NEON CYAN <-> DEEP HYPER BLUE gradient fill (never washes out to white!)
+      const gStops = isNeon
+        ? ['#00fff2', '#00d9ff', '#0066ff']
+        : ['#0038e8', '#1d6bff', '#00eeff'];
+      ctx.fillStyle = makeGrad(ctx, cx - 35, qY - 68, cx + 35, qY + 68, gStops, t * 18.0 + i * 1.5);
+      ctx.shadowColor = isNeon ? '#00fff2' : '#1d4ed8';
+      ctx.shadowBlur = 28 + cPhase * 18;
+      ctx.fillText(ch, cx, qY + yJit);
+
+      // Crisp inner neon edge
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = isNeon ? '#7efcff' : '#60a5fa';
+      ctx.strokeText(ch, cx, qY + yJit);
+    }
     ctx.restore();
-  }, 30, 1.12);
+  }, 30, 1.06);
 }
 
 // ----------------------------------------------------------------------------

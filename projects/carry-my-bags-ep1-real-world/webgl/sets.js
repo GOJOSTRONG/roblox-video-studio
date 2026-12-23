@@ -1006,15 +1006,15 @@ export function buildAllSets(scene, texLoader, pbr) {
     g.add(qiSeal);
     refs.mountHuaQiSeal = qiSeal;
 
-    // 2. Dual Raging Awakening Auras (Molten Gold + Neon Quest Blue) strictly BEHIND Murim Gary on the Mount Hua terrace!
-    const wakeAura = createPowerAuraVFX({ preset: 'gold', radius: 1.95, height: 5.1, lightIntensity: 12.5 });
+    // 2. Dual Raging Awakening Auras (Molten Gold + Neon Quest Blue) tightly centered BEHIND Murim Gary (never overlapping Master Tom!)
+    const wakeAura = createPowerAuraVFX({ preset: 'gold', radius: 1.60, height: 4.8, lightIntensity: 11.5 });
     wakeAura.group.position.set(7.4, 0.25, -8.85);
     wakeAura.group.visible = false;
     wakeAura.group.traverse((o) => { o.userData.ignoreSightline = true; });
     g.add(wakeAura.group);
     vfx.wakeAura = wakeAura;
 
-    const wakeAuraBlue = createPowerAuraVFX({ preset: 'cyan', radius: 2.35, height: 5.4, lightIntensity: 10.5 });
+    const wakeAuraBlue = createPowerAuraVFX({ preset: 'cyan', radius: 1.85, height: 5.0, lightIntensity: 9.5 });
     wakeAuraBlue.group.position.set(7.4, 0.20, -9.25);
     wakeAuraBlue.group.visible = false;
     wakeAuraBlue.group.traverse((o) => { o.userData.ignoreSightline = true; });

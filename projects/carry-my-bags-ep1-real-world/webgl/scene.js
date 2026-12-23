@@ -349,6 +349,7 @@ const RIGS = {};
 const PROPS = {};
 let eyeFlareL = null, eyeFlareR = null;
 let murimEyeFlareL = null, murimEyeFlareR = null;
+let murimEyeHaloL = null, murimEyeHaloR = null;
 const _handW = new THREE.Vector3();
 
 let activeFocalTarget = new THREE.Vector3(0, 3.0, 0);
@@ -444,13 +445,19 @@ async function init() {
     eyeFlareR.userData.ignoreSightline = true;
     RIGS.garyEarth.bones.head.add(eyeFlareL, eyeFlareR);
 
-    murimEyeFlareL = createGlowSprite('#ffe14d', 0.24, 0.0);
-    murimEyeFlareR = createGlowSprite('#ffe14d', 0.24, 0.0);
-    murimEyeFlareL.position.set(-0.24, 0.56, 0.62);
-    murimEyeFlareR.position.set( 0.24, 0.56, 0.62);
+    murimEyeFlareL = createGlowSprite('#ffe14d', 0.42, 0.0);
+    murimEyeFlareR = createGlowSprite('#ffe14d', 0.42, 0.0);
+    murimEyeFlareL.position.set(-0.24, 0.56, 0.63);
+    murimEyeFlareR.position.set( 0.24, 0.56, 0.63);
     murimEyeFlareL.userData.ignoreSightline = true;
     murimEyeFlareR.userData.ignoreSightline = true;
-    RIGS.garyMurim.bones.head.add(murimEyeFlareL, murimEyeFlareR);
+    murimEyeHaloL = createGlowSprite('#00f0ff', 0.62, 0.0);
+    murimEyeHaloR = createGlowSprite('#00f0ff', 0.62, 0.0);
+    murimEyeHaloL.position.set(-0.24, 0.56, 0.62);
+    murimEyeHaloR.position.set( 0.24, 0.56, 0.62);
+    murimEyeHaloL.userData.ignoreSightline = true;
+    murimEyeHaloR.userData.ignoreSightline = true;
+    RIGS.garyMurim.bones.head.add(murimEyeFlareL, murimEyeFlareR, murimEyeHaloL, murimEyeHaloR);
 
     // 3. Load hero environment props
     const P_BASE = '/projects/carry-my-bags/assets/models';
@@ -556,6 +563,7 @@ function hideAll() {
   if (REFS.aptEmbers) REFS.aptEmbers.visible = false;
   if (eyeFlareL) { eyeFlareL.material.opacity = 0; eyeFlareR.material.opacity = 0; }
   if (murimEyeFlareL) { murimEyeFlareL.material.opacity = 0; murimEyeFlareR.material.opacity = 0; }
+  if (murimEyeHaloL) { murimEyeHaloL.material.opacity = 0; murimEyeHaloR.material.opacity = 0; }
 
   warmPoint.intensity = 0;
   coldPoint.intensity = 0;
@@ -1001,8 +1009,8 @@ function updateScene(t) {
         lowerArmR: [lerp(-0.35, -0.08, ptU), 0, 0],
       });
       UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(2.35, 5.42 + Math.sin(t * 2.6) * 0.05, -0.55);
-      UI.garyRankE.mesh.scale.setScalar(0.80);
+      UI.garyRankE.mesh.position.set(2.35, 6.02 + Math.sin(t * 2.6) * 0.05, -0.55);
+      UI.garyRankE.mesh.scale.setScalar(0.78);
       UI.garyRankE.update(t);
 
       focusShadowAt(0.8, 2.6, 0.6);
@@ -1199,10 +1207,10 @@ function updateScene(t) {
 
     if (t >= 72.10) {
       UI.garyRankE.mesh.visible = true;
-      UI.garyRankE.mesh.position.set(-1.12, 4.05 + Math.sin(t * 2.5) * 0.04, 0.72);
+      UI.garyRankE.mesh.position.set(-1.35, 4.58 + Math.sin(t * 2.5) * 0.04, 0.68);
       UI.garyRankE.mesh.rotation.y = 0.10;
-      UI.garyRankE.mesh.scale.setScalar(0.68);
-      UI.garyRankE.update(t, { opacity: 0.92 });
+      UI.garyRankE.mesh.scale.setScalar(0.64);
+      UI.garyRankE.update(t, { opacity: 0.94 });
     }
 
     focusShadowAt(0, 2.0, 0.5);
@@ -1749,25 +1757,25 @@ function updateScene(t) {
       });
 
       UI.questPanel.mesh.visible = t >= 141.30;
-      UI.questPanel.mesh.position.set(6.55, 5.42 + Math.sin(t * 2.8) * 0.05, -3.95);
-      UI.questPanel.mesh.scale.setScalar(0.84 * popU);
+      UI.questPanel.mesh.position.set(6.55, 6.26 + Math.sin(t * 2.8) * 0.04, -4.05);
+      UI.questPanel.mesh.scale.setScalar(0.76 * popU);
       UI.questPanel.update(t, {
         opacity: popU,
         tryLogout,
         glitch: pulse(t, 141.38, 0.14) * 1.1 + tryLogout * 0.65,
-        glow: 1.10 + flick * 0.14,
+        glow: 1.06 + flick * 0.10,
       });
 
       focusShadowAt(6.35, 3.2, -4.6);
       if (t < 146.10) {
-        // Shot 13B-1: Clean 9:16 composition — Murim Gary reaching up below unobstructed SYSTEM QUEST Panel!
+        // Shot 13B-1: Clean 9:16 composition — Gary's full shocked face & reaching hand 100% CLEAR below SYSTEM QUEST Panel!
         const u = segU(t, 141.20, 146.10);
-        setCam([lerp(6.45, 6.55, u), lerp(4.05, 4.18, u), lerp(3.75, 3.15, u)], [6.50, 4.25, -4.25], 54, t);
+        setCam([lerp(6.45, 6.55, u), lerp(4.45, 4.55, u), lerp(4.65, 4.15, u)], [6.50, 4.65, -4.25], 54, t);
         activeSightIgnore = ['GaryMurim'];
       } else {
-        // Shot 13B-2: Intense dramatic push-in right onto the flickering neon-and-blue "REWARD: ????" Quest Panel!
+        // Shot 13B-2: Intense dramatic push-in right onto the full unobstructed flickering neon-and-blue "REWARD: ????" Quest Panel!
         const u = segU(t, 146.10, 149.45);
-        setCam([6.55, lerp(5.15, 5.25, u), lerp(1.55, 0.35, u)], [6.55, 5.32, -3.95], 50, t);
+        setCam([6.55, lerp(6.15, 6.18, u), lerp(2.25, 1.35, u)], [6.55, 6.18, -4.05], 50, t);
         activeSightIgnore = ['GaryMurim'];
       }
     }
@@ -1785,11 +1793,11 @@ function updateScene(t) {
     keyLight.intensity = 0.35;
     const flick = 0.5 + 0.5 * Math.sin(t * 42.0);
     UI.questPanel.mesh.visible = true;
-    UI.questPanel.mesh.position.set(6.55, 5.32, -3.95);
-    UI.questPanel.mesh.scale.setScalar(0.92);
-    UI.questPanel.update(t, { opacity: 1.0, glow: 1.15 + flick * 0.22 });
+    UI.questPanel.mesh.position.set(6.55, 6.18, -4.05);
+    UI.questPanel.mesh.scale.setScalar(0.84);
+    UI.questPanel.update(t, { opacity: 1.0, glow: 1.08 + flick * 0.14 });
     const u = segU(t, 149.45, 150.00);
-    setCam([6.55, 5.05, lerp(0.35, -0.35, u)], [6.55, 5.02, -3.95], 46, t);
+    setCam([6.55, 6.10, lerp(1.35, 0.75, u)], [6.55, 6.08, -4.05], 46, t);
     return;
   }
 
@@ -1916,11 +1924,13 @@ function updateScene(t) {
   // EXACT 2-FRAME B&W MANGA IMPACT FLASH AT 157.00s (f=4710-4711)!
   gradePass.uniforms.uImpactFlash.value = evalTwoFrameImpact(t, 157.00);
 
-  // Murim Gary's eyes IGNITE BLAZING WITH POWER + pinpoint additive iris flares!
+  // Murim Gary's eyes IGNITE BLAZING WITH POWER + intense golden-core + neon-blue outer iris flares!
   garyMurim.setExpression('gold_eyes');
-  const flarePulse = 0.56 + 0.18 * Math.sin(t * 16.0);
+  const flarePulse = 0.72 + 0.20 * Math.sin(t * 16.0);
   murimEyeFlareL.material.opacity = flarePulse;
   murimEyeFlareR.material.opacity = flarePulse;
+  murimEyeHaloL.material.opacity = 0.38 + 0.16 * Math.sin(t * 22.0);
+  murimEyeHaloR.material.opacity = 0.38 + 0.16 * Math.sin(t * 22.0);
 
   REFS.huaSwirlPetals.visible = true;
   updateParticles(REFS.huaSwirlPetals, t, 'petals');
@@ -1928,23 +1938,26 @@ function updateScene(t) {
   updateParticles(REFS.aptEmbers, t, 'embers');
 
   // Dual blazing auras (molten gold + quest neon-blue) + rotating Mount Hua Qi Seal behind Gary!
-  const auraOn = smoothstep(157.00, 157.45, t);
+  // Hide Gary's wide flames strictly during tight Master Tom close-up (164.80..170.55) so Tom's frame stays razor-clean!
+  const isTomClose = t >= 164.80 && t < 170.55;
+  const auraOn = isTomClose ? 0.0 : smoothstep(157.00, 157.45, t);
   VFX.wakeAura.update(t, auraOn * 0.80);
   if (VFX.wakeAuraBlue) VFX.wakeAuraBlue.update(t, auraOn * 0.65);
-  REFS.mountHuaQiSeal.material.opacity = auraOn * (0.74 + 0.10 * Math.sin(t * 5.0));
+  REFS.mountHuaQiSeal.material.opacity = (isTomClose ? 0.0 : smoothstep(157.00, 157.45, t)) * (0.74 + 0.10 * Math.sin(t * 5.0));
   REFS.mountHuaQiSeal.rotation.z = (t - 157.00) * 0.42;
 
   const flick15 = 0.5 + 0.5 * Math.sin(t * 36.0 + Math.sin(t * 13.0) * 2.6);
-  warmPoint.color.setHex(0xffc024); warmPoint.position.set(8.6, 3.8, -5.8); warmPoint.intensity = 6.2 + Math.sin(t * 11.0) * 0.9;
-  coldPoint.color.setHex(flick15 > 0.5 ? 0x00f5ff : 0x2563eb); coldPoint.position.set(8.4, 4.5, -5.6); coldPoint.intensity = 4.5 + flick15 * 4.5;
+  // Side-rim warm light keeps Gary's eyes rich molten gold instead of bleaching his face!
+  warmPoint.color.setHex(0xffb824); warmPoint.position.set(10.0, 3.8, -6.2); warmPoint.intensity = 4.6 + Math.sin(t * 11.0) * 0.8;
+  coldPoint.color.setHex(flick15 > 0.5 ? 0x00f5ff : 0x2563eb); coldPoint.position.set(5.4, 4.6, -5.8); coldPoint.intensity = 4.8 + flick15 * 4.5;
 
-  // Murim Gary locked in fierce sword-grinding battle readiness on the moonlit terrace!
+  // Murim Gary locked in fierce sword-grinding battle stance (arm angled low-outward so sword NEVER blocks Quest Panel or PART 2!)
   placeStance(garyMurim, t, 7.4, -7.6, 0.0, {
     pelvisOffset: [0, -0.10, 0],
     waistRot: [0.04, -0.14, 0],
     headRot: [-0.06, 0.04, 0],
     upperArmL: [-0.38, 0.16, -0.26], lowerArmL: [-0.62, 0, 0],
-    upperArmR: [-0.95, -0.22, 0.34], lowerArmR: [-0.52, 0, 0],
+    upperArmR: [-0.28, -0.25, 0.52], lowerArmR: [-0.42, 0, 0],
   }, {
     breath: 1.5,
     impulses: [
@@ -1955,7 +1968,7 @@ function updateScene(t) {
   garyMurim.bones.weaponMountR.add(PROPS.mount_hua_sword);
   PROPS.mount_hua_sword.visible = true;
   PROPS.mount_hua_sword.position.set(0.0, -0.18, 0.08);
-  PROPS.mount_hua_sword.rotation.set(1.42, 0.0, 0.0);
+  PROPS.mount_hua_sword.rotation.set(1.82, 0.0, -0.22);
   PROPS.mount_hua_sword.scale.setScalar(0.92);
   garyMurim.root.updateMatrixWorld(true);
 
@@ -1982,37 +1995,37 @@ function updateScene(t) {
     setCam([7.4, lerp(3.74, 3.70, u), lerp(-4.10, -3.55, u)], [7.4, 3.72, -7.6], 44, t);
     activeSightIgnore = ['GaryMurim'];
   } else if (t < 164.80) {
-    // Shot 15A-2 (159.50-164.80): Heroic full grinding stance with blazing glowing eyes + flickering neon-blue REWARD: ???? Quest Panel!
+    // Shot 15A-2 (159.50-164.80): Heroic full grinding stance with blazing glowing eyes + 100% UNOBSTRUCTED flickering neon-blue REWARD: ???? Quest Panel ABOVE head!
     UI.questPanel.mesh.visible = true;
-    UI.questPanel.mesh.position.set(7.4, 5.95, -7.30);
-    UI.questPanel.mesh.scale.setScalar(0.68);
-    UI.questPanel.update(t, { opacity: 0.96, glow: 1.12 + flick15 * 0.16 });
+    UI.questPanel.mesh.position.set(7.4, 6.45, -7.35);
+    UI.questPanel.mesh.scale.setScalar(0.66);
+    UI.questPanel.update(t, { opacity: 0.98, glow: 1.08 + flick15 * 0.12 });
     focusShadowAt(7.4, 3.2, -7.6);
     const u = segU(t, 159.50, 164.80);
-    setCam([lerp(7.55, 7.20, u), lerp(3.95, 4.18, u), lerp(-1.1, -1.8, u)], [7.4, 4.15, -7.6], 52, t);
+    setCam([lerp(7.55, 7.25, u), lerp(4.35, 4.48, u), lerp(-0.5, -1.2, u)], [7.4, 4.48, -7.6], 52, t);
     activeSightIgnore = ['GaryMurim'];
   } else if (t < 167.35) {
     // Shot 15B-1 (164.80-167.35): HARD CUT to MASTER TOM COMPLETELY SHOCKED jolting back on the moonlit terrace!
     focusShadowAt(10.6, 3.3, -9.5);
     const u = segU(t, 164.80, 167.35);
-    setCam([lerp(9.85, 10.15, u), 3.55, lerp(-4.45, -5.20, u)], [10.6, 3.45, -9.5], 50, t);
+    setCam([lerp(9.85, 10.15, u), 3.55, lerp(-4.25, -5.00, u)], [10.6, 3.45, -9.5], 50, t);
     activeSightIgnore = ['MasterTom'];
   } else if (t < 170.55) {
-    // Shot 15B-2 (167.35-170.55): Dramatic snap push-in straight onto Master Tom's wide-eyed SHOCKED face!
-    focusShadowAt(10.6, 3.6, -9.5);
+    // Shot 15B-2 (167.35-170.55): Dramatic snap push-in straight onto Master Tom's wide-eyed SHOCKED face with clean headroom!
+    focusShadowAt(10.6, 3.5, -9.5);
     const u = segU(t, 167.35, 170.55);
-    setCam([lerp(10.30, 10.48, u), 3.68, lerp(-5.70, -6.30, u)], [10.6, 3.66, -9.55], 44, t);
+    setCam([lerp(10.25, 10.42, u), 3.60, lerp(-5.30, -5.90, u)], [10.6, 3.52, -9.55], 48, t);
     activeSightIgnore = ['MasterTom'];
   } else {
-    // Shot 15C (170.55-173.50): EPIC "TO BE CONTINUED — PART 2" CLIFFHANGER framing glowing-eyed Gary & shocked Master Tom!
+    // Shot 15C (170.55-173.50): EPIC "TO BE CONTINUED — PART 2" CLIFFHANGER 100% unobstructed above glowing-eyed Gary & shocked Master Tom!
     const p2Pop = snap(t, 170.55, 0.28);
     UI.part2Card.mesh.visible = true;
-    UI.part2Card.mesh.position.set(8.85, 5.75, -6.25);
-    UI.part2Card.mesh.scale.setScalar(0.84 * p2Pop);
-    UI.part2Card.update(t, { opacity: p2Pop, glow: 1.15 });
+    UI.part2Card.mesh.position.set(8.85, 6.18, -6.35);
+    UI.part2Card.mesh.scale.setScalar(0.80 * p2Pop);
+    UI.part2Card.update(t, { opacity: p2Pop, glow: 1.12 });
     focusShadowAt(8.8, 3.3, -8.4);
     const u = segU(t, 170.55, 173.50);
-    setCam([lerp(8.95, 8.75, u), lerp(4.15, 4.05, u), lerp(0.45, -0.35, u)], [8.85, 4.25, -8.3], 52, t);
+    setCam([lerp(8.95, 8.75, u), lerp(4.35, 4.28, u), lerp(0.65, -0.15, u)], [8.85, 4.42, -8.3], 52, t);
     activeSightIgnore = ['GaryMurim', 'MasterTom'];
   }
 
