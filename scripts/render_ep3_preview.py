@@ -67,6 +67,7 @@ def main():
         "ffmpeg", "-y", "-loglevel", "error",
         "-framerate", str(fps),
         "-i", str(tmp / "f_%05d.png"),
+        "-vf", "scale=1080:1920:flags=lanczos",
         "-r", str(fps), "-vsync", "cfr",
         "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
