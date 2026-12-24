@@ -265,7 +265,7 @@ function applyEp3Upgrades(t) {
       if (dt < 1.15) {
         const u = dt / 1.15;
         const fly = _outCubic(u);
-        tank.root.position.set(-1.6 - fly * 5.2, Math.sin(u * Math.PI) * 4.4, 3.2 + fly * 10.8);
+        tank.root.position.set(-1.6 - fly * 4.8, Math.sin(u * Math.PI) * 3.2, 3.2 + fly * 9.2);
         tank.root.rotation.set(-u * 2.35, Math.PI + u * 0.55, u * 0.85);
         tank.armL.rotation.set(-2.25 + 0.45 * Math.sin(dt * 18), 0, -0.65);
         tank.armR.rotation.set(-2.05 - 0.45 * Math.sin(dt * 18), 0, 0.65);
@@ -273,8 +273,8 @@ function applyEp3Upgrades(t) {
         tank.legR.rotation.set(-0.45 - 0.55 * Math.sin(dt * 16), 0, 0.18);
       } else if (dt < 1.78) {
         const b = (dt - 1.15) / 0.63;
-        const bounceY = Math.abs(Math.sin(b * Math.PI * 2.0)) * (1 - b) * 1.15;
-        tank.root.position.set(-6.8 - b * 1.6, 0.35 + bounceY, 14.0 + b * 2.1);
+        const bounceY = Math.abs(Math.sin(b * Math.PI * 2.0)) * (1 - b) * 1.10;
+        tank.root.position.set(-6.4 - b * 1.4, 0.35 + bounceY, 12.4 + b * 1.8);
         tank.root.rotation.set(-Math.PI * 0.48 + bounceY * 0.18, Math.PI + 0.55, 0.25 * (1 - b));
         tank.armL.rotation.set(-1.45, 0, -0.55);
         tank.armR.rotation.set(-1.25, 0, 0.55);
@@ -283,7 +283,7 @@ function applyEp3Upgrades(t) {
       } else {
         const r = dt - 1.78;
         const heave = Math.sin(r * 4.6) * 0.06;
-        tank.root.position.set(-8.4, 0.32, 16.1);
+        tank.root.position.set(-7.8, 0.32, 14.2);
         tank.root.rotation.set(-Math.PI * 0.48 + heave, Math.PI + 0.55, 0.08 * Math.sin(r * 2.2));
         tank.head.rotation.set(0.32 + 0.12 * Math.sin(r * 3.1), 0.18 * Math.sin(r * 1.7), 0);
         tank.armL.rotation.set(-0.85 - 0.25 * Math.sin(r * 2.4), 0, -0.42);
@@ -298,13 +298,18 @@ function applyEp3Upgrades(t) {
       briggs.armL.rotation.set(-1.65, 0.35, -0.45);
       briggs.armR.rotation.set(-0.95, 0, 0.28);
     }
-    // Amplify fiery blast shockwave ring right at impact!
+    // Amplify fiery blast shockwave ring right at impact & keep BOTH shield split + tumbling Tank in frame!
     if (REFS.shockRing && REFS.shockMat && dt < 0.95) {
       REFS.shockRing.visible = true;
       REFS.shockRing.rotation.set(-Math.PI * 0.5, 0, 0);
       REFS.shockRing.position.set(-1.0, 0.45 + dt * 0.4, 2.2);
       REFS.shockRing.scale.setScalar(1.2 + _outCubic(dt / 0.95) * 14.5);
       REFS.shockMat.opacity = Math.max(0, 0.92 * (1 - dt / 0.95));
+    }
+    if (t < 57.0) {
+      const cu = _smooth(_clamp(dt / 2.2));
+      camera.position.set(_lerp(-10.8, -1.6, cu), _lerp(3.8, 5.2, cu), _lerp(11.6, 21.8, cu));
+      camera.lookAt(_lerp(-2.2, -5.8, cu), _lerp(2.8, 2.1, cu), _lerp(4.6, 11.2, cu));
     }
   }
 
@@ -418,8 +423,8 @@ function applyEp3Upgrades(t) {
     briggs.legR.rotation.set(kneeR, 0, 0.12);
     briggs.armR.rotation.set(armRX, 0, 0.16);
     briggs.armL.rotation.set(armLX, 0.25, -0.22);
-    camera.position.set(2.1, 2.95 + yOff * 0.3, 8.2);
-    camera.lookAt(0.0, 2.55 + yOff * 0.5, 3.6);
+    camera.position.set(3.2, 3.35 + yOff * 0.25, 11.2);
+    camera.lookAt(0.0, 2.45 + yOff * 0.4, 3.6);
   }
 
   // ---- 6. SC 09D/E (104.4..110.0s): Pillar Slump -> Tries to Push Off Floor -> Arm Gives Out! ----
@@ -467,8 +472,8 @@ function applyEp3Upgrades(t) {
     briggs.legR.rotation.set(legR, 0, 0.14);
     briggs.armR.rotation.set(armRX, 0, 0.20);
     briggs.armL.rotation.set(armLX, 0.45, -0.32);
-    camera.position.set(-3.4, 2.75, 13.8 - 0.25 * dt);
-    camera.lookAt(-7.6, 2.15 + yOff * 0.45, 9.2);
+    camera.position.set(-1.4, 3.25, 16.0 - 0.20 * dt);
+    camera.lookAt(-7.6, 2.35 + yOff * 0.4, 9.2);
   }
 
   // ---- 7. SC 10A (110.0..115.0s): Second Desperate Attempt to Stand Up -> Collapses on Giant Footstep! ----
@@ -521,8 +526,8 @@ function applyEp3Upgrades(t) {
     briggs.armR.rotation.set(armRX, 0, 0.22);
     briggs.armL.rotation.set(armLX, 0.2, -0.28);
     const footShake = dt >= 2.35 && dt < 2.75 ? Math.sin(t * 78) * 0.22 * (1 - (dt - 2.35) / 0.40) : 0;
-    camera.position.set(-4.3 + footShake, 2.55 + Math.abs(footShake) * 0.5, 4.9 + dt * 0.15);
-    camera.lookAt(bx, 2.25 + yOff * 0.4, bz);
+    camera.position.set(-2.2 + footShake, 3.35 + Math.abs(footShake) * 0.5, 2.6 + dt * 0.12);
+    camera.lookAt(bx, 2.65 + yOff * 0.35, bz);
   }
 
   // ---- 8. SC 11-12 (120..137s): Calm apartment breathing & sharp siren turn ----
