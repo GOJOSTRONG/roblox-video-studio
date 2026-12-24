@@ -117,7 +117,8 @@ export function buildAllEp3Sets(scene, { PROPS, tex }) {
   });
   mCRankBoard.userData.shader = 'panel';
   const mRedOverride = new THREE.MeshStandardMaterial({
-    color: 0xffffff, map: tex.redGateOverride, transparent: true, emissive: 0xff2236, emissiveIntensity: 2.2, name: 'RedOverrideMat',
+    color: 0xffffff, map: tex.redGateOverride, transparent: true, emissive: 0xff2236, emissiveIntensity: 2.2,
+    side: THREE.DoubleSide, name: 'RedOverrideMat',
   });
   mRedOverride.userData.shader = 'panel';
 
@@ -146,7 +147,7 @@ export function buildAllEp3Sets(scene, { PROPS, tex }) {
   s1.add(gateRing);
 
   const cRankSign = addPlane(s1, 4.4, 3.3, mCRankBoard, 0, 11.3, -6.4, 'Sign_CRank');
-  const redSign = addPlane(s1, 4.8, 3.6, mRedOverride, 0, 4.8, -1.6, 'Overlay_RedGateOverride');
+  const redSign = addPlane(s1, 4.2, 3.1, mRedOverride, 0, 7.6, 1.4, 'Overlay_RedGateOverride', 0, Math.PI, 0);
   redSign.visible = false;
 
   REFS.s1GateDiscMat = mGateDisc;

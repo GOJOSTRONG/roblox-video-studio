@@ -342,9 +342,9 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         applyAlivePose(archer, t, 2.8, -0.4, PI - 0.2, { wind: 0.55 });
         applyAlivePose(rogue, t, 0.4, 0.8, PI, { wind: 0.55 });
         const redShake = t >= 14.6 ? 0.12 * sin(t * 72) * pulse(t, 14.8, 0.35) : 0;
-        // Front-diagonal framing shows all 4 shocked faces + blood-crimson portal + Red Gate Override!
-        if (t >= 14.6) setCam(5.4 - 0.6 * p + redShake, 5.1, -5.2, -0.2, 4.5, -0.6, 58);
-        else setCam(-5.8 + 0.8 * p, 5.0, -4.6, 0.2, 4.4, -0.8, 58);
+        // Straight front-on framing looking +Z: all 4 shocked faces + Red Gate Override warning cleanly floating ABOVE!
+        if (t >= 14.6) setCam(0.2 + redShake, 5.2, -5.8, 0.0, 5.4, 0.4, 62);
+        else setCam(-5.8 + 0.8 * p, 5.0, -5.6, 0.0, 4.4, -0.4, 62);
       }
 
     // =======================================================================
@@ -405,8 +405,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         }
         if (f >= 3180 && f <= 3183) gradePass.uniforms.uImpactFlash.value = f < 3182 ? 1.0 : 2.0;
         const j = 0.22 * pulse(t, 53.02, 0.14) * sin(t * 78);
-        // Cross-court 3/4 side-front angle: clear view of Goblin King cleaver splitting Tank's shield + squad faces!
-        setCam(-9.2 + 1.4 * p + j, 5.0 + 0.5 * p, 0.8 - 1.2 * p, -0.4, 3.8, -0.6, 58);
+        // Wide cross-court 9:16 framing (dist ~13.2u, fov=62°) fits BOTH Goblin King & splitting shield squad!
+        setCam(-13.2 + 1.2 * p + j, 5.6 + 0.4 * p, 0.8 - 1.0 * p, -0.2, 4.2, -1.2, 62);
       } else if (t < 84.0) {
         // Sc 06-07: Briggs 10-slash flurry + backhand swat + squad panics & flees!
         briggs.root.visible = true; PROPS.hunter_sword.visible = true;
@@ -431,8 +431,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         if (sin(cyc * 1.8) > 0.72) {
           clashSpark.visible = true; clashSpark.position.set(1.0 * sin(cyc * 0.25), 3.6, -2.2); clashSpark.scale.setScalar(1.3);
         }
-        // Clear side-front framing for both Briggs flurry AND panicking fleeing squad!
-        setCam(flee ? -7.2 + 1.4 * p : -8.2 + 1.0 * p, 4.6, flee ? 12.4 : -0.6, 0, 3.8, flee ? 5.6 : -2.2, 56);
+        // Wide cross-court 9:16 side-front framing for Briggs flurry AND fleeing squad!
+        setCam(flee ? -8.6 + 1.2 * p : -12.6 + 1.0 * p, 5.0, flee ? 12.8 : -0.4, 0, 4.0, flee ? 5.6 : -2.2, 62);
       } else {
         // Sc 08-10: Solo desperate barrage -> Dent Pauldron + Snap Sword + Pillar Slam + Looming Doom!
         briggs.root.visible = true;
@@ -561,14 +561,14 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
           applyAlivePose(briggs, t, 2.2, 4.4, PI, { crouch: 0.55, lean: -0.38 });
         }
         if (f >= 8460 && f <= 8463) gradePass.uniforms.uImpactFlash.value = f < 8462 ? 1.0 : 2.0; // Catch #1!
-        // Wide unobstructed 3/4 side battle view — clearly shows Gary barehand-catching cleaver, vaulting, and crown kick!
-        if (t >= 149.86) setCam(-7.8 + 1.0 * p, 4.4 + gy * 0.35, -0.4, 0.2, 6.2 + gy * 0.35, -2.6, 60);
-        else setCam(-8.4 + 0.8 * p, 4.6 + gy * 0.45, -0.2, 0, 4.4 + gy * 0.45, -1.6, 58);
+        // Wide 9:16 battle framing (dist ~13.6u, fov=62°): full Gary AND full 12m Goblin King + crown kick inside frame!
+        if (t >= 149.86) setCam(-12.8 + 1.0 * p, 5.2 + gy * 0.35, -0.4, 0.0, 6.4 + gy * 0.35, -2.0, 62);
+        else setCam(-13.8 + 0.8 * p, 5.4 + gy * 0.40, 0.2, 0.0, 4.8 + gy * 0.40, -1.6, 62);
       } else if (t < 157.4) {
-        // Sc 15A: Authored continuous 60fps 4-Dash + 4-Hit M1 Combo! (Unobstructed -X flank!)
+        // Sc 15A: Authored continuous 60fps 4-Dash + 4-Hit M1 Combo! (Wide unobstructed -X flank!)
         boss.root.visible = true; PROPS.goblin_cleaver.visible = true;
         applyDashAndM1Combo(t - 154.0, { gary, boss, fx: fightFX, setDualFace, gradePass, f });
-        setCam(-9.2 + 1.0 * p, 4.6, 1.4 - 1.2 * p, 0, 4.2, -1.2, 58);
+        setCam(-14.2 + 1.0 * p, 5.2, 1.4 - 1.0 * p, 0, 4.4, -1.2, 62);
       } else if (t < 166.0) {
         // Sc 15B-15E: Coil SILENCE #2 -> One-Strike Qi Palm Core Detonation -> Golden Core Roll!
         boss.root.visible = true; PROPS.goblin_cleaver.visible = true;
@@ -592,8 +592,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
           looseCore.rotation.set(dt * 5, dt * 7, 0);
         }
         if (f >= 9480 && f <= 9483) gradePass.uniforms.uImpactFlash.value = f < 9482 ? 1.0 : 2.0; // Final hit #2!
-        // Dramatic side anime clash angle showing Qi palm detonation, falling boss & rolling golden core!
-        setCam(hit ? -8.6 + 0.8 * p : -7.6, hit ? 3.8 : 4.2, hit ? 1.2 : 0.6, 0, hit ? 3.6 : 4.0, hit ? -1.4 : -1.2, 56);
+        // Wide dramatic anime clash profile fitting Gary + Qi blast + falling boss + rolling golden core!
+        setCam(hit ? -13.6 + 0.8 * p : -12.6, hit ? 4.8 : 4.6, hit ? 0.8 : 0.4, 0, hit ? 4.2 : 4.2, hit ? -1.4 : -1.2, 62);
       } else {
         // Sc 16: Golden Sunrise Payback — "Carry my bags, Briggs, and try not to die." + living hold!
         briggs.root.visible = true;
@@ -611,7 +611,7 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         applyAlivePose(gary, t, -1.35, 0.4, 0.16, { headPitch: 0.14, armL: [-0.22, 0, -0.22], wind: 0.28 });
         applyAlivePose(briggs, t, 2.15, 3.0, PI + 0.42, { crouch: 0.56, lean: -0.28, headPitch: -0.24, wind: 0.24 });
         if (id.startsWith('16C')) setCam(-1.5 + 0.3 * p, 4.4, 6.4 - 0.5 * p, -1.2, 4.3, 0.4, 46);
-        else setCam(-2.6 + 0.5 * p, 4.2, 9.6 - 0.6 * p, 0.3, 3.0, 2.0, 56);
+        else setCam(-3.2 + 0.5 * p, 4.3, 10.6 - 0.6 * p, 0.2, 3.1, 1.8, 58);
       }
     }
   }
