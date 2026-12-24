@@ -27,10 +27,28 @@
       "scene": 1,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Easy gold, zero deadweight porters today. Let's go!",
+      "text": "Briggs smirked. \"Easy gold\u2014no deadweight porters today. Let's go!\"",
       "pause": 0.34,
       "start": 5,
-      "end": 10
+      "end": 10,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Briggs smirked.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.11
+        },
+        {
+          "speaker": "briggs",
+          "quote": true,
+          "text": "Easy gold\u2014no deadweight porters today. Let's go!",
+          "rate": "+12%",
+          "pitch": "+18Hz",
+          "gap_after": 0.0
+        }
+      ]
     },
     {
       "id": "e2_s02_red",
@@ -147,10 +165,28 @@
       "scene": 7,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "We're finished! they screamed, fleeing for the sealed gate\u2014leaving Briggs alone.",
+      "text": "\"We're finished!\" they screamed, bolting for the locked gate\u2014leaving Briggs alone.",
       "pause": 0.34,
       "start": 79,
-      "end": 84
+      "end": 84,
+      "parts": [
+        {
+          "speaker": "squad",
+          "quote": true,
+          "text": "We're finished!",
+          "rate": "+20%",
+          "pitch": "+52Hz",
+          "gap_after": 0.08
+        },
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "they screamed, bolting for the locked gate\u2014leaving Briggs alone.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.0
+        }
+      ]
     },
     {
       "id": "e2_s08_solo",
@@ -325,10 +361,28 @@
       "scene": 16,
       "rate": "+14%",
       "pitch": "+36Hz",
-      "text": "Carry my bags, Briggs, and try not to die.",
+      "text": "Gary looked down and smirked. \"Carry my bags, Briggs, and try not to die.\"",
       "pause": 1.8,
       "start": 172,
-      "end": 177
+      "end": 177,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Gary looked down and smirked.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.13
+        },
+        {
+          "speaker": "gary",
+          "quote": true,
+          "text": "Carry my bags, Briggs, and try not to die.",
+          "rate": "+8%",
+          "pitch": "+20Hz",
+          "gap_after": 0.0
+        }
+      ]
     }
   ],
   "scenes": [
@@ -415,179 +469,88 @@
   ],
   "shots": [
     {
-      "id": "01A_1",
+      "id": "01A",
       "frame": 0,
       "start": 0.0,
-      "end": 2.5,
-      "sample": 75
-    },
-    {
-      "id": "01A_2",
-      "frame": 150,
-      "start": 2.5,
       "end": 5.0,
-      "sample": 225
+      "sample": 150
     },
     {
-      "id": "01B_1",
+      "id": "01B",
       "frame": 300,
       "start": 5.0,
-      "end": 7.5,
-      "sample": 375
-    },
-    {
-      "id": "01B_2",
-      "frame": 450,
-      "start": 7.5,
       "end": 10.0,
-      "sample": 525
+      "sample": 450
     },
     {
-      "id": "02A_1",
+      "id": "02A",
       "frame": 600,
       "start": 10.0,
-      "end": 12.3,
-      "sample": 669
-    },
-    {
-      "id": "02A_2",
-      "frame": 738,
-      "start": 12.3,
       "end": 14.6,
-      "sample": 807
+      "sample": 738
     },
     {
-      "id": "02B_1",
+      "id": "02B",
       "frame": 876,
       "start": 14.6,
-      "end": 17.8,
-      "sample": 972
-    },
-    {
-      "id": "02B_2",
-      "frame": 1068,
-      "start": 17.8,
       "end": 21.0,
-      "sample": 1164
+      "sample": 1068
     },
     {
-      "id": "03A_1",
+      "id": "03A",
       "frame": 1260,
       "start": 21.0,
-      "end": 23.6,
-      "sample": 1338
-    },
-    {
-      "id": "03A_2",
-      "frame": 1416,
-      "start": 23.6,
-      "end": 26.2,
+      "end": 28.8,
       "sample": 1494
     },
     {
-      "id": "03A_3",
-      "frame": 1572,
-      "start": 26.2,
-      "end": 28.8,
-      "sample": 1650
-    },
-    {
-      "id": "03B_1",
+      "id": "03B",
       "frame": 1728,
       "start": 28.8,
-      "end": 30.75,
-      "sample": 1786
-    },
-    {
-      "id": "03B_2",
-      "frame": 1845,
-      "start": 30.75,
       "end": 32.7,
-      "sample": 1903
+      "sample": 1844
     },
     {
-      "id": "03C_1",
+      "id": "03C",
       "frame": 1962,
       "start": 32.7,
-      "end": 34.35,
-      "sample": 2011
-    },
-    {
-      "id": "03C_2",
-      "frame": 2061,
-      "start": 34.35,
       "end": 36.0,
-      "sample": 2110
+      "sample": 2060
     },
     {
-      "id": "04A_1",
+      "id": "04A",
       "frame": 2160,
       "start": 36.0,
-      "end": 37.5,
-      "sample": 2205
-    },
-    {
-      "id": "04A_2",
-      "frame": 2250,
-      "start": 37.5,
       "end": 39.0,
-      "sample": 2295
+      "sample": 2250
     },
     {
-      "id": "04B_1",
+      "id": "04B",
       "frame": 2340,
       "start": 39.0,
-      "end": 40.5,
-      "sample": 2385
-    },
-    {
-      "id": "04B_2",
-      "frame": 2430,
-      "start": 40.5,
       "end": 42.0,
-      "sample": 2475
+      "sample": 2430
     },
     {
-      "id": "04C_1",
+      "id": "04C",
       "frame": 2520,
       "start": 42.0,
-      "end": 43.5,
-      "sample": 2565
-    },
-    {
-      "id": "04C_2",
-      "frame": 2610,
-      "start": 43.5,
       "end": 45.0,
-      "sample": 2655
+      "sample": 2610
     },
     {
-      "id": "04D_1",
+      "id": "04D",
       "frame": 2700,
       "start": 45.0,
-      "end": 46.5,
-      "sample": 2745
-    },
-    {
-      "id": "04D_2",
-      "frame": 2790,
-      "start": 46.5,
       "end": 48.0,
-      "sample": 2835
+      "sample": 2790
     },
     {
-      "id": "05A_1",
+      "id": "05A",
       "frame": 2880,
       "start": 48.0,
-      "end": 49.5,
-      "sample": 2925
-    },
-    {
-      "id": "05A_2",
-      "frame": 2970,
-      "start": 49.5,
       "end": 51.0,
-      "sample": 3015
+      "sample": 2970
     },
     {
       "id": "05B",
@@ -604,200 +567,102 @@
       "sample": 3228
     },
     {
-      "id": "05D_1",
+      "id": "05D",
       "frame": 3276,
       "start": 54.6,
-      "end": 55.8,
-      "sample": 3312
-    },
-    {
-      "id": "05D_2",
-      "frame": 3348,
-      "start": 55.8,
       "end": 57.0,
-      "sample": 3384
+      "sample": 3348
     },
     {
-      "id": "05E_1",
+      "id": "05E",
       "frame": 3420,
       "start": 57.0,
-      "end": 58.5,
-      "sample": 3465
-    },
-    {
-      "id": "05E_2",
-      "frame": 3510,
-      "start": 58.5,
       "end": 60.0,
-      "sample": 3555
+      "sample": 3510
     },
     {
-      "id": "06A_1",
+      "id": "06A",
       "frame": 3600,
       "start": 60.0,
-      "end": 61.5,
-      "sample": 3645
-    },
-    {
-      "id": "06A_2",
-      "frame": 3690,
-      "start": 61.5,
       "end": 63.0,
-      "sample": 3735
+      "sample": 3690
     },
     {
-      "id": "06B_1",
+      "id": "06B",
       "frame": 3780,
       "start": 63.0,
-      "end": 64.5,
-      "sample": 3825
-    },
-    {
-      "id": "06B_2",
-      "frame": 3870,
-      "start": 64.5,
       "end": 66.0,
-      "sample": 3915
+      "sample": 3870
     },
     {
-      "id": "06C_1",
+      "id": "06C",
       "frame": 3960,
       "start": 66.0,
-      "end": 67.75,
-      "sample": 4012
-    },
-    {
-      "id": "06C_2",
-      "frame": 4065,
-      "start": 67.75,
       "end": 69.5,
-      "sample": 4117
+      "sample": 4064
     },
     {
-      "id": "06D_1",
+      "id": "06D",
       "frame": 4170,
       "start": 69.5,
-      "end": 71.25,
-      "sample": 4222
-    },
-    {
-      "id": "06D_2",
-      "frame": 4275,
-      "start": 71.25,
       "end": 73.0,
-      "sample": 4327
+      "sample": 4274
     },
     {
-      "id": "07A_1",
+      "id": "07A",
       "frame": 4380,
       "start": 73.0,
-      "end": 74.5,
-      "sample": 4425
-    },
-    {
-      "id": "07A_2",
-      "frame": 4470,
-      "start": 74.5,
       "end": 76.0,
-      "sample": 4515
+      "sample": 4470
     },
     {
-      "id": "07B_1",
+      "id": "07B",
       "frame": 4560,
       "start": 76.0,
-      "end": 77.5,
-      "sample": 4605
-    },
-    {
-      "id": "07B_2",
-      "frame": 4650,
-      "start": 77.5,
       "end": 79.0,
-      "sample": 4695
+      "sample": 4650
     },
     {
-      "id": "07C_1",
+      "id": "07C",
       "frame": 4740,
       "start": 79.0,
-      "end": 81.5,
-      "sample": 4815
-    },
-    {
-      "id": "07C_2",
-      "frame": 4890,
-      "start": 81.5,
       "end": 84.0,
-      "sample": 4965
+      "sample": 4890
     },
     {
-      "id": "08A_1",
+      "id": "08A",
       "frame": 5040,
       "start": 84.0,
-      "end": 85.8,
-      "sample": 5094
-    },
-    {
-      "id": "08A_2",
-      "frame": 5148,
-      "start": 85.8,
       "end": 87.6,
-      "sample": 5202
+      "sample": 5148
     },
     {
-      "id": "08B_1",
+      "id": "08B",
       "frame": 5256,
       "start": 87.6,
-      "end": 89.3,
-      "sample": 5307
-    },
-    {
-      "id": "08B_2",
-      "frame": 5358,
-      "start": 89.3,
       "end": 91.0,
-      "sample": 5409
+      "sample": 5358
     },
     {
-      "id": "08C_1",
+      "id": "08C",
       "frame": 5460,
       "start": 91.0,
-      "end": 92.5,
-      "sample": 5505
-    },
-    {
-      "id": "08C_2",
-      "frame": 5550,
-      "start": 92.5,
       "end": 94.0,
-      "sample": 5595
+      "sample": 5550
     },
     {
-      "id": "08D_1",
+      "id": "08D",
       "frame": 5640,
       "start": 94.0,
-      "end": 95.5,
-      "sample": 5685
-    },
-    {
-      "id": "08D_2",
-      "frame": 5730,
-      "start": 95.5,
       "end": 97.0,
-      "sample": 5775
+      "sample": 5730
     },
     {
-      "id": "09A_1",
+      "id": "09A",
       "frame": 5820,
       "start": 97.0,
-      "end": 99.0,
-      "sample": 5880
-    },
-    {
-      "id": "09A_2",
-      "frame": 5940,
-      "start": 99.0,
       "end": 101.0,
-      "sample": 6000
+      "sample": 5940
     },
     {
       "id": "09B",
@@ -814,137 +679,74 @@
       "sample": 6222
     },
     {
-      "id": "09D_1",
+      "id": "09D",
       "frame": 6264,
       "start": 104.4,
-      "end": 105.7,
-      "sample": 6303
-    },
-    {
-      "id": "09D_2",
-      "frame": 6342,
-      "start": 105.7,
       "end": 107.0,
-      "sample": 6381
+      "sample": 6342
     },
     {
-      "id": "09E_1",
+      "id": "09E",
       "frame": 6420,
       "start": 107.0,
-      "end": 108.5,
-      "sample": 6465
-    },
-    {
-      "id": "09E_2",
-      "frame": 6510,
-      "start": 108.5,
       "end": 110.0,
-      "sample": 6555
+      "sample": 6510
     },
     {
-      "id": "10A_1",
+      "id": "10A",
       "frame": 6600,
       "start": 110.0,
-      "end": 112.5,
-      "sample": 6675
-    },
-    {
-      "id": "10A_2",
-      "frame": 6750,
-      "start": 112.5,
       "end": 115.0,
-      "sample": 6825
+      "sample": 6750
     },
     {
-      "id": "10B_1",
+      "id": "10B",
       "frame": 6900,
       "start": 115.0,
-      "end": 117.5,
-      "sample": 6975
-    },
-    {
-      "id": "10B_2",
-      "frame": 7050,
-      "start": 117.5,
       "end": 120.0,
-      "sample": 7125
+      "sample": 7050
     },
     {
-      "id": "11A_1",
+      "id": "11A",
       "frame": 7200,
       "start": 120.0,
-      "end": 122.5,
-      "sample": 7275
-    },
-    {
-      "id": "11A_2",
-      "frame": 7350,
-      "start": 122.5,
       "end": 125.0,
-      "sample": 7425
+      "sample": 7350
     },
     {
-      "id": "11B_1",
+      "id": "11B",
       "frame": 7500,
       "start": 125.0,
-      "end": 128.0,
-      "sample": 7590
-    },
-    {
-      "id": "11B_2",
-      "frame": 7680,
-      "start": 128.0,
       "end": 131.0,
-      "sample": 7770
+      "sample": 7680
     },
     {
-      "id": "12A_1",
+      "id": "12A",
       "frame": 7860,
       "start": 131.0,
-      "end": 132.5,
-      "sample": 7905
-    },
-    {
-      "id": "12A_2",
-      "frame": 7950,
-      "start": 132.5,
       "end": 134.0,
-      "sample": 7995
+      "sample": 7950
     },
     {
       "id": "12B",
       "frame": 8040,
       "start": 134.0,
-      "end": 134.8,
-      "sample": 8064
-    },
-    {
-      "id": "12C",
-      "frame": 8088,
-      "start": 134.8,
       "end": 137.0,
-      "sample": 8154
+      "sample": 8130
     },
     {
-      "id": "13A_1",
+      "id": "13A",
       "frame": 8220,
       "start": 137.0,
-      "end": 138.69,
-      "sample": 8270
-    },
-    {
-      "id": "13A_2",
-      "frame": 8321,
-      "start": 138.69,
-      "end": 140.38,
-      "sample": 8372
+      "end": 140.4,
+      "sample": 8322
     },
     {
       "id": "13B",
-      "frame": 8423,
-      "start": 140.38,
+      "frame": 8424,
+      "start": 140.4,
       "end": 141.0,
-      "sample": 8441
+      "sample": 8442
     },
     {
       "id": "13C",
@@ -954,58 +756,37 @@
       "sample": 8508
     },
     {
-      "id": "13D_1",
+      "id": "13D",
       "frame": 8556,
       "start": 142.6,
-      "end": 143.8,
-      "sample": 8592
-    },
-    {
-      "id": "13D_2",
-      "frame": 8628,
-      "start": 143.8,
       "end": 145.0,
-      "sample": 8664
+      "sample": 8628
     },
     {
-      "id": "14A_1",
+      "id": "14A",
       "frame": 8700,
       "start": 145.0,
-      "end": 146.17,
-      "sample": 8735
+      "end": 147.3667,
+      "sample": 8770
     },
     {
-      "id": "14A_2",
-      "frame": 8770,
-      "start": 146.17,
-      "end": 147.34,
-      "sample": 8805
-    },
-    {
-      "id": "14B_1",
-      "frame": 8840,
-      "start": 147.34,
-      "end": 148.6,
-      "sample": 8878
-    },
-    {
-      "id": "14B_2",
-      "frame": 8916,
-      "start": 148.6,
-      "end": 149.86,
-      "sample": 8954
+      "id": "14B",
+      "frame": 8842,
+      "start": 147.3667,
+      "end": 149.8667,
+      "sample": 8916
     },
     {
       "id": "14C",
       "frame": 8992,
-      "start": 149.86,
-      "end": 151.12,
-      "sample": 9029
+      "start": 149.8667,
+      "end": 151.1333,
+      "sample": 9030
     },
     {
       "id": "14D",
-      "frame": 9067,
-      "start": 151.12,
+      "frame": 9068,
+      "start": 151.1333,
       "end": 152.3,
       "sample": 9102
     },
@@ -1014,21 +795,14 @@
       "frame": 9138,
       "start": 152.3,
       "end": 154.0,
-      "sample": 9189
+      "sample": 9188
     },
     {
-      "id": "15A_1",
+      "id": "15A",
       "frame": 9240,
       "start": 154.0,
-      "end": 155.7,
-      "sample": 9291
-    },
-    {
-      "id": "15A_2",
-      "frame": 9342,
-      "start": 155.7,
       "end": 157.4,
-      "sample": 9393
+      "sample": 9342
     },
     {
       "id": "15B",
@@ -1042,77 +816,42 @@
       "frame": 9480,
       "start": 158.0,
       "end": 159.3,
-      "sample": 9519
+      "sample": 9518
     },
     {
-      "id": "15D_1",
+      "id": "15D",
       "frame": 9558,
       "start": 159.3,
-      "end": 160.75,
-      "sample": 9601
-    },
-    {
-      "id": "15D_2",
-      "frame": 9645,
-      "start": 160.75,
       "end": 162.2,
-      "sample": 9688
+      "sample": 9644
     },
     {
-      "id": "15E_1",
+      "id": "15E",
       "frame": 9732,
       "start": 162.2,
-      "end": 164.1,
-      "sample": 9789
-    },
-    {
-      "id": "15E_2",
-      "frame": 9846,
-      "start": 164.1,
       "end": 166.0,
-      "sample": 9903
+      "sample": 9846
     },
     {
-      "id": "16A_1",
+      "id": "16A",
       "frame": 9960,
       "start": 166.0,
-      "end": 167.5,
-      "sample": 10005
-    },
-    {
-      "id": "16A_2",
-      "frame": 10050,
-      "start": 167.5,
       "end": 169.0,
-      "sample": 10095
+      "sample": 10050
     },
     {
-      "id": "16B_1",
+      "id": "16B",
       "frame": 10140,
       "start": 169.0,
-      "end": 170.5,
-      "sample": 10185
-    },
-    {
-      "id": "16B_2",
-      "frame": 10230,
-      "start": 170.5,
       "end": 172.0,
-      "sample": 10275
+      "sample": 10230
     },
     {
-      "id": "16C_1",
+      "id": "16C",
       "frame": 10320,
       "start": 172.0,
-      "end": 174.5,
-      "sample": 10395
-    },
-    {
-      "id": "16C_2",
-      "frame": 10470,
-      "start": 174.5,
       "end": 177.0,
-      "sample": 10545
+      "sample": 10470
     }
   ],
   "fps": 60

@@ -165,17 +165,15 @@ async def synth_all_segments(segments, voice, default_rate, default_pitch, cache
     cache_dir.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(1)
 
-    async def synth_one(seg):
-        text = (seg.get("text") or "").strip()
+    async def synth_item(item_id, text, rate, pitch):
+        text = (text or "").strip()
         if not text:
-            return seg["id"], None, []
-        rate = seg.get("rate") or default_rate
-        pitch = seg.get("pitch") or default_pitch
+            return item_id, None, []
         key = hashlib.sha1(f"{voice}|{rate}|{pitch}|{text}".encode()).hexdigest()[:16]
-        mp3 = cache_dir / f"{seg['id']}-{key}.mp3"
-        meta = cache_dir / f"{seg['id']}-{key}.json"
+        mp3 = cache_dir / f"{item_id}-{key}.mp3"
+        meta = cache_dir / f"{item_id}-{key}.json"
         if mp3.exists() and meta.exists() and mp3.stat().st_size > 400:
-            return seg["id"], mp3, json.loads(meta.read_text(encoding="utf-8"))
+            return item_id, mp3, json.loads(meta.read_text(encoding="utf-8"))
         async with sem:
             last_err = None
             for attempt in range(5):
@@ -200,14 +198,32 @@ async def synth_all_segments(segments, voice, default_rate, default_pitch, cache
                     if not words or mp3.stat().st_size < 400:
                         raise RuntimeError("empty TTS output")
                     meta.write_text(json.dumps(words, indent=2), encoding="utf-8")
-                    print(f"  [tts] {seg['id']}: {len(words)} words", flush=True)
-                    return seg["id"], mp3, words
+                    print(f"  [tts] {item_id}: {len(words)} words ({rate}/{pitch})", flush=True)
+                    return item_id, mp3, words
                 except Exception as exc:
                     last_err = exc
                     await asyncio.sleep(2.0 * (attempt + 1))
-            raise RuntimeError(f"Edge TTS failed for {seg['id']}: {last_err}")
+            raise RuntimeError(f"Edge TTS failed for {item_id}: {last_err}")
 
-    results = await asyncio.gather(*(synth_one(s) for s in segments))
+    tasks = []
+    for seg in segments:
+        if seg.get("parts"):
+            for pi, part in enumerate(seg["parts"]):
+                tasks.append(synth_item(
+                    f"{seg['id']}__p{pi}",
+                    part.get("text", ""),
+                    part.get("rate") or seg.get("rate") or default_rate,
+                    part.get("pitch") or seg.get("pitch") or default_pitch,
+                ))
+        else:
+            tasks.append(synth_item(
+                seg["id"],
+                seg.get("text", ""),
+                seg.get("rate") or default_rate,
+                seg.get("pitch") or default_pitch,
+            ))
+
+    results = await asyncio.gather(*tasks)
     return {sid: (mp3, words) for sid, mp3, words in results}
 
 
@@ -242,15 +258,19 @@ def word_to_viseme(word_text):
 
 
 def build_lip_sync(words):
+    """Emit speaker-only word-synced visemes (ZERO events during narration!)."""
     events = []
     for w in words:
+        spk = w.get("speaker", "narrator")
+        if spk == "narrator" or not w.get("quote"):
+            continue
         st, en = w["start"], w["end"]
         dur = max(0.05, en - st)
         vis = word_to_viseme(w["text"])
-        mid = st + dur * 0.55
-        events.append({"start": round(st, 3), "end": round(mid, 3), "viseme": vis, "seg": w["seg"]})
+        mid = st + dur * 0.58
+        events.append({"start": round(st, 3), "end": round(mid, 3), "viseme": vis, "speaker": spk, "seg": w["seg"]})
         if dur > 0.16:
-            events.append({"start": round(mid, 3), "end": round(en, 3), "viseme": "neutral", "seg": w["seg"]})
+            events.append({"start": round(mid, 3), "end": round(en, 3), "viseme": "neutral", "speaker": spk, "seg": w["seg"]})
     return events
 
 
@@ -267,18 +287,26 @@ def build_karaoke_chunks(words, silence_windows):
         for sa, sb in silence_windows:
             if en > sa and st < sa:
                 en = max(st + 0.12, sa - 0.03)
-        chunks.append({"start": st, "end": en, "words": cur})
+        chunks.append({
+            "start": st,
+            "end": en,
+            "speaker": cur[0].get("speaker", "narrator"),
+            "quote": bool(cur[0].get("quote", False)),
+            "words": cur,
+        })
         cur = []
 
     for w in words:
         if cur:
             prev = cur[-1]
             same_seg = prev["seg"] == w["seg"]
+            same_spk = prev.get("speaker", "narrator") == w.get("speaker", "narrator") and bool(prev.get("quote")) == bool(w.get("quote"))
             gap = w["start"] - prev["end"]
             cur_chars = sum(len(x["display"]) for x in cur) + len(cur)
-            ends_sentence = prev["display"].endswith((".", "!", "?", "—", ":"))
+            ends_sentence = prev["display"].endswith((".", "!", "?", "—", ":", '"'))
             if (
                 not same_seg
+                or not same_spk
                 or gap > 0.35
                 or len(cur) >= 3
                 or (cur_chars + len(w["display"]) > 22 and len(cur) >= 2)
@@ -319,9 +347,18 @@ Style: Karaoke,Lilita One,66,&H00FFFFFF,&H004DE1FF,&H000D0807,&HAA000000,0,0,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+    # Distinct readable base & active tint for spoken character quotes (ASS BGR hex!)
+    quote_palettes = {
+        "briggs": ("&H00B8EEFF&", "&H0026C8FF&"),   # Warm cocky gold quote
+        "squad":  ("&H00B0B8FF&", "&H004A52FF&"),   # Urgent coral panic quote
+        "gary":   ("&H00FFF4B8&", "&H00FFD638&"),   # Cool icy cyan-gold payback quote
+    }
     events = []
     for ch in chunks:
         ws = ch["words"]
+        spk = ch.get("speaker", "narrator")
+        is_q = bool(ch.get("quote")) and spk in quote_palettes
+        base_col, active_q_col = quote_palettes[spk] if is_q else ("&H00FFFFFF&", "&H004DE1FF&")
         total_chars = sum(len(w["display"]) for w in ws) + max(0, len(ws) - 1)
         scale_fit = min(100, int(100 * (21.0 / max(21.0, total_chars))))
         for i, w in enumerate(ws):
@@ -335,13 +372,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 esc = ass_escape(upper)
                 if j == i:
                     is_imp = clean_alnum(upper).upper() in IMPACT_WORDS
-                    col = "&H006442FF&" if is_imp else "&H004DE1FF&"
+                    col = "&H006442FF&" if (is_imp and not is_q) else active_q_col
                     pop = min(114, scale_fit + (10 if is_imp else 6))
                     parts.append(
-                        f"{{\\c{col}\\fscx{pop}\\fscy{pop}}}{esc}{{\\c&H00FFFFFF&\\fscx{scale_fit}\\fscy{scale_fit}}}"
+                        f"{{\\c{col}\\fscx{pop}\\fscy{pop}}}{esc}{{\\c{base_col}\\fscx{scale_fit}\\fscy{scale_fit}}}"
                     )
                 else:
-                    parts.append(f"{{\\c&H00FFFFFF&\\fscx{scale_fit}\\fscy{scale_fit}}}{esc}")
+                    parts.append(f"{{\\c{base_col}\\fscx{scale_fit}\\fscy{scale_fit}}}{esc}")
             events.append(f"Dialogue: 0,{fmt_ass_time(st)},{fmt_ass_time(en)},Karaoke,,0,0,0,,{' '.join(parts)}")
     ass_path.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
 
@@ -527,10 +564,13 @@ def main():
         vo_canvas = np.zeros((total_samples, CH), dtype=np.float32)
 
         for idx, seg in enumerate(segments):
-            text = (seg.get("text") or "").strip()
-            if not text:
+            part_list = seg.get("parts") or (
+                [{"speaker": "narrator", "quote": False, "text": (seg.get("text") or "").strip(), "gap_after": 0.0}]
+                if (seg.get("text") or "").strip()
+                else []
+            )
+            if not part_list:
                 continue
-            mp3, raw_words = synthed[seg["id"]]
             s_start = float(seg["start"])
             s_end = float(seg["end"])
             next_is_silence = idx + 1 < len(segments) and bool(
@@ -539,12 +579,50 @@ def main():
             guard = 0.08 if (next_is_silence or idx == len(segments) - 1) else min(0.24, float(seg.get("pause", 0.30)) * 0.65)
             max_slot = max(0.40, (s_end - s_start) - guard)
 
-            pcm = decode_audio(mp3, f"{base_chain},atempo=0.91743119")
-            a, b = energy_bounds(pcm)
-            lead_s = a / SR
-            trimmed = pcm[a:b]
-            dur_s = len(trimmed) / SR
+            # Decode & stitch parts (each part may have distinct narrator / character voice tone!)
+            def decode_stitched(tempo_val):
+                eff = 0.91743119 * tempo_val
+                pieces = []
+                word_rows = []
+                cursor_s = 0.0
+                for pi, part in enumerate(part_list):
+                    item_id = f"{seg['id']}__p{pi}" if seg.get("parts") else seg["id"]
+                    mp3, raw_words = synthed[item_id]
+                    pcm_p = decode_audio(mp3, f"{base_chain},atempo={eff:.6f}")
+                    pa, pb = energy_bounds(pcm_p)
+                    lead_p = pa / SR
+                    tr_p = pcm_p[pa:pb]
+                    dur_p = len(tr_p) / SR
+                    pieces.append(tr_p)
 
+                    enriched = attach_punctuation(raw_words, part.get("text", ""))
+                    if part.get("quote") and enriched:
+                        if not enriched[0]["display"].startswith('"'):
+                            enriched[0]["display"] = '"' + enriched[0]["display"]
+                        if not enriched[-1]["display"].endswith('"'):
+                            enriched[-1]["display"] = enriched[-1]["display"] + '"'
+                    for w in enriched:
+                        wst = max(0.0, (w["start"] / tempo_val) - lead_p)
+                        wen = max(wst + 0.055, (w["end"] / tempo_val) - lead_p)
+                        word_rows.append({
+                            "text": w["text"],
+                            "display": w["display"],
+                            "rel_start": cursor_s + wst,
+                            "rel_end": cursor_s + min(dur_p, wen),
+                            "speaker": part.get("speaker", "narrator"),
+                            "quote": bool(part.get("quote", False)),
+                        })
+                    cursor_s += dur_p
+                    gap_s = float(part.get("gap_after", 0.0)) / tempo_val
+                    if gap_s > 0.005 and pi + 1 < len(part_list):
+                        gn = int(round(gap_s * SR))
+                        pieces.append(np.zeros((gn, CH), dtype="<i2"))
+                        cursor_s += gn / SR
+                stitched = np.concatenate(pieces, axis=0) if pieces else np.zeros((0, CH), dtype="<i2")
+                return stitched, word_rows
+
+            trimmed, word_rows = decode_stitched(1.0)
+            dur_s = len(trimmed) / SR
             tempo = 1.0
             if dur_s > max_slot:
                 tempo = (dur_s / max_slot) * 1.008
@@ -552,11 +630,7 @@ def main():
                     f"[ANTI-CLIP FAIL] {seg['id']} needs tempo={tempo:.3f}x > 1.065x! "
                     f"(natural={dur_s:.3f}s, max_slot={max_slot:.3f}s). Widen Timing.json slot instead of clipping!"
                 )
-                eff_atempo = 0.91743119 * tempo
-                pcm2 = decode_audio(mp3, f"{base_chain},atempo={eff_atempo:.6f}")
-                a2, b2 = energy_bounds(pcm2)
-                lead_s = a2 / SR
-                trimmed = pcm2[a2:b2]
+                trimmed, word_rows = decode_stitched(tempo)
                 dur_s = len(trimmed) / SR
 
             max_samp = int(round(max_slot * SR))
@@ -574,16 +648,19 @@ def main():
             pos1 = min(total_samples, pos0 + len(trimmed))
             vo_canvas[pos0:pos1] += trimmed[: pos1 - pos0].astype(np.float32)
 
-            enriched = attach_punctuation(raw_words, text)
-            for w in enriched:
-                wst = max(0.0, (w["start"] / tempo) - lead_s)
-                wen = max(wst + 0.055, (w["end"] / tempo) - lead_s)
-                abs_st = s_start + wst
-                abs_en = min(s_start + max_slot, s_start + wen)
+            for w in word_rows:
+                abs_st = s_start + w["rel_start"]
+                abs_en = min(s_start + max_slot, s_start + max(w["rel_start"] + 0.055, w["rel_end"]))
                 assert abs_en - abs_st >= 0.045, f"[ANTI-CLIP FAIL] Crushed word {w['display']} in {seg['id']}: {abs_en-abs_st:.3f}s"
-                all_words.append(
-                    {"text": w["text"], "display": w["display"], "start": round(abs_st, 3), "end": round(abs_en, 3), "seg": seg["id"]}
-                )
+                all_words.append({
+                    "text": w["text"],
+                    "display": w["display"],
+                    "start": round(abs_st, 3),
+                    "end": round(abs_en, 3),
+                    "seg": seg["id"],
+                    "speaker": w["speaker"],
+                    "quote": w["quote"],
+                })
             seg_report.append({"id": seg["id"], "start": s_start, "end": s_end, "speech_dur": round(dur_s, 3), "tempo": round(tempo, 3), "truncated_ms": 0.0})
             print(f"  [slot] {seg['id']:16s} {s_start:6.2f}-{s_end:6.2f}s (slot={s_end-s_start:5.2f}s | speech={dur_s:5.2f}s | tempo={tempo:.3f}x | trunc=0ms)", flush=True)
 
@@ -715,8 +792,19 @@ def main():
 
     # Inject frame-exact authored Fight keys.csv contact cues (4-dash + 4-hit M1 combo!)
     foley_json = proj_dir / "blender" / "cache" / "foley.json"
+    fight_events = []
     if foley_json.exists():
         fight_events = json.loads(foley_json.read_text(encoding="utf-8"))
+    else:
+        fk_csv = proj_dir / "blender" / "Fight keys.csv"
+        if fk_csv.exists():
+            import csv
+            with open(fk_csv, encoding="utf-8") as cf:
+                for row in csv.DictReader(cf):
+                    snd = (row.get("Sound") or "").strip()
+                    if snd:
+                        fight_events.append([int(row["Frame"]), snd])
+    if fight_events:
         ev_map = {
             "steel":  (S_CLASH,      1.00, 0.88),
             "rush":   (S_DASH,       0.50, 0.76),

@@ -10,6 +10,10 @@ export const out = hua ? '.' : '../../carry-my-bags-ep3-red-gate/blender';
 fs.mkdirSync(out + '/cache', { recursive: true });
 fs.mkdirSync('cache', { recursive: true });
 
-// For Episode 2 (Option B x A), Timing.json is the single source of truth!
+// Timing.json is the single source of truth; expose .segments & .keywords for ep2/ep3 webgl masters.
 export const score = JSON.parse(fs.readFileSync(out + '/Timing.json', 'utf8').replace(/^\uFEFF/, ''));
-export const legacy = score;
+export const legacy = {
+  ...score,
+  segments: [...(score.segments || score.script || [])],
+  keywords: score.keywords || { crimson: 11.5, goblin: 29.0, cracked: 53.0, snapped: 103.0, crown: 151.12 },
+};

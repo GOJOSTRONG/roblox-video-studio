@@ -12,13 +12,14 @@ on:
         required: true
         default: "Red Gate.blend"
       mode:
-        description: "Render mode: both (verify + audio + 80-shard native 1080p 60fps MP4) or verify (Gate 1 + rebuild/verify + 24-panel Cycles Shot Board + audio)"
+        description: "Render mode: both (verify + audio + 80-shard full MP4), preview (verify + audio + 16-shard 18s highlight MP4), or verify (Shot Board + audio only)"
         required: true
         type: choice
         options:
           - both
+          - preview
           - verify
-        default: "verify"
+        default: "preview"
       rebuild_blend:
         description: "Compile fresh .blend from webgl/scene.js + capture_r15.mjs + build script + 3-bus audio before rendering"
         required: true
@@ -143,18 +144,7 @@ jobs:
             "projects/${{ steps.cfg.outputs.project_slug }}" \
             --json-out "projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json"
 
-      - name: Capture R15 Three.js Timeline (60fps cut.json + continuity audit)
-        if: steps.cfg.outputs.rebuild_blend == 'true'
-        run: |
-          SLUG="${{ steps.cfg.outputs.project_slug }}"
-          EP_ARG=2
-          if [[ "$SLUG" == *ep3* ]]; then EP_ARG=3; fi
-          if [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
-            npm install --no-audit --no-fund --no-save three@0.170.0
-            node "projects/$SLUG/blender/capture_r15.mjs" "$EP_ARG"
-          fi
-
-      - name: Build 3-Bus Studio Audio, Locked VO & Karaoke Captions
+      - name: Build 3-Bus Studio Audio, Multi-Voice VO & Karaoke Captions (Audio-First!)
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           mkdir -p "projects/$SLUG/assets/audio" "export/subtitles"
@@ -168,6 +158,20 @@ jobs:
             --srt-out "export/subtitles/$SLUG.srt" \
             --ass-out "export/subtitles/$SLUG.ass" \
             $SKIP_FLAG
+
+      - name: Capture Real Ep3 / R15 Timeline (60fps cut.json + Word-Synced Speaker Lip-Sync!)
+        if: steps.cfg.outputs.rebuild_blend == 'true'
+        run: |
+          SLUG="${{ steps.cfg.outputs.project_slug }}"
+          EP_ARG=2
+          if [[ "$SLUG" == *ep3* ]]; then EP_ARG=3; fi
+          if [ -f "projects/$SLUG/blender/capture_ep3_real.mjs" ]; then
+            npm install --no-audit --no-fund --no-save three@0.170.0
+            node "projects/$SLUG/blender/capture_ep3_real.mjs" "$EP_ARG"
+          elif [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
+            npm install --no-audit --no-fund --no-save three@0.170.0
+            node "projects/$SLUG/blender/capture_r15.mjs" "$EP_ARG"
+          fi
 
       - name: Compile Native Blender 5.3 Scene (build_ep3.py / build.py)
         if: steps.cfg.outputs.rebuild_blend == 'true'
@@ -210,6 +214,113 @@ jobs:
             export/subtitles/${{ steps.cfg.outputs.project_slug }}.srt
             export/subtitles/${{ steps.cfg.outputs.project_slug }}.ass
           if-no-files-found: ignore
+
+  render-preview-shard:
+    needs: prepare
+    if: ${{ needs.prepare.outputs.mode == 'preview' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Download freshly compiled .blend from prepare job
+        uses: actions/download-artifact@v4
+        with:
+          name: prep-blender-${{ needs.prepare.outputs.project_slug }}
+          path: prep-dl
+
+      - name: Install FFmpeg & Blender runtime libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgomp1
+
+      - name: Restore cached Blender ${{ env.BLENDER_VERSION }} Linux x64
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-install
+          key: blender-linux-x64-${{ env.BLENDER_VERSION }}
+
+      - name: Download Blender ${{ env.BLENDER_VERSION }} (fallback if cache miss)
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender-install
+          curl -sSL --retry 4 "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Render Preview Shard ${{ matrix.shard }}/16
+        run: |
+          SLUG="${{ needs.prepare.outputs.project_slug }}"
+          BLEND="prep-dl/projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
+          mkdir -p "projects/$SLUG/qc"
+          /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
+            -P scripts/render_ep3_preview.py -- \
+            --shard=${{ matrix.shard }}/16 \
+            --percent=${{ needs.prepare.outputs.percent }} \
+            --samples=${{ needs.prepare.outputs.samples }} \
+            --out="projects/$SLUG/qc/preview-shard-${{ matrix.shard }}.mp4"
+
+      - name: Upload Preview Shard ${{ matrix.shard }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-shard-${{ matrix.shard }}
+          retention-days: 2
+          path: projects/${{ needs.prepare.outputs.project_slug }}/qc/preview-shard-${{ matrix.shard }}.mp4
+
+  merge-preview:
+    needs: [prepare, render-preview-shard]
+    if: ${{ needs.prepare.outputs.mode == 'preview' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout fonts & scripts
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install FFmpeg & libass
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libass9 fontconfig
+          mkdir -p ~/.local/share/fonts
+          cp assets/fonts/*.ttf ~/.local/share/fonts/ || true
+          fc-cache -f
+
+      - name: Download prepared bundle & all 16 preview shards
+        uses: actions/download-artifact@v4
+        with:
+          path: work
+
+      - name: Stitch 18.2s Real Cycles Preview MP4 & Verify
+        run: |
+          SLUG="${{ needs.prepare.outputs.project_slug }}"
+          mkdir -p out/preview out/qc
+          python3 scripts/stitch_ep3_preview.py \
+            --work-dir "$PWD/work" \
+            --shards 16 \
+            --audio "$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav" \
+            --ass "$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass" \
+            --fonts-dir "$PWD/assets/fonts" \
+            --out "$PWD/out/preview/carry-my-bags-ep3-preview-16s.mp4"
+          cp "work/prep-blender-$SLUG/projects/$SLUG/qc/"* out/qc/ || true
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,nb_frames,r_frame_rate,avg_frame_rate,sample_rate -of default=noprint_wrappers=1 out/preview/carry-my-bags-ep3-preview-16s.mp4
+          EBU=$(ffmpeg -hide_banner -nostats -i out/preview/carry-my-bags-ep3-preview-16s.mp4 -af ebur128=peak=true -f null - 2>&1)
+          echo "$EBU" | tail -n 14
+
+      - name: Upload 18.2s Real Cycles Preview MP4 & Shot Board
+        uses: actions/upload-artifact@v4
+        with:
+          name: carry-my-bags-ep3-preview-16s
+          retention-days: 14
+          path: out/
 
   render-shard:
     needs: prepare

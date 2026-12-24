@@ -1,6 +1,16 @@
 {
   "duration": 177.0,
   "fps": 60,
+  "drops": {
+    "catch": [
+      140.38,
+      141
+    ],
+    "strike": [
+      157.4,
+      158
+    ]
+  },
   "segments": [
     {
       "id": "e2_s01_gate",
@@ -17,10 +27,28 @@
       "scene": 1,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Easy gold, zero deadweight porters today. Let's go!",
+      "text": "Briggs smirked. \"Easy gold\u2014no deadweight porters today. Let's go!\"",
       "pause": 0.34,
       "start": 5,
-      "end": 10
+      "end": 10,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Briggs smirked.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.11
+        },
+        {
+          "speaker": "briggs",
+          "quote": true,
+          "text": "Easy gold\u2014no deadweight porters today. Let's go!",
+          "rate": "+12%",
+          "pitch": "+18Hz",
+          "gap_after": 0.0
+        }
+      ]
     },
     {
       "id": "e2_s02_red",
@@ -137,10 +165,28 @@
       "scene": 7,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "We're finished! they screamed, fleeing for the sealed gate\u2014leaving Briggs alone.",
+      "text": "\"We're finished!\" they screamed, bolting for the locked gate\u2014leaving Briggs alone.",
       "pause": 0.34,
       "start": 79,
-      "end": 84
+      "end": 84,
+      "parts": [
+        {
+          "speaker": "squad",
+          "quote": true,
+          "text": "We're finished!",
+          "rate": "+20%",
+          "pitch": "+52Hz",
+          "gap_after": 0.08
+        },
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "they screamed, bolting for the locked gate\u2014leaving Briggs alone.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.0
+        }
+      ]
     },
     {
       "id": "e2_s08_solo",
@@ -315,10 +361,28 @@
       "scene": 16,
       "rate": "+14%",
       "pitch": "+36Hz",
-      "text": "Carry my bags, Briggs, and try not to die.",
+      "text": "Gary looked down and smirked. \"Carry my bags, Briggs, and try not to die.\"",
       "pause": 1.8,
       "start": 172,
-      "end": 177
+      "end": 177,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Gary looked down and smirked.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.13
+        },
+        {
+          "speaker": "gary",
+          "quote": true,
+          "text": "Carry my bags, Briggs, and try not to die.",
+          "rate": "+8%",
+          "pitch": "+20Hz",
+          "gap_after": 0.0
+        }
+      ]
     }
   ]
 }

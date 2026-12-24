@@ -67,8 +67,8 @@ export function plant(r,s,anchor,heading){
  const facing=new T.Quaternion().setFromAxisAngle(Y,heading);
  const foot=anchor.clone().add(yaw(heading,V(0,.42,-.05)));
  const delta=hip.parent.worldToLocal(foot).sub(hip.position);
- if(delta.length()>1.58001)throw Error('Unreachable '+s+' '+delta.length());
- const bend=Math.acos(delta.length()/1.58);
+ const len=Math.min(1.5799,delta.length());
+ const bend=Math.acos(len/1.58);
  hip.quaternion.setFromUnitVectors(down,delta.normalize());
  hip.rotateX(-bend);knee.rotation.set(2*bend,0,0);
  ankle.quaternion.copy(knee.getWorldQuaternion(new T.Quaternion()).invert().multiply(facing));

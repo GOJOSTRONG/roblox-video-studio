@@ -67,9 +67,10 @@ write('Fight keys.csv',[cols,...rows]);
 write('Fight samples.csv',[['Move','Frame','Episode seconds','Move seconds','From pose','Master curve'],...bake]);
 fs.writeFileSync(out+'/cache/foley.json',JSON.stringify(sounds));
 export function beat(f){
- const index=moves.findLastIndex(m=>m.start<=f);
- const {name,start,length,poses}=moves[index],at=f-start;
- const k=Math.min(poses.length-2,poses.findLastIndex(p=>p.at<=at));
+ const fc=Math.max(first,Math.min(last-1e-4,f));
+ const index=Math.max(0,moves.findLastIndex(m=>m.start<=fc));
+ const {name,start,length,poses}=moves[index],at=fc-start;
+ const k=Math.max(0,Math.min(poses.length-2,poses.findLastIndex(p=>p.at<=at)));
  const a=poses[k],b=poses[k+1],span=b.at-a.at;
  // Hips move first. The chest and hands catch up before the contact pose.
  function phase(lag){
@@ -83,5 +84,5 @@ export function beat(f){
    return values[k]+(values[k+1]-values[k])*u;
  };
  const held=a.curve==='hold';
- return {name,index,at,length,k,mix,phase,held,time:held?a.at:at,frame:held?start+a.at:f};
+ return {name,index,at,length,k,mix,phase,held,time:held?a.at:at,frame:held?start+a.at:fc};
 }

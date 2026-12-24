@@ -110,8 +110,9 @@ export function fight(S,state,f,burst){
  S.accentPoint.intensity=0;
  function contact(key,p,power=1,floor=false){
    const dt=B.at-key;
-   if(dt===0)state.origin=p.clone();
-   if(dt<0||dt>10)return;
+   const tag=B.index*100+key;
+   if(dt>=0&&dt<0.75&&state.lastOriginTag!==tag){state.origin=p.clone();state.lastOriginTag=tag;}
+   if(dt<0||dt>10||!state.origin)return;
    burst((f-dt)/30,state.origin,power);
    fx.wave(state.origin,dt,floor);
    const jolt=dt<2?0:sin((dt-1)*2.1)*Math.exp(-.44*(dt-2))*power;
@@ -327,7 +328,7 @@ function arena(S,r,fx,B,contact){
    const target=core().add(V(-.19*k,.19*(i-5),.61));
    const lock=clamp(drive);
    r.root.position.addScaledVector(target.clone().sub(hand()),lock*(heavy?1-recoil:1));
-   if((i===4&&t<=3)||(heavy&&t===14))stance(r,r.root.position.x,r.root.position.z,PI);
+   if((i===4&&t<=3)||(heavy&&t>=13.99))stance(r,r.root.position.x,r.root.position.z,PI);
    else {
      const scissor=sin((clock-48)*.126);
      tuck(r,'L',.43+.97*scissor,1.21+.41*scissor,.23*scissor);

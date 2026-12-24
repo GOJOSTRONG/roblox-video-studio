@@ -15,7 +15,12 @@ export function dress(S){
 }
 export function direct(S,t,f,duel){
  action(S,t,f,duel);
- for(const end of hua?[134]:[141,158])if(f>=end*30&&f<=end*30+2)S.gradePass.uniforms.uImpactFlash.value=[1,2,0][f-end*30];
+ const fps=score.fps||30;
+ const fl=fps>=50?[1,1,2,2,0]:[1,2,0];
+ for(const end of hua?[134]:[141,158]){
+   const df=f-Math.round(end*fps);
+   if(df>=0&&df<fl.length)S.gradePass.uniforms.uImpactFlash.value=fl[df];
+ }
 }
 const {sin,cos,PI,abs,max,min}=Math,V=(...v)=>new T.Vector3(...v),wp=o=>o.getWorldPosition(V());
 const cl=x=>max(0,min(x,1)),ease=x=>(x=cl(x),x*x*(3-2*x));
@@ -254,7 +259,7 @@ function action(S,t,f,duel){
     }
   }
  }else combat(S,t,id,p,q,hit,view,follow,burst);
- fight(S,duel,f,burst);
+ fight(S,duel,t*30,burst);
 }
 // Keep the cleaver's grip and cutting edge on the two actors.
 function cleave(weapon,hand,edge){
