@@ -315,14 +315,30 @@ jobs:
           CLEAN_MP4="out/export/shorts-9x16/$SLUG-clean.mp4"
           FINAL_MP4="out/export/shorts-9x16/$SLUG.mp4"
 
-          # Pre-AAC alimiter ensures post-AAC true peak stays safely <= -1.0 dBTP!
+          # 4x-oversampled true-peak limiter + adaptive post-AAC ceiling loop guarantees TP <= -1.0 dBFS!
+          MASTER_AAC="master-safe.m4a"
+          CEIL=-2.8
+          PASS=0
+          for attempt in 1 2 3 4; do
+            ffmpeg -y -loglevel error -i "$AUDIO" \
+              -af "aresample=192000,alimiter=limit=${CEIL}dB:attack=1:release=60:level=disabled,aresample=48000" \
+              -c:a aac -b:a 256k -ar 48000 "$MASTER_AAC"
+            EBU_T=$(ffmpeg -hide_banner -nostats -i "$MASTER_AAC" -af ebur128=peak=true -f null - 2>&1)
+            TP_T=$(echo "$EBU_T" | grep -E "Peak:" | tail -n 1 | awk '{print $2}')
+            echo "Audio attempt #$attempt (ceil=${CEIL}dB): post-AAC TP=${TP_T} dBFS"
+            if python3 -c "import sys; sys.exit(0 if float('$TP_T') <= -1.0 else 1)"; then
+              PASS=1
+              break
+            fi
+            CEIL=$(python3 -c "print(round(float('$CEIL') - max(0.8, float('$TP_T') + 1.4), 2))")
+          done
+          test "$PASS" = "1" || { echo "Failed to hit post-AAC TP <= -1.0 dBFS"; exit 1; }
+
           ffmpeg -y -loglevel error \
             -f concat -safe 0 -i concat.txt \
-            -i "$AUDIO" \
+            -i "$MASTER_AAC" \
             -map 0:v:0 -map 1:a:0 \
-            -c:v copy \
-            -af "alimiter=limit=-1.8dB:attack=2:release=40:level=disabled" \
-            -c:a aac -b:a 192k -ar 48000 \
+            -c:v copy -c:a copy \
             -shortest -movflags +faststart \
             "$CLEAN_MP4"
 
