@@ -526,8 +526,9 @@ function applyEp3Upgrades(t) {
     briggs.armR.rotation.set(armRX, 0, 0.22);
     briggs.armL.rotation.set(armLX, 0.2, -0.28);
     const footShake = dt >= 2.35 && dt < 2.75 ? Math.sin(t * 78) * 0.22 * (1 - (dt - 2.35) / 0.40) : 0;
-    camera.position.set(-2.2 + footShake, 3.35 + Math.abs(footShake) * 0.5, 2.6 + dt * 0.12);
-    camera.lookAt(bx, 2.65 + yOff * 0.35, bz);
+    // Unobstructed front-side flank (+X, z=8.8 -> 100% clear of Goblin King stalking at z=0.8..4.2!)
+    camera.position.set(-1.5 + footShake, 3.15 + Math.abs(footShake) * 0.5, 8.8 + dt * 0.14);
+    camera.lookAt(bx, 2.45 + yOff * 0.35, bz);
   }
 
   // ---- 8. SC 11-12 (120..137s): Calm apartment breathing & sharp siren turn ----
