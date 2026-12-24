@@ -79,6 +79,8 @@ def motes():
             o = obj(d['group'], name + ' | layer', me, parent)
             me.materials.append(mat)
             o.visible_shadow = False
+            o.visible_diffuse = False
+            o.visible_glossy = False
             visibility(o, d)
             times = sorted({f for start in range(0, CUT['frames'], period) for f in (start, start + period // 4, start + period // 2, start + period * 3 // 4, start + period - 1)})
             keys = []

@@ -328,7 +328,7 @@ function register(o, group, name, parent = -1) {
         aoMap: m.aoMap?.name?.startsWith('textures/') ? m.aoMap.name : '',
         normStrength: m.normalScale?.x ?? 1.0,
         repeat: map?.repeat ? map.repeat.toArray() : [1, 1],
-        flip: map?.flipY === false,
+        flip: kind === 'face_dual' ? true : (map?.flipY === false),
         alphaMask: Boolean(m.alphaTest > 0),
         transparent: Boolean(m.transparent),
         skin: hm ? skinByRole[hm.role] : [0.95, 0.82, 0.72],

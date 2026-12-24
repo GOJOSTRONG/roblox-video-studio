@@ -61,17 +61,17 @@ r.resolution_y = 1920
 r.resolution_percentage = 100
 r.engine = 'CYCLES'
 s.cycles.device = 'CPU'
-s.cycles.samples = 14
+s.cycles.samples = 12
 s.cycles.max_bounces = 2
 s.cycles.diffuse_bounces = 1
 s.cycles.glossy_bounces = 1
-s.cycles.transmission_bounces = 2
-s.cycles.transparent_max_bounces = 6
+s.cycles.transmission_bounces = 0
+s.cycles.transparent_max_bounces = 4
 s.cycles.volume_bounces = 0
 s.cycles.use_denoising = True
-s.cycles.sample_clamp_indirect = 4.0
+s.cycles.sample_clamp_indirect = 3.5
 s.cycles.use_adaptive_sampling = True
-s.cycles.adaptive_threshold = 0.03
+s.cycles.adaptive_threshold = 0.045
 r.use_persistent_data = True
 r.image_settings.file_format = 'PNG'
 r.filepath = '//frames/RG_'
@@ -521,8 +521,12 @@ for idx, d in enumerate(CUT['objects']):
         s.camera = o
     if 'line' in d:
         o.visible_shadow = False
+        o.visible_diffuse = False
+        o.visible_glossy = False
     if 'geo' in d and CUT['materials'][str(d['mat'])]['kind'] in ('flame', 'flat', 'panel', 'gate', 'arc', 'rays'):
         o.visible_shadow = False
+        o.visible_diffuse = False
+        o.visible_glossy = False
 
 print(f'Built {len(objects)} nodes (REAL Red Gate choreography + Full PBR + Dual-Layer faces!)', flush=True)
 

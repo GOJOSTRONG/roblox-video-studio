@@ -115,7 +115,7 @@ def main():
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error",
         "-i", str(clean_mp4),
-        "-vf", f"ass='{preview_ass}':fontsdir='{args.fonts_dir}'",
+        "-vf", f"scale=1080:1920:flags=lanczos,ass='{preview_ass}':fontsdir='{args.fonts_dir}'",
         "-r", fps_rate, "-vsync", "cfr",
         "-c:v", "libx264", "-crf", "13", "-preset", "medium", "-pix_fmt", "yuv420p",
         "-c:a", "copy", "-movflags", "+faststart", str(out_mp4),

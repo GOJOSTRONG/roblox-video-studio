@@ -219,11 +219,11 @@ jobs:
     needs: prepare
     if: ${{ needs.prepare.outputs.mode == 'preview' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -256,14 +256,14 @@ jobs:
           tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
           rm -f /tmp/blender.tar.xz
 
-      - name: Render Preview Shard ${{ matrix.shard }}/16
+      - name: Render Preview Shard ${{ matrix.shard }}/32
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           BLEND="prep-dl/projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
           mkdir -p "projects/$SLUG/qc"
           /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
             -P scripts/render_ep3_preview.py -- \
-            --shard=${{ matrix.shard }}/16 \
+            --shard=${{ matrix.shard }}/32 \
             --percent=${{ needs.prepare.outputs.percent }} \
             --samples=${{ needs.prepare.outputs.samples }} \
             --out="projects/$SLUG/qc/preview-shard-${{ matrix.shard }}.mp4"
@@ -305,7 +305,7 @@ jobs:
           mkdir -p out/preview out/qc
           python3 scripts/stitch_ep3_preview.py \
             --work-dir "$PWD/work" \
-            --shards 16 \
+            --shards 32 \
             --audio "$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav" \
             --ass "$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass" \
             --fonts-dir "$PWD/assets/fonts" \
