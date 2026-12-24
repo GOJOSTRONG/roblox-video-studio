@@ -202,18 +202,51 @@ function resolveDualFace(role, origKey, t) {
   return { tuple: [eyes, mouth, fx], speaking: Boolean(spkMouth) };
 }
 
-// Subtle alive micro-acting during standing/dialogue scenes (never alters duel/catch/kick contact locks!)
-function applyMicroActing(t) {
+// ---------------------------------------------------------------------------
+// High-Craft Animation Upgrades (Sword Handling, Monster Blasts, Briggs Struggle)
+// ---------------------------------------------------------------------------
+const _V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
+const _clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
+const _smooth = (x) => { x = _clamp(x); return x * x * (3 - 2 * x); };
+const _outCubic = (x) => { x = _clamp(x); return 1 - (1 - x) ** 3; };
+const _lerp = (a, b, u) => a + (b - a) * u;
+
+// Lock hunter_sword / broken_sword_hilt Grip (local y=-0.37) DEAD CENTER in Briggs's palm!
+const _swPos = new T.Vector3();
+const _swQuat = new T.Quaternion();
+const _swLocalQ = new T.Quaternion();
+const _swEuler = new T.Euler();
+const _swUp = new T.Vector3();
+
+function holdSwordInHand(prop, handSocket, pitch = 1.28, yaw = 0.0, roll = 0.0, gripOffset = 0.34) {
+  if (!prop || !prop.visible || !handSocket) return;
+  handSocket.updateWorldMatrix(true, false);
+  handSocket.getWorldPosition(_swPos);
+  handSocket.getWorldQuaternion(_swQuat);
+  _swEuler.set(pitch, yaw, roll, 'XYZ');
+  _swLocalQ.setFromEuler(_swEuler);
+  prop.quaternion.copy(_swQuat).multiply(_swLocalQ);
+  // Shift along blade +Y so Grip (y=-0.37) sits squarely inside palm & Gold Guard (y=+0.04) rests on knuckles!
+  _swUp.set(0, 1, 0).applyQuaternion(prop.quaternion);
+  prop.position.copy(_swPos).addScaledVector(_swUp, gripOffset);
+}
+
+function applyEp3Upgrades(t) {
   const { hero_hunter: gary, hunter_leader: briggs, hunter_tank: tank, hunter_archer: archer, hunter_rogue: rogue } = CHARS;
   const breath = (ph) => Math.sin(t * 2.6 + ph) * 0.028;
-  // Sc 01B Briggs swagger beat (5..10s): cocky head nod + talking hand bounce!
+
+  // ---- 1. SC 01B (5.0..10.0s): Clean saber shoulder/side grip + swagger nod ----
   if (t >= 5.0 && t < 10.0 && briggs.root.visible) {
     const talking = Boolean(activeSpeakerMouth('hunter_leader', t));
     briggs.head.rotation.x += (talking ? 0.055 * Math.sin(t * 14) : 0.02 * Math.sin(t * 2.4));
     briggs.head.rotation.z += 0.045 * Math.sin(t * 2.1);
     briggs.torso.position.y += breath(0.0);
+    // Natural confident saber hold angled cleanly at his side (never floating behind shoulder!)
+    briggs.armR.rotation.set(-0.58 + (talking ? 0.08 * Math.sin(t * 7.5) : 0), 0.14, 0.22);
+    briggs.armL.rotation.set(-0.22, 0, -0.18);
   }
-  // Sc 02 Red Gate shock recoil (10..21s): startled breathing & trembling shoulders
+
+  // ---- 2. SC 02 (10..21s): Startled recoil & heavy panicked breathing ----
   if (t >= 10.0 && t < 21.0) {
     for (const [i, ch] of [briggs, tank, archer, rogue].entries()) {
       if (!ch.root.visible) continue;
@@ -221,12 +254,284 @@ function applyMicroActing(t) {
       ch.head.rotation.y += 0.05 * Math.sin(t * 3.8 + i * 1.7);
     }
   }
-  // Sc 11-12 Quiet capsule bedroom & siren wake (120..137s): calm breathing + sharp head snap on siren
+
+  // ---- 3. SC 05 (53.0..60.0s): REAL Monster Shockwave Blast Hurling Tank Airborne + Bounce + Recovery! ----
+  if (t >= 53.0 && t < 60.0) {
+    const dt = t - 53.0;
+    if (tank.root.visible) {
+      // Phase A (0..1.15s): Explosive parabolic tumble backward with arms & legs flailing wildly!
+      // Phase B (1.15..1.75s): Hard stone skid & double-bounce!
+      // Phase C (1.75..7.00s): Breathless heaving on obsidian stone trying weakly to prop elbow up!
+      if (dt < 1.15) {
+        const u = dt / 1.15;
+        const fly = _outCubic(u);
+        tank.root.position.set(-1.6 - fly * 5.2, Math.sin(u * Math.PI) * 4.4, 3.2 + fly * 10.8);
+        tank.root.rotation.set(-u * 2.35, Math.PI + u * 0.55, u * 0.85);
+        tank.armL.rotation.set(-2.25 + 0.45 * Math.sin(dt * 18), 0, -0.65);
+        tank.armR.rotation.set(-2.05 - 0.45 * Math.sin(dt * 18), 0, 0.65);
+        tank.legL.rotation.set(-0.85 + 0.55 * Math.sin(dt * 16), 0, -0.18);
+        tank.legR.rotation.set(-0.45 - 0.55 * Math.sin(dt * 16), 0, 0.18);
+      } else if (dt < 1.78) {
+        const b = (dt - 1.15) / 0.63;
+        const bounceY = Math.abs(Math.sin(b * Math.PI * 2.0)) * (1 - b) * 1.15;
+        tank.root.position.set(-6.8 - b * 1.6, 0.35 + bounceY, 14.0 + b * 2.1);
+        tank.root.rotation.set(-Math.PI * 0.48 + bounceY * 0.18, Math.PI + 0.55, 0.25 * (1 - b));
+        tank.armL.rotation.set(-1.45, 0, -0.55);
+        tank.armR.rotation.set(-1.25, 0, 0.55);
+        tank.legL.rotation.set(-0.32, 0, -0.12);
+        tank.legR.rotation.set(-0.18, 0, 0.12);
+      } else {
+        const r = dt - 1.78;
+        const heave = Math.sin(r * 4.6) * 0.06;
+        tank.root.position.set(-8.4, 0.32, 16.1);
+        tank.root.rotation.set(-Math.PI * 0.48 + heave, Math.PI + 0.55, 0.08 * Math.sin(r * 2.2));
+        tank.head.rotation.set(0.32 + 0.12 * Math.sin(r * 3.1), 0.18 * Math.sin(r * 1.7), 0);
+        tank.armL.rotation.set(-0.85 - 0.25 * Math.sin(r * 2.4), 0, -0.42);
+        tank.armR.rotation.set(-1.15 + 0.22 * Math.sin(r * 2.4), 0, 0.35);
+      }
+    }
+    // Briggs braces & skids backward shielding his eyes from the shockwave blast!
+    if (briggs.root.visible) {
+      const recoil = _outCubic(_clamp(dt / 0.85));
+      briggs.root.position.set(4.6 + recoil * 1.4, 0, 4.4 + recoil * 2.4);
+      briggs.torso.rotation.set(0.28 * (1 - 0.4 * recoil), 0, 0);
+      briggs.armL.rotation.set(-1.65, 0.35, -0.45);
+      briggs.armR.rotation.set(-0.95, 0, 0.28);
+    }
+    // Amplify fiery blast shockwave ring right at impact!
+    if (REFS.shockRing && REFS.shockMat && dt < 0.95) {
+      REFS.shockRing.visible = true;
+      REFS.shockRing.rotation.set(-Math.PI * 0.5, 0, 0);
+      REFS.shockRing.position.set(-1.0, 0.45 + dt * 0.4, 2.2);
+      REFS.shockRing.scale.setScalar(1.2 + _outCubic(dt / 0.95) * 14.5);
+      REFS.shockMat.opacity = Math.max(0, 0.92 * (1 - dt / 0.95));
+    }
+  }
+
+  // ---- 4. SC 07A (73.0..79.0s): REAL Colossal Monster Backhand Blast Throwing Rogue & Archer! ----
+  if (t >= 73.0 && t < 79.0) {
+    const dt = t - 73.55; // Blast connects right at 73.55s!
+    // Continuous camera pan starting cleanly at shot 07A (73.00s) -> tracks windup -> blast -> tumbling teammates!
+    const camU = _smooth(_clamp((t - 73.0) / 3.0));
+    camera.position.set(_lerp(-8.8, 2.2, camU), _lerp(5.4, 4.4, camU), _lerp(13.4, 15.8, camU));
+    camera.lookAt(_lerp(1.4, 9.8, camU), _lerp(4.4, 2.2, camU), _lerp(0.2, 6.8, camU));
+    if (dt >= 0) {
+      // Expanding monster blast shockwave & fiery flash at swipe point!
+      if (REFS.shockRing && REFS.shockMat && dt < 0.90) {
+        REFS.shockRing.visible = true;
+        REFS.shockRing.position.set(1.6, 3.0, -0.4);
+        REFS.shockRing.rotation.set(Math.PI * 0.35, 0.35, 0);
+        REFS.shockRing.scale.setScalar(1.0 + _outCubic(dt / 0.90) * 13.5);
+        REFS.shockMat.opacity = Math.max(0, 0.88 * (1 - dt / 0.90));
+      }
+      // Scatter basalt debris from the monster blast impact!
+      for (let i = 0; i < (REFS.arenaShards || []).length; i++) {
+        const sh = REFS.arenaShards[i];
+        if (dt < 1.8) {
+          sh.visible = true;
+          const a = sh.userData.ang;
+          const spd = sh.userData.spd * 1.25;
+          sh.position.set(1.8 + Math.cos(a) * spd * dt, Math.max(0.25, 2.4 + sh.userData.vy * dt - 8.8 * dt * dt), -0.4 + Math.sin(a) * spd * dt);
+          sh.rotation.set(dt * 8 + i, dt * 6, dt * 9);
+        }
+      }
+      // Animate BOTH Rogue & Archer hurled airborne -> full tumble -> skid bounce -> desperate hands-and-knees scramble!
+      const blastVictim = (ch, x0, z0, x1, z1, peakY, dur, spinSign) => {
+        if (!ch || !ch.root.visible) return;
+        if (dt < dur) {
+          const u = dt / dur;
+          const f = _outCubic(u);
+          ch.root.position.set(_lerp(x0, x1, f), Math.sin(u * Math.PI) * peakY + 0.35 * u, _lerp(z0, z1, f));
+          ch.root.rotation.set(u * Math.PI * 1.45, 0.5 + u * 1.8 * spinSign, -u * Math.PI * 1.35 * spinSign);
+          ch.armL.rotation.set(-2.3 + 0.5 * Math.sin(dt * 20), 0, -0.75);
+          ch.armR.rotation.set(-2.1 - 0.5 * Math.sin(dt * 20), 0, 0.75);
+          ch.legL.rotation.set(-0.9 + 0.6 * Math.sin(dt * 18), 0, -0.2);
+          ch.legR.rotation.set(-0.5 - 0.6 * Math.sin(dt * 18), 0, 0.2);
+        } else if (dt < dur + 0.65) {
+          const b = (dt - dur) / 0.65;
+          const by = Math.abs(Math.sin(b * Math.PI * 2.0)) * (1 - b) * 1.05;
+          ch.root.position.set(x1 + b * 1.8, 0.35 + by, z1 + b * 1.4);
+          ch.root.rotation.set(-Math.PI * 0.46, 0.4, 0.25 * (1 - b) * spinSign);
+          ch.armL.rotation.set(-1.3, 0, -0.4);
+          ch.armR.rotation.set(-1.2, 0, 0.4);
+        } else {
+          // Desperately pushing up onto trembling knees & scrambling backward in terror!
+          const s = _clamp((dt - dur - 0.65) / 1.8);
+          const scr = _smooth(s);
+          ch.root.position.set(x1 + 1.8 + scr * 0.8, _lerp(0.32, -0.58, scr), z1 + 1.4 + scr * 1.5);
+          ch.root.rotation.set(_lerp(-Math.PI * 0.46, 0.38, scr), _lerp(0.4, Math.PI + 0.45 * spinSign, scr), 0);
+          ch.torso.rotation.set(0.42 * scr, 0.14 * Math.sin(t * 9), 0);
+          ch.head.rotation.set(-0.35 * scr, 0.22 * Math.sin(t * 7), 0);
+          ch.armL.rotation.set(-1.15 - 0.25 * Math.sin(t * 10), 0, -0.22);
+          ch.armR.rotation.set(-1.15 + 0.25 * Math.sin(t * 10), 0, 0.22);
+          ch.legL.rotation.set(-1.18 * scr, 0, 0);
+          ch.legR.rotation.set(-0.92 * scr, 0, 0);
+        }
+      };
+      blastVictim(rogue, 2.0, -0.4, 9.6, 5.8, 4.9, 1.32, 1);
+      blastVictim(archer, 4.4, 2.2, 11.6, 8.2, 3.9, 1.24, -1);
+    }
+  }
+
+  // ---- 5. SC 08B (91.0..97.0s): Briggs Knees Buckling -> Sword-Crutch Struggle to Stand Up! ----
+  if (t >= 91.0 && t < 97.0 && briggs.root.visible) {
+    const dt = t - 91.0;
+    const tremble = Math.sin(t * 46) * 0.042;
+    let yOff = 0, kneeL = 0, kneeR = 0, torsoPitch = 0, armRX = -0.8, armLX = -0.4, headX = 0;
+    if (dt < 1.6) {
+      // Drops hard onto one knee under A-rank crimson gravity!
+      const u = _outCubic(dt / 1.6);
+      yOff = _lerp(-0.08, -0.74, u);
+      kneeL = _lerp(-0.15, -1.25, u);
+      kneeR = _lerp(-0.10, -0.85, u);
+      torsoPitch = _lerp(0.12, 0.56, u);
+      armRX = _lerp(-0.75, -0.35, u); // Driving sword tip down into stone as a crutch!
+      armLX = _lerp(-0.25, -0.95, u); // Hand pressing hard on trembling thigh
+      headX = 0.25 * u;
+    } else if (dt < 4.1) {
+      // Straining with everything he has to push himself back up — legs & arms trembling!
+      const u = _smooth((dt - 1.6) / 2.5);
+      const strainPulse = Math.sin(t * 14) * 0.04;
+      yOff = _lerp(-0.74, -0.18, u) + strainPulse;
+      kneeL = _lerp(-1.25, -0.38, u);
+      kneeR = _lerp(-0.85, -0.30, u);
+      torsoPitch = _lerp(0.56, 0.22, u) + Math.sin(t * 9) * 0.04;
+      armRX = _lerp(-0.35, -0.88, u);
+      armLX = _lerp(-0.95, -0.52, u);
+      headX = _lerp(0.25, -0.12, u);
+    } else {
+      // Knees buckle halfway again — jaw clenched refusing to go down!
+      const u = _smooth((dt - 4.1) / 1.9);
+      yOff = _lerp(-0.18, -0.48, u) + Math.sin(t * 11) * 0.035;
+      kneeL = _lerp(-0.38, -0.84, u);
+      kneeR = _lerp(-0.30, -0.72, u);
+      torsoPitch = _lerp(0.22, 0.42, u);
+      armRX = _lerp(-0.88, -1.12, u);
+      armLX = _lerp(-0.52, -0.78, u);
+      headX = 0.14;
+    }
+    briggs.root.position.set(tremble, yOff, 3.6);
+    briggs.root.rotation.set(0, 0.28, tremble * 0.8);
+    briggs.torso.rotation.set(torsoPitch, 0.08 * Math.sin(t * 6), tremble * 1.4);
+    briggs.head.rotation.set(headX + 0.05 * Math.sin(t * 9), -0.18, tremble * 1.2);
+    briggs.legL.rotation.set(kneeL, 0, -0.12);
+    briggs.legR.rotation.set(kneeR, 0, 0.12);
+    briggs.armR.rotation.set(armRX, 0, 0.16);
+    briggs.armL.rotation.set(armLX, 0.25, -0.22);
+    camera.position.set(2.1, 2.95 + yOff * 0.3, 8.2);
+    camera.lookAt(0.0, 2.55 + yOff * 0.5, 3.6);
+  }
+
+  // ---- 6. SC 09D/E (104.4..110.0s): Pillar Slump -> Tries to Push Off Floor -> Arm Gives Out! ----
+  if (t >= 104.4 && t < 110.0 && briggs.root.visible) {
+    const dt = t - 104.4;
+    const tremble = Math.sin(t * 44) * 0.038;
+    let yOff = -0.82, torsoX = 0.35, armRX = -0.7, armLX = -0.6, legL = -1.2, legR = -1.0, headX = 0.2;
+    if (dt < 1.3) {
+      // Slides down cracked Impact Pillar clutching dented gold pauldron!
+      const u = _outCubic(dt / 1.3);
+      yOff = _lerp(0.0, -0.86, u);
+      torsoX = _lerp(-0.22, 0.36, u);
+      armLX = _lerp(-0.4, -1.25, u); // Left hand gripping caved-in pauldron/chest!
+      armRX = _lerp(-0.9, -0.52, u);
+      legL = _lerp(-0.3, -1.28, u);
+      legR = _lerp(-0.2, -1.02, u);
+      headX = 0.28 * u;
+    } else if (dt < 3.6) {
+      // Struggles violently to push himself up off the stone with trembling right arm!
+      const u = _smooth((dt - 1.3) / 2.3);
+      yOff = _lerp(-0.86, -0.34, u) + Math.sin(t * 16) * 0.035;
+      torsoX = _lerp(0.36, 0.52, u);
+      armRX = _lerp(-0.52, -1.08, u); // Pressing broken hilt into ground to lever up
+      armLX = _lerp(-1.25, -0.95, u);
+      legL = _lerp(-1.28, -0.78, u);
+      legR = _lerp(-1.02, -0.58, u);
+      headX = _lerp(0.28, -0.10, u);
+    } else {
+      // Right arm buckles & gives out under pain — collapses hard back onto one knee, panting!
+      const u = _outCubic(_clamp((dt - 3.6) / 0.75));
+      const pant = Math.sin(t * 7.5) * 0.055;
+      yOff = _lerp(-0.34, -0.84, u);
+      torsoX = _lerp(0.52, 0.24, u) + pant;
+      armRX = _lerp(-1.08, -0.58, u);
+      armLX = -1.18;
+      legL = _lerp(-0.78, -1.32, u);
+      legR = _lerp(-0.58, -1.12, u);
+      headX = 0.22 + pant;
+    }
+    briggs.root.position.set(-7.6 + tremble, yOff, 9.2);
+    briggs.root.rotation.set(0, 0.72, tremble * 0.7);
+    briggs.torso.rotation.set(torsoX, 0, tremble * 1.2);
+    briggs.head.rotation.set(headX, 0.14 * Math.sin(t * 4.5), tremble);
+    briggs.legL.rotation.set(legL, 0, -0.14);
+    briggs.legR.rotation.set(legR, 0, 0.14);
+    briggs.armR.rotation.set(armRX, 0, 0.20);
+    briggs.armL.rotation.set(armLX, 0.45, -0.32);
+    camera.position.set(-3.4, 2.75, 13.8 - 0.25 * dt);
+    camera.lookAt(-7.6, 2.15 + yOff * 0.45, 9.2);
+  }
+
+  // ---- 7. SC 10A (110.0..115.0s): Second Desperate Attempt to Stand Up -> Collapses on Giant Footstep! ----
+  if (t >= 110.0 && t < 115.0 && briggs.root.visible) {
+    const dt = t - 110.0;
+    const tremble = Math.sin(t * 48) * 0.042;
+    let yOff = -0.84, bx = -7.6, bz = 9.0, torsoX = 0.28, legL = -1.3, legR = -1.1, armRX = -0.65, armLX = -0.85, headX = -0.18;
+    if (dt < 2.35) {
+      // Plants one boot & fights with shaking arms to stand up facing the approaching Goblin King!
+      const u = _smooth(dt / 2.35);
+      yOff = _lerp(-0.84, -0.22, u) + Math.sin(t * 15) * 0.04;
+      torsoX = _lerp(0.45, 0.24, u);
+      legL = _lerp(-1.32, -0.42, u);
+      legR = _lerp(-1.08, -0.35, u);
+      armRX = _lerp(-0.55, -1.18, u);
+      armLX = _lerp(-1.12, -0.78, u);
+      headX = _lerp(0.15, -0.28, u);
+    } else if (dt < 3.15) {
+      // THUNDEROUS GOBLIN KING FOOTSTEP SHAKES STONE -> Briggs's weak knee gives out completely!
+      const u = _outCubic((dt - 2.35) / 0.80);
+      yOff = _lerp(-0.22, -0.86, u);
+      bx = _lerp(-7.6, -8.3, u);
+      bz = _lerp(9.0, 9.4, u);
+      torsoX = _lerp(0.24, -0.26, u);
+      legL = _lerp(-0.42, -1.36, u);
+      legR = _lerp(-0.35, -1.14, u);
+      armRX = _lerp(-1.18, -0.62, u);
+      armLX = _lerp(-0.78, -1.35, u); // Catches himself backward on stone!
+      headX = -0.32;
+    } else {
+      // Scrambles/drags backward in terror clutching broken hilt as shadow looms overhead!
+      const u = _smooth((dt - 3.15) / 1.85);
+      const scoot = Math.sin(dt * 9.0) * 0.08;
+      yOff = -0.86 + Math.abs(scoot) * 0.4;
+      bx = _lerp(-8.3, -9.2, u);
+      bz = _lerp(9.4, 9.9, u);
+      torsoX = -0.26 + scoot;
+      legL = -1.34 + scoot * 1.4;
+      legR = -1.12 - scoot * 1.4;
+      armRX = -0.65;
+      armLX = -1.25 - scoot * 1.5;
+      headX = -0.38;
+    }
+    briggs.root.position.set(bx + tremble, yOff, bz);
+    briggs.root.rotation.set(0, 2.35, tremble * 0.8);
+    briggs.torso.rotation.set(torsoX, 0, tremble * 1.3);
+    briggs.head.rotation.set(headX, 0.10 * Math.sin(t * 7), tremble);
+    briggs.legL.rotation.set(legL, 0, -0.14);
+    briggs.legR.rotation.set(legR, 0, 0.14);
+    briggs.armR.rotation.set(armRX, 0, 0.22);
+    briggs.armL.rotation.set(armLX, 0.2, -0.28);
+    const footShake = dt >= 2.35 && dt < 2.75 ? Math.sin(t * 78) * 0.22 * (1 - (dt - 2.35) / 0.40) : 0;
+    camera.position.set(-4.3 + footShake, 2.55 + Math.abs(footShake) * 0.5, 4.9 + dt * 0.15);
+    camera.lookAt(bx, 2.25 + yOff * 0.4, bz);
+  }
+
+  // ---- 8. SC 11-12 (120..137s): Calm apartment breathing & sharp siren turn ----
   if (t >= 120.0 && t < 137.0 && gary.root.visible) {
     gary.torso.position.y += breath(0.4);
     if (t >= 125.0 && t < 131.0) gary.head.rotation.z += 0.03 * Math.sin(t * 1.8);
   }
-  // Sc 16 Golden sunrise payback (166..177s): living breathing + subtle head emphasis on Gary's iconic quote!
+
+  // ---- 9. SC 16 (166..177s): Living golden sunrise breathing + Gary quote nod ----
   if (t >= 166.0) {
     if (gary.root.visible) {
       const talking = Boolean(activeSpeakerMouth('hero_hunter', t));
@@ -236,6 +541,31 @@ function applyMicroActing(t) {
     if (briggs.root.visible) {
       briggs.torso.position.y += breath(1.4) * 1.3;
       briggs.head.rotation.y += 0.025 * Math.sin(t * 2.5);
+    }
+  }
+
+  // ---- 10. GLOBAL BRIGGS SWORD & BROKEN HILT PALM-LOCK FIX (ZERO FLOATING OR WRIST CLIPPING!) ----
+  if (briggs.root.visible && briggs.handR) {
+    briggs.root.updateMatrixWorld(true);
+    if (PROPS.hunter_sword && PROPS.hunter_sword.visible) {
+      // Natural forward saber grip matched to each scene's arm pose!
+      if (t < 10.0) {
+        // Sc 01 walk & 01B swagger close-up: saber held upright-forward neatly in palm!
+        holdSwordInHand(PROPS.hunter_sword, briggs.handR, 1.05, 0.0, 0.08, 0.34);
+      } else if (t >= 91.0 && t < 97.0) {
+        // Sc 08B sword-crutch struggle: tip planted downward into stone supporting Briggs!
+        holdSwordInHand(PROPS.hunter_sword, briggs.handR, 2.75, 0.0, 0.0, 0.34);
+      } else if ((t >= 60.0 && t < 73.0) || (t >= 84.0 && t < 91.0)) {
+        // Sc 06 & Sc 08A rapid 10-slash flurry: aggressive forward-extended saber slash grip!
+        holdSwordInHand(PROPS.hunter_sword, briggs.handR, 1.48, 0.0, 0.05, 0.34);
+      } else {
+        // Sc 04 charge/vault, Sc 05 recoil, Sc 07 shock, Sc 09A parry guard!
+        holdSwordInHand(PROPS.hunter_sword, briggs.handR, 1.32, 0.0, 0.04, 0.34);
+      }
+    }
+    if (PROPS.broken_sword_hilt && PROPS.broken_sword_hilt.visible) {
+      // Keep broken sword stub cleanly gripped in Briggs's right palm (Sc 09B, 10, 16)!
+      holdSwordInHand(PROPS.broken_sword_hilt, briggs.handR, 1.25, 0.0, 0.06, 0.22);
     }
   }
 }
@@ -371,7 +701,7 @@ for (let f = 0; f < totalFrames; f++) {
   const t = f / FPS;
   S.applyTimeline(t);
   direct(S, t, f, duel);
-  applyMicroActing(t);
+  applyEp3Upgrades(t);
   scene.updateMatrixWorld(true);
 
   const isCut = shotStartSet.has(f);
