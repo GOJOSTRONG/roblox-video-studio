@@ -327,22 +327,24 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         applyWalk(tank, t + 0.3, -2.5, cz + 1.2, PI, 2.1, 0, 0.06);
         applyWalk(archer, t + 0.7, 2.5, cz + 1.4, PI, 2.2, 0, 0.05);
         applyWalk(rogue, t + 1.1, 0.2, cz + 3.0, PI, 2.4, 0, 0.08);
-        if (id.startsWith('01A')) setCam(2.8 - 0.6 * p, 4.2, 10.6 - 1.2 * p, 0, 4.4, -3.5, 58);
+        // Always frame squad from FRONT / 3/4-FRONT so faces & blue portal read cleanly (zero back-of-head!)
+        if (id.startsWith('01A')) setCam(5.4 - 0.8 * p, 4.9, cz - 5.8, -0.3, 4.4, cz + 0.6, 56);
         else if (id.startsWith('01B_1')) setCam(-1.4, 4.5, cz - 4.0, 0, 4.4, cz, 44);
         else if (id.startsWith('01B_2')) setCam(1.9 - 0.5 * p, 4.6, cz - 3.6, 0, 4.5, cz - 1.2, 46);
-        else setCam(3.2 - 0.6 * p, 4.4, cz + 3.8, 0, 4.3, -5.0, 52);
+        else setCam(-3.8 + 0.6 * p, 4.8, cz - 4.8, 0.2, 4.4, cz + 0.4, 52);
       } else {
         setDualFace(briggs, 'eyes_briggs_shock', talkMouth(t, 'mouth_gasp_terror', 'mouth_o_small', 'mouth_wide_shout', 9.0), 'fx_sweat');
         setDualFace(tank, 'eyes_tank_shock', 'mouth_gasp_terror', 'fx_sweat');
         setDualFace(archer, 'eyes_archer_terror', 'mouth_gasp_terror', 'fx_terror_shadow');
         setDualFace(rogue, 'eyes_rogue_shock', 'mouth_o_small', 'fx_sweat');
-        applyAlivePose(briggs, t, 0, -1.2, PI, { crouch: 0.16, armR: [-0.85, 0.2, 0.2], wind: 0.55 });
-        applyAlivePose(tank, t, -2.6, 0.2, PI + 0.2, { armL: [-0.8, 0, -0.25], wind: 0.55 });
-        applyAlivePose(archer, t, 2.6, 0.4, PI - 0.2, { wind: 0.55 });
-        applyAlivePose(rogue, t, 0.2, 2.0, PI, { wind: 0.55 });
+        applyAlivePose(briggs, t, -0.2, -1.6, PI, { crouch: 0.16, armR: [-0.85, 0.2, 0.2], wind: 0.55 });
+        applyAlivePose(tank, t, -2.8, -0.6, PI + 0.2, { armL: [-0.8, 0, -0.25], wind: 0.55 });
+        applyAlivePose(archer, t, 2.8, -0.4, PI - 0.2, { wind: 0.55 });
+        applyAlivePose(rogue, t, 0.4, 0.8, PI, { wind: 0.55 });
         const redShake = t >= 14.6 ? 0.12 * sin(t * 72) * pulse(t, 14.8, 0.35) : 0;
-        if (t >= 14.6) setCam(0.2 + redShake, 4.7, 5.8 - 0.5 * p, 0, 4.8, -1.6, 54);
-        else setCam(-2.6 + 0.6 * p, 4.2, 4.2 - 0.5 * p, 0, 4.4, -4.5, 56);
+        // Front-diagonal framing shows all 4 shocked faces + blood-crimson portal + Red Gate Override!
+        if (t >= 14.6) setCam(5.4 - 0.6 * p + redShake, 5.1, -5.2, -0.2, 4.5, -0.6, 58);
+        else setCam(-5.8 + 0.8 * p, 5.0, -4.6, 0.2, 4.4, -0.8, 58);
       }
 
     // =======================================================================
@@ -373,7 +375,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         });
         REFS.magmaCracks.forEach((c) => { c.material.opacity = seg(t, 21.5, 25.0) * 0.55; });
         const droneU = seg(t, 21.0, 35.8);
-        setCam(13.5 * cos(droneU * 1.15), 14.5 - 5.5 * droneU, 12.5 - 4.0 * droneU, 0, 6.2 + 1.8 * droneU, -6.5, 58 - 6 * droneU);
+        // Stay strictly INSIDE the 22.0u pillar ring on the clear -X flank — unobstructed 12m Goblin King reveal!
+        setCam(-11.4 * cos(droneU * 1.15 - 0.25), 11.8 - 5.2 * droneU, 10.6 * sin(droneU * 1.15 + 0.75) - 0.8, 0, 5.8 + 1.2 * droneU, -6.5, 58 - 6 * droneU);
       } else if (t < 60.0) {
         // Sc 04-05: Squad charge + Cleaver smash cracks Tank's Tower Shield in HALF!
         briggs.root.visible = tank.root.visible = archer.root.visible = rogue.root.visible = true;
@@ -402,7 +405,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         }
         if (f >= 3180 && f <= 3183) gradePass.uniforms.uImpactFlash.value = f < 3182 ? 1.0 : 2.0;
         const j = 0.22 * pulse(t, 53.02, 0.14) * sin(t * 78);
-        setCam(6.4 - 2.2 * p + j, 5.2 + 0.8 * p, 10.6 - 1.4 * p, 0, 3.8, -1.6, 58);
+        // Cross-court 3/4 side-front angle: clear view of Goblin King cleaver splitting Tank's shield + squad faces!
+        setCam(-9.2 + 1.4 * p + j, 5.0 + 0.5 * p, 0.8 - 1.2 * p, -0.4, 3.8, -0.6, 58);
       } else if (t < 84.0) {
         // Sc 06-07: Briggs 10-slash flurry + backhand swat + squad panics & flees!
         briggs.root.visible = true; PROPS.hunter_sword.visible = true;
@@ -427,7 +431,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         if (sin(cyc * 1.8) > 0.72) {
           clashSpark.visible = true; clashSpark.position.set(1.0 * sin(cyc * 0.25), 3.6, -2.2); clashSpark.scale.setScalar(1.3);
         }
-        setCam(flee ? -6.5 + 2.0 * p : 6.2 - 1.2 * p, 4.6, flee ? 12.0 : 6.8, 0, 3.8, flee ? 5.0 : -1.8, 56);
+        // Clear side-front framing for both Briggs flurry AND panicking fleeing squad!
+        setCam(flee ? -7.2 + 1.4 * p : -8.2 + 1.0 * p, 4.6, flee ? 12.4 : -0.6, 0, 3.8, flee ? 5.6 : -2.2, 56);
       } else {
         // Sc 08-10: Solo desperate barrage -> Dent Pauldron + Snap Sword + Pillar Slam + Looming Doom!
         briggs.root.visible = true;
@@ -441,8 +446,8 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
           brokenTip.rotation.set(tu * 14, tu * 9, tu * 11);
         }
         const slamU = seg(t, 102.8, 104.2);
-        const bx = crushed ? 1.4 + 4.4 * slamU : 0.4;
-        const bz = crushed ? 1.4 + 3.6 * slamU : 0.6;
+        const bx = crushed ? 1.4 + 6.4 * slamU : 0.4;
+        const bz = crushed ? 1.4 + 2.4 * slamU : 0.6;
         setDualFace(briggs, crushed ? 'eyes_briggs_strain' : 'eyes_briggs_fierce', crushed ? 'mouth_gasp_terror' : 'mouth_grit_teeth', crushed ? 'fx_bruise_dust' : 'fx_sweat');
         setDualFace(boss, 'eyes_goblin_fierce', t >= 115.0 ? 'mouth_fang_roar' : 'mouth_fang_snarl');
         applyAlivePose(briggs, t, bx, bz, PI, {
@@ -460,8 +465,10 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
         });
         if (f >= 6180 && f <= 6183) gradePass.uniforms.uImpactFlash.value = f < 6182 ? 1.0 : 2.0;
         const j = 0.22 * pulse(t, 103.05, 0.14) * sin(t * 76);
-        if (t >= 115.0) setCam(bx + 2.4, 3.0, bz + 4.8, 0, 7.6, -2.0, 60); // Towering overhead cleaver doom!
-        else setCam(5.4 - 1.2 * p + j, 4.4, 8.8 - 1.0 * p, bx * 0.6, 3.4, bz * 0.5, 54);
+        // Unobstructed front-side shots showing Briggs's dented pauldron + broken blade & towering Goblin King doom!
+        if (t >= 115.0) setCam(-5.8 + 0.8 * p, 3.2, 1.8, 1.8, 6.4, -1.8, 62);
+        else if (crushed) setCam(bx - 4.4 + j, 3.8, bz - 4.6, bx, 3.1, bz, 50);
+        else setCam(-7.6 + 1.0 * p, 4.4, -0.4, 0.4, 3.8, -1.2, 54);
       }
 
     // =======================================================================
@@ -554,12 +561,14 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
           applyAlivePose(briggs, t, 2.2, 4.4, PI, { crouch: 0.55, lean: -0.38 });
         }
         if (f >= 8460 && f <= 8463) gradePass.uniforms.uImpactFlash.value = f < 8462 ? 1.0 : 2.0; // Catch #1!
-        setCam(6.2 - 1.4 * p, 4.4 + gy * 0.55, 7.6 - 0.8 * p, 0, 4.6 + gy * 0.45, -1.5, 56);
+        // Wide unobstructed 3/4 side battle view — clearly shows Gary barehand-catching cleaver, vaulting, and crown kick!
+        if (t >= 149.86) setCam(-7.8 + 1.0 * p, 4.4 + gy * 0.35, -0.4, 0.2, 6.2 + gy * 0.35, -2.6, 60);
+        else setCam(-8.4 + 0.8 * p, 4.6 + gy * 0.45, -0.2, 0, 4.4 + gy * 0.45, -1.6, 58);
       } else if (t < 157.4) {
-        // Sc 15A: Authored continuous 60fps 4-Dash + 4-Hit M1 Combo!
+        // Sc 15A: Authored continuous 60fps 4-Dash + 4-Hit M1 Combo! (Unobstructed -X flank!)
         boss.root.visible = true; PROPS.goblin_cleaver.visible = true;
         applyDashAndM1Combo(t - 154.0, { gary, boss, fx: fightFX, setDualFace, gradePass, f });
-        setCam(7.8 - 1.2 * p, 4.4, 8.2 - 1.0 * p, 0, 4.0, -0.8, 58);
+        setCam(-9.2 + 1.0 * p, 4.6, 1.4 - 1.2 * p, 0, 4.2, -1.2, 58);
       } else if (t < 166.0) {
         // Sc 15B-15E: Coil SILENCE #2 -> One-Strike Qi Palm Core Detonation -> Golden Core Roll!
         boss.root.visible = true; PROPS.goblin_cleaver.visible = true;
@@ -583,14 +592,15 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
           looseCore.rotation.set(dt * 5, dt * 7, 0);
         }
         if (f >= 9480 && f <= 9483) gradePass.uniforms.uImpactFlash.value = f < 9482 ? 1.0 : 2.0; // Final hit #2!
-        setCam(hit ? 2.4 - 0.8 * p : 6.4, hit ? 3.2 : 4.2, hit ? 7.6 : 6.8, 0, hit ? 2.2 : 3.8, hit ? 1.8 : -1.2, 54);
+        // Dramatic side anime clash angle showing Qi palm detonation, falling boss & rolling golden core!
+        setCam(hit ? -8.6 + 0.8 * p : -7.6, hit ? 3.8 : 4.2, hit ? 1.2 : 0.6, 0, hit ? 3.6 : 4.0, hit ? -1.4 : -1.2, 56);
       } else {
         // Sc 16: Golden Sunrise Payback — "Carry my bags, Briggs, and try not to die." + living hold!
         briggs.root.visible = true;
         looseCore.visible = true;
         heavyPack.visible = true;
-        looseCore.position.set(-0.6, 0.36, 2.4);
-        heavyPack.position.set(1.15, 0.90, 2.35);
+        looseCore.position.set(-0.2, 0.36, 2.4);
+        heavyPack.position.set(1.55, 0.90, 2.35);
         heavyPack.rotation.set(0.10, -0.45, 0);
 
         setDualFace(gary, blinkEye(t, 'eyes_gary_gold_half_lid', 'eyes_gary_gold_blink', 3.1),
@@ -598,10 +608,10 @@ export async function createPart3Scene({ loadGLB, loadTex, shots = [] }) {
           'fx_qi_gold_flare');
         setDualFace(briggs, blinkEye(t, 'eyes_briggs_shock', 'eyes_briggs_blink', 3.6, 0.8), 'mouth_o_small', 'fx_bruise_dust');
 
-        applyAlivePose(gary, t, -0.6, 0.2, 0.14, { headPitch: 0.14, armL: [-0.22, 0, -0.22], wind: 0.28 });
-        applyAlivePose(briggs, t, 1.5, 3.8, PI + 0.35, { crouch: 0.56, lean: -0.28, headPitch: -0.24, wind: 0.24 });
-        if (id.startsWith('16C')) setCam(-0.8 + 0.3 * p, 4.4, 6.2 - 0.5 * p, -0.35, 4.3, 0.4, 46);
-        else setCam(-0.4 + 0.3 * p, 3.8, 8.8 - 0.6 * p, 0.2, 3.4, 1.4, 52);
+        applyAlivePose(gary, t, -1.35, 0.4, 0.16, { headPitch: 0.14, armL: [-0.22, 0, -0.22], wind: 0.28 });
+        applyAlivePose(briggs, t, 2.15, 3.0, PI + 0.42, { crouch: 0.56, lean: -0.28, headPitch: -0.24, wind: 0.24 });
+        if (id.startsWith('16C')) setCam(-1.5 + 0.3 * p, 4.4, 6.4 - 0.5 * p, -1.2, 4.3, 0.4, 46);
+        else setCam(-2.6 + 0.5 * p, 4.2, 9.6 - 0.6 * p, 0.3, 3.0, 2.0, 56);
       }
     }
   }

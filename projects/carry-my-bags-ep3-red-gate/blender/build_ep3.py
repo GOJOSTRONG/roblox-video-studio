@@ -333,9 +333,9 @@ def energy(nt, b, m):
         wave = node(nt, 'ShaderNodeTexWave', -585, -180)
         wave.wave_type = 'RINGS'
         wave.rings_direction = 'Z'
-        wave.inputs['Scale'].default_value = 3.2
-        wave.inputs['Distortion'].default_value = 6.5
-        wave.inputs['Detail'].default_value = 5.0
+        wave.inputs['Scale'].default_value = 5.4
+        wave.inputs['Distortion'].default_value = 4.2
+        wave.inputs['Detail'].default_value = 6.0
         animate(wave.inputs['Phase Offset'], 'default_value', [(0, 0.0), (total_f // 2, dur_sec * 3.7), (total_f, dur_sec * 7.4)])
         sub = node(nt, 'ShaderNodeVectorMath', -1080, -180)
         sub.operation = 'SUBTRACT'

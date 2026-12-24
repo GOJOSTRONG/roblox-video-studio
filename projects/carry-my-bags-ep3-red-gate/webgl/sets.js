@@ -166,28 +166,32 @@ export function buildAllEp3Sets(scene, { PROPS, tex }) {
   addBox(s2, 52, 1.2, 52, mObsidianFloor, 0, -0.6, 0, 'ColosseumFloor');
   addPlane(s2, 24, 24, mCrackedArena, 0, 0.02, 0, 'ArenaCenterCracks', -Math.PI * 0.5, 0, 0);
 
-  // Magma fissures recessed cleanly below floor surface (Y = 0.035 — zero Z-fighting!)
+  // Magma fissures recessed cleanly below floor surface with jagged organic offsets (zero neon X lines!)
   REFS.magmaCracks = [];
-  const mCrackGlow = flatMat('MagmaCrackMat', 0xff5a18, 0xff4208, 3.8, true, 0.0);
-  for (let i = 0; i < 8; i++) {
-    const ang = (i / 8) * Math.PI * 2 + 0.2;
-    const len = 7.4 + (i % 2) * 2.2;
-    const cr = addBox(s2, 0.24, 0.04, len, mCrackGlow, Math.sin(ang) * (len * 0.52), 0.035, Math.cos(ang) * (len * 0.52), `FaultCrack_${i}`, 0, ang, 0);
+  const mCrackGlow = flatMat('MagmaCrackMat', 0xff5a14, 0xff3b06, 2.35, true, 0.0);
+  const crackSpecs = [
+    [-4.2, -5.0, 0.35, 8.6, 0.18], [3.8, -6.2, -0.48, 7.8, 0.16],
+    [-7.4,  1.2, 1.15, 6.4, 0.14], [6.2, -0.8, -1.05, 7.2, 0.16],
+    [-2.4,  6.8, 0.72, 6.8, 0.15], [4.5,  7.4, -0.64, 5.8, 0.14],
+    [ 0.6, -10.5, 0.12, 6.2, 0.20], [-8.8, -7.2, 0.85, 5.4, 0.15],
+  ];
+  crackSpecs.forEach(([cx, cz, ang, len, wid], i) => {
+    const cr = addBox(s2, wid, 0.035, len, mCrackGlow, cx, 0.035, cz, `FaultCrack_${i}`, 0, ang, 0);
     REFS.magmaCracks.push(cr);
-  }
+  });
 
-  // Towering ring of 10 PBR stone colosseum columns + perimeter magma walls
+  // Towering ring of 10 PBR stone colosseum columns pushed wide (radius 22.0) — zero camera blocking!
   REFS.brazierFlames = [];
   for (let i = 0; i < 10; i++) {
     const ang = (i / 10) * Math.PI * 2 + 0.31;
-    const rad = 18.5;
+    const rad = 22.0;
     const px = Math.sin(ang) * rad;
     const pz = Math.cos(ang) * rad;
     addCyl(s2, 1.15, 1.45, 18.0, 12, mPillar, px, 9.0, pz, `ArenaPillar_${i}`);
     addBox(s2, 3.2, 0.9, 3.2, mDarkSteel, px, 0.45, pz, `PillarBase_${i}`);
     if (i % 2 === 0) {
-      const bx = Math.sin(ang) * 14.5;
-      const bz = Math.cos(ang) * 14.5;
+      const bx = Math.sin(ang) * 16.5;
+      const bz = Math.cos(ang) * 16.5;
       addCyl(s2, 0.82, 0.52, 1.4, 10, mDarkSteel, bx, 0.7, bz, `Brazier_${i}`);
       const fl = new THREE.Mesh(new THREE.ConeGeometry(0.68, 2.2, 8), mFlame);
       fl.position.set(bx, 2.3, bz);
@@ -203,8 +207,8 @@ export function buildAllEp3Sets(scene, { PROPS, tex }) {
   addBox(s2, 2.4, 16, 52, mDungeonStone,  24.5, 8.0, 0, 'ColWallE');
   addBox(s2, 18, 0.25, 4.5, mMagmaBasalt, 0, 0.08, -19.5, 'MagmaTrenchN');
 
-  // Impact Pillar where Briggs slams in Sc 09 (clearly framed at X=6.8, Z=5.8)
-  addCyl(s2, 1.15, 1.32, 14.0, 12, mPillar, 6.8, 7.0, 5.8, 'BriggsImpactPillar');
+  // Impact Pillar placed cleanly off camera lanes (right flank behind Briggs slam!)
+  addCyl(s2, 1.15, 1.32, 14.0, 12, mPillar, 9.8, 7.0, 4.4, 'BriggsImpactPillar');
 
   // Locked red exit vortex behind squad (Z = +20.2) — shatters open in golden dawn Sc 16!
   const exitDisc = new THREE.Mesh(new THREE.CircleGeometry(4.4, 32), mGateDisc);
