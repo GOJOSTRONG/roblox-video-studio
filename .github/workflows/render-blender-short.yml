@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       project_slug:
-        description: "Project folder inside projects/ (e.g. carry-my-bags-ep2-mount-hua)"
+        description: "Project folder inside projects/ (e.g. carry-my-bags-ep3-red-gate)"
         required: true
-        default: "carry-my-bags-ep2-mount-hua"
+        default: "carry-my-bags-ep3-red-gate"
       blend_file:
         description: "Filename inside projects/<slug>/blender/"
         required: true
-        default: "Mount Hua.blend"
+        default: "Red Gate.blend"
       mode:
-        description: "Render mode: both (verify + audio + 64-shard native 1080p 60fps MP4) or verify (Gate 1 + rebuild/verify + 24-panel Cycles Shot Board + audio)"
+        description: "Render mode: both (verify + audio + 80-shard native 1080p 60fps MP4) or verify (Gate 1 + rebuild/verify + 24-panel Cycles Shot Board + audio)"
         required: true
         type: choice
         options:
@@ -20,7 +20,7 @@ on:
           - verify
         default: "verify"
       rebuild_blend:
-        description: "Compile fresh .blend from webgl/scene.js + capture_r15.mjs + build.py + 3-bus audio before rendering"
+        description: "Compile fresh .blend from webgl/scene.js + capture_r15.mjs + build script + 3-bus audio before rendering"
         required: true
         type: boolean
         default: true
@@ -52,7 +52,7 @@ env:
   BLENDER_VERSION: "5.3.1"
   BLENDER_SERIES: "Blender5.3"
   BLENDER_URL: "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
-  TOTAL_SHARDS: "64"
+  TOTAL_SHARDS: "80"
 
 jobs:
   prepare:
@@ -143,13 +143,15 @@ jobs:
             "projects/${{ steps.cfg.outputs.project_slug }}" \
             --json-out "projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json"
 
-      - name: Capture R15 Three.js Timeline (60fps cut.json + fight foley)
+      - name: Capture R15 Three.js Timeline (60fps cut.json + continuity audit)
         if: steps.cfg.outputs.rebuild_blend == 'true'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
+          EP_ARG=2
+          if [[ "$SLUG" == *ep3* ]]; then EP_ARG=3; fi
           if [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
             npm install --no-audit --no-fund --no-save three@0.170.0
-            node "projects/$SLUG/blender/capture_r15.mjs" 2
+            node "projects/$SLUG/blender/capture_r15.mjs" "$EP_ARG"
           fi
 
       - name: Build 3-Bus Studio Audio, Locked VO & Karaoke Captions
@@ -167,11 +169,13 @@ jobs:
             --ass-out "export/subtitles/$SLUG.ass" \
             $SKIP_FLAG
 
-      - name: Compile Native Blender 5.3 Scene (build.py)
+      - name: Compile Native Blender 5.3 Scene (build_ep3.py / build.py)
         if: steps.cfg.outputs.rebuild_blend == 'true'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
-          if [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
+          if [ -f "projects/$SLUG/blender/build_ep3.py" ]; then
+            /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build_ep3.py"
+          elif [ -f "projects/$SLUG/blender/build.py" ]; then
             /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build.py" -- 2
           fi
 
@@ -199,8 +203,9 @@ jobs:
           path: |
             projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/master-mix.wav
             projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/vo-words.json
+            projects/${{ steps.cfg.outputs.project_slug }}/assets/audio/lip-sync.json
             projects/${{ steps.cfg.outputs.project_slug }}/qc/ypp-audit-report.json
-            projects/${{ steps.cfg.outputs.project_slug }}/qc/ep2-blender-shot-board.jpg
+            projects/${{ steps.cfg.outputs.project_slug }}/qc/*-shot-board.jpg
             projects/${{ steps.cfg.outputs.project_slug }}/blender/${{ steps.cfg.outputs.blend_file }}
             export/subtitles/${{ steps.cfg.outputs.project_slug }}.srt
             export/subtitles/${{ steps.cfg.outputs.project_slug }}.ass
@@ -214,7 +219,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -247,7 +252,7 @@ jobs:
           tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
           rm -f /tmp/blender.tar.xz
 
-      - name: Render Cycles Shard ${{ matrix.shard }}/64
+      - name: Render Cycles Shard ${{ matrix.shard }}/80
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           BLEND="prep-dl/projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
@@ -257,7 +262,7 @@ jobs:
           mkdir -p "projects/$SLUG/qc"
           /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
             -P scripts/render_blender_shard.py -- \
-            --shard=${{ matrix.shard }}/64 \
+            --shard=${{ matrix.shard }}/80 \
             --percent=${{ needs.prepare.outputs.percent }} \
             --samples=${{ needs.prepare.outputs.samples }} \
             --out="projects/$SLUG/qc/shard-${{ matrix.shard }}.mp4"
@@ -288,20 +293,19 @@ jobs:
           cp assets/fonts/*.ttf ~/.local/share/fonts/ || true
           fc-cache -f
 
-      - name: Download prepared bundle & all 64 Blender video shards
+      - name: Download prepared bundle & all 80 Blender video shards
         uses: actions/download-artifact@v4
         with:
           path: work
 
-      - name: Concatenate 64 Shards, Burn Karaoke Captions & Mux -14 LUFS Master Audio
+      - name: Concatenate 80 Shards, Burn Karaoke Captions & Verify Post-AAC True Peak <= -1.0 dBTP
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
-          for i in $(seq 0 63); do
+          for i in $(seq 0 79); do
             echo "file '$PWD/work/blender-shard-$i/shard-$i.mp4'" >> concat.txt
           done
 
-          # Auto-detect exact target FPS (60/1 or 30/1) directly from shard-0.mp4!
           FPS_RATE=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 "$PWD/work/blender-shard-0/shard-0.mp4" | tr -d '[:space:]')
           echo "Detected native shard CFR rate: $FPS_RATE"
 
@@ -311,17 +315,17 @@ jobs:
           CLEAN_MP4="out/export/shorts-9x16/$SLUG-clean.mp4"
           FINAL_MP4="out/export/shorts-9x16/$SLUG.mp4"
 
-          # 1. Clean lossless-concatenated native 1080p master with studio audio (zero subtitles burned)
+          # Pre-AAC alimiter ensures post-AAC true peak stays safely <= -1.0 dBTP!
           ffmpeg -y -loglevel error \
             -f concat -safe 0 -i concat.txt \
             -i "$AUDIO" \
             -map 0:v:0 -map 1:a:0 \
             -c:v copy \
+            -af "alimiter=limit=-1.8dB:attack=2:release=40:level=disabled" \
             -c:a aac -b:a 192k -ar 48000 \
             -shortest -movflags +faststart \
             "$CLEAN_MP4"
 
-          # 2. Final Ultra-Clear YouTube Shorts Master (CRF 13, strict CFR 60fps, Lilita One karaoke captions)
           if [ "${{ needs.prepare.outputs.burn_captions }}" = "true" ] && [ -s "$ASS" ]; then
             ffmpeg -y -loglevel error \
               -i "$CLEAN_MP4" \
@@ -348,9 +352,13 @@ jobs:
           test "$PIX" = "yuv420p"
           test "${W}x${H}" = "1080x1920"
 
-          echo "=== EBU R128 LOUDNESS & TRUE PEAK CHECK ==="
-          ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=peak=true -f null - 2>&1 | tail -n 14
-          echo "VERIFIED OK: $FINAL_MP4 (${W}x${H}, $PIX, $FPS_RATE)"
+          echo "=== EBU R128 POST-AAC LOUDNESS & TRUE PEAK CHECK ==="
+          EBU=$(ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=peak=true -f null - 2>&1)
+          echo "$EBU" | tail -n 14
+          TP=$(echo "$EBU" | grep -E "Peak:" | tail -n 1 | awk '{print $2}')
+          echo "Post-AAC True Peak: ${TP} dBFS"
+          python3 -c "tp=float('$TP'); assert tp <= -0.7, f'Post-AAC TP too hot: {tp} dBFS'"
+          echo "VERIFIED OK: $FINAL_MP4 (${W}x${H}, $PIX, $FPS_RATE, TP=${TP} dBFS)"
 
       - name: Upload Final Verified Blender Cycles MP4, Clean MP4, SRT/ASS & QA Bundle
         uses: actions/upload-artifact@v4

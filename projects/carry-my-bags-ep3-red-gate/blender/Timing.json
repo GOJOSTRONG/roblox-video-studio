@@ -1,6 +1,6 @@
 {
   "ep": 3,
-  "duration": 177,
+  "duration": 177.0,
   "drops": {
     "catch": [
       140.38,
@@ -17,7 +17,7 @@
       "scene": 1,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Briggs swaggered toward a shimmering blue C-rank gate with his handpicked hunter squad.",
+      "text": "Briggs led his squad toward a blue C-rank gate.",
       "pause": 0.3,
       "start": 0,
       "end": 5
@@ -27,7 +27,7 @@
       "scene": 1,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Easy gold, easy clear, no deadweight porters slowing us down today. Let's go!",
+      "text": "Easy gold, zero deadweight porters today. Let's go!",
       "pause": 0.34,
       "start": 5,
       "end": 10
@@ -37,7 +37,7 @@
       "scene": 2,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "The moment their boots touched obsidian stone, the blue portal inverted blood-crimson and slammed shut.",
+      "text": "Boots hit obsidian. The blue portal flipped crimson and shut.",
       "pause": 0.28,
       "start": 10,
       "end": 15
@@ -47,7 +47,7 @@
       "scene": 2,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Wrist scanners shrieked crimson, rank overridden. Not C-rank. An A-rank Red Gate. Zero exit until the boss falls.",
+      "text": "Scanners shrieked. A-rank Red Gate! Zero exit until the boss falls.",
       "pause": 0.36,
       "start": 15,
       "end": 21
@@ -57,7 +57,7 @@
       "scene": 3,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "High above the shattered colosseum, magma fissures split the stone as a colossal shadow rose from smoke.",
+      "text": "Magma split the arena as a colossal shadow rose from smoke.",
       "pause": 0.32,
       "start": 21,
       "end": 27
@@ -67,7 +67,7 @@
       "scene": 3,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Twelve meters of scarred emerald muscle, jagged iron crown, torn crimson war-cloak, blazing chest core, and a notched bone war-cleaver, the Enormous Goblin King.",
+      "text": "Twelve meters of scarred emerald muscle, iron crown, crimson cloak, blazing core, and notched cleaver\u2014the Goblin King.",
       "pause": 0.42,
       "start": 27,
       "end": 36
@@ -77,7 +77,7 @@
       "scene": 4,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Briggs roared and charged first, tank lifting a steel tower shield, archer loosing flaming arrows, rogue darting underneath.",
+      "text": "Briggs charged first\u2014shield raised, flaming arrows flying, rogue slipping beneath.",
       "pause": 0.3,
       "start": 36,
       "end": 42
@@ -87,7 +87,7 @@
       "scene": 4,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Briggs vaulted off basalt rubble and drove his gilded saber straight down at the titan's wrist!",
+      "text": "He vaulted rubble and drove his gilded blade at the titan's wrist!",
       "pause": 0.3,
       "start": 42,
       "end": 48
@@ -97,7 +97,7 @@
       "scene": 5,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "The Goblin King snarled and brought its colossal cleaver crashing down like a falling tower.",
+      "text": "The giant snarled and slammed its cleaver like a falling tower.",
       "pause": 0.26,
       "start": 48,
       "end": 53
@@ -107,7 +107,7 @@
       "scene": 5,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Obsidian erupted in shockwaves, the tank's steel tower shield cracked dead in half, hurling him tumbling across the arena!",
+      "text": "Obsidian erupted! The steel tower shield split in half, hurling the tank across stone!",
       "pause": 0.34,
       "start": 53,
       "end": 60
@@ -117,7 +117,7 @@
       "scene": 6,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Refusing to fold, Briggs rolled under the recoil and unleashed a frantic ten-slash combo across the monster's shins and gauntlets.",
+      "text": "Briggs rolled low and fired a frantic ten-slash flurry at its shins!",
       "pause": 0.3,
       "start": 60,
       "end": 66
@@ -127,7 +127,7 @@
       "scene": 6,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Sparks showered off stone-hard hide, every blow ringing hollow while Briggs's wrists burned from pure impact shock!",
+      "text": "Sparks flew off iron hide while Briggs's wrists burned from pure shock!",
       "pause": 0.32,
       "start": 66,
       "end": 73
@@ -137,7 +137,7 @@
       "scene": 7,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "One monstrous backhand swatted both rogue and archer into shattered rubble. Pure panic swallowed the squad.",
+      "text": "One colossal backhand sent rogue and archer crashing into rubble.",
       "pause": 0.28,
       "start": 73,
       "end": 79
@@ -147,7 +147,7 @@
       "scene": 7,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "We're dead! they screamed, scrambling toward the locked red vortex and leaving Briggs completely alone!",
+      "text": "We're finished! they screamed, fleeing for the sealed gate\u2014leaving Briggs alone.",
       "pause": 0.34,
       "start": 79,
       "end": 84
@@ -157,7 +157,7 @@
       "scene": 8,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Sweat stinging his eyes, Briggs lunged back into the dust, parrying a downward chop, spinning low, hacking desperately at the cleaver.",
+      "text": "Briggs lunged back in\u2014parrying chops, spinning low, hacking desperately at steel.",
       "pause": 0.3,
       "start": 84,
       "end": 91
@@ -167,7 +167,7 @@
       "scene": 8,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "His knees buckled under A-rank pressure, lungs burning, muscles tearing just to survive two brutal minutes!",
+      "text": "His knees buckled under A-rank pressure, barely surviving two brutal minutes!",
       "pause": 0.34,
       "start": 91,
       "end": 97
@@ -177,7 +177,7 @@
       "scene": 9,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Then his boot slipped on loose basalt. The Goblin King whipped a brutal sideways sweep right into Briggs's guard.",
+      "text": "His boot slipped on basalt. One sideways sweep smashed his guard!",
       "pause": 0.26,
       "start": 97,
       "end": 103
@@ -187,7 +187,7 @@
       "scene": 9,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "His prized gold pauldron caved inward, his steel blade snapped cleanly in two, and his body slammed into a pillar!",
+      "text": "His gold pauldron caved inward, his blade snapped cleanly, and stone caught his back!",
       "pause": 0.34,
       "start": 103,
       "end": 110
@@ -197,7 +197,7 @@
       "scene": 10,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Coughing dust beside his broken hilt, Briggs dragged himself backward as thunderous footsteps closed in.",
+      "text": "Dragging his broken hilt back, Briggs watched heavy footsteps close in.",
       "pause": 0.3,
       "start": 110,
       "end": 115
@@ -207,7 +207,7 @@
       "scene": 10,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "The Goblin King towered overhead, roaring tusks gleaming, lifting its colossal war-cleaver for the kill.",
+      "text": "Tusks gleaming overhead, the giant raised its cleaver for the final blow.",
       "pause": 0.44,
       "start": 115,
       "end": 120
@@ -227,7 +227,7 @@
       "scene": 11,
       "rate": "+12%",
       "pitch": "+34Hz",
-      "text": "He raised one calm palm, golden Mount Hua qi curling cleanly through real-world air. His power came home.",
+      "text": "Golden Mount Hua qi curled above his palm. His power came home.",
       "pause": 0.36,
       "start": 125,
       "end": 131
@@ -237,7 +237,7 @@
       "scene": 12,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Red A-rank sirens flashed across his window. Gary's eyes lit cold, and he vanished into the night.",
+      "text": "Red sirens lit his window. Gary's eyes flared cold\u2014and he bolted into night.",
       "pause": 0.26,
       "start": 131,
       "end": 137
@@ -247,7 +247,7 @@
       "scene": 13,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Back inside the arena, the cleaver plunged inches from Briggs's skull.",
+      "text": "The cleaver dropped inches from Briggs.",
       "pause": 0.1,
       "start": 137,
       "end": 140.38
@@ -266,7 +266,7 @@
       "scene": 13,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "A cyan flash tore the dust! Gary caught the colossal cleaver, barehanded!",
+      "text": "Cyan flash! Gary caught the giant cleaver barehanded!",
       "pause": 0.26,
       "start": 141,
       "end": 145
@@ -276,7 +276,7 @@
       "scene": 14,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "In milliseconds, Gary vaulted up the iron shaft, sprinted its shoulder, and landed a spinning plum-blossom kick, blasting the iron crown across the stone!",
+      "text": "He vaulted the iron shaft, sprinted the shoulder, and spun a plum-blossom kick\u2014sending the crown flying!",
       "pause": 0.26,
       "start": 145,
       "end": 154
@@ -286,7 +286,7 @@
       "scene": 15,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Furious, the crownless giant lunged. Gary dropped into one calm Mount Hua stance.",
+      "text": "The crownless giant lunged. Gary dropped low.",
       "pause": 0.1,
       "start": 154,
       "end": 157.4
@@ -305,7 +305,7 @@
       "scene": 15,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "One blinding qi palm pierced its core! The Goblin King crashed flat, spitting a blazing golden A-rank core to Gary's boot.",
+      "text": "One qi palm pierced its core! The giant fell, rolling a golden A-rank core to Gary's boot!",
       "pause": 0.36,
       "start": 158,
       "end": 166
@@ -315,7 +315,7 @@
       "scene": 16,
       "rate": "+16%",
       "pitch": "+38Hz",
-      "text": "Golden sunrise poured through the shattering gate as trembling Briggs stared up beside his dented pauldron.",
+      "text": "Sunrise broke the shattered gate while Briggs stared beside his dented pauldron.",
       "pause": 0.3,
       "start": 166,
       "end": 172
@@ -325,7 +325,7 @@
       "scene": 16,
       "rate": "+14%",
       "pitch": "+36Hz",
-      "text": "Gary smirked down coldly. Carry my bags, Briggs, and try not to die.",
+      "text": "Carry my bags, Briggs, and try not to die.",
       "pause": 1.8,
       "start": 172,
       "end": 177
@@ -415,389 +415,705 @@
   ],
   "shots": [
     {
-      "id": "01A",
+      "id": "01A_1",
       "frame": 0,
-      "start": 0,
-      "end": 5,
+      "start": 0.0,
+      "end": 2.5,
       "sample": 75
     },
     {
-      "id": "01B",
+      "id": "01A_2",
       "frame": 150,
-      "start": 5,
-      "end": 10,
+      "start": 2.5,
+      "end": 5.0,
       "sample": 225
     },
     {
-      "id": "02A",
+      "id": "01B_1",
       "frame": 300,
-      "start": 10,
+      "start": 5.0,
+      "end": 7.5,
+      "sample": 375
+    },
+    {
+      "id": "01B_2",
+      "frame": 450,
+      "start": 7.5,
+      "end": 10.0,
+      "sample": 525
+    },
+    {
+      "id": "02A_1",
+      "frame": 600,
+      "start": 10.0,
+      "end": 12.3,
+      "sample": 669
+    },
+    {
+      "id": "02A_2",
+      "frame": 738,
+      "start": 12.3,
       "end": 14.6,
-      "sample": 369
+      "sample": 807
     },
     {
-      "id": "02B",
-      "frame": 438,
+      "id": "02B_1",
+      "frame": 876,
       "start": 14.6,
-      "end": 21,
-      "sample": 534
+      "end": 17.8,
+      "sample": 972
     },
     {
-      "id": "03A",
-      "frame": 630,
-      "start": 21,
-      "end": 28.8,
-      "sample": 747
+      "id": "02B_2",
+      "frame": 1068,
+      "start": 17.8,
+      "end": 21.0,
+      "sample": 1164
     },
     {
-      "id": "03B",
-      "frame": 864,
-      "start": 28.8,
-      "end": 32.7,
-      "sample": 922
-    },
-    {
-      "id": "03C",
-      "frame": 981,
-      "start": 32.7,
-      "end": 36,
-      "sample": 1030
-    },
-    {
-      "id": "04A",
-      "frame": 1080,
-      "start": 36,
-      "end": 39,
-      "sample": 1125
-    },
-    {
-      "id": "04B",
-      "frame": 1170,
-      "start": 39,
-      "end": 42,
-      "sample": 1215
-    },
-    {
-      "id": "04C",
+      "id": "03A_1",
       "frame": 1260,
-      "start": 42,
-      "end": 45,
-      "sample": 1305
+      "start": 21.0,
+      "end": 23.6,
+      "sample": 1338
     },
     {
-      "id": "04D",
-      "frame": 1350,
-      "start": 45,
-      "end": 48,
-      "sample": 1395
+      "id": "03A_2",
+      "frame": 1416,
+      "start": 23.6,
+      "end": 26.2,
+      "sample": 1494
     },
     {
-      "id": "05A",
-      "frame": 1440,
-      "start": 48,
-      "end": 51,
-      "sample": 1485
+      "id": "03A_3",
+      "frame": 1572,
+      "start": 26.2,
+      "end": 28.8,
+      "sample": 1650
+    },
+    {
+      "id": "03B_1",
+      "frame": 1728,
+      "start": 28.8,
+      "end": 30.75,
+      "sample": 1786
+    },
+    {
+      "id": "03B_2",
+      "frame": 1845,
+      "start": 30.75,
+      "end": 32.7,
+      "sample": 1903
+    },
+    {
+      "id": "03C_1",
+      "frame": 1962,
+      "start": 32.7,
+      "end": 34.35,
+      "sample": 2011
+    },
+    {
+      "id": "03C_2",
+      "frame": 2061,
+      "start": 34.35,
+      "end": 36.0,
+      "sample": 2110
+    },
+    {
+      "id": "04A_1",
+      "frame": 2160,
+      "start": 36.0,
+      "end": 37.5,
+      "sample": 2205
+    },
+    {
+      "id": "04A_2",
+      "frame": 2250,
+      "start": 37.5,
+      "end": 39.0,
+      "sample": 2295
+    },
+    {
+      "id": "04B_1",
+      "frame": 2340,
+      "start": 39.0,
+      "end": 40.5,
+      "sample": 2385
+    },
+    {
+      "id": "04B_2",
+      "frame": 2430,
+      "start": 40.5,
+      "end": 42.0,
+      "sample": 2475
+    },
+    {
+      "id": "04C_1",
+      "frame": 2520,
+      "start": 42.0,
+      "end": 43.5,
+      "sample": 2565
+    },
+    {
+      "id": "04C_2",
+      "frame": 2610,
+      "start": 43.5,
+      "end": 45.0,
+      "sample": 2655
+    },
+    {
+      "id": "04D_1",
+      "frame": 2700,
+      "start": 45.0,
+      "end": 46.5,
+      "sample": 2745
+    },
+    {
+      "id": "04D_2",
+      "frame": 2790,
+      "start": 46.5,
+      "end": 48.0,
+      "sample": 2835
+    },
+    {
+      "id": "05A_1",
+      "frame": 2880,
+      "start": 48.0,
+      "end": 49.5,
+      "sample": 2925
+    },
+    {
+      "id": "05A_2",
+      "frame": 2970,
+      "start": 49.5,
+      "end": 51.0,
+      "sample": 3015
     },
     {
       "id": "05B",
-      "frame": 1530,
-      "start": 51,
-      "end": 53,
-      "sample": 1560
+      "frame": 3060,
+      "start": 51.0,
+      "end": 53.0,
+      "sample": 3120
     },
     {
       "id": "05C",
-      "frame": 1590,
-      "start": 53,
+      "frame": 3180,
+      "start": 53.0,
       "end": 54.6,
-      "sample": 1614
+      "sample": 3228
     },
     {
-      "id": "05D",
-      "frame": 1638,
+      "id": "05D_1",
+      "frame": 3276,
       "start": 54.6,
-      "end": 57,
-      "sample": 1674
+      "end": 55.8,
+      "sample": 3312
     },
     {
-      "id": "05E",
-      "frame": 1710,
-      "start": 57,
-      "end": 60,
-      "sample": 1755
+      "id": "05D_2",
+      "frame": 3348,
+      "start": 55.8,
+      "end": 57.0,
+      "sample": 3384
     },
     {
-      "id": "06A",
-      "frame": 1800,
-      "start": 60,
-      "end": 63,
-      "sample": 1845
+      "id": "05E_1",
+      "frame": 3420,
+      "start": 57.0,
+      "end": 58.5,
+      "sample": 3465
     },
     {
-      "id": "06B",
-      "frame": 1890,
-      "start": 63,
-      "end": 66,
-      "sample": 1935
+      "id": "05E_2",
+      "frame": 3510,
+      "start": 58.5,
+      "end": 60.0,
+      "sample": 3555
     },
     {
-      "id": "06C",
-      "frame": 1980,
-      "start": 66,
-      "end": 69.5,
-      "sample": 2032
-    },
-    {
-      "id": "06D",
-      "frame": 2085,
-      "start": 69.5,
-      "end": 73,
-      "sample": 2137
-    },
-    {
-      "id": "07A",
-      "frame": 2190,
-      "start": 73,
-      "end": 76,
-      "sample": 2235
-    },
-    {
-      "id": "07B",
-      "frame": 2280,
-      "start": 76,
-      "end": 79,
-      "sample": 2325
-    },
-    {
-      "id": "07C",
-      "frame": 2370,
-      "start": 79,
-      "end": 84,
-      "sample": 2445
-    },
-    {
-      "id": "08A",
-      "frame": 2520,
-      "start": 84,
-      "end": 87.6,
-      "sample": 2574
-    },
-    {
-      "id": "08B",
-      "frame": 2628,
-      "start": 87.6,
-      "end": 91,
-      "sample": 2679
-    },
-    {
-      "id": "08C",
-      "frame": 2730,
-      "start": 91,
-      "end": 94,
-      "sample": 2775
-    },
-    {
-      "id": "08D",
-      "frame": 2820,
-      "start": 94,
-      "end": 97,
-      "sample": 2865
-    },
-    {
-      "id": "09A",
-      "frame": 2910,
-      "start": 97,
-      "end": 101,
-      "sample": 2970
-    },
-    {
-      "id": "09B",
-      "frame": 3030,
-      "start": 101,
-      "end": 103,
-      "sample": 3060
-    },
-    {
-      "id": "09C",
-      "frame": 3090,
-      "start": 103,
-      "end": 104.4,
-      "sample": 3111
-    },
-    {
-      "id": "09D",
-      "frame": 3132,
-      "start": 104.4,
-      "end": 107,
-      "sample": 3171
-    },
-    {
-      "id": "09E",
-      "frame": 3210,
-      "start": 107,
-      "end": 110,
-      "sample": 3255
-    },
-    {
-      "id": "10A",
-      "frame": 3300,
-      "start": 110,
-      "end": 115,
-      "sample": 3375
-    },
-    {
-      "id": "10B",
-      "frame": 3450,
-      "start": 115,
-      "end": 120,
-      "sample": 3525
-    },
-    {
-      "id": "11A",
+      "id": "06A_1",
       "frame": 3600,
-      "start": 120,
-      "end": 125,
-      "sample": 3675
+      "start": 60.0,
+      "end": 61.5,
+      "sample": 3645
     },
     {
-      "id": "11B",
-      "frame": 3750,
-      "start": 125,
-      "end": 131,
-      "sample": 3840
+      "id": "06A_2",
+      "frame": 3690,
+      "start": 61.5,
+      "end": 63.0,
+      "sample": 3735
     },
     {
-      "id": "12A",
-      "frame": 3930,
-      "start": 131,
-      "end": 134,
-      "sample": 3975
+      "id": "06B_1",
+      "frame": 3780,
+      "start": 63.0,
+      "end": 64.5,
+      "sample": 3825
     },
     {
-      "id": "12B",
-      "frame": 4020,
-      "start": 134,
-      "end": 137,
-      "sample": 4065
+      "id": "06B_2",
+      "frame": 3870,
+      "start": 64.5,
+      "end": 66.0,
+      "sample": 3915
     },
     {
-      "id": "13A",
-      "frame": 4110,
-      "start": 137,
-      "end": 140.38,
-      "sample": 4161
+      "id": "06C_1",
+      "frame": 3960,
+      "start": 66.0,
+      "end": 67.75,
+      "sample": 4012
     },
     {
-      "id": "13B",
-      "frame": 4212,
-      "start": 140.38,
-      "end": 141,
-      "sample": 4221
+      "id": "06C_2",
+      "frame": 4065,
+      "start": 67.75,
+      "end": 69.5,
+      "sample": 4117
     },
     {
-      "id": "13C",
-      "frame": 4230,
-      "start": 141,
-      "end": 142.6,
-      "sample": 4254
+      "id": "06D_1",
+      "frame": 4170,
+      "start": 69.5,
+      "end": 71.25,
+      "sample": 4222
     },
     {
-      "id": "13D",
-      "frame": 4278,
-      "start": 142.6,
-      "end": 145,
-      "sample": 4314
+      "id": "06D_2",
+      "frame": 4275,
+      "start": 71.25,
+      "end": 73.0,
+      "sample": 4327
     },
     {
-      "id": "14A",
-      "frame": 4350,
-      "start": 145,
-      "end": 147.34,
-      "sample": 4385
+      "id": "07A_1",
+      "frame": 4380,
+      "start": 73.0,
+      "end": 74.5,
+      "sample": 4425
     },
     {
-      "id": "14B",
-      "frame": 4421,
-      "start": 147.34,
-      "end": 149.86,
-      "sample": 4458
-    },
-    {
-      "id": "14C",
-      "frame": 4496,
-      "start": 149.86,
-      "end": 151.12,
+      "id": "07A_2",
+      "frame": 4470,
+      "start": 74.5,
+      "end": 76.0,
       "sample": 4515
     },
     {
+      "id": "07B_1",
+      "frame": 4560,
+      "start": 76.0,
+      "end": 77.5,
+      "sample": 4605
+    },
+    {
+      "id": "07B_2",
+      "frame": 4650,
+      "start": 77.5,
+      "end": 79.0,
+      "sample": 4695
+    },
+    {
+      "id": "07C_1",
+      "frame": 4740,
+      "start": 79.0,
+      "end": 81.5,
+      "sample": 4815
+    },
+    {
+      "id": "07C_2",
+      "frame": 4890,
+      "start": 81.5,
+      "end": 84.0,
+      "sample": 4965
+    },
+    {
+      "id": "08A_1",
+      "frame": 5040,
+      "start": 84.0,
+      "end": 85.8,
+      "sample": 5094
+    },
+    {
+      "id": "08A_2",
+      "frame": 5148,
+      "start": 85.8,
+      "end": 87.6,
+      "sample": 5202
+    },
+    {
+      "id": "08B_1",
+      "frame": 5256,
+      "start": 87.6,
+      "end": 89.3,
+      "sample": 5307
+    },
+    {
+      "id": "08B_2",
+      "frame": 5358,
+      "start": 89.3,
+      "end": 91.0,
+      "sample": 5409
+    },
+    {
+      "id": "08C_1",
+      "frame": 5460,
+      "start": 91.0,
+      "end": 92.5,
+      "sample": 5505
+    },
+    {
+      "id": "08C_2",
+      "frame": 5550,
+      "start": 92.5,
+      "end": 94.0,
+      "sample": 5595
+    },
+    {
+      "id": "08D_1",
+      "frame": 5640,
+      "start": 94.0,
+      "end": 95.5,
+      "sample": 5685
+    },
+    {
+      "id": "08D_2",
+      "frame": 5730,
+      "start": 95.5,
+      "end": 97.0,
+      "sample": 5775
+    },
+    {
+      "id": "09A_1",
+      "frame": 5820,
+      "start": 97.0,
+      "end": 99.0,
+      "sample": 5880
+    },
+    {
+      "id": "09A_2",
+      "frame": 5940,
+      "start": 99.0,
+      "end": 101.0,
+      "sample": 6000
+    },
+    {
+      "id": "09B",
+      "frame": 6060,
+      "start": 101.0,
+      "end": 103.0,
+      "sample": 6120
+    },
+    {
+      "id": "09C",
+      "frame": 6180,
+      "start": 103.0,
+      "end": 104.4,
+      "sample": 6222
+    },
+    {
+      "id": "09D_1",
+      "frame": 6264,
+      "start": 104.4,
+      "end": 105.7,
+      "sample": 6303
+    },
+    {
+      "id": "09D_2",
+      "frame": 6342,
+      "start": 105.7,
+      "end": 107.0,
+      "sample": 6381
+    },
+    {
+      "id": "09E_1",
+      "frame": 6420,
+      "start": 107.0,
+      "end": 108.5,
+      "sample": 6465
+    },
+    {
+      "id": "09E_2",
+      "frame": 6510,
+      "start": 108.5,
+      "end": 110.0,
+      "sample": 6555
+    },
+    {
+      "id": "10A_1",
+      "frame": 6600,
+      "start": 110.0,
+      "end": 112.5,
+      "sample": 6675
+    },
+    {
+      "id": "10A_2",
+      "frame": 6750,
+      "start": 112.5,
+      "end": 115.0,
+      "sample": 6825
+    },
+    {
+      "id": "10B_1",
+      "frame": 6900,
+      "start": 115.0,
+      "end": 117.5,
+      "sample": 6975
+    },
+    {
+      "id": "10B_2",
+      "frame": 7050,
+      "start": 117.5,
+      "end": 120.0,
+      "sample": 7125
+    },
+    {
+      "id": "11A_1",
+      "frame": 7200,
+      "start": 120.0,
+      "end": 122.5,
+      "sample": 7275
+    },
+    {
+      "id": "11A_2",
+      "frame": 7350,
+      "start": 122.5,
+      "end": 125.0,
+      "sample": 7425
+    },
+    {
+      "id": "11B_1",
+      "frame": 7500,
+      "start": 125.0,
+      "end": 128.0,
+      "sample": 7590
+    },
+    {
+      "id": "11B_2",
+      "frame": 7680,
+      "start": 128.0,
+      "end": 131.0,
+      "sample": 7770
+    },
+    {
+      "id": "12A_1",
+      "frame": 7860,
+      "start": 131.0,
+      "end": 132.5,
+      "sample": 7905
+    },
+    {
+      "id": "12A_2",
+      "frame": 7950,
+      "start": 132.5,
+      "end": 134.0,
+      "sample": 7995
+    },
+    {
+      "id": "12B",
+      "frame": 8040,
+      "start": 134.0,
+      "end": 134.8,
+      "sample": 8064
+    },
+    {
+      "id": "12C",
+      "frame": 8088,
+      "start": 134.8,
+      "end": 137.0,
+      "sample": 8154
+    },
+    {
+      "id": "13A_1",
+      "frame": 8220,
+      "start": 137.0,
+      "end": 138.69,
+      "sample": 8270
+    },
+    {
+      "id": "13A_2",
+      "frame": 8321,
+      "start": 138.69,
+      "end": 140.38,
+      "sample": 8372
+    },
+    {
+      "id": "13B",
+      "frame": 8423,
+      "start": 140.38,
+      "end": 141.0,
+      "sample": 8441
+    },
+    {
+      "id": "13C",
+      "frame": 8460,
+      "start": 141.0,
+      "end": 142.6,
+      "sample": 8508
+    },
+    {
+      "id": "13D_1",
+      "frame": 8556,
+      "start": 142.6,
+      "end": 143.8,
+      "sample": 8592
+    },
+    {
+      "id": "13D_2",
+      "frame": 8628,
+      "start": 143.8,
+      "end": 145.0,
+      "sample": 8664
+    },
+    {
+      "id": "14A_1",
+      "frame": 8700,
+      "start": 145.0,
+      "end": 146.17,
+      "sample": 8735
+    },
+    {
+      "id": "14A_2",
+      "frame": 8770,
+      "start": 146.17,
+      "end": 147.34,
+      "sample": 8805
+    },
+    {
+      "id": "14B_1",
+      "frame": 8840,
+      "start": 147.34,
+      "end": 148.6,
+      "sample": 8878
+    },
+    {
+      "id": "14B_2",
+      "frame": 8916,
+      "start": 148.6,
+      "end": 149.86,
+      "sample": 8954
+    },
+    {
+      "id": "14C",
+      "frame": 8992,
+      "start": 149.86,
+      "end": 151.12,
+      "sample": 9029
+    },
+    {
       "id": "14D",
-      "frame": 4534,
+      "frame": 9067,
       "start": 151.12,
       "end": 152.3,
-      "sample": 4551
+      "sample": 9102
     },
     {
       "id": "14E",
-      "frame": 4569,
+      "frame": 9138,
       "start": 152.3,
-      "end": 154,
-      "sample": 4594
+      "end": 154.0,
+      "sample": 9189
     },
     {
-      "id": "15A",
-      "frame": 4620,
-      "start": 154,
+      "id": "15A_1",
+      "frame": 9240,
+      "start": 154.0,
+      "end": 155.7,
+      "sample": 9291
+    },
+    {
+      "id": "15A_2",
+      "frame": 9342,
+      "start": 155.7,
       "end": 157.4,
-      "sample": 4671
+      "sample": 9393
     },
     {
       "id": "15B",
-      "frame": 4722,
+      "frame": 9444,
       "start": 157.4,
-      "end": 158,
-      "sample": 4731
+      "end": 158.0,
+      "sample": 9462
     },
     {
       "id": "15C",
-      "frame": 4740,
-      "start": 158,
+      "frame": 9480,
+      "start": 158.0,
       "end": 159.3,
-      "sample": 4759
+      "sample": 9519
     },
     {
-      "id": "15D",
-      "frame": 4779,
+      "id": "15D_1",
+      "frame": 9558,
       "start": 159.3,
+      "end": 160.75,
+      "sample": 9601
+    },
+    {
+      "id": "15D_2",
+      "frame": 9645,
+      "start": 160.75,
       "end": 162.2,
-      "sample": 4822
+      "sample": 9688
     },
     {
-      "id": "15E",
-      "frame": 4866,
+      "id": "15E_1",
+      "frame": 9732,
       "start": 162.2,
-      "end": 166,
-      "sample": 4923
+      "end": 164.1,
+      "sample": 9789
     },
     {
-      "id": "16A",
-      "frame": 4980,
-      "start": 166,
-      "end": 169,
-      "sample": 5025
+      "id": "15E_2",
+      "frame": 9846,
+      "start": 164.1,
+      "end": 166.0,
+      "sample": 9903
     },
     {
-      "id": "16B",
-      "frame": 5070,
-      "start": 169,
-      "end": 172,
-      "sample": 5115
+      "id": "16A_1",
+      "frame": 9960,
+      "start": 166.0,
+      "end": 167.5,
+      "sample": 10005
     },
     {
-      "id": "16C",
-      "frame": 5160,
-      "start": 172,
-      "end": 177,
-      "sample": 5235
+      "id": "16A_2",
+      "frame": 10050,
+      "start": 167.5,
+      "end": 169.0,
+      "sample": 10095
+    },
+    {
+      "id": "16B_1",
+      "frame": 10140,
+      "start": 169.0,
+      "end": 170.5,
+      "sample": 10185
+    },
+    {
+      "id": "16B_2",
+      "frame": 10230,
+      "start": 170.5,
+      "end": 172.0,
+      "sample": 10275
+    },
+    {
+      "id": "16C_1",
+      "frame": 10320,
+      "start": 172.0,
+      "end": 174.5,
+      "sample": 10395
+    },
+    {
+      "id": "16C_2",
+      "frame": 10470,
+      "start": 174.5,
+      "end": 177.0,
+      "sample": 10545
     }
-  ]
+  ],
+  "fps": 60
 }
