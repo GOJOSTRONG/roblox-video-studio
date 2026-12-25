@@ -159,15 +159,21 @@ jobs:
             --ass-out "export/subtitles/$SLUG.ass" \
             $SKIP_FLAG
 
-      - name: Capture Real Ep3 / R15 Timeline (60fps cut.json + Word-Synced Speaker Lip-Sync!)
+      - name: Capture Real Ep3 / R15 Timeline (60fps cut.json + Word-Synced Speaker Lip-Sync + Hard Physics Audit!)
         if: steps.cfg.outputs.rebuild_blend == 'true'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           EP_ARG=2
           if [[ "$SLUG" == *ep3* ]]; then EP_ARG=3; fi
+          if [ -f "projects/$SLUG/build_ep3_assets_v2.py" ]; then
+            python3 "projects/$SLUG/build_ep3_assets_v2.py"
+          fi
           if [ -f "projects/$SLUG/blender/capture_ep3_real.mjs" ]; then
             npm install --no-audit --no-fund --no-save three@0.170.0
             node "projects/$SLUG/blender/capture_ep3_real.mjs" "$EP_ARG"
+            if [ -f "projects/$SLUG/blender/audit_ep3_physics.mjs" ]; then
+              node "projects/$SLUG/blender/audit_ep3_physics.mjs"
+            fi
           elif [ -f "projects/$SLUG/blender/capture_r15.mjs" ]; then
             npm install --no-audit --no-fund --no-save three@0.170.0
             node "projects/$SLUG/blender/capture_r15.mjs" "$EP_ARG"

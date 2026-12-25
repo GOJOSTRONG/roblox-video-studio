@@ -28,7 +28,7 @@
 - `115.00–120.00s` (`e2_s10_doom`): Tusks gleaming overhead, the giant raised its cleaver for the final blow.
 - `120.00–125.00s` (`e2_s11_quiet`): In a quiet dark room, a soft hiss opened Gary's capsule lid.
 - `125.00–131.00s` (`e2_s11_power`): Golden Mount Hua qi curled above his palm. His power came home.
-- `131.00–137.00s` (`e2_s12_alarm`): Red sirens lit his window. Gary's eyes flared cold—and he bolted into night.
+- `131.00–137.00s` (`e2_s12_alarm`): Red sirens lit his window. Gary's eyes flared cold—and he bolted into the night.
 - `137.00–140.38s` (`e2_s13_drop`): The cleaver dropped inches from Briggs.
 - `140.38–141.00s` **[SILENCE DROP 620ms — drop_catch]**
 - `141.00–145.00s` (`e2_s13_save`): Cyan flash! Gary caught the giant cleaver barehanded!

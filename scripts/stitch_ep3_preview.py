@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Stitch the 16 preview shards + matching 5 audio clips + rebased ASS karaoke captions into final preview MP4."""
+"""Stitch the 32 preview shards + matching 8 audio clips + rebased ASS karaoke captions into final preview MP4."""
 import argparse, re, subprocess
 from pathlib import Path
 
 PREVIEW_CLIPS = [
-    ("briggs_quote", 4.80,   9.00),
-    ("shield_split", 52.00,  54.80),
-    ("the_catch",    140.20, 142.40),
-    ("m1_combo",     154.00, 158.40),
-    ("gary_payback", 171.80, 176.40),
+    ("bow_and_vault",  38.90,  46.00),
+    ("shield_split",   51.80,  55.20),
+    ("shin_flurry",    62.90,  66.00),
+    ("snap_pillar",   101.90, 105.50),
+    ("palm_qi",       125.80, 129.40),
+    ("cyan_catch",    140.40, 142.30),
+    ("plum_slide_qi", 148.90, 151.10),
+    ("low_qi_finale", 154.60, 160.10),
 ]
 
 
@@ -55,7 +58,7 @@ def rebase_ass(src_ass, dst_ass):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work-dir", required=True)
-    ap.add_argument("--shards", type=int, default=16)
+    ap.add_argument("--shards", type=int, default=32)
     ap.add_argument("--audio", required=True)
     ap.add_argument("--ass", required=True)
     ap.add_argument("--fonts-dir", required=True)
@@ -79,7 +82,6 @@ def main():
         str(work / "preview-shard-0" / "preview-shard-0.mp4"),
     ]).decode().strip()
 
-    # Slice and concat exact matching 5 audio spans with 4x oversampled true-peak limiter!
     filter_parts = []
     concat_ins = []
     for idx, (_, a, b) in enumerate(PREVIEW_CLIPS):

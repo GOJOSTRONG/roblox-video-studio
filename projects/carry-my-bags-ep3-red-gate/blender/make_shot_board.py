@@ -1,4 +1,4 @@
-"""Render a 24-panel (6x4) Blender 5.3 Cycles Shot Board for REAL Part 3 Red Gate 60fps."""
+"""Render a 24-panel (6x4) Blender 5.3 Cycles Shot Board for Part 3 v2 Overhaul (R15 + Qi VFX)."""
 import bpy, json
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -17,35 +17,35 @@ r.resolution_percentage = 35
 s.cycles.samples = 10
 s.cycles.use_denoising = True
 s.cycles.use_adaptive_sampling = True
-s.cycles.adaptive_threshold = 0.03
+s.cycles.adaptive_threshold = 0.035
 r.use_persistent_data = True
 r.image_settings.file_format = 'PNG'
 
 STAMPS = [
-    (2.5,   "01A Squad + Blue Gate"),
-    (5.3,   "01B Briggs Smirk + Sword"),
-    (7.1,   "01B Briggs Quote LipSync"),
-    (16.8,  "02B Red Gate Override"),
-    (28.5,  "03B 12m Sculpted King"),
-    (44.5,  "04C Briggs Vault Sword"),
-    (53.45, "05C Tank Blasted Tumble!"),
-    (54.45, "05D Tank Bounce + Rifts"),
-    (63.2,  "06B Briggs Palm Sword!"),
-    (74.25, "07A Squad Monster Blast!"),
-    (77.2,  "07A Squad Scramble Up"),
-    (79.4,  "07C Squad Flee Quote"),
-    (93.8,  "08B Briggs Crutch PushUp"),
-    (103.5, "09C Sword Snap + Dent"),
-    (106.8, "09E Pillar Struggle Up"),
-    (111.8, "10A Trying To Stand Up!"),
-    (113.0, "10A Knee Collapse!"),
-    (116.5, "10B Looming King Doom"),
-    (122.4, "11A 11:47 Open Capsule"),
-    (128.0, "11B System + Palm Qi"),
-    (141.08,"13C REAL Catch + Rings!"),
-    (151.14,"14D REAL Crown Kick!"),
-    (156.9, "15A M1 Leaping Core Hit"),
-    (174.4, "16C Gary Quote LipSync"),
+    (2.50,   "01A V-Form + Twin Daggers"),
+    (7.10,   "01B Briggs Quote LipSync"),
+    (13.60,  "02A Portal Shut + Sealed"),
+    (25.50,  "03A Magma + Smoke Rise"),
+    (34.80,  "03C Sculpted Boss Roar"),
+    (38.00,  "04A Rogue Daggers Strike"),
+    (39.90,  "04B Recurve Bow V-Draw!"),
+    (40.25,  "04B Flaming Arrow Flight"),
+    (45.18,  "04D Rubble Vault Wrist Hit"),
+    (53.04,  "05C Unobstructed Split!"),
+    (63.40,  "06B Shin X-Slash + Arc"),
+    (73.85,  "07A Backhand + Rubble"),
+    (80.50,  "07C Locked Gate Panic"),
+    (85.14,  "08A Blade-on-Blade Clash"),
+    (93.50,  "08C Blade-Lock R15 Kneel"),
+    (102.66, "09C Blade Snap + Dent!"),
+    (104.25, "09C Cracked Pillar Slam"),
+    (111.80, "10A Struggle Unobstructed"),
+    (122.40, "11A Steam + Sit-Up Exit"),
+    (127.60, "11B Helical Golden Qi!"),
+    (141.10, "13C Cyan Flash Catch!"),
+    (149.65, "14D Plum-Blossom Kick!"),
+    (155.35, "15A True Low Slide!"),
+    (158.18, "15C Exit Qi Beam + Dawn"),
 ]
 
 imgs = []
@@ -60,7 +60,7 @@ for sec, label in STAMPS:
     d.rectangle((0, 0, im.width, 34), fill=(10, 14, 24))
     d.text((10, 8), f't={sec:.2f}s | {label}', fill=(255, 224, 96))
     imgs.append(im)
-    print(f'[ShotBoard] Rendered t={sec:.2f}s f={f:05d} ({label})', flush=True)
+    print(f'[ShotBoard v2] Rendered t={sec:.2f}s f={f:05d} ({label})', flush=True)
 
 pw, ph = imgs[0].size
 board = Image.new('RGB', (pw * 6, ph * 4), (8, 10, 16))
@@ -69,4 +69,4 @@ for i, im in enumerate(imgs):
 out_jpg = qc_dir / 'ep3-blender-shot-board.jpg'
 board.save(out_jpg, quality=94)
 board.save(root / 'Shot board.jpg', quality=94)
-print(f'[ShotBoard DONE] Saved 24-panel REAL Part 3 Cycles QA board -> {out_jpg}', flush=True)
+print(f'[ShotBoard v2 DONE] Saved 24-panel Part 3 v2 Cycles QA board -> {out_jpg}', flush=True)

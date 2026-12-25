@@ -1,13 +1,19 @@
 """
-Build Native Blender 5.3 Cycles `Red Gate.blend` (Real Choreography + 60 FPS + Full PBR + Dual-Layer Faces)
-=============================================================================================================
-Compiles `cache/cut.json` produced by `capture_ep3_real.mjs`:
-  - Original 130-node 1 MB sculpted `goblin_king.glb` & clean-hair original human cast!
-  - CahBoo Dual-Layer Split Face Shader (`eyes` + `mouth` + `fx` inside ONE Head shader — zero Z-fighting!)
-    with selective golden iris emission & speaker-only word-synced lip-sync!
-  - Real Full-PBR (`map * aoMap`, `roughnessMap`, `normalMap`) wired onto all `sets.js` environments!
-  - All special anime VFX shaders (`gate`, `flame`, `arc`, `panel`, `rays`, `flat`)!
-  - Tight camera clip (`clip_start = 0.08`, `clip_end = 240.0`) & clean CONSTANT breaks on `camCuts`!
+Build Native Blender 5.3 Cycles `Red Gate.blend` (v2 Overhaul — R15 + Cinema Qi VFX + Full PBR)
+===============================================================================================
+Compiles `cache/cut.json` produced by `capture_ep3_real.mjs` (v2):
+  - 5x Articulated 15-joint R15 humans with 726-vert CahBoo Dual-Layer Faces (`eyes`+`mouth`+`fx`)
+  - 215-node Articulated Goblin King (knees, elbows, 3-seg cape, fixed tori, sculpted skulls, cracks)
+  - Cycles-Fast Shader-Driven Qi VFX:
+      * `arc`        -> UV-tapered anime crescent slash smear x 4D noise + white-hot leading edge!
+      * `flame`      -> Honors `m['col']` (Mount Hua Gold / Arrow Fire / Qi Beam) + Fresnel edge fade + vertical scroll!
+      * `qi_orb`     -> Fresnel core incandescent Qi orb / lightning bolt / ghost afterimage!
+      * `shock_ring` -> Radial feathered energy shockwave disc (zero hard plastic edges!)
+      * `star_flare` -> Blinding 4-point anime impact glint!
+      * `petal`      -> Translucent rose-pink backlit Mount Hua plum-blossom petals!
+      * `smoke`      -> Soft Fresnel billowing mist / volcanic smoke clouds!
+      * `gate`       -> Volumetric swirling plasma portal honoring animated Blue->Crimson color!
+  - `transparent_max_bounces = 8`, selective `visible_glossy = True` on hero Qi so Qi lights armor/faces!
 """
 import bpy, json, math, random, sys
 from pathlib import Path
@@ -66,12 +72,12 @@ s.cycles.max_bounces = 2
 s.cycles.diffuse_bounces = 1
 s.cycles.glossy_bounces = 1
 s.cycles.transmission_bounces = 0
-s.cycles.transparent_max_bounces = 4
+s.cycles.transparent_max_bounces = 8  # Clean multi-layer transparent Qi ribbons & smoke!
 s.cycles.volume_bounces = 0
 s.cycles.use_denoising = True
-s.cycles.sample_clamp_indirect = 3.5
+s.cycles.sample_clamp_indirect = 4.0
 s.cycles.use_adaptive_sampling = True
-s.cycles.adaptive_threshold = 0.045
+s.cycles.adaptive_threshold = 0.042
 r.use_persistent_data = True
 r.image_settings.file_format = 'PNG'
 r.filepath = '//frames/RG_'
@@ -169,6 +175,22 @@ def setup(name):
     return mat, nt, b.inputs
 
 
+def setup_emissive_transparent(name):
+    """Pure Transparent + Emission Mix Shader (zero ugly gray specular highlights on Qi/flames/arcs!)."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = node(nt, 'ShaderNodeOutputMaterial', 700, 0)
+    mix = node(nt, 'ShaderNodeMixShader', 440, 0)
+    tr = node(nt, 'ShaderNodeBsdfTransparent', 140, 120)
+    em = node(nt, 'ShaderNodeEmission', 140, -100)
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    return mat, nt, mix, em
+
+
 def image(nt, rel_path, x, y, data=False):
     n = node(nt, 'ShaderNodeTexImage', x, y)
     n.image = bpy.data.images.load(str(find_asset(rel_path)), check_existing=True)
@@ -178,7 +200,6 @@ def image(nt, rel_path, x, y, data=False):
 
 
 def _build_layer_switch(nt, keys, slot_idx, prefix_y, glow_eyes=False):
-    """Switch among unique RGBA sprite filenames for ONE independent face layer (eyes / mouth / fx)."""
     uniq = list(dict.fromkeys(k[slot_idx] for _, k in keys)) or ['fx_none']
     out_col = None
     out_alp = None
@@ -204,7 +225,7 @@ def _build_layer_switch(nt, keys, slot_idx, prefix_y, glow_eyes=False):
             p_add = node(nt, 'ShaderNodeMath', -860, prefix_y - j * 280 - 160)
             p_add.operation = 'MULTIPLY_ADD'
             nt.links.new(mul_a.outputs[0], p_add.inputs[0])
-            animate(p_add.inputs[1], 'default_value', [(f, 3.0 if k[slot_idx] == name else 0.0) for f, k in keys], True)
+            animate(p_add.inputs[1], 'default_value', [(f, 3.6 if k[slot_idx] == name else 0.0) for f, k in keys], True)
             p_add.inputs[2].default_value = 0.08
             if glow_out is None:
                 glow_out = p_add.outputs[0]
@@ -236,7 +257,6 @@ def _build_layer_switch(nt, keys, slot_idx, prefix_y, glow_eyes=False):
 
 
 def faces_dual(nt, b, d, skin_rgb):
-    """Composite skin -> eyes -> mouth -> fx cleanly in ONE shader (zero Z-fighting!)."""
     keys = d['look'] or [[0, ['eyes_gary_open', 'mouth_neutral', 'fx_none']]]
     eyes_c, eyes_a, glow_p = _build_layer_switch(nt, keys, 0, 900, glow_eyes=True)
     mth_c, mth_a, _ = _build_layer_switch(nt, keys, 1, -200, glow_eyes=False)
@@ -262,79 +282,325 @@ def faces_dual(nt, b, d, skin_rgb):
     b['Emission Strength'].default_value = 0.08
     if glow_p is not None:
         nt.links.new(glow_p, b['Emission Strength'])
-    b['Roughness'].default_value = 0.50
+    b['Roughness'].default_value = 0.48
 
 
-def energy(nt, b, m):
+def _anim_val(nt, rows, col_idx, default_val, x, y):
+    val = node(nt, 'ShaderNodeValue', x, y)
+    val.outputs[0].default_value = default_val
+    if rows:
+        animate(val.outputs[0], 'default_value', [(r[0], min(1.0, max(0.0, r[col_idx]))) for r in rows], cut_set=cam_cuts)
+    return val.outputs[0]
+
+
+def _anim_col(nt, rows, default_rgb, x, y):
+    c = node(nt, 'ShaderNodeRGB', x, y)
+    c.outputs[0].default_value = (*default_rgb, 1.0)
+    if rows:
+        animate(c.outputs[0], 'default_value', [(r[0], r[4:7] + [1.0]) for r in rows], cut_set=cam_cuts)
+    return c.outputs[0]
+
+
+def build_vfx_material(mname, m):
+    """Build Cycles-fast cinema shader for all special anime Qi/combat/portal VFX kinds!"""
     k = m['kind']
-    uv = node(nt, 'ShaderNodeTexCoord', -1350, 100)
-    tex = node(nt, 'ShaderNodeTexNoise', -855, 170)
-    tex.noise_dimensions = '4D'
-    tex.inputs['Scale'].default_value = 3.6 if k != 'water' else 11.0
-    tex.inputs['Detail'].default_value = 4.0
-    tex.inputs['Distortion'].default_value = 1.4
+    col = m['col']
+    rows = m['keys']
     total_f = CUT['frames']
     dur_sec = total_f / float(CUT.get('fps', 60))
-    animate(tex.inputs['W'], 'default_value', [(0, 0.0), (total_f // 2, dur_sec * 0.5), (total_f, dur_sec)])
+
+    mat, nt, mix, em = setup_emissive_transparent('MAT_VFX_' + mname)
     link = nt.links.new
-    link(uv.outputs['UV'], tex.inputs['Vector'])
-    ramp = node(nt, 'ShaderNodeValToRGB', -265, 130)
-    a, z = ramp.color_ramp.elements
-    link(tex.outputs[0], ramp.inputs[0])
-    col = m['col']
-    a.position = 0.22
-    a.color = (0.008, 0.004, 0.014, 1.0)
-    z.position = 0.72
-    z.color = (*col, 1.0)
-    power = 2.4
-    if k == 'gate':
-        wave = node(nt, 'ShaderNodeTexWave', -585, -180)
-        wave.wave_type = 'RINGS'
-        wave.rings_direction = 'Z'
-        wave.inputs['Scale'].default_value = 4.6
-        wave.inputs['Distortion'].default_value = 5.2
-        wave.inputs['Detail'].default_value = 5.5
-        animate(wave.inputs['Phase Offset'], 'default_value', [(0, 0.0), (total_f // 2, dur_sec * 3.74), (total_f, dur_sec * 7.48)])
-        sub = node(nt, 'ShaderNodeVectorMath', -1080, -180)
+    uv = node(nt, 'ShaderNodeTexCoord', -1400, 0)
+    sep = node(nt, 'ShaderNodeSeparateXYZ', -1160, 0)
+    link(uv.outputs['UV'], sep.inputs[0])
+
+    c_main = _anim_col(nt, rows, col, -620, -280)
+    a_anim = _anim_val(nt, rows, 1, 0.9, -220, 320)
+
+    if k == 'arc':
+        # UV-tapered anime crescent slash & ribbon smear (white-hot leading edge + ragged noise trail!)
+        # Along-arc taper: sin-like bell peaking near leading edge U=0.72
+        su1 = node(nt, 'ShaderNodeMapRange', -900, 260)
+        su1.interpolation_type = 'SMOOTHSTEP'
+        su1.inputs['From Min'].default_value = 0.0
+        su1.inputs['From Max'].default_value = 0.28
+        link(sep.outputs[0], su1.inputs[0])
+
+        su2 = node(nt, 'ShaderNodeMapRange', -900, 20)
+        su2.interpolation_type = 'SMOOTHSTEP'
+        su2.inputs['From Min'].default_value = 0.72
+        su2.inputs['From Max'].default_value = 1.0
+        link(sep.outputs[0], su2.inputs[0])
+        su2_inv = node(nt, 'ShaderNodeMath', -760, 20)
+        su2_inv.operation = 'SUBTRACT'
+        su2_inv.inputs[0].default_value = 1.0
+        link(su2.outputs[0], su2_inv.inputs[1])
+
+        u_env = node(nt, 'ShaderNodeMath', -600, 140)
+        u_env.operation = 'MULTIPLY'
+        link(su1.outputs[0], u_env.inputs[0])
+        link(su2_inv.outputs[0], u_env.inputs[1])
+
+        # Radial edge taper (feathered inner V=0 -> razor bright core V=0.85 -> clean outer V=1)
+        sv = node(nt, 'ShaderNodeMapRange', -900, -220)
+        sv.interpolation_type = 'SMOOTHSTEP'
+        sv.inputs['From Min'].default_value = 0.05
+        sv.inputs['From Max'].default_value = 0.82
+        link(sep.outputs[1], sv.inputs[0])
+
+        # Stretched 4D anime ink-energy streak noise
+        mp = node(nt, 'ShaderNodeMapping', -1100, -420)
+        mp.inputs['Scale'].default_value = (2.2, 10.0, 1.0)
+        link(uv.outputs['UV'], mp.inputs[0])
+        ns = node(nt, 'ShaderNodeTexNoise', -860, -420)
+        ns.noise_dimensions = '4D'
+        ns.inputs['Scale'].default_value = 3.2
+        ns.inputs['Detail'].default_value = 3.0
+        animate(ns.inputs['W'], 'default_value', [(0, 0.0), (total_f, dur_sec * 2.2)])
+        link(mp.outputs[0], ns.inputs[0])
+
+        m_uv = node(nt, 'ShaderNodeMath', -440, 120)
+        m_uv.operation = 'MULTIPLY'
+        link(u_env.outputs[0], m_uv.inputs[0])
+        link(sv.outputs[0], m_uv.inputs[1])
+
+        m_ns = node(nt, 'ShaderNodeMath', -220, 120)
+        m_ns.operation = 'MULTIPLY'
+        link(m_uv.outputs[0], m_ns.inputs[0])
+        link(ns.outputs[0], m_ns.inputs[1])
+
+        a_out = node(nt, 'ShaderNodeMath', 80, 180)
+        a_out.operation = 'MULTIPLY'
+        a_out.use_clamp = True
+        link(m_ns.outputs[0], a_out.inputs[0])
+        link(a_anim, a_out.inputs[1])
+        # Boost alpha visibility slightly so wispy edges shine clearly
+        a_boost = node(nt, 'ShaderNodeMath', 260, 180)
+        a_boost.operation = 'MULTIPLY'
+        a_boost.use_clamp = True
+        a_boost.inputs[1].default_value = 1.65
+        link(a_out.outputs[0], a_boost.inputs[0])
+        link(a_boost.outputs[0], mix.inputs[0])
+
+        # Two-tone white-hot leading core + tinted outer trail!
+        core_mix = node(nt, 'ShaderNodeMixRGB', -180, -160)
+        core_mix.inputs[2].default_value = (1.0, 0.98, 0.92, 1.0)
+        link(sv.outputs[0], core_mix.inputs[0])
+        link(c_main, core_mix.inputs[1])
+        link(core_mix.outputs[0], em.inputs[0])
+        em.inputs['Strength'].default_value = 9.5
+
+    elif k == 'flame':
+        # Multi-color Qi / arrow fire shader honoring `m['col']` + Fresnel edge fade + upward scroll!
+        lw = node(nt, 'ShaderNodeLayerWeight', -860, 260)
+        lw.inputs['Blend'].default_value = 0.42
+        inv_f = node(nt, 'ShaderNodeMath', -620, 260)
+        inv_f.operation = 'SUBTRACT'
+        inv_f.inputs[0].default_value = 1.0
+        link(lw.outputs['Facing'], inv_f.inputs[1])
+
+        ns = node(nt, 'ShaderNodeTexNoise', -860, -120)
+        ns.noise_dimensions = '4D'
+        ns.inputs['Scale'].default_value = 5.4
+        ns.inputs['Detail'].default_value = 4.0
+        ns.inputs['Distortion'].default_value = 1.5
+        animate(ns.inputs['W'], 'default_value', [(0, 0.0), (total_f, dur_sec * 3.4)])
+        link(uv.outputs['UV'], ns.inputs[0])
+
+        v_fade = node(nt, 'ShaderNodeMapRange', -860, -360)
+        v_fade.interpolation_type = 'SMOOTHSTEP'
+        v_fade.inputs['From Min'].default_value = 0.12
+        v_fade.inputs['From Max'].default_value = 1.0
+        link(sep.outputs[1], v_fade.inputs[0])
+        v_fade_inv = node(nt, 'ShaderNodeMath', -640, -360)
+        v_fade_inv.operation = 'SUBTRACT'
+        v_fade_inv.inputs[0].default_value = 1.0
+        link(v_fade.outputs[0], v_fade_inv.inputs[1])
+
+        m1 = node(nt, 'ShaderNodeMath', -400, 120)
+        m1.operation = 'MULTIPLY'
+        link(inv_f.outputs[0], m1.inputs[0])
+        link(ns.outputs[0], m1.inputs[1])
+
+        m2 = node(nt, 'ShaderNodeMath', -180, 120)
+        m2.operation = 'MULTIPLY'
+        link(m1.outputs[0], m2.inputs[0])
+        link(v_fade_inv.outputs[0], m2.inputs[1])
+
+        m3 = node(nt, 'ShaderNodeMath', 80, 160)
+        m3.operation = 'MULTIPLY'
+        m3.use_clamp = True
+        link(m2.outputs[0], m3.inputs[0])
+        link(a_anim, m3.inputs[1])
+
+        m_boost = node(nt, 'ShaderNodeMath', 260, 160)
+        m_boost.operation = 'MULTIPLY'
+        m_boost.use_clamp = True
+        m_boost.inputs[1].default_value = 2.4
+        link(m3.outputs[0], m_boost.inputs[0])
+        link(m_boost.outputs[0], mix.inputs[0])
+
+        cm = node(nt, 'ShaderNodeMixRGB', -180, -180)
+        cm.inputs[2].default_value = (1.0, 0.96, 0.80, 1.0)
+        link(inv_f.outputs[0], cm.inputs[0])
+        link(c_main, cm.inputs[1])
+        link(cm.outputs[0], em.inputs[0])
+        em.inputs['Strength'].default_value = 8.5
+
+    elif k in ('qi_orb', 'star_flare'):
+        # Incandescent core with silky Fresnel falloff (zero harsh poly edges!)
+        lw = node(nt, 'ShaderNodeLayerWeight', -720, 160)
+        lw.inputs['Blend'].default_value = 0.35
+        inv_f = node(nt, 'ShaderNodeMath', -460, 160)
+        inv_f.operation = 'SUBTRACT'
+        inv_f.inputs[0].default_value = 1.0
+        link(lw.outputs['Facing'], inv_f.inputs[1])
+
+        m_a = node(nt, 'ShaderNodeMath', 80, 160)
+        m_a.operation = 'MULTIPLY'
+        m_a.use_clamp = True
+        if k == 'star_flare':
+            m_a.inputs[0].default_value = 0.95
+        else:
+            link(inv_f.outputs[0], m_a.inputs[0])
+        link(a_anim, m_a.inputs[1])
+        link(m_a.outputs[0], mix.inputs[0])
+
+        cm = node(nt, 'ShaderNodeMixRGB', -160, -160)
+        cm.inputs[2].default_value = (1.0, 0.99, 0.94, 1.0)
+        if k == 'star_flare':
+            cm.inputs[0].default_value = 0.55
+        else:
+            link(inv_f.outputs[0], cm.inputs[0])
+        link(c_main, cm.inputs[1])
+        link(cm.outputs[0], em.inputs[0])
+        em.inputs['Strength'].default_value = 12.5 if k == 'star_flare' else 8.8
+
+    elif k == 'shock_ring':
+        # Feathered radial shockwave ring/cone with soft inner & outer falloff!
+        sub = node(nt, 'ShaderNodeVectorMath', -1060, 160)
+        sub.operation = 'DISTANCE'
+        sub.inputs[1].default_value = (0.5, 0.5, 0.0)
+        link(uv.outputs['UV'], sub.inputs[0])
+        rad = node(nt, 'ShaderNodeMapRange', -760, 160)
+        rad.interpolation_type = 'SMOOTHSTEP'
+        rad.inputs['From Min'].default_value = 0.24
+        rad.inputs['From Max'].default_value = 0.50
+        link(sub.outputs['Value'], rad.inputs[0])
+        rad_inv = node(nt, 'ShaderNodeMath', -480, 160)
+        rad_inv.operation = 'SUBTRACT'
+        rad_inv.inputs[0].default_value = 1.0
+        link(rad.outputs[0], rad_inv.inputs[1])
+        m_a = node(nt, 'ShaderNodeMath', 80, 160)
+        m_a.operation = 'MULTIPLY'
+        m_a.use_clamp = True
+        link(rad_inv.outputs[0], m_a.inputs[0])
+        link(a_anim, m_a.inputs[1])
+        link(m_a.outputs[0], mix.inputs[0])
+        link(c_main, em.inputs[0])
+        em.inputs['Strength'].default_value = 6.2
+
+    elif k == 'gate':
+        # Swirling volumetric plasma portal (NO Looney-Tunes peppermint bullseye!)
+        sub = node(nt, 'ShaderNodeVectorMath', -1140, 140)
         sub.operation = 'SUBTRACT'
         sub.inputs[1].default_value = (0.5, 0.5, 0.0)
         link(uv.outputs['UV'], sub.inputs[0])
-        link(sub.outputs[0], wave.inputs[0])
-        mul = node(nt, 'ShaderNodeMath', -390, -100)
-        mul.operation = 'MULTIPLY'
-        link(wave.outputs[0], mul.inputs[0])
-        link(tex.outputs[0], mul.inputs[1])
-        link(mul.outputs[0], ramp.inputs[0])
-        a.position = 0.06
-        z.position = 0.65
-        power = 3.4
-    elif k == 'flame':
-        a.color = (0.85, 0.06, 0.005, 1.0)
-        ramp.color_ramp.elements.new(0.50).color = (1.0, 0.36, 0.02, 1.0)
-        z.color = (1.0, 0.90, 0.30, 1.0)
-        power = 4.5
-        sep = node(nt, 'ShaderNodeSeparateXYZ', -900, -350)
-        link(uv.outputs['UV'], sep.inputs[0])
-        fade = node(nt, 'ShaderNodeMath', -340, -345)
-        fade.operation = 'SUBTRACT'
-        link(tex.outputs[0], fade.inputs[0])
-        sc = node(nt, 'ShaderNodeMath', -610, -390)
-        sc.operation = 'MULTIPLY'
-        sc.inputs[1].default_value = 0.68
-        link(sep.outputs[1], sc.inputs[0])
-        link(sc.outputs[0], fade.inputs[1])
-        alp = node(nt, 'ShaderNodeMath', -88, -265)
-        alp.operation = 'MULTIPLY'
-        alp.use_clamp = True
-        alp.inputs[1].default_value = 5.5
-        link(fade.outputs[0], alp.inputs[0])
-        link(alp.outputs[0], b['Alpha'])
-    link(ramp.outputs[0], b['Base Color'])
-    link(ramp.outputs[0], b['Emission Color'])
-    b['Emission Strength'].default_value = power
-    if m.get('keys') and k == 'gate':
-        animate(b['Alpha'], 'default_value', [(r[0], min(1.0, max(0.0, r[1]))) for r in m['keys']])
 
+        dist = node(nt, 'ShaderNodeVectorMath', -880, 260)
+        dist.operation = 'LENGTH'
+        link(sub.outputs[0], dist.inputs[0])
+        edge = node(nt, 'ShaderNodeMapRange', -600, 260)
+        edge.interpolation_type = 'SMOOTHSTEP'
+        edge.inputs['From Min'].default_value = 0.30
+        edge.inputs['From Max'].default_value = 0.50
+        link(dist.outputs['Value'], edge.inputs[0])
+        edge_inv = node(nt, 'ShaderNodeMath', -380, 260)
+        edge_inv.operation = 'SUBTRACT'
+        edge_inv.inputs[0].default_value = 1.0
+        link(edge.outputs[0], edge_inv.inputs[1])
+
+        ns = node(nt, 'ShaderNodeTexNoise', -880, -60)
+        ns.noise_dimensions = '4D'
+        ns.inputs['Scale'].default_value = 5.2
+        ns.inputs['Detail'].default_value = 5.0
+        ns.inputs['Distortion'].default_value = 2.6
+        animate(ns.inputs['W'], 'default_value', [(0, 0.0), (total_f, dur_sec * 1.4)])
+        link(sub.outputs[0], ns.inputs[0])
+
+        m_a = node(nt, 'ShaderNodeMath', 80, 160)
+        m_a.operation = 'MULTIPLY'
+        m_a.use_clamp = True
+        link(edge_inv.outputs[0], m_a.inputs[0])
+        link(a_anim, m_a.inputs[1])
+        link(m_a.outputs[0], mix.inputs[0])
+
+        cm = node(nt, 'ShaderNodeMixRGB', -240, -140)
+        cm.inputs[1].default_value = (0.04, 0.02, 0.06, 1.0)
+        link(ns.outputs[0], cm.inputs[0])
+        link(c_main, cm.inputs[2])
+        link(cm.outputs[0], em.inputs[0])
+        em.inputs['Strength'].default_value = 4.6
+
+    elif k == 'rays':
+        # Soft vertical Fresnel volumetric god rays!
+        lw = node(nt, 'ShaderNodeLayerWeight', -780, 180)
+        lw.inputs['Blend'].default_value = 0.55
+        inv_f = node(nt, 'ShaderNodeMath', -520, 180)
+        inv_f.operation = 'SUBTRACT'
+        inv_f.inputs[0].default_value = 1.0
+        link(lw.outputs['Facing'], inv_f.inputs[1])
+        v_env = node(nt, 'ShaderNodeMapRange', -780, -80)
+        v_env.interpolation_type = 'SMOOTHSTEP'
+        v_env.inputs['From Min'].default_value = 0.0
+        v_env.inputs['From Max'].default_value = 0.45
+        link(sep.outputs[1], v_env.inputs[0])
+        m1 = node(nt, 'ShaderNodeMath', -240, 120)
+        m1.operation = 'MULTIPLY'
+        link(inv_f.outputs[0], m1.inputs[0])
+        link(v_env.outputs[0], m1.inputs[1])
+        m2 = node(nt, 'ShaderNodeMath', 80, 140)
+        m2.operation = 'MULTIPLY'
+        m2.use_clamp = True
+        link(m1.outputs[0], m2.inputs[0])
+        link(a_anim, m2.inputs[1])
+        link(m2.outputs[0], mix.inputs[0])
+        link(c_main, em.inputs[0])
+        em.inputs['Strength'].default_value = 3.2
+
+    elif k == 'smoke':
+        # Soft billowing Fresnel smoke/steam/dust cloud!
+        lw = node(nt, 'ShaderNodeLayerWeight', -780, 180)
+        lw.inputs['Blend'].default_value = 0.48
+        inv_f = node(nt, 'ShaderNodeMath', -520, 180)
+        inv_f.operation = 'SUBTRACT'
+        inv_f.inputs[0].default_value = 1.0
+        link(lw.outputs['Facing'], inv_f.inputs[1])
+        pw = node(nt, 'ShaderNodeMath', -280, 180)
+        pw.operation = 'POWER'
+        pw.inputs[1].default_value = 1.8
+        link(inv_f.outputs[0], pw.inputs[0])
+        m_a = node(nt, 'ShaderNodeMath', 80, 160)
+        m_a.operation = 'MULTIPLY'
+        m_a.use_clamp = True
+        link(pw.outputs[0], m_a.inputs[0])
+        link(a_anim, m_a.inputs[1])
+        link(m_a.outputs[0], mix.inputs[0])
+        link(c_main, em.inputs[0])
+        em.inputs['Strength'].default_value = 0.95
+
+    elif k == 'petal':
+        # Soft glowing translucent rose-pink Mount Hua plum-blossom petal!
+        link(a_anim, mix.inputs[0])
+        link(c_main, em.inputs[0])
+        em.inputs['Strength'].default_value = 2.4
+
+    return mat
+
+
+VFX_KINDS = {'arc', 'flame', 'qi_orb', 'star_flare', 'shock_ring', 'gate', 'rays', 'smoke', 'petal'}
+HERO_GLOSSY_VFX = {'arc', 'flame', 'qi_orb', 'star_flare', 'gate'}
 
 materials = {}
 def material(d):
@@ -344,6 +610,12 @@ def material(d):
     m = CUT['materials'][key]
     k = m['kind']
     mname = m['name']
+
+    if k in VFX_KINDS:
+        mat = build_vfx_material(mname, m)
+        materials[key] = mat
+        return mat
+
     mat, nt, b = setup('MAT_' + (Path(m['map']).stem or mname))
     materials[key] = mat
     col = m['col']
@@ -355,28 +627,13 @@ def material(d):
     rows = m['keys']
 
     if k == 'face_dual':
-        skin_rgb = m.get('skin', [0.92, 0.78, 0.68])
+        skin_rgb = m.get('skin', [0.94, 0.81, 0.70])
         mat.diffuse_color = (*skin_rgb, 1.0)
         faces_dual(nt, b, d, skin_rgb)
         return mat
 
-    if k in ('flame', 'water', 'gate'):
-        energy(nt, b, m)
-        return mat
-
-    if k in ('arc', 'rays'):
-        b['Base Color'].default_value = (*col, 1.0)
-        b['Emission Color'].default_value = (*col, 1.0)
-        b['Emission Strength'].default_value = 3.8 if k == 'arc' else 1.4
-        if rows:
-            animate(b['Alpha'], 'default_value', [(r[0], min(1.0, max(0.0, r[1]))) for r in rows])
-        else:
-            b['Alpha'].default_value = 0.55 if k == 'arc' else 0.20
-        return mat
-
     if m['map'] and find_optional_asset(m['map']):
         tc = image(nt, m['map'], -640, 320)
-        # Multiply AO map cleanly into Base Color if present!
         if m.get('aoMap') and find_optional_asset(m['aoMap']):
             tao = image(nt, m['aoMap'], -640, 40, data=True)
             mix_ao = node(nt, 'ShaderNodeMixRGB', -240, 260)
@@ -387,35 +644,29 @@ def material(d):
             link(mix_ao.outputs[0], b['Base Color'])
         else:
             link(tc.outputs[0], b['Base Color'])
-
         if m.get('roughMap') and find_optional_asset(m['roughMap']):
             tr = image(nt, m['roughMap'], -640, -220, data=True)
             link(tr.outputs[0], b['Roughness'])
-
         if m.get('normal') and find_optional_asset(m['normal']):
             tn = image(nt, m['normal'], -640, -480, data=True)
             nm = node(nt, 'ShaderNodeNormalMap', -220, -400)
             nm.inputs['Strength'].default_value = min(1.35, float(m.get('normStrength', 0.95)))
-            link(tn.outputs[0], nm.inputs['Color'])
+            link(tn.outputs[0], nm.inputs[0] if 'Color' not in nm.inputs else nm.inputs['Color'])
             link(nm.outputs[0], b['Normal'])
-
-        if m.get('transparent') or m.get('alphaMask') or k in ('panel', 'decal') or '/decals/' in m['map']:
+        if m.get('transparent') or m.get('alphaMask') or k == 'panel' or '/decals/' in m['map']:
             link(tc.outputs[1], b['Alpha'])
-        if k in ('panel', 'decal'):
+        if k == 'panel':
             link(tc.outputs[0], b['Emission Color'])
-            b['Emission Strength'].default_value = 1.95
+            b['Emission Strength'].default_value = 2.0
             if rows:
-                animate(b['Emission Strength'], 'default_value', [(r[0], max(0.35, 1.7 + r[3] * 1.4)) for r in rows])
-        elif max(m['emit']) > 0 and rows:
-            link(tc.outputs[0], b['Emission Color'])
-            animate(b['Emission Strength'], 'default_value', [(r[0], r[2]) for r in rows])
+                animate(b['Alpha'], 'default_value', [(r[0], min(1.0, max(0.0, r[1]))) for r in rows])
         return mat
 
     if k == 'flat':
         if rows:
             animate(b['Base Color'], 'default_value', [(r[0], r[4:7] + [1.0]) for r in rows])
             animate(b['Emission Color'], 'default_value', [(r[0], r[4:7] + [1.0]) for r in rows])
-            animate(b['Emission Strength'], 'default_value', [(r[0], max(1.4, r[2] * 2.2)) for r in rows])
+            animate(b['Emission Strength'], 'default_value', [(r[0], max(1.6, r[2] * 2.4)) for r in rows])
             animate(b['Alpha'], 'default_value', [(r[0], min(1.0, max(0.0, r[1]))) for r in rows])
         else:
             b['Emission Color'].default_value = (*col, 1.0)
@@ -425,9 +676,12 @@ def material(d):
             animate(b['Base Color'], 'default_value', [(r[0], r[4:7] + [1.0]) for r in rows])
             if max(m['emit']) > 0 or any(r[2] > 0.01 for r in rows):
                 animate(b['Emission Color'], 'default_value', [(r[0], r[7:10] + [1.0]) for r in rows])
-                animate(b['Emission Strength'], 'default_value', [(r[0], r[2] * 1.45) for r in rows])
+                animate(b['Emission Strength'], 'default_value', [(r[0], r[2] * 1.55) for r in rows])
             if m.get('transparent') or any(r[1] < 0.99 for r in rows):
                 animate(b['Alpha'], 'default_value', [(r[0], min(1.0, max(0.0, r[1]))) for r in rows])
+        elif max(m['emit']) > 0:
+            b['Emission Color'].default_value = (*m['emit'], 1.0)
+            b['Emission Strength'].default_value = 1.65
     return mat
 
 
@@ -501,7 +755,7 @@ for idx, d in enumerate(CUT['objects']):
     parent = stage if d['parent'] == -1 else objects[d['parent']]
     is_cam = (group == 'Camera')
     if is_cam:
-        data = bpy.data.cameras.new('Portrait | real choreography')
+        data = bpy.data.cameras.new('Portrait | Ep3 v2 R15')
         data.sensor_fit = 'VERTICAL'
         data.sensor_height = 36
         data.clip_start = 0.08
@@ -515,7 +769,7 @@ for idx, d in enumerate(CUT['objects']):
         data = None
     o = obj(group, d['name'], data, parent)
     objects.append(o)
-    transform(o, d, cut_set=cam_cuts if is_cam else shot_cuts)
+    transform(o, d, cut_set=cam_cuts)
     visibility(o, d)
     if is_cam:
         s.camera = o
@@ -523,16 +777,19 @@ for idx, d in enumerate(CUT['objects']):
         o.visible_shadow = False
         o.visible_diffuse = False
         o.visible_glossy = False
-    if 'geo' in d and CUT['materials'][str(d['mat'])]['kind'] in ('flame', 'flat', 'panel', 'gate', 'arc', 'rays'):
-        o.visible_shadow = False
-        o.visible_diffuse = False
-        o.visible_glossy = False
+    if 'geo' in d:
+        mk = CUT['materials'][str(d['mat'])]['kind']
+        if mk in VFX_KINDS or mk in ('flat', 'panel'):
+            o.visible_shadow = False
+            o.visible_diffuse = False
+            # Keep selective glossy reflections on Hero Qi/Flame/Arc/Portal so Qi gleams on armor & obsidian!
+            o.visible_glossy = mk in HERO_GLOSSY_VFX
 
-print(f'Built {len(objects)} nodes (REAL Red Gate choreography + Full PBR + Dual-Layer faces!)', flush=True)
+print(f'Built {len(objects)} nodes (Part 3 v2 R15 + Articulated Boss + Cinema Qi VFX + Full PBR!)', flush=True)
 
-# World & 3-point + accent Cycles lighting rig
+# World Sky (with smooth warm amber-violet sunrise transition in Sc 16!) & 3-point + accent lighting
 lights = CUT['lights']
-world = s.world = bpy.data.worlds.new('Horizon | Red Gate')
+world = s.world = bpy.data.worlds.new('Horizon | Red Gate v2')
 world.use_nodes = True
 nt = world.node_tree
 bg = nt.nodes.get('Background')
@@ -545,29 +802,27 @@ nt.links.new(bg.outputs[0], mix.inputs[2])
 nt.links.new(mix.outputs[0], nt.nodes.get('World Output').inputs[0])
 animate(bg.inputs[0], 'default_value', [(r[0], r[1:4] + [1.0]) for r in lights], cut_set=cam_cuts)
 animate(ambient.inputs[0], 'default_value', [(r[0], r[4:7] + [1.0]) for r in lights], cut_set=cam_cuts)
-animate(ambient.inputs[1], 'default_value', [(r[0], r[7] * 0.56) for r in lights], cut_set=cam_cuts)
+animate(ambient.inputs[1], 'default_value', [(r[0], r[7] * 0.62) for r in lights], cut_set=cam_cuts)
 
 for i, name in enumerate(['Key', 'Edge', 'Amber', 'Cyan', 'Accent']):
     a = 8 + i * 7
     ldata = bpy.data.lights.new(name, 'SUN' if i < 2 else 'POINT')
     lo = obj('Lighting', name, ldata, stage)
     animate(ldata, 'color', [(r[0], r[a:a + 3]) for r in lights], cut_set=cam_cuts)
-    animate(ldata, 'energy', [(r[0], r[a + 3] * [1.18, 1.48, 22, 22, 26][i]) for r in lights], cut_set=cam_cuts)
+    animate(ldata, 'energy', [(r[0], r[a + 3] * [1.22, 1.52, 28, 28, 30][i]) for r in lights], cut_set=cam_cuts)
     animate(lo, 'location', [(r[0], r[a + 4:a + 7]) for r in lights], cut_set=cam_cuts)
     if i < 2:
         ldata.angle = 0.16 if not i else 0.12
         lo.rotation_mode = 'QUATERNION'
         animate(lo, 'rotation_quaternion', [(r[0], tuple(Vector(r[a + 4:a + 7]).to_track_quat('Z', 'Y'))) for r in lights], cut_set=cam_cuts)
     else:
-        ldata.shadow_soft_size = 0.54
-        ldata.specular_factor = 0.12
-        lo.visible_glossy = False
+        ldata.shadow_soft_size = 0.58
+        ldata.specular_factor = 0.24
 
-# Soft portrait camera bounce fill so eyes stay vivid in dark Red Gate shadows
 ld = bpy.data.lights.new('Portrait bounce', 'AREA')
 ld.shape = 'DISK'
 ld.size = 5.2
-ld.energy = 80.0
+ld.energy = 85.0
 ld.color = (1.0, 0.90, 0.80)
 fill = obj('Lighting', 'Portrait bounce', ld, s.camera)
 fill.visible_glossy = False
@@ -584,4 +839,4 @@ for sheet in ('Fight keys.csv', 'Fight samples.csv'):
 bpy.ops.file.pack_all()
 out_blend = ROOT / (TITLE + '.blend')
 bpy.ops.wm.save_as_mainfile(filepath=str(out_blend), compress=True)
-print(f'Saved REAL Part 3 PBR+DualFace Blender 5.3 scene -> {out_blend} ({out_blend.stat().st_size / 1e6:.2f} MB)', flush=True)
+print(f'Saved Part 3 v2 R15+Qi Cycles scene -> {out_blend} ({out_blend.stat().st_size / 1e6:.2f} MB)', flush=True)

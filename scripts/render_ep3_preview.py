@@ -1,15 +1,18 @@
-"""Render 1/N shard of the 5-clip REAL Episode 3 Cycles highlight preview (~18.2s @ 60fps)."""
+"""Render 1/N shard of the 8-clip Part 3 v2 Action & Qi VFX Highlight Preview (~30.4s @ 60fps)."""
 import argparse, os, shutil, subprocess, sys
 from pathlib import Path
 import bpy
 
-# 5 showcase clips proving speaker lip-sync, real shield split, real catch, real M1 combo & payback!
+# 8 showcase clips covering EVERY critical user-flagged overhaul beat in continuous 60fps motion!
 PREVIEW_CLIPS = [
-    ("briggs_quote", 4.80,   9.00),    # 4.2s: "Briggs smirked. 'Easy gold...'" (speaker lip-sync!)
-    ("shield_split", 52.00,  54.80),   # 2.8s: Real cleaver splitting Tank's tower shield over molten rifts
-    ("the_catch",    140.20, 142.40),  # 2.2s: 620ms silence -> barehanded catch + cyan rings + B&W flash
-    ("m1_combo",     154.00, 158.40),  # 4.4s: Real 4-dash cyan trails + leaping M1 chest-core combo + Qi palm
-    ("gary_payback", 171.80, 176.40),  # 4.6s: "Gary looked down and smirked. 'Carry my bags...'"
+    ("bow_and_vault",  38.90,  46.00),  # 7.1s: Sideways recurve bow V-draw + flaming arrows + Briggs rubble vault wrist hit!
+    ("shield_split",   51.80,  55.20),  # 3.4s: Unobstructed cleaver slam splitting braced tower shield + Tank tumble!
+    ("shin_flurry",    62.90,  66.00),  # 3.1s: Low shin-level X-slashes with golden crescent smears & sparks!
+    ("snap_pillar",   101.90, 105.50),  # 3.6s: Horizontal sweep -> mid-frame blade snap + crushed pauldron + pillar slam!
+    ("palm_qi",       125.80, 129.40),  # 3.6s: Golden helical Mount Hua Palm Qi vortex bathing Gary's face!
+    ("cyan_catch",    140.40, 142.30),  # 1.9s: 620ms silence -> blinding Cyan Flash streak + 1.0x barehanded catch!
+    ("plum_slide_qi", 148.90, 151.10),  # 2.2s: Crimson-gold Plum-Blossom crown kick + 40 swirling petals + crown bounce!
+    ("low_qi_finale", 154.60, 160.10),  # 5.5s: True low slide under cleaver + Qi blitz + exit-wound golden Qi beam + sunrise!
 ]
 
 
@@ -25,9 +28,9 @@ def build_frame_list(fps):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shard", required=True, help="k/N e.g. 0/16")
-    ap.add_argument("--percent", type=int, default=100)
-    ap.add_argument("--samples", type=int, default=12)
+    ap.add_argument("--shard", required=True, help="k/N e.g. 0/32")
+    ap.add_argument("--percent", type=int, default=70)
+    ap.add_argument("--samples", type=int, default=10)
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
 
@@ -45,7 +48,7 @@ def main():
     s.cycles.samples = args.samples
     s.cycles.use_denoising = True
     s.cycles.use_adaptive_sampling = True
-    s.cycles.adaptive_threshold = 0.03
+    s.cycles.adaptive_threshold = 0.038
     s.render.use_persistent_data = True
     s.render.image_settings.file_format = "PNG"
 
