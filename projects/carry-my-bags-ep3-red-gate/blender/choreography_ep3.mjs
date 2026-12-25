@@ -688,38 +688,37 @@ export function evaluateEp3Frame(ctx, t, f) {
       camTarget.set(lerp(-0.5, -1.2, u), lerp(3.0, 2.4, u), lerp(1.0, -3.4, u));
       fov = 54;
     } else if (t < 40.12) {
-      // Cut 04B-1 (39.0..40.12s): Clean wide outer-right 3/4 profile showing FULL vertical recurve bow,
-      // flexing limbs, taut V-string drawn to cheek & sleek flaming arrow aiming toward Goblin King!
+      // Cut 04B-1 (39.0..40.12s): OPEN FRONT-OUTER-RIGHT 3/4 PROFILE (z = 2.0 < archer.z = 7.2 — IN FRONT OF BOW!)
+      // Shows Archer's focused face, sideways stance, FULL vertical flexing recurve bow, V-string & flaming arrow!
       const u = smooth((t - 39.0) / 1.12);
-      camPos.set(lerp(11.0, 10.4, u), 4.0, lerp(9.8, 9.2, u));
-      camTarget.set(4.8, 3.85, 6.4);
-      fov = 48;
+      camPos.set(lerp(9.6, 9.0, u), 4.05, lerp(2.4, 1.8, u));
+      camTarget.set(5.1, 3.85, 6.7);
+      fov = 50;
     } else if (t < 40.82) {
       // Cut 04B-2 (40.12..40.82s): Dynamic flaming-arrow impact shot! Watch arrow streak in & spark off GK's shoulder!
       const u = smooth((t - 40.12) / 0.70);
-      camPos.set(lerp(8.2, 6.8, u), lerp(6.8, 7.6, u), lerp(5.4, 3.8, u));
-      camTarget.set(lerp(2.6, 0.9, u), lerp(6.4, 8.2, u), lerp(1.2, -3.2, u));
-      fov = 50;
+      camPos.set(lerp(8.4, 7.2, u), lerp(6.6, 7.6, u), lerp(5.2, 3.6, u));
+      camTarget.set(lerp(2.4, 0.9, u), lerp(6.4, 8.2, u), lerp(1.0, -3.2, u));
+      fov = 52;
     } else if (t < 42.0) {
-      // Cut 04B-3 (40.82..42.0s): Archer draws & looses Shot #2 cleanly across open right flank!
+      // Cut 04B-3 (40.82..42.0s): Front-right 3/4 view of Archer drawing & loosing Shot #2 cleanly!
       const u = smooth((t - 40.82) / 1.18);
-      camPos.set(lerp(10.6, 9.8, u), 4.1, lerp(9.4, 8.2, u));
-      camTarget.set(lerp(4.6, 3.8, u), 3.9, lerp(6.2, 5.2, u));
+      camPos.set(lerp(9.2, 8.6, u), 4.1, lerp(2.2, 1.6, u));
+      camTarget.set(5.0, 3.9, 6.6);
       fov = 50;
     } else if (t < 44.6) {
-      // Cut 04C (42.0..44.6s): OPEN FRONT-LEFT 3/4 VIEW of Briggs's face, gilded blade & clean rubble vault
-      // (ZERO Archer shoulder, ZERO Rogue body, ZERO back-of-head occlusion!)
+      // Cut 04C (42.0..44.6s): OPEN FRONT-LEFT 3/4 VIEW of Briggs's face, gilded blade & clean rubble vault!
       const u = smooth((t - 42.0) / 2.6);
-      camPos.set(lerp(-3.6, -2.4, u), lerp(3.4, 5.6, u), lerp(8.4, 5.4, u));
-      camTarget.set(lerp(2.4, 2.8, u), lerp(2.8, 5.4, u), lerp(4.2, 0.8, u));
-      fov = 52;
+      camPos.set(lerp(-4.8, -3.8, u), lerp(3.6, 5.8, u), lerp(9.2, 6.8, u));
+      camTarget.set(lerp(2.4, 2.8, u), lerp(2.8, 5.4, u), lerp(4.0, 0.4, u));
+      fov = 54;
     } else {
-      // Cut 04D (44.6..48.0s): Dramatic front-side hero view of gilded blade slamming onto Goblin King's wrist!
-      const shk = (t >= 45.15 && t < 45.45) ? Math.sin(t * 78) * 0.20 : 0;
+      // Cut 04D (44.6..48.0s): Wide hero side-front view showing FULL airborne Briggs slamming gilded blade onto GK's wrist!
+      const shk = (t >= 45.15 && t < 45.45) ? Math.sin(t * 78) * 0.18 : 0;
       const u = smooth(invLerp(44.6, 48.0, t));
-      camPos.set(lerp(-2.2, 0.2, u) + shk, lerp(6.2, 5.2, u) + shk * 0.4, lerp(4.8, 7.8, u));
-      camTarget.set(lerp(2.4, 3.2, u), lerp(5.8, 3.6, u), lerp(-1.2, 1.4, u));
-      fov = 52;
+      camPos.set(lerp(-4.6, -2.0, u) + shk, lerp(6.8, 5.4, u) + shk * 0.4, lerp(7.6, 9.6, u));
+      camTarget.set(lerp(2.8, 3.4, u), lerp(6.2, 3.8, u), lerp(-0.8, 1.4, u));
+      fov = 56;
     }
   }
 
@@ -972,10 +971,11 @@ export function evaluateEp3Frame(ctx, t, f) {
         gk.legL.rotation.x -= 0.10 * Math.sin(clamp(hdt / 0.24) * Math.PI);
       }
       gk.head.rotation.set(0.35, -0.35, 0); // GK glares down at Briggs!
-      // OPEN RIGHT-FRONT FLANK CAMERA (x=+4.2, z=+0.8) -> 100% side/front profile of Briggs, sword & GK's shin!
-      camPos.set(lerp(4.4, 3.6, smooth(dt6 / 3.0)) + hs.vib * 0.12, 2.55, lerp(1.0, 0.2, smooth(dt6 / 3.0)));
-      camTarget.set(-1.6, 2.25, -3.1);
-      fov = 50;
+      // PURE 90° LEFT-FRONT SIDE PROFILE (-8.2, 2.7, -3.6 -> -1.8, 2.2, -2.6):
+      // Shows Briggs's front/side lunge, fierce face, glowing gilded saber & sparks hitting GK's shin on the left/right!
+      camPos.set(lerp(-8.4, -7.8, smooth(dt6 / 3.0)) + hs.vib * 0.12, 2.75, lerp(-3.8, -2.8, smooth(dt6 / 3.0)));
+      camTarget.set(-1.8, 2.25, -2.7);
+      fov = 52;
     } else if (t < 69.5) {
       // Cut 06C (66.0..69.5s): GK heavy stomp + chop -> Briggs continuously dashes right across arena (ZERO teleport!)
       const dt = t - 66.0;
@@ -1586,23 +1586,24 @@ export function evaluateEp3Frame(ctx, t, f) {
         headPitch: 0.14 * liftU * (1 - clench * 0.7) + Math.sin(dt * 1.7) * 0.03,
         headYaw: 0.22 * liftU * (1 - clench * 0.5),
       });
-      // Raise RIGHT arm (`+X` side) smoothly UP and IN FRONT OF CHEST so palm sits squarely in frame!
-      const armLift = lerp(-0.35, -1.28, liftU) + Math.sin(dt * 2.6) * 0.05;
-      gary.bones.upperArmR.rotation.set(armLift, -0.36, -0.18);
-      gary.bones.lowerArmR.rotation.set(lerp(-0.45, -0.82, liftU) - clench * 0.42, 0, 0);
+      // Raise RIGHT arm (`+X` side) cleanly UP & SLIGHTLY RIGHT OF FACE so Gary's glowing golden eyes & smirk
+      // sit completely clear on left-center while the blazing golden Helical Qi Vortex spirals cleanly beside his cheek!
+      const armLift = lerp(-0.35, -1.16, liftU) + Math.sin(dt * 2.6) * 0.05;
+      gary.bones.upperArmR.rotation.set(armLift, 0.12, 0.22);
+      gary.bones.lowerArmR.rotation.set(lerp(-0.45, -0.78, liftU) - clench * 0.42, 0, 0);
       gary.bones.handR.rotation.set(0.55 * (1 - clench), 0, 0);
       // Left arm poised gently with slight breathing motion (never dead stiff!)
       gary.bones.upperArmL.rotation.set(-0.24 + sway, 0.08, -0.18 - sway * 0.5);
       gary.bones.lowerArmL.rotation.set(-0.46 + sway, 0, 0);
       gary.root.updateMatrixWorld(true);
       gary.bones.weaponMountR.getWorldPosition(_vA);
-      _vA.y += 0.26;
+      _vA.y += 0.22;
 
-      showPalmQi(vfx, _vA, t, 0.92 + 0.22 * qiIn + 0.06 * Math.sin(t * 7.5), qiAlpha);
+      showPalmQi(vfx, _vA, t, 0.78 + 0.16 * qiIn + 0.05 * Math.sin(t * 7.5), qiAlpha);
       // Rich warm golden Mount Hua point light bathing Gary's face, chin, eyes & jacket!
-      lights.warm.color.setHex(0xffb830);
-      lights.warm.intensity = 6.8 * qiAlpha;
-      lights.warm.position.copy(_vA).add(V3(-0.15, 0.35, 0.45));
+      lights.warm.color.setHex(0xffa820);
+      lights.warm.intensity = 6.2 * qiAlpha;
+      lights.warm.position.copy(_vA).add(V3(-0.25, 0.25, 0.45));
       lights.key.color.setHex(qiAlpha > 0.2 ? 0xffd288 : 0x98c4ff);
       lights.key.intensity = 0.85 + 0.75 * qiAlpha;
 
@@ -1611,8 +1612,8 @@ export function evaluateEp3Frame(ctx, t, f) {
 
       // Smooth heroic dolly-in framing BOTH Gary's face (left-center) AND raised glowing Palm Qi (right-center)!
       const dU = smooth(dt / 6.0);
-      camPos.set(lerp(3.85, 3.35, dU) + Math.sin(dt * 0.9) * 0.14, lerp(3.80, 3.88, dU), lerp(6.75, 5.55, dU));
-      camTarget.set(lerp(2.42, 2.48, dU), lerp(3.62, 3.68, dU), 1.15);
+      camPos.set(lerp(3.95, 3.45, dU) + Math.sin(dt * 0.9) * 0.14, lerp(3.85, 3.92, dU), lerp(7.05, 5.85, dU));
+      camTarget.set(lerp(2.68, 2.74, dU), lerp(3.65, 3.72, dU), 1.15);
       fov = 48;
     } else if (t < 134.0) {
       // Shot 12A (131..134s): Red sirens light his face -> fierce golden eye flare & smooth turn toward window!
@@ -1744,21 +1745,22 @@ export function evaluateEp3Frame(ctx, t, f) {
       solveR15ArmIK(gary, 'R', catchWorld, V3(0.45, -0.35, -0.55));
       solveR15ArmIK(gary, 'L', catchWorld.clone().add(V3(-0.35, -0.25, 0.12)), V3(-0.45, -0.35, -0.45));
 
-      // SLEEK CYAN FLASH SPEED-RIBBONS + 3 VISIBLE R15 GHOST AFTERIMAGES TRAILING FROM RIGHT (`141.00..141.70s`)!
+      // SLEEK CYAN FLASH SPEED-RIBBONS + 3 TRANSLUCENT R15 GHOSTS TRAILING CLEANLY BEHIND GARY (NEVER BETWEEN CAMERA & GARY!)
       if (dt < 0.72) {
         const ca = vfx.cyanArrival;
         ca.group.visible = true;
         ca.group.position.set(garyX, 0, garyZ);
         const fade = Math.max(0, 1 - smooth(invLerp(0.18, 0.72, dt)));
         for (let si = 0; si < ca.streakMats.length; si++) {
-          ca.streakMats[si].opacity = (si === 1 ? 0.84 : 0.66) * fade;
+          ca.streakMats[si].opacity = (si === 1 ? 0.62 : 0.48) * fade;
         }
         for (let i = 0; i < ca.ghosts.length; i++) {
           const g = ca.ghosts[i];
-          const sp = (i + 1) * 1.45 * (1 - clamp(dt * 0.45));
-          g.group.position.set(sp * 1.15, 0.08 * i, sp * 0.55);
+          // Trail behind/left-back along (-X, +Z) away from the (+X, +Z) camera -> 100% unobstructed view of Gary's barehanded catch!
+          const sp = (i + 1) * 1.45 * (1 - clamp(dt * 0.35));
+          g.group.position.set(-sp * 0.45, 0.08 * i, sp * 1.25);
           g.group.rotation.y = 2.52;
-          g.mat.opacity = Math.max(0, (0.54 - i * 0.14) * fade);
+          g.mat.opacity = Math.max(0, (0.34 - i * 0.09) * fade);
         }
       }
       lights.cold.color.setHex(0x28e8ff);
@@ -2014,10 +2016,10 @@ export function evaluateEp3Frame(ctx, t, f) {
         showSlashArc(vfx.bossArc, V3(-0.2, 4.6, 1.6), [0.06, lerp(-0.8, 0.85, chopU), 0.06], 0.92, t - 154.65, 0.82, 0xff461c);
         if (t >= 154.85) showSmokeRing(vfx, V3(1.95, 0.14, gz + 0.6), t - 154.85, 0.9, 1.3, 0.28, 0x766c68, 4);
 
-        // Wide unobstructed side-profile camera showing FULL cleaver overhead + FULL reclined low slide beneath!
-        camPos.set(lerp(9.6, 8.8, slideU), lerp(2.8, 2.3, slideU), lerp(6.2, 3.8, slideU));
-        camTarget.set(lerp(0.8, 1.0, slideU), lerp(2.6, 2.2, slideU), lerp(2.4, 1.2, slideU));
-        fov = 54;
+        // Wide unobstructed side-profile camera keeping FULL reclined low-sliding Gary + overhead cleaver dead-center!
+        camPos.set(lerp(11.4, 10.6, slideU), lerp(3.0, 2.5, slideU), lerp(6.8, 4.4, slideU));
+        camTarget.set(lerp(1.4, 1.5, slideU), lerp(2.5, 2.1, slideU), lerp(3.4, 1.8, slideU));
+        fov = 56;
       } else {
         // Unobstructed Open-Right-Flank 3-Hit Explosive Qi Blitz (ZERO character occlusion between lens & target!)
         const hits = [

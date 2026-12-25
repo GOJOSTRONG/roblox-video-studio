@@ -629,6 +629,19 @@ def build_vfx_material(mname, m):
         link(c_main, em.inputs[0])
         em.inputs['Strength'].default_value = 0.65
 
+    elif k == 'ghost':
+        # Translucent electric-cyan holographic dash afterimage (pure rim-lit cyan — NEVER solid white blowout!)
+        lw = node(nt, 'ShaderNodeLayerWeight', -720, 160)
+        lw.inputs['Blend'].default_value = 0.55
+        m_a = node(nt, 'ShaderNodeMath', 80, 160)
+        m_a.operation = 'MULTIPLY'
+        m_a.use_clamp = True
+        link(lw.outputs['Facing'], m_a.inputs[0])
+        link(a_anim, m_a.inputs[1])
+        link(m_a.outputs[0], mix.inputs[0])
+        link(c_main, em.inputs[0])
+        em.inputs['Strength'].default_value = 1.85
+
     elif k == 'petal':
         # Soft glowing crimson-to-gold Mount Hua plum-blossom petal (gradient base->tip, zero flat confetti!)
         cm = node(nt, 'ShaderNodeMixRGB', -220, -140)
@@ -642,7 +655,7 @@ def build_vfx_material(mname, m):
     return mat
 
 
-VFX_KINDS = {'arc', 'flame', 'qi_orb', 'star_flare', 'shock_ring', 'gate', 'rays', 'smoke', 'petal'}
+VFX_KINDS = {'arc', 'flame', 'qi_orb', 'star_flare', 'shock_ring', 'gate', 'rays', 'smoke', 'petal', 'ghost'}
 HERO_GLOSSY_VFX = {'arc', 'flame', 'qi_orb', 'star_flare', 'gate'}
 
 materials = {}

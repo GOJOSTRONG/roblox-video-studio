@@ -157,17 +157,17 @@ export function buildAllQiVFX(scene) {
     const g = new T.Group();
     g.name = 'PalmQiVortex';
     g.visible = false;
-    const mOrb = makeShaderMat('PalmQiOrb', 'qi_orb', 0xffdf78, 0.95);
-    const orb = new T.Mesh(new T.IcosahedronGeometry(0.24, 2), mOrb);
+    const mOrb = makeShaderMat('PalmQiOrb', 'qi_orb', 0xff9e18, 0.82);
+    const orb = new T.Mesh(new T.IcosahedronGeometry(0.19, 2), mOrb);
     g.add(orb);
-    const mRib1 = makeShaderMat('PalmQiRib1', 'arc', 0xffb824, 0.92);
-    const mRib2 = makeShaderMat('PalmQiRib2', 'arc', 0xffe896, 0.88);
-    const rib1 = new T.Mesh(makeHelixRibbonGeo(0.38, 1.05, 1.75, 0.11, 32, 0), mRib1);
-    const rib2 = new T.Mesh(makeHelixRibbonGeo(0.46, 1.18, 1.65, 0.09, 32, Math.PI), mRib2);
+    const mRib1 = makeShaderMat('PalmQiRib1', 'arc', 0xff9414, 0.90);
+    const mRib2 = makeShaderMat('PalmQiRib2', 'arc', 0xffcc38, 0.86);
+    const rib1 = new T.Mesh(makeHelixRibbonGeo(0.36, 0.98, 1.75, 0.10, 32, 0), mRib1);
+    const rib2 = new T.Mesh(makeHelixRibbonGeo(0.44, 1.12, 1.65, 0.085, 32, Math.PI), mRib2);
     g.add(rib1, rib2);
-    const mShell = makeShaderMat('PalmQiShell', 'flame', 0xffb824, 0.82);
-    const shell = new T.Mesh(new T.CylinderGeometry(0.06, 0.34, 0.95, 18, 6, true), mShell);
-    shell.position.y = 0.42;
+    const mShell = makeShaderMat('PalmQiShell', 'flame', 0xff9812, 0.56);
+    const shell = new T.Mesh(new T.CylinderGeometry(0.05, 0.28, 0.84, 18, 6, true), mShell);
+    shell.position.y = 0.38;
     g.add(shell);
     // 8 orbiting glowing rose-gold Mount Hua petals right inside the palm vortex!
     const petalGeo = makeCurvedPetalGeo(0.11);
@@ -187,25 +187,25 @@ export function buildAllQiVFX(scene) {
     const g = new T.Group();
     g.name = 'CyanArrivalVFX';
     g.visible = false;
-    // 3 thin aerodynamic cyan energy ribbons trailing cleanly behind shoulder/boot height (ZERO white butt-cone!)
+    // 3 thin aerodynamic cyan energy ribbons trailing cleanly behind shoulder/boot height toward (-X, +Z) (NEVER between camera & Gary!)
     const streakMats = [];
     const streakCurves = [
-      [new T.Vector3(6.8, 3.6, 4.4), new T.Vector3(4.2, 3.2, 2.8), new T.Vector3(1.8, 2.9, 1.3), new T.Vector3(0.2, 2.7, 0.2)],
-      [new T.Vector3(6.4, 2.3, 4.8), new T.Vector3(3.8, 2.1, 3.0), new T.Vector3(1.6, 2.0, 1.4), new T.Vector3(0.2, 1.9, 0.2)],
-      [new T.Vector3(7.2, 1.1, 4.0), new T.Vector3(4.4, 1.0, 2.4), new T.Vector3(1.9, 0.9, 1.1), new T.Vector3(0.2, 0.8, 0.2)],
+      [new T.Vector3(-2.6, 3.4, 6.2), new T.Vector3(-1.6, 3.1, 3.8), new T.Vector3(-0.7, 2.9, 1.8), new T.Vector3(-0.1, 2.7, 0.2)],
+      [new T.Vector3(-2.4, 2.2, 6.4), new T.Vector3(-1.4, 2.1, 3.9), new T.Vector3(-0.6, 2.0, 1.8), new T.Vector3(-0.1, 1.9, 0.2)],
+      [new T.Vector3(-2.8, 1.0, 5.8), new T.Vector3(-1.7, 1.0, 3.5), new T.Vector3(-0.7, 0.9, 1.6), new T.Vector3(-0.1, 0.8, 0.2)],
     ];
     for (let si = 0; si < streakCurves.length; si++) {
       const curve = new T.CatmullRomCurve3(streakCurves[si]);
-      const mS = makeShaderMat(`CyanStreak_${si}`, 'arc', si === 1 ? 0x22e4ff : 0x0ec8ff, 0.82);
-      const mesh = new T.Mesh(new T.TubeGeometry(curve, 24, si === 1 ? 0.075 : 0.052, 6, false), mS);
+      const mS = makeShaderMat(`CyanStreak_${si}`, 'arc', si === 1 ? 0x0ec8ff : 0x00a8f0, 0.72);
+      const mesh = new T.Mesh(new T.TubeGeometry(curve, 24, si === 1 ? 0.068 : 0.046, 6, false), mS);
       g.add(mesh);
       streakMats.push(mS);
     }
-    // 3 crisp translucent R15-proportioned cyan dash-afterimage silhouettes (sprinting lean forward!)
+    // 3 crisp translucent R15-proportioned electric-cyan ghost silhouettes (`ghost` shader: silky rim glow, NEVER white blowout!)
     const ghosts = [];
     for (let i = 0; i < 3; i++) {
       const gg = new T.Group();
-      const gm = makeShaderMat(`CyanGhost_${i}`, 'qi_orb', 0x26e8ff, 0.56 - i * 0.15);
+      const gm = makeShaderMat(`CyanGhost_${i}`, 'ghost', 0x00c8ff, 0.34 - i * 0.09);
       const torso = new T.Mesh(new T.BoxGeometry(1.35, 1.55, 0.72), gm);
       torso.position.set(0, 2.85, 0.15);
       torso.rotation.x = 0.28;
