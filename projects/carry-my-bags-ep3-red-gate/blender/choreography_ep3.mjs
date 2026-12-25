@@ -1586,11 +1586,11 @@ export function evaluateEp3Frame(ctx, t, f) {
         headPitch: 0.14 * liftU * (1 - clench * 0.7) + Math.sin(dt * 1.7) * 0.03,
         headYaw: 0.22 * liftU * (1 - clench * 0.5),
       });
-      // Raise RIGHT arm (`+X` side) cleanly UP & SLIGHTLY RIGHT OF FACE so Gary's glowing golden eyes & smirk
-      // sit completely clear on left-center while the blazing golden Helical Qi Vortex spirals cleanly beside his cheek!
+      // Raise RIGHT arm (`+X` side) cleanly UP & RIGHT OF FACE so Gary's glowing golden eyes & smirk
+      // sit clear at left-center while the golden Helical Qi Vortex spirals safely inside frame beside his cheek!
       const armLift = lerp(-0.35, -1.16, liftU) + Math.sin(dt * 2.6) * 0.05;
-      gary.bones.upperArmR.rotation.set(armLift, 0.12, 0.22);
-      gary.bones.lowerArmR.rotation.set(lerp(-0.45, -0.78, liftU) - clench * 0.42, 0, 0);
+      gary.bones.upperArmR.rotation.set(armLift, -0.04, 0.08);
+      gary.bones.lowerArmR.rotation.set(lerp(-0.45, -0.80, liftU) - clench * 0.42, 0, 0);
       gary.bones.handR.rotation.set(0.55 * (1 - clench), 0, 0);
       // Left arm poised gently with slight breathing motion (never dead stiff!)
       gary.bones.upperArmL.rotation.set(-0.24 + sway, 0.08, -0.18 - sway * 0.5);
@@ -1612,9 +1612,9 @@ export function evaluateEp3Frame(ctx, t, f) {
 
       // Smooth heroic dolly-in framing BOTH Gary's face (left-center) AND raised glowing Palm Qi (right-center)!
       const dU = smooth(dt / 6.0);
-      camPos.set(lerp(3.95, 3.45, dU) + Math.sin(dt * 0.9) * 0.14, lerp(3.85, 3.92, dU), lerp(7.05, 5.85, dU));
-      camTarget.set(lerp(2.68, 2.74, dU), lerp(3.65, 3.72, dU), 1.15);
-      fov = 48;
+      camPos.set(lerp(4.05, 3.65, dU) + Math.sin(dt * 0.9) * 0.14, lerp(3.85, 3.92, dU), lerp(7.45, 6.45, dU));
+      camTarget.set(lerp(2.78, 2.86, dU), lerp(3.65, 3.72, dU), 1.15);
+      fov = 50;
     } else if (t < 134.0) {
       // Shot 12A (131..134s): Red sirens light his face -> fierce golden eye flare & smooth turn toward window!
       const dt = t - 131.0;
