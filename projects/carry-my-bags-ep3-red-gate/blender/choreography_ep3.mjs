@@ -781,16 +781,16 @@ export function evaluateEp3Frame(ctx, t, f) {
         torsoPitch: 0.18,
         headPitch: -0.28,
       });
-      // BOTH arms raised firmly bracing the tower shield in front of chest/face!
+      // BOTH arms raised firmly bracing the curved blue-and-gold Tower Shield dead-center in front of chest!
       tank.bones.upperArmL.rotation.set(-1.32, 0.42, -0.08);
       tank.bones.lowerArmL.rotation.set(-0.82, 0, 0);
       tank.bones.upperArmR.rotation.set(-1.24, -0.46, 0.08);
       tank.bones.lowerArmR.rotation.set(-0.88, 0, 0);
-      mountTo(props.tower_shield, tank.bones.weaponMountL, [0.18, 0.15, 0.10], [0.15, Math.PI * 0.5, 0]);
+      placeWorld(props.tower_shield, scene, V3(-1.1, 2.25, 2.05), [-0.14, Math.PI, 0], true);
     } else {
       const dt = te - 53.00;
       // Split tower shield cleanly outward into 2 spinning halves AWAY from the cleaver (ZERO blade intersection!)
-      placeWorld(props.tower_shield, scene, shieldImpactPos, [0, 0, 0], true);
+      placeWorld(props.tower_shield, scene, V3(-1.1, 2.25, 2.05), [-0.14, Math.PI, 0], true);
       const bL = ballisticBounce(V3(-0.4, 0, 0), V3(-6.2, 4.8, 2.6), dt, -1.95, 22.0, 0.38);
       const bR = ballisticBounce(V3( 0.4, 0, 0), V3( 6.4, 5.2, 2.8), dt, -1.95, 22.0, 0.38);
       props.shieldHalfL.position.copy(bL.pos);
@@ -2088,10 +2088,10 @@ export function evaluateEp3Frame(ctx, t, f) {
       lights.warm.intensity = 5.5 + u * 3.0;
       lights.warm.position.copy(_vA);
 
-      // FRONT-RIGHT 3/4 CAMERA (z=1.4 < gary.z=2.6) -> sees Gary's glowing face + blazing Qi charge palm unobstructed!
-      camPos.set(lerp(5.8, 5.2, u), 3.1, lerp(1.6, 1.2, u));
-      camTarget.set(1.2, 2.7, 2.4);
-      fov = 46;
+      // FRONT-LEFT 3/4 CAMERA (-X, >= 5.8m clear of GK!) facing Gary's glowing eyes & blazing golden Qi charge palm!
+      camPos.set(lerp(-4.8, -4.4, u), 3.15, lerp(0.8, 1.0, u));
+      camTarget.set(1.0, 2.85, 2.35);
+      fov = 48;
     } else if (t < 161.2) {
       // Shot 15C (158.00..161.2s): SHOWSTOPPING EXIT-WOUND GOLDEN QI LANCE -> UNOBSTRUCTED KNEE-DROP -> GOLDEN SUNRISE!
       const dt = te - 158.00;
