@@ -686,11 +686,12 @@ export function evaluateEp3Frame(ctx, t, f) {
       camTarget.set(lerp(-0.5, -1.2, u), lerp(3.0, 2.4, u), lerp(1.0, -3.4, u));
       fov = 54;
     } else if (t < 42.0) {
-      // OPEN FRONT-LEFT 3/4 ARCHERY SHOT: Shows FULL Archer sideways stance, flexing recurve bow, taut V-string & blazing arrow!
+      // OUTER RIGHT-FRONT UNOBSTRUCTED 3/4 ARCHERY SHOT (100% clear of Briggs!):
+      // Shows FULL Archer sideways stance, flexing recurve bow, taut V-string, full quiver & blazing arrow!
       const u = smooth((t - 39.0) / 3.0);
-      camPos.set(lerp(1.4, 1.0, u), 4.05, lerp(4.2, 3.6, u));
-      camTarget.set(lerp(5.2, 4.4, u), 3.85, lerp(6.6, 5.4, u));
-      fov = 52;
+      camPos.set(lerp(9.2, 8.6, u), 4.15, lerp(4.2, 3.6, u));
+      camTarget.set(lerp(5.2, 4.6, u), 3.90, lerp(6.6, 5.6, u));
+      fov = 50;
     } else if (t < 45.0) {
       const u = smooth((t - 42.0) / 3.0);
       camPos.set(lerp(8.6, 10.2, u), lerp(3.6, 6.4, u), lerp(9.2, 6.4, u));
@@ -1229,9 +1230,9 @@ export function evaluateEp3Frame(ctx, t, f) {
         triggerImpactBurst(vfx, V3(0.1, 3.6 + standProg * 0.7, 1.5), (t % 0.33), camPos, 0xffd258, 0.95, 0.30);
       }
 
-      camPos.set(lerp(-4.6, -3.8, smooth(dt / 6.0)) + tremble * 1.2, lerp(2.8, 2.5, smooth(dt / 6.0)), lerp(-0.6, -0.1, smooth(dt / 6.0)));
-      camTarget.set(0.2, 2.8 + standProg * 0.5, 2.1);
-      fov = 48;
+      camPos.set(lerp(-6.4, -5.8, smooth(dt / 6.0)) + tremble * 1.2, lerp(3.2, 2.9, smooth(dt / 6.0)), lerp(1.2, 1.8, smooth(dt / 6.0)));
+      camTarget.set(0.2, 2.7 + standProg * 0.4, 2.0);
+      fov = 50;
     }
   }
 
@@ -1556,9 +1557,9 @@ export function evaluateEp3Frame(ctx, t, f) {
       setRefs.aptSyncPanel.mesh.visible = dt > 0.6 && dt < 4.8;
       setRefs.aptSyncPanel.mat.opacity = 0.82 * smooth(invLerp(0.6, 1.2, dt)) * (1 - smooth(invLerp(4.2, 4.8, dt)));
 
-      camPos.set(lerp(3.6, 3.2, smooth(dt / 6.0)), 3.75, lerp(5.8, 5.2, smooth(dt / 6.0)));
-      camTarget.set(1.65, 3.55, 1.05);
-      fov = 48;
+      camPos.set(lerp(2.6, 2.4, smooth(dt / 6.0)), 3.75, lerp(6.2, 5.6, smooth(dt / 6.0)));
+      camTarget.set(1.15, 3.55, 1.05);
+      fov = 50;
     } else if (t < 134.0) {
       // Shot 12A (131..134s): Red sirens light his face -> fierce golden eye flare & smooth turn toward window!
       const dt = t - 131.0;
@@ -1716,11 +1717,11 @@ export function evaluateEp3Frame(ctx, t, f) {
       showSmokeRing(vfx, V3(garyX, 0.25, garyZ), dt, 1.4, 3.6, 1.0, 0x38444e, 8);
 
       if (t < 142.6) {
-        // Tight electric hero shot on the barehanded catch (clear of sparks, framing BOTH Gary & blade!)
-        const shk = dt < 0.35 ? Math.sin(t * 86) * 0.20 * (1 - dt / 0.35) : 0;
-        camPos.set(garyX - 4.2 + shk, 3.4 + shk * 0.3, garyZ + 4.8);
-        camTarget.set(catchWorld.x, catchWorld.y - 0.55, catchWorld.z);
-        fov = 50;
+        // Unobstructed hero shot framing Gary's full bent-knee stance, raised palm catch & notched cleaver!
+        const shk = dt < 0.35 ? Math.sin(t * 86) * 0.18 * (1 - dt / 0.35) : 0;
+        camPos.set(garyX - 4.8 + shk, 3.1 + shk * 0.3, garyZ + 5.8);
+        camTarget.set(garyX, 2.85, garyZ);
+        fov = 52;
       } else {
         // Dynamic circling hero push-in (ZERO 2s statue freeze!)
         const cu = smooth((t - 142.6) / 2.4);
@@ -2230,11 +2231,11 @@ export function evaluateEp3Frame(ctx, t, f) {
       camTarget.set(-0.85, 2.55, 8.6);
       fov = 44;
     } else {
-      // Shot 16C (172..177s): ICONIC LOW-ANGLE LOOKING UP AT GARY BACKLIT BY SUNRISE AS HE LOOKS DOWN & SMIRKS!
+      // Shot 16C (172..177s): ICONIC LOW-ANGLE LOOKING UP AT GARY BACKLIT BY SUNRISE (100% CLEAR OF BRIGGS!)
       const u = smooth((t - 172.0) / 5.0);
-      camPos.set(lerp(-1.4, -1.0, u), 2.55, lerp(9.4, 8.8, u));
-      camTarget.set(0.2, 4.35, 6.4); // Looking UP at Gary's sunlit face tilted DOWN toward Briggs!
-      fov = 40;
+      camPos.set(lerp(2.8, 2.4, u), 2.75, lerp(10.8, 10.2, u));
+      camTarget.set(0.2, 4.25, 6.4); // Looking UP at Gary's sunlit face tilted DOWN toward Briggs!
+      fov = 42;
     }
   }
 
