@@ -468,14 +468,14 @@ def build_vfx_material(mname, m):
         link(m_a.outputs[0], mix.inputs[0])
 
         cm = node(nt, 'ShaderNodeMixRGB', -160, -160)
-        cm.inputs[2].default_value = (1.0, 0.99, 0.94, 1.0)
+        cm.inputs[2].default_value = (1.0, 0.98, 0.88, 1.0)
         if k == 'star_flare':
-            cm.inputs[0].default_value = 0.55
+            cm.inputs[0].default_value = 0.28
         else:
             link(inv_f.outputs[0], cm.inputs[0])
         link(c_main, cm.inputs[1])
         link(cm.outputs[0], em.inputs[0])
-        em.inputs['Strength'].default_value = 12.5 if k == 'star_flare' else 8.8
+        em.inputs['Strength'].default_value = 6.2 if k == 'star_flare' else 4.8
 
     elif k == 'shock_ring':
         # Feathered radial shockwave ring/cone with soft inner & outer falloff!
@@ -570,25 +570,50 @@ def build_vfx_material(mname, m):
         em.inputs['Strength'].default_value = 3.2
 
     elif k == 'smoke':
-        # Soft billowing Fresnel smoke/steam/dust cloud!
-        lw = node(nt, 'ShaderNodeLayerWeight', -780, 180)
-        lw.inputs['Blend'].default_value = 0.48
-        inv_f = node(nt, 'ShaderNodeMath', -520, 180)
+        # Wispy turbulent Fresnel mist/smoke (broken up by 3D noise — NEVER solid beach balls!)
+        lw = node(nt, 'ShaderNodeLayerWeight', -900, 220)
+        lw.inputs['Blend'].default_value = 0.42
+        inv_f = node(nt, 'ShaderNodeMath', -660, 220)
         inv_f.operation = 'SUBTRACT'
         inv_f.inputs[0].default_value = 1.0
         link(lw.outputs['Facing'], inv_f.inputs[1])
-        pw = node(nt, 'ShaderNodeMath', -280, 180)
+        pw = node(nt, 'ShaderNodeMath', -440, 220)
         pw.operation = 'POWER'
-        pw.inputs[1].default_value = 1.8
+        pw.inputs[1].default_value = 2.6
         link(inv_f.outputs[0], pw.inputs[0])
-        m_a = node(nt, 'ShaderNodeMath', 80, 160)
+
+        ns = node(nt, 'ShaderNodeTexNoise', -900, -80)
+        ns.noise_dimensions = '4D'
+        ns.inputs['Scale'].default_value = 3.8
+        ns.inputs['Detail'].default_value = 5.0
+        ns.inputs['Distortion'].default_value = 1.6
+        animate(ns.inputs['W'], 'default_value', [(0, 0.0), (total_f, dur_sec * 0.9)])
+        link(uv.outputs['Object'], ns.inputs[0])
+
+        n_ramp = node(nt, 'ShaderNodeMapRange', -640, -80)
+        n_ramp.interpolation_type = 'SMOOTHSTEP'
+        n_ramp.inputs['From Min'].default_value = 0.42
+        n_ramp.inputs['From Max'].default_value = 0.78
+        link(ns.outputs[0], n_ramp.inputs[0])
+
+        m_f = node(nt, 'ShaderNodeMath', -200, 140)
+        m_f.operation = 'MULTIPLY'
+        link(pw.outputs[0], m_f.inputs[0])
+        link(n_ramp.outputs[0], m_f.inputs[1])
+
+        m_s = node(nt, 'ShaderNodeMath', 0, 140)
+        m_s.operation = 'MULTIPLY'
+        m_s.inputs[1].default_value = 0.42
+        link(m_f.outputs[0], m_s.inputs[0])
+
+        m_a = node(nt, 'ShaderNodeMath', 200, 140)
         m_a.operation = 'MULTIPLY'
         m_a.use_clamp = True
-        link(pw.outputs[0], m_a.inputs[0])
+        link(m_s.outputs[0], m_a.inputs[0])
         link(a_anim, m_a.inputs[1])
         link(m_a.outputs[0], mix.inputs[0])
         link(c_main, em.inputs[0])
-        em.inputs['Strength'].default_value = 0.95
+        em.inputs['Strength'].default_value = 0.65
 
     elif k == 'petal':
         # Soft glowing translucent rose-pink Mount Hua plum-blossom petal!

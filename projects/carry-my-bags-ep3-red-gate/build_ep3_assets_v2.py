@@ -286,16 +286,18 @@ def add_seamless_hero_hair(gb, name, head, c_main, c_hi, c_sh, messy=True):
     m_hi = gb.add_material(f"{name}_HairHi", c_hi, roughness=0.36)
     m_sh = gb.add_material(f"{name}_HairSh", c_sh, roughness=0.52)
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    # Full wide seamless scalp dome hugging the 1.18x1.24x1.18 Roblox head with ZERO temple seams!
+    # Full wide seamless scalp dome hugging the 1.18x1.24x1.18 Roblox head with ZERO temple/rear seams!
     cap_geo = gb.add_mesh(
         f"{name}_ScalpCapGeo",
-        make_molded_scalp_dome(rx=0.69, ry=0.61, rz=0.69, face_clamp_z=0.22, face_clamp_y=0.34, temple_wrap=0.56),
+        make_molded_scalp_dome(rx=0.73, ry=0.66, rz=0.73, face_clamp_z=0.20, face_clamp_y=0.34, temple_wrap=0.58),
         m_sh,
     )
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.84, -0.04))
-    # Solid lower back nape wrap so zero white skull peeks out from behind or 3/4!
-    back_wrap = gb.add_mesh(f"{name}_BackWrapGeo", make_beveled_box(1.24, 0.82, 0.44, 0.12, 2), m_sh)
-    gb.add_node(f"{name}_BackWrap", parent=hair, mesh_idx=back_wrap, translation=(0.0, 0.62, -0.44))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.85, -0.05))
+    # Full rear-and-crown shell wrapping back corners completely (zero white rear skull triangles!)
+    back_wrap = gb.add_mesh(f"{name}_BackWrapGeo", make_beveled_box(1.30, 1.06, 0.64, 0.16, 3), m_sh)
+    gb.add_node(f"{name}_BackWrap", parent=hair, mesh_idx=back_wrap, translation=(0.0, 0.76, -0.36))
+    top_crown = gb.add_mesh(f"{name}_TopCrownGeo", make_beveled_box(1.26, 0.36, 1.18, 0.14, 3), m_sh)
+    gb.add_node(f"{name}_TopCrown", parent=hair, mesh_idx=top_crown, translation=(0.0, 1.16, -0.08))
     # Forehead fringe locks (strictly above eye line Y >= 0.72 across center, framing temples smoothly!)
     if messy:
         bangs = [

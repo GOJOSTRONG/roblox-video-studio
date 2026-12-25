@@ -289,28 +289,28 @@ export function buildAllQiVFX(scene) {
     vfx.airCone = { mesh: cone, mat: mCone };
   }
 
-  // 6. 4-POINT ANIME STAR IMPACT FLARES (x2) + 28 TAPERED GLOWING SPARK NEEDLES!
+  // 6. CRISP 4-POINT ANIME STAR IMPACT FLARES (x2) + 22 FINE TAPERED SPARK NEEDLES!
   {
     vfx.starFlares = [];
     for (let i = 0; i < 2; i++) {
-      const mat = makeShaderMat(`ImpactStar_${i}`, 'star_flare', i === 0 ? 0xfff2b0 : 0x72f4ff, 0.0);
-      const mesh = new T.Mesh(make4PointStarGeo(1.75, 1.15, 0.22), mat);
+      const mat = makeShaderMat(`ImpactStar_${i}`, 'star_flare', i === 0 ? 0xffd658 : 0x42ecff, 0.0);
+      const mesh = new T.Mesh(make4PointStarGeo(0.78, 0.48, 0.085), mat);
       mesh.visible = false;
       root.add(mesh);
       vfx.starFlares.push({ mesh, mat });
     }
 
-    const sparkGeo = new T.ConeGeometry(0.038, 0.72, 4);
-    const mSpark = makeShaderMat('ImpactSparkMat', 'qi_orb', 0xffda68, 0.95);
+    const sparkGeo = new T.ConeGeometry(0.014, 0.28, 4);
+    const mSpark = makeShaderMat('ImpactSparkMat', 'qi_orb', 0xffc842, 0.90);
     vfx.sparks = [];
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 22; i++) {
       const sp = new T.Mesh(sparkGeo, mSpark);
       sp.visible = false;
-      const a1 = (i / 28) * Math.PI * 2 + (i % 3) * 0.21;
-      const elev = -0.35 + ((i * 7) % 11) * 0.13;
+      const a1 = (i / 22) * Math.PI * 2 + (i % 3) * 0.25;
+      const elev = -0.35 + ((i * 7) % 11) * 0.12;
       sp.userData = {
-        dir: new T.Vector3(Math.cos(a1) * Math.cos(elev), Math.sin(elev) + 0.35, Math.sin(a1) * Math.cos(elev)).normalize(),
-        spd: 7.5 + (i % 6) * 2.8,
+        dir: new T.Vector3(Math.cos(a1) * Math.cos(elev), Math.sin(elev) + 0.32, Math.sin(a1) * Math.cos(elev)).normalize(),
+        spd: 5.5 + (i % 6) * 2.2,
       };
       root.add(sp);
       vfx.sparks.push(sp);
@@ -376,34 +376,36 @@ export function resetAllQiVFX(vfx) {
 }
 
 const _up = new T.Vector3(0, 1, 0);
-/** Trigger a crisp radial burst of tapered glowing sparks + 4-point anime star flare! */
-export function triggerImpactBurst(vfx, origin, dt, camPos, colorHex = 0xffda68, scale = 1.0, duration = 0.36) {
+/** Trigger a crisp radial burst of fine sparks + clean star glint (NEVER obscures characters!). */
+export function triggerImpactBurst(vfx, origin, dt, camPos, colorHex = 0xffc842, scale = 1.0, duration = 0.34) {
   if (dt < 0 || dt > duration) return;
   const u = dt / duration;
-  // 4-point star flare (blinding on first 5 frames, snaps out crisply!)
-  if (dt < 0.14) {
+  const sc = Math.min(1.45, scale);
+  // Crisp anime star glint (first 4 frames only!)
+  if (dt < 0.11) {
     const sf = vfx.starFlares[0];
     sf.mesh.visible = true;
     sf.mesh.position.copy(origin);
     sf.mesh.lookAt(camPos);
     sf.mesh.rotation.z += dt * 4.5;
-    const s = scale * (0.65 + (1 - dt / 0.14) * 1.15);
+    const s = sc * (0.55 + (1 - dt / 0.11) * 0.65);
     sf.mesh.scale.setScalar(s);
     sf.mat.color.setHex(colorHex);
-    sf.mat.opacity = Math.max(0, 0.98 * (1 - dt / 0.14));
+    sf.mat.opacity = Math.max(0, 0.92 * (1 - dt / 0.11));
   }
   vfx.sparkMat.color.setHex(colorHex);
-  vfx.sparkMat.opacity = Math.max(0, 0.96 * (1 - u * u));
+  vfx.sparkMat.opacity = Math.max(0, 0.92 * (1 - u * u));
   for (let i = 0; i < vfx.sparks.length; i++) {
     const sp = vfx.sparks[i];
     sp.visible = true;
     const d = sp.userData.dir;
-    const dist = sp.userData.spd * scale * dt * (1 - 0.35 * u);
+    // Start 0.38m outside center so sparks frame the strike cleanly without white-out clutter!
+    const dist = 0.38 * sc + sp.userData.spd * sc * dt * (1 - 0.35 * u);
     const gravY = -9.8 * dt * dt;
     sp.position.set(origin.x + d.x * dist, Math.max(0.08, origin.y + d.y * dist + gravY), origin.z + d.z * dist);
     const vel = new T.Vector3(d.x * sp.userData.spd, d.y * sp.userData.spd - 19.6 * dt, d.z * sp.userData.spd).normalize();
     sp.quaternion.setFromUnitVectors(_up, vel);
-    const stretch = (1 - u * 0.65) * scale;
-    sp.scale.set(stretch, stretch * (1.2 + (1 - u) * 1.4), stretch);
+    const thin = (0.75 + 0.35 * (1 - u)) * Math.min(1.2, sc);
+    sp.scale.set(thin, thin * (1.0 + (1 - u) * 0.9), thin);
   }
 }

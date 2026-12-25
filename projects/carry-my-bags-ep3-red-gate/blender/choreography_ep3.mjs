@@ -679,28 +679,28 @@ export function evaluateEp3Frame(ctx, t, f) {
       }
     }
 
-    // Scene 04 Cameras (Zero pillars blocking!)
+    // Scene 04 Cameras (100% Clear Open-Side Framing on Recurve Bow + Flaming Arrows + Rubble Vault!)
     if (t < 39.0) {
       const u = smooth((t - 36.0) / 3.0);
-      camPos.set(lerp(-5.8, -4.4, u), lerp(3.4, 2.8, u), lerp(9.4, 2.2, u));
+      camPos.set(lerp(-6.4, -5.2, u), lerp(3.4, 2.9, u), lerp(9.4, 3.2, u));
       camTarget.set(lerp(-0.5, -1.2, u), lerp(3.0, 2.4, u), lerp(1.0, -3.4, u));
-      fov = 52;
+      fov = 54;
     } else if (t < 42.0) {
-      // Hero 3/4 Archery Close-Up showing sideways stance, flexing recurve bow, taut V-string & flaming arrows!
+      // OPEN FRONT-LEFT 3/4 ARCHERY SHOT: Shows FULL Archer sideways stance, flexing recurve bow, taut V-string & blazing arrow!
       const u = smooth((t - 39.0) / 3.0);
-      camPos.set(lerp(2.4, 2.8, u), 4.15, lerp(9.6, 8.8, u));
-      camTarget.set(4.8, 3.9, 6.2);
-      fov = 44;
+      camPos.set(lerp(1.4, 1.0, u), 4.05, lerp(4.2, 3.6, u));
+      camTarget.set(lerp(5.2, 4.4, u), 3.85, lerp(6.6, 5.4, u));
+      fov = 52;
     } else if (t < 45.0) {
       const u = smooth((t - 42.0) / 3.0);
-      camPos.set(lerp(6.8, 7.6, u), lerp(2.8, 6.2, u), lerp(7.8, 3.6, u));
-      camTarget.set(2.6, lerp(2.6, 5.6, u), lerp(3.6, -1.2, u));
-      fov = 52;
+      camPos.set(lerp(8.6, 10.2, u), lerp(3.6, 6.4, u), lerp(9.2, 6.4, u));
+      camTarget.set(2.4, lerp(2.8, 5.6, u), lerp(3.8, -1.2, u));
+      fov = 54;
     } else {
-      const shk = (t >= 45.15 && t < 45.45) ? Math.sin(t * 78) * 0.24 : 0;
-      camPos.set(7.4 + shk, 6.4 + shk * 0.5, 4.2);
-      camTarget.set(2.4, 5.4, -1.8);
-      fov = 50;
+      const shk = (t >= 45.15 && t < 45.45) ? Math.sin(t * 78) * 0.20 : 0;
+      camPos.set(10.6 + shk, 6.8 + shk * 0.4, 6.8);
+      camTarget.set(2.2, 5.4, -1.8);
+      fov = 52;
     }
   }
 
@@ -942,9 +942,9 @@ export function evaluateEp3Frame(ctx, t, f) {
         gk.legL.rotation.x -= 0.08 * Math.sin(clamp(hdt / 0.24) * Math.PI);
       }
       gk.head.rotation.set(0.35, -0.35, 0); // GK actually glares down at Briggs!
-      camPos.set(-6.2 + hs.vib * 0.14, 2.2, 1.6);
-      camTarget.set(-1.6, 2.1, -3.6);
-      fov = 48;
+      camPos.set(-8.2 + hs.vib * 0.12, 3.3, 3.4);
+      camTarget.set(-1.6, 2.2, -3.4);
+      fov = 52;
     } else if (t < 69.5) {
       // Cut 06C (66.0..69.5s): GK heavy stomp + chop -> Briggs continuously dashes right across arena (ZERO teleport!)
       const dt = t - 66.0;
@@ -1229,9 +1229,9 @@ export function evaluateEp3Frame(ctx, t, f) {
         triggerImpactBurst(vfx, V3(0.1, 3.6 + standProg * 0.7, 1.5), (t % 0.33), camPos, 0xffd258, 0.95, 0.30);
       }
 
-      camPos.set(lerp(4.6, 3.4, smooth(dt / 6.0)) + tremble * 1.4, lerp(3.4, 2.8, smooth(dt / 6.0)), lerp(6.2, 5.2, smooth(dt / 6.0)));
-      camTarget.set(0.1, 2.8 + standProg * 0.6, 1.4);
-      fov = 46;
+      camPos.set(lerp(-4.6, -3.8, smooth(dt / 6.0)) + tremble * 1.2, lerp(2.8, 2.5, smooth(dt / 6.0)), lerp(-0.6, -0.1, smooth(dt / 6.0)));
+      camTarget.set(0.2, 2.8 + standProg * 0.5, 2.1);
+      fov = 48;
     }
   }
 
@@ -1496,7 +1496,7 @@ export function evaluateEp3Frame(ctx, t, f) {
       // Shot 11A (120..125s): Synced pressurized steam hiss -> Gary sits up, braces rim & steps out onto floor!
       const dt = t - 120.0;
       if (dt >= 0.7 && dt < 2.6) {
-        showSmokeRing(vfx, V3(0.0, 1.5, -0.8), dt - 0.7, 1.9, 2.4, 0.72, 0xccecff, 8);
+        showSmokeRing(vfx, V3(0.0, 1.45, -0.8), dt - 0.7, 1.9, 1.8, 0.36, 0xb8e6ff, 6);
       }
       gary._curFace = dt < 2.2 ? 'hero_closed' : 'hero_soften';
       if (dt < 2.6) {
@@ -1556,9 +1556,9 @@ export function evaluateEp3Frame(ctx, t, f) {
       setRefs.aptSyncPanel.mesh.visible = dt > 0.6 && dt < 4.8;
       setRefs.aptSyncPanel.mat.opacity = 0.82 * smooth(invLerp(0.6, 1.2, dt)) * (1 - smooth(invLerp(4.2, 4.8, dt)));
 
-      camPos.set(lerp(0.6, 1.1, smooth(dt / 6.0)), 3.85, lerp(4.8, 4.2, smooth(dt / 6.0)));
-      camTarget.set(1.8, 3.65, 0.8);
-      fov = 42;
+      camPos.set(lerp(3.6, 3.2, smooth(dt / 6.0)), 3.75, lerp(5.8, 5.2, smooth(dt / 6.0)));
+      camTarget.set(1.65, 3.55, 1.05);
+      fov = 48;
     } else if (t < 134.0) {
       // Shot 12A (131..134s): Red sirens light his face -> fierce golden eye flare & smooth turn toward window!
       const dt = t - 131.0;
@@ -1716,11 +1716,11 @@ export function evaluateEp3Frame(ctx, t, f) {
       showSmokeRing(vfx, V3(garyX, 0.25, garyZ), dt, 1.4, 3.6, 1.0, 0x38444e, 8);
 
       if (t < 142.6) {
-        // Tight electric hero shot on the barehanded catch!
-        const shk = dt < 0.35 ? Math.sin(t * 86) * 0.24 * (1 - dt / 0.35) : 0;
-        camPos.set(garyX - 2.6 + shk, 3.2 + shk * 0.4, garyZ + 3.4);
-        camTarget.set(catchWorld.x, catchWorld.y - 0.35, catchWorld.z);
-        fov = 48;
+        // Tight electric hero shot on the barehanded catch (clear of sparks, framing BOTH Gary & blade!)
+        const shk = dt < 0.35 ? Math.sin(t * 86) * 0.20 * (1 - dt / 0.35) : 0;
+        camPos.set(garyX - 4.2 + shk, 3.4 + shk * 0.3, garyZ + 4.8);
+        camTarget.set(catchWorld.x, catchWorld.y - 0.55, catchWorld.z);
+        fov = 50;
       } else {
         // Dynamic circling hero push-in (ZERO 2s statue freeze!)
         const cu = smooth((t - 142.6) / 2.4);
@@ -1856,10 +1856,11 @@ export function evaluateEp3Frame(ctx, t, f) {
           p.scale.setScalar(u.scale * 1.35);
         }
       }
-      const shk = (t >= kickHitT && t < kickHitT + 0.35) ? Math.sin(t * 82) * 0.28 : 0;
-      camPos.set(4.8 + shk, 12.2 + shk * 0.4, 5.4);
+      const shk = (t >= kickHitT && t < kickHitT + 0.35) ? Math.sin(t * 82) * 0.22 : 0;
+      // Wide unobstructed -X aerial hero framing (100% opposite GK's right cleaver arm!)
+      camPos.set(-7.6 + shk, 13.4 + shk * 0.3, 7.4);
       camTarget.set(0.4, 11.4, -1.6);
-      fov = 50;
+      fov = 52;
     } else {
       // Cut 14E (kickHitT+1.5..154.0s): Tucked aerial backflip -> grounded 3-point superhero landing crouch!
       const dt = te - (kickHitT + 1.5);
@@ -1930,11 +1931,11 @@ export function evaluateEp3Frame(ctx, t, f) {
           footROff: [0.1, -0.55 * slideU],
         });
         showSlashArc(vfx.bossArc, V3(0, 3.6, 2.2), [0.08, lerp(-0.8, 0.85, chopU), 0.08], 1.15, t - 154.7, 0.75, 0xff5a28);
-        if (t >= 154.95) showSmokeRing(vfx, V3(0.2, 0.15, gz + 0.5), t - 154.95, 0.9, 1.8, 0.55, 0x62d8ff, 6);
+        if (t >= 154.95) showSmokeRing(vfx, V3(0.2, 0.12, gz + 0.5), t - 154.95, 0.8, 1.3, 0.26, 0x766c68, 4);
 
-        camPos.set(lerp(5.8, 4.6, slideU), lerp(3.8, 1.85, slideU), lerp(8.4, 5.2, slideU));
-        camTarget.set(0.1, lerp(3.4, 1.65, slideU), lerp(1.8, 2.2, slideU));
-        fov = 54;
+        camPos.set(lerp(7.8, 6.8, slideU), lerp(3.8, 2.2, slideU), lerp(8.8, 6.4, slideU));
+        camTarget.set(0.1, lerp(3.2, 2.1, slideU), lerp(1.6, 1.8, slideU));
+        fov = 56;
       } else {
         // 3-Hit Explosive Qi Blitz (`156.05` knee-shin, `156.55` solar plexus, `157.05` leaping chest core!)
         const hits = [
@@ -2098,10 +2099,10 @@ export function evaluateEp3Frame(ctx, t, f) {
         if (dt >= 2.75) showSmokeRing(vfx, V3(-0.6, 0.8, -5.8), dt - 2.75, 2.5, 6.8, 2.2, 0x2a2022, 12);
       }
 
-      const shk = (dt < 0.45 || (dt >= 2.85 && dt < 3.15)) ? Math.sin(t * 82) * 0.32 : 0;
-      camPos.set(lerp(6.4, 7.6, smooth(dt / 3.2)) + shk, lerp(6.8, 4.6, smooth(dt / 3.2)), lerp(6.8, 9.8, smooth(dt / 3.2)));
-      camTarget.set(0.0, lerp(7.0, 2.8, smooth(dt / 3.2)), lerp(-0.8, -3.8, smooth(dt / 3.2)));
-      fov = 54;
+      const shk = (dt < 0.45 || (dt >= 2.85 && dt < 3.15)) ? Math.sin(t * 82) * 0.26 : 0;
+      camPos.set(lerp(10.2, 11.4, smooth(dt / 3.2)) + shk, lerp(7.8, 5.4, smooth(dt / 3.2)), lerp(8.8, 11.2, smooth(dt / 3.2)));
+      camTarget.set(0.0, lerp(6.8, 3.0, smooth(dt / 3.2)), lerp(-2.2, -4.4, smooth(dt / 3.2)));
+      fov = 56;
     } else {
       // Shots 15D & 15E (161.2..166.0s): Faceted Golden Core erupts & bounces smoothly to rest against Gary's boot!
       const dt = t - 161.2;
