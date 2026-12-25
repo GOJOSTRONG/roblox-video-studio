@@ -281,23 +281,31 @@ def save_glb(gb, filename, check_ground=False):
 # SEAMLESS FLUSH ANIME-ROBLOX HAIR (ZERO BALD TEMPLE GAPS, SITS FLUSH AT y=0!)
 # ============================================================================
 def add_seamless_hero_hair(gb, name, head, c_main, c_hi, c_sh, messy=True):
-    """Full molded wrap-around scalp cap + dense overlapping locks leaving eyes 100% clear."""
+    """Full molded wrap-around scalp cap + smooth rounded rear drape (ZERO back-bulb knob, ZERO sawtooth shark teeth!)."""
     m_main = gb.add_material(f"{name}_HairMain", c_main, roughness=0.44)
     m_hi = gb.add_material(f"{name}_HairHi", c_hi, roughness=0.36)
     m_sh = gb.add_material(f"{name}_HairSh", c_sh, roughness=0.52)
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    # Full wide seamless scalp dome hugging the 1.18x1.24x1.18 Roblox head with ZERO temple/rear seams!
+    # Sleek scalp dome sized cleanly inside rear drape (ZERO protruding round sphere bulb on back of skull!)
     cap_geo = gb.add_mesh(
         f"{name}_ScalpCapGeo",
-        make_molded_scalp_dome(rx=0.73, ry=0.66, rz=0.73, face_clamp_z=0.20, face_clamp_y=0.34, temple_wrap=0.58),
+        make_molded_scalp_dome(rx=0.67, ry=0.62, rz=0.62, face_clamp_z=0.18, face_clamp_y=0.36, temple_wrap=0.56),
         m_sh,
     )
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.85, -0.05))
-    # Full rear-and-crown shell wrapping back corners completely (zero white rear skull triangles!)
-    back_wrap = gb.add_mesh(f"{name}_BackWrapGeo", make_beveled_box(1.30, 1.06, 0.64, 0.16, 3), m_sh)
-    gb.add_node(f"{name}_BackWrap", parent=hair, mesh_idx=back_wrap, translation=(0.0, 0.76, -0.36))
-    top_crown = gb.add_mesh(f"{name}_TopCrownGeo", make_beveled_box(1.26, 0.36, 1.18, 0.14, 3), m_sh)
-    gb.add_node(f"{name}_TopCrown", parent=hair, mesh_idx=top_crown, translation=(0.0, 1.16, -0.08))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=cap_geo, translation=(0.0, 0.84, -0.02))
+    # Smooth tapered full-width rear drape hugging the back of the head flush down to nape (y=0.20, ZERO sawtooth!)
+    back_wrap = gb.add_mesh(
+        f"{name}_BackWrapGeo",
+        make_tapered_beveled_box(1.30, 1.24, 0.96, 0.62, 0.56, bevel=0.18, segs=3),
+        m_sh,
+    )
+    gb.add_node(f"{name}_BackWrap", parent=hair, mesh_idx=back_wrap, translation=(0.0, 0.68, -0.34))
+    # Flush nape band covering lower back rim smoothly so ZERO white skull edge shows underneath!
+    nape_band = gb.add_mesh(f"{name}_NapeBandGeo", make_beveled_box(1.20, 0.24, 0.44, 0.09, 2), m_sh)
+    gb.add_node(f"{name}_NapeBand", parent=hair, mesh_idx=nape_band, translation=(0.0, 0.24, -0.40))
+    # Top crown raised slightly back so ZERO dark horizontal bar ever clips forehead bangs!
+    top_crown = gb.add_mesh(f"{name}_TopCrownGeo", make_beveled_box(1.24, 0.30, 1.02, 0.13, 3), m_sh)
+    gb.add_node(f"{name}_TopCrown", parent=hair, mesh_idx=top_crown, translation=(0.0, 1.21, -0.14))
     # Forehead fringe locks (strictly above eye line Y >= 0.72 across center, framing temples smoothly!)
     if messy:
         bangs = [
@@ -333,16 +341,17 @@ def add_seamless_hero_hair(gb, name, head, c_main, c_hi, c_sh, messy=True):
             (f"Side_{sname}_2", [(side * 0.44, 1.08, -0.12, 1.44), (side * 0.66, 0.80, -0.18, 1.28), (side * 0.68, 0.48, -0.22, 0.82), (side * 0.64, 0.28, -0.22, 0.10)], m_sh),
         ]:
             add_lock(gb, f"{name}_{ln}", pts, mat, hair, twist_rad=side * 0.18, width_scale=1.18)
-    for i in range(9):
-        u = (i / 8.0) * 2.0 - 1.0
-        bx, bz = u * 0.56, -0.60 + abs(u) * 0.10
+    # Wide smooth overlapping rear shingle locks seated flush ABOVE the dark nape band (ZERO white shark teeth!)
+    for i in range(7):
+        u = (i / 6.0) * 2.0 - 1.0
+        bx, bz = u * 0.50, -0.62 + abs(u) * 0.08
         pts = [
-            (bx * 0.52, 1.18 - abs(u) * 0.08, -0.16, 1.40),
-            (bx * 0.92, 0.88 - abs(u) * 0.06, bz + 0.05, 1.32),
-            (bx * 1.02, 0.46 - abs(u) * 0.04, bz - 0.02, 0.92),
-            (bx * 1.04, 0.16 + abs(u) * 0.08, bz - 0.06, 0.12),
+            (bx * 0.56, 1.18 - abs(u) * 0.06, -0.18, 1.48),
+            (bx * 0.90, 0.88 - abs(u) * 0.04, bz + 0.02, 1.44),
+            (bx * 0.98, 0.52 - abs(u) * 0.02, bz - 0.01, 1.24),
+            (bx * 0.96, 0.24 + abs(u) * 0.04, bz + 0.02, 0.58),
         ]
-        add_lock(gb, f"{name}_Back_{i}", pts, m_main if i % 2 == 0 else m_sh, hair, width_scale=1.22)
+        add_lock(gb, f"{name}_Back_{i}", pts, m_main if i % 2 == 0 else m_sh, hair, width_scale=1.52)
 
 
 # ============================================================================
@@ -827,7 +836,7 @@ def build_weapons_and_props_v2():
     m_shaft = gb.add_material("BowArr_Shaft", (142, 98, 56), roughness=0.62)
     m_steel = gb.add_material("BowArr_Head", (212, 224, 238), roughness=0.18, metallic=0.92)
     m_fletch = gb.add_material("BowArr_Fletch", (226, 68, 32), roughness=0.55)
-    m_flame = gb.add_material("BowArr_Flame", (255, 168, 36), roughness=0.12, emissive255=(255, 118, 16), emissive_scale=3.2)
+    m_flame = gb.add_material("BowArr_Flame", (255, 114, 24), roughness=0.14, emissive255=(255, 96, 14), emissive_scale=2.2)
 
     root = gb.add_node("RangerBow_v2")
     # Sculpted curved ergonomic riser grip + arrow rest shelf
@@ -878,7 +887,7 @@ def build_weapons_and_props_v2():
     ms = gb.add_material("FA_Shaft", (142, 98, 56), roughness=0.62)
     mh = gb.add_material("FA_Head", (220, 232, 246), roughness=0.16, metallic=0.94)
     mf = gb.add_material("FA_Fletch", (232, 72, 34), roughness=0.52)
-    mfl = gb.add_material("FA_Flame", (255, 168, 36), roughness=0.10, emissive255=(255, 118, 16), emissive_scale=3.8)
+    mfl = gb.add_material("FA_Flame", (255, 114, 24), roughness=0.14, emissive255=(255, 96, 14), emissive_scale=2.4)
     aroot = gb.add_node("FireArrow_v2")
     _build_arrow_meshes(gb, aroot, "FA", ms, mh, mf, mfl)
     save_glb(gb, "fire_arrow_v2.glb")
@@ -1074,11 +1083,11 @@ def _build_arrow_meshes(gb, parent, pfx, m_shaft, m_steel, m_fletch, m_flame):
         ang = fi * (math.tau / 3.0)
         gb.add_node(f"{pfx}_Fletch_{fi}", parent=parent, mesh_idx=fl_geo,
                     translation=(math.sin(ang) * 0.055, math.cos(ang) * 0.055, 0.24), rotation_euler=(0, 0, -ang))
-    # Sculpted blazing flame-tip shroud wrapped around broadhead (emits bright fire!)
-    gb.add_node(f"{pfx}_FlameCore", parent=parent, mesh_idx=gb.add_mesh(f"{pfx}FC", make_crown_spire(0.11, 0.52, segs=6), m_flame),
-                translation=(0, 0, 1.96), rotation_euler=(-math.pi * 0.5, 0, 0))
-    gb.add_node(f"{pfx}_FlameWake", parent=parent, mesh_idx=gb.add_mesh(f"{pfx}FW", make_crown_spire(0.08, 0.72, segs=5), m_flame),
-                translation=(0, 0, 1.62), rotation_euler=(-math.pi * 0.5, 0, 0.52))
+    # Sleek tapered ember-flame tip hugging broadhead (crisp fiery teardrop — ZERO giant white paper cones!)
+    gb.add_node(f"{pfx}_FlameCore", parent=parent, mesh_idx=gb.add_mesh(f"{pfx}FC", make_crown_spire(0.058, 0.28, segs=8), m_flame),
+                translation=(0, 0, 1.98), rotation_euler=(-math.pi * 0.5, 0, 0))
+    gb.add_node(f"{pfx}_FlameWake", parent=parent, mesh_idx=gb.add_mesh(f"{pfx}FW", make_crown_spire(0.038, 0.36, segs=7), m_flame),
+                translation=(0, 0, 1.76), rotation_euler=(-math.pi * 0.5, 0, 0.45))
 
 
 if __name__ == "__main__":

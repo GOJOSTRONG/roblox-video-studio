@@ -28,29 +28,20 @@ def grade():
     link(base.outputs[0], glare.inputs[0])
     link(glare.outputs[0], streaks.inputs[0])
 
-    mono = node(nt, 'CompositorNodeRGBToBW', -375, -80)
-    link(base.outputs[0], mono.inputs[0])
-    invert = node(nt, 'CompositorNodeInvert', -145, -145)
-    contrast = node(nt, 'ShaderNodeValToRGB', -375, -340)
-    contrast.color_ramp.elements[0].position = 0.045
-    contrast.color_ramp.elements[1].position = 0.34
-    link(mono.outputs[0], contrast.inputs[0])
-    link(contrast.outputs[0], invert.inputs['Color'])
-    animate(invert.inputs['Factor'], 'default_value', [(r[0], int(r[2] == 2)) for r in CUT['grade']], True)
+    # Crisp warm golden anime hit-punch (ZERO broken negative-white photocopy screen inversion!)
+    hit_punch = node(nt, 'ShaderNodeMix', 140, 185)
+    hit_punch.data_type = 'RGBA'
+    hit_punch.blend_type = 'ADD'
+    link(streaks.outputs[0], hit_punch.inputs[6])
+    hit_punch.inputs[7].default_value = (0.28, 0.19, 0.06, 1.0)
+    animate(hit_punch.inputs[0], 'default_value', [(r[0], 0.55 if r[2] > 0 else 0.0) for r in CUT['grade']], True)
 
-    last = streaks.outputs[0]
-    for i in range(2):
-        switch = node(nt, 'ShaderNodeMix', 140 + 260 * i, 185)
-        switch.data_type = 'RGBA'
-        link(last, switch.inputs[6])
-        if i == 0:
-            link(invert.outputs[0], switch.inputs[7])
-            animate(switch.inputs[0], 'default_value', [(r[0], int(r[2] > 0)) for r in CUT['grade']], True)
-        else:
-            switch.inputs[7].default_value = (0, 0, 0, 1)
-            animate(switch.inputs[0], 'default_value', [(r[0], r[1]) for r in CUT['grade']])
-        last = switch.outputs[2]
-    link(last, output.inputs[0])
+    fade_mix = node(nt, 'ShaderNodeMix', 420, 185)
+    fade_mix.data_type = 'RGBA'
+    link(hit_punch.outputs[2], fade_mix.inputs[6])
+    fade_mix.inputs[7].default_value = (0, 0, 0, 1)
+    animate(fade_mix.inputs[0], 'default_value', [(r[0], r[1]) for r in CUT['grade']])
+    link(fade_mix.outputs[2], output.inputs[0])
 
 grade()
 
@@ -82,20 +73,37 @@ def motes():
                 a = rng.uniform(-w * 0.5, w * 0.5)
                 y = rng.uniform(0, h)
                 depth = rng.uniform(-z * 0.49, z * 0.35)
-                # 6x larger readable 14-22cm curved plum blossom petals (zero invisible 1cm dots!)
-                size = rng.uniform(0.11, 0.19) if is_petal else info['size'] * rng.uniform(0.06, 0.14)
-                length = size * (1.35 if is_petal else 1.85)
-                skew = length * rng.uniform(-0.55, 0.55)
+                # Sculpted 6-vert curved crimson-rose Mount Hua petals (ZERO flat square confetti!)
+                size = rng.uniform(0.085, 0.145) if is_petal else info['size'] * rng.uniform(0.06, 0.14)
+                length = size * (1.45 if is_petal else 1.85)
+                skew = length * rng.uniform(-0.45, 0.45)
                 for sy in (-1, 0, 1):
                     off = len(verts)
-                    for x1, y1, z1 in (
-                        (a - skew, y - length, depth),
-                        (a - size, y, depth - size * 0.7),
-                        (a + skew, y + length, depth),
-                        (a + size, y, depth + size * 0.7),
-                    ):
-                        verts.append((x1, y1 + sy * h, z1))
-                    tri.append((off, off + 1, off + 2, off + 3))
+                    if is_petal:
+                        for x1, y1, z1 in (
+                            (a, y - length * 0.65, depth + size * 0.18),
+                            (a - size * 0.85, y - length * 0.05, depth - size * 0.22),
+                            (a - size * 0.42 + skew * 0.2, y + length * 0.72, depth + size * 0.24),
+                            (a + skew * 0.2, y + length * 0.46, depth + size * 0.08),
+                            (a + size * 0.42 + skew * 0.2, y + length * 0.72, depth + size * 0.24),
+                            (a + size * 0.85, y - length * 0.05, depth - size * 0.22),
+                        ):
+                            verts.append((x1, y1 + sy * h, z1))
+                        tri.extend([
+                            (off, off + 1, off + 2),
+                            (off, off + 2, off + 3),
+                            (off, off + 3, off + 4),
+                            (off, off + 4, off + 5),
+                        ])
+                    else:
+                        for x1, y1, z1 in (
+                            (a - skew, y - length, depth),
+                            (a - size, y, depth - size * 0.7),
+                            (a + skew, y + length, depth),
+                            (a + size, y, depth + size * 0.7),
+                        ):
+                            verts.append((x1, y1 + sy * h, z1))
+                        tri.append((off, off + 1, off + 2, off + 3))
             me = bpy.data.meshes.new(name)
             me.from_pydata(verts, [], tri)
             o = obj(d['group'], name + ' | layer', me, parent)

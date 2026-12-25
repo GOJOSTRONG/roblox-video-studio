@@ -72,7 +72,7 @@ s.cycles.max_bounces = 2
 s.cycles.diffuse_bounces = 1
 s.cycles.glossy_bounces = 1
 s.cycles.transmission_bounces = 0
-s.cycles.transparent_max_bounces = 8  # Clean multi-layer transparent Qi ribbons & smoke!
+s.cycles.transparent_max_bounces = 6  # Clean multi-layer transparent Qi ribbons & smoke with fast CPU render!
 s.cycles.volume_bounces = 0
 s.cycles.use_denoising = True
 s.cycles.sample_clamp_indirect = 4.0
@@ -478,28 +478,42 @@ def build_vfx_material(mname, m):
         em.inputs['Strength'].default_value = 6.2 if k == 'star_flare' else 4.8
 
     elif k == 'shock_ring':
-        # Feathered radial shockwave ring/cone with soft inner & outer falloff!
-        sub = node(nt, 'ShaderNodeVectorMath', -1060, 160)
+        # True thin band-pass radial shockwave ring (100% transparent inner & outer — ZERO beige wall or keyhole!)
+        sub = node(nt, 'ShaderNodeVectorMath', -1120, 160)
         sub.operation = 'DISTANCE'
         sub.inputs[1].default_value = (0.5, 0.5, 0.0)
         link(uv.outputs['UV'], sub.inputs[0])
-        rad = node(nt, 'ShaderNodeMapRange', -760, 160)
-        rad.interpolation_type = 'SMOOTHSTEP'
-        rad.inputs['From Min'].default_value = 0.24
-        rad.inputs['From Max'].default_value = 0.50
-        link(sub.outputs['Value'], rad.inputs[0])
-        rad_inv = node(nt, 'ShaderNodeMath', -480, 160)
-        rad_inv.operation = 'SUBTRACT'
-        rad_inv.inputs[0].default_value = 1.0
-        link(rad.outputs[0], rad_inv.inputs[1])
+
+        r_in = node(nt, 'ShaderNodeMapRange', -860, 260)
+        r_in.interpolation_type = 'SMOOTHSTEP'
+        r_in.inputs['From Min'].default_value = 0.34
+        r_in.inputs['From Max'].default_value = 0.42
+        link(sub.outputs['Value'], r_in.inputs[0])
+
+        r_out = node(nt, 'ShaderNodeMapRange', -860, 40)
+        r_out.interpolation_type = 'SMOOTHSTEP'
+        r_out.inputs['From Min'].default_value = 0.43
+        r_out.inputs['From Max'].default_value = 0.50
+        link(sub.outputs['Value'], r_out.inputs[0])
+
+        r_out_inv = node(nt, 'ShaderNodeMath', -620, 40)
+        r_out_inv.operation = 'SUBTRACT'
+        r_out_inv.inputs[0].default_value = 1.0
+        link(r_out.outputs[0], r_out_inv.inputs[1])
+
+        band = node(nt, 'ShaderNodeMath', -380, 160)
+        band.operation = 'MULTIPLY'
+        link(r_in.outputs[0], band.inputs[0])
+        link(r_out_inv.outputs[0], band.inputs[1])
+
         m_a = node(nt, 'ShaderNodeMath', 80, 160)
         m_a.operation = 'MULTIPLY'
         m_a.use_clamp = True
-        link(rad_inv.outputs[0], m_a.inputs[0])
+        link(band.outputs[0], m_a.inputs[0])
         link(a_anim, m_a.inputs[1])
         link(m_a.outputs[0], mix.inputs[0])
         link(c_main, em.inputs[0])
-        em.inputs['Strength'].default_value = 6.2
+        em.inputs['Strength'].default_value = 4.2
 
     elif k == 'gate':
         # Swirling volumetric plasma portal (NO Looney-Tunes peppermint bullseye!)
@@ -616,10 +630,14 @@ def build_vfx_material(mname, m):
         em.inputs['Strength'].default_value = 0.65
 
     elif k == 'petal':
-        # Soft glowing translucent rose-pink Mount Hua plum-blossom petal!
+        # Soft glowing crimson-to-gold Mount Hua plum-blossom petal (gradient base->tip, zero flat confetti!)
+        cm = node(nt, 'ShaderNodeMixRGB', -220, -140)
+        cm.inputs[2].default_value = (1.0, 0.86, 0.44, 1.0)
+        link(sep.outputs[1], cm.inputs[0])
+        link(c_main, cm.inputs[1])
         link(a_anim, mix.inputs[0])
-        link(c_main, em.inputs[0])
-        em.inputs['Strength'].default_value = 2.4
+        link(cm.outputs[0], em.inputs[0])
+        em.inputs['Strength'].default_value = 2.6
 
     return mat
 

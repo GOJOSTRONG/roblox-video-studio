@@ -83,15 +83,32 @@ export function ballisticBounce(p0, v0, dt, floorY = 0.0, g = 24.0, restitution 
 }
 
 /**
- * Orient any Object3D whose forward axis is `localAxis` (default +Z) toward a world direction `dir`.
+ * Orient any Object3D whose forward axis is `localAxis` (default +Z) toward a world direction `dir`,
+ * strictly keeping local `+Y` upright relative to `worldUp` (kills the 90° rolled horizontal bow bug!).
  */
 const _tmpDir = new T.Vector3();
 const _tmpAxis = new T.Vector3();
+const _orX = new T.Vector3();
+const _orY = new T.Vector3();
+const _orZ = new T.Vector3();
+const _orM = new T.Matrix4();
+const _worldUp = new T.Vector3(0, 1, 0);
 export function alignAxisToDir(obj, dir, localAxis = V3(0, 0, 1)) {
   _tmpDir.copy(dir);
   if (_tmpDir.lengthSq() < 1e-8) return;
   _tmpDir.normalize();
   _tmpAxis.copy(localAxis).normalize();
+  // When aligning local +Z (bow & arrows!), construct an explicit world-up-locked orthonormal basis!
+  if (Math.abs(_tmpAxis.z - 1.0) < 1e-3 && Math.abs(_tmpAxis.x) < 1e-3 && Math.abs(_tmpAxis.y) < 1e-3) {
+    _orZ.copy(_tmpDir);
+    _orX.crossVectors(_worldUp, _orZ);
+    if (_orX.lengthSq() < 1e-6) _orX.set(1, 0, 0);
+    else _orX.normalize();
+    _orY.crossVectors(_orZ, _orX).normalize();
+    _orM.makeBasis(_orX, _orY, _orZ);
+    obj.quaternion.setFromRotationMatrix(_orM);
+    return;
+  }
   obj.quaternion.setFromUnitVectors(_tmpAxis, _tmpDir);
 }
 
@@ -309,6 +326,42 @@ export function poseR15Kneel(rig, x, z, yaw, standProgress = 0.0, opts = {}) {
   rig.solveLegIK('L', footL, { floorY, footYaw: yaw - 0.10, kneeOut: 0.22 });
   rig.solveLegIK('R', footR, { floorY, footYaw: yaw + 0.08, footPitch: lerp(0.55, 0.05, u), kneeOut: 0.26 });
   rig.enforceFloorGuard(floorY);
+}
+
+/**
+ * Helper: TRUE anime martial-arts low baseball slide under a horizontal boss sweep!
+ * Physically drops pelvis to `y ~ 0.68m` (NEVER stands upright!), reclines torso `-48°`,
+ * extends lead leg straight forward parallel to stone, tucks trailing knee under, and
+ * skims left palm across the cobblestones while eyes lock straight onto the target!
+ */
+export function poseR15LowSlide(rig, x, z, yaw, slideBlend = 1.0, opts = {}) {
+  const { floorY = 0.0 } = opts;
+  const u = clamp(slideBlend);
+  rig.resetPose();
+  rig.root.position.set(x, floorY, z);
+  rig.root.rotation.set(0, yaw, 0);
+
+  // Drop pelvis genuinely low (from 2.04m standing -> 0.72m skimming stone!)
+  rig.bones.lowerTorso.position.y = lerp(rig.bindPelvisPos.y - 0.26, 0.72, u);
+  rig.bones.lowerTorso.rotation.set(lerp(0.18, -0.52, u), 0.18 * u, 0.12 * u);
+  rig.bones.upperTorso.rotation.set(lerp(0.20, -0.34, u), -0.24 * u, -0.08 * u);
+  rig.bones.head.rotation.set(lerp(-0.10, 0.76, u), 0.10 * u, 0);
+
+  // Lead leg (Left) shoots straight forward parallel to cobblestones; trailing knee (Right) tucks cleanly under!
+  rig.bones.upperLegL.rotation.set(lerp(-0.42, -1.05, u), 0.08 * u, -0.14 * u);
+  rig.bones.lowerLegL.rotation.set(lerp(0.75, 0.14, u), 0, 0);
+  rig.bones.footL.rotation.set(lerp(-0.25, 0.45, u), 0, 0);
+
+  rig.bones.upperLegR.rotation.set(lerp(-0.35, -0.15, u), -0.22 * u, 0.58 * u);
+  rig.bones.lowerLegR.rotation.set(lerp(0.68, 1.92, u), 0, 0);
+  rig.bones.footR.rotation.set(0.32 * u, 0, 0);
+
+  // Left arm stabilizes trailing low over stone; right arm coils golden Qi palm near hip ready to launch!
+  rig.bones.upperArmL.rotation.set(lerp(-0.45, 0.52, u), 0, lerp(-0.20, -0.62, u));
+  rig.bones.lowerArmL.rotation.set(lerp(-0.55, -0.32, u), 0, 0);
+  rig.bones.upperArmR.rotation.set(lerp(-0.65, -0.95, u), -0.28 * u, 0.35 * u);
+  rig.bones.lowerArmR.rotation.set(lerp(-0.55, -1.05, u), 0, 0);
+  rig.root.updateMatrixWorld(true);
 }
 
 /**

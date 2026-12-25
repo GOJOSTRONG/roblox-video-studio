@@ -182,38 +182,53 @@ export function buildAllQiVFX(scene) {
     vfx.palmQi = { group: g, orb, rib1, rib2, shell, orbPetals, mOrb, mRib1, mRib2, mShell };
   }
 
-  // 2. CURVED VOLUMETRIC CYAN FLASH ARRIVAL STREAK + 3 GHOST AFTERIMAGES (Sc 13C!)
+  // 2. SLEEK CYAN FLASH SPEED-RIBBONS + 3 R15-PROPORTIONED TRANSLUCENT GHOST AFTERIMAGES (Sc 13C!)
   {
     const g = new T.Group();
     g.name = 'CyanArrivalVFX';
     g.visible = false;
-    const curve = new T.CatmullRomCurve3([
-      new T.Vector3(-12.5, 4.6, 10.5),
-      new T.Vector3(-6.8, 3.2, 7.6),
-      new T.Vector3(-2.6, 2.2, 5.6),
-      new T.Vector3(-0.3, 1.8, 4.8),
-    ]);
-    const mStreak = makeShaderMat('CyanStreakMat', 'arc', 0x2ae8ff, 0.95);
-    const streak1 = new T.Mesh(new T.TubeGeometry(curve, 28, 0.24, 8, false), mStreak);
-    const streak2 = new T.Mesh(new T.TubeGeometry(curve, 28, 0.56, 8, false), makeShaderMat('CyanStreakOuter', 'arc', 0x62f4ff, 0.55));
-    g.add(streak1, streak2);
-    // 3 translucent fading cyan humanoid dash-afterimage silhouettes!
+    // 3 thin aerodynamic cyan energy ribbons trailing cleanly behind shoulder/boot height (ZERO white butt-cone!)
+    const streakMats = [];
+    const streakCurves = [
+      [new T.Vector3(6.8, 3.6, 4.4), new T.Vector3(4.2, 3.2, 2.8), new T.Vector3(1.8, 2.9, 1.3), new T.Vector3(0.2, 2.7, 0.2)],
+      [new T.Vector3(6.4, 2.3, 4.8), new T.Vector3(3.8, 2.1, 3.0), new T.Vector3(1.6, 2.0, 1.4), new T.Vector3(0.2, 1.9, 0.2)],
+      [new T.Vector3(7.2, 1.1, 4.0), new T.Vector3(4.4, 1.0, 2.4), new T.Vector3(1.9, 0.9, 1.1), new T.Vector3(0.2, 0.8, 0.2)],
+    ];
+    for (let si = 0; si < streakCurves.length; si++) {
+      const curve = new T.CatmullRomCurve3(streakCurves[si]);
+      const mS = makeShaderMat(`CyanStreak_${si}`, 'arc', si === 1 ? 0x22e4ff : 0x0ec8ff, 0.82);
+      const mesh = new T.Mesh(new T.TubeGeometry(curve, 24, si === 1 ? 0.075 : 0.052, 6, false), mS);
+      g.add(mesh);
+      streakMats.push(mS);
+    }
+    // 3 crisp translucent R15-proportioned cyan dash-afterimage silhouettes (sprinting lean forward!)
     const ghosts = [];
     for (let i = 0; i < 3; i++) {
       const gg = new T.Group();
-      const gm = makeShaderMat(`CyanGhost_${i}`, 'qi_orb', 0x3cecff, 0.52 - i * 0.14);
-      const body = new T.Mesh(new T.BoxGeometry(1.15, 2.1, 0.65), gm);
-      body.position.y = 2.6;
-      const head = new T.Mesh(new T.BoxGeometry(0.92, 0.96, 0.92), gm);
-      head.position.y = 4.15;
-      const legs = new T.Mesh(new T.BoxGeometry(1.05, 1.5, 0.65), gm);
-      legs.position.y = 0.85;
-      gg.add(body, head, legs);
+      const gm = makeShaderMat(`CyanGhost_${i}`, 'qi_orb', 0x26e8ff, 0.56 - i * 0.15);
+      const torso = new T.Mesh(new T.BoxGeometry(1.35, 1.55, 0.72), gm);
+      torso.position.set(0, 2.85, 0.15);
+      torso.rotation.x = 0.28;
+      const head = new T.Mesh(new T.BoxGeometry(1.02, 1.06, 1.02), gm);
+      head.position.set(0, 4.18, 0.40);
+      const armL = new T.Mesh(new T.BoxGeometry(0.46, 1.42, 0.46), gm);
+      armL.position.set(-0.92, 2.65, -0.25);
+      armL.rotation.x = 0.65;
+      const armR = new T.Mesh(new T.BoxGeometry(0.46, 1.42, 0.46), gm);
+      armR.position.set(0.92, 2.95, 0.55);
+      armR.rotation.x = -0.85;
+      const legL = new T.Mesh(new T.BoxGeometry(0.56, 1.65, 0.56), gm);
+      legL.position.set(-0.42, 1.02, 0.48);
+      legL.rotation.x = -0.52;
+      const legR = new T.Mesh(new T.BoxGeometry(0.56, 1.65, 0.56), gm);
+      legR.position.set(0.42, 0.96, -0.45);
+      legR.rotation.x = 0.58;
+      gg.add(torso, head, armL, armR, legL, legR);
       g.add(gg);
       ghosts.push({ group: gg, mat: gm });
     }
     root.add(g);
-    vfx.cyanArrival = { group: g, streak1, streak2, mStreak, ghosts };
+    vfx.cyanArrival = { group: g, streakMats, mStreak: streakMats[0], ghosts };
   }
 
   // 3. TAPERED ANIME SLASH ARCS (Briggs Gold, Boss Crimson, Gary Plum-Blossom Crimson-Gold!)
@@ -260,21 +275,25 @@ export function buildAllQiVFX(scene) {
     const g = new T.Group();
     g.name = 'FinaleQiBeam';
     g.visible = false;
-    const mCore = makeShaderMat('QiBeamCore', 'qi_orb', 0xfff6cc, 0.98);
-    const mOuter = makeShaderMat('QiBeamOuter', 'flame', 0xffbe2e, 0.82);
-    const core = new T.Mesh(new T.CylinderGeometry(0.32, 0.72, 16.0, 16, 1, true), mCore);
+    const mCore = makeShaderMat('QiBeamCore', 'qi_orb', 0xfff2b0, 0.98);
+    const mOuter = makeShaderMat('QiBeamOuter', 'flame', 0xffae1e, 0.88);
+    const core = new T.Mesh(new T.CylinderGeometry(0.42, 0.62, 18.0, 16, 1, true), mCore);
     core.rotation.x = Math.PI * 0.5;
-    core.position.z = -7.5;
-    const outer = new T.Mesh(new T.CylinderGeometry(0.75, 1.85, 16.5, 18, 4, true), mOuter);
+    core.position.z = -8.5;
+    const outer = new T.Mesh(new T.CylinderGeometry(0.95, 1.65, 18.5, 18, 4, true), mOuter);
     outer.rotation.x = Math.PI * 0.5;
-    outer.position.z = -7.5;
-    g.add(core, outer);
+    outer.position.z = -8.5;
+    // Blazing golden exit-wound flare erupting out the Goblin King's back (z = -3.4)!
+    const exitFlare = new T.Mesh(new T.CylinderGeometry(0.55, 2.35, 3.8, 18, 2, true), mOuter);
+    exitFlare.rotation.x = Math.PI * 0.5;
+    exitFlare.position.z = -4.8;
+    g.add(core, outer, exitFlare);
     root.add(g);
-    vfx.qiBeam = { group: g, core, outer, mCore, mOuter };
+    vfx.qiBeam = { group: g, core, outer, exitFlare, mCore, mOuter };
 
-    // Feathered Radial Shockwave Ring (replaces flat geometric washer!)
+    // Crisp Thin Feathered Radial Shockwave Ring (100% transparent center — NEVER a beige wall!)
     const mShock = makeShaderMat('ShockwaveRingMat', 'shock_ring', 0xffd668, 0.0);
-    const shock = new T.Mesh(new T.RingGeometry(0.35, 1.85, 40), mShock);
+    const shock = new T.Mesh(new T.RingGeometry(1.22, 1.85, 44), mShock);
     shock.name = 'ShockwaveDisc';
     shock.visible = false;
     root.add(shock);
@@ -318,10 +337,10 @@ export function buildAllQiVFX(scene) {
     vfx.sparkMat = mSpark;
   }
 
-  // 7. HERO 3D SWIRLING MOUNT HUA PLUM-BLOSSOM PETALS (40 visible 14-22cm curved petals!)
+  // 7. HERO 3D SWIRLING MOUNT HUA PLUM-BLOSSOM PETALS (40 curved notched crimson-rose petals!)
   {
-    const petGeo = makeCurvedPetalGeo(0.18);
-    const mPet = makeShaderMat('HeroPlumPetalMat', 'petal', 0xff8ab0, 0.90);
+    const petGeo = makeCurvedPetalGeo(0.22);
+    const mPet = makeShaderMat('HeroPlumPetalMat', 'petal', 0xff467e, 0.92);
     vfx.heroPetals = [];
     for (let i = 0; i < 40; i++) {
       const p = new T.Mesh(petGeo, mPet);

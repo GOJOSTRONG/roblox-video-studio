@@ -14,7 +14,7 @@ import {
   V3, clamp, lerp, invLerp, smooth,
   easeInCubic, easeInQuart, easeOutCubic, easeOutBack,
   applyHitstop, ballisticBounce, alignAxisToDir,
-  solveR15ArmIK, poseR15Stride, poseR15Stance, poseR15Kneel,
+  solveR15ArmIK, poseR15Stride, poseR15Stance, poseR15Kneel, poseR15LowSlide,
   updateBowVString, IMPACT_PILLAR, keepCameraClearOfPillars,
 } from './combat_physics.mjs';
 import { resetAllQiVFX, triggerImpactBurst } from './vfx_qi.mjs';
@@ -153,11 +153,11 @@ export function evaluateEp3Frame(ctx, t, f) {
 
   // Default arena state
   setRefs.impactCrater.visible = t >= 53.00 && t < 166.0;
-  setRefs.impactPillarIntact.visible = t < 104.20;
-  setRefs.impactPillarCracked.visible = t >= 104.20;
-  setRefs.gateArchIntact.visible = t < 166.0;
-  setRefs.gateArchShattered.visible = t >= 166.0;
-  setRefs.sunriseRays.visible = t >= 166.0;
+  setRefs.impactPillarIntact.visible = t < 104.08;
+  setRefs.impactPillarCracked.visible = t >= 104.08;
+  setRefs.gateArchIntact.visible = t < 159.35;
+  setRefs.gateArchShattered.visible = t >= 159.35;
+  setRefs.sunriseRays.visible = t >= 159.35;
   setRefs.redWarningPanel.mesh.visible = false;
   setRefs.plumPetals.visible = false;
   setRefs.arenaPortal.mesh.visible = false;
@@ -515,7 +515,8 @@ export function evaluateEp3Frame(ctx, t, f) {
         if (t >= 37.85) gk.legL.rotation.x -= 0.14 * Math.sin(clamp((t - 37.85) / 0.4) * Math.PI);
       }
     } else {
-      poseR15Stance(rogue, 2.8, 0.8, Math.PI + 0.35, { crouch: 0.36 + breath(2) });
+      // Move Rogue cleanly to LEFT flank (-3.8, 1.8) so Briggs's vault lane (+2.4) is 100% unobstructed!
+      poseR15Stance(rogue, -3.8, 1.8, Math.PI - 0.35, { crouch: 0.36 + breath(2) });
     }
     mountTo(props.rogue_dagger_L, rogue.bones.weaponMountL, [0, 0, 0], [Math.PI, 0, 0]);
     mountTo(props.rogue_dagger_R, rogue.bones.weaponMountR, [0, 0, 0], [0, 0, 0]);
@@ -605,8 +606,9 @@ export function evaluateEp3Frame(ctx, t, f) {
 
     // BRIGGS RUBBLE VAULT & REAL WRIST SLASH (`42.0..48.0s`, EXACT HIT @ `45.15s`!)
     if (t < 42.0) {
+      // Keep Briggs cleanly away from Archer's shot line (x=0.2 -> 1.8) until 42.0s!
       const adv = smooth(invLerp(36.0, 41.8, t));
-      poseR15Stride(briggs, lerp(0.8, 2.4, adv), lerp(8.4, 5.6, adv), Math.PI + 0.18, t * 7.8, { crouch: 0.24, leanFwd: 0.28, strideLen: 0.78 });
+      poseR15Stride(briggs, lerp(0.2, 2.2, adv), lerp(8.4, 5.4, adv), Math.PI + 0.14, t * 7.8, { crouch: 0.24, leanFwd: 0.28, strideLen: 0.78 });
       briggs.bones.upperArmR.rotation.set(-0.62, 0, 0.26);
       briggs.bones.lowerArmR.rotation.set(-0.48, 0, 0);
       mountTo(props.hunter_sword, briggs.bones.weaponMountR, [0, 0, 0], [-0.25, 0, 0]);
@@ -679,28 +681,44 @@ export function evaluateEp3Frame(ctx, t, f) {
       }
     }
 
-    // Scene 04 Cameras (100% Clear Open-Side Framing on Recurve Bow + Flaming Arrows + Rubble Vault!)
+    // Scene 04 Cameras (100% Unobstructed Side/3-4 Hero Framing on Vertical Bow + Flaming Arrow Impact + Vault!)
     if (t < 39.0) {
       const u = smooth((t - 36.0) / 3.0);
       camPos.set(lerp(-6.4, -5.2, u), lerp(3.4, 2.9, u), lerp(9.4, 3.2, u));
       camTarget.set(lerp(-0.5, -1.2, u), lerp(3.0, 2.4, u), lerp(1.0, -3.4, u));
       fov = 54;
-    } else if (t < 42.0) {
-      // OUTER RIGHT-FRONT UNOBSTRUCTED 3/4 ARCHERY SHOT (100% clear of Briggs!):
-      // Shows FULL Archer sideways stance, flexing recurve bow, taut V-string, full quiver & blazing arrow!
-      const u = smooth((t - 39.0) / 3.0);
-      camPos.set(lerp(9.2, 8.6, u), 4.15, lerp(4.2, 3.6, u));
-      camTarget.set(lerp(5.2, 4.6, u), 3.90, lerp(6.6, 5.6, u));
+    } else if (t < 40.12) {
+      // Cut 04B-1 (39.0..40.12s): Clean wide outer-right 3/4 profile showing FULL vertical recurve bow,
+      // flexing limbs, taut V-string drawn to cheek & sleek flaming arrow aiming toward Goblin King!
+      const u = smooth((t - 39.0) / 1.12);
+      camPos.set(lerp(11.0, 10.4, u), 4.0, lerp(9.8, 9.2, u));
+      camTarget.set(4.8, 3.85, 6.4);
+      fov = 48;
+    } else if (t < 40.82) {
+      // Cut 04B-2 (40.12..40.82s): Dynamic flaming-arrow impact shot! Watch arrow streak in & spark off GK's shoulder!
+      const u = smooth((t - 40.12) / 0.70);
+      camPos.set(lerp(8.2, 6.8, u), lerp(6.8, 7.6, u), lerp(5.4, 3.8, u));
+      camTarget.set(lerp(2.6, 0.9, u), lerp(6.4, 8.2, u), lerp(1.2, -3.2, u));
       fov = 50;
-    } else if (t < 45.0) {
-      const u = smooth((t - 42.0) / 3.0);
-      camPos.set(lerp(8.6, 10.2, u), lerp(3.6, 6.4, u), lerp(9.2, 6.4, u));
-      camTarget.set(2.4, lerp(2.8, 5.6, u), lerp(3.8, -1.2, u));
-      fov = 54;
+    } else if (t < 42.0) {
+      // Cut 04B-3 (40.82..42.0s): Archer draws & looses Shot #2 cleanly across open right flank!
+      const u = smooth((t - 40.82) / 1.18);
+      camPos.set(lerp(10.6, 9.8, u), 4.1, lerp(9.4, 8.2, u));
+      camTarget.set(lerp(4.6, 3.8, u), 3.9, lerp(6.2, 5.2, u));
+      fov = 50;
+    } else if (t < 44.6) {
+      // Cut 04C (42.0..44.6s): OPEN FRONT-LEFT 3/4 VIEW of Briggs's face, gilded blade & clean rubble vault
+      // (ZERO Archer shoulder, ZERO Rogue body, ZERO back-of-head occlusion!)
+      const u = smooth((t - 42.0) / 2.6);
+      camPos.set(lerp(-3.6, -2.4, u), lerp(3.4, 5.6, u), lerp(8.4, 5.4, u));
+      camTarget.set(lerp(2.4, 2.8, u), lerp(2.8, 5.4, u), lerp(4.2, 0.8, u));
+      fov = 52;
     } else {
+      // Cut 04D (44.6..48.0s): Dramatic front-side hero view of gilded blade slamming onto Goblin King's wrist!
       const shk = (t >= 45.15 && t < 45.45) ? Math.sin(t * 78) * 0.20 : 0;
-      camPos.set(10.6 + shk, 6.8 + shk * 0.4, 6.8);
-      camTarget.set(2.2, 5.4, -1.8);
+      const u = smooth(invLerp(44.6, 48.0, t));
+      camPos.set(lerp(-2.2, 0.2, u) + shk, lerp(6.2, 5.2, u) + shk * 0.4, lerp(4.8, 7.8, u));
+      camTarget.set(lerp(2.4, 3.2, u), lerp(5.8, 3.6, u), lerp(-1.2, 1.4, u));
       fov = 52;
     }
   }
@@ -813,23 +831,23 @@ export function evaluateEp3Frame(ctx, t, f) {
         tank.bones.lowerLegL.rotation.set(0.38, 0, 0);
       }
 
-      // Massive shockwave, sparks, flying debris & dust on exact 53.00s impact!
-      triggerImpactBurst(vfx, shieldImpactPos, dt, camPos, 0xffaa38, 2.2, 0.48);
-      if (dt < 0.85) {
+      // Massive crisp outer shockwave ring, sparks, flying debris & dust on exact 53.00s impact!
+      triggerImpactBurst(vfx, shieldImpactPos, dt, camPos, 0xffaa38, 2.0, 0.48);
+      if (dt < 0.72) {
         vfx.shockRing.mesh.visible = true;
-        vfx.shockRing.mesh.position.set(-1.1, 0.25, 2.2);
+        vfx.shockRing.mesh.position.set(-1.1, 0.22, 2.2);
         vfx.shockRing.mesh.rotation.set(-Math.PI * 0.5, 0, 0);
-        vfx.shockRing.mesh.scale.setScalar(1.2 + easeOutCubic(dt / 0.85) * 9.5);
-        vfx.shockRing.mat.color.setHex(0xff922e);
-        vfx.shockRing.mat.opacity = 0.92 * (1 - dt / 0.85);
+        vfx.shockRing.mesh.scale.setScalar(0.8 + easeOutCubic(dt / 0.72) * 3.8);
+        vfx.shockRing.mat.color.setHex(0xff9a34);
+        vfx.shockRing.mat.opacity = 0.85 * Math.sin(clamp(dt / 0.72) * Math.PI) ** 0.55;
       }
-      showDebrisBurst(setRefs.arenaShards, V3(-1.1, 0.6, 2.2), dt, 2.0, 1.15);
-      showSmokeRing(vfx, V3(-1.1, 0.4, 2.2), dt, 2.2, 5.2, 1.5, 0x3a2c28, 8);
+      showDebrisBurst(setRefs.arenaShards, V3(-1.1, 0.6, 2.2), dt, 6.0, 1.05);
+      showSmokeRing(vfx, V3(-1.1, 0.4, 2.2), dt, 2.2, 4.4, 1.25, 0x3a2c28, 6);
     }
 
     // Briggs stays VISIBLE on the right flank bracing & skidding back from the shockwave (NEVER hidden!)
     const bRec = easeOutCubic(invLerp(53.0, 53.9, te));
-    poseR15Stance(briggs, 4.4 + bRec * 1.2, 4.2 + bRec * 1.8, Math.PI + 0.32, {
+    poseR15Stance(briggs, 5.2 + bRec * 1.2, 4.6 + bRec * 1.6, Math.PI + 0.32, {
       crouch: 0.26 + bRec * 0.16,
       torsoPitch: 0.22,
     });
@@ -837,24 +855,26 @@ export function evaluateEp3Frame(ctx, t, f) {
     briggs.bones.lowerArmL.rotation.set(-0.85, 0, 0);
     mountTo(props.hunter_sword, briggs.bones.weaponMountR, [0, 0, 0], [-0.35, 0, 0]);
 
-    // 100% UNOBSTRUCTED CAMERAS (zero stone pillars anywhere near camera path!)
+    // 100% UNOBSTRUCTED FRONT-SIDE CAMERAS (SHOWS FULL CURVED TOWER SHIELD + CLEAVER IMPACT + BOTH SPLITTING HALVES!)
     if (t < 51.0) {
       const u = smooth((t - 48.0) / 3.0);
       camPos.set(lerp(4.8, 3.6, u), lerp(4.2, 6.2, u), lerp(10.8, 9.6, u));
       camTarget.set(-0.6, lerp(6.8, 8.8, u), -3.8);
       fov = 56;
     } else if (t < 53.0) {
+      // FRONT-3/4 SIDE OF TANK (z = -0.6 < tank.z = 3.0): Unmistakable gleaming curved Tower Shield + cleaver plunging down!
       const u = smooth((t - 51.0) / 2.0);
-      camPos.set(lerp(2.6, 3.6, u), lerp(2.6, 3.1, u), lerp(7.8, 8.4, u));
-      camTarget.set(-1.1, lerp(2.2, 2.6, u), 2.2);
-      fov = 50;
-    } else if (t < 57.0) {
-      const dt = t - 53.0;
-      const shk = dt < 0.45 ? Math.sin(t * 82) * 0.32 * (1 - dt / 0.45) : 0;
-      const pan = smooth(clamp(dt / 2.4));
-      camPos.set(lerp(4.2, -1.6, pan) + shk, lerp(3.4, 4.2, pan) + shk * 0.5, lerp(8.8, 17.8, pan));
-      camTarget.set(lerp(-1.1, -6.2, pan), lerp(2.4, 1.4, pan), lerp(2.4, 11.2, pan));
+      camPos.set(lerp(4.6, 5.2, u), lerp(2.8, 3.2, u), lerp(-0.8, -0.2, u));
+      camTarget.set(-1.1, lerp(2.2, 2.4, u), 2.3);
       fov = 52;
+    } else if (t < 57.0) {
+      // Tracks BOTH spinning shield halves flying outward & Tank tumbling physically across cobblestones!
+      const dt = t - 53.0;
+      const shk = dt < 0.40 ? Math.sin(t * 82) * 0.24 * (1 - dt / 0.40) : 0;
+      const pan = smooth(clamp(dt / 2.2));
+      camPos.set(lerp(5.2, 1.2, pan) + shk, lerp(3.2, 3.8, pan) + shk * 0.4, lerp(-0.2, 15.8, pan));
+      camTarget.set(lerp(-1.1, -6.2, pan), lerp(2.2, 1.3, pan), lerp(2.2, 11.4, pan));
+      fov = 54;
     } else {
       const u = smooth((t - 57.0) / 3.0);
       camPos.set(lerp(5.8, 4.4, u), lerp(4.4, 5.8, u), lerp(9.4, 8.2, u));
@@ -909,7 +929,8 @@ export function evaluateEp3Frame(ctx, t, f) {
       camTarget.set(bx * 0.6, 2.1, bz - 0.8);
       fov = 54;
     } else if (t < 66.0) {
-      // Cut 06B (63.0..66.0s): Low shin-level camera — 4 crisp X-slashes ACTUALLY CONTACTING GK's left greave (`y=2.0m`)!
+      // Cut 06B (63.0..66.0s): OPEN FRONT-SIDE FLANK CAMERA — dynamic weaving 4-slash gilded flurry across GK's shin!
+      // (ZERO behind-Briggs-back blockage — shows Briggs's fierce face, agile footwork, full gilded sword & iron sparks!)
       const strikes = [63.35, 64.05, 64.75, 65.45];
       let hs = { tEff: t, vib: 0 };
       let activeIdx = 0;
@@ -919,33 +940,42 @@ export function evaluateEp3Frame(ctx, t, f) {
           activeIdx = i;
         }
       }
-      const cycle = ((hs.tEff - 63.0) % 0.70) / 0.70;
+      const dt6 = hs.tEff - 63.0;
+      const cycle = (dt6 % 0.70) / 0.70;
       const sideSign = activeIdx % 2 === 0 ? 1 : -1;
-      const strikeU = easeInCubic(invLerp(0.15, 0.50, cycle));
+      const strikeU = easeInCubic(invLerp(0.12, 0.50, cycle));
       const recU = easeOutCubic(invLerp(0.50, 0.95, cycle));
-      const shinContact = V3(-1.45, 1.95 + (activeIdx % 2) * 0.45, -4.15);
+      const shinContact = V3(-1.35, 1.95 + (activeIdx % 2) * 0.50, -4.05);
+      // Dynamic sidestepping weave along the front-left of GK's leg (ZERO static planted feet!)
+      const bx = -2.35 + Math.sin(dt6 * 3.8) * 0.75 + hs.vib * 0.03;
+      const bz = -1.65 + Math.cos(dt6 * 3.8) * 0.38;
 
-      poseR15Stance(briggs, -2.5 + hs.vib * 0.03, -2.15, Math.PI - 0.42, {
-        crouch: 0.42,
-        torsoPitch: 0.32,
-        torsoYaw: sideSign * lerp(-0.75, 0.85, strikeU) * (1 - recU * 0.5),
+      poseR15Stance(briggs, bx, bz, Math.PI - 0.35 + sideSign * 0.16, {
+        crouch: 0.40 + 0.10 * strikeU,
+        torsoPitch: 0.30,
+        torsoYaw: sideSign * lerp(-0.85, 0.95, strikeU) * (1 - recU * 0.45),
+        footLOff: [-0.15, 0.42 * sideSign],
+        footROff: [0.15, -0.35 * sideSign],
       });
-      // Aim sword arm right across GK's armored shin at exact contact height!
-      briggs.bones.upperArmR.rotation.set(lerp(-1.5, -0.75, strikeU), sideSign * lerp(-0.6, 0.7, strikeU), 0.35);
-      briggs.bones.lowerArmR.rotation.set(-0.35, 0, 0);
+      // Wide sweeping overhead/diagonal full-extension gilded sword arc right across GK's armored shin!
+      briggs.bones.upperArmR.rotation.set(lerp(-1.95, -0.78, strikeU), sideSign * lerp(-0.85, 0.95, strikeU), 0.45);
+      briggs.bones.lowerArmR.rotation.set(lerp(-0.65, -0.18, strikeU), 0, 0);
+      briggs.bones.upperArmL.rotation.set(-1.15, 0.42, -0.32);
+      briggs.bones.lowerArmL.rotation.set(-0.78, 0, 0);
       mountTo(props.hunter_sword, briggs.bones.weaponMountR, [0, 0, 0], [0.22, sideSign * 0.25, 0]);
 
-      // Visible blazing golden slash crescent & iron-hide sparks on EVERY hit (ZERO exp underflow!)
+      // Visible blazing golden slash crescent & iron-hide sparks on EVERY hit!
       const hdt = t - strikes[activeIdx];
       if (hdt >= 0 && hdt < 0.30) {
-        showSlashArc(vfx.briggsArc, shinContact.clone().add(V3(-0.3, 0.1, 0.5)), [0.25 * sideSign, 0.4, sideSign * 0.65], 0.85, hdt, 0.22, 0xffd658);
-        triggerImpactBurst(vfx, shinContact, hdt, camPos, 0xffaa36, 1.25, 0.28);
-        gk.legL.rotation.x -= 0.08 * Math.sin(clamp(hdt / 0.24) * Math.PI);
+        showSlashArc(vfx.briggsArc, shinContact.clone().add(V3(0.25, 0.15, 0.45)), [0.28 * sideSign, 0.55, sideSign * 0.72], 0.95, hdt, 0.24, 0xffd658);
+        triggerImpactBurst(vfx, shinContact, hdt, camPos, 0xffaa36, 1.35, 0.28);
+        gk.legL.rotation.x -= 0.10 * Math.sin(clamp(hdt / 0.24) * Math.PI);
       }
-      gk.head.rotation.set(0.35, -0.35, 0); // GK actually glares down at Briggs!
-      camPos.set(-8.2 + hs.vib * 0.12, 3.3, 3.4);
-      camTarget.set(-1.6, 2.2, -3.4);
-      fov = 52;
+      gk.head.rotation.set(0.35, -0.35, 0); // GK glares down at Briggs!
+      // OPEN RIGHT-FRONT FLANK CAMERA (x=+4.2, z=+0.8) -> 100% side/front profile of Briggs, sword & GK's shin!
+      camPos.set(lerp(4.4, 3.6, smooth(dt6 / 3.0)) + hs.vib * 0.12, 2.55, lerp(1.0, 0.2, smooth(dt6 / 3.0)));
+      camTarget.set(-1.6, 2.25, -3.1);
+      fov = 50;
     } else if (t < 69.5) {
       // Cut 06C (66.0..69.5s): GK heavy stomp + chop -> Briggs continuously dashes right across arena (ZERO teleport!)
       const dt = t - 66.0;
@@ -1286,7 +1316,7 @@ export function evaluateEp3Frame(ctx, t, f) {
         fov = 52;
       }
     } else if (te < 102.60) {
-      // Shot 09B (100.2..102.60s): Ferocious horizontal sweep smashing straight into Briggs's guard!
+      // Shot 09B (100.2..102.60s): Front-side hero angle of horizontal cleaver sweep smashing into Briggs's guard!
       const sw = easeInQuart(invLerp(101.6, 102.60, te));
       gk.torso.rotation.y = lerp(-0.88, 0.55, sw);
       gk.armR.rotation.set(-1.35, lerp(-0.65, 0.45, sw), 0.78);
@@ -1294,83 +1324,94 @@ export function evaluateEp3Frame(ctx, t, f) {
       showSlashArc(vfx.bossArc, V3(-0.4, 3.2, 1.2), [0.15, lerp(-0.9, 0.6, sw), 0.12], 1.1, te - 101.8, 0.75, 0xff5a28);
 
       briggs._curFace = 'briggs_terror';
-      poseR15Stance(briggs, -0.8, 2.6, Math.PI, { crouch: 0.36, torsoPitch: 0.10, torsoYaw: -0.25 });
+      poseR15Stance(briggs, -0.8, 2.6, Math.PI - 0.25, { crouch: 0.36, torsoPitch: 0.10, torsoYaw: -0.25 });
       briggs.bones.upperArmR.rotation.set(-1.65, -0.22, 0.38);
       briggs.bones.lowerArmR.rotation.set(-0.62, 0, 0);
       mountTo(props.hunter_sword, briggs.bones.weaponMountR, [0, 0, 0], [0.35, -0.2, 0.45]);
 
-      camPos.set(4.6, 3.6, 7.8);
-      camTarget.set(-0.6, 3.2, 1.8);
-      fov = 50;
-    } else if (te < 104.35) {
-      // Shot 09C (102.60..104.35s): MID-FRAME BLADE SNAP + PAULDRON DENT -> LAUNCH INTO IMPACT PILLAR!
+      camPos.set(5.4, 3.5, 4.8);
+      camTarget.set(-0.8, 3.2, 1.6);
+      fov = 52;
+    } else if (te < 104.10) {
+      // Shot 09C (102.60..104.10s): MID-FRAME BLADE SNAP + SPINNING FOREGROUND TIP + BACK-FIRST FLIGHT TO PILLAR!
+      // (ZERO inside-pillar clipping — stops at (-8.30, 8.30), dist=3.40m from pillar center, facing camera the whole way!)
       const dt = te - 102.60;
-      const flyU = clamp(dt / 1.55);
+      const flyU = clamp(dt / 1.48);
       gk.torso.rotation.y = lerp(0.55, 0.92, easeOutCubic(clamp(dt / 0.45)));
       gk.armR.rotation.set(-1.25, 0.75, 0.62);
 
-      // Broken blade tip spins fast past camera & bounces cleanly to rest on y=0.05 (ZERO floating at 1.40m!)
-      const tipB = ballisticBounce(V3(-0.6, 3.5, 2.2), V3(4.6, 6.2, 5.2), dt, 0.06, 22.0, 0.42);
-      placeWorld(props.broken_sword_tip, scene, tipB.pos, [tipB.grounded ? 0 : dt * 15, dt * 9, tipB.grounded ? Math.PI * 0.5 : dt * 11], true);
+      // Gleaming snapped sword tip spins DRAMATICALLY ACROSS THE CAMERA FOREGROUND right on "his blade snapped cleanly"!
+      const tipB = ballisticBounce(V3(-0.8, 3.6, 2.4), V3(-3.8, 4.4, 5.8), dt, 0.08, 19.0, 0.44);
+      placeWorld(props.broken_sword_tip, scene, tipB.pos, [tipB.grounded ? 0 : dt * 14, dt * 8.5, tipB.grounded ? Math.PI * 0.5 : dt * 11], true);
 
-      // Briggs flies horizontally straight to ImpactPillar front surface `(-9.15, 0, 9.10)` (EXACT contact, ZERO clip!)
-      const bx = lerp(-0.8, -9.15, easeOutCubic(flyU));
-      const bz = lerp(2.6, 9.10, easeOutCubic(flyU));
-      const by = 0.55 + Math.sin(flyU * Math.PI) * 2.4;
+      // Briggs flies BACK-FIRST (yaw = +0.78, chest & crushed gold pauldron & wincing face facing camera — ZERO snap-cut!)
+      const bx = lerp(-0.8, -8.30, easeOutCubic(flyU));
+      const bz = lerp(2.6, 8.30, easeOutCubic(flyU));
+      const by = lerp(0.5, 1.55, flyU) + Math.sin(flyU * Math.PI) * 1.9;
       briggs.resetPose();
       briggs.root.position.set(bx, by, bz);
-      briggs.root.rotation.set(-0.35 * flyU, Math.PI + 0.72, -0.55 * Math.sin(flyU * Math.PI));
-      briggs.bones.upperArmL.rotation.set(-1.85, 0, -0.55);
-      briggs.bones.upperArmR.rotation.set(-1.65, 0, 0.45);
-      briggs.bones.lowerLegL.rotation.set(0.95, 0, 0);
-      briggs.bones.lowerLegR.rotation.set(0.75, 0, 0);
+      briggs.root.rotation.set(lerp(-0.22, -0.06, flyU), 0.78, -0.28 * Math.sin(flyU * Math.PI));
+      briggs.bones.upperTorso.rotation.set(-0.22 * (1 - flyU * 0.4), 0, 0);
+      briggs.bones.upperArmL.rotation.set(-1.45, 0.35, -0.55);
+      briggs.bones.lowerArmL.rotation.set(-0.75, 0, 0);
+      briggs.bones.upperArmR.rotation.set(-1.35, -0.25, 0.55);
+      briggs.bones.lowerArmR.rotation.set(-0.65, 0, 0);
+      briggs.bones.upperLegL.rotation.set(-0.72, 0, -0.15);
+      briggs.bones.lowerLegL.rotation.set(1.05, 0, 0);
+      briggs.bones.upperLegR.rotation.set(-0.55, 0, 0.15);
+      briggs.bones.lowerLegR.rotation.set(0.85, 0, 0);
       briggs._curFace = 'briggs_flinch';
       mountTo(props.broken_sword_hilt, briggs.bones.weaponMountR, [0, 0, 0], [0.18, 0, 0]);
 
-      triggerImpactBurst(vfx, V3(-0.8, 3.4, 2.4), dt, camPos, 0xffd658, 2.1, 0.42);
-      if (te >= 104.15) {
-        // EXACT SPINE-FIRST PILLAR SLAM! Cracks pillar + gravel shower + dust burst!
-        triggerImpactBurst(vfx, V3(-9.5, 2.4, 9.4), te - 104.15, camPos, 0xffaa58, 1.8, 0.38);
-        showDebrisBurst(setRefs.arenaShards, V3(-9.5, 2.6, 9.4), te - 104.15, 2.0, 0.9);
-        showSmokeRing(vfx, V3(-9.4, 1.4, 9.4), te - 104.15, 1.8, 3.4, 1.2, 0x3a3230, 8);
+      triggerImpactBurst(vfx, V3(-0.8, 3.4, 2.4), dt, camPos, 0xffd658, 1.85, 0.40);
+      if (te >= 103.98) {
+        triggerImpactBurst(vfx, V3(-8.8, 2.8, 8.8), te - 103.98, camPos, 0xffaa58, 1.65, 0.38);
+        showDebrisBurst(setRefs.arenaShards, V3(-8.8, 2.8, 8.8), te - 103.98, 6.0, 0.85);
+        showSmokeRing(vfx, V3(-8.7, 1.6, 8.7), te - 103.98, 1.8, 2.8, 0.95, 0x3a3230, 6);
       }
 
       const camU = smooth(flyU);
-      const shk = (dt < 0.35 || te >= 104.15) ? Math.sin(t * 80) * 0.24 : 0;
-      camPos.set(lerp(3.6, -2.2, camU) + shk, lerp(3.4, 3.2, camU), lerp(7.4, 14.6, camU));
-      camTarget.set(bx, lerp(3.0, 2.2, camU), bz);
+      const shk = (dt < 0.32 || te >= 103.98) ? Math.sin(t * 80) * 0.20 : 0;
+      camPos.set(lerp(4.2, -1.6, camU) + shk, lerp(3.4, 3.2, camU), lerp(6.8, 14.2, camU));
+      camTarget.set(lerp(bx, -8.0, camU * 0.5), lerp(3.1, 2.4, camU), lerp(bz, 8.2, camU * 0.5));
       fov = 52;
     } else {
-      // Shots 09D & 09E (104.35..110.0s): Slides down cracked ImpactPillar -> tries to push up -> arm gives out!
-      // Strict pillar clearance: `(-8.95, 0, 8.95)` -> dist to `(-10.8, 10.6)` = `2.48m` (`pillarR 1.55 + clearance 0.93`, ZERO clip!)
-      const dt = t - 104.35;
-      const tremble = Math.sin(t * 36) * 0.028;
+      // Shots 09D & 09E (104.10..110.0s): CONTINUOUS SLIDE DOWN CRACKED PILLAR FACE -> BREATHING SLUMP -> PUSH UP!
+      // Strict pillar clearance: (-8.30, 0, 8.30) -> dist to (-10.8, 10.6) = 3.40m (ZERO clipping, ZERO teleport cut!)
+      const dt = t - 104.10;
+      const slideU = smooth(clamp(dt / 0.85));
+      const tremble = Math.sin(t * 36) * 0.025;
       let stand = 0.0;
-      if (dt < 1.2) stand = 0.0;
-      else if (dt < 3.6) stand = smooth((dt - 1.2) / 2.4) * 0.62;
-      else stand = lerp(0.62, 0.06, easeOutCubic(clamp((dt - 3.6) / 0.85)));
+      if (dt < 1.8) stand = 0.0;
+      else if (dt < 4.0) stand = smooth((dt - 1.8) / 2.2) * 0.62;
+      else stand = lerp(0.62, 0.06, easeOutCubic(clamp((dt - 4.0) / 0.85)));
 
       briggs._curFace = dt < 4.5 ? 'briggs_flinch' : 'briggs_bruised';
-      poseR15Kneel(briggs, -8.95, 8.95, 0.78, stand, {
-        torsoPitch: 0.36 - stand * 0.14 + Math.sin(t * 5.2) * 0.04,
-        headPitch: 0.18 - stand * 0.26,
+      // Continuous vertical slide down the cracked pillar (y: 1.55 -> 0.0) into shuddering breathing slump!
+      const slideY = lerp(1.55, 0.0, easeOutCubic(slideU));
+      poseR15Kneel(briggs, -8.30, 8.30, 0.78, stand, {
+        floorY: slideY,
+        torsoPitch: lerp(-0.14, 0.34, slideU) - stand * 0.14 + Math.sin(t * 4.8) * 0.055,
+        headPitch: lerp(-0.10, 0.24, slideU) - stand * 0.26 + Math.sin(t * 3.2) * 0.04,
         tremble,
       });
-      // Left hand clutches his crushed/charred gold pauldron; right hand presses stone trying to lever up!
+      // Left hand clutches visibly crushed gold pauldron; right hand grips jagged broken hilt!
       briggs.bones.upperArmL.rotation.set(-1.15, 0.55, -0.35);
       briggs.bones.lowerArmL.rotation.set(-1.15, 0, 0);
       briggs.bones.upperArmR.rotation.set(-0.78 - stand * 0.42, 0, 0.22);
       briggs.bones.lowerArmR.rotation.set(-0.55, 0, 0);
       mountTo(props.broken_sword_hilt, briggs.bones.weaponMountR, [0, 0, 0], [0.22, 0, 0]);
 
-      // Broken blade tip rests visibly on the stone floor nearby
-      placeWorld(props.broken_sword_tip, scene, V3(4.2, 0.06, 7.2), [0, 0.8, Math.PI * 0.5], true);
-      showDebrisBurst(setRefs.arenaShards, V3(-9.5, 2.6, 9.4), dt + 0.2, 2.0, 0.9);
-      showSmokeRing(vfx, V3(-9.4, 1.4, 9.4), dt + 0.2, 2.2, 3.4, 1.2, 0x3a3230, 8);
+      // Broken blade tip continues bouncing & settles visibly right in the lower foreground!
+      const tipB = ballisticBounce(V3(-0.8, 3.6, 2.4), V3(-3.8, 4.4, 5.8), dt + 1.50, 0.08, 19.0, 0.44);
+      placeWorld(props.broken_sword_tip, scene, tipB.pos, [tipB.grounded ? 0 : (dt + 1.5) * 14, (dt + 1.5) * 8.5, tipB.grounded ? Math.PI * 0.5 : (dt + 1.5) * 11], true);
+      // Shards stay settled on stone for full 6s (NEVER pop out of existence mid-shot!)
+      showDebrisBurst(setRefs.arenaShards, V3(-8.8, 2.8, 8.8), dt + 0.12, 6.0, 0.85);
+      showSmokeRing(vfx, V3(-8.7, 1.4, 8.7), dt + 0.12, 2.4, 3.0, 0.95, 0x3a3230, 6);
 
-      camPos.set(-3.2, 3.1, 14.2 - dt * 0.18);
-      camTarget.set(-8.95, 2.2 + stand * 0.4, 8.95);
-      fov = 48;
+      camPos.set(lerp(-1.6, -2.6, smooth(clamp(dt / 4.5))), lerp(3.2, 2.8, smooth(clamp(dt / 4.5))), lerp(14.2, 13.0, smooth(clamp(dt / 4.5))));
+      camTarget.set(-8.15, lerp(2.5, 1.9, slideU) + stand * 0.4, 8.20);
+      fov = 50;
     }
   }
 
@@ -1403,9 +1444,9 @@ export function evaluateEp3Frame(ctx, t, f) {
       else if (dt < 3.1) stand = lerp(0.72, 0.04, easeOutCubic((dt - 2.3) / 0.8)); // Knee buckles on GK footstep!
       else stand = 0.04;
 
-      // Stay strictly >= 2.55m away from ImpactPillar `(-10.8, 10.6)` (ZERO head/arm clipping!)
-      const bx = lerp(-8.55, -8.85, smooth(invLerp(2.3, 4.8, dt)));
-      const bz = lerp(8.55, 8.85, smooth(invLerp(2.3, 4.8, dt)));
+      // Stay strictly >= 3.30m away from ImpactPillar `(-10.8, 10.6)` (continuous from Sc 09D (-8.30, 8.30), ZERO clipping!)
+      const bx = lerp(-8.30, -8.35, smooth(invLerp(2.3, 4.8, dt)));
+      const bz = lerp(8.30, 8.35, smooth(invLerp(2.3, 4.8, dt)));
       briggs._curFace = dt < 2.3 ? 'briggs_bruised' : 'briggs_terror';
       poseR15Kneel(briggs, bx, bz, 2.35, stand, {
         torsoPitch: dt < 2.3 ? 0.34 - stand * 0.16 : 0.10,
@@ -1440,7 +1481,7 @@ export function evaluateEp3Frame(ctx, t, f) {
       gk.elbowL.rotation.set(-0.42, 0, 0);
 
       briggs._curFace = 'briggs_terror';
-      poseR15Kneel(briggs, -8.85, 8.85, 2.35, 0.04, { headPitch: -0.45 });
+      poseR15Kneel(briggs, -8.35, 8.35, 2.35, 0.04, { headPitch: -0.45 });
       mountTo(props.broken_sword_hilt, briggs.bones.weaponMountR, [0, 0, 0], [0.22, 0, 0]);
 
       // Dramatic wide low worm's-eye angle keeping tusks + FULL overhead cleaver cleanly in upper frame!
@@ -1527,39 +1568,52 @@ export function evaluateEp3Frame(ctx, t, f) {
       camTarget.set(lerp(0.2, 1.8, camU), lerp(2.2, 3.2, camU), lerp(-0.8, 0.2, camU));
       fov = 50;
     } else if (t < 131.0) {
-      // Shot 11B (125..131s): GOLDEN MOUNT HUA PALM QI IGNITES + GARY LOOKS AT PALM + CLENCHES FIST!
+      // Shot 11B (125..131s): CENTERED HERO RAISED-PALM HELICAL GOLDEN MOUNT HUA QI VORTEX!
+      // Both Gary's face (left-center) AND his raised open palm + swirling golden Qi + petals (right-center)
+      // sit dead inside frame with warm golden Qi lighting bathing his face & continuous living animation!
       const dt = t - 125.0;
-      const qiIn = smooth(invLerp(0.3, 1.4, dt));
-      const clench = smooth(invLerp(4.2, 5.4, dt));
+      const liftU = smooth(invLerp(0.15, 1.45, dt));
+      const qiIn = smooth(invLerp(0.35, 1.55, dt));
+      const clench = smooth(invLerp(4.6, 5.6, dt));
       const qiAlpha = qiIn * (1 - clench);
+      const sway = Math.sin(dt * 2.1) * 0.04;
 
-      gary._curFace = dt < 1.2 ? 'hero_soften' : 'hero_calm';
-      poseR15Stance(gary, 2.2, 0.8, -0.28, {
-        crouch: 0.08 + breath(0),
-        torsoYaw: 0.16,
-        headPitch: 0.22 * (1 - clench * 0.7), // ACTUALLY LOOKS DOWN AT THE QI IN HIS PALM!
-        headYaw: 0.24 * (1 - clench * 0.6),
+      gary._curFace = dt < 1.1 ? 'hero_soften' : 'hero_calm';
+      poseR15Stance(gary, 2.2, 0.8, -0.34, {
+        crouch: 0.08 + breath(0) + sway * 0.4,
+        torsoPitch: 0.04 - liftU * 0.06 + sway * 0.4,
+        torsoYaw: 0.24 - clench * 0.12,
+        headPitch: 0.14 * liftU * (1 - clench * 0.7) + Math.sin(dt * 1.7) * 0.03,
+        headYaw: 0.22 * liftU * (1 - clench * 0.5),
       });
-      gary.bones.upperArmR.rotation.set(-1.12, -0.18, 0.12);
-      gary.bones.lowerArmR.rotation.set(-0.72 - clench * 0.35, 0, 0);
-      gary.bones.handR.rotation.set(0.45 * (1 - clench), 0, 0);
-      gary.bones.upperArmL.rotation.set(-0.14, 0, -0.14);
-      gary.bones.lowerArmL.rotation.set(-0.28, 0, 0);
+      // Raise RIGHT arm (`+X` side) smoothly UP and IN FRONT OF CHEST so palm sits squarely in frame!
+      const armLift = lerp(-0.35, -1.28, liftU) + Math.sin(dt * 2.6) * 0.05;
+      gary.bones.upperArmR.rotation.set(armLift, -0.36, -0.18);
+      gary.bones.lowerArmR.rotation.set(lerp(-0.45, -0.82, liftU) - clench * 0.42, 0, 0);
+      gary.bones.handR.rotation.set(0.55 * (1 - clench), 0, 0);
+      // Left arm poised gently with slight breathing motion (never dead stiff!)
+      gary.bones.upperArmL.rotation.set(-0.24 + sway, 0.08, -0.18 - sway * 0.5);
+      gary.bones.lowerArmL.rotation.set(-0.46 + sway, 0, 0);
       gary.root.updateMatrixWorld(true);
       gary.bones.weaponMountR.getWorldPosition(_vA);
-      _vA.y += 0.22;
+      _vA.y += 0.26;
 
-      showPalmQi(vfx, _vA, t, 0.88 + 0.12 * qiIn, qiAlpha);
-      lights.warm.color.setHex(0xffbe38);
-      lights.warm.intensity = 4.2 * qiAlpha; // Real golden Qi glow bathing Gary's face & palm!
-      lights.warm.position.copy(_vA);
+      showPalmQi(vfx, _vA, t, 0.92 + 0.22 * qiIn + 0.06 * Math.sin(t * 7.5), qiAlpha);
+      // Rich warm golden Mount Hua point light bathing Gary's face, chin, eyes & jacket!
+      lights.warm.color.setHex(0xffb830);
+      lights.warm.intensity = 6.8 * qiAlpha;
+      lights.warm.position.copy(_vA).add(V3(-0.15, 0.35, 0.45));
+      lights.key.color.setHex(qiAlpha > 0.2 ? 0xffd288 : 0x98c4ff);
+      lights.key.intensity = 0.85 + 0.75 * qiAlpha;
 
       setRefs.aptSyncPanel.mesh.visible = dt > 0.6 && dt < 4.8;
-      setRefs.aptSyncPanel.mat.opacity = 0.82 * smooth(invLerp(0.6, 1.2, dt)) * (1 - smooth(invLerp(4.2, 4.8, dt)));
+      setRefs.aptSyncPanel.mat.opacity = 0.78 * smooth(invLerp(0.6, 1.2, dt)) * (1 - smooth(invLerp(4.2, 4.8, dt)));
 
-      camPos.set(lerp(2.6, 2.4, smooth(dt / 6.0)), 3.75, lerp(6.2, 5.6, smooth(dt / 6.0)));
-      camTarget.set(1.15, 3.55, 1.05);
-      fov = 50;
+      // Smooth heroic dolly-in framing BOTH Gary's face (left-center) AND raised glowing Palm Qi (right-center)!
+      const dU = smooth(dt / 6.0);
+      camPos.set(lerp(3.85, 3.35, dU) + Math.sin(dt * 0.9) * 0.14, lerp(3.80, 3.88, dU), lerp(6.75, 5.55, dU));
+      camTarget.set(lerp(2.42, 2.48, dU), lerp(3.62, 3.68, dU), 1.15);
+      fov = 48;
     } else if (t < 134.0) {
       // Shot 12A (131..134s): Red sirens light his face -> fierce golden eye flare & smooth turn toward window!
       const dt = t - 131.0;
@@ -1620,7 +1674,7 @@ export function evaluateEp3Frame(ctx, t, f) {
     // BRIGGS STAYS VISIBLY SPRAWLED BEHIND GARY FOR 100% CONTINUITY (NEVER VANISHES!)
     briggs.root.visible = true;
     briggs._curFace = t < 141.0 ? 'briggs_terror' : 'briggs_stunned';
-    poseR15Kneel(briggs, -8.2, 8.6, 2.35, 0.04, {
+    poseR15Kneel(briggs, -8.30, 8.30, 2.35, 0.04, {
       torsoPitch: t < 141.0 ? -0.15 : 0.08,
       headPitch: -0.42,
     });
@@ -1630,11 +1684,12 @@ export function evaluateEp3Frame(ctx, t, f) {
 
     const hs = applyHitstop(t, 141.00, 0.083); // 5f hitstop on exact 141.00s catch!
     const te = hs.tEff;
-    if (t >= 141.00 && t < 141.06) impactFlash = 2; // Blinding B&W manga impact frame!
+    if (t >= 141.00 && t < 141.06) impactFlash = 2; // Warm golden anime hit-punch!
 
     gk.reset(te);
-    gk.root.position.set(-4.6, 0, 3.8);
-    gk.root.rotation.y = -0.68;
+    // Positioned so 1.0x notched cleaver plunges directly in front of Briggs at (-8.30, 8.30)!
+    gk.root.position.set(-4.0, 0, -1.2);
+    gk.root.rotation.y = -0.56;
 
     if (t < 140.38) {
       // Shot 13A (137.0..140.38s): Cleaver plunges relentlessly toward Briggs!
@@ -1643,20 +1698,20 @@ export function evaluateEp3Frame(ctx, t, f) {
       gk.armR.rotation.set(lerp(-2.65, -0.96, dropU), 0.10, 0.12);
       gk.elbowR.rotation.set(-0.22, 0, 0);
       gk.jaw.rotation.x = 0.55;
-      camPos.set(-10.2, 2.2, 11.4);
-      camTarget.set(lerp(-5.6, -7.2, dropU), lerp(6.2, 3.2, dropU), lerp(5.2, 7.6, dropU));
+      camPos.set(-1.6, 3.2, 13.4);
+      camTarget.set(lerp(-5.4, -7.0, dropU), lerp(6.2, 3.4, dropU), lerp(3.4, 7.0, dropU));
       fov = 52;
     } else if (t < 141.00) {
-      // Shot 13B (140.38..141.00s): 620ms HARD SILENCE — blade inches from Briggs!
+      // Shot 13B (140.38..141.00s): 620ms HARD SILENCE — unobstructed crisp shot of giant blade inches above Briggs!
       const u = (t - 140.38) / 0.62;
       gk.torso.rotation.set(0.34 + u * 0.04, 0, 0);
       gk.armR.rotation.set(-0.96 + u * 0.08, 0.10, 0.12);
       gk.elbowR.rotation.set(-0.22, 0, 0);
-      camPos.set(-9.6, 2.5, 10.6 - u * 0.4);
-      camTarget.set(-7.6, 2.8, 7.8);
-      fov = 44;
+      camPos.set(lerp(-2.2, -2.6, u), 3.0, lerp(12.8, 12.2, u));
+      camTarget.set(-7.6, 2.8, 7.6);
+      fov = 46;
     } else {
-      // Shots 13C & 13D (141.00..145.0s): BLINDING CYAN FLASH STREAK + BAREHANDED CATCH (`0.000u` GAP, `scale=1.0`)!
+      // Shots 13C & 13D (141.00..145.0s): WIDE FRONT-SIDE HERO SHOT OF CYAN FLASH + 3 R15 GHOSTS + TWO-HANDED CATCH!
       const dt = te - 141.00;
       const tremble = dt < 1.2 ? Math.sin(t * 58) * 0.03 * (1 - dt / 1.2) : 0;
       gk.torso.rotation.set(0.38 - clamp(dt / 0.8) * 0.10, 0, tremble);
@@ -1673,62 +1728,80 @@ export function evaluateEp3Frame(ctx, t, f) {
 
       gary.root.visible = true;
       gary._curFace = 'hero_battle';
-      // Wide bent-knee R15 barehanded catch stance directly beneath the blade edge!
-      const garyX = catchWorld.x + 0.12;
+      // Wide dynamic bent-knee R15 barehanded catch stance directly beneath the full 1.0x cleaver edge!
+      const garyX = catchWorld.x - 0.10;
       const garyZ = catchWorld.z + 0.55;
-      const sinkAbsorb = 0.36 + 0.14 * Math.exp(-dt * 4.5);
-      poseR15Stance(gary, garyX, garyZ, 2.42, {
+      // Continuous physical weight-absorption brace + slight recoil heave (ZERO 1s statue freeze!)
+      const sinkAbsorb = 0.34 + 0.22 * Math.exp(-dt * 3.8) + 0.04 * Math.sin(dt * 4.5);
+      poseR15Stance(gary, garyX, garyZ, 2.52, {
         crouch: sinkAbsorb,
-        stanceW: 0.72,
-        torsoPitch: 0.16,
-        torsoYaw: -0.22,
-        headPitch: -0.22,
+        stanceW: 0.78,
+        torsoPitch: 0.16 + 0.08 * Math.exp(-dt * 4.0),
+        torsoYaw: -0.22 + 0.05 * Math.sin(dt * 3.2),
+        headPitch: -0.24,
       });
-      // Analytical Arm IK locks Gary's right palm DEAD ONTO `Cleaver_CatchSocket` (`0.000u` gap!)
+      // BOTH hands actively catch/brace the massive notched cleaver blade edge!
       solveR15ArmIK(gary, 'R', catchWorld, V3(0.45, -0.35, -0.55));
-      gary.bones.upperArmL.rotation.set(-0.45, 0, -0.55);
-      gary.bones.lowerArmL.rotation.set(-0.65, 0, 0);
+      solveR15ArmIK(gary, 'L', catchWorld.clone().add(V3(-0.35, -0.25, 0.12)), V3(-0.45, -0.35, -0.45));
 
-      // TRUE CYAN FLASH STREAK + 3 GHOST AFTERIMAGES (`141.00..141.55s`)!
-      if (dt < 0.60) {
+      // SLEEK CYAN FLASH SPEED-RIBBONS + 3 VISIBLE R15 GHOST AFTERIMAGES TRAILING FROM RIGHT (`141.00..141.70s`)!
+      if (dt < 0.72) {
         const ca = vfx.cyanArrival;
         ca.group.visible = true;
-        ca.group.position.set(garyX + 0.3, 0, garyZ - 4.8);
-        ca.mStreak.opacity = 0.98 * (1 - dt / 0.60);
+        ca.group.position.set(garyX, 0, garyZ);
+        const fade = Math.max(0, 1 - smooth(invLerp(0.18, 0.72, dt)));
+        for (let si = 0; si < ca.streakMats.length; si++) {
+          ca.streakMats[si].opacity = (si === 1 ? 0.84 : 0.66) * fade;
+        }
         for (let i = 0; i < ca.ghosts.length; i++) {
           const g = ca.ghosts[i];
-          g.group.position.set(-2.2 * (i + 1) * (1 - dt * 0.6), 0.3 * i, 1.4 * (i + 1));
-          g.mat.opacity = Math.max(0, (0.52 - i * 0.14) * (1 - dt / 0.50));
+          const sp = (i + 1) * 1.45 * (1 - clamp(dt * 0.45));
+          g.group.position.set(sp * 1.15, 0.08 * i, sp * 0.55);
+          g.group.rotation.y = 2.52;
+          g.mat.opacity = Math.max(0, (0.54 - i * 0.14) * fade);
         }
       }
-      lights.cold.color.setHex(0x38ecff);
-      lights.cold.intensity = dt < 1.2 ? 5.6 * (1 - dt / 1.2) : 1.4;
+      lights.cold.color.setHex(0x28e8ff);
+      lights.cold.intensity = dt < 1.3 ? 5.2 * (1 - dt / 1.3) : 1.4;
       lights.cold.position.copy(catchWorld);
 
-      triggerImpactBurst(vfx, catchWorld, dt, camPos, 0x52f2ff, 2.3, 0.55);
-      if (dt < 0.85) {
+      triggerImpactBurst(vfx, catchWorld, dt, camPos, 0x52f2ff, 2.0, 0.55);
+      // Smoothly fading thin outer cyan floor shockwave ring (ZERO 1-frame pop!)
+      if (dt < 1.05) {
+        const ru = dt / 1.05;
         vfx.shockRing.mesh.visible = true;
-        vfx.shockRing.mesh.position.set(garyX, 0.18, garyZ);
+        vfx.shockRing.mesh.position.set(garyX, 0.16, garyZ);
         vfx.shockRing.mesh.rotation.set(-Math.PI * 0.5, 0, 0);
-        vfx.shockRing.mesh.scale.setScalar(1.0 + easeOutCubic(dt / 0.85) * 7.8);
-        vfx.shockRing.mat.color.setHex(0x38ecff);
-        vfx.shockRing.mat.opacity = 0.92 * (1 - dt / 0.85);
+        vfx.shockRing.mesh.scale.setScalar(0.85 + easeOutCubic(ru) * 3.6);
+        vfx.shockRing.mat.color.setHex(0x28e8ff);
+        vfx.shockRing.mat.opacity = 0.88 * Math.sin(ru * Math.PI) ** 0.65;
       }
-      showSmokeRing(vfx, V3(garyX, 0.25, garyZ), dt, 1.4, 3.6, 1.0, 0x38444e, 8);
+      showSmokeRing(vfx, V3(garyX, 0.25, garyZ), dt, 1.4, 3.2, 0.85, 0x38444e, 6);
 
       if (t < 142.6) {
-        // Unobstructed hero shot framing Gary's full bent-knee stance, raised palm catch & notched cleaver!
-        const shk = dt < 0.35 ? Math.sin(t * 86) * 0.18 * (1 - dt / 0.35) : 0;
-        camPos.set(garyX - 4.8 + shk, 3.1 + shk * 0.3, garyZ + 5.8);
-        camTarget.set(garyX, 2.85, garyZ);
-        fov = 52;
+        // TRUE WIDE 3/4 FRONT-SIDE HERO SHOT anchored dynamically to `catchWorld`!
+        // Frames full Goblin King (right), FULL 1.0x Cleaver stopped in Gary's bare hands (center),
+        // injured Briggs visibly behind Gary (left), AND all 3 translucent cyan R15 ghosts trailing from right!
+        const shk = dt < 0.35 ? Math.sin(t * 86) * 0.16 * (1 - dt / 0.35) : 0;
+        const pu = smooth(clamp(dt / 1.6));
+        camPos.set(
+          catchWorld.x + lerp(9.4, 8.2, pu) + shk,
+          lerp(4.4, 4.0, pu) + shk * 0.3,
+          catchWorld.z + lerp(6.8, 5.8, pu),
+        );
+        camTarget.set(
+          catchWorld.x + lerp(0.1, -0.2, pu),
+          lerp(3.8, 3.6, pu),
+          catchWorld.z + lerp(-0.4, 0.0, pu),
+        );
+        fov = 56;
       } else {
         // Dynamic circling hero push-in (ZERO 2s statue freeze!)
         const cu = smooth((t - 142.6) / 2.4);
-        const ang = lerp(-0.65, 0.55, cu);
-        camPos.set(garyX + Math.sin(ang) * 5.8, lerp(3.4, 4.4, cu), garyZ + Math.cos(ang) * 5.8);
-        camTarget.set(lerp(catchWorld.x, -5.4, cu), lerp(3.8, 5.6, cu), lerp(catchWorld.z, 5.0, cu));
-        fov = 50;
+        const ang = lerp(0.95, 0.35, cu);
+        camPos.set(garyX + Math.sin(ang) * 8.4, lerp(4.0, 4.8, cu), garyZ + Math.cos(ang) * 8.4);
+        camTarget.set(lerp(catchWorld.x, -4.8, cu), lerp(3.9, 5.4, cu), lerp(catchWorld.z, 3.0, cu));
+        fov = 52;
       }
     }
   }
@@ -1762,24 +1835,29 @@ export function evaluateEp3Frame(ctx, t, f) {
       gk.armL.rotation.set(-1.35 * track, 0.35 * track, -0.45);
       gk.elbowL.rotation.set(-0.75 * track, 0, 0);
     } else {
-      // Violent head whip sideways + pain roar right on heel-to-crown contact (`t=0` immediate!)
+      // Violent head whip sideways + continuous enraged stagger clutching brow (ZERO 0.5s dead freeze!)
       const kdt = te - kickHitT;
-      const whip = Math.sin(clamp(kdt / 0.55) * Math.PI) + 0.35 * clamp(kdt / 0.55);
-      gk.torso.rotation.set(-0.18 * whip, -0.35 * whip, -0.14 * whip);
-      gk.head.rotation.set(-0.32 * whip, -0.78 * whip, -0.25 * whip);
-      gk.jaw.rotation.x = 0.78;
+      const whip = Math.sin(clamp(kdt / 0.55) * Math.PI) + 0.42 * clamp(kdt / 0.55);
+      const rageShake = Math.sin(t * 14) * 0.08 * clamp(kdt / 0.4);
+      gk.torso.rotation.set(-0.20 * whip + rageShake * 0.4, -0.38 * whip + rageShake, -0.14 * whip);
+      gk.head.rotation.set(-0.34 * whip + Math.sin(t * 8) * 0.08, -0.78 * whip + rageShake * 1.4, -0.22 * whip);
+      gk.jaw.rotation.x = 0.78 + 0.12 * Math.sin(t * 22);
+      gk.armL.rotation.set(-1.65 * clamp(kdt / 0.5), 0.55, -0.35);
+      gk.elbowL.rotation.set(-1.05 * clamp(kdt / 0.5), 0, 0);
       gk.crownPivot.visible = false; // Crown physically flies off!
     }
     gk.root.updateMatrixWorld(true);
 
-    // Loose Spiked Iron Crown launches with MAX VELOCITY at `kickHitT` on real gravity bounce!
+    // Loose Spiked Iron Crown launches cleanly into the lower-left floor zone so we WATCH IT BOUNCE TWICE!
+    let crownBouncePos = V3(-3.4, 0.10, 3.6);
     if (te >= kickHitT) {
       const cdt = te - kickHitT;
       const c0 = V3(0.0, 12.0, -1.6);
-      const cb = ballisticBounce(c0, V3(-7.4, 5.2, 6.6), cdt, 0.10, 24.0, 0.45, 0.85);
+      const cb = ballisticBounce(c0, V3(-3.8, 2.2, 5.4), cdt, 0.10, 26.0, 0.48, 0.72);
+      crownBouncePos = cb.pos;
       placeWorld(props.goblin_crown_loose, scene, cb.pos, [cdt * 9.5, cdt * 12.0, cdt * 6.5], true);
-      if (cb.bounces > 0 && cdt < 1.35) {
-        triggerImpactBurst(vfx, V3(cb.pos.x, 0.2, cb.pos.z), (cdt % 0.3), camPos, 0xffd258, 0.75, 0.25);
+      if (cb.bounces > 0 && cdt < 1.65) {
+        triggerImpactBurst(vfx, V3(cb.pos.x, 0.25, cb.pos.z), (cdt % 0.35), camPos, 0xffd258, 0.85, 0.28);
       }
     }
 
@@ -1816,18 +1894,19 @@ export function evaluateEp3Frame(ctx, t, f) {
       camPos.set(7.2, 11.4, 3.6);
       camTarget.set(1.8, 10.6, -1.8);
       fov = 48;
-    } else if (te < kickHitT + 1.5) {
-      // Cuts 14C & 14D (148.7..kickHitT+1.5): Tornado spin -> EXACT HEEL-TO-CROWN PLUM-BLOSSOM KICK!
+    } else if (te < kickHitT + 1.55) {
+      // Cuts 14C & 14D: Clean outside-in launch -> FIRST-PASS HEEL-TO-CROWN PLUM-BLOSSOM KICK -> CROWN BOUNCE!
+      // Starts cleanly outside GK's right shoulder (4.4, 8.8, 1.4) so ZERO pre-impact floating/clipping inside crown!
       const windU = easeInCubic(invLerp(148.7, kickHitT, te));
       const kdt = te - kickHitT;
-      const spin = lerp(0.0, Math.PI * 2.0, windU) + (kdt > 0 ? easeOutCubic(clamp(kdt / 0.8)) * Math.PI * 1.1 : 0);
-      const gx = kdt < 0 ? lerp(2.6, 1.05, windU) : lerp(1.05, 3.6, easeOutCubic(clamp(kdt / 1.4)));
-      const gy = kdt < 0 ? lerp(10.6, 11.4, windU) : 11.4 + Math.sin(clamp(kdt / 1.4) * Math.PI) * 1.4 - clamp(kdt / 1.4) * 2.8;
-      const gz = kdt < 0 ? lerp(-1.5, -0.8, windU) : lerp(-0.8, 2.2, easeOutCubic(clamp(kdt / 1.4)));
+      const spin = lerp(0.0, Math.PI * 1.15, windU) + (kdt > 0 ? easeOutCubic(clamp(kdt / 0.7)) * Math.PI * 1.15 : 0);
+      const gx = kdt < 0 ? lerp(4.4, 1.45, windU) : lerp(1.45, 4.2, easeOutCubic(clamp(kdt / 1.3)));
+      const gy = kdt < 0 ? lerp(8.6, 11.4, windU) : 11.4 + Math.sin(clamp(kdt / 1.3) * Math.PI) * 1.2 - clamp(kdt / 1.3) * 2.8;
+      const gz = kdt < 0 ? lerp(1.6, -0.35, windU) : lerp(-0.35, 2.4, easeOutCubic(clamp(kdt / 1.3)));
 
       gary.resetPose();
       gary.root.position.set(gx, gy, gz);
-      gary.root.rotation.set(0.25, Math.PI + spin, -0.35);
+      gary.root.rotation.set(0.22, Math.PI + spin, -0.32);
       // Extended whipping roundhouse/tornado kick leg striking DEAD ON crown height!
       gary.bones.upperLegR.rotation.set(-1.55, 0, 0.45);
       gary.bones.lowerLegR.rotation.set(0.12, 0, 0);
@@ -1836,32 +1915,36 @@ export function evaluateEp3Frame(ctx, t, f) {
       gary.bones.upperArmL.rotation.set(-0.95, 0, -0.65);
       gary.bones.upperArmR.rotation.set(-0.65, 0, 0.75);
 
-      // CRIMSON-ROSE & GOLD PLUM-BLOSSOM CRESCENT SLASH + 40 VISIBLE SWIRLING 3D PETALS!
-      if (t >= kickHitT && t < kickHitT + 0.85) {
+      // RICH CRIMSON-ROSE & BLAZING GOLD PLUM-BLOSSOM CRESCENT SLASH + 40 CURVED PETALS!
+      if (t >= kickHitT && t < kickHitT + 1.45) {
         const pdt = t - kickHitT;
-        showSlashArc(vfx.plumArcOuter, crownWorld.clone().add(V3(0.4, 0.2, 0.2)), [0.22, -0.5, 0.18], 1.35, pdt, 0.42, 0xff3c78);
-        showSlashArc(vfx.plumArcInner, crownWorld.clone().add(V3(0.4, 0.2, 0.2)), [0.22, -0.5, 0.18], 1.25, pdt, 0.36, 0xffdf72);
-        triggerImpactBurst(vfx, crownWorld, pdt, camPos, 0xff88aa, 2.2, 0.45);
-        // 40 visible swirling curved 3D Mount Hua petals exploding outward along the kick!
-        vfx.heroPetalMat.opacity = 0.94 * (1 - clamp(pdt / 1.6));
+        showSlashArc(vfx.plumArcOuter, crownWorld.clone().add(V3(0.4, 0.2, 0.2)), [0.22, -0.5, 0.18], 1.40, pdt, 0.45, 0xe81e5a);
+        showSlashArc(vfx.plumArcInner, crownWorld.clone().add(V3(0.4, 0.2, 0.2)), [0.22, -0.5, 0.18], 1.25, pdt, 0.38, 0xffc832);
+        triggerImpactBurst(vfx, crownWorld, pdt, camPos, 0xff668e, 1.9, 0.45);
+        vfx.heroPetalMat.opacity = 0.94 * (1 - clamp(pdt / 1.45));
         for (let i = 0; i < vfx.heroPetals.length; i++) {
           const p = vfx.heroPetals[i];
           p.visible = true;
           const u = p.userData;
           p.position.set(
-            crownWorld.x + Math.cos(u.ang + pdt * 1.4) * u.spd * pdt * 1.4,
+            crownWorld.x + Math.cos(u.ang + pdt * 1.6) * u.spd * pdt * 1.45,
             crownWorld.y + u.vy * pdt - 3.6 * pdt * pdt,
-            crownWorld.z + Math.sin(u.ang + pdt * 1.4) * u.spd * pdt * 1.4,
+            crownWorld.z + Math.sin(u.ang + pdt * 1.6) * u.spd * pdt * 1.45,
           );
           p.rotation.set(pdt * u.spin + i, pdt * u.spin * 0.7, pdt * 3.2);
           p.scale.setScalar(u.scale * 1.35);
         }
       }
-      const shk = (t >= kickHitT && t < kickHitT + 0.35) ? Math.sin(t * 82) * 0.22 : 0;
-      // Wide unobstructed -X aerial hero framing (100% opposite GK's right cleaver arm!)
-      camPos.set(-7.6 + shk, 13.4 + shk * 0.3, 7.4);
-      camTarget.set(0.4, 11.4, -1.6);
-      fov = 52;
+      const shk = (t >= kickHitT && t < kickHitT + 0.35) ? Math.sin(t * 82) * 0.20 : 0;
+      // Smoothly widens & tilts down-left after impact so we WATCH the loose crown slam & bounce on the stone!
+      const followU = smooth(invLerp(kickHitT + 0.35, kickHitT + 1.25, t));
+      camPos.set(lerp(-7.6, -8.8, followU) + shk, lerp(13.2, 6.4, followU) + shk * 0.3, lerp(7.8, 12.2, followU));
+      camTarget.set(
+        lerp(0.6, crownBouncePos.x * 0.65, followU),
+        lerp(11.3, Math.max(1.4, crownBouncePos.y + 1.8), followU),
+        lerp(-1.4, crownBouncePos.z * 0.75, followU),
+      );
+      fov = 54;
     } else {
       // Cut 14E (kickHitT+1.5..154.0s): Tucked aerial backflip -> grounded 3-point superhero landing crouch!
       const dt = te - (kickHitT + 1.5);
@@ -1909,52 +1992,50 @@ export function evaluateEp3Frame(ctx, t, f) {
 
     if (t < 157.40) {
       // Shot 15A (154.0..157.4s):
-      //   154.0..155.1: Enraged GK TAKES A MASSIVE LUNGING STEP swinging cleaver horizontally!
-      //   155.1..155.8: "GARY DROPPED LOW" -> ACTUALLY SLIDES LOW UNDERNEATH THE CLEAVER!
-      //   155.8..157.4: 3-Hit Grounded/Vaulted Qi Blitz with fading smears, Qi lightning & IMMEDIATE boss recoil!
+      //   154.0..155.85: TRUE LOW MARTIAL-ARTS SLIDE (`pelvisY = 0.72m`) cleanly underneath horizontal cleaver!
+      //   155.85..157.4: UNOBSTRUCTED OPEN-FLANK 3-HIT QI BLITZ (ZERO green torso or Gary back camera block!)
       const lungeU = smooth(invLerp(154.0, 155.2, t));
-      const chopU = easeInQuart(invLerp(154.4, 155.35, t));
-      gk.root.position.set(0, 0, lerp(-3.2, -0.8, lungeU));
-      gk.applyStride(lungeU * Math.PI, 0.95);
+      const chopU = easeInQuart(invLerp(154.4, 155.45, t));
+      gk.root.position.set(-0.6, 0, lerp(-3.6, -1.6, lungeU));
+      gk.applyStride(lungeU * Math.PI, 0.90);
       gk.torso.rotation.y = lerp(-0.68, 0.78, chopU);
-      gk.armR.rotation.set(-1.28, lerp(-0.65, 0.85, chopU), 0.72);
+      gk.armR.rotation.set(-1.35, lerp(-0.65, 0.85, chopU), 0.78);
       gk.elbowR.rotation.set(-0.18, 0, 0);
       gk.jaw.rotation.x = 0.68;
 
-      if (t < 155.85) {
-        // TRUE LOW SLIDE RIGHT UNDERNEATH THE HORIZONTAL CLEAVER (`154.9..155.85s`)!
-        const slideU = smooth(invLerp(154.8, 155.80, t));
-        const gz = lerp(5.4, 1.8, slideU);
-        poseR15Stance(gary, 0.2, gz, Math.PI, {
-          crouch: lerp(0.28, 0.92, Math.sin(slideU * Math.PI) ** 0.6), // DROPS LOW!
-          torsoPitch: lerp(0.18, -0.58, Math.sin(slideU * Math.PI)),
-          footLOff: [-0.1, 0.75 * slideU],
-          footROff: [0.1, -0.55 * slideU],
-        });
-        showSlashArc(vfx.bossArc, V3(0, 3.6, 2.2), [0.08, lerp(-0.8, 0.85, chopU), 0.08], 1.15, t - 154.7, 0.75, 0xff5a28);
-        if (t >= 154.95) showSmokeRing(vfx, V3(0.2, 0.12, gz + 0.5), t - 154.95, 0.8, 1.3, 0.26, 0x766c68, 4);
+      if (t < 156.05) {
+        // TRUE LOW BASEBALL SLIDE RIGHT UNDERNEATH THE OVERHEAD HORIZONTAL CLEAVER (`154.7..156.05s`)!
+        // Lane offset x = +1.95 keeps Gary >= 1.5m clear of GK's knee spikes (ZERO clipping!)
+        const slideU = smooth(invLerp(154.70, 156.00, t));
+        const slideEnv = Math.sin(clamp(slideU) * Math.PI) ** 0.45;
+        const gz = lerp(6.2, 1.4, slideU);
+        poseR15LowSlide(gary, 1.95, gz, Math.PI + 0.16, Math.max(0.25, slideEnv));
+        // Translucent fiery-crimson cleaver arc cleanly above Gary's head at y=4.6m (NOT white slab!)
+        showSlashArc(vfx.bossArc, V3(-0.2, 4.6, 1.6), [0.06, lerp(-0.8, 0.85, chopU), 0.06], 0.92, t - 154.65, 0.82, 0xff461c);
+        if (t >= 154.85) showSmokeRing(vfx, V3(1.95, 0.14, gz + 0.6), t - 154.85, 0.9, 1.3, 0.28, 0x766c68, 4);
 
-        camPos.set(lerp(7.8, 6.8, slideU), lerp(3.8, 2.2, slideU), lerp(8.8, 6.4, slideU));
-        camTarget.set(0.1, lerp(3.2, 2.1, slideU), lerp(1.6, 1.8, slideU));
-        fov = 56;
+        // Wide unobstructed side-profile camera showing FULL cleaver overhead + FULL reclined low slide beneath!
+        camPos.set(lerp(9.6, 8.8, slideU), lerp(2.8, 2.3, slideU), lerp(6.2, 3.8, slideU));
+        camTarget.set(lerp(0.8, 1.0, slideU), lerp(2.6, 2.2, slideU), lerp(2.4, 1.2, slideU));
+        fov = 54;
       } else {
-        // 3-Hit Explosive Qi Blitz (`156.05` knee-shin, `156.55` solar plexus, `157.05` leaping chest core!)
+        // Unobstructed Open-Right-Flank 3-Hit Explosive Qi Blitz (ZERO character occlusion between lens & target!)
         const hits = [
-          { t: 156.05, gx: -1.6, gy: 0.0, gz: 1.4, tgt: V3(-1.1, 2.4, 0.4), cam: V3(-5.8, 2.8, 4.6) },
-          { t: 156.55, gx:  1.7, gy: 0.8, gz: 1.5, tgt: V3( 0.9, 5.4, 0.5), cam: V3( 6.0, 5.2, 5.0) },
-          { t: 157.05, gx:  0.1, gy: 2.2, gz: 1.8, tgt: V3( 0.0, 7.6, 0.7), cam: V3(-4.8, 6.8, 6.4) },
+          { t: 156.25, gx: 1.9, gy: 0.0, gz: 1.4, tgt: V3(0.4, 2.8, -0.4), cam: V3(9.4, 3.4, 5.2) },
+          { t: 156.70, gx: 2.1, gy: 1.1, gz: 1.2, tgt: V3(0.4, 5.2, -0.4), cam: V3(9.6, 5.0, 5.0) },
+          { t: 157.12, gx: 1.6, gy: 2.3, gz: 1.3, tgt: V3(0.1, 7.2, -0.3), cam: V3(9.8, 6.4, 5.4) },
         ];
-        const hi = t < 156.32 ? 0 : (t < 156.82 ? 1 : 2);
+        const hi = t < 156.48 ? 0 : (t < 156.92 ? 1 : 2);
         const h = hits[hi];
         const hhs = applyHitstop(t, h.t, 0.05);
         const hdt = t - h.t;
 
         if (h.gy < 0.2) {
-          poseR15Stance(gary, h.gx, h.gz, Math.PI - h.gx * 0.25, { crouch: 0.36, torsoYaw: -0.55 });
+          poseR15Stance(gary, h.gx, h.gz, Math.PI + 0.35, { crouch: 0.36, torsoYaw: -0.55 });
         } else {
           gary.resetPose();
           gary.root.position.set(h.gx + hhs.vib * 0.04, h.gy, h.gz);
-          gary.root.rotation.set(0, Math.PI - h.gx * 0.18, 0);
+          gary.root.rotation.set(0, Math.PI + 0.35, 0);
           gary.bones.upperTorso.rotation.set(0.28, -0.55, 0);
           gary.bones.upperLegL.rotation.set(-0.95, 0, 0);
           gary.bones.lowerLegL.rotation.set(1.45, 0, 0);
@@ -1963,15 +2044,13 @@ export function evaluateEp3Frame(ctx, t, f) {
         }
         solveR15ArmIK(gary, 'R', h.tgt);
 
-        // IMMEDIATE `t=0` GK stagger recoil on EVERY hit!
-        if (hdt >= 0 && hdt < 0.35) {
+        if (hdt >= 0 && hdt < 0.36) {
           const fl = Math.sin(clamp(hdt / 0.28) * Math.PI);
           gk.torso.rotation.x -= 0.22 * fl;
           gk.torso.rotation.y += (hi === 0 ? -0.24 : 0.24) * fl;
           gk.head.rotation.x -= 0.26 * fl;
-          triggerImpactBurst(vfx, h.tgt, hdt, camPos, hi === 2 ? 0xffe066 : 0x4ef2ff, 1.75, 0.30);
-          showSlashArc(vfx.smearRibbons[hi], h.tgt.clone().add(V3(0, 0, 0.5)), [0.3, 0.4, hi * 0.7], 1.15, hdt, 0.24, hi === 2 ? 0xffd252 : 0x38ecff);
-          // Flickering 3D Qi lightning bolts crackling across impact!
+          triggerImpactBurst(vfx, h.tgt, hdt, camPos, hi === 2 ? 0xffe066 : 0x4ef2ff, 1.65, 0.30);
+          showSlashArc(vfx.smearRibbons[hi], h.tgt.clone().add(V3(0.4, 0, 0.4)), [0.3, 0.4, hi * 0.7], 1.15, hdt, 0.24, hi === 2 ? 0xffd252 : 0x38ecff);
           for (let b = 0; b < 3; b++) {
             const bolt = vfx.qiBolts[b];
             bolt.mesh.visible = true;
@@ -1980,46 +2059,46 @@ export function evaluateEp3Frame(ctx, t, f) {
             bolt.mat.opacity = 0.95 * (1 - hdt / 0.30);
           }
         }
-        camPos.copy(h.cam).add(V3(hhs.vib * 0.2, 0, 0));
+        camPos.copy(h.cam).add(V3(hhs.vib * 0.16, 0, 0));
         camTarget.copy(h.tgt);
         fov = 52;
       }
     } else if (t < 158.00) {
-      // Shot 15B (157.40..158.00s): 600ms HARD SILENCE COIL — imploding golden Qi charge on palm!
+      // Shot 15B (157.40..158.00s): FRONT-SIDE 3/4 GOLDEN QI CHARGE COIL (NEVER behind Gary's black back!)
       const u = (t - 157.40) / 0.60;
-      gk.root.position.set(0, 0, -1.0);
+      gk.root.position.set(-0.6, 0, -1.6);
       gk.torso.rotation.x = -0.14;
-      poseR15Stance(gary, 0.0, 2.8, Math.PI, { crouch: 0.52 + u * 0.16, torsoPitch: 0.34, torsoYaw: -0.65 });
-      gary.bones.upperArmR.rotation.set(-0.75, -0.35, 0.45);
-      gary.bones.lowerArmR.rotation.set(-1.15, 0, 0);
+      poseR15Stance(gary, 1.4, 2.6, Math.PI + 0.32, { crouch: 0.48 + u * 0.14, torsoPitch: 0.30, torsoYaw: -0.58 });
+      gary.bones.upperArmR.rotation.set(-0.92, -0.35, 0.32);
+      gary.bones.lowerArmR.rotation.set(-1.05, 0, 0);
       gary.root.updateMatrixWorld(true);
       gary.bones.weaponMountR.getWorldPosition(_vA);
 
-      showPalmQi(vfx, _vA, t * 1.8, 0.8 + u * 0.65, 1.0);
+      showPalmQi(vfx, _vA, t * 1.8, 0.85 + u * 0.65, 1.0);
       vfx.shockRing.mesh.visible = true;
       vfx.shockRing.mesh.position.copy(_vA);
       vfx.shockRing.mesh.lookAt(camPos);
-      vfx.shockRing.mesh.scale.setScalar(lerp(3.2, 0.45, easeInCubic(u))); // Imploding charge ring!
+      vfx.shockRing.mesh.scale.setScalar(lerp(2.4, 0.55, easeInCubic(u)));
       vfx.shockRing.mat.color.setHex(0xffd252);
-      vfx.shockRing.mat.opacity = 0.88 * u;
+      vfx.shockRing.mat.opacity = 0.85 * u;
 
       lights.warm.color.setHex(0xffc838);
-      lights.warm.intensity = 5.0 + u * 3.0;
+      lights.warm.intensity = 5.5 + u * 3.0;
       lights.warm.position.copy(_vA);
 
-      camPos.set(-3.2, 2.8, 5.8 - u * 0.7);
-      camTarget.set(0.0, 2.7, 2.6);
-      fov = 44;
+      // FRONT-RIGHT 3/4 CAMERA (z=1.4 < gary.z=2.6) -> sees Gary's glowing face + blazing Qi charge palm unobstructed!
+      camPos.set(lerp(5.8, 5.2, u), 3.1, lerp(1.6, 1.2, u));
+      camTarget.set(1.2, 2.7, 2.4);
+      fov = 46;
     } else if (t < 161.2) {
-      // Shot 15C (158.00..161.2s): SHOWSTOPPING GOLDEN QI PALM PIERCE + EXIT-WOUND BEAM + HEAVY KNEE-DROP DEATH!
+      // Shot 15C (158.00..161.2s): SHOWSTOPPING EXIT-WOUND GOLDEN QI LANCE -> UNOBSTRUCTED KNEE-DROP -> GOLDEN SUNRISE!
       const dt = te - 158.00;
-      const corePos = V3(0.0, 7.6, 0.55);
+      const corePos = V3(-0.4, 7.6, 0.05);
 
-      if (dt < 0.75) {
-        // Vaulted forward spear-palm strike hitting chest core DEAD CENTER (`dist <= 0.10m`, ZERO chest riding!)
-        const strikeEnd = smooth(clamp(dt / 0.45));
+      if (dt < 0.72) {
+        const strikeEnd = smooth(clamp(dt / 0.42));
         gary.resetPose();
-        gary.root.position.set(0.0, lerp(3.4, 3.8, strikeEnd), lerp(2.2, 2.0, strikeEnd));
+        gary.root.position.set(-0.2, lerp(3.4, 3.8, strikeEnd), lerp(2.1, 1.85, strikeEnd));
         gary.root.rotation.set(0, Math.PI, 0);
         gary.bones.upperTorso.rotation.set(0.32, 0.55, 0);
         gary.bones.upperLegL.rotation.set(-0.95, 0, 0);
@@ -2027,82 +2106,105 @@ export function evaluateEp3Frame(ctx, t, f) {
         gary.bones.upperLegR.rotation.set(0.35, 0, 0);
         gary.bones.lowerLegR.rotation.set(0.65, 0, 0);
         solveR15ArmIK(gary, 'R', corePos.clone().add(V3(0, 0, 0.25)));
-        if (dt < 0.55) showPalmQi(vfx, corePos, t * 2.0, 1.6 * (1 - dt * 0.4), 1 - dt / 0.55);
+        if (dt < 0.55) showPalmQi(vfx, corePos, t * 2.0, 1.45 * (1 - dt * 0.4), 1 - dt / 0.55);
       } else {
-        // Crisp crouched landing at `(0.0, 0, 3.6)` (Palm Qi CLEANLY EXTINGUISHED!)
-        const lu = smooth(clamp((dt - 0.75) / 0.65));
-        poseR15Stance(gary, 0.0, lerp(2.2, 3.8, lu), Math.PI, {
-          crouch: lerp(0.75, 0.24, lu),
-          torsoPitch: lerp(0.45, 0.14, lu),
+        const lu = smooth(clamp((dt - 0.72) / 0.60));
+        poseR15Stance(gary, 1.8, lerp(2.4, 4.2, lu), Math.PI + 0.28, {
+          crouch: lerp(0.72, 0.16, lu),
+          torsoPitch: lerp(0.42, 0.08, lu),
           floorY: Math.max(0, (1 - lu) * 2.2),
         });
       }
 
-      // EXIT-WOUND GOLDEN QI LANCE BLASTING STRAIGHT OUT THE GOBLIN KING'S BACK (`158.00..158.68s`)!
-      if (dt < 0.68) {
-        const bu = dt / 0.68;
+      // SHOWSTOPPING 18m EXIT-WOUND GOLDEN QI LANCE BLASTING CLEAN OUT THE GOBLIN KING'S BACK (`158.00..158.85s`)!
+      if (dt < 0.85) {
+        const bu = dt / 0.85;
         vfx.qiBeam.group.visible = true;
         vfx.qiBeam.group.position.copy(corePos);
-        const sRad = Math.sin(bu * Math.PI) ** 0.45;
-        vfx.qiBeam.group.scale.set(sRad * 1.25, sRad * 1.25, easeOutCubic(clamp(dt / 0.14)));
-        vfx.qiBeam.mCore.opacity = 0.98 * (1 - bu * 0.7);
-        vfx.qiBeam.mOuter.opacity = 0.85 * (1 - bu);
+        const sRad = Math.sin(bu * Math.PI) ** 0.42;
+        vfx.qiBeam.group.scale.set(sRad * 1.15, sRad * 1.15, easeOutCubic(clamp(dt / 0.12)));
+        vfx.qiBeam.mCore.opacity = 0.98 * (1 - bu * 0.65);
+        vfx.qiBeam.mOuter.opacity = 0.88 * (1 - bu);
 
-        // Full-power feathered shockwave dome (`opacity=0.95`, NOT crushed 14.7%!)
+        // Crisp thin outer shockwave ring (max 4.2x — ZERO beige wall or dark oval hole!)
         vfx.shockRing.mesh.visible = true;
-        vfx.shockRing.mesh.position.copy(corePos);
+        vfx.shockRing.mesh.position.copy(corePos).add(V3(0, 0, -2.8));
         vfx.shockRing.mesh.rotation.set(0, 0, 0);
-        vfx.shockRing.mesh.scale.setScalar(1.2 + easeOutCubic(bu) * 9.5);
-        vfx.shockRing.mat.color.setHex(0xffd658);
-        vfx.shockRing.mat.opacity = 0.95 * (1 - bu);
+        vfx.shockRing.mesh.scale.setScalar(0.9 + easeOutCubic(bu) * 3.4);
+        vfx.shockRing.mat.color.setHex(0xffc838);
+        vfx.shockRing.mat.opacity = 0.88 * Math.sin(bu * Math.PI) ** 0.6;
 
         for (let b = 0; b < vfx.qiBolts.length; b++) {
           const bolt = vfx.qiBolts[b];
           bolt.mesh.visible = true;
-          bolt.mesh.position.copy(corePos);
+          bolt.mesh.position.copy(corePos).add(V3(0, 0, -3.2 - (b % 3) * 2.2));
           bolt.mesh.rotation.set(t * 10 + b, b * 1.1, t * 8);
           bolt.mat.opacity = 0.95 * (1 - bu);
         }
-        triggerImpactBurst(vfx, corePos, dt, camPos, 0xffe478, 2.8, 0.60);
+        triggerImpactBurst(vfx, corePos.clone().add(V3(0, 0, -3.4)), dt, camPos, 0xffe478, 2.2, 0.58);
       }
 
-      // MULTI-STAGE BOSS DEATH: Glowing magma chest cracks -> 2-step stagger -> DROP TO BOTH KNEES -> HEAVY COLLAPSE!
+      // FAST, UNMISTAKABLE BOSS COLLAPSE (CLEAVER FLUNG WIDE OUTWARD -> BOTH KNEES SLAM STONE BY 159.8s -> DAWN SUNRISE!)
       gk.chestCracks.visible = true;
-      gk.chestCore.visible = dt < 0.55;
-      if (dt < 1.35) {
-        // Staggers back 2 heavy steps clutching ruptured chest (`0..1.35s`)!
-        const su = smooth(dt / 1.35);
-        gk.root.position.set(0, 0, lerp(-1.0, -4.4, su));
-        gk.applyStride(su * Math.PI * 1.5, 0.85);
-        gk.torso.rotation.set(-0.34 * (1 - su * 0.4), 0.14 * Math.sin(dt * 8), 0);
-        gk.head.rotation.x = -0.36;
-        gk.jaw.rotation.x = 0.82;
-        gk.armL.rotation.set(-1.35, 0.62, -0.35);
-        gk.elbowL.rotation.set(-1.15, 0, 0);
-      } else if (dt < 2.15) {
-        // Drops heavily onto BOTH ARTICULATED KNEES (`1.35..2.15s`)!
-        const ku = easeInCubic((dt - 1.35) / 0.80);
-        gk.root.position.set(0, lerp(0, -1.95, ku), -4.4);
-        gk.legL.rotation.x = lerp(-0.1, -1.25, ku);
-        gk.kneeL.rotation.x = lerp(0.2, 2.15, ku);
-        gk.legR.rotation.x = lerp(0.1, -1.25, ku);
-        gk.kneeR.rotation.x = lerp(0.2, 2.15, ku);
-        gk.torso.rotation.x = lerp(-0.15, 0.42, ku);
+      gk.chestCore.visible = dt < 0.45;
+      // Dawn sunrise breaks through right as the Goblin King hits his knees (`t >= 159.35s`)!
+      const dawnU = smooth(invLerp(159.35, 160.20, t));
+      if (dawnU > 0.01) {
+        scene.background.setHex(0x12080e).lerp(new T.Color(0x4c2830), dawnU);
+        lights.hemi.color.setHex(0x3a4868).lerp(new T.Color(0xffb478), dawnU);
+        lights.hemi.intensity = lerp(0.72, 1.18, dawnU);
+        lights.key.color.setHex(0xffdfc2).lerp(new T.Color(0xffbe72), dawnU);
+        lights.key.intensity = lerp(1.65, 2.65, dawnU);
+        lights.key.position.set(lerp(14, 2, dawnU), lerp(24, 16, dawnU), lerp(16, 28, dawnU));
+        lights.rim.color.setHex(0x62b4ff).lerp(new T.Color(0xffd696), dawnU);
+        lights.rim.intensity = lerp(1.45, 2.35, dawnU);
+        for (const fm of setRefs.magmaFissures) fm.visible = dawnU < 0.65;
+      }
+
+      if (dt < 0.95) {
+        // Blown back reeling & flinging right arm wide outward so cleaver NEVER blocks his cracked chest core!
+        const su = smooth(dt / 0.95);
+        gk.root.position.set(-0.4, 0, lerp(-1.6, -4.4, su));
+        gk.applyStride(su * Math.PI, 0.85);
+        gk.torso.rotation.set(-0.36 * (1 - su * 0.35), 0.16 * Math.sin(dt * 8), 0);
+        gk.head.rotation.x = -0.38;
+        gk.jaw.rotation.x = 0.85;
+        gk.armR.rotation.set(-0.25, 0.45, 1.15 * su); // Flung wide right away from chest!
+        gk.armL.rotation.set(-0.45, -0.35, -0.95 * su);
+      } else if (dt < 1.85) {
+        // BOTH ARTICULATED KNEES VISIBLY BUCKLE & SLAM HARD ONTO COBBLESTONES (`158.95..159.85s`)!
+        const ku = easeInCubic((dt - 0.95) / 0.90);
+        gk.root.position.set(-0.4, lerp(0.0, -2.05, ku), -4.4);
+        gk.legL.rotation.x = lerp(-0.1, -1.32, ku);
+        gk.kneeL.rotation.x = lerp(0.2, 2.25, ku);
+        gk.legR.rotation.x = lerp(0.1, -1.32, ku);
+        gk.kneeR.rotation.x = lerp(0.2, 2.25, ku);
+        gk.torso.rotation.x = lerp(-0.20, 0.48, ku);
+        gk.head.rotation.x = lerp(-0.28, 0.36, ku);
+        gk.armR.rotation.set(-0.15, 0.35, 1.05);
+        gk.armL.rotation.set(-0.15, -0.35, -0.95);
+        // Cleaver drops cleanly onto obsidian floor away from chest!
+        const clDrop = ballisticBounce(V3(3.6, 3.2, -3.2), V3(2.4, 1.2, 0.8), dt - 0.95, 0.34, 24.0, 0.30);
+        placeWorld(props.goblin_cleaver, scene, clDrop.pos, [Math.PI * 0.5, 0.0, 0.65], true);
+        if (dt >= 1.72) showSmokeRing(vfx, V3(-0.4, 0.4, -4.4), dt - 1.72, 1.6, 5.2, 1.4, 0x3a2c2a, 6);
       } else {
-        // Heavy forward/sideways collapse crashing into obsidian with billowing dust cloud!
-        const fu = easeInCubic(clamp((dt - 2.15) / 0.85));
-        gk.root.position.set(lerp(0, -0.6, fu), lerp(-1.95, 1.45, fu), lerp(-4.4, -5.8, fu));
+        // Heavy forward collapse onto cobblestones under golden sunrise!
+        const fu = easeInCubic(clamp((dt - 1.85) / 0.90));
+        gk.root.position.set(lerp(-0.4, -0.6, fu), lerp(-2.05, 1.45, fu), lerp(-4.4, -5.8, fu));
         gk.root.rotation.set(lerp(0, Math.PI * 0.48, fu), 0.22 * fu, lerp(0, -0.35, fu));
         gk.legL.rotation.x = -0.25;
         gk.kneeL.rotation.x = 0.45;
-        // Cleaver drops flat cleanly onto obsidian (`minY >= 0.0`, ZERO underground penetration!)
-        placeWorld(props.goblin_cleaver, scene, V3(3.4, 0.34, -3.2), [Math.PI * 0.5, 0.0, 0.65], true);
-        if (dt >= 2.75) showSmokeRing(vfx, V3(-0.6, 0.8, -5.8), dt - 2.75, 2.5, 6.8, 2.2, 0x2a2022, 12);
+        placeWorld(props.goblin_cleaver, scene, V3(5.2, 0.34, -2.6), [Math.PI * 0.5, 0.0, 0.65], true);
+        if (dt >= 2.45) showSmokeRing(vfx, V3(-0.6, 0.8, -5.8), dt - 2.45, 2.5, 6.0, 1.8, 0x382826, 6);
       }
 
-      const shk = (dt < 0.45 || (dt >= 2.85 && dt < 3.15)) ? Math.sin(t * 82) * 0.26 : 0;
-      camPos.set(lerp(10.2, 11.4, smooth(dt / 3.2)) + shk, lerp(7.8, 5.4, smooth(dt / 3.2)), lerp(8.8, 11.2, smooth(dt / 3.2)));
-      camTarget.set(0.0, lerp(6.8, 3.0, smooth(dt / 3.2)), lerp(-2.2, -4.4, smooth(dt / 3.2)));
+      const shk = (dt < 0.40 || (dt >= 1.75 && dt < 2.05)) ? Math.sin(t * 82) * 0.22 : 0;
+      // DRAMATIC 3/4 SIDE-REAR HERO CAMERA (`z = -1.6 -> +8.2`):
+      // First shows the FULL 18m exit-wound golden Qi lance blasting cleanly out the Goblin King's back,
+      // then sweeps smoothly around to frame his unobstructed cracked chest & heavy knee-drop under golden sunrise!
+      const swU = smooth(invLerp(0.75, 1.95, dt));
+      camPos.set(lerp(14.2, 10.6, swU) + shk, lerp(8.0, 5.2, swU), lerp(-1.8, 7.6, swU));
+      camTarget.set(lerp(-0.4, -0.2, swU), lerp(7.0, 4.2, swU), lerp(-5.2, -3.4, swU));
       fov = 56;
     } else {
       // Shots 15D & 15E (161.2..166.0s): Faceted Golden Core erupts & bounces smoothly to rest against Gary's boot!
