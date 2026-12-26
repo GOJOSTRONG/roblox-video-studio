@@ -26,13 +26,9 @@ OUT_DIR = os.path.join(PROJ_DIR, "assets", "models")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
-def srgb_rgba(hex_str, a=1.0):
+def hex_rgb255(hex_str):
     h = hex_str.lstrip("#")
-    r, g, b = int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
-    # Convert sRGB -> linear for glTF PBR baseColorFactor
-    def to_lin(c):
-        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-    return [round(to_lin(r), 5), round(to_lin(g), 5), round(to_lin(b), 5), a]
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
 
 def add_box(gb, name, parent, size, pos, mat_idx, bevel=0.015):
@@ -44,18 +40,18 @@ def add_box(gb, name, parent, size, pos, mat_idx, bevel=0.015):
 def export_lucky_calico():
     gb = GLBBuilder()
 
-    # Exact Lucky_Calico.png color palette!
-    m_cream   = gb.add_material("LC_Cream",     srgb_rgba("#fbf6ec"), metallic=0.0, roughness=0.62)
-    m_charc   = gb.add_material("LC_Charcoal",  srgb_rgba("#4e5662"), metallic=0.0, roughness=0.64)
-    m_orange  = gb.add_material("LC_Orange",    srgb_rgba("#f38732"), metallic=0.0, roughness=0.60)
-    m_pink    = gb.add_material("LC_Pink",      srgb_rgba("#f9aebc"), metallic=0.0, roughness=0.58)
-    m_blush   = gb.add_material("LC_Blush",     srgb_rgba("#f89cb2"), metallic=0.0, roughness=0.62)
-    m_eye     = gb.add_material("LC_EyeDark",   srgb_rgba("#1b1f2c"), metallic=0.05, roughness=0.22)
-    m_white   = gb.add_material("LC_EyeWhite",  srgb_rgba("#ffffff"), metallic=0.0, roughness=0.30)
-    m_mouth   = gb.add_material("LC_Mouth",     srgb_rgba("#3c282e"), metallic=0.0, roughness=0.65)
-    m_green   = gb.add_material("LC_CollarGrn", srgb_rgba("#38a242"), metallic=0.05, roughness=0.48)
-    m_gold    = gb.add_material("LC_CloverGld", srgb_rgba("#e2be42"), metallic=0.62, roughness=0.28)
-    m_gem     = gb.add_material("LC_CloverGem", srgb_rgba("#42cc58"), metallic=0.25, roughness=0.25)
+    # Exact Lucky_Calico.png color palette (0..255 RGB tuples -> GLBBuilder converts to linear!)
+    m_cream   = gb.add_material("LC_Cream",     hex_rgb255("#fbf6ec"), roughness=0.60, metallic=0.0)
+    m_charc   = gb.add_material("LC_Charcoal",  hex_rgb255("#4e5662"), roughness=0.64, metallic=0.0)
+    m_orange  = gb.add_material("LC_Orange",    hex_rgb255("#f38732"), roughness=0.58, metallic=0.0)
+    m_pink    = gb.add_material("LC_Pink",      hex_rgb255("#f9aebc"), roughness=0.56, metallic=0.0)
+    m_blush   = gb.add_material("LC_Blush",     hex_rgb255("#f89cb2"), roughness=0.60, metallic=0.0)
+    m_eye     = gb.add_material("LC_EyeDark",   hex_rgb255("#1b1f2c"), roughness=0.22, metallic=0.05)
+    m_white   = gb.add_material("LC_EyeWhite",  hex_rgb255("#ffffff"), roughness=0.28, metallic=0.0, emissive255=(55, 55, 55))
+    m_mouth   = gb.add_material("LC_Mouth",     hex_rgb255("#3c282e"), roughness=0.65, metallic=0.0)
+    m_green   = gb.add_material("LC_CollarGrn", hex_rgb255("#38a242"), roughness=0.46, metallic=0.05)
+    m_gold    = gb.add_material("LC_CloverGld", hex_rgb255("#e8c448"), roughness=0.28, metallic=0.55)
+    m_gem     = gb.add_material("LC_CloverGem", hex_rgb255("#42cc58"), roughness=0.25, metallic=0.20)
 
     root = gb.add_node("LuckyCalico_v1")
 

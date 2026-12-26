@@ -960,7 +960,7 @@ function updateSceneAt(t) {
     const y = placeChar('yellow', 0, 0, 1.2, 0.12, wf.p2.over ? 'yellow_hype_win' : 'yellow_focused_play');
     y.poseTwoHandPhone(t, 1.2, wf.p2.over ? 'flex' : 'play'); attachPhoneBetweenHands(PHONES.yellow, y);
     showMoney('small120', 2.0, 0, 0.4, 1.25);
-    if (wf.p2.over) showRainingMoney(t, 20, 0, 0.8, 3.6, 2.2, 7.6, 1.0);
+    if (wf.p2.over) showRainingMoney(t, 20, 0, -0.4, 3.8, 1.4, 7.6, 1.0);
 
     evalZoomThenLeft(u, [0.4, 3.1, 9.2], [0, 0.85, 1.2]);
 
@@ -1011,7 +1011,7 @@ function updateSceneAt(t) {
     const m = placeChar('mayor', 0, 0, -4.8, -0.08, mf.p2.over ? 'sterling_proud_flex' : 'sterling_announcer_grin');
     m.poseTwoHandPhone(t, 0.8, 'flex'); attachPhoneBetweenHands(PHONES.mayor, m);
     showMoney('piles5k', 0, 0, -5.0, 1.05);
-    if (mf.p2.over) showRainingMoney(t, 36, 0, -4.6, 4.4, 2.6, 8.0, 1.05);
+    if (mf.p2.over) showRainingMoney(t, 36, 0, -6.2, 4.4, 1.4, 8.0, 1.05);
 
     evalZoomThenLeft(u, [-0.5, 3.15, 4.2], [0, 0.85, -4.8]);
 
@@ -1031,7 +1031,7 @@ function updateSceneAt(t) {
     const b = placeChar('briggs', 0, 0, 1.6, 0.14, bf.p2.over ? 'briggs_laugh_mock' : 'briggs_confident_pro');
     b.poseTwoHandPhone(t * 1.2, 1.3, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
     showMoney('mountain25k', 0, 0, -2.4, 1.08);
-    showRainingMoney(t, bf.p2.over ? 56 : 24, 0, 0.4, 4.8, 3.2, 8.4, 1.15);
+    showRainingMoney(t, bf.p2.over ? 56 : 24, 0, -0.6, 4.8, 1.6, 8.4, 1.15);
 
     evalZoomThenLeft(u, [0.5, 3.25, 10.6], [0, 0.9, 1.4]);
 
@@ -1052,7 +1052,7 @@ function updateSceneAt(t) {
     const tm = placeChar('tom', 0, 0, 1.5, 0.0, tfm.p2.over ? 'tom_impressed_salute' : 'tom_focused_play');
     tm.poseTwoHandPhone(t * 0.8, 0.9, 'focused'); attachPhoneBetweenHands(PHONES.tom, tm);
     showMoney('twin100k', 0, 0, -0.6, 1.06);
-    showRainingMoney(t, tfm.p2.over ? 76 : 44, 0, 0.6, 5.5, 3.6, 8.8, 1.25);
+    showRainingMoney(t, tfm.p2.over ? 76 : 44, 0, -0.5, 5.5, 1.8, 8.8, 1.25);
 
     evalZoomThenLeft(u, [0.0, 3.3, 11.2], [0, 0.95, 1.2]);
 
@@ -1305,8 +1305,8 @@ window.renderDetailShot = (mode) => {
   hemi.intensity = 1.15; sunLight.intensity = 1.85; camera.fov = 44; camera.aspect = W / H; camera.updateProjectionMatrix();
   const map = {
     gary_struggle: () => { const c = placeChar('gary', 0, 0, 0, 0.14, 'gary_struggle_grit'); c.poseTwoHandPhone(1.0, 1.0, 'focused'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.3, 2.35, 4.4); lastFocusPt.set(0, 2.05, 0); },
-    briggs_laugh: () => { const c = placeChar('briggs', 0, 0, 0.8, -0.10, 'briggs_laugh_mock'); c.poseTwoHandPhone(0.8, 1.0, 'flex'); attachPhoneBetweenHands(PHONES.briggs, c); showMoney('mountain25k', 0, 0, -2.0, 1.05); showRainingMoney(1.2, 42, 0, 0, 4.2, 2.6, 7.6, 1.0); camera.position.set(0.0, 2.8, 8.6); lastFocusPt.set(0, 2.0, 0); },
-    tom_rain: () => { const c = placeChar('tom', 0, 0, 0.8, 0.0, 'tom_impressed_salute'); c.poseSalute(); showMoney('twin100k', 0, 0, -1.0, 1.05); showRainingMoney(2.1, 68, 0, 0, 5.2, 3.2, 8.2, 1.1); camera.position.set(0.0, 2.9, 10.6); lastFocusPt.set(0, 2.0, 0); },
+    briggs_laugh: () => { const c = placeChar('briggs', 0, 0, 0.8, -0.10, 'briggs_laugh_mock'); c.poseTwoHandPhone(0.8, 1.0, 'flex'); attachPhoneBetweenHands(PHONES.briggs, c); showMoney('mountain25k', 0, 0, -2.0, 1.05); showRainingMoney(1.2, 42, 0, -1.2, 4.4, 1.4, 7.6, 1.0); camera.position.set(0.0, 2.8, 8.6); lastFocusPt.set(0, 2.0, 0); },
+    tom_rain: () => { const c = placeChar('tom', 0, 0, 0.8, 0.0, 'tom_impressed_salute'); c.poseSalute(); showMoney('twin100k', 0, 0, -1.0, 1.05); showRainingMoney(2.1, 68, 0, -1.0, 5.2, 1.8, 8.2, 1.1); camera.position.set(0.0, 2.9, 10.6); lastFocusPt.set(0, 2.0, 0); },
     million_mtn: () => { showMoney('million', 0, 0, 0, 0.95); showRainingMoney(1.5, 56, 0, 0, 5.5, 3.5, 8.6, 1.0); camera.position.set(0.8, 3.8, 12.2); lastFocusPt.set(0, 2.2, 0); },
     sterling_wow: () => { const c = placeChar('mayor', 0, 0, 0, 0.12, 'sterling_amazed_wow'); c.poseTwoHandPhone(0.5, 0.6, 'flex'); attachPhoneBetweenHands(PHONES.mayor, c); showMoney('piles5k', 0, 0, -0.4, 1.0); camera.position.set(0.0, 2.6, 7.6); lastFocusPt.set(0, 1.9, 0); },
     lucky_calico: () => { SETS.cafeTable.visible = true; const cat = CHARS.luckyCalico; cat.root.visible = true; cat.root.position.set(-0.22, 1.04, 0.72); cat.root.rotation.set(0, 0.24, 0); cat.setWinFace(false); PHONES.cat.visible = true; PHONES.cat.position.set(0.76, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.48, 1.48, 0.72, 1.42); camera.position.set(-0.1, 2.55, 5.2); lastFocusPt.set(-0.22, 1.95, 0.75); },
