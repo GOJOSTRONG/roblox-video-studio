@@ -388,9 +388,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(clerk, 'clerk_shock');
 
     if (inCore) {
-      // Unobstructed FRONT-NORTH 3/4 counter shot: Briggs front face + glowing Core on marble + shocked Clerk!
-      camPos.set(lerp(-3.4, -4.0, sgCore.u), lerp(3.45, 3.30, sgCore.u), lerp(2.4, 3.2, sgCore.u));
-      camTgt.set(-6.9, 2.55, 8.5);
+      // Unobstructed SOUTH-FRONT open counter shot: Briggs front-3/4 + blazing Goblin King Core 100% visible on marble + shocked Clerk!
+      camPos.set(lerp(-3.5, -4.1, sgCore.u), lerp(3.75, 3.55, sgCore.u), lerp(14.2, 13.5, sgCore.u));
+      camTgt.set(-7.15, 2.45, 8.5);
       fov = 48;
     } else {
       // Crowd murmurs + Vance begins descending rear marble stairs (Clue #1 golden crystal shimmer visible behind!)
@@ -489,11 +489,11 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(briggs, 'briggs_grit');
 
     if (!vanceTurn) {
-      poseR15Stance(vance, 0.0, 2.2, 0.0, { crouch: 0.05 });
+      poseR15Stance(vance, -2.2, 2.0, 0.35, { crouch: 0.05 });
       setFace(vance, 'vance_narrow');
-      // Unobstructed FRONT-3/4 hero 2-shot framing Briggs's fierce front face + broken hilt + Gary behind him!
-      camPos.set(lerp(-3.4, -3.0, sgDef.u), 3.40, lerp(0.2, 0.8, sgDef.u));
-      camTgt.set(0.35, 3.35, 6.4);
+      // Unobstructed RIGHT-FLANK hero 2-shot framing Briggs's fierce front face + raised broken hilt + Gary behind him (ZERO Vance occlusion!)
+      camPos.set(lerp(3.5, 3.1, sgDef.u), 3.40, lerp(0.8, 1.3, sgDef.u));
+      camTgt.set(0.35, 3.35, 6.2);
       fov = 48;
     } else {
       // Vance laughs sharply & sweeps his arm pointing back at the towering sapphire Awakening Crystal!
@@ -800,9 +800,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     vance.root.visible = true;
     placeSpectators(spectators, t, 'shock');
 
-    poseR15Stance(briggs, -6.4, 8.8, 2.6, { crouch: 0.08 });
+    poseR15Stance(briggs, -8.2, 10.6, 2.6, { crouch: 0.08 });
     setFace(briggs, 'briggs_stunned');
-    poseR15Stance(vance, -3.2, 11.4, Math.PI, { crouch: 0.10 });
+    // Keep Vance strictly off to the far-left flank so he NEVER enters the Sc 09 camera-to-Kael sightline!
+    poseR15Stance(vance, -7.8, 14.4, Math.PI - 0.35, { crouch: 0.10 });
     setFace(vance, 'vance_shock');
 
     // ========================================================================
@@ -921,11 +922,11 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       lights.accent.position.copy(_wp2);
     }
 
-    // Dynamic wide 90° open flank tracking the thrust -> tightening subtly during the strained catch -> pulling out on Qi surge!
-    const camX = lerp(-0.8, 0.1, thrustU) - strainU * 0.35 - surgeU * 0.95;
-    const camZ = lerp(14.8, 13.0, thrustU) - strainU * 0.95 + surgeU * 1.65;
+    // Dynamic wide 90° open flank tracking the thrust -> tightening subtly during the strained catch -> pulling cleanly to Z<=15.0 (well clear of open doors!)
+    const camX = lerp(-0.6, 0.1, thrustU) - strainU * 0.35 - surgeU * 0.85;
+    const camZ = lerp(14.2, 12.8, thrustU) - strainU * 0.85 + surgeU * 1.45;
     camPos.set(camX, lerp(3.45, 3.65, strainU), camZ);
-    camTgt.set(lerp(-0.4, -0.1, thrustU) - surgeU * 0.85, lerp(3.25, 3.50, strainU), 2.5);
+    camTgt.set(lerp(-0.4, -0.1, thrustU) - surgeU * 0.75, lerp(3.25, 3.50, strainU), 2.5);
     fov = 52;
   }
 
@@ -987,10 +988,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       const flipDur = sgVt.dur * 0.66;
       const flipU = clamp(sgVt.lt / flipDur);
       if (flipU < 1.0) {
-        // Stay cleanly on duel plane (`Z = 2.2 -> 1.8`) and soar to `Y = 8.0m` cleanly ABOVE Kael's 5.3m crown!
+        // Stay cleanly on duel plane (`Z = 2.2 -> 1.8`) and soar to `Y = 8.65m` cleanly ABOVE Kael's 5.3m crown!
         const gx = lerp(2.2, -6.2, flipU);
         const gz = lerp(2.2, 1.8, flipU);
-        const gy = 1.65 + Math.sin(flipU * Math.PI) * 6.45;
+        const gy = 1.85 + Math.sin(flipU * Math.PI) * 6.80;
         poseR15VaultFlip(gary, gx, gy, gz, -Math.PI * 0.5 - flipU * 0.6, flipU);
         updateSwirlingPetals(vfx, V3(gx, gy + 1.4, gz), t, 0.96, 1.25);
       } else {
@@ -1012,11 +1013,11 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     lights.accent.intensity = 2.1;
     lights.accent.position.set(-2.2, 3.4, 2.2);
 
-    // Wide uncropped open tracking arc following Gary from takeoff (+2.2) -> high zenith (Y=8.0) -> clean landing (-6.2)!
+    // Wide uncropped open tracking arc strictly IN FRONT of open Guild Doors (`Z <= 14.6`, ZERO oak door blockage!)
     const panU = smooth(clamp(sgVt.u / 0.82));
-    camPos.set(lerp(3.0, -1.6, panU), lerp(4.6, 5.4, Math.sin(panU * Math.PI * 0.75)), lerp(16.8, 17.4, panU));
-    camTgt.set(lerp(-1.0, -3.0, panU), lerp(3.8, 4.9, Math.sin(panU * Math.PI * 0.75)), 2.0);
-    fov = 52;
+    camPos.set(lerp(0.8, -2.6, panU), lerp(4.5, 5.4, Math.sin(panU * Math.PI * 0.75)), lerp(14.3, 14.5, panU));
+    camTgt.set(lerp(-1.2, -3.2, panU), lerp(3.8, 5.1, Math.sin(panU * Math.PI * 0.75)), 2.0);
+    fov = 56;
   }
 
   // ==========================================================================
@@ -1408,7 +1409,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(tomHolo, 'tom_urgent');
 
     gary.root.visible = true;
-    poseR15Stance(gary, 2.8, 2.8, -0.42, { crouch: 0.04, headYaw: 0.26, breath: Math.sin(t * 2.0) });
+    // Positioned cleanly at X=3.85 so Gary NEVER peeks into the right edge of Master Tom's hologram shot!
+    poseR15Stance(gary, 3.85, 2.8, -0.42, { crouch: 0.04, headYaw: 0.26, breath: Math.sin(t * 2.0) });
     setFace(gary, 'hero_glow_eyes');
 
     lights.cold.color.setHex(0x3ce4ff);
@@ -1416,18 +1418,18 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     lights.cold.position.set(0.0, 3.6, -0.5);
     lights.warm.color.setHex(0xffc23c);
     lights.warm.intensity = cutToGary ? 2.4 : 0.8;
-    lights.warm.position.set(2.4, 4.6, 3.8);
+    lights.warm.position.set(3.45, 4.6, 3.8);
 
     if (!cutToGary) {
       const u1 = sgTom.u / 0.72;
-      camPos.set(lerp(2.45, 1.95, u1), lerp(4.45, 4.55, u1), lerp(5.25, 4.55, u1));
+      camPos.set(lerp(2.35, 1.85, u1), lerp(4.45, 4.55, u1), lerp(5.15, 4.50, u1));
       camTgt.set(0.0, 4.82, -0.5);
       fov = 45;
     } else {
       // Iconic final punch-in onto Gary's blazing Mount Hua golden eyes (clean head & shoulders!)
       const u2 = (sgTom.u - 0.72) / 0.28;
-      camPos.set(lerp(1.35, 1.62, u2), lerp(4.35, 4.44, u2), lerp(6.45, 5.85, u2));
-      camTgt.set(2.8, 4.45, 2.8);
+      camPos.set(lerp(2.40, 2.67, u2), lerp(4.35, 4.44, u2), lerp(6.45, 5.85, u2));
+      camTgt.set(3.85, 4.45, 2.8);
       fov = 44;
       if (u2 > 0.88) blackFade = invLerp(0.88, 1.0, u2);
     }

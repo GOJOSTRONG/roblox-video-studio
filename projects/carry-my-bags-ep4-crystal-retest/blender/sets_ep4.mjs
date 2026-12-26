@@ -197,6 +197,8 @@ export function buildAllSetsEp4(scene, texLoader) {
     addBox(doorR, 0.24, 1.4, 0.54, mGold, -3.65, 4.2, 0);
     g.add(doorR);
     refs.doorR = doorR;
+    // Register swung-open oak door leaf zones so NO camera can ever back behind an open door panel!
+    refs.pillars.push({ x: -3.4, z: 17.9, r: 2.1 }, { x: 3.4, z: 17.9, r: 2.1 });
 
     // East & West Sunlit Arched Window Walls (`X = ±16.0`)
     for (const side of [-1, 1]) {

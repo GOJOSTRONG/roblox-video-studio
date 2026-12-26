@@ -165,11 +165,14 @@ for (const f of sortedFrames) {
     dentedAlwaysOn = false;
   }
 
-  // Gate 4: Pillar clearance in Guild Hall
+  // Gate 4: Pillar & swung-open Guild Door clearance in Guild Hall (ZERO camera behind oak door panels!)
   if (fr.sceneIdx <= 14) {
     for (const p of setRefs.pillars) {
       const d = Math.hypot(camera.position.x - p.x, camera.position.z - p.z) - p.r;
       if (d < minPillarClearance) minPillarClearance = d;
+    }
+    if (fr.sceneIdx >= 6 && fr.sceneIdx <= 13 && camera.position.z > 15.2) {
+      minPillarClearance = Math.min(minPillarClearance, 15.2 - camera.position.z);
     }
   }
 
