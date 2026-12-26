@@ -155,7 +155,7 @@ function simulateGaryLosses() {
   const rng2 = createRng(9001);
   const gary = new BlockSpinPlayer(rng1);
   const bot = new BlockSpinPlayer(rng2);
-  gary.dollars = 0.01;
+  gary.dollars = 0;
   bot.dollars = 99999;
   const messy = [
     '0000000000', '0000000000', '0000000000', '0000000000',
@@ -205,7 +205,7 @@ function simulateTournament1v1() {
   const rngB = createRng(4242);
   const gary = new BlockSpinPlayer(rngG);
   const briggs = new BlockSpinPlayer(rngB);
-  gary.dollars = 0.01;
+  gary.dollars = 0;
   briggs.dollars = 25000;
 
   // Briggs starts with clean right-well stack ready to fire combos immediately!

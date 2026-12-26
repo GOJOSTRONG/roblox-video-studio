@@ -1,7 +1,7 @@
 /**
- * Authentic BlockSpin Canvas Renderer
- * Ported directly from GOJOSTRONG/Tetris-Battle-APK (blockRenderer.ts & renderEffects.ts)
- * with deterministic particle bursts, flying garbage attack bolts, and slow-mo neon styling.
+ * Professional Minimalist BlockSpin Canvas Renderer (v2 — Zero Neon Border Containers!)
+ * Uses authentic GOJOSTRONG/Tetris-Battle-APK glossy block geometry & particles
+ * styled with sleek frosted-glass wells, hairline 1px edges, and clean editorial typography.
  */
 import { SHAPES, COLORS, ID_TO_COLOR } from './engine.js';
 
@@ -20,19 +20,19 @@ export function drawPlayfieldGrid(ctx, width, height, cellSize, cols = 10, rows 
   if (!cached) {
     const off = makeOff(width, height);
     const g = off.getContext('2d');
-    g.fillStyle = '#141a29';
+    g.fillStyle = '#0f131d';
     g.fillRect(0, 0, width, height);
-    g.fillStyle = '#1a2236';
+    g.fillStyle = '#141926';
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         if ((r + c) % 2 === 0) g.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
       }
     }
-    g.fillStyle = 'rgba(255,255,255,0.06)';
+    g.fillStyle = 'rgba(255,255,255,0.04)';
     for (let c = 1; c < cols; c++) g.fillRect(c * cellSize, 0, 1, height);
     for (let r = 1; r < rows; r++) g.fillRect(0, r * cellSize, width, 1);
-    g.fillStyle = isDanger ? 'rgba(255,55,48,0.92)' : 'rgba(255,75,75,0.34)';
-    g.fillRect(0, cellSize * 2, width, isDanger ? 3 : 1.5);
+    g.fillStyle = isDanger ? 'rgba(255,68,78,0.85)' : 'rgba(255,255,255,0.12)';
+    g.fillRect(0, cellSize * 2, width, isDanger ? 2 : 1);
     cached = off;
     gridCache.set(key, off);
   }
@@ -41,22 +41,22 @@ export function drawPlayfieldGrid(ctx, width, height, cellSize, cols = 10, rows 
 
 function paintGlossyBlock(ctx, x, y, s, color) {
   const b = Math.max(2, Math.round(s * 0.14));
-  ctx.fillStyle = '#0b101e';
+  ctx.fillStyle = '#090d16';
   ctx.fillRect(x, y, s, s);
   ctx.fillStyle = color;
   ctx.fillRect(x + 1, y + 1, s - 2, s - 2);
-  ctx.fillStyle = 'rgba(255,255,255,0.54)';
+  ctx.fillStyle = 'rgba(255,255,255,0.48)';
   ctx.fillRect(x + 1, y + 1, s - 2, b);
   ctx.fillRect(x + 1, y + 1 + b, b, s - 2 - b);
-  ctx.fillStyle = 'rgba(0,0,0,0.42)';
+  ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.fillRect(x + 1, y + s - 1 - b, s - 2, b);
   ctx.fillRect(x + s - 1 - b, y + 1, b, s - 2 - b);
   const ix = x + 1 + b, iy = y + 1 + b, isz = s - 2 - b * 2;
   if (isz > 2) {
     ctx.fillStyle = color;
     ctx.fillRect(ix, iy, isz, isz);
-    ctx.fillStyle = 'rgba(255,255,255,0.38)';
-    ctx.fillRect(ix + 1, iy + 1, Math.max(2, Math.floor(isz * 0.65)), Math.max(2, Math.floor(isz * 0.36)));
+    ctx.fillStyle = 'rgba(255,255,255,0.34)';
+    ctx.fillRect(ix + 1, iy + 1, Math.max(2, Math.floor(isz * 0.62)), Math.max(2, Math.floor(isz * 0.34)));
   }
 }
 
@@ -78,9 +78,9 @@ export function drawGarbageBlock(ctx, x, y, s) {
   if (!cached) {
     const off = makeOff(s, s);
     const g = off.getContext('2d');
-    paintGlossyBlock(g, 0, 0, s, '#737f96');
+    paintGlossyBlock(g, 0, 0, s, '#6d778c');
     const r = Math.max(2, Math.floor(s * 0.17));
-    g.fillStyle = '#252d3e';
+    g.fillStyle = '#242b3a';
     g.fillRect(r, r, 3, 3);
     g.fillRect(s - r - 3, r, 3, 3);
     g.fillRect(r, s - r - 3, 3, 3);
@@ -93,16 +93,13 @@ export function drawGarbageBlock(ctx, x, y, s) {
 
 export function drawGlossyGhostBlock(ctx, x, y, s, color) {
   const a = ctx.globalAlpha;
-  ctx.globalAlpha = a * 0.18;
+  ctx.globalAlpha = a * 0.15;
   ctx.fillStyle = color;
   ctx.fillRect(x + 1, y + 1, s - 2, s - 2);
-  ctx.globalAlpha = a * 0.85;
+  ctx.globalAlpha = a * 0.72;
   ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 1.5;
   ctx.strokeRect(x + 1.5, y + 1.5, s - 3, s - 3);
-  ctx.globalAlpha = a * 0.45;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(x + 3, y + 3, Math.max(2, Math.floor(s * 0.28)), 2);
   ctx.globalAlpha = a;
 }
 
@@ -129,98 +126,106 @@ export function drawRoundedRect(ctx, x, y, w, h, r) {
 }
 
 /**
- * Render one complete BlockSpin playfield card (Hold/Next, 20-row Garbage Meter,
- * Glossy 10x20 Well, Ghost Piece, Line-Clear Beams + Deterministic Explosion Particles,
- * Combo/T-Spin Banners, Danger Glow, and K.O. Stamp).
+ * Container-Less Editorial Esports Playfield Renderer:
+ *   - Clean floating player name & US dollar amount (ZERO boxed containers!)
+ *   - Sleek translucent well with hairline 1px glass edge (ZERO heavy neon borders!)
+ *   - Minimalist vertical garbage gauge & open floating NEXT column
  */
 export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
   const {
-    x, y, cellSize, accent = '#00f5ff', label = 'GARY',
-    subBadge = '', dollarStr = '$0.01', showNext = true,
+    x, y, cellSize, accent = '#58d5ff', label = 'GARY',
+    subBadge = '', dollarStr = '$0', showNext = true,
     showGarbage = true, isSlowMoFocus = false, shakeX = 0, shakeY = 0,
   } = opts;
 
   const bw = cellSize * 10;
   const bh = cellSize * 20;
-  const meterW = showGarbage ? Math.max(12, Math.round(cellSize * 0.44)) : 0;
-  const nextW = showNext ? Math.max(54, Math.round(cellSize * 2.25)) : 0;
-  const pad = 10;
+  const meterW = showGarbage ? Math.max(9, Math.round(cellSize * 0.28)) : 0;
+  const nextW = showNext ? Math.max(52, Math.round(cellSize * 2.10)) : 0;
   const headerH = 54;
-  const cardW = pad + meterW + (meterW ? 6 : 0) + bw + (nextW ? 8 + nextW : 0) + pad;
-  const cardH = headerH + bh + pad + 10;
+  const wellX = meterW ? meterW + 8 : 0;
+  const wellY = headerH;
+  const cardW = wellX + bw + (nextW ? 10 + nextW : 0);
+  const cardH = headerH + bh;
 
   ctx.save();
   ctx.translate(x + shakeX, y + shakeY);
 
-  // Outer card neobrutalist glass frame
-  ctx.fillStyle = isSlowMoFocus ? 'rgba(10, 22, 46, 0.96)' : 'rgba(12, 16, 30, 0.92)';
-  drawRoundedRect(ctx, 0, 0, cardW, cardH, 16);
-  ctx.fill();
-  ctx.lineWidth = isSlowMoFocus ? 4.5 : 3;
-  ctx.strokeStyle = snap.over ? '#ff2a55' : (snap.danger ? '#ff5533' : accent);
-  ctx.stroke();
+  // --- CLEAN CONTAINER-LESS EDITORIAL HEADER (NO BOX, NO NEON BORDER!) ---
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.65)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
 
-  // Header bar: Player name + Dollar counter
-  ctx.fillStyle = 'rgba(255,255,255,0.06)';
-  drawRoundedRect(ctx, 6, 6, cardW - 12, headerH - 8, 10);
-  ctx.fill();
-
-  ctx.font = '900 22px "Trebuchet MS", sans-serif';
-  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  // Small refined color indicator dot + clean uppercase player name
   ctx.fillStyle = accent;
-  ctx.fillText(label, 16, 23);
+  ctx.beginPath();
+  ctx.arc(wellX + 6, 17, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = '800 22px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f5f8ff';
+  ctx.fillText(label, wellX + 18, 18);
 
   if (subBadge) {
-    ctx.font = '800 13px "Trebuchet MS", sans-serif';
-    ctx.fillStyle = '#dbe7ff';
-    ctx.fillText(subBadge, 16, 42);
+    ctx.font = '600 13px "Trebuchet MS", "Segoe UI", sans-serif';
+    ctx.fillStyle = 'rgba(215, 228, 250, 0.72)';
+    ctx.fillText(subBadge, wellX + 18, 38);
   }
 
-  ctx.font = '900 24px "Trebuchet MS", sans-serif';
+  // Crisp right-aligned dollar counter (pure editorial typography)
+  ctx.font = '900 26px "Trebuchet MS", "Segoe UI", sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#4cff8f';
-  ctx.fillText(dollarStr, cardW - 16, 30);
+  ctx.fillStyle = dollarStr === '$0' ? '#eef3ff' : '#58f09c';
+  ctx.fillText(dollarStr, wellX + bw, 24);
+  ctx.restore();
 
-  const wellX = pad + (meterW ? meterW + 6 : 0);
-  const wellY = headerH + 2;
+  // Thin minimal hairline separator under header
+  ctx.fillStyle = isSlowMoFocus ? accent : 'rgba(255,255,255,0.16)';
+  ctx.fillRect(wellX, headerH - 6, bw, isSlowMoFocus ? 2 : 1);
 
-  // Vertical 20-row Garbage Meter Tube (Facebook Tetris Battle style!)
+  // --- SLEEK MINIMALIST VERTICAL GARBAGE BAR (NO HEAVY FRAME) ---
   if (showGarbage) {
-    const mx = pad;
-    ctx.fillStyle = '#0b0f1b';
-    drawRoundedRect(ctx, mx, wellY, meterW, bh, 5);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    drawRoundedRect(ctx, 0, wellY, meterW, bh, 4);
     ctx.fill();
-    ctx.strokeStyle = snap.inc > 0 ? '#ff3b30' : 'rgba(255,255,255,0.16)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
     const segH = bh / 20;
     for (let r = 1; r <= 20; r++) {
-      const sy = wellY + bh - r * segH + 1;
       if (r <= snap.inc) {
-        ctx.fillStyle = r <= 3 ? '#ffd034' : (r <= 7 ? '#ff7b24' : '#ff2344');
-        ctx.fillRect(mx + 2, sy, meterW - 4, segH - 2);
-      } else {
-        ctx.fillStyle = 'rgba(255,255,255,0.04)';
-        ctx.fillRect(mx + 2, sy, meterW - 4, segH - 2);
+        const sy = wellY + bh - r * segH + 1;
+        ctx.fillStyle = r <= 3 ? '#f5c542' : (r <= 7 ? '#ff7d3b' : '#ff384f');
+        ctx.fillRect(1, sy, meterW - 2, segH - 1.5);
       }
     }
     if (snap.inc > 0) {
-      ctx.fillStyle = '#ff2344';
-      drawRoundedRect(ctx, mx - 4, wellY - 2, meterW + 8, 22, 6);
-      ctx.fill();
-      ctx.font = '900 13px sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(`+${snap.inc}`, mx + meterW / 2, wellY + 9);
+      ctx.font = '800 14px "Trebuchet MS", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillStyle = '#ff4b5e';
+      ctx.fillText(`+${snap.inc}`, meterW / 2, wellY - 4);
     }
   }
 
-  // Playfield Well
+  // --- FROSTED PLAYFIELD WELL (HAIRLINE 1PX GLASS EDGE, ZERO NEON BOX!) ---
   ctx.save();
   ctx.translate(wellX, wellY);
+
+  // Subtle ambient shadow behind well
+  ctx.save();
+  ctx.shadowColor = isSlowMoFocus ? 'rgba(88,213,255,0.38)' : 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = isSlowMoFocus ? 26 : 18;
+  ctx.fillStyle = '#0f131d';
+  drawRoundedRect(ctx, 0, 0, bw, bh, 8);
+  ctx.fill();
+  ctx.restore();
+
+  // Clip well corners cleanly
+  ctx.save();
+  drawRoundedRect(ctx, 0, 0, bw, bh, 8);
+  ctx.clip();
+
   drawPlayfieldGrid(ctx, bw, bh, cellSize, 10, 20, snap.danger);
 
-  // Locked blocks
   const rows = snap.grid.split('|');
   for (let r = 0; r < rows.length; r++) {
     const line = rows[r];
@@ -231,7 +236,6 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
     }
   }
 
-  // Active piece + Ghost piece
   if (snap.piece && !snap.over) {
     const [pType, px, py, rot] = snap.piece;
     const cells = SHAPES[pType][rot];
@@ -246,7 +250,7 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
     }
   }
 
-  // Line-clear flash beams & deterministic explosion particles!
+  // Line-clear flash beams & deterministic explosion particles
   if (snap.clearFx) {
     const dt = simTime - snap.clearFx.t;
     if (dt >= 0 && dt < 0.55) {
@@ -257,22 +261,21 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
         if (beamAlpha > 0) {
           ctx.save();
           ctx.fillStyle = snap.clearFx.color;
-          ctx.globalAlpha = beamAlpha * 0.55;
-          ctx.fillRect(0, ry - 2, bw, cellSize + 4);
+          ctx.globalAlpha = beamAlpha * 0.45;
+          ctx.fillRect(0, ry - 1, bw, cellSize + 2);
           ctx.fillStyle = '#ffffff';
-          ctx.globalAlpha = beamAlpha * 0.95;
+          ctx.globalAlpha = beamAlpha * 0.92;
           const beamW = bw * Math.min(1, (dt / 0.30) * 1.9);
           ctx.fillRect((bw - beamW) / 2, ry + 3, beamW, cellSize - 6);
           ctx.restore();
         }
-        // Deterministic shattered sparkle squares
         for (let i = 0; i < 10; i++) {
           const sx0 = (i + 0.5) * (bw / 10);
           const ang = ((i * 73 + row * 31) % 360) * Math.PI / 180;
           const spd = 70 + ((i * 29) % 90);
           const pxp = sx0 + Math.cos(ang) * spd * dt;
           const pyp = ry + cellSize * 0.5 + Math.sin(ang) * spd * dt + 220 * dt * dt;
-          const sz = Math.max(3, (1 - p) * 10);
+          const sz = Math.max(3, (1 - p) * 9);
           ctx.save();
           ctx.globalAlpha = Math.max(0, 1 - p);
           ctx.fillStyle = i % 2 === 0 ? '#ffffff' : snap.clearFx.color;
@@ -283,34 +286,36 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
     }
   }
 
-  // Danger flashing border
+  // Subtle refined danger glow at top edge
   if (snap.danger && !snap.over) {
-    const pulse = 0.45 + 0.55 * Math.abs(Math.sin(simTime * 11));
-    ctx.strokeStyle = `rgba(255, 45, 65, ${pulse.toFixed(2)})`;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, bw - 4, bh - 4);
+    const pulse = 0.28 + 0.32 * Math.abs(Math.sin(simTime * 10));
+    const dg = ctx.createLinearGradient(0, 0, 0, cellSize * 4);
+    dg.addColorStop(0, `rgba(255, 45, 65, ${pulse.toFixed(2)})`);
+    dg.addColorStop(1, 'rgba(255, 45, 65, 0)');
+    ctx.fillStyle = dg;
+    ctx.fillRect(0, 0, bw, cellSize * 4);
   }
 
-  // Action & Combo Banner (T-SPIN DOUBLE, QUAD!, BACK-TO-BACK!)
+  // Clean Floating Action Banner (T-SPIN DOUBLE, B2B QUAD, COMBO — zero box!)
   if (snap.banner) {
     const dt = simTime - snap.banner.t;
     if (dt >= 0 && dt < 1.15) {
       const prog = dt / 1.15;
       const alpha = prog > 0.72 ? (1 - prog) / 0.28 : 1;
-      const sc = prog < 0.14 ? 0.72 + (prog / 0.14) * 0.36 : 1.08 - (prog - 0.14) * 0.08;
+      const sc = prog < 0.14 ? 0.76 + (prog / 0.14) * 0.32 : 1.08 - (prog - 0.14) * 0.08;
       ctx.save();
-      ctx.translate(bw / 2, bh * 0.36 - prog * 28);
+      ctx.translate(bw / 2, bh * 0.36 - prog * 26);
       ctx.scale(sc, sc);
       ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       ctx.font = 'italic 900 28px "Trebuchet MS", sans-serif';
-      ctx.strokeStyle = '#081024'; ctx.lineWidth = 8;
+      ctx.strokeStyle = 'rgba(8,12,24,0.92)'; ctx.lineWidth = 7;
       ctx.strokeText(snap.banner.text, 0, -10);
       ctx.fillStyle = snap.banner.color || '#ffd700';
       ctx.fillText(snap.banner.text, 0, -10);
       if (snap.banner.subtext) {
-        ctx.font = '900 18px "Trebuchet MS", sans-serif';
-        ctx.strokeStyle = '#081024'; ctx.lineWidth = 5;
+        ctx.font = '800 17px "Trebuchet MS", sans-serif';
+        ctx.strokeStyle = 'rgba(8,12,24,0.92)'; ctx.lineWidth = 4.5;
         ctx.strokeText(snap.banner.subtext, 0, 17);
         ctx.fillStyle = '#ffffff';
         ctx.fillText(snap.banner.subtext, 0, 17);
@@ -319,50 +324,52 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
     }
   }
 
-  // K.O. Stamp Overlay!
+  // Clean K.O. Editorial Stamp Overlay (no chunky border!)
   if (snap.over) {
-    ctx.fillStyle = 'rgba(12, 8, 20, 0.56)';
+    ctx.fillStyle = 'rgba(10, 12, 20, 0.62)';
     ctx.fillRect(0, 0, bw, bh);
     ctx.save();
     ctx.translate(bw / 2, bh / 2);
-    ctx.rotate(-0.14);
-    ctx.fillStyle = '#ff1744';
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 5;
-    drawRoundedRect(ctx, -84, -42, 168, 84, 16);
-    ctx.fill(); ctx.stroke();
-    ctx.font = 'italic 900 54px "Trebuchet MS", sans-serif';
+    ctx.rotate(-0.10);
+    ctx.font = 'italic 900 68px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText('K.O.', 0, 2);
+    ctx.strokeStyle = '#090c14'; ctx.lineWidth = 12;
+    ctx.strokeText('K.O.', 0, 0);
+    ctx.fillStyle = '#ff384f';
+    ctx.fillText('K.O.', 0, 0);
     ctx.restore();
   }
+  ctx.restore(); // end clip
+
+  // Refined 1px glass edge stroke
+  ctx.strokeStyle = snap.over
+    ? 'rgba(255,56,79,0.65)'
+    : (isSlowMoFocus ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.14)');
+  ctx.lineWidth = isSlowMoFocus ? 2 : 1.25;
+  drawRoundedRect(ctx, 0, 0, bw, bh, 8);
+  ctx.stroke();
 
   ctx.restore(); // end well
 
-  // Right Flank: 3-Piece NEXT Tower + SENT counter
+  // --- FLOATING CONTAINER-LESS NEXT PIECES & SENT METRIC ---
   if (showNext) {
-    const nx = wellX + bw + 8;
-    ctx.fillStyle = '#0c1222';
-    drawRoundedRect(ctx, nx, wellY, nextW, 214, 10);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.font = '900 13px sans-serif';
-    ctx.textAlign = 'center'; ctx.fillStyle = '#9db4db';
-    ctx.fillText('NEXT', nx + nextW / 2, wellY + 18);
-    const ms = Math.max(9, Math.floor(cellSize * 0.42));
+    const nx = wellX + bw + 10;
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = '700 12px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = 'rgba(210, 224, 248, 0.52)';
+    ctx.fillText('NEXT', nx + nextW / 2, wellY + 14);
+    const ms = Math.max(9, Math.floor(cellSize * 0.40));
     for (let i = 0; i < Math.min(3, snap.next.length); i++) {
-      drawMiniPiece(ctx, snap.next[i], nx + nextW / 2, wellY + 56 + i * 56, i === 0 ? ms + 2 : ms);
+      drawMiniPiece(ctx, snap.next[i], nx + nextW / 2, wellY + 50 + i * 54, i === 0 ? ms + 2 : ms);
     }
-
-    // SENT pill below NEXT
-    ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    drawRoundedRect(ctx, nx, wellY + 226, nextW, 68, 10);
-    ctx.fill();
-    ctx.font = '900 12px sans-serif'; ctx.fillStyle = '#9db4db';
-    ctx.fillText('SENT', nx + nextW / 2, wellY + 244);
-    ctx.font = '900 22px sans-serif'; ctx.fillStyle = accent;
-    ctx.fillText(`+${snap.sent}`, nx + nextW / 2, wellY + 272);
+    ctx.font = '700 11px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = 'rgba(210, 224, 248, 0.48)';
+    ctx.fillText('SENT', nx + nextW / 2, wellY + 236);
+    ctx.font = '900 22px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = accent;
+    ctx.fillText(`+${snap.sent}`, nx + nextW / 2, wellY + 260);
+    ctx.restore();
   }
 
   ctx.restore();

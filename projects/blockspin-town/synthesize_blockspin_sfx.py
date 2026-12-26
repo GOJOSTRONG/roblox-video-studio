@@ -154,15 +154,20 @@ def build_sfx(dur, matches, sync, out_wav):
     n = int(math.ceil(dur * SR))
     fbuf = [0.0] * (n * 2)
 
-    # 1. Montage story cue SFX (exact VO timestamps!)
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_random_win"])
-    stamp_sfx(fbuf, n, "quarter_clink", sync["t_cat_quarter"])
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_mayor_flex"])
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_briggs_flex"])
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_tom_pro"])
-    stamp_sfx(fbuf, n, "penny_ping", sync["t_gary_penny"] + 0.35)
-    stamp_sfx(fbuf, n, "garbage_in", sync["t_age10_bot"] + 1.2, side=1)
-    stamp_sfx(fbuf, n, "ko", sync["t_age10_bot"] + 3.8, side=1)
+    # 1. Gary-first home losses & town comparison SFX (exact VO timestamps!)
+    t_gp = sync["t_gary_play"]
+    stamp_sfx(fbuf, n, "harddrop", t_gp + 0.45, side=1)
+    stamp_sfx(fbuf, n, "harddrop", t_gp + 1.05, side=1)
+    stamp_sfx(fbuf, n, "garbage_out", t_gp + 1.85, side=2)
+    stamp_sfx(fbuf, n, "garbage_in", t_gp + 2.45, side=1)
+    stamp_sfx(fbuf, n, "ko", sync.get("t_boom_loss", t_gp + 3.6), side=1)
+    stamp_sfx(fbuf, n, "penny_ping", sync.get("t_boom_loss", t_gp + 3.6) + 0.75)
+
+    stamp_sfx(fbuf, n, "cash_pop", sync["t_compare_1"] + 1.6)
+    stamp_sfx(fbuf, n, "quarter_clink", sync["t_cat_quarter"] + 1.15)
+    stamp_sfx(fbuf, n, "cash_pop", sync["t_compare_2"] + 0.4)
+    stamp_sfx(fbuf, n, "cash_pop", sync["t_briggs_flex"] + 0.5)
+    stamp_sfx(fbuf, n, "cash_pop", sync["t_tom_pro"] + 0.6)
 
     # 3-2-1-GO! Countdown right at start of s07_tourney_start -> GO horn exact on "GO!"
     t_go = sync.get("t_go_word", sync["t_tourney_start"] + 0.65)
