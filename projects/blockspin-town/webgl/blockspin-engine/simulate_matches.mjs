@@ -270,16 +270,10 @@ function simulateAuthenticTournament1v1() {
   // Lock slow-mo ramps directly onto Gary's REAL organic 4-line clears + REAL organic K.O.!
   const big1 = run.bigClearsP1AfterSwitch[0];
   const big2 = run.bigClearsP1AfterSwitch[1];
-  const labelFor = (b, fallback) => {
-    if (b.tspin) return 'SPIN CLEAR!';
-    if (b.cleared === 4) return b.b2b ? 'GIANT CLEAR!' : 'FOUR-LINE CLEAR!';
-    if (b.cleared === 3) return 'TRIPLE CLEAR!';
-    return fallback;
-  };
   const slomoMarks = [
-    { simT: big1.t, pre: 0.30, post: 0.30, label: labelFor(big1, 'FOUR-LINE CLEAR!'), focusSide: 1 },
-    { simT: big2.t, pre: 0.30, post: 0.30, label: 'GIANT CLEAR!', focusSide: 1 },
-    { simT: run.koTime, pre: 0.30, post: 0.35, label: 'K.O.!', focusSide: 1, isKO: true },
+    { simT: big1.t, pre: 0.30, post: 0.30, label: '4-ROW CLEAR!', focusSide: 1 },
+    { simT: big2.t, pre: 0.30, post: 0.30, label: '4-ROW CLEAR!', focusSide: 1 },
+    { simT: run.koTime, pre: 0.30, post: 0.35, label: 'KNOCKED OUT!', focusSide: 1, isKO: true },
   ];
 
   // Build smooth 1.0x -> 0.20x -> 1.0x time-warp table across the real simulation!
@@ -349,11 +343,13 @@ function simulateAuthenticTournament1v1() {
 }
 
 // =============================================================================
-// RUN ALL 8 100% AUTHENTIC MECHANICS-BASED MATCHES
+// RUN ALL 10 100% AUTHENTIC MECHANICS-BASED MATCHES (4 DISTINCT AGE DEFEATS!)
 // =============================================================================
 
 const rAge10 = runAuthenticDuoMatch({ seed: 105, p1Prof: 'clumsy', p2Prof: 'expert', holdAfterKoSec: 1.5 });
-const rProg  = runAuthenticDuoMatch({ seed: 100, p1Prof: 'hard',   p2Prof: 'expert', holdAfterKoSec: 1.5 });
+const rAge14 = runAuthenticDuoMatch({ seed: 404, p1Prof: 'easy',   p2Prof: 'expert', holdAfterKoSec: 1.4 });
+const rAge16 = runAuthenticDuoMatch({ seed: 501, p1Prof: 'hard',   p2Prof: 'expert', holdAfterKoSec: 1.4 });
+const rAge18 = runAuthenticDuoMatch({ seed: 604, p1Prof: 'hard',   p2Prof: 'godly',  holdAfterKoSec: 1.6 });
 const rYel   = runAuthenticDuoMatch({ seed: 100, p1Prof: 'hard',   p2Prof: 'easy',   p1WinDollars: 120,    p1BoltColor: '#58f09c', p1WinBanner: 'WIN!', holdAfterKoSec: 1.8 });
 const rCat   = runAuthenticDuoMatch({ seed: 101, p1Prof: 'cat_paw',p2Prof: 'clumsy', p1WinDollars: 0.25,   p1BoltColor: '#ffbe44', p1WinBanner: 'PAW WIN!', holdAfterKoSec: 1.8 });
 const rMay   = runAuthenticDuoMatch({ seed: 201, p1Prof: 'hard',   p2Prof: 'easy',   p1WinDollars: 5000,   p1BoltColor: '#ffd248', p1WinBanner: 'WIN!', holdAfterKoSec: 1.7 });
@@ -363,8 +359,10 @@ const rTom   = runAuthenticDuoMatch({ seed: 100, p1Prof: 'godly',  p2Prof: 'hard
 const output = {
   generatedAt: new Date().toISOString(),
   engineMode: 'pure-mechanics-zero-cheat',
-  garyAge10: sliceAuthenticWindow(rAge10, 8.0),
-  garyProgress: sliceAuthenticWindow(rProg, 12.0),
+  garyAge10: sliceAuthenticWindow(rAge10, 7.6),
+  garyAge14: sliceAuthenticWindow(rAge14, 3.8),
+  garyAge16: sliceAuthenticWindow(rAge16, 4.4),
+  garyAge18: sliceAuthenticWindow(rAge18, 4.6),
   yellowWin: sliceAuthenticWindow(rYel, 4.67),
   catWin: sliceAuthenticWindow(rCat, 4.50),
   mayorWin: sliceAuthenticWindow(rMay, 4.17),
@@ -375,10 +373,10 @@ const output = {
 
 const outPath = path.join(SIM_DIR, 'matches-timeline.json');
 fs.writeFileSync(outPath, JSON.stringify(output));
-console.log(`[OK] Simulated ALL 8 PURE-MECHANICS BlockSpin matches (zero cheats!) -> ${outPath}`);
-for (const k of ['garyAge10', 'garyProgress', 'yellowWin', 'catWin', 'mayorWin', 'briggsWin', 'tomWin', 'tournament1v1']) {
+console.log(`[OK] Simulated ALL 10 PURE-MECHANICS BlockSpin matches (zero cheats!) -> ${outPath}`);
+for (const k of ['garyAge10', 'garyAge14', 'garyAge16', 'garyAge18', 'yellowWin', 'catWin', 'mayorWin', 'briggsWin', 'tomWin', 'tournament1v1']) {
   const m = output[k];
-  console.log(`  ${k.padEnd(15)} winner=P${m.winner}  ${m.frames.length} frames (${m.duration}s)`);
+  console.log(`  ${k.padEnd(15)} winner=P${m.winner}  winT=${m.winT ?? m.koMatchVt}s  ${m.frames.length} frames (${m.duration}s)`);
 }
 for (const m of output.tournament1v1.slomoMarks) {
   console.log(`    [REAL SLOMO] ${m.label} @ simT=${m.simT}s -> matchVt=${m.matchVt}s`);

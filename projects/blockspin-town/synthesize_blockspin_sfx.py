@@ -69,27 +69,28 @@ def add_noise(buf, n, t0, dur, amp=0.25, decay=8.0, hp=False, pan=0.0):
 
 
 def stamp_cash_register(buf, n, t, tier="small"):
-    """Authentic zero-copyright mechanical Cash Register Ka-Ching! + bill flutter + metallic bell!"""
-    # 1. Crisp mechanical drawer slide click + paper bill flutter
-    add_noise(buf, n, t, 0.09, amp=0.28, decay=11.0, hp=True, pan=-0.15)
-    add_tone(buf, n, t, 0.055, 290, 620, amp=0.24, wave_type="square", decay=14.0, pan=-0.15)
-    # 2. Classic bright metallic cash-register double bell CHING!
-    bell_t = t + 0.075
-    add_tone(buf, n, bell_t, 0.42, 2093.0, 2093.0, amp=0.38, wave_type="sine", decay=4.6, pan=0.15)
-    add_tone(buf, n, bell_t, 0.36, 4186.0, 4186.0, amp=0.22, wave_type="sine", decay=5.8, pan=0.15)
-    add_tone(buf, n, bell_t + 0.045, 0.48, 2637.0, 2637.0, amp=0.40, wave_type="sine", decay=4.2, pan=0.20)
+    """Unmistakable punchy zero-copyright Cash Register CHA-CHING! + paper bill rain flutter!"""
+    # 1. Crisp mechanical CHA- drawer snap + register gear zip
+    add_noise(buf, n, t, 0.085, amp=0.38, decay=10.0, hp=True, pan=-0.18)
+    add_tone(buf, n, t, 0.055, 310, 740, amp=0.34, wave_type="square", decay=13.0, pan=-0.18)
+    # 2. Classic bright metallic cash-register double bell CHING-CHING!
+    bell_t = t + 0.072
+    add_tone(buf, n, bell_t, 0.48, 2093.0, 2093.0, amp=0.52, wave_type="sine", decay=4.0, pan=0.15)
+    add_tone(buf, n, bell_t, 0.40, 4186.0, 4186.0, amp=0.32, wave_type="sine", decay=5.2, pan=0.15)
+    add_tone(buf, n, bell_t + 0.048, 0.54, 2637.0, 2637.0, amp=0.56, wave_type="sine", decay=3.8, pan=0.22)
+    add_tone(buf, n, bell_t + 0.048, 0.44, 5274.0, 5274.0, amp=0.24, wave_type="sine", decay=5.0, pan=0.22)
     if tier in ("med", "big", "pro", "million"):
-        # Crisp crisp bill-stack count flutter!
-        reps = 3 if tier == "med" else (5 if tier == "big" else (7 if tier == "pro" else 12))
+        # Paper bill flutter shower matching raining dollar bills!
+        reps = 4 if tier == "med" else (6 if tier == "big" else (9 if tier == "pro" else 16))
         for j in range(reps):
             bt = bell_t + 0.08 + j * 0.055
-            add_noise(buf, n, bt, 0.045, amp=0.22, decay=15.0, hp=True, pan=(j % 2 - 0.5) * 0.5)
-            add_tone(buf, n, bt, 0.24, 1568.0 + j * 140.0, 1568.0 + j * 145.0, amp=0.22, wave_type="sine", decay=5.2, pan=(j % 2 - 0.5) * 0.5)
+            add_noise(buf, n, bt, 0.050, amp=0.26, decay=14.0, hp=True, pan=(j % 2 - 0.5) * 0.6)
+            add_tone(buf, n, bt, 0.26, 1568.0 + j * 120.0, 1568.0 + j * 125.0, amp=0.24, wave_type="sine", decay=5.0, pan=(j % 2 - 0.5) * 0.6)
     if tier == "million":
-        # Colossal $1,000,000 Jackpot Bell Cascade + Crowd Roar!
+        # Colossal $1,000,000 Double CHA-CHING! + Jackpot Bill Rain Cascade!
         for j, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0, 2637.0, 3136.0, 3520.0)):
-            add_tone(buf, n, bell_t + 0.04 + j * 0.06, 0.55, f, f * 1.01, amp=0.30, wave_type="sine", decay=3.4, pan=(j % 2 - 0.5) * 0.6)
-        add_noise(buf, n, bell_t + 0.12, 2.40, amp=0.24, decay=1.2, hp=False, pan=0.0)
+            add_tone(buf, n, bell_t + 0.04 + j * 0.06, 0.58, f, f * 1.01, amp=0.34, wave_type="sine", decay=3.2, pan=(j % 2 - 0.5) * 0.6)
+        add_noise(buf, n, bell_t + 0.12, 2.50, amp=0.26, decay=1.2, hp=False, pan=0.0)
 
 
 def stamp_sfx(buf, n, kind, t, side=0, extra=0):
@@ -153,48 +154,48 @@ def build_sfx(dur, matches, sync, out_wav):
     n = int(math.ceil(dur * SR))
     fbuf = [0.0] * (n * 2)
 
-    # 1. Gary Age 10 bot losses -> Gary training progress (Age 14 -> 18) SFX!
-    t10 = sync["t_gary_age10"]
-    stamp_sfx(fbuf, n, "harddrop", t10 + 3.2, side=1)
-    stamp_sfx(fbuf, n, "garbage_in", t10 + 4.4, side=1)
-    stamp_sfx(fbuf, n, "ko", sync["t_boom10"], side=1)
+    # 1. ALL FOUR DISTINCT GARY AGE DEFEATS (Age 10, Age 14, Age 16, Age 18 -> 4 real K.O.s!)
+    for ko_key, pre_clear in (
+        ("t_age10_ko", False),
+        ("t_age14_ko", True),
+        ("t_age16_ko", True),
+        ("t_age18_ko", True),
+    ):
+        tk = sync[ko_key]
+        if pre_clear:
+            stamp_sfx(fbuf, n, "clear2", tk - 0.85, side=1)
+        stamp_sfx(fbuf, n, "garbage_in", tk - 0.32, side=1)
+        stamp_sfx(fbuf, n, "ko", tk, side=1)
+        stamp_sfx(fbuf, n, "sad_zero", tk + 0.25)
 
-    tp = sync["t_gary_progress"]
-    for dt_c in (1.4, 2.3, 3.3, 4.4, 5.5, 6.6):
-        stamp_sfx(fbuf, n, "harddrop", tp + dt_c, side=1)
-    stamp_sfx(fbuf, n, "clear2", tp + 3.6, side=1)
-    stamp_sfx(fbuf, n, "clear3", tp + 5.7, side=1)
-    stamp_sfx(fbuf, n, "ko", sync["t_gary_progress_end"] - 2.6, side=1)
-    stamp_sfx(fbuf, n, "sad_zero", sync["t_gary_progress_end"] - 1.5)
-
-    # 2. ALL-CHARACTER 2-SCREEN MONTAGE WINS + JUICY CASH REGISTER SOUNDS ON EVERY SINGLE WIN!
+    # 2. EVERY WINNING CHARACTER GETS AN EXACT WIN-SYNCED CHA-CHING! ON THEIR REAL K.O. FRAME!
     # Sir Yellow Man ($120 win!)
-    stamp_sfx(fbuf, n, "clear3", sync["t_yellow_ko"] - 0.35, side=1)
+    stamp_sfx(fbuf, n, "clear3", sync["t_yellow_ko"] - 0.28, side=1)
     stamp_sfx(fbuf, n, "ko", sync["t_yellow_ko"], side=2)
-    stamp_cash_register(fbuf, n, sync["t_yellow_ko"] + 0.14, "small")
+    stamp_cash_register(fbuf, n, sync["t_yellow_ko"] + 0.08, "small")
 
-    # King Tuna Cat ($0.25 paw-slap win!)
-    stamp_sfx(fbuf, n, "harddrop", sync["t_cat_ko"] - 0.35, side=1)
+    # Lucky Calico Cat ($0.25 paw win -> coin clink + CHA-CHING!)
+    stamp_sfx(fbuf, n, "harddrop", sync["t_cat_ko"] - 0.30, side=1)
     stamp_sfx(fbuf, n, "ko", sync["t_cat_ko"], side=2)
-    stamp_sfx(fbuf, n, "quarter_clink", sync["t_cat_ko"] + 0.10)
+    stamp_sfx(fbuf, n, "quarter_clink", sync["t_cat_ko"] + 0.06)
 
-    # Mayor Sterling ($5,000 win!)
-    tm_win = sync["t_montage_m"] + 1.55
-    stamp_sfx(fbuf, n, "clear4", tm_win - 0.30, side=1)
+    # Mayor Sterling ($5,000 win -> CHA-CHING!)
+    tm_win = sync["t_mayor_ko"]
+    stamp_sfx(fbuf, n, "clear4", tm_win - 0.28, side=1)
     stamp_sfx(fbuf, n, "ko", tm_win, side=2)
-    stamp_cash_register(fbuf, n, tm_win + 0.12, "med")
+    stamp_cash_register(fbuf, n, tm_win + 0.08, "med")
 
-    # Briggs ($25,000 win!)
-    tb_win = sync["t_briggs_m"] + 1.75
-    stamp_sfx(fbuf, n, "clear3", tb_win - 0.30, side=1)
+    # Briggs ($25,000 win -> CHA-CHING!)
+    tb_win = sync["t_briggs_ko"]
+    stamp_sfx(fbuf, n, "clear3", tb_win - 0.28, side=1)
     stamp_sfx(fbuf, n, "ko", tb_win, side=2)
-    stamp_cash_register(fbuf, n, tb_win + 0.12, "big")
+    stamp_cash_register(fbuf, n, tb_win + 0.08, "big")
 
-    # Commander Tom ($100,000 win!)
-    tt_win = sync["t_tom_m"] + 1.85
-    stamp_sfx(fbuf, n, "clear4", tt_win - 0.30, side=1)
+    # Commander Tom ($100,000 win -> booming CHA-CHING! + raining money!)
+    tt_win = sync["t_tom_ko"]
+    stamp_sfx(fbuf, n, "clear4", tt_win - 0.28, side=1)
     stamp_sfx(fbuf, n, "ko", tt_win, side=2)
-    stamp_cash_register(fbuf, n, tt_win + 0.12, "pro")
+    stamp_cash_register(fbuf, n, tt_win + 0.08, "pro")
 
     # Briggs $1,000,000 Bet Cash Stack Slap!
     stamp_cash_register(fbuf, n, sync["t_briggs_bet"] + 7.2, "big")
@@ -236,10 +237,11 @@ def build_sfx(dur, matches, sync, out_wav):
             last_click = vt
         stamp_sfx(fbuf, n, et, vt, side=ev.get("side", 0), extra=ev.get("combo", 0))
 
-    # 4. Final $1,000,000 Phone Drop + Colossal Million-Dollar Cash Jackpot Cascade!
+    # 4. Final $1,000,000 Instant CHA-CHING on K.O. + Phone Drop + Colossal Million-Dollar Jackpot Cascade!
+    stamp_cash_register(fbuf, n, sync["t_ko_word"] + 0.08, "big")
     tv = sync["t_victory"]
     stamp_sfx(fbuf, n, "harddrop", tv + 1.55)
-    stamp_cash_register(fbuf, n, tv + 4.40, "million")
+    stamp_cash_register(fbuf, n, tv + 4.20, "million")
 
     pcm = array.array("h", [0] * (n * 2))
     for i in range(n * 2):

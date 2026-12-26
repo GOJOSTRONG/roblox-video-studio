@@ -7,7 +7,7 @@
     {
       "id": "s01_drone_hook",
       "tag": "town_drone_intro",
-      "text": "In this town, one game decides how rich you get: BlockSpin. Win a match, walk away with real money, and the best players sit on mountains of cash.",
+      "text": "In this town, one puzzle game decides how rich you get: BlockSpin. Fill full rows of falling blocks to clear them, push gray blocks onto the other player's screen until they hit the top, and you win real money!",
       "rate": "+19%",
       "pitch": "+38Hz",
       "pause": 0.34
@@ -15,31 +15,31 @@
     {
       "id": "s02_gary_age10",
       "tag": "gary_age10_bot_loss",
-      "text": "Then there's me. Gary. Sitting in my room with zero dollars. Ever since I was ten, I've played at home against a bot—and lost. Wrong drop after wrong drop, gray blocks slamming to the ceiling—boom, knocked out!",
+      "text": "Then there's me. Gary. Stuck in my room with zero dollars. Ever since I was ten, I've played at home against a computer bot—and lost. Wrong drops stacked up fast, gray blocks pushed me to the top—knocked out!",
       "rate": "+18%",
       "pitch": "+36Hz",
-      "pause": 0.32
+      "pause": 0.34
     },
     {
       "id": "s03_gary_progress",
-      "tag": "gary_bot_progress_years",
-      "text": "So I kept practicing. Fourteen, sixteen, eighteen—my fingers got faster, my clears got cleaner, I started fighting back through red warning stacks—yet that stubborn bot still matched every move and beat me by one second. Eight whole years... still zero dollars.",
+      "tag": "gary_ages_14_16_18_losses",
+      "text": "At fourteen, I tried again—still lost! At sixteen, my hands got way faster, clearing rows cleanly—yet the bot STILL knocked me out! At eighteen, I pushed the bot almost to the top—and STILL lost by one second! Eight whole years... still zero dollars.",
       "rate": "+19%",
       "pitch": "+38Hz",
       "pause": 0.42
     },
     {
       "id": "s04_montage_yellow_cat",
-      "tag": "yellow_and_cat_2screen_wins",
-      "text": "Meanwhile, outside my window, everybody makes winning look easy! Random guy Sir Yellow Man drops one clean combo—K.O., a hundred and twenty bucks! Even King Tuna, an actual cat, slaps one paw down, knocks someone out, and walks off with a shiny quarter! A cat wins cash faster than me!",
+      "tag": "yellow_and_calico_wins",
+      "text": "Meanwhile, outside my window, everybody makes winning look easy! Random guy Sir Yellow Man clears a quick streak—knocked out, one hundred twenty dollars! Even Lucky Calico, an actual cat, taps one paw down, outlasts a panicked player, and wins a shiny quarter! A cat wins cash faster than me!",
       "rate": "+21%",
       "pitch": "+42Hz",
       "pause": 0.38
     },
     {
       "id": "s05_montage_mountains",
-      "tag": "mayor_briggs_tom_mountains",
-      "text": "Mayor Sterling stacks five thousand dollars before breakfast. Rich boy Briggs sits on twenty-five thousand, cruising through matches with flashy moves. And pro legend Commander Tom? One hundred thousand a match—surrounded by literal mountains of money!",
+      "tag": "mayor_briggs_tom_raining_cash",
+      "text": "Mayor Sterling wins five thousand dollars before breakfast. Rich boy Briggs racks up twenty-five thousand, cruising through matches with huge stacks of cash. And pro legend Commander Tom? One hundred thousand a win—with money raining over huge mountains of cash!",
       "rate": "+20%",
       "pitch": "+40Hz",
       "pause": 0.40
@@ -47,15 +47,15 @@
     {
       "id": "s06_briggs_1m_bet",
       "tag": "briggs_underestimates_1m_bet",
-      "text": "When Briggs saw my empty zero-dollar wallet in the town square, he laughed so hard the whole crowd joined in. Lost to a bot since age ten?! he sneered. Even a stray cat beats you! Look—I'm so sure you'll lose, I'll bet one million dollars right now! Beat me once onstage, and it's all yours!",
+      "text": "When Briggs saw my empty zero-dollar wallet in the town square, he laughed so hard the whole crowd joined in. Lost to a bot since age ten?! he teased. Even a cat beats you! Look—I'm so sure you'll lose, I'll bet one million dollars right now! Beat me once onstage, and it's all yours!",
       "rate": "+21%",
       "pitch": "+42Hz",
       "pause": 0.44
     },
     {
       "id": "s07_final_phase1",
-      "tag": "final_1m_phase1_briggs_lead",
-      "text": "Three, two, one, GO! Briggs came out laughing, slamming fast lines and throwing gray walls straight up my screen until my blocks hit the ceiling! Everybody yelled it was already over!",
+      "tag": "final_1m_phase1_struggling",
+      "text": "Three, two, one, GO! Briggs came out laughing, clearing rows super fast and pushing gray blocks halfway up my screen! I was struggling just to stay alive, and the whole crowd yelled it was already over!",
       "rate": "+22%",
       "pitch": "+42Hz",
       "pause": 0.10
@@ -67,16 +67,16 @@
     },
     {
       "id": "s08_truth_slomo",
-      "tag": "hidden_bot_reveal_and_slomo",
-      "text": "Wait a second... Briggs feels slow! Everyone in town only played easy rookie bots. For eight years in my room, the bot pushing me every single night was the strongest hidden bot in the whole game! Watch this—clean four-line clear! Wiped out everything! Back-to-back giant clear—sending a massive wall straight across to Briggs!",
+      "tag": "hidden_bot_reveal_and_clean_comeback",
+      "text": "Wait a second... Briggs feels slow! Everyone in town only played the easy bots. For eight years in my room, I was losing to the hardest hidden bot in the whole game! Now watch me clean this up—four full rows gone at once! Four more clears in a row! And another four-row clear pushing Briggs straight to the top!",
       "rate": "+21%",
       "pitch": "+42Hz",
       "pause": 0.34
     },
     {
       "id": "s09_victory_1m",
-      "tag": "epic_1m_victory",
-      "text": "One last spin—K.O.! Briggs dropped his phone onto the cobblestones, Mayor Sterling's jaw hit the ground, Commander Tom gave me a crisp salute—and my zero dollars just turned into one million dollars!",
+      "tag": "epic_1m_raining_cash_victory",
+      "text": "One last drop—knocked out! Briggs dropped his phone on the ground, Mayor Sterling's jaw fell open, Commander Tom gave me a big salute—and my zero dollars just turned into one million dollars!",
       "rate": "+19%",
       "pitch": "+40Hz",
       "pause": 1.60

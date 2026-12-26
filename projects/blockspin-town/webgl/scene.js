@@ -11,7 +11,6 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createPowerAuraVFX } from '/assets/vfx/anime_power_vfx.js';
 import { drawBlockSpinBoard } from './blockspin-engine/renderer.js';
 
 const params = new URLSearchParams(location.search);
@@ -216,7 +215,7 @@ const FACES = {}, PHONE_TEX = {}, CHARS = {}, PHONES = {}, SETS = {}, MONEY = {}
 let VO_WORDS = [], CAP_CHUNKS = [], SEG = {}, DUR = 105.0;
 let MATCHES = null, SYNC = null;
 let skyDayMat, skyDuskMat, skyDomeMesh;
-let auraCyan, auraGold, confettiMeshes = [], runningSparks = [];
+let homeWinMats = {}, rainingBills = [], confettiMeshes = [];
 let lastFocusPt = new THREE.Vector3(0, 2.2, 0);
 let currentActiveChars = [];
 
@@ -293,6 +292,46 @@ function buildMoneyProps3D() {
 
   // 6. $1,000,000 Bet & Grand Victory — COLOSSAL Million-Dollar Pyramid Mountain!
   MONEY.million = makePyramid('Million1M', 18, 9, 6, 0, 0);
+
+  // 7. 84 Double-Sided 3D Fluttering Green $100 Dollar Bills for Raining Money (ZERO fire effects!)
+  const billPlaneGeo = new THREE.PlaneGeometry(0.62, 0.30);
+  const billRainMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.45, side: THREE.DoubleSide });
+  for (let i = 0; i < 84; i++) {
+    const bm = new THREE.Mesh(billPlaneGeo, billRainMat);
+    bm.name = 'VFX_MoneyBill';
+    bm.userData = {
+      ox: (((i * 1.73) % 1.0) - 0.5) * 2.0,
+      oz: (((i * 2.41) % 1.0) - 0.5) * 2.0,
+      spd: 1.55 + (i % 7) * 0.28,
+      ph: i * 0.63,
+      sway: 0.35 + (i % 5) * 0.14,
+      rx: 2.2 + (i % 4) * 0.8,
+      ry: 1.8 + (i % 5) * 0.6,
+    };
+    bm.visible = false;
+    scene.add(bm);
+    rainingBills.push(bm);
+  }
+}
+
+function showRainingMoney(t, count, cx = 0, cz = 0, spreadX = 4.6, spreadZ = 3.2, yTop = 8.4, speedMult = 1.0) {
+  const n = Math.min(count, rainingBills.length);
+  for (let i = 0; i < n; i++) {
+    const b = rainingBills[i], u = b.userData;
+    b.visible = true;
+    const fallH = yTop + 0.6;
+    const y = yTop - ((t * u.spd * speedMult + u.ph * 1.7) % fallH);
+    b.position.set(
+      cx + u.ox * spreadX + Math.sin(t * 2.8 + u.ph) * u.sway,
+      Math.max(0.08, y),
+      cz + u.oz * spreadZ + Math.cos(t * 2.1 + u.ph) * (u.sway * 0.6),
+    );
+    b.rotation.set(
+      Math.sin(t * u.rx + u.ph) * 0.95,
+      t * u.ry + u.ph,
+      Math.cos(t * 2.4 + u.ph) * 0.75,
+    );
+  }
 }
 
 // =============================================================================
@@ -410,74 +449,36 @@ function attachPhoneBetweenHands(phone, rig, tiltX = -0.20, forwardPush = 0.16) 
   phone.visible = true;
 }
 
-function wrapGalaCatAsset(gltfScene, galaFaceImg) {
-  const root = new THREE.Group(); root.name = 'Char_KingTuna';
+function wrapLuckyCalico3D(gltfScene) {
+  const root = new THREE.Group(); root.name = 'Char_LuckyCalico';
   const holder = new THREE.Group(); root.add(holder); holder.add(gltfScene);
 
-  // Composite user's authentic gala_cat_face.png (transparent RGBA) onto warm ginger-orange cat fur!
-  const fc = document.createElement('canvas'); fc.width = 512; fc.height = 512;
-  const fctx = fc.getContext('2d');
-  const ftex = new THREE.CanvasTexture(fc);
-  ftex.colorSpace = THREE.SRGBColorSpace;
-  ftex.flipY = false; // glTF UV convention!
-
-  const drawCatFace = (smug = false) => {
-    fctx.fillStyle = '#ff9a36';
-    fctx.fillRect(0, 0, 512, 512);
-    if (galaFaceImg) fctx.drawImage(galaFaceImg, 0, 0, 512, 512);
-    if (smug) {
-      // Subtle smug brow tilt after winning the shiny quarter!
-      fctx.strokeStyle = '#6b2f06'; fctx.lineWidth = 10; fctx.lineCap = 'round';
-      fctx.beginPath(); fctx.moveTo(118, 166); fctx.lineTo(192, 180); fctx.stroke();
-      fctx.beginPath(); fctx.moveTo(394, 166); fctx.lineTo(320, 180); fctx.stroke();
-    }
-    ftex.needsUpdate = true;
-  };
-  drawCatFace(false);
-
-  let pawFR = null, tail = null;
+  let pawFR = null, tail = null, eyesNormal = null, eyesWin = null;
   gltfScene.traverse((o) => {
-    if (o.isMesh) {
-      o.castShadow = true; o.receiveShadow = true;
-      o.material = o.material.clone();
-      const mn = o.material.name || '';
-      if (/Face/i.test(mn)) {
-        o.material.map = ftex;
-        o.material.color.set('#ffffff');
-        o.material.roughness = 0.52;
-      } else if (/Bell/i.test(mn) || /Bell/i.test(o.name)) {
-        o.material.color.set('#ffd248');
-        o.material.metalness = 0.72;
-        o.material.roughness = 0.24;
-      } else {
-        o.material.color.set('#ff9a36');
-        o.material.roughness = 0.58;
-      }
-    }
-    if (/Paw_0\.3_-0\.28/i.test(o.name)) pawFR = o;
-    else if (/Tail/i.test(o.name)) tail = o;
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    if (o.name === 'LuckyCalico_Paw_FR') pawFR = o;
+    else if (o.name === 'LuckyCalico_Tail') tail = o;
+    else if (o.name === 'LuckyCalico_Eyes_Normal') eyesNormal = o;
+    else if (o.name === 'LuckyCalico_Eyes_Win') eyesWin = o;
   });
 
   gltfScene.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(gltfScene);
   if (Number.isFinite(box.min.y)) holder.position.y = -box.min.y;
-  root.scale.setScalar(1.36);
+  root.scale.setScalar(1.08);
 
-  const pawBaseY = pawFR ? pawFR.position.y : 0.12;
-  const tailBaseRotY = tail ? tail.rotation.y : 0;
-  let curSmug = null;
+  if (eyesWin) eyesWin.visible = false;
+  let curWin = false;
   return {
     root,
-    name: 'KingTuna',
-    pawFR: pawFR || { rotation: { x: 0 }, position: { y: 0.12 } },
-    tail: tail || { rotation: { y: 0 } },
-    pawBaseY,
-    tailBaseRotY,
-    setFace(key) {
-      const wantSmug = key === 'cat_smug_quarter';
-      if (curSmug === wantSmug) return;
-      curSmug = wantSmug;
-      drawCatFace(wantSmug);
+    name: 'LuckyCalico',
+    pawFR: pawFR || { rotation: { x: 0 }, position: { y: 0.34 } },
+    tail: tail || { rotation: { z: 0 } },
+    setWinFace(isWin) {
+      if (curWin === isWin) return;
+      curWin = isWin;
+      if (eyesNormal) eyesNormal.visible = !isWin;
+      if (eyesWin) eyesWin.visible = isWin;
     },
   };
 }
@@ -598,7 +599,14 @@ function buildSets() {
   const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.35, 8.5, 14), wallMat); rightW.position.set(5.8, 4.25, 1.5); home.add(rightW);
   const baseB = new THREE.Mesh(new THREE.BoxGeometry(14, 0.34, 0.42), trimMat); baseB.position.set(0, 0.17, -4.35); home.add(baseB);
   const winFrame = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.7, 0.18), trimMat); winFrame.position.set(0, 4.4, -4.18); home.add(winFrame);
-  const winGlass = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 2.3), new THREE.MeshBasicMaterial({ map: makeSkyDomeTex('#5aa2e8', '#a8d6fa', '#ffdca8') })); winGlass.position.set(0, 4.4, -4.08); home.add(winGlass);
+  homeWinMats = {
+    morning: new THREE.MeshBasicMaterial({ map: makeSkyDomeTex('#5aa2e8', '#a8d6fa', '#ffdca8') }),
+    afternoon: new THREE.MeshBasicMaterial({ map: makeSkyDomeTex('#4d92dc', '#9ecbf4', '#ffe29e') }),
+    sunset: new THREE.MeshBasicMaterial({ map: makeSkyDomeTex('#664682', '#d46c5c', '#ffb668') }),
+    night: new THREE.MeshBasicMaterial({ map: makeSkyDomeTex('#0d1630', '#1a284e', '#2c3d68') }),
+  };
+  const winGlass = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 2.3), homeWinMats.morning); winGlass.position.set(0, 4.4, -4.08); home.add(winGlass);
+  SETS.homeWinGlass = winGlass;
   const winH = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.10, 0.22), trimMat); winH.position.set(0, 4.4, -4.08); home.add(winH);
   const winV = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.4, 0.22), trimMat); winV.position.set(0, 4.4, -4.08); home.add(winV);
   for (const cx of [-1.85, 1.85]) { const cu = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.2, 0.24), new THREE.MeshStandardMaterial({ color: '#42618a', roughness: 0.85 })); cu.position.set(cx, 4.2, -4.02); home.add(cu); }
@@ -641,22 +649,12 @@ function buildSets() {
   stage.add(makeTree(-8.4, -7.8, 1.1)); stage.add(makeTree(8.4, -7.8, 1.1));
   stage.add(makeLampPost(-6.5, -6.2)); stage.add(makeLampPost(6.5, -6.2));
 
-  for (let i = 0; i < 20; i++) {
-    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.75, 0.06), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? '#58d5ff' : '#ffd573', transparent: true, opacity: 0.75 }));
-    sp.name = 'VFX_Spark'; sp.userData = { x: ((i * 1.87) % 10) - 5, z: -2.2 - (i % 4) * 0.9, spd: 3.4 + (i % 4) * 1.2, ph: i * 0.51 };
-    sp.visible = false; stage.add(sp); runningSparks.push(sp);
-  }
   const confCols = ['#38b862', '#ffd248', '#58f09c', '#ffffff', '#38b862'];
   for (let i = 0; i < 48; i++) {
     const cf = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.16), new THREE.MeshBasicMaterial({ color: confCols[i % 5], side: THREE.DoubleSide }));
     cf.name = 'VFX_Confetti'; cf.userData = { x: ((i * 2.17) % 10) - 5, z: ((i * 1.31) % 6) - 3, spd: 1.6 + (i % 5) * 0.45, ph: i * 0.7 };
     cf.visible = false; stage.add(cf); confettiMeshes.push(cf);
   }
-
-  auraCyan = createPowerAuraVFX({ preset: 'cyan', scale: 0.56 });
-  auraCyan.group.traverse((o) => { o.name = 'VFX_Aura'; }); auraCyan.group.visible = false; stage.add(auraCyan.group);
-  auraGold = createPowerAuraVFX({ preset: 'gold', scale: 0.64 });
-  auraGold.group.traverse((o) => { o.name = 'VFX_Aura'; }); auraGold.group.visible = false; stage.add(auraGold.group);
 
   stage.visible = false; scene.add(stage); SETS.stage = stage;
 }
@@ -732,38 +730,6 @@ function drawCompact2ScreenOverlay(frame, opts) {
     ctx.lineTo(bx, by); ctx.stroke();
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-  }
-  ctx.restore();
-}
-
-function drawEmoticon(x, y, kind, t, scale = 1.0) {
-  const bob = Math.sin(t * 8.5) * 6, pulse = 1.0 + Math.sin(t * 11.0) * 0.05;
-  ctx.save(); ctx.translate(x, y + bob); ctx.scale(scale * pulse, scale * pulse);
-  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
-  ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
-  ctx.shadowBlur = 0;
-  if (kind === 'sweat') {
-    ctx.fillStyle = '#38b6ff'; ctx.beginPath(); ctx.moveTo(0, -19); ctx.quadraticCurveTo(16, 4, 0, 18); ctx.quadraticCurveTo(-16, 4, 0, -19); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-4, 4, 3.5, 0, Math.PI * 2); ctx.fill();
-  } else if (kind === 'laugh') {
-    ctx.fillStyle = '#ffd042'; ctx.beginPath(); ctx.arc(0, 0, 23, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#1b2030'; ctx.lineWidth = 3.5;
-    ctx.beginPath(); ctx.arc(-8, -5, 5, Math.PI, 0); ctx.stroke(); ctx.beginPath(); ctx.arc(8, -5, 5, Math.PI, 0); ctx.stroke();
-    ctx.fillStyle = '#3a1622'; ctx.beginPath(); ctx.arc(0, 5, 10, 0, Math.PI); ctx.fill();
-    ctx.fillStyle = '#3dc8ff'; ctx.beginPath(); ctx.arc(-18, 2, 4.5, 0, Math.PI * 2); ctx.arc(18, 2, 4.5, 0, Math.PI * 2); ctx.fill();
-  } else if (kind === 'rage') {
-    ctx.strokeStyle = '#ef3248'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
-    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ctx.beginPath(); ctx.moveTo(sx * 15, sy * 5); ctx.quadraticCurveTo(sx * 6, sy * 6, sx * 5, sy * 15); ctx.stroke(); }
-  } else if (kind === 'bolt') {
-    ctx.fillStyle = '#00c8ff'; ctx.beginPath(); ctx.moveTo(5, -20); ctx.lineTo(-12, 2); ctx.lineTo(0, 2); ctx.lineTo(-7, 20); ctx.lineTo(13, -4); ctx.lineTo(2, -4); ctx.closePath(); ctx.fill();
-  } else if (kind === 'panic') {
-    ctx.fillStyle = '#ef3248'; ctx.font = '900 34px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!!', 0, 2);
-  } else if (kind === 'quarter') {
-    ctx.fillStyle = '#dce4f0'; ctx.strokeStyle = '#7c8ca4'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1b2436'; ctx.font = '900 18px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('25¢', 0, 1);
-  } else if (kind === 'money') {
-    ctx.fillStyle = '#25b864'; ctx.beginPath(); ctx.roundRect(-21, -13, 42, 26, 6); ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 22px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, 1);
   }
   ctx.restore();
 }
@@ -858,8 +824,8 @@ function hideAll() {
   for (const k of Object.keys(PHONES)) PHONES[k].visible = false;
   for (const k of Object.keys(MONEY)) MONEY[k].visible = false;
   SETS.town.visible = false; SETS.home.visible = false; SETS.stage.visible = false; SETS.cafeTable.visible = false;
-  auraCyan.group.visible = false; auraGold.group.visible = false; homeLampLight.intensity = 0.0;
-  for (const sp of runningSparks) sp.visible = false;
+  homeLampLight.intensity = 0.0;
+  for (const bm of rainingBills) bm.visible = false;
   for (const cf of confettiMeshes) cf.visible = false;
   currentActiveChars = [];
 }
@@ -886,8 +852,53 @@ function updateSceneAt(t) {
   camera.aspect = isSplitHighlight ? (W / TOP_H) : (W / H);
   camera.updateProjectionMatrix();
 
+  const renderAgeLossBeat = (label, simObj, segStart, segEnd, cfg) => {
+    SETS.home.visible = true;
+    SETS.homeWinGlass.material = homeWinMats[cfg.sky];
+    scene.fog = new THREE.FogExp2(cfg.fog, 0.013);
+    hemi.intensity = cfg.hemi; sunLight.intensity = cfg.sun; homeLampLight.intensity = cfg.lamp;
+
+    const u = clamp((t - segStart) / Math.max(0.1, segEnd - segStart));
+    const lt = clamp(u * (simObj.duration - 0.05), 0, simObj.duration - 0.05);
+    const f = getSimFrame(simObj, lt);
+    const postKoDt = f.p1.over ? Math.max(0, lt - (simObj.winT || simObj.duration * 0.65)) : 0;
+    const face = f.p1.over ? (postKoDt > 0.72 ? cfg.faceAfter : cfg.faceKo) : (u > 0.42 ? cfg.faceMid : cfg.faceStart);
+
+    const g = placeChar('gary', 0.0, 0, 0.8, cfg.rotY, face);
+    g.poseTwoHandPhone(t, f.p1.over ? 0.35 : cfg.playSpd, f.p1.over ? 'slump' : cfg.poseMode);
+    attachPhoneBetweenHands(PHONES.gary, g, -0.21, 0.18);
+
+    // Distinct camera transitions per age so every defeat feels fresh and unmistakable!
+    if (cfg.trans === 'zoomLeft') {
+      evalZoomThenLeft(u, cfg.camBase, [0.0, 0.72, 0.8]);
+    } else if (cfg.trans === 'slideRight') {
+      const enter = easeOut(clamp(u / 0.18));
+      const exit = u > 0.80 ? easeIO((u - 0.80) / 0.20) : 0;
+      camera.position.set(lerp(3.2, cfg.camBase[0], enter) + exit * 3.8, cfg.camBase[1], lerp(cfg.camBase[2] + 1.4, cfg.camBase[2], u));
+      lastFocusPt.set(lerp(1.4, 0.0, enter) + exit * 2.6, 0.72, 0.8);
+      camera.lookAt(lastFocusPt);
+    } else if (cfg.trans === 'pushLow') {
+      const exit = u > 0.80 ? easeIO((u - 0.80) / 0.20) : 0;
+      camera.position.set(lerp(-1.2, 0.2, easeIO(u)) - exit * 3.6, lerp(3.45, 2.95, easeIO(u)), lerp(10.4, 8.5, easeIO(u)));
+      lastFocusPt.set(-exit * 2.8, 0.74, 0.8);
+      camera.lookAt(lastFocusPt);
+    } else {
+      const enter = easeOut(clamp(u / 0.16));
+      const exit = u > 0.82 ? easeIO((u - 0.82) / 0.18) : 0;
+      camera.position.set(lerp(-2.4, 0.0, enter) - exit * 4.2, lerp(2.85, 3.15, u), lerp(9.8, 8.3, easeIO(u)));
+      lastFocusPt.set(lerp(-1.2, 0.0, enter) - exit * 3.2, 0.74, 0.8);
+      camera.lookAt(lastFocusPt);
+    }
+
+    overlayJob = () => {
+      const a = u > 0.82 ? (1 - (u - 0.82) / 0.18) : 1;
+      drawEditorialStat(label, '$0', cfg.accent, W / 2, 185, '', a);
+      drawCompact2ScreenOverlay(f, { leftLabel: 'GARY', rightLabel: 'BOT', leftAccent: cfg.accent, rightAccent: '#f5a642', alpha: a });
+    };
+  };
+
   if (t < s2.start) {
-    // --- ACT 1: "IN THIS TOWN" SUNLIT AERIAL DRONE INTRO (WITH MOUNTAINS OF CASH IN PLAZA!) ---
+    // --- ACT 1: "IN THIS TOWN" SUNLIT AERIAL DRONE INTRO (MOUNTAINS + FLOATING CASH!) ---
     SETS.town.visible = true; skyDomeMesh.material = skyDayMat;
     scene.fog = new THREE.FogExp2('#c6dff5', 0.0085); hemi.intensity = 1.15; sunLight.intensity = 1.95;
 
@@ -896,6 +907,7 @@ function updateSceneAt(t) {
     const b = placeChar('briggs', 3.4, 0, 1.8, -0.35, 'briggs_confident_pro'); b.poseTwoHandPhone(t + 1.0, 0.9, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
     showMoney('mountain25k', 5.0, 0, -2.4, 0.78);
     showMoney('piles5k', 0.2, 0, -4.2, 0.78);
+    showRainingMoney(t, 28, 0.6, -1.0, 6.5, 4.5, 9.5, 0.85);
 
     const u = easeIO(clamp((t - s1.start) / Math.max(0.1, s2.start - s1.start)));
     camera.position.set(lerp(-4.8, 0.2, u), lerp(14.2, 3.8, u), lerp(23.5, 11.2, u));
@@ -903,152 +915,144 @@ function updateSceneAt(t) {
     camera.lookAt(lastFocusPt);
 
   } else if (t < s3.start) {
-    // --- ACT 2A: GARY AT HOME (AGE 10, $0) — 2-SCREEN LOSS VS BOT! ---
-    SETS.home.visible = true; scene.fog = new THREE.FogExp2('#e8d9c4', 0.012);
-    hemi.intensity = 0.96; sunLight.intensity = 1.45; homeLampLight.intensity = 2.4;
+    // --- ACT 2A: GARY AGE 10 (MORNING BEDROOM — REAL CLUMSY LOSS #1!) ---
+    renderAgeLossBeat('Gary • Age 10', MATCHES.garyAge10, s2.start, s3.start, {
+      sky: 'morning', fog: '#eadcc8', hemi: 1.00, sun: 1.55, lamp: 1.6,
+      rotY: 0.08, playSpd: 1.4, poseMode: 'slump', trans: 'zoomLeft', camBase: [0.3, 3.2, 9.5],
+      faceStart: 'gary_clumsy_sweat', faceMid: 'gary_clumsy_sweat', faceKo: 'gary_shock_ko', faceAfter: 'gary_sad_penny',
+      accent: '#ff5268',
+    });
 
-    const lt = clamp((t - s2.start) * 0.92, 0, MATCHES.garyAge10.duration - 0.05);
-    const lf = getSimFrame(MATCHES.garyAge10, lt);
-    const g = placeChar('gary', 0.0, 0, 0.8, 0.08, lf.p1.over ? 'gary_sad_penny' : 'gary_clumsy_sweat');
-    g.poseTwoHandPhone(t, lf.p1.over ? 0.3 : 1.7, 'slump');
-    attachPhoneBetweenHands(PHONES.gary, g, -0.22, 0.18);
+  } else if (t < SYNC.t_age16) {
+    // --- ACT 2B: GARY AGE 14 (WARM AFTERNOON — DISTINCT TRANSITION + REAL LOSS #2!) ---
+    renderAgeLossBeat('Gary • Age 14', MATCHES.garyAge14, s3.start, SYNC.t_age16, {
+      sky: 'afternoon', fog: '#e2cfb4', hemi: 0.92, sun: 1.38, lamp: 2.2,
+      rotY: -0.10, playSpd: 1.8, poseMode: 'play', trans: 'slideRight', camBase: [-0.4, 3.1, 9.1],
+      faceStart: 'gary_determined_14', faceMid: 'gary_clumsy_sweat', faceKo: 'gary_shock_ko', faceAfter: 'gary_sad_penny',
+      accent: '#ff8a4c',
+    });
 
-    // Frame Gary in upper half so clean 2-screen (GARY vs BOT) sits unobstructed below!
-    camera.position.set(0.3, 3.2, 9.6);
-    lastFocusPt.set(0.0, 0.7, 0.8);
-    camera.lookAt(lastFocusPt);
-
-    overlayJob = () => {
-      drawEditorialStat('Gary • Age 10', '$0', '#ff6470', W / 2, 185);
-      drawEmoticon(240, 440, lf.p1.over ? 'panic' : 'sweat', t, 1.05);
-      drawCompact2ScreenOverlay(lf, { leftLabel: 'GARY', rightLabel: 'BOT', leftAccent: '#ff5268', rightAccent: '#f5a642' });
-    };
+  } else if (t < SYNC.t_age18) {
+    // --- ACT 2C: GARY AGE 16 (GOLDEN SUNSET — DISTINCT TRANSITION + REAL LOSS #3!) ---
+    renderAgeLossBeat('Gary • Age 16', MATCHES.garyAge16, SYNC.t_age16, SYNC.t_age18, {
+      sky: 'sunset', fog: '#c8a898', hemi: 0.80, sun: 1.05, lamp: 3.1,
+      rotY: 0.12, playSpd: 2.2, poseMode: 'focused', trans: 'pushLow', camBase: [0.4, 3.05, 8.8],
+      faceStart: 'gary_sweat_focus_16', faceMid: 'gary_sweat_focus_16', faceKo: 'gary_shock_ko', faceAfter: 'gary_sad_penny',
+      accent: '#58d5ff',
+    });
 
   } else if (t < s4.start) {
-    // --- ACT 2B: GARY TRAINING PROGRESS VS BOT SCREEN TIME (AGE 14 -> 16 -> 18, STILL $0!) ---
-    SETS.home.visible = true; scene.fog = new THREE.FogExp2('#d6c6b2', 0.013);
-    hemi.intensity = 0.86; sunLight.intensity = 1.18; homeLampLight.intensity = 3.2;
-
-    const progU = clamp((t - s3.start) / Math.max(0.1, s4.start - s3.start));
-    const ageLabel = progU < 0.34 ? 'Gary • Age 14' : (progU < 0.68 ? 'Gary • Age 16' : 'Gary • Age 18');
-    const lt = clamp(progU * (MATCHES.garyProgress.duration - 0.05), 0, MATCHES.garyProgress.duration - 0.05);
-    const pf = getSimFrame(MATCHES.garyProgress, lt);
-
-    const g = placeChar('gary', 0.0, 0, 0.8, 0.06, pf.p1.over ? 'gary_sad_penny' : 'gary_fierce_focus');
-    g.poseTwoHandPhone(t, pf.p1.over ? 0.4 : 2.3, 'focused');
-    attachPhoneBetweenHands(PHONES.gary, g, -0.20, 0.18);
-
-    camera.position.set(lerp(0.6, -0.5, progU), 3.15, lerp(9.4, 8.5, progU));
-    lastFocusPt.set(0.0, 0.72, 0.8);
-    camera.lookAt(lastFocusPt);
-
-    overlayJob = () => {
-      drawEditorialStat(ageLabel, '$0', '#58d5ff', W / 2, 185);
-      drawEmoticon(835, 430, pf.p1.over ? 'sweat' : 'bolt', t, 1.05);
-      drawCompact2ScreenOverlay(pf, { leftLabel: 'GARY', rightLabel: 'BOT', leftAccent: '#58d5ff', rightAccent: '#ff5268' });
-    };
+    // --- ACT 2D: GARY AGE 18 (MIDNIGHT LAMP — ULTRA-CLOSE REAL LOSS #4!) ---
+    renderAgeLossBeat('Gary • Age 18', MATCHES.garyAge18, SYNC.t_age18, s4.start, {
+      sky: 'night', fog: '#525870', hemi: 0.62, sun: 0.48, lamp: 4.6,
+      rotY: 0.04, playSpd: 2.6, poseMode: 'focused', trans: 'midnight', camBase: [0.0, 3.05, 8.5],
+      faceStart: 'gary_fierce_focus', faceMid: 'gary_struggle_grit', faceKo: 'gary_close_heartbreak_18', faceAfter: 'gary_sad_penny',
+      accent: '#58d5ff',
+    });
 
   } else if (t < SYNC.t_cat_start) {
-    // --- ACT 3A: SIR YELLOW MAN ($120) — SMALL BILL STACK + 2-SCREEN K.O. WIN! ---
+    // --- ACT 3A: SIR YELLOW MAN ($120) — CASH STACK + RAINING BILLS + 2-SCREEN REAL K.O.! ---
     SETS.town.visible = true; skyDomeMesh.material = skyDayMat;
     scene.fog = new THREE.FogExp2('#c6dff5', 0.0085); hemi.intensity = 1.15; sunLight.intensity = 1.95;
 
     const u = clamp((t - s4.start) / Math.max(0.1, SYNC.t_cat_start - s4.start));
     const wf = getSimFrame(MATCHES.yellowWin, clamp(u * (MATCHES.yellowWin.duration - 0.05), 0, MATCHES.yellowWin.duration - 0.05));
-    const y = placeChar('yellow', 0, 0, 1.2, 0.12, 'yellow_hype_win');
-    y.poseTwoHandPhone(t, 1.2, 'flex'); attachPhoneBetweenHands(PHONES.yellow, y);
+    const y = placeChar('yellow', 0, 0, 1.2, 0.12, wf.p2.over ? 'yellow_hype_win' : 'yellow_focused_play');
+    y.poseTwoHandPhone(t, 1.2, wf.p2.over ? 'flex' : 'play'); attachPhoneBetweenHands(PHONES.yellow, y);
     showMoney('small120', 2.0, 0, 0.4, 1.25);
+    if (wf.p2.over) showRainingMoney(t, 20, 0, 0.8, 3.6, 2.2, 7.6, 1.0);
 
     evalZoomThenLeft(u, [0.4, 3.1, 9.2], [0, 0.85, 1.2]);
 
     overlayJob = () => {
       const a = u > 0.80 ? (1 - (u - 0.80) / 0.20) : 1;
       drawEditorialStat('Sir Yellow Man', wf.p2.over ? '$120' : '$0', '#58f09c', W / 2, 185, '', a);
-      if (wf.p2.over && u < 0.80) drawEmoticon(805, 430, 'money', t, 1.12);
       drawCompact2ScreenOverlay(wf, { leftLabel: 'SIR YELLOW', rightLabel: 'OPPONENT', leftAccent: '#58f09c', rightAccent: '#9eb2d4', alpha: a });
     };
 
   } else if (t < s5.start) {
-    // --- ACT 3B: KING TUNA CAT ($0.25) — 3D SILVER QUARTER + 2-SCREEN PAW K.O. WIN! ---
+    // --- ACT 3B: LUCKY CALICO 3D CAT ($0.25) — REPO VOXEL CAT + QUARTER + REAL 2-SCREEN WIN! ---
     SETS.town.visible = true; SETS.cafeTable.visible = true; skyDomeMesh.material = skyDayMat;
-    scene.fog = new THREE.FogExp2('#c6dff5', 0.0085);
+    scene.fog = new THREE.FogExp2('#c6dff5', 0.0085); hemi.intensity = 1.15; sunLight.intensity = 1.95;
 
     const u = clamp((t - SYNC.t_cat_start) / Math.max(0.1, s5.start - SYNC.t_cat_start));
     const catT = clamp(u * (MATCHES.catWin.duration - 0.05), 0, MATCHES.catWin.duration - 0.05);
     const cf = getSimFrame(MATCHES.catWin, catT);
-    const pawSlap = snap(catT, 1.05, 0.18);
+    const pawSlap = snap(catT, 1.15, 0.20);
 
-    const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.22, 1.04, 0.68); cat.root.rotation.set(0, 0.22, 0);
-    cat.setFace(cf.p2.over ? 'cat_smug_quarter' : 'cat_derpy_paw');
-    cat.pawFR.position.y = cat.pawBaseY + (catT < 1.0 ? 0.22 : lerp(0.22, 0.0, pawSlap));
-    cat.pawFR.rotation.x = catT < 1.0 ? -0.55 : lerp(-0.55, 0.10, pawSlap);
-    cat.tail.rotation.y = cat.tailBaseRotY + Math.sin(t * 7.0) * 0.34;
+    const cat = CHARS.luckyCalico; cat.root.visible = true;
+    cat.root.position.set(-0.22, 1.04, 0.72); cat.root.rotation.set(0, 0.24, 0);
+    cat.setWinFace(cf.p2.over);
+    cat.pawFR.rotation.x = catT < 1.1 ? -0.65 : lerp(-0.65, 0.12, pawSlap);
+    cat.tail.rotation.z = Math.sin(t * 7.5) * 0.22;
     currentActiveChars.push(cat);
 
     PHONES.cat.visible = true; PHONES.cat.position.set(0.76, 1.24, 1.32); PHONES.cat.rotation.set(-0.90, -0.32, 0.16);
-    if (cf.p2.over) showMoney('quarter', -1.48, 1.48, 0.68, 1.42);
+    if (cf.p2.over) {
+      showMoney('quarter', -1.48, 1.48, 0.72, 1.42);
+      showRainingMoney(t, 10, 0, 0.5, 3.2, 1.8, 7.2, 0.85);
+    }
 
     evalZoomThenLeft(u, [0.3, 3.25, 7.6], [0, 0.85, 0.85]);
 
     overlayJob = () => {
       const a = u > 0.82 ? (1 - (u - 0.82) / 0.18) : 1;
-      drawEditorialStat('King Tuna', cf.p2.over ? '$0.25' : '$0', '#ffbe44', W / 2, 185, '', a);
-      if (cf.p2.over && u < 0.82) drawEmoticon(805, 420, 'quarter', t, 1.15);
-      drawCompact2ScreenOverlay(cf, { leftLabel: 'KING TUNA', rightLabel: 'OPPONENT', leftAccent: '#ffbe44', rightAccent: '#9eb2d4', alpha: a });
+      drawEditorialStat('Lucky Calico', cf.p2.over ? '$0.25' : '$0', '#ffbe44', W / 2, 185, '', a);
+      drawCompact2ScreenOverlay(cf, { leftLabel: 'LUCKY CALICO', rightLabel: 'OPPONENT', leftAccent: '#ffbe44', rightAccent: '#9eb2d4', alpha: a });
     };
 
   } else if (t < SYNC.t_briggs_m) {
-    // --- ACT 3C: MAYOR STERLING ($5,000) — TWIN MONEY PILES + 2-SCREEN K.O. WIN! ---
+    // --- ACT 3C: MAYOR STERLING ($5,000) — TWIN MONEY PILES + RAINING BILLS + REAL K.O.! ---
     SETS.town.visible = true; skyDomeMesh.material = skyDayMat;
-    scene.fog = new THREE.FogExp2('#c6dff5', 0.0085);
+    scene.fog = new THREE.FogExp2('#c6dff5', 0.0085); hemi.intensity = 1.15; sunLight.intensity = 1.95;
 
     const u = clamp((t - s5.start) / Math.max(0.1, SYNC.t_briggs_m - s5.start));
     const mf = getSimFrame(MATCHES.mayorWin, clamp(u * (MATCHES.mayorWin.duration - 0.05), 0, MATCHES.mayorWin.duration - 0.05));
-    const m = placeChar('mayor', 0, 0, -4.8, -0.08, 'sterling_proud_flex');
+    const m = placeChar('mayor', 0, 0, -4.8, -0.08, mf.p2.over ? 'sterling_proud_flex' : 'sterling_announcer_grin');
     m.poseTwoHandPhone(t, 0.8, 'flex'); attachPhoneBetweenHands(PHONES.mayor, m);
     showMoney('piles5k', 0, 0, -5.0, 1.05);
+    if (mf.p2.over) showRainingMoney(t, 36, 0, -4.6, 4.4, 2.6, 8.0, 1.05);
 
     evalZoomThenLeft(u, [-0.5, 3.15, 4.2], [0, 0.85, -4.8]);
 
     overlayJob = () => {
       const a = u > 0.80 ? (1 - (u - 0.80) / 0.20) : 1;
       drawEditorialStat('Mayor Sterling', mf.p2.over ? '$5,000' : '$0', '#ffd248', W / 2, 185, '', a);
-      if (mf.p2.over && u < 0.80) drawEmoticon(265, 430, 'money', t, 1.12);
       drawCompact2ScreenOverlay(mf, { leftLabel: 'STERLING', rightLabel: 'CHALLENGER', leftAccent: '#ffd248', rightAccent: '#9eb2d4', alpha: a });
     };
 
   } else if (t < SYNC.t_tom_m) {
-    // --- ACT 3D: RICH BOY BRIGGS ($25,000) — TOWERING MONEY MOUNTAIN + 2-SCREEN K.O. WIN! ---
+    // --- ACT 3D: RICH BOY BRIGGS ($25,000) — TOWERING MONEY MOUNTAIN + HEAVY CASH RAIN! ---
     SETS.town.visible = true; skyDomeMesh.material = skyDayMat;
-    scene.fog = new THREE.FogExp2('#c6dff5', 0.0085);
+    scene.fog = new THREE.FogExp2('#c6dff5', 0.0085); hemi.intensity = 1.15; sunLight.intensity = 1.95;
 
     const u = clamp((t - SYNC.t_briggs_m) / Math.max(0.1, SYNC.t_tom_m - SYNC.t_briggs_m));
     const bf = getSimFrame(MATCHES.briggsWin, clamp(u * (MATCHES.briggsWin.duration - 0.05), 0, MATCHES.briggsWin.duration - 0.05));
-    const b = placeChar('briggs', 0, 0, 1.6, 0.14, 'briggs_confident_pro');
+    const b = placeChar('briggs', 0, 0, 1.6, 0.14, bf.p2.over ? 'briggs_laugh_mock' : 'briggs_confident_pro');
     b.poseTwoHandPhone(t * 1.2, 1.3, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
     showMoney('mountain25k', 0, 0, -2.4, 1.08);
+    showRainingMoney(t, bf.p2.over ? 56 : 24, 0, 0.4, 4.8, 3.2, 8.4, 1.15);
 
     evalZoomThenLeft(u, [0.5, 3.25, 10.6], [0, 0.9, 1.4]);
 
     overlayJob = () => {
       const a = u > 0.80 ? (1 - (u - 0.80) / 0.20) : 1;
       drawEditorialStat('Briggs', bf.p2.over ? '$25,000' : '$0', '#c77dff', W / 2, 185, '', a);
-      if (bf.p2.over && u < 0.80) drawEmoticon(815, 430, 'money', t, 1.18);
       drawCompact2ScreenOverlay(bf, { leftLabel: 'BRIGGS', rightLabel: 'CHALLENGER', leftAccent: '#c77dff', rightAccent: '#9eb2d4', alpha: a });
     };
 
   } else if (t < s6.start) {
-    // --- ACT 3E: PRO COMMANDER TOM ($100,000) — MASSIVE TWIN MONEY MOUNTAINS + 2-SCREEN PRO K.O.! ---
+    // --- ACT 3E: PRO COMMANDER TOM ($100,000) — MASSIVE TWIN MOUNTAINS + RAINING MONEY STORM (ZERO FIRE!) ---
     SETS.stage.visible = true; SETS.podLeft.visible = false; SETS.podRight.visible = false;
     skyDomeMesh.material = skyDuskMat; scene.fog = new THREE.FogExp2('#3a3e60', 0.009);
-    hemi.intensity = 1.05; sunLight.intensity = 1.70;
+    hemi.intensity = 1.12; sunLight.intensity = 1.80;
 
     const u = clamp((t - SYNC.t_tom_m) / Math.max(0.1, s6.start - SYNC.t_tom_m));
     const tfm = getSimFrame(MATCHES.tomWin, clamp(u * (MATCHES.tomWin.duration - 0.05), 0, MATCHES.tomWin.duration - 0.05));
-    const tm = placeChar('tom', 0, 0, 1.5, 0.0, 'tom_stoic_pro');
+    const tm = placeChar('tom', 0, 0, 1.5, 0.0, tfm.p2.over ? 'tom_impressed_salute' : 'tom_focused_play');
     tm.poseTwoHandPhone(t * 0.8, 0.9, 'focused'); attachPhoneBetweenHands(PHONES.tom, tm);
-    showMoney('twin100k', 0, 0, -0.6, 1.02);
-    auraGold.group.visible = true; auraGold.group.position.set(0, 0, 0.75); auraGold.update(t, 0.72);
+    showMoney('twin100k', 0, 0, -0.6, 1.06);
+    showRainingMoney(t, tfm.p2.over ? 76 : 44, 0, 0.6, 5.5, 3.6, 8.8, 1.25);
 
     evalZoomThenLeft(u, [0.0, 3.3, 11.2], [0, 0.95, 1.2]);
 
@@ -1063,29 +1067,27 @@ function updateSceneAt(t) {
     SETS.town.visible = true; skyDomeMesh.material = skyDuskMat;
     scene.fog = new THREE.FogExp2('#4a4c6e', 0.009); hemi.intensity = 1.08; sunLight.intensity = 1.75;
 
-    const g = placeChar('gary', -1.85, 0, 1.4, 0.45, 'gary_nervous');
-    g.poseTwoHandPhone(t, 0.4, 'slump'); attachPhoneBetweenHands(PHONES.gary, g);
+    const u = easeIO(clamp((t - s6.start) / Math.max(0.1, s7.start - s6.start)));
+    const g = placeChar('gary', -1.85, 0, 1.4, 0.45, u > 0.50 ? 'gary_annoyed_glare' : 'gary_nervous');
+    g.poseTwoHandPhone(t, 0.4, u > 0.50 ? 'focused' : 'slump'); attachPhoneBetweenHands(PHONES.gary, g);
 
-    const b = placeChar('briggs', 1.75, 0, 1.4, -0.50, 'briggs_laugh_mock');
+    const b = placeChar('briggs', 1.75, 0, 1.4, -0.50, u > 0.48 ? 'briggs_arrogant_bet' : 'briggs_laugh_mock');
     b.poseTwoHandPhone(t, 1.2, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
 
-    // Colossal $1,000,000 Money Mountain sitting directly behind Briggs as his cocky bet!
     showMoney('million', 0.1, 0, -3.6, 0.92);
+    showRainingMoney(t, 38, 0.1, -1.8, 5.2, 3.2, 8.6, 0.92);
 
-    const u = easeIO(clamp((t - s6.start) / Math.max(0.1, s7.start - s6.start)));
     camera.position.set(lerp(0.6, -0.2, u), 3.1, lerp(11.6, 10.2, u));
     lastFocusPt.set(0.0, 2.15, 0.6);
     camera.lookAt(lastFocusPt);
 
     overlayJob = () => {
       if (u > 0.46) drawEditorialStat("Briggs' Bet", '$1,000,000', '#ffd248', W / 2, 235);
-      drawEmoticon(825, 575, 'laugh', t, 1.22);
-      drawEmoticon(235, 600, 'rage', t, 1.12);
     };
 
   } else if (isSplitHighlight) {
     // =========================================================================
-    // ACT 4 & 5: 22% TOP 3D TOWN PAVILION ($1M MOUNTAIN BEHIND!) / 78% 2-SCREEN 1v1!
+    // ACT 4 & 5: 22% TOP 3D PAVILION ($1M MOUNTAIN + RICH FACES + RAINING CASH, ZERO FIRE!) / 78% 2-SCREEN!
     // =========================================================================
     SETS.stage.visible = true; SETS.podLeft.visible = true; SETS.podRight.visible = true;
     skyDomeMesh.material = skyDuskMat;
@@ -1095,42 +1097,46 @@ function updateSceneAt(t) {
     const isSlomo = tf.speed < 0.82;
 
     scene.fog = new THREE.FogExp2(isDrop ? '#141a2c' : '#2a3350', 0.010);
-    hemi.intensity = isDrop ? 0.78 : 1.08; sunLight.intensity = isDrop ? 1.15 : 1.65;
+    hemi.intensity = isDrop ? 0.85 : 1.12; sunLight.intensity = isDrop ? 1.25 : 1.75;
 
-    // The $1,000,000 Prize Mountain gleaming center-stage behind the players!
     showMoney('million', 0.0, 0, -5.2, 0.68);
+    if (tf.p2.over) showRainingMoney(t, 72, 0, -1.5, 5.8, 3.5, 6.2, 1.35);
+    else if (isPhase2 && tf.p1.sent >= 6) showRainingMoney(t, 30, 0, -2.5, 5.2, 2.8, 5.8, 1.0);
 
-    const gFace = isDrop ? 'gary_locked_in' : (isPhase2 ? 'gary_fierce_focus' : 'gary_nervous');
-    const bFace = tf.p2.over ? 'briggs_jaw_drop_shock' : (isPhase2 ? (tf.p2.danger ? 'briggs_panic_sweat' : 'briggs_confident_pro') : 'briggs_laugh_mock');
+    // Expressive dynamic faces on ALL FOUR characters matching the exact live board state!
+    const gFace = tf.p2.over ? 'gary_epic_grin'
+      : (isDrop ? 'gary_locked_in'
+      : (isPhase2 ? 'gary_fierce_focus'
+      : (tf.p2.sent >= 3 ? 'gary_struggle_grit' : 'gary_nervous')));
+    const bFace = tf.p2.over ? 'briggs_jaw_drop_shock'
+      : (isPhase2 ? (tf.p2.danger || tf.p1.sent >= 12 ? 'briggs_panic_sweat' : (tf.p1.sent >= 4 ? 'briggs_confused_uhoh' : 'briggs_confident_pro'))
+      : (tf.p2.sent >= 4 ? 'briggs_laugh_mock' : 'briggs_confident_pro'));
+    const mFace = tf.p2.over ? 'sterling_jaw_drop'
+      : (isPhase2 ? (tf.p1.sent >= 7 ? 'sterling_amazed_wow' : 'sterling_skeptical')
+      : 'sterling_announcer_grin');
+    const tFace = tf.p2.over ? 'tom_impressed_salute'
+      : (isPhase2 ? (tf.p1.sent >= 7 ? 'tom_impressed_salute' : 'tom_intrigued_brow')
+      : 'tom_stoic_pro');
 
     const g = placeChar('gary', -3.2, 0, 0.25, 0.16, gFace);
-    g.poseTwoHandPhone(t, isPhase2 ? 2.1 : 0.9, isPhase2 ? 'focused' : 'play');
+    g.poseTwoHandPhone(t, isPhase2 ? 2.2 : 1.0, isPhase2 ? 'focused' : 'slump');
     attachPhoneBetweenHands(PHONES.gary, g);
 
     const b = placeChar('briggs', 3.2, 0, 0.25, -0.16, bFace);
     if (tf.p2.over) { b.poseShockDrop(t, SYNC.tourney_p2_end - 0.2); PHONES.briggs.visible = false; }
-    else { b.poseTwoHandPhone(t, isPhase2 ? 1.8 : 1.5, 'play'); attachPhoneBetweenHands(PHONES.briggs, b); }
+    else { b.poseTwoHandPhone(t, isPhase2 ? 1.9 : 1.5, 'play'); attachPhoneBetweenHands(PHONES.briggs, b); }
 
-    const m = placeChar('mayor', -2.1, 0, -3.5, 0.08, tf.p2.over ? 'sterling_jaw_drop' : 'sterling_announcer_grin'); m.resetPose();
-    const tm = placeChar('tom', 2.1, 0, -3.5, -0.08, isPhase2 ? 'tom_impressed_salute' : 'tom_stoic_pro'); tm.resetPose();
+    const m = placeChar('mayor', -2.1, 0, -3.5, 0.08, mFace); m.resetPose();
+    const tm = placeChar('tom', 2.1, 0, -3.5, -0.08, tFace); tm.resetPose();
 
-    if (isPhase2) {
-      auraCyan.group.visible = true; auraCyan.group.position.set(-3.2, 0, -0.40); auraCyan.update(t, isSlomo ? 1.15 : 0.78);
-      for (const sp of runningSparks) { sp.visible = true; sp.position.set(sp.userData.x, ((t * sp.userData.spd + sp.userData.ph) % 5.2), sp.userData.z); }
-    }
-
-    const camZ = isDrop ? 6.6 : (isSlomo ? 8.3 : 9.4);
+    const camZ = isDrop ? 6.4 : (isSlomo ? 8.3 : 9.4);
     const camX = isDrop ? -2.8 : (isSlomo ? -0.8 : 0.0);
     camera.position.set(camX, 2.38, camZ);
     lastFocusPt.set(isDrop ? -3.2 : 0.0, 2.02, 0.0);
     camera.lookAt(lastFocusPt);
 
     overlayJob = () => {
-      if (isPhase2 && isSlomo) drawSpeedLines(t, '#9eeeff', 0.24, 0, TOP_H);
-      if (!isDrop) {
-        drawEmoticon(102, 118, isPhase2 ? 'bolt' : 'sweat', t, 0.88);
-        drawEmoticon(978, 118, tf.p2.over ? 'panic' : (isPhase2 ? 'sweat' : 'laugh'), t, 0.88);
-      }
+      if (isPhase2 && isSlomo) drawSpeedLines(t, '#9eeeff', 0.22, 0, TOP_H);
 
       ctx.fillStyle = '#0b0f18'; ctx.fillRect(0, TOP_H, W, H - TOP_H);
       ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(0, TOP_H, W, 2);
@@ -1178,7 +1184,7 @@ function updateSceneAt(t) {
 
       ctx.save(); ctx.font = '700 20px "Trebuchet MS", "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(220, 232, 250, 0.62)';
-      ctx.fillText(`SENT +${tf.p1.sent}    •    KO  ${tf.p1.kos} – ${tf.p2.kos}    •    SENT +${tf.p2.sent}`, W / 2, 1344);
+      ctx.fillText(`GRAY SENT +${tf.p1.sent}    •    KO  ${tf.p1.kos} – ${tf.p2.kos}    •    GRAY SENT +${tf.p2.sent}`, W / 2, 1344);
       ctx.restore();
 
       const goWord = SYNC.t_go_word || (s7.start + 0.65);
@@ -1197,16 +1203,16 @@ function updateSceneAt(t) {
     };
 
   } else {
-    // --- ACT 6: PURE EPIC $1,000,000 VICTORY (COLOSSAL MOUNTAIN OF MONEY + PHONE DROP + SALUTE!) ---
+    // --- ACT 6: EPIC $1,000,000 RAINING CASH VICTORY (ZERO FIRE! 84 RAINING DOLLAR BILLS + $1M MOUNTAIN!) ---
     SETS.stage.visible = true; SETS.podLeft.visible = false; SETS.podRight.visible = false;
     skyDomeMesh.material = skyDuskMat; scene.fog = new THREE.FogExp2('#3a3e60', 0.0085);
-    hemi.intensity = 1.15; sunLight.intensity = 1.85;
+    hemi.intensity = 1.18; sunLight.intensity = 1.92;
 
     const v0 = s9.start + 1.35;
     const g = placeChar('gary', 0.15, 0, 1.8, 0.0, 'gary_epic_grin'); g.poseCheer(t);
 
-    // COLOSSAL $1,000,000 MOUNTAIN OF GREEN CASH BEHIND GARY!
-    showMoney('million', 0.15, 0, -2.8, 1.02);
+    showMoney('million', 0.15, 0, -2.8, 1.05);
+    showRainingMoney(t, 84, 0.0, 0.6, 5.8, 4.2, 9.2, 1.25);
 
     const b = placeChar('briggs', 2.45, 0, 0.9, -0.38, 'briggs_jaw_drop_shock'); b.poseShockDrop(t, v0);
     const dropDt = Math.max(0, t - v0);
@@ -1219,7 +1225,6 @@ function updateSceneAt(t) {
     const m = placeChar('mayor', -2.45, 0, 0.85, 0.38, 'sterling_jaw_drop'); m.poseShockDrop(t, v0);
     const tm = placeChar('tom', -1.85, 0, -1.25, 0.24, 'tom_impressed_salute'); tm.poseSalute();
 
-    auraGold.group.visible = true; auraGold.group.position.set(0.15, 0, 1.1); auraGold.update(t, 0.78);
     for (const cf of confettiMeshes) {
       cf.visible = true;
       const cy = 9.2 - ((t * cf.userData.spd + cf.userData.ph) % 9.4);
@@ -1234,8 +1239,6 @@ function updateSceneAt(t) {
 
     overlayJob = () => {
       drawEditorialStat('Gary', '$1,000,000', '#ffd248', W / 2, 235);
-      drawEmoticon(915, 620, 'panic', t, 1.08);
-      drawEmoticon(165, 620, 'panic', t + 0.3, 1.08);
     };
   }
 
@@ -1301,15 +1304,15 @@ window.renderDetailShot = (mode) => {
   hideAll(); SETS.town.visible = true; skyDomeMesh.material = skyDayMat; scene.fog = null;
   hemi.intensity = 1.15; sunLight.intensity = 1.85; camera.fov = 44; camera.aspect = W / H; camera.updateProjectionMatrix();
   const map = {
-    gary_twohand: () => { const c = placeChar('gary', 0, 0, 0, 0.14, 'gary_fierce_focus'); c.poseTwoHandPhone(1.0, 1.0, 'focused'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.3, 2.35, 4.4); lastFocusPt.set(0, 2.05, 0); },
-    briggs_mtn: () => { const c = placeChar('briggs', 0, 0, 0.8, -0.10, 'briggs_laugh_mock'); c.poseTwoHandPhone(0.8, 1.0, 'flex'); attachPhoneBetweenHands(PHONES.briggs, c); showMoney('mountain25k', 0, 0, -2.0, 1.05); camera.position.set(0.0, 2.8, 8.6); lastFocusPt.set(0, 2.0, 0); },
-    tom_twin_mtn: () => { const c = placeChar('tom', 0, 0, 0.8, 0.0, 'tom_impressed_salute'); c.poseSalute(); showMoney('twin100k', 0, 0, -1.0, 1.05); camera.position.set(0.0, 2.9, 10.6); lastFocusPt.set(0, 2.0, 0); },
-    million_mtn: () => { showMoney('million', 0, 0, 0, 0.95); camera.position.set(0.8, 3.8, 12.2); lastFocusPt.set(0, 2.2, 0); },
-    sterling_5k: () => { const c = placeChar('mayor', 0, 0, 0, 0.12, 'sterling_proud_flex'); c.poseTwoHandPhone(0.5, 0.6, 'flex'); attachPhoneBetweenHands(PHONES.mayor, c); showMoney('piles5k', 0, 0, -0.4, 1.0); camera.position.set(0.0, 2.6, 7.6); lastFocusPt.set(0, 1.9, 0); },
-    cat_quarter: () => { SETS.cafeTable.visible = true; const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.22, 1.04, 0.68); cat.root.rotation.set(0, 0.22, 0); cat.setFace('cat_smug_quarter'); PHONES.cat.visible = true; PHONES.cat.position.set(0.76, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.48, 1.48, 0.68, 1.42); camera.position.set(-0.1, 2.55, 5.4); lastFocusPt.set(-0.22, 1.95, 0.75); },
-    home_room_wide: () => { SETS.town.visible = false; SETS.home.visible = true; homeLampLight.intensity = 2.6; const c = placeChar('gary', -0.4, 0, 0.6, 0.15, 'gary_sad_penny'); c.poseTwoHandPhone(0.5, 0.5, 'slump'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.8, 3.3, 9.6); lastFocusPt.set(0, 2.2, -1.0); },
+    gary_struggle: () => { const c = placeChar('gary', 0, 0, 0, 0.14, 'gary_struggle_grit'); c.poseTwoHandPhone(1.0, 1.0, 'focused'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.3, 2.35, 4.4); lastFocusPt.set(0, 2.05, 0); },
+    briggs_laugh: () => { const c = placeChar('briggs', 0, 0, 0.8, -0.10, 'briggs_laugh_mock'); c.poseTwoHandPhone(0.8, 1.0, 'flex'); attachPhoneBetweenHands(PHONES.briggs, c); showMoney('mountain25k', 0, 0, -2.0, 1.05); showRainingMoney(1.2, 42, 0, 0, 4.2, 2.6, 7.6, 1.0); camera.position.set(0.0, 2.8, 8.6); lastFocusPt.set(0, 2.0, 0); },
+    tom_rain: () => { const c = placeChar('tom', 0, 0, 0.8, 0.0, 'tom_impressed_salute'); c.poseSalute(); showMoney('twin100k', 0, 0, -1.0, 1.05); showRainingMoney(2.1, 68, 0, 0, 5.2, 3.2, 8.2, 1.1); camera.position.set(0.0, 2.9, 10.6); lastFocusPt.set(0, 2.0, 0); },
+    million_mtn: () => { showMoney('million', 0, 0, 0, 0.95); showRainingMoney(1.5, 56, 0, 0, 5.5, 3.5, 8.6, 1.0); camera.position.set(0.8, 3.8, 12.2); lastFocusPt.set(0, 2.2, 0); },
+    sterling_wow: () => { const c = placeChar('mayor', 0, 0, 0, 0.12, 'sterling_amazed_wow'); c.poseTwoHandPhone(0.5, 0.6, 'flex'); attachPhoneBetweenHands(PHONES.mayor, c); showMoney('piles5k', 0, 0, -0.4, 1.0); camera.position.set(0.0, 2.6, 7.6); lastFocusPt.set(0, 1.9, 0); },
+    lucky_calico: () => { SETS.cafeTable.visible = true; const cat = CHARS.luckyCalico; cat.root.visible = true; cat.root.position.set(-0.22, 1.04, 0.72); cat.root.rotation.set(0, 0.24, 0); cat.setWinFace(false); PHONES.cat.visible = true; PHONES.cat.position.set(0.76, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.48, 1.48, 0.72, 1.42); camera.position.set(-0.1, 2.55, 5.2); lastFocusPt.set(-0.22, 1.95, 0.75); },
+    home_sunset: () => { SETS.town.visible = false; SETS.home.visible = true; SETS.homeWinGlass.material = homeWinMats.sunset; homeLampLight.intensity = 3.2; const c = placeChar('gary', -0.4, 0, 0.6, 0.15, 'gary_close_heartbreak_18'); c.poseTwoHandPhone(0.5, 0.5, 'slump'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.8, 3.3, 9.6); lastFocusPt.set(0, 2.2, -1.0); },
     gary_side_temple: () => { const c = placeChar('gary', 0, 0, 0, Math.PI / 2 - 0.18, 'gary_locked_in'); c.resetPose(); camera.position.set(0, 2.15, 4.4); lastFocusPt.set(0, 1.85, 0); },
-    grounded_lineup: () => { placeChar('gary', -3.0, 0, 0, 0.08, 'gary_epic_grin').resetPose(); placeChar('briggs', -1.0, 0, 0, 0.04, 'briggs_smug_bully').resetPose(); placeChar('mayor', 1.0, 0, 0, -0.04, 'sterling_proud_flex').resetPose(); placeChar('tom', 3.0, 0, 0, -0.08, 'tom_stoic_pro').resetPose(); camera.position.set(0, 1.65, 14.4); lastFocusPt.set(0, 1.45, 0); },
+    grounded_lineup: () => { placeChar('gary', -3.0, 0, 0, 0.08, 'gary_epic_grin').resetPose(); placeChar('briggs', -1.0, 0, 0, 0.04, 'briggs_arrogant_bet').resetPose(); placeChar('mayor', 1.0, 0, 0, -0.04, 'sterling_proud_flex').resetPose(); placeChar('tom', 3.0, 0, 0, -0.08, 'tom_stoic_pro').resetPose(); camera.position.set(0, 1.65, 14.4); lastFocusPt.set(0, 1.45, 0); },
   };
   if (map[mode]) map[mode]();
   camera.lookAt(lastFocusPt);
@@ -1330,34 +1333,34 @@ window.getGate2Picks = () => {
   return {
     montage: [
       ['Town Drone & Cash', s1.start + 1.4],
-      ['Gary Age 10 2-Screen', s2.start + 6.2],
-      ['Gary Age 16 Progress', s3.start + 5.8],
-      ['Sir Yellow 2-Scr $120', lerp(s4.start, SYNC.t_cat_start, 0.68)],
-      ['King Tuna 2-Scr $0.25', lerp(SYNC.t_cat_start, s5.start, 0.68)],
-      ['Sterling 2-Scr $5k', lerp(s5.start, SYNC.t_briggs_m, 0.68)],
-      ['Briggs Mtn 2-Scr $25k', lerp(SYNC.t_briggs_m, SYNC.t_tom_m, 0.68)],
-      ['Tom Twin Mtns $100k', lerp(SYNC.t_tom_m, s6.start, 0.68)],
-      ['Briggs $1M Bet Plaza', s6.start + 6.8],
+      ['Age 10 Morning Loss', lerp(s2.start, s3.start, 0.72)],
+      ['Age 16 Sunset Loss', lerp(SYNC.t_age16, SYNC.t_age18, 0.70)],
+      ['Age 18 Night Close Loss', lerp(SYNC.t_age18, s4.start, 0.70)],
+      ['Sir Yellow $120 Rain', lerp(s4.start, SYNC.t_cat_start, 0.68)],
+      ['Lucky Calico 3D $0.25', lerp(SYNC.t_cat_start, s5.start, 0.68)],
+      ['Sterling $5k Rain', lerp(s5.start, SYNC.t_briggs_m, 0.68)],
+      ['Briggs $25k Mtn Rain', lerp(SYNC.t_briggs_m, SYNC.t_tom_m, 0.68)],
+      ['Tom $100k Cash Storm', lerp(SYNC.t_tom_m, s6.start, 0.68)],
     ],
     tournament: [
-      ['3-2-1-GO $1M Bet 22/78', SYNC.t_go_word + 0.08],
-      ['Briggs Leads Phase 1', s7.start + 4.4],
+      ['Briggs $1M Bet Plaza', s6.start + 6.8],
+      ['3-2-1-GO Empty Start', SYNC.t_go_word + 0.08],
+      ['Gary Struggling Ph1', s7.start + 4.4],
       ['Silence Drop Locked In', drop.start + 0.25],
-      ['Gary Awakening', s8.start + 2.5],
-      ['SlowMo 1 Four-Line', sw[0] ? sw[0][1] : s8.start + 11.2],
-      ['Godly Rally Lasers', sw[0] ? sw[0][1] + 1.4 : s8.start + 12.6],
-      ['SlowMo 2 Giant Clear', sw[1] ? sw[1][1] : s8.start + 14.0],
-      ['SlowMo 3 K.O. $1M', sw[2] ? sw[2][1] : s9.start + 0.72],
-      ['$1M Mountain Victory', s9.start + 3.8],
+      ['Gary Cleaning Up', s8.start + 2.5],
+      ['SlowMo 1 4-Row Clear', sw[0] ? sw[0][1] : s8.start + 10.0],
+      ['4-In-A-Row Streak', sw[0] ? sw[0][1] + 1.15 : s8.start + 11.4],
+      ['SlowMo 2 4-Row Clear', sw[1] ? sw[1][1] : s8.start + 13.8],
+      ['$1M Raining Cash Win', s9.start + 3.8],
     ],
     details: [
-      ['Gary Two-Hand Grip', 0, 'gary_twohand'],
-      ['Briggs $25k Mountain', 0, 'briggs_mtn'],
-      ['Tom $100k Twin Mtns', 0, 'tom_twin_mtn'],
-      ['$1M Cash Pyramid', 0, 'million_mtn'],
-      ['Sterling $5k Piles', 0, 'sterling_5k'],
-      ['King Tuna 3D Quarter', 0, 'cat_quarter'],
-      ['Gary Bedroom Detail', 0, 'home_room_wide'],
+      ['Gary Struggle Face', 0, 'gary_struggle'],
+      ['Briggs Mock + Cash Rain', 0, 'briggs_laugh'],
+      ['Tom $100k Cash Rain', 0, 'tom_rain'],
+      ['$1M Pyramid + Rain', 0, 'million_mtn'],
+      ['Sterling Amazed Face', 0, 'sterling_wow'],
+      ['Lucky Calico 3D Model', 0, 'lucky_calico'],
+      ['Bedroom Sunset Heartbrk', 0, 'home_sunset'],
       ['Gary Temple Check', 0, 'gary_side_temple'],
       ['Grounded Soles Lineup', 0, 'grounded_lineup'],
     ],
@@ -1371,12 +1374,14 @@ window.getGate2Picks = () => {
 async function init() {
   try {
     const faceNames = [
-      'gary_clumsy_sweat', 'gary_sad_penny', 'gary_nervous', 'gary_locked_in', 'gary_fierce_focus', 'gary_epic_grin',
-      'briggs_smug_bully', 'briggs_laugh_mock', 'briggs_confident_pro', 'briggs_panic_sweat', 'briggs_jaw_drop_shock',
-      'sterling_proud_flex', 'sterling_announcer_grin', 'sterling_jaw_drop',
-      'tom_stoic_pro', 'tom_impressed_salute',
-      'yellow_casual_grin', 'yellow_hype_win', 'yellow_shocked',
-      'cat_derpy_paw', 'cat_smug_quarter',
+      'gary_clumsy_sweat', 'gary_shock_ko', 'gary_sad_penny', 'gary_determined_14', 'gary_sweat_focus_16',
+      'gary_close_heartbreak_18', 'gary_nervous', 'gary_annoyed_glare', 'gary_struggle_grit',
+      'gary_locked_in', 'gary_fierce_focus', 'gary_epic_grin',
+      'briggs_smug_bully', 'briggs_laugh_mock', 'briggs_arrogant_bet', 'briggs_confident_pro',
+      'briggs_confused_uhoh', 'briggs_panic_sweat', 'briggs_jaw_drop_shock',
+      'sterling_proud_flex', 'sterling_announcer_grin', 'sterling_skeptical', 'sterling_amazed_wow', 'sterling_jaw_drop',
+      'tom_stoic_pro', 'tom_focused_play', 'tom_intrigued_brow', 'tom_impressed_salute',
+      'yellow_casual_grin', 'yellow_focused_play', 'yellow_hype_win', 'yellow_shocked',
     ];
     const phoneKeys = ['gary', 'briggs', 'mayor', 'tom', 'yellow', 'cat'];
     const gltfLoader = new GLTFLoader();
@@ -1395,17 +1400,25 @@ async function init() {
     for (const s of (voResp.segments || [])) SEG[s.id] = s;
     MATCHES = simResp;
 
-    const findWordT = (sub, segId, fb) => {
-      const hit = VO_WORDS.find((w) => w.seg === segId && w.text.toLowerCase().includes(sub));
+    const findWordT = (sub, segId, fb, exact = false) => {
+      const hit = VO_WORDS.find((w) => {
+        if (w.seg !== segId) return false;
+        const wt = w.text.toLowerCase().replace(/[.,!?—-]+$/g, '').replace(/^[.,!?—-]+/g, '');
+        return exact ? wt === sub : wt.includes(sub);
+      });
       return hit ? Number(hit.start) : fb;
     };
-    const t_go_word = findWordT('go', 's07_final_phase1', SEG.s07_final_phase1.start + 0.65);
-    const t_tspin_word = findWordT('four', 's08_truth_slomo', SEG.s08_truth_slomo.start + 11.2);
-    const t_quad_word = findWordT('giant', 's08_truth_slomo', SEG.s08_truth_slomo.start + 14.0);
-    const t_ko_word = findWordT('k.o', 's09_victory_1m', SEG.s09_victory_1m.start + 0.65);
-    const t_cat_start = findWordT('king', 's04_montage_yellow_cat', SEG.s04_montage_yellow_cat.start + 6.0) - 0.35;
-    const t_briggs_m = findWordT('rich', 's05_montage_mountains', SEG.s05_montage_mountains.start + 3.6) - 0.15;
-    const t_tom_m = findWordT('pro', 's05_montage_mountains', SEG.s05_montage_mountains.start + 8.2) - 0.25;
+
+    const t_age16 = findWordT('sixteen', 's03_gary_progress', SEG.s03_gary_progress.start + 2.8) - 0.16;
+    const t_age18 = findWordT('eighteen', 's03_gary_progress', t_age16 + 4.2) - 0.16;
+    const t_cat_start = findWordT('lucky', 's04_montage_yellow_cat', SEG.s04_montage_yellow_cat.start + 6.0) - 0.28;
+    const t_briggs_m = findWordT('rich', 's05_montage_mountains', SEG.s05_montage_mountains.start + 3.2) - 0.15;
+    const t_tom_m = findWordT('pro', 's05_montage_mountains', t_briggs_m + 4.0) - 0.22;
+
+    const t_go_word = findWordT('go', 's07_final_phase1', SEG.s07_final_phase1.start + 0.65, true);
+    const t_tspin_word = findWordT('four', 's08_truth_slomo', SEG.s08_truth_slomo.start + 10.0, true);
+    const t_quad_word = findWordT('four-row', 's08_truth_slomo', SEG.s08_truth_slomo.start + 13.8);
+    const t_ko_word = findWordT('knocked', 's09_victory_1m', SEG.s09_victory_1m.start + 0.65);
 
     const tourney_p1_start = t_go_word, tourney_p1_end = SEG.drop_reveal.start;
     const tourney_p2_start = SEG.drop_reveal.end, tourney_p2_end = t_ko_word + 0.05;
@@ -1420,22 +1433,18 @@ async function init() {
       [t_ko_word - 0.55, t_ko_word + 0.04, t_ko_word + 0.65],
     ];
     SYNC = {
-      t_yellow_ko: findWordT('k.o', 's04_montage_yellow_cat', SEG.s04_montage_yellow_cat.start + 4.4),
-      t_cat_start,
-      t_cat_ko: findWordT('quarter', 's04_montage_yellow_cat', t_cat_start + 3.0) - 0.35,
-      t_briggs_m, t_tom_m, t_go_word,
+      t_age16, t_age18, t_cat_start, t_briggs_m, t_tom_m, t_go_word,
       tourney_p1_start, tourney_p1_end, tourney_p2_start, tourney_p2_end,
       p1_anchors, p2_anchors, t_drop_start: SEG.drop_reveal.start, t_drop_end: SEG.drop_reveal.end, slomo_windows,
     };
 
-    const [gGlb, bGlb, mGlb, tGlb, yGlb, catGlb, galaFaceImg] = await Promise.all([
+    const [gGlb, bGlb, mGlb, tGlb, yGlb, calicoGlb] = await Promise.all([
       loadGlb('/assets/characters/king_gary_v4.glb'),
       loadGlb('/assets/characters/briggs_prince_v4.glb'),
       loadGlb('/assets/characters/rival_mayor_v3.glb'),
       loadGlb('/assets/characters/valley_tom_v5.glb'),
       loadGlb('/assets/characters/sir_yellow_man_v3.glb'),
-      loadGlb('/assets/characters/gala_cat_v3.glb'),
-      loadImg('/assets/characters/textures/gala_cat_face.png'),
+      loadGlb('/projects/blockspin-town/assets/models/lucky_calico_v1.glb'),
     ]);
 
     buildSets();
@@ -1446,7 +1455,7 @@ async function init() {
     CHARS.mayor = wrapRobloxRig(mGlb, 'MayorSterling', { skinHex: '#f1caa6', scale: 0.68, hidePatterns: [/GoldenHoe|Scroll|Shades/i] });
     CHARS.tom = wrapRobloxRig(tGlb, 'CommanderTom', { skinHex: '#eac29e', scale: 0.68, hidePatterns: [/HexSigil/i] });
     CHARS.yellow = wrapRobloxRig(yGlb, 'SirYellowMan', { skinHex: '#f3cfad', scale: 0.67, hidePatterns: [/Crown|Shades/i] });
-    CHARS.kingTuna = wrapGalaCatAsset(catGlb, galaFaceImg);
+    CHARS.luckyCalico = wrapLuckyCalico3D(calicoGlb);
     for (const k of Object.keys(CHARS)) scene.add(CHARS[k].root);
 
     PHONES.gary = buildPurrfectPhone3D('gary', '#58d5ff', 0.90);
@@ -1454,7 +1463,7 @@ async function init() {
     PHONES.mayor = buildPurrfectPhone3D('mayor', '#ffd248', 0.90);
     PHONES.tom = buildPurrfectPhone3D('tom', '#ffd248', 0.92);
     PHONES.yellow = buildPurrfectPhone3D('yellow', '#58f09c', 0.90);
-    PHONES.cat = buildPurrfectPhone3D('cat', '#ff9e44', 1.22);
+    PHONES.cat = buildPurrfectPhone3D('cat', '#f38732', 1.22);
     for (const k of Object.keys(PHONES)) { PHONES[k].visible = false; scene.add(PHONES[k]); }
 
     renderFrame(0.5);

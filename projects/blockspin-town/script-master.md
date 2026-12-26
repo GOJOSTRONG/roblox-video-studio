@@ -1,26 +1,11 @@
-# In This Town: BlockSpin (v4 — Clean Everyday Script, 1:45 All-Character 2-Screen Montage & $1,000,000 Bet)
+# In This Town: BlockSpin (v6 — Pure Mechanics, Lucky Calico 3D, 32+ Expressions, Raining Money & 11-Year-Old-Clear Script)
 
 - **Project Slug:** `blockspin-town`
 - **Target Duration:** `~105 seconds (1:45)` (`1080×1920`, 30 FPS)
-- **Voice:** `en-US-AndrewMultilingualNeural` + locked `1.09×` sparkle (natural everyday storytelling, zero techy jargon, zero "US dollars" / "Neo Master" / "AI", zero brand-name mentions in spoken audio)
+- **Voice:** `en-US-AndrewMultilingualNeural` + locked `1.09×` sparkle (crystal-clear everyday storytelling an 11-year-old instantly understands; zero jargon; play-by-play literally matches every block on screen)
 - **Key Features:**
-  - Always **2-Screen (1v1 Twin Boards)** during EVERY gameplay beat so viewers clearly see who wins and who gets `K.O.`'d!
-  - Dedicated **Gary vs Bot progression screen time** (`Age 10 → Age 14 → Age 18` at home, stuck at `$0` while secretly sharpening his hands!)
-  - **All-character 2-screen win montages** with **3D Mountains of Money** scaling with wealth (`$0`, `$0.25`, `$120`, `$5,000`, `$25,000`, `$100,000`, `$1,000,000`) and **juicy zero-copyright cash register SFX** on every single win!
-  - **Heavy underestimating + Briggs' confident `$1,000,000` bet!**
-  - Container-less editorial UI, natural two-hand phone grip, sunlit Town aerial drone intro, smooth zoom-in → zoom-left camera transitions, zero neon border containers, zero background map text!
-
-## Beat Table (~1:45)
-
-| Seg ID | Approx Time | Spoken Line | Visual, 2-Screen Gameplay & Cash SFX |
-|---|---|---|---|
-| `s01_drone_hook` | 0:00–0:07 | In this town, one game decides how rich you get: BlockSpin. Win a match, walk away with real money, and the best players sit on mountains of cash. | Sunlit aerial Town Drone descending over rooftops, clocktower, trees, and townspeople near gleaming cash stacks |
-| `s02_gary_age10` | 0:07–0:17 | Then there's me. Gary. Sitting in my room with zero dollars. Ever since I was ten, I've played at home against a bot—and lost. Wrong drop after wrong drop, gray blocks slamming to the ceiling—boom, knocked out! | Cozy bedroom (empty `$0` floor); Gary gripping phone with two hands; live **2-screen (`GARY` vs `BOT`)** showing clumsy Age 10 stack getting `K.O.`'d! |
-| `s03_gary_progress` | 0:17–0:29 | So I kept practicing. Fourteen, sixteen, eighteen—my fingers got faster, my clears got cleaner, I started fighting back through red warning stacks—yet that stubborn bot still matched every move and beat me by one second. Eight whole years... still zero dollars. | Dedicated **Gary vs Bot progress screen time** (`AGE 14 → AGE 18`)! Live **2-screen (`GARY` vs `BOT`)** showing Gary visibly playing much faster & cleaner before getting narrowly edged out (`$0`) |
-| `s04_montage_yellow_cat` | 0:29–0:44 | Meanwhile, outside my window, everybody makes winning look easy! Random guy Sir Yellow Man drops one clean combo—K.O., a hundred and twenty bucks! Even King Tuna, an actual cat, slaps one paw down, knocks someone out, and walks off with a shiny quarter! A cat wins cash faster than me! | Zoom-in → zoom-left! **Sir Yellow Man** (`$120` bill stack + 2-screen K.O. win + cash sound) → **King Tuna** (upright gleaming `25¢` quarter + 2-screen paw-slap K.O. win + coin clink & cash chime) |
-| `s05_montage_mountains` | 0:44–0:56 | Mayor Sterling stacks five thousand dollars before breakfast. Rich boy Briggs sits on twenty-five thousand, cruising through matches with flashy moves. And pro legend Commander Tom? One hundred thousand a match—surrounded by literal mountains of money! | Zoom-in → zoom-left! Growing **3D Money Mountains**: **Mayor Sterling** (twin `$5k` stacks + 2-screen K.O. win) → **Briggs** (`$25k` tall money mountain + 2-screen K.O. win) → **Commander Tom** (massive twin `$100k` money mountains + 2-screen K.O. win) |
-| `s06_briggs_1m_bet` | 0:56–1:09 | When Briggs saw my empty zero-dollar wallet in the town square, he laughed so hard the whole crowd joined in. Lost to a bot since age ten?! he sneered. Even a stray cat beats you! Look—I'm so sure you'll lose, I'll bet one million dollars right now! Beat me once onstage, and it's all yours! | Town Square beside a colossal `$1,000,000` cash pyramid! Briggs mocking `$0` Gary |
-| `s07_final_phase1` | 1:09–1:18 | Three, two, one, GO! Briggs came out laughing, slamming fast lines and throwing gray walls straight up my screen until my blocks hit the ceiling! Everybody yelled it was already over! | **22% Top 3D Open-Air Town Pavilion / 78% Clean 2-Screen 1v1 (`GARY $0` vs `BRIGGS $1M BET`)**! Briggs leads Phase 1 |
-| `drop_reveal` | 1:18–1:18.5 | *(0.52s exact `0.000000` RMS silence drop)* | Push-in on Gary's steady two-hand grip and calm locked-in cyan eyes |
-| `s08_truth_slomo` | 1:18.5–1:34 | Wait a second... Briggs feels slow! Everyone in town only played easy rookie bots. For eight years in my room, the bot pushing me every single night was the strongest hidden bot in the whole game! Watch this—clean four-line clear! Wiped out everything! Back-to-back giant clear—sending a massive wall straight across to Briggs! | Awakening sub-bass boom! 100% pure-mechanics comeback + **Slow-Mo #1 (`0.20× FOUR-LINE CLEAR!`)** + **Slow-Mo #2 (`0.20× GIANT CLEAR!`)** + flying energy bolts + 2-frame manga flashes |
-| `s09_victory_1m` | 1:34–1:45 | One last spin—K.O.! Briggs dropped his phone onto the cobblestones, Mayor Sterling's jaw hit the ground, Commander Tom gave me a crisp salute—and my zero dollars just turned into one million dollars! | **Slow-Mo #3 (`0.20× K.O.!`)** + million-dollar cash jackpot sound → Colossal **`$1,000,000` 3D Mountain of Money** behind cheering Gary |
+  - **4 Distinct Always-Losing Age Defeat Matches** (`Age 10`, `Age 14`, `Age 16`, `Age 18`) with separate zoom-in → zoom-left transitions, time-of-day bedroom lighting shifts, and 100% pure-mechanics K.O.s (`0 -> 2 -> 9 -> 16` rows sent!)
+  - **Custom 3D Voxel Lucky Calico GLB (`lucky_calico_v1.glb`)** sculpted directly from `PurrfectHarvest_Promo/Assets/Individual_PNGs/Cats/Lucky_Calico.png` (charcoal & ginger calico patches, stepped ears, 4-leaf golden lucky clover charm, striped tail, articulated paw tap, happy-win eyes!)
+  - **32+ Dynamic 3D Character Facial Expressions — ZERO 2D floating emoticons!**
+  - **ZERO Fire Effects — Replaced with 3D Raining Green Dollar Bills + Wealth-Scaled Mountains of Money + Exact Win-Synced Cha-Ching! SFX on EVERY winning character!**
+  - **100% Pure-Mechanics `Tetris-Battle-APK` (`DuoGame.ts` + `AIGame.ts`) Simulation** — zero forced wins, zero board wiping, zero rigged patterns!

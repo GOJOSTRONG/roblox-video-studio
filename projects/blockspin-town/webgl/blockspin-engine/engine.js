@@ -575,24 +575,24 @@ export class BlockSpinPlayer {
     if (cleared > 0) {
       this.linesCleared += cleared;
       this.combo += 1;
-      // Exact GOJOSTRONG/Tetris-Battle-APK DuoGame.ts getGarbageLines() + SRS T-Spin table
+      // Exact GOJOSTRONG/Tetris-Battle-APK DuoGame.ts getGarbageLines() + kid-friendly literal callouts!
       const difficult = cleared === 4 || (tspin.isTSpin && !tspin.isMini);
       const b2bBonus = difficult && this.b2b ? 1 : 0;
       let baseAttack = 0;
       if (tspin.isTSpin && !tspin.isMini) {
         baseAttack = cleared * 2 + b2bBonus;
-        banner = { text: tspin.name, subtext: b2bBonus ? 'BACK-TO-BACK!' : `+${baseAttack} LINES`, color: '#d56bff', t: simTime };
+        banner = { text: 'SPIN CLEAR!', subtext: `+${baseAttack} GRAY`, color: '#d56bff', t: simTime };
       } else if (cleared === 4) {
         baseAttack = 4 + b2bBonus;
-        banner = { text: b2bBonus ? 'B2B QUAD!' : 'QUAD!', subtext: `+${baseAttack} LINES`, color: '#00f5ff', t: simTime };
+        banner = { text: '4-ROW CLEAR!', subtext: `+${baseAttack} GRAY`, color: '#00f5ff', t: simTime };
       } else if (cleared === 3) {
         baseAttack = 2;
-        banner = { text: 'TRIPLE!', subtext: this.combo > 0 ? `${this.combo} COMBO` : '+2 LINES', color: '#ffb74d', t: simTime };
+        banner = { text: '3 ROWS!', subtext: this.combo > 0 ? `${this.combo + 1} IN A ROW` : '+2 GRAY', color: '#ffb74d', t: simTime };
       } else if (cleared === 2) {
         baseAttack = 1;
         banner = this.combo >= 1
-          ? { text: `${this.combo} COMBO!`, subtext: 'DOUBLE', color: '#81c784', t: simTime }
-          : { text: 'DOUBLE', subtext: '+1 LINE', color: '#81c784', t: simTime };
+          ? { text: `${this.combo + 1} IN A ROW!`, subtext: '+2 GRAY', color: '#81c784', t: simTime }
+          : { text: '2 ROWS!', subtext: '+1 GRAY', color: '#81c784', t: simTime };
       }
       let comboBonus = 0;
       if (this.combo >= 8) comboBonus = 4;
@@ -602,7 +602,7 @@ export class BlockSpinPlayer {
       else if (this.combo === 1 && cleared >= 1) comboBonus = 1;
       attack = baseAttack + comboBonus;
       if (!banner && comboBonus > 0) {
-        banner = { text: `${this.combo} COMBO!`, subtext: `+${attack} LINES`, color: '#4dd0e1', t: simTime };
+        banner = { text: `${this.combo + 1} IN A ROW!`, subtext: `+${attack} GRAY`, color: '#4dd0e1', t: simTime };
       }
       this.b2b = difficult;
       this.score += (tspin.isTSpin ? 1200 : [0, 100, 300, 500, 800][cleared] || 800) + Math.max(0, this.combo) * 150;
