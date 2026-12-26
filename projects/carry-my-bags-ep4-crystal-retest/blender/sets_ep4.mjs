@@ -312,16 +312,16 @@ export function buildAllSetsEp4(scene, texLoader) {
     }
     g.add(balc);
 
-    // Golden Sunrise Volumetric Light Shafts pouring through Grand Entrance Doors & East Arched Windows!
+    // Subtle Golden Sunrise Light Shafts high near the arched doorway & East windows (never fogs character faces!)
     const raysGrp = new T.Group();
     raysGrp.name = 'GuildDawnRays';
-    const mRay = new T.MeshBasicMaterial({ name: 'GuildRayMat', color: 0xffd288, transparent: true, opacity: 0.22, side: T.DoubleSide });
+    const mRay = new T.MeshBasicMaterial({ name: 'GuildRayMat', color: 0xffd288, transparent: true, opacity: 0.10, side: T.DoubleSide });
     mRay.userData.shader = 'rays';
     for (const [rx, ry, rz, rt, rb, rh, rotX, rotZ] of [
-      [-1.4, 7.2, 14.2, 1.4, 4.2, 22, -0.62, -0.10],
-      [ 1.4, 7.2, 14.2, 1.4, 4.2, 22, -0.62,  0.10],
-      [ 9.5, 9.2,  4.0, 1.2, 3.8, 22,  0.05,  0.64],
-      [ 9.5, 9.2, -4.0, 1.2, 3.8, 22,  0.05,  0.64],
+      [-2.8, 12.2, 18.2, 1.0, 2.6, 14, -0.45, -0.18],
+      [ 2.8, 12.2, 18.2, 1.0, 2.6, 14, -0.45,  0.18],
+      [11.5, 11.4,  4.0, 1.1, 3.2, 18,  0.04,  0.62],
+      [11.5, 11.4, -4.0, 1.1, 3.2, 18,  0.04,  0.62],
     ]) {
       const beam = new T.Mesh(new T.CylinderGeometry(rt, rb, rh, 14, 1, true), mRay);
       beam.position.set(rx, ry, rz);

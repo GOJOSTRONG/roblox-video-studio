@@ -173,14 +173,12 @@ for (const f of sortedFrames) {
     }
   }
 
-  // Gate 5: Zero close-range behind-back / torso lens blockage in combat scenes (Sc 06..12)
-  if (fr.sceneIdx >= 6 && fr.sceneIdx <= 12) {
-    for (const h of [gary, briggs, vance, kael]) {
-      if (!h.root.visible) continue;
-      h.bones.upperTorso.getWorldPosition(_v1);
-      const dist = camera.position.distanceTo(_v1);
-      if (dist < minCombatHumanCamDist) minCombatHumanCamDist = dist;
-    }
+  // Gate 5: Zero close-range behind-back / torso / spectator lens blockage across ALL scenes!
+  for (const h of allHumans) {
+    if (!h.root.visible) continue;
+    h.bones.upperTorso.getWorldPosition(_v1);
+    const dist = camera.position.distanceTo(_v1);
+    if (dist < minCombatHumanCamDist) minCombatHumanCamDist = dist;
   }
 
   // Gate 6: Sc 01 pack on Briggs + Sc 02 core on marble counter

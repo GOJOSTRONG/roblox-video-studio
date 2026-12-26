@@ -154,11 +154,12 @@ function animateCrystalShards(shards, origin, dt, floorY = 0.12) {
 }
 
 function placeSpectators(spectators, t, mode = 'idle') {
+  // Positioned cleanly in outer marble colonnade bays (`X = ±10.2, Z >= 9.2`) — 100% clear of ALL cameras!
   const spots = [
-    [-5.4, 13.0,  1.15],
-    [ 5.6, 12.2, -1.25],
-    [-5.8,  4.8,  1.35],
-    [ 5.8,  5.2, -1.35],
+    [-10.0, 15.2,  1.25],
+    [ 10.2, 15.2, -1.25],
+    [-10.0,  9.6,  1.35],
+    [ 10.2,  9.6, -1.35],
   ];
   for (let i = 0; i < spectators.length; i++) {
     const sp = spectators[i];
@@ -336,9 +337,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     placeSpectators(spectators, t, 'shock');
 
     // Heroic low front-3/4 push-in down crimson carpet (BOTH faces + pack + dented pauldron clear!)
-    camPos.set(lerp(2.4, 1.8, s.u), lerp(2.5, 2.9, s.u), lerp(4.8, 6.0, s.u));
-    camTgt.set(0.15, 3.25, lerp(16.8, 12.6, s.u));
-    fov = 48;
+    camPos.set(lerp(2.8, 2.2, s.u), lerp(3.15, 3.2, s.u), lerp(6.0, 5.2, s.u));
+    camTgt.set(0.10, 3.15, lerp(18.5, 13.0, s.u));
+    fov = 50;
   }
 
   // ==========================================================================
@@ -384,10 +385,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(clerk, 'clerk_shock');
 
     if (inCore) {
-      // Side-3/4 counter hero shot: Briggs + glowing Core on marble + shocked Clerk + Gary!
-      camPos.set(lerp(-1.4, -2.4, sgCore.u), lerp(3.45, 3.25, sgCore.u), lerp(14.6, 13.0, sgCore.u));
-      camTgt.set(-6.8, 2.55, 8.2);
-      fov = 47;
+      // Unobstructed FRONT-NORTH 3/4 counter shot: Briggs front face + glowing Core on marble + shocked Clerk!
+      camPos.set(lerp(-3.4, -4.0, sgCore.u), lerp(3.45, 3.30, sgCore.u), lerp(2.4, 3.2, sgCore.u));
+      camTgt.set(-6.9, 2.55, 8.5);
+      fov = 48;
     } else {
       // Crowd murmurs + Vance begins descending rear marble stairs (Clue #1 golden crystal shimmer visible behind!)
       vance.root.visible = true;
@@ -429,9 +430,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       const vx = lerp(3.2, 0.15, smooth(sgV.u));
       poseR15Stride(vance, vx, vz, -0.25 * (1 - sgV.u), t * 5.0, { strideLen: 0.60, liftH: 0.20 });
       setFace(vance, 'vance_smug');
-      camPos.set(lerp(-2.8, -2.2, sgV.u), lerp(2.5, 2.9, sgV.u), lerp(8.6, 7.6, sgV.u));
+      camPos.set(lerp(3.6, 2.8, sgV.u), lerp(3.0, 3.2, sgV.u), lerp(8.4, 7.6, sgV.u));
       camTgt.set(lerp(1.4, 0.2, sgV.u), 3.6, lerp(-0.8, 2.6, sgV.u));
-      fov = 46;
+      fov = 48;
     } else {
       poseR15Stance(vance, 0.15, 2.6, 0.0, { crouch: 0.06, torsoYaw: -0.18, headPitch: -0.04, breath: Math.sin(t * 3.0) });
       // Vance jabs his gold-signet right finger accusingly at Gary!
@@ -439,9 +440,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       vance.bones.upperArmR.rotation.set(-1.32 - jab, -0.15, 0.18);
       vance.bones.lowerArmR.rotation.set(-0.22, 0, 0);
       setFace(vance, 'vance_smug');
-      camPos.set(lerp(2.7, 2.2, sgA.u), 3.5, lerp(6.8, 6.2, sgA.u));
-      camTgt.set(0.15, 3.75, 2.6);
-      fov = 44;
+      camPos.set(lerp(3.2, 2.8, sgA.u), 3.55, lerp(9.4, 8.8, sgA.u));
+      camTgt.set(0.15, 3.55, 2.6);
+      fov = 46;
     }
   }
 
@@ -485,10 +486,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     if (!vanceTurn) {
       poseR15Stance(vance, 0.0, 2.2, 0.0, { crouch: 0.05 });
       setFace(vance, 'vance_narrow');
-      // Open right-flank 2-shot framing Briggs (front-left) + broken hilt + Gary (back-right)!
-      camPos.set(lerp(5.2, 4.6, sgDef.u), 3.35, lerp(4.0, 3.6, sgDef.u));
-      camTgt.set(0.35, 3.45, 6.2);
-      fov = 46;
+      // Unobstructed FRONT-3/4 hero 2-shot framing Briggs's fierce front face + broken hilt + Gary behind him!
+      camPos.set(lerp(-3.4, -3.0, sgDef.u), 3.40, lerp(0.2, 0.8, sgDef.u));
+      camTgt.set(0.35, 3.35, 6.4);
+      fov = 48;
     } else {
       // Vance laughs sharply & sweeps his arm pointing back at the towering sapphire Awakening Crystal!
       const ptU = easeOutCubic(clamp((t - sgPt.a) / 1.4));
@@ -496,9 +497,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       vance.bones.upperArmL.rotation.set(-1.35 * ptU, 0.45 * ptU, -0.65 * ptU);
       vance.bones.lowerArmL.rotation.set(-0.18, 0, 0);
       setFace(vance, t < sgDare.a ? 'vance_laugh' : 'vance_smug');
-      camPos.set(lerp(-3.8, -4.4, sgDare.u), 3.45, lerp(6.8, 7.2, sgDare.u));
-      camTgt.set(-0.2, 3.65, -0.8);
-      fov = 48;
+      camPos.set(lerp(-4.8, -5.2, sgDare.u), 3.55, lerp(7.8, 8.2, sgDare.u));
+      camTgt.set(-0.2, 3.55, -0.6);
+      fov = 50;
     }
   }
 
@@ -519,7 +520,7 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     attachToHand(props.broken_sword_hilt, briggs, 'R', [0, 0, 0.04], [0.22, 0, 0]);
     setFace(briggs, 'briggs_serious');
 
-    poseR15Stance(vance, 3.6, 2.2, Math.PI - 0.55, { crouch: 0.06 });
+    poseR15Stance(vance, 5.8, 4.4, Math.PI - 0.55, { crouch: 0.06 });
     setFace(vance, 'vance_smug');
 
     if (t < sgPalm.a) {
@@ -532,30 +533,30 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       camTgt.set(0.0, 3.5, -4.4);
       fov = 48;
     } else {
-      // Gary stands on the gilded dais pressing his right palm flat onto the sapphire monolith!
-      poseR15Stance(gary, 0.0, -3.55, Math.PI, { floorY: DAIS_CENTER.y, crouch: 0.04, torsoYaw: -0.14, breath: Math.sin(t * 2.2) });
+      // Gary stands open side-3/4 on the gilded dais pressing his right palm cleanly onto the sapphire monolith!
+      poseR15Stance(gary, -1.15, -3.75, Math.PI - 0.65, { floorY: DAIS_CENTER.y, crouch: 0.04, torsoYaw: 0.16, headYaw: 0.18, breath: Math.sin(t * 2.2) });
       const reach = easeOutCubic(clamp(sgPalm.lt / 1.1));
-      const palmTgt = V3(0.18, DAIS_CENTER.y + 2.58, lerp(-4.15, -4.65, reach));
-      solveR15ArmIK(gary, 'R', palmTgt, V3(0.65, -0.35, -0.45));
+      const palmTgt = V3(lerp(-0.65, -0.22, reach), DAIS_CENTER.y + 2.58, lerp(-4.15, -4.72, reach));
+      solveR15ArmIK(gary, 'R', palmTgt, V3(0.55, -0.35, -0.45));
       setFace(gary, 'hero_calm');
 
       if (t >= sgE12.a + 0.85) {
-        // Diegetic cold-grey `RANK E / POWER : 12` scanner panel pops on cleanly above crystal!
+        // Diegetic cold-grey `HUNTER REGISTRY / RANK E / POWER : 12` panel fully uncropped above crystal!
         setRefs.e12Panel.mesh.visible = true;
         const pop = easeOutBack(clamp((t - (sgE12.a + 0.85)) / 0.28));
-        setRefs.e12Panel.mesh.scale.setScalar(clamp(pop, 0.05, 1.05));
-        setRefs.e12Panel.mesh.rotation.y = 0.42;
+        setRefs.e12Panel.mesh.position.set(0.20, 5.25, -4.65);
+        setRefs.e12Panel.mesh.scale.setScalar(clamp(pop, 0.05, 0.96));
+        setRefs.e12Panel.mesh.rotation.y = 0.36;
       }
       if (t >= sgE12.a + 1.8) {
-        // Subtle Clue #2 golden flicker right beneath Gary's palm!
-        lights.warm.position.set(0.15, DAIS_CENTER.y + 2.6, -4.7);
+        lights.warm.position.set(0.0, DAIS_CENTER.y + 2.6, -4.7);
         lights.warm.intensity = 1.65;
       }
 
-      // Heroic side-3/4 close-medium framing Gary's face + palm on glass + `RANK E / 12` readout!
-      camPos.set(lerp(4.4, 3.8, sgE12.u), lerp(3.75, 3.9, sgE12.u), lerp(-1.4, -1.9, sgE12.u));
-      camTgt.set(0.0, 3.95, -4.45);
-      fov = 48;
+      // Wide front-side retest framing: Gary's calm face + palm on sapphire + FULL UNCROPPED `RANK E / 12` readout!
+      camPos.set(lerp(4.4, 3.8, sgE12.u), lerp(4.05, 4.15, sgE12.u), lerp(2.2, 1.8, sgE12.u));
+      camTgt.set(-0.25, 3.95, -4.65);
+      fov = 52;
     }
   }
 
@@ -621,20 +622,20 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       poseR15Stance(briggs, -1.8, 2.4, 1.15, { crouch: 0.16 });
       setFace(briggs, 'briggs_grit');
 
-      camPos.set(lerp(6.8, 5.6, sgKael.u), 3.3, lerp(6.4, 5.4, sgKael.u));
+      camPos.set(lerp(3.8, 3.2, sgKael.u), 3.45, lerp(8.8, 8.2, sgKael.u));
       camTgt.set(kx, 3.2, kz);
-      fov = 48;
+      fov = 50;
     } else {
-      // Kael shoves Briggs hard onto the white marble & aims blazing spear tip at Gary's throat!
+      // Kael shoves Briggs hard onto the white marble & aims blazing spear tip inches from Gary's throat!
       kael.root.visible = true;
       const shoveU = easeOutCubic(clamp(sgShove.lt / 1.1));
       const aimU = easeOutCubic(invLerp(1.1, 2.4, sgShove.lt));
-      const kz = lerp(1.0, -0.35, aimU);
-      poseR15Stance(kael, 0.25, kz, Math.PI, { crouch: 0.14, torsoYaw: lerp(-0.55, 0.18, aimU) });
+      const kz = lerp(2.2, 1.45, aimU);
+      poseR15Stance(kael, 0.25, kz, Math.PI, { crouch: 0.14, torsoYaw: lerp(-0.55, 0.12, aimU) });
       animateKaelCape(chars.kaelCape, t, 1.8, 0.7);
-      kael.bones.upperArmR.rotation.set(-1.35, -0.15, 0.12);
-      kael.bones.lowerArmR.rotation.set(-0.22, 0, 0);
-      attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0.0], [Math.PI * 0.5 + 0.08, 0, 0]);
+      kael.bones.upperArmR.rotation.set(-1.35, -0.10, 0.12);
+      kael.bones.lowerArmR.rotation.set(-0.20, 0, 0);
+      attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0.0], [Math.PI * 0.5 + 0.06, 0, 0]);
       // Off-hand grips Halberd_OffHandSocket cleanly!
       props.lightning_halberd.updateMatrixWorld(true);
       props.halberdOffHand.getWorldPosition(_wp);
@@ -649,11 +650,11 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       poseR15Stance(vance, -3.4, 5.2, Math.PI - 0.3);
       setFace(vance, 'vance_smug');
       lights.accent.intensity = 1.9;
-      lights.accent.position.set(0.2, 3.3, -1.8);
+      lights.accent.position.set(0.2, 3.3, -1.6);
 
-      camPos.set(lerp(5.8, 5.4, sgShove.u), 3.3, lerp(-1.2, -1.8, sgShove.u));
-      camTgt.set(lerp(-1.2, 0.0, aimU), 3.0, lerp(0.8, -1.8, aimU));
-      fov = 49;
+      camPos.set(lerp(8.6, 8.2, sgShove.u), 3.45, lerp(1.6, -0.8, sgShove.u));
+      camTgt.set(lerp(-1.0, 0.0, aimU), 3.15, lerp(1.2, -1.4, aimU));
+      fov = 52;
     }
   }
 
@@ -681,7 +682,7 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     const vib = isErr ? Math.sin(t * 70) * 0.06 : Math.sin(t * 38) * 0.02;
     props.awakening_crystal.position.set(DAIS_CENTER.x + vib, DAIS_CENTER.y, DAIS_CENTER.z);
 
-    poseR15Stance(kael, 0.20, -0.35, Math.PI, { crouch: 0.14, torsoYaw: 0.18, breath: Math.sin(t * 3.0) });
+    poseR15Stance(kael, 0.20, 1.45, Math.PI, { crouch: 0.14, torsoYaw: 0.12, breath: Math.sin(t * 3.0) });
     animateKaelCape(chars.kaelCape, t, 1.3, 0.3);
     kael.bones.upperArmR.rotation.set(-1.38, -0.10, 0.10);
     kael.bones.lowerArmR.rotation.set(-0.18, 0, 0);
@@ -702,14 +703,14 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(vance, 'vance_smug');
 
     lights.accent.intensity = 1.65;
-    lights.accent.position.set(0.2, 3.5, -2.0);
+    lights.accent.position.set(0.2, 3.5, -1.8);
     lights.warm.intensity = isErr ? 2.6 : 1.1;
     lights.warm.position.set(0, 3.4, -5.4);
 
-    // Iconic 90° open-flank standoff profile (Kael + glowing spear left, Gary calm right, cracking crystal behind!)
-    camPos.set(lerp(5.5, 4.7, s.u), lerp(3.55, 3.65, s.u), lerp(-1.8, -2.4, s.u));
-    camTgt.set(0.0, 3.65, lerp(-2.1, -3.2, s.u));
-    fov = 47;
+    // Wide 90° open-flank standoff showing BOTH full fighters + ENTIRE glowing crescent halberd + cracking crystal!
+    camPos.set(lerp(8.8, 8.2, s.u), lerp(3.55, 3.65, s.u), lerp(-0.8, -1.4, s.u));
+    camTgt.set(0.0, 3.55, lerp(-1.2, -2.0, s.u));
+    fov = 52;
   }
 
   // ==========================================================================
@@ -768,8 +769,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       // Wide heroic open-flank pull-back framing Gary + exploding sapphire shards + spinning golden 5-petal seal!
       const pullU = easeOutCubic(clamp(dtExp / 1.8));
       const shake = dtExp < 0.35 ? Math.sin(dtExp * 75) * 0.22 * (1 - dtExp / 0.35) : 0;
-      camPos.set(lerp(5.8, 7.2, pullU) + shake, lerp(3.6, 3.85, pullU), lerp(-0.6, 2.2, pullU));
-      camTgt.set(0.0, 3.35, -4.6);
+      camPos.set(lerp(6.8, 8.2, pullU) + shake, lerp(3.7, 4.0, pullU), lerp(1.0, 3.8, pullU));
+      camTgt.set(0.0, 3.4, -4.6);
       fov = 52;
     }
   }
@@ -801,8 +802,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     const lungeU = easeInQuart(clamp((tE - sgLunge.a) / Math.max(0.5, catchT - sgLunge.a)));
     const surgeU = easeOutCubic(clamp((tE - sgSurge.a) / Math.max(0.6, sgSurge.dur * 0.72)));
 
-    // Kael drives horizontally along +X from (-4.0, 0, +3.0) -> (-0.55, 0, +3.0), then jolts back on Gold Qi Surge!
-    const kx = lerp(-4.0, -0.55, lungeU) - surgeU * 1.95 + hs.vib * 0.08;
+    // Kael drives horizontally along +X from (-5.2, 0, +3.0) -> (-2.15, 0, +3.0) so ENTIRE 3.6m glowing crescent blade sits dead-center!
+    const kx = lerp(-5.2, -2.15, lungeU) - surgeU * 1.95 + hs.vib * 0.08;
     const kz = 3.0;
     poseR15Stance(kael, kx, kz, Math.PI * 0.5, { crouch: 0.22, torsoPitch: 0.22 - surgeU * 0.34, torsoYaw: -0.14 });
     animateKaelCape(chars.kaelCape, t, 2.4, 0.9);
@@ -819,8 +820,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
 
     // Gary sidesteps cleanly inside the arc (`Cyan Flash`!) and pins `Halberd_CatchSocket` between two bare fingers!
     const sideU = easeOutCubic(clamp((tE - (sgCatch.a - 0.15)) / 0.45));
-    const gx = lerp(3.45, 2.85, sideU) - surgeU * 0.45;
-    const gz = lerp(2.20, 1.35, sideU);
+    const gx = lerp(2.25, 1.35, sideU) - surgeU * 0.35;
+    const gz = lerp(2.20, 1.30, sideU);
     poseR15Stance(gary, gx, gz, -Math.PI * 0.5, { crouch: 0.12, torsoYaw: 0.22, headYaw: -0.14 });
     setFace(gary, 'hero_battle');
 
@@ -871,10 +872,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       lights.accent.position.copy(_wp2);
     }
 
-    // Strict 90° open front-side duel flank (Kael left, horizontal 3.6m halberd center, Gary right — ZERO behind-back!)
-    camPos.set(lerp(0.0, 0.4, sgCatch.u), 3.15, lerp(10.6, 8.8, sgCatch.u));
-    camTgt.set(lerp(0.0, 0.3, sgCatch.u), 2.95, 3.0);
-    fov = 49;
+    // Strict 90° wide open front-side duel flank framing FULL Kael + FULL 3.6m glowing crescent halberd + FULL Gary!
+    camPos.set(lerp(-0.4, 0.0, sgCatch.u), 3.45, lerp(14.2, 13.4, sgCatch.u));
+    camTgt.set(lerp(-0.3, -0.2, sgCatch.u), 3.25, 2.6);
+    fov = 52;
   }
 
   // ==========================================================================
@@ -893,9 +894,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     vance.root.visible = true;
     placeSpectators(spectators, t, 'shock');
 
+    // Also keep Sc 10 Vance cleanly clear of Sc 10 wide tracking camera (`z=15.0`)
     poseR15Stance(briggs, -6.6, 10.6, 2.7);
     setFace(briggs, 'briggs_stunned');
-    poseR15Stance(vance, -2.4, 12.6, Math.PI);
+    poseR15Stance(vance, -3.6, 16.4, Math.PI - 0.2);
     setFace(vance, 'vance_shock');
 
     // Kael whips a roaring 360° Violet Cyclone Sweep shearing the marble balustrade!
@@ -933,24 +935,24 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     } else {
       const flipU = clamp(sgVt.lt / (sgVt.dur * 0.68));
       if (flipU < 1.0) {
-        const gx = lerp(2.2, -5.0, flipU);
-        const gz = lerp(2.2, 4.6, flipU);
-        const gy = Math.sin(flipU * Math.PI) * 5.65; // Clears Kael's 5.58m crown cleanly!
+        const gx = lerp(2.6, -5.6, flipU);
+        const gz = lerp(2.2, 4.8, flipU);
+        const gy = 1.4 + Math.sin(flipU * Math.PI) * 5.85; // Clears Kael's 5.58m crown cleanly at 7.25m peak!
         poseR15VaultFlip(gary, gx, gy, gz, -Math.PI * 0.5 - flipU * 0.6, flipU);
-        updateSwirlingPetals(vfx, V3(gx, gy + 1.4, gz), t, 0.96, 1.15);
+        updateSwirlingPetals(vfx, V3(gx, gy + 1.4, gz), t, 0.96, 1.2);
       } else {
         const landU = easeOutCubic(clamp((sgVt.lt - sgVt.dur * 0.68) / 0.55));
-        poseR15Stance(gary, -5.0, 4.6, 0.72, { crouch: lerp(0.42, 0.08, landU), torsoPitch: lerp(0.28, 0.06, landU) });
-        updateSwirlingPetals(vfx, V3(-5.0, 2.2, 4.6), t, 0.75 * (1 - landU * 0.4), 1.3);
+        poseR15Stance(gary, -5.6, 4.8, 0.72, { crouch: lerp(0.42, 0.08, landU), torsoPitch: lerp(0.28, 0.06, landU) });
+        updateSwirlingPetals(vfx, V3(-5.6, 2.2, 4.8), t, 0.75 * (1 - landU * 0.4), 1.3);
       }
       setFace(gary, 'hero_calm');
     }
     lights.accent.intensity = 2.1;
     lights.accent.position.set(-2.4, 3.4, 2.2);
 
-    // Wide open right-flank tracking arc framing full 360° cyclone, sheared rail & Gary's airborne flip!
-    camPos.set(lerp(5.8, 2.2, sgVt.u), lerp(3.8, 4.2, sgVt.u), lerp(11.4, 12.2, sgVt.u));
-    camTgt.set(lerp(-1.8, -2.6, sgVt.u), lerp(3.2, 3.6, sgVt.u), lerp(2.4, 3.0, sgVt.u));
+    // Wide open right-flank tracking arc framing full 360° cyclone, sheared rail & Gary's high airborne flip!
+    camPos.set(lerp(4.4, 1.8, sgVt.u), lerp(4.4, 4.8, sgVt.u), lerp(14.8, 15.2, sgVt.u));
+    camTgt.set(lerp(-1.6, -2.4, sgVt.u), lerp(3.6, 4.2, sgVt.u), lerp(2.4, 3.0, sgVt.u));
     fov = 52;
   }
 
@@ -971,7 +973,7 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
 
     poseR15Stance(briggs, -6.8, 10.6, 2.6);
     setFace(briggs, 'briggs_stunned');
-    poseR15Stance(vance, 0.0, 13.6, Math.PI);
+    poseR15Stance(vance, -2.6, 16.2, Math.PI - 0.15);
     setFace(vance, 'vance_shock');
 
     if (!inSil && !inCounter) {
@@ -1038,17 +1040,17 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       camTgt.set(gxSil - 1.05, 3.45, 2.6);
       fov = 50;
     } else {
-      // HELICAL GOLDEN MOUNT HUA PALM COUNTER STRIKES THE HALBERD RUNE COLLAR!
+      // HELICAL GOLDEN MOUNT HUA PALM COUNTER STRIKES THE HALBERD RUNE COLLAR (ZERO torso overlap!)
       const hitT = sgPalm.a + sgPalm.dur * 0.54;
       const hs = applyHitstop(t, hitT, 0.067);
       const tE = hs.tEff;
       const rushU = easeInQuart(clamp((tE - sgPalm.a) / Math.max(0.3, hitT - sgPalm.a)));
-      const gx = lerp(2.7, 1.35, rushU) + hs.vib * 0.08;
+      const gx = lerp(3.15, 2.05, rushU) + hs.vib * 0.08;
 
-      poseR15Stance(kael, -0.4, 2.2, Math.PI * 0.5, { crouch: 0.24, torsoPitch: 0.16 });
+      poseR15Stance(kael, -1.75, 2.2, Math.PI * 0.5, { crouch: 0.24, torsoPitch: 0.16 });
       animateKaelCape(chars.kaelCape, t, 2.8, 1.0);
-      kael.bones.upperArmR.rotation.set(-1.28, 0, 0.14);
-      kael.bones.lowerArmR.rotation.set(-0.22, 0, 0);
+      kael.bones.upperArmR.rotation.set(-1.32, 0, 0.14);
+      kael.bones.lowerArmR.rotation.set(-0.20, 0, 0);
       attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [Math.PI * 0.5 + 0.05, 0, 0]);
       setFace(kael, t >= hitT ? 'kael_shock' : 'kael_fierce');
 
@@ -1079,16 +1081,16 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
         updateSwirlingPetals(vfx, _wp, t, 0.95, 1.25);
       } else {
         vfx.stormDome.mesh.visible = true;
-        vfx.stormDome.mesh.position.set(-0.4, 0.0, 2.2);
+        vfx.stormDome.mesh.position.set(-1.75, 0.0, 2.2);
         vfx.stormDome.mesh.scale.setScalar(1.35);
         vfx.stormDome.mat.opacity = 0.34;
       }
       lights.warm.intensity = 3.2;
       lights.warm.position.copy(_wp);
 
-      camPos.set(lerp(2.4, 1.0, sgPalm.u), 3.45, lerp(10.2, 10.6, sgPalm.u));
-      camTgt.set(lerp(1.4, 0.5, sgPalm.u), 3.35, 2.4);
-      fov = 50;
+      camPos.set(lerp(1.4, 0.4, sgPalm.u), 3.60, lerp(13.0, 13.4, sgPalm.u));
+      camTgt.set(lerp(0.6, 0.15, sgPalm.u), 3.35, 2.2);
+      fov = 52;
     }
   }
 
@@ -1190,21 +1192,19 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     const lowerU = easeOutCubic(invLerp(0.55, 0.95, sgHeir.u));
     chairman.bones.upperArmR.rotation.set(lerp(-1.12, -0.78, lowerU), -0.22, 0.16);
     chairman.bones.lowerArmR.rotation.set(lerp(-0.68, -0.45, lowerU), 0, 0);
-    // Glowing Association Archive Tablet faces cleanly toward camera (`chairman_seal_dossier.png`!)
+    // Glowing Association Archive Tablet positioned cleanly at chest height facing camera (`chairman_seal_dossier.png`!)
     props.archive_tablet.visible = true;
-    chairman.root.updateMatrixWorld(true);
-    chairman.bones.weaponMountR.getWorldPosition(_wp);
-    props.archive_tablet.position.set(_wp.x + 0.12, _wp.y + 0.08, _wp.z + 0.22);
-    props.archive_tablet.rotation.set(-0.22 - lowerU * 0.28, 0.34, 0.0);
+    props.archive_tablet.position.set(0.45, BALCONY_DECK_Y + 2.52 - lowerU * 0.35, -11.35);
+    props.archive_tablet.rotation.set(-0.18 - lowerU * 0.22, 0.32, 0.0);
     setFace(chairman, 'chairman_cold');
 
     lights.warm.intensity = 1.6;
-    lights.warm.position.set(0.8, BALCONY_DECK_Y + 3.4, -10.8);
+    lights.warm.position.set(0.8, BALCONY_DECK_Y + 3.4, -9.8);
 
-    // Crisp front-3/4 balcony shot framing BOTH Chairman's eyes & the glowing 5-petal tablet diagram!
-    camPos.set(lerp(2.45, 1.95, smooth(s.u)), lerp(BALCONY_DECK_Y + 3.5, BALCONY_DECK_Y + 3.35, smooth(s.u)), lerp(-8.7, -9.2, smooth(s.u)));
-    camTgt.set(0.15, BALCONY_DECK_Y + 3.15, -12.3);
-    fov = 44;
+    // Crisp front-3/4 balcony shot framing BOTH Chairman's full head/eyes & the ENTIRE glowing 5-petal tablet!
+    camPos.set(lerp(2.9, 2.3, smooth(s.u)), lerp(BALCONY_DECK_Y + 3.65, BALCONY_DECK_Y + 3.55, smooth(s.u)), lerp(-5.5, -6.1, smooth(s.u)));
+    camTgt.set(0.20, BALCONY_DECK_Y + 3.45, -12.1);
+    fov = 48;
   }
 
   // ==========================================================================
@@ -1284,11 +1284,11 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       camTgt.set(0.0, 4.85, -0.5);
       fov = 45;
     } else {
-      // Iconic final punch-in onto Gary's blazing Mount Hua golden eyes!
+      // Iconic final punch-in onto Gary's blazing Mount Hua golden eyes (clean head & shoulders!)
       const u2 = (sgTom.u - 0.72) / 0.28;
-      camPos.set(lerp(1.85, 2.02, u2), lerp(4.48, 4.54, u2), lerp(5.45, 5.10, u2));
-      camTgt.set(2.8, 4.58, 2.8);
-      fov = 40;
+      camPos.set(lerp(1.35, 1.62, u2), lerp(4.35, 4.44, u2), lerp(6.45, 5.85, u2));
+      camTgt.set(2.8, 4.45, 2.8);
+      fov = 44;
       if (u2 > 0.88) blackFade = invLerp(0.88, 1.0, u2);
     }
   }
