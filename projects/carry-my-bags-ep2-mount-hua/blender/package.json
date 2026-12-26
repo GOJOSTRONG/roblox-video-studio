@@ -1,8 +1,0 @@
-{
-  "name": "carry-my-bags-ep2-blender-compiler",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "three": "^0.170.0"
-  }
-}
