@@ -158,19 +158,20 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
   ctx.shadowBlur = 8;
   ctx.shadowOffsetY = 2;
 
+  const isCompact = cellSize < 30;
   ctx.fillStyle = accent;
   ctx.beginPath();
-  ctx.arc(wellX + 6, 17, 5, 0, Math.PI * 2);
+  ctx.arc(wellX + 6, isCompact ? 16 : 17, isCompact ? 4 : 5, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.font = '800 22px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.font = `800 ${isCompact ? 15 : 22}px "Trebuchet MS", "Segoe UI", sans-serif`;
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.strokeStyle = 'rgba(10,14,24,0.88)'; ctx.lineWidth = 4.5;
-  ctx.strokeText(label, wellX + 18, 18);
+  ctx.strokeStyle = 'rgba(10,14,24,0.88)'; ctx.lineWidth = isCompact ? 3.5 : 4.5;
+  ctx.strokeText(label, wellX + (isCompact ? 15 : 18), isCompact ? 16 : 18);
   ctx.fillStyle = '#f5f8ff';
-  ctx.fillText(label, wellX + 18, 18);
+  ctx.fillText(label, wellX + (isCompact ? 15 : 18), isCompact ? 16 : 18);
 
-  if (subBadge) {
+  if (subBadge && !isCompact) {
     ctx.font = '700 13px "Trebuchet MS", "Segoe UI", sans-serif';
     ctx.strokeStyle = 'rgba(10,14,24,0.82)'; ctx.lineWidth = 3.5;
     ctx.strokeText(subBadge, wellX + 18, 38);
@@ -178,13 +179,13 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
     ctx.fillText(subBadge, wellX + 18, 38);
   }
 
-  ctx.font = '900 26px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.font = `900 ${isCompact ? 16 : 26}px "Trebuchet MS", "Segoe UI", sans-serif`;
   ctx.textAlign = 'right';
-  ctx.strokeStyle = 'rgba(10,14,24,0.88)'; ctx.lineWidth = 4.5;
-  ctx.strokeText(dollarStr, wellX + bw, 24);
-  const isSadPrize = dollarStr === '$0' || /CRACKER|CARROT|CRUST|HUNGRY|DISHES/i.test(dollarStr);
+  ctx.strokeStyle = 'rgba(10,14,24,0.88)'; ctx.lineWidth = isCompact ? 3.5 : 4.5;
+  ctx.strokeText(dollarStr, wellX + bw, isCompact ? 38 : 24);
+  const isSadPrize = dollarStr === '$0' || /CRACKER|CARROT|CRUST|HUNGRY|DISHES|NO FOOD/i.test(dollarStr);
   ctx.fillStyle = isSadPrize ? '#ffffff' : '#ffd858';
-  ctx.fillText(dollarStr, wellX + bw, 24);
+  ctx.fillText(dollarStr, wellX + bw, isCompact ? 38 : 24);
   ctx.restore();
 
   // Thin minimal hairline separator under header

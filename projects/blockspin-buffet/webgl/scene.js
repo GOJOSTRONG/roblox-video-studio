@@ -712,23 +712,32 @@ function makeCulinarySets() {
 
   // Hilarious Stainless-Steel Dishwashing Sink + Towering Dirty Plates + Floating Soap Bubbles!
   const sink = new THREE.Group(); sink.name = 'DishwashingSink';
-  const steelMat = new THREE.MeshStandardMaterial({ color: '#cfd8e2', metalness: 0.72, roughness: 0.26 });
-  const waterMat = new THREE.MeshStandardMaterial({ color: '#78d8f8', roughness: 0.18, emissive: '#3ca8d8', emissiveIntensity: 0.22 });
+  const steelMat = new THREE.MeshStandardMaterial({ color: '#c4d0de', metalness: 0.72, roughness: 0.26 });
+  const steelDk  = new THREE.MeshStandardMaterial({ color: '#8e9eb2', metalness: 0.65, roughness: 0.34 });
+  const waterMat = new THREE.MeshStandardMaterial({ color: '#78dcff', roughness: 0.16, emissive: '#3ca8d8', emissiveIntensity: 0.28 });
   const dishMat  = new THREE.MeshStandardMaterial({ color: '#f8f9fc', roughness: 0.30 });
-  const sinkBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.32, 1.25), steelMat);
-  sinkBase.position.set(0, 0.66, 0); sinkBase.castShadow = true; sink.add(sinkBase);
-  const sinkWater = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.08, 0.88), waterMat);
-  sinkWater.position.set(0, 1.33, 0); sink.add(sinkWater);
-  const faucet = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.62, 10), steelMat);
-  faucet.position.set(0, 1.62, -0.45); sink.add(faucet);
+  const sinkBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.06, 1.20), steelMat);
+  sinkBase.position.set(0, 0.53, 0); sinkBase.castShadow = true; sink.add(sinkBase);
+  for (const dx of [-0.62, 0.62]) {
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.80, 0.05), steelDk);
+    door.position.set(dx, 0.50, 0.61); sink.add(door);
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 10), dishMat);
+    knob.rotation.x = Math.PI / 2; knob.position.set(dx > 0 ? 0.22 : -0.22, 0.62, 0.65); sink.add(knob);
+  }
+  const sinkWater = new THREE.Mesh(new THREE.BoxGeometry(2.20, 0.08, 0.88), waterMat);
+  sinkWater.position.set(0, 1.08, 0); sink.add(sinkWater);
+  const faucet = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.52, 10), steelMat);
+  faucet.position.set(0, 1.34, -0.45); sink.add(faucet);
+  const spout = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.34), steelMat);
+  spout.position.set(0, 1.56, -0.32); sink.add(spout);
   // Towering comical stack of 10 plates waiting for Briggs to wash!
   for (let p = 0; p < 10; p++) {
     const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.34, 0.08, 16), dishMat);
-    pl.position.set(-0.88 + Math.sin(p * 1.4) * 0.03, 1.38 + p * 0.095, -0.05); sink.add(pl);
+    pl.position.set(-0.90 + Math.sin(p * 1.4) * 0.03, 1.14 + p * 0.095, -0.04); sink.add(pl);
   }
   const bubMat = new THREE.MeshStandardMaterial({ color: '#e8faff', roughness: 0.10, transparent: true, opacity: 0.78 });
   for (let b = 0; b < 18; b++) {
-    const bm = new THREE.Mesh(new THREE.SphereGeometry(0.10 + (b % 4) * 0.04, 10, 10), bubMat);
+    const bm = new THREE.Mesh(new THREE.SphereGeometry(0.09 + (b % 4) * 0.035, 10, 10), bubMat);
     bm.name = 'VFX_SoapBubble';
     bm.userData = { ox: ((b * 0.73) % 1.8) - 0.9, oz: ((b * 0.41) % 0.7) - 0.35, spd: 0.85 + (b % 5) * 0.22, ph: b * 0.7 };
     sink.add(bm); soapBubbles.push(bm);
@@ -1165,20 +1174,20 @@ function updateSceneAt(t) {
     hemi.intensity = 1.16; sunLight.intensity = 1.72; lanternLight.intensity = 3.2;
 
     const u = clamp((t - SYNC.t_cake_clue) / Math.max(0.1, s6.start - SYNC.t_cake_clue));
-    const g = placeChar('gary', -1.85, 0, 0.35, 0.45, 'gary_sad_cracker'); g.poseHangryClutch(t);
+    const g = placeChar('gary', -2.05, 0, 0.25, 0.42, 'gary_sad_cracker'); g.poseHangryClutch(t);
     const cat = CHARS.chefCat; cat.root.visible = true;
-    cat.root.position.set(0.68, 1.12, 0.72); cat.root.rotation.set(0, -0.65, 0);
+    cat.root.position.set(0.85, 1.12, 0.72); cat.root.rotation.set(0, -0.58, 0);
     cat.setWinFace(false);
-    cat.pawFL.rotation.x = -0.58 * easeIO(u);
+    cat.pawFL.rotation.x = -0.52 * easeIO(u);
     cat.tail.rotation.z = Math.sin(t * 7) * 0.28;
     currentActiveChars.push(cat);
 
     // Glowing Starfruit Cake Slice smoothly slides across the marble table toward Gary's elbow!
-    const sliceX = lerp(0.18, -0.82, easeIO(u));
-    showProp('starfruit', sliceX, 1.13, 0.82, 1.38, t * 0.6);
+    const sliceX = lerp(0.24, -0.68, easeIO(u));
+    showProp('starfruit', sliceX, 1.13, 0.86, 1.35, t * 0.6);
 
-    camera.position.set(lerp(0.6, -0.4, easeIO(u)), 2.55, lerp(5.8, 4.9, easeIO(u)));
-    lastFocusPt.set(sliceX * 0.5, 1.55, 0.72);
+    camera.position.set(lerp(0.1, -0.45, easeIO(u)), 2.65, lerp(6.9, 6.2, easeIO(u)));
+    lastFocusPt.set(-0.45, 1.65, 0.68);
     camera.lookAt(lastFocusPt);
 
   } else if (t < s7.start) {
@@ -1258,10 +1267,10 @@ function updateSceneAt(t) {
     b.poseTwoHandPhone(t, tf.p2.over ? 0.25 : 1.25, tf.p2.over ? 'slump' : 'play');
     attachPhoneBetweenHands(PHONES.briggs, b);
 
-    const tm = placeChar('tom', 0.0, 0, -1.65, 0.0, tf.p2.over ? 'tom_hype_win' : (isP2 ? 'tom_impressed' : 'tom_warm_grin'));
+    const tm = placeChar('tom', 0.62, 0, -1.85, -0.05, tf.p2.over ? 'tom_hype_win' : (isP2 ? 'tom_impressed' : 'tom_warm_grin'));
     tm.resetPose();
     const cat = CHARS.chefCat; cat.root.visible = true;
-    cat.root.position.set(-1.35, 0.0, -1.45); cat.root.rotation.set(0, 0.16, 0);
+    cat.root.position.set(-1.32, 0.0, -1.55); cat.root.rotation.set(0, 0.16, 0);
     cat.setWinFace(isP2 || tf.p2.over); cat.tail.rotation.z = Math.sin(t * 10) * 0.32;
     currentActiveChars.push(cat);
 
@@ -1390,8 +1399,8 @@ function updateSceneAt(t) {
       showFeast('royal', 3.4, 0, -4.2, 0.62);
 
       const uD = easeIO(clamp((t - dishCut) / Math.max(0.1, DUR - dishCut)));
-      camera.position.set(lerp(0.6, -0.2, uD), lerp(3.0, 2.7, uD), lerp(8.4, 7.2, uD));
-      lastFocusPt.set(0.0, 2.05, -0.2);
+      camera.position.set(lerp(0.6, -0.15, uD), lerp(3.35, 3.05, uD), lerp(8.4, 7.1, uD));
+      lastFocusPt.set(0.0, 1.88, -0.15);
       camera.lookAt(lastFocusPt);
 
       overlayJob = () => {
@@ -1467,10 +1476,10 @@ window.renderDetailShot = (mode) => {
     v6_tom:   () => { const c = placeChar('tom', 0, 0, 0, 0.10, 'tom_warm_grin'); c.resetPose(); showFeast('bakerTom', 0, 0, -1.6, 0.85); camera.position.set(0.0, 2.55, 6.2); lastFocusPt.set(0, 2.15, 0); },
     v6_pearl: () => { const c = placeChar('pearl', 0, 0, 0, -0.10, 'pearl_delight'); c.resetPose(); showFeast('pearl', 0, 0, -1.4, 0.85); camera.position.set(0.0, 2.45, 5.8); lastFocusPt.set(0, 2.05, 0); },
     v6_bob:   () => { const c = placeChar('bob', 0, 0, 0, 0.12, 'bob_farm_grin'); c.resetPose(); showProp('carrot', 1.15, 0.4, 0.5, 1.35, 0.2); camera.position.set(0.1, 2.35, 5.4); lastFocusPt.set(0, 1.95, 0); },
-    v6_briggs_dish: () => { SETS.boulevard.visible = false; SETS.colosseum.visible = true; SETS.dishSink.visible = true; SETS.dishSink.position.set(0, 0, 0.6); skyDomeMesh.material = skySunsetMat; const c = placeChar('briggs', 0, 0, -0.55, 0.0, 'briggs_dish_horror_jawdrop'); c.setDishPenalty(true); c.poseWashDishes(0.4); camera.position.set(0.2, 2.5, 5.8); lastFocusPt.set(0, 1.95, 0); },
+    v6_briggs_dish: () => { SETS.boulevard.visible = false; SETS.colosseum.visible = true; SETS.dishSink.visible = true; SETS.dishSink.position.set(0, 0, 0.65); skyDomeMesh.material = skySunsetMat; const c = placeChar('briggs', 0, 0, -0.55, 0.0, 'briggs_dish_horror_jawdrop'); c.setDishPenalty(true); c.poseWashDishes(0.4); camera.position.set(0.2, 2.95, 6.2); lastFocusPt.set(0, 1.78, 0); },
     v6_chef_cat: () => { SETS.boulevard.visible = false; SETS.bakery.visible = true; SETS.bistroTable.visible = true; skyDomeMesh.material = skyBakeryMat; const cat = CHARS.chefCat; cat.root.visible = true; cat.root.position.set(0, 1.12, 0.72); cat.root.rotation.set(0, 0.22, 0); cat.setWinFace(false); showProp('starfruit', -0.95, 1.14, 0.92, 1.35, 0.4); camera.position.set(0.0, 2.45, 4.8); lastFocusPt.set(0, 1.85, 0.72); },
     royal_feast: () => { SETS.boulevard.visible = false; SETS.colosseum.visible = true; skyDomeMesh.material = skySunsetMat; showFeast('royal', 0, 0, 0, 1.05); showFallingFoodRain(1.4, 60, 0, -0.8, 5.2, 1.8, 8.8, 1.0); camera.position.set(0.4, 3.8, 11.4); lastFocusPt.set(0, 2.3, 0); },
-    v6_lineup: () => { placeChar('hooks', -4.2, 0, 0, 0.10, 'hooks_pirate_smug').resetPose(); placeChar('zara', -2.1, 0, 0, 0.06, 'zara_mysterious').resetPose(); placeChar('tom', 0.0, 0, 0, 0.0, 'tom_warm_grin').resetPose(); placeChar('pearl', 2.1, 0, 0, -0.06, 'pearl_smile').resetPose(); placeChar('bob', 4.2, 0, 0, -0.10, 'bob_farm_grin').resetPose(); camera.position.set(0, 1.95, 16.5); lastFocusPt.set(0, 1.65, 0); },
+    v6_lineup: () => { placeChar('hooks', -4.2, 0, 0, 0.10, 'hooks_pirate_smug').resetPose(); placeChar('zara', -2.1, 0, 0, 0.06, 'zara_mysterious').resetPose(); placeChar('tom', 0.0, 0, 0, 0.0, 'tom_warm_grin').resetPose(); placeChar('pearl', 2.1, 0, 0, -0.06, 'pearl_smile').resetPose(); placeChar('bob', 4.2, 0, 0, -0.10, 'bob_farm_grin').resetPose(); camera.position.set(0, 2.15, 20.4); lastFocusPt.set(0, 1.65, 0); },
   };
   if (map[mode]) map[mode]();
   camera.lookAt(lastFocusPt);

@@ -218,51 +218,57 @@ def add_crafted_basics(gb, name, bones, m_shirt, m_belt, m_gold, m_cuff, m_stud,
 
 
 def add_sculpted_hair_base(gb, name, head, m_hair, bang_style="spiky"):
-    """Molded temple-wrapped scalp + sculpted front bangs (100% zero temple gaps!)."""
+    """Molded temple-wrapped scalp + LUSH full anime-Roblox front bangs (r=1.45..1.62, zero thin strands!)."""
     hair = gb.add_node(f"{name}_Hair", parent=head)
     scalp_geo = gb.add_mesh(f"{name}_ScalpGeo", make_molded_scalp_dome(rx=0.81, ry=0.62, rz=0.79, face_clamp_z=0.14, face_clamp_y=0.28, temple_wrap=0.44), m_hair)
     gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=scalp_geo, translation=(0.0, 0.96, -0.07))
 
-    # Front sculpted bangs
     if bang_style == "spiky":
-        for i, bx in enumerate((-0.48, -0.24, 0.0, 0.24, 0.48)):
-            drop = 0.86 + (i % 2) * 0.08
-            add_lock(gb, f"{name}_Bang_{i}", [
-                (bx * 0.85, 1.32, 0.18, 0.24),
-                (bx * 0.98, 1.18, 0.62, 0.22),
-                (bx * 1.04, drop, 0.72, 0.08),
-            ], m_hair, hair, width_scale=1.15)
+        bangs = [
+            ("Bang_L3", [(-0.42, 1.38, 0.16, 1.48), (-0.64, 1.18, 0.50, 1.36), (-0.70, 0.88, 0.65, 0.90), (-0.64, 0.66, 0.67, 0.14)],  0.20),
+            ("Bang_L2", [(-0.26, 1.44, 0.16, 1.56), (-0.42, 1.26, 0.58, 1.44), (-0.46, 1.00, 0.72, 0.92), (-0.36, 0.84, 0.72, 0.14)],  0.10),
+            ("Bang_C",  [( 0.00, 1.46, 0.15, 1.62), ( 0.00, 1.32, 0.62, 1.46), (-0.06, 1.08, 0.74, 0.90), ( 0.02, 0.92, 0.74, 0.14)],  0.00),
+            ("Bang_R2", [( 0.26, 1.44, 0.16, 1.56), ( 0.44, 1.24, 0.58, 1.42), ( 0.48, 0.98, 0.72, 0.90), ( 0.40, 0.82, 0.72, 0.14)], -0.10),
+            ("Bang_R3", [( 0.42, 1.38, 0.16, 1.48), ( 0.64, 1.16, 0.50, 1.36), ( 0.70, 0.86, 0.64, 0.90), ( 0.64, 0.64, 0.66, 0.14)], -0.20),
+        ]
+        for lname, pts, tw in bangs:
+            add_lock(gb, f"{name}_{lname}", pts, m_hair, hair, twist_rad=tw, width_scale=1.16)
     elif bang_style == "long_purple":
-        for i, bx in enumerate((-0.50, -0.25, 0.0, 0.25, 0.50)):
-            add_lock(gb, f"{name}_Bang_{i}", [
-                (bx * 0.86, 1.32, 0.18, 0.25),
-                (bx * 0.96, 1.14, 0.64, 0.22),
-                (bx * 1.00, 0.90, 0.72, 0.09),
-            ], m_hair, hair, width_scale=1.22)
-        # Flowing purple side curtains framing Zara's cheeks!
+        bangs = [
+            ("Bang_L2", [(-0.34, 1.42, 0.16, 1.56), (-0.50, 1.24, 0.58, 1.44), (-0.52, 0.96, 0.72, 0.92), (-0.42, 0.82, 0.72, 0.14)],  0.14),
+            ("Bang_L1", [(-0.10, 1.46, 0.15, 1.60), (-0.16, 1.30, 0.62, 1.46), (-0.20, 1.04, 0.74, 0.90), (-0.12, 0.90, 0.74, 0.14)],  0.04),
+            ("Bang_R1", [( 0.14, 1.46, 0.15, 1.60), ( 0.22, 1.28, 0.62, 1.46), ( 0.26, 1.02, 0.74, 0.90), ( 0.18, 0.88, 0.74, 0.14)], -0.06),
+            ("Bang_R2", [( 0.36, 1.42, 0.16, 1.56), ( 0.52, 1.22, 0.58, 1.42), ( 0.54, 0.94, 0.72, 0.90), ( 0.44, 0.80, 0.72, 0.14)], -0.16),
+        ]
+        for lname, pts, tw in bangs:
+            add_lock(gb, f"{name}_{lname}", pts, m_hair, hair, twist_rad=tw, width_scale=1.18)
         for sx in (-1.0, 1.0):
-            for dz in (-0.12, 0.18):
-                add_lock(gb, f"{name}_Side_{sx}_{dz}", [
-                    (sx * 0.68, 1.18, dz, 0.28),
-                    (sx * 0.84, 0.55, dz + 0.08, 0.25),
-                    (sx * 0.92, -0.10, dz + 0.10, 0.12),
-                ], m_hair, hair, width_scale=1.25)
+            for idx_z, dz in enumerate((-0.08, 0.20)):
+                add_lock(gb, f"{name}_Side_{sx}_{idx_z}", [
+                    (sx * 0.66, 1.20, dz, 1.46),
+                    (sx * 0.82, 0.62, dz + 0.08, 1.34),
+                    (sx * 0.88, 0.10, dz + 0.10, 0.96),
+                    (sx * 0.84, -0.22, dz + 0.08, 0.16),
+                ], m_hair, hair, twist_rad=sx * 0.18, width_scale=1.20)
     else:
-        for i, bx in enumerate((-0.44, -0.15, 0.15, 0.44)):
-            add_lock(gb, f"{name}_Bang_{i}", [
-                (bx * 0.85, 1.30, 0.16, 0.24),
-                (bx * 0.98, 1.15, 0.62, 0.22),
-                (bx * 1.05, 0.88, 0.70, 0.08),
-            ], m_hair, hair, width_scale=1.2)
+        bangs = [
+            ("Bang_L2", [(-0.38, 1.40, 0.16, 1.54), (-0.58, 1.22, 0.56, 1.42), (-0.64, 0.92, 0.68, 0.92), (-0.56, 0.72, 0.68, 0.14)],  0.18),
+            ("Bang_L1", [(-0.14, 1.44, 0.16, 1.58), (-0.22, 1.28, 0.60, 1.44), (-0.24, 1.02, 0.73, 0.90), (-0.16, 0.88, 0.73, 0.14)],  0.06),
+            ("Bang_R1", [( 0.14, 1.44, 0.16, 1.58), ( 0.22, 1.28, 0.60, 1.44), ( 0.24, 1.02, 0.73, 0.90), ( 0.16, 0.88, 0.73, 0.14)], -0.06),
+            ("Bang_R2", [( 0.38, 1.40, 0.16, 1.54), ( 0.58, 1.22, 0.56, 1.42), ( 0.64, 0.92, 0.68, 0.92), ( 0.56, 0.72, 0.68, 0.14)], -0.18),
+        ]
+        for lname, pts, tw in bangs:
+            add_lock(gb, f"{name}_{lname}", pts, m_hair, hair, twist_rad=tw, width_scale=1.18)
 
-    # Full back curtain (zero bare skull from behind!)
     for i in range(7):
         ang = -1.15 + (i / 6.0) * 2.30
+        bx, bz = math.sin(ang) * 0.72, -math.cos(ang) * 0.72
         add_lock(gb, f"{name}_Back_{i}", [
-            (math.sin(ang) * 0.62, 1.24, -0.26 - math.cos(ang) * 0.34, 0.26),
-            (math.sin(ang) * 0.78, 0.68, -0.40 - math.cos(ang) * 0.42, 0.24),
-            (math.sin(ang) * 0.76, 0.12, -0.36 - math.cos(ang) * 0.40, 0.10),
-        ], m_hair, hair, width_scale=1.25)
+            (bx * 0.78, 1.20, bz * 0.78, 1.48),
+            (bx * 1.02, 0.72, bz * 1.02, 1.38),
+            (bx * 1.06, 0.20, bz * 1.06, 0.96),
+            (bx * 1.00, -0.06, bz * 1.00, 0.18),
+        ], m_hair, hair, width_scale=1.22)
     return hair
 
 
@@ -472,7 +478,7 @@ def export_bacon_bob_v6():
     gb = GLBBuilder("BaconBob_v6")
     name = "BaconBob_v6"
     m_overalls = add_fabric_mat(gb, "BB_Overalls", hex255("#3c6496"), (170, 200, 238), "overalls")
-    m_gingham  = add_fabric_mat(gb, "BB_Gingham", hex255("#f2ece0"), (200, 192, 178), "gingham", accent_rgb=hex255("#ded4c2"), trim_rgb=hex255("#df822c"))
+    m_gingham  = add_fabric_mat(gb, "BB_Gingham", hex255("#dc4a3a"), (255, 240, 224), "gingham", accent_rgb=hex255("#fae8ce"), trim_rgb=hex255("#df822c"))
     m_pants    = add_fabric_mat(gb, "BB_Pants", hex255("#3a485c"), (145, 160, 185), "pants")
     m_shirt    = gb.add_material("BB_Shirt", hex255("#f6f0e4"), roughness=0.62)
     m_red      = gb.add_material("BB_Red", hex255("#e23e46"), roughness=0.48)
@@ -547,10 +553,11 @@ def export_briggs_critic_v6():
                 sph(gb, f"BC_Bubble_{bx}", glv, 0.11, (bx, by, 0.56), m_foam)
 
     head = bones["head"]
-    add_sculpted_hair_base(gb, name, head, m_hair, "spiky")
-    # Swept cocky anime hair crest
-    add_lock(gb, "BC_Crest1", [(-0.20, 1.38, 0.12, 0.24), (-0.42, 1.68, 0.42, 0.20), (-0.66, 1.56, 0.58, 0.07)], m_hair, head, width_scale=1.2)
-    add_lock(gb, "BC_Crest2", [( 0.16, 1.38, 0.16, 0.24), ( 0.44, 1.72, 0.46, 0.20), ( 0.72, 1.54, 0.62, 0.07)], m_hair, head, width_scale=1.2)
+    hair = add_sculpted_hair_base(gb, name, head, m_hair, "spiky")
+    # Lush swept rival-critic pompadour crown waves (zero thin antennas!)
+    add_lock(gb, "BC_CrownC", [(0.02, 1.44, 0.06, 1.58), (0.04, 1.64, 0.22, 1.34), (0.08, 1.68, -0.08, 0.84), (0.10, 1.56, -0.38, 0.16)], m_hair, hair, width_scale=1.18)
+    add_lock(gb, "BC_CrownL", [(-0.22, 1.42, 0.06, 1.52), (-0.44, 1.54, 0.12, 1.28), (-0.60, 1.46, -0.10, 0.76), (-0.68, 1.30, -0.28, 0.14)], m_hair, hair, width_scale=1.16)
+    add_lock(gb, "BC_CrownR", [( 0.22, 1.42, 0.06, 1.52), ( 0.44, 1.54, 0.12, 1.28), ( 0.60, 1.46, -0.10, 0.76), ( 0.68, 1.30, -0.28, 0.14)], m_hair, hair, width_scale=1.16)
 
     out = os.path.join(OUT_DIR, "briggs_critic_v6.glb")
     gb.save_glb(out); validate_glb(out)
