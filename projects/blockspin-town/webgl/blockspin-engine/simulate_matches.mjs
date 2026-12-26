@@ -366,11 +366,11 @@ function simulateTournament1v1() {
         if (side === 1 && switched) atk = Math.max(atk, res.cleared >= 4 ? 5 : (res.tspin.isTSpin ? 5 : atk));
         if (res.tspin.isTSpin) {
           rawEvents.push({ type: 'tspin', side, lines: res.cleared, simT: st });
-          if (side === 1 && switched && !tspinDone) { tspinDone = true; slomoMarks.push({ simT: st, pre: 0.30, post: 0.30, label: 'T-SPIN DOUBLE!', focusSide: 1 }); }
+          if (side === 1 && switched && !tspinDone) { tspinDone = true; slomoMarks.push({ simT: st, pre: 0.30, post: 0.30, label: 'SPIN CLEAR!', focusSide: 1 }); }
         } else {
           rawEvents.push({ type: `clear${Math.min(4, res.cleared)}`, side, simT: st });
           if (side === 1 && switched && tspinDone && !quadDone && res.cleared === 4 && st >= QUAD_WINDOW_T - 0.5) {
-            quadDone = true; slomoMarks.push({ simT: st, pre: 0.28, post: 0.30, label: 'B2B QUAD!', focusSide: 1 });
+            quadDone = true; slomoMarks.push({ simT: st, pre: 0.28, post: 0.30, label: 'GIANT CLEAR!', focusSide: 1 });
           }
         }
         if (res.combo >= 1) rawEvents.push({ type: 'combo', side, combo: res.combo, simT: st });

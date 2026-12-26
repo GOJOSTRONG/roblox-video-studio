@@ -7,7 +7,7 @@
     {
       "id": "s01_drone_hook",
       "tag": "town_drone_intro",
-      "text": "In this town, one game decides how rich you get: BlockSpin. Win a match, collect real US dollars, and the best players sit on mountains of cash.",
+      "text": "In this town, one game decides how rich you get: BlockSpin. Win a match, walk away with real money, and the best players sit on mountains of cash.",
       "rate": "+19%",
       "pitch": "+38Hz",
       "pause": 0.34
@@ -15,7 +15,7 @@
     {
       "id": "s02_gary_age10",
       "tag": "gary_age10_bot_loss",
-      "text": "Then there's me. Gary. Sitting in my room with zero dollars. Ever since I was ten, I've played at home against a bot—and lost. Misdrop after misdrop, gray blocks slamming to the ceiling—boom, knocked out!",
+      "text": "Then there's me. Gary. Sitting in my room with zero dollars. Ever since I was ten, I've played at home against a bot—and lost. Wrong drop after wrong drop, gray blocks slamming to the ceiling—boom, knocked out!",
       "rate": "+18%",
       "pitch": "+36Hz",
       "pause": 0.32
@@ -23,7 +23,7 @@
     {
       "id": "s03_gary_progress",
       "tag": "gary_bot_progress_years",
-      "text": "So I kept practicing. Fourteen, sixteen, eighteen—my fingers got faster, my clears got cleaner, I started dodging red warning bars—yet that stubborn bot still matched every move and beat me by one second. Eight whole years... still zero dollars.",
+      "text": "So I kept practicing. Fourteen, sixteen, eighteen—my fingers got faster, my clears got cleaner, I started fighting back through red warning stacks—yet that stubborn bot still matched every move and beat me by one second. Eight whole years... still zero dollars.",
       "rate": "+19%",
       "pitch": "+38Hz",
       "pause": 0.42
@@ -39,7 +39,7 @@
     {
       "id": "s05_montage_mountains",
       "tag": "mayor_briggs_tom_mountains",
-      "text": "Mayor Sterling stacks five thousand dollars before breakfast. Rich boy Briggs sits on twenty-five thousand, cruising through matches with flashy combos. And pro legend Commander Tom? One hundred thousand a match—surrounded by literal mountains of money!",
+      "text": "Mayor Sterling stacks five thousand dollars before breakfast. Rich boy Briggs sits on twenty-five thousand, cruising through matches with flashy moves. And pro legend Commander Tom? One hundred thousand a match—surrounded by literal mountains of money!",
       "rate": "+20%",
       "pitch": "+40Hz",
       "pause": 0.40
@@ -47,7 +47,7 @@
     {
       "id": "s06_briggs_1m_bet",
       "tag": "briggs_underestimates_1m_bet",
-      "text": "When Briggs saw my zero-dollar balance in the town square, he laughed so hard the whole crowd joined in. Lost to a bot since age ten?! he sneered. Even a stray cat beats you! Look—I'm so sure you'll lose, I'll bet one million dollars right now! Beat me once onstage, and it's all yours!",
+      "text": "When Briggs saw my empty zero-dollar wallet in the town square, he laughed so hard the whole crowd joined in. Lost to a bot since age ten?! he sneered. Even a stray cat beats you! Look—I'm so sure you'll lose, I'll bet one million dollars right now! Beat me once onstage, and it's all yours!",
       "rate": "+21%",
       "pitch": "+42Hz",
       "pause": 0.44
@@ -55,7 +55,7 @@
     {
       "id": "s07_final_phase1",
       "tag": "final_1m_phase1_briggs_lead",
-      "text": "Three, two, one, GO! Briggs came out laughing, slamming fast doubles and firing red garbage straight up my screen until my stack hit the ceiling! Everybody yelled it was already over!",
+      "text": "Three, two, one, GO! Briggs came out laughing, slamming fast lines and throwing gray walls straight up my screen until my blocks hit the ceiling! Everybody yelled it was already over!",
       "rate": "+22%",
       "pitch": "+42Hz",
       "pause": 0.10
@@ -67,8 +67,8 @@
     },
     {
       "id": "s08_truth_slomo",
-      "tag": "neo_master_reveal_and_slomo",
-      "text": "Wait a second... Briggs feels slow! Everyone in town farmed easy beginner bots. For eight years in my room, the bot pushing me every single night was the unbeatable Neo Master AI! Watch this—T-Spin Double! Canceled everything! Back-to-back Quad—sending a massive wall straight across to Briggs!",
+      "tag": "hidden_bot_reveal_and_slomo",
+      "text": "Wait a second... Briggs feels slow! Everyone in town only played easy rookie bots. For eight years in my room, the bot pushing me every single night was the strongest hidden bot in the whole game! Watch this—clean spin clear! Wiped out everything! Back-to-back giant clear—sending a massive wall straight across to Briggs!",
       "rate": "+21%",
       "pitch": "+42Hz",
       "pause": 0.34

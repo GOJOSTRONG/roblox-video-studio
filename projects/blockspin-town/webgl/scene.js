@@ -1109,7 +1109,7 @@ function updateSceneAt(t) {
       const bY = TOP_H + 64, cell = 38;
       const leftInfo = drawBlockSpinBoard(ctx, tf.p1, tf.simT, {
         x: 24, y: bY, cellSize: cell, accent: '#58d5ff', label: 'GARY',
-        subBadge: isPhase2 ? 'NEO MASTER' : '', dollarStr: fmtMoney(tf.p1.dollars),
+        subBadge: '', dollarStr: fmtMoney(tf.p1.dollars),
         showNext: true, showGarbage: true, isSlowMoFocus: isSlomo && tf.focusSide === 1,
       });
       const rightInfo = drawBlockSpinBoard(ctx, tf.p2, tf.simT, {
@@ -1297,10 +1297,10 @@ window.getGate2Picks = () => {
       ['3-2-1-GO $1M Bet 22/78', SYNC.t_go_word + 0.08],
       ['Briggs Leads Phase 1', s7.start + 4.4],
       ['Silence Drop Locked In', drop.start + 0.25],
-      ['NEO MASTER Awakening', s8.start + 2.5],
-      ['SlowMo 1 T-Spin Double', sw[0] ? sw[0][1] : s8.start + 11.2],
+      ['Gary Awakening', s8.start + 2.5],
+      ['SlowMo 1 Spin Clear', sw[0] ? sw[0][1] : s8.start + 11.2],
       ['Godly Rally Lasers', sw[0] ? sw[0][1] + 1.4 : s8.start + 12.6],
-      ['SlowMo 2 B2B Quad', sw[1] ? sw[1][1] : s8.start + 14.0],
+      ['SlowMo 2 Giant Clear', sw[1] ? sw[1][1] : s8.start + 14.0],
       ['SlowMo 3 K.O. $1M', sw[2] ? sw[2][1] : s9.start + 0.72],
       ['$1M Mountain Victory', s9.start + 3.8],
     ],
@@ -1355,7 +1355,7 @@ async function init() {
     };
     const t_go_word = findWordT('go', 's07_final_phase1', SEG.s07_final_phase1.start + 0.65);
     const t_tspin_word = findWordT('spin', 's08_truth_slomo', SEG.s08_truth_slomo.start + 11.2);
-    const t_quad_word = findWordT('quad', 's08_truth_slomo', SEG.s08_truth_slomo.start + 14.0);
+    const t_quad_word = findWordT('giant', 's08_truth_slomo', SEG.s08_truth_slomo.start + 14.0);
     const t_ko_word = findWordT('k.o', 's09_victory_1m', SEG.s09_victory_1m.start + 0.65);
     const t_cat_start = findWordT('king', 's04_montage_yellow_cat', SEG.s04_montage_yellow_cat.start + 6.0) - 0.35;
     const t_briggs_m = findWordT('rich', 's05_montage_mountains', SEG.s05_montage_mountains.start + 3.6) - 0.15;
