@@ -589,7 +589,7 @@ def main():
     timing_path = Path(args.timing).resolve()
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    cache_dir = out_dir / ".tts-cache"
+    cache_dir = out_dir / "tts-cache" if (out_dir / "tts-cache").exists() else (out_dir / ".tts-cache")
     foley_dir = out_dir / ".tactile-foley"
 
     proj_dir = Path(__file__).resolve().parent
