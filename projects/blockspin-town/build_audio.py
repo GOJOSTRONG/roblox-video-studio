@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Master 3-Bus Zero-Copyright Audio, Face & Simulation Builder (v2 — Gary-First Town & Home)
-for 'In This Town: BlockSpin' (projects/blockspin-town).
+Master 3-Bus Zero-Copyright Audio, Face & All-Character 2-Screen Sim Builder (v3 — 1:45 $1M Bet Edition)
 """
 import array
 import json
@@ -60,13 +59,13 @@ def zero_silence_window(wav_path, t0, t1):
 
 
 def main():
-    print("[0/5] Building 21 emotion face sprite sheets + 6 PurrfectPhone backs...", flush=True)
+    print("[0/5] Building 21 emotion faces + 6 PurrfectPhone backs...", flush=True)
     subprocess.run([sys.executable, FACE_SCRIPT], check=True)
 
-    print("[1/5] Running real deterministic tetris-apk AI match simulations...", flush=True)
+    print("[1/5] Simulating ALL 8 deterministic 2-screen BlockSpin matches...", flush=True)
     subprocess.run(["node", SIM_SCRIPT], check=True)
 
-    print("[2/5] Synthesizing emotional repo voiceover (AndrewMultilingualNeural + 1.09x sparkle)...", flush=True)
+    print("[2/5] Synthesizing v3 1:45 emotional voiceover (AndrewMultilingualNeural + 1.09x sparkle)...", flush=True)
     cache_dir = os.path.join(AUDIO_DIR, "tts-cache")
     os.makedirs(cache_dir, exist_ok=True)
     subprocess.run([
@@ -75,15 +74,46 @@ def main():
         "--cache-dir", cache_dir, "--concurrency", "2",
     ], check=True)
 
+    # Target crisp 1:45 (105s) viral Shorts pacing while preserving EXACT 1.09x signature repo pitch!
+    wd = json.load(open(WORDS_JSON, encoding="utf-8"))
+    raw_dur = float(wd["duration"])
+    speed_mult = max(1.0, min(1.20, raw_dur / 105.0))
+    atempo_val = speed_mult / 1.09
+
     subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", VO_RAW,
-        "-af", "asetrate=48000*1.09,aresample=48000,atempo=0.91743119",
+        "-af", f"asetrate=48000*1.09,aresample=48000,atempo={atempo_val:.8f}",
         "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
     ], check=True)
 
-    wd = json.load(open(WORDS_JSON, encoding="utf-8"))
+    # Scale all segment & word timestamps in vo-words.json by 1 / speed_mult so captions & 2-screen sync stay millisecond-exact!
+    inv_s = 1.0 / speed_mult
+    wd["duration"] = round(raw_dur * inv_s, 4)
+    for s in wd.get("segments", []):
+        s["start"] = round(float(s["start"]) * inv_s, 4)
+        s["end"] = round(float(s["end"]) * inv_s, 4)
+    for w in wd.get("words", []):
+        w["start"] = round(float(w["start"]) * inv_s, 4)
+        w["end"] = round(float(w["end"]) * inv_s, 4)
+    json.dump(wd, open(WORDS_JSON, "w", encoding="utf-8"), indent=2)
+
+    # Rewrite synced SRT at exact 1:45 timing!
+    def fmt_srt(sec):
+        ms = int(round(sec * 1000))
+        h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); sc, ms = divmod(ms, 1000)
+        return f"{h:02d}:{m:02d}:{sc:02d},{ms:03d}"
+    with open(SRT_OUT, "w", encoding="utf-8") as sf:
+        idx = 1
+        for s in wd.get("segments", []):
+            txt = (s.get("text") or "").strip()
+            if not txt:
+                continue
+            sf.write(f"{idx}\n{fmt_srt(s['start'])} --> {fmt_srt(s['end'])}\n{txt}\n\n")
+            idx += 1
+
     sm = {s["id"]: s for s in wd["segments"]}
     dur = float(wd["duration"])
+    print(f"  [pace] Scaled {raw_dur:.2f}s -> {dur:.2f}s (1:45 target, speed={speed_mult:.3f}x, locked 1.09x pitch)", flush=True)
     matches = json.load(open(MATCHES_JSON, encoding="utf-8"))
     words = wd.get("words", [])
 
@@ -93,11 +123,14 @@ def main():
                 return float(w["start"])
         return fallback
 
-    t_go_word = find_word_t("go", "s07_match_phase1", sm["s07_match_phase1"]["start"] + 0.65)
-    t_tspin_word = find_word_t("spin", "s09_slomo_godly", sm["s09_slomo_godly"]["start"] + 3.8)
-    t_quad_word = find_word_t("quad", "s09_slomo_godly", sm["s09_slomo_godly"]["start"] + 6.6)
-    t_ko_word = find_word_t("k.o", "s10_victory", sm["s10_victory"]["start"] + 0.65)
-    t_boom_loss = find_word_t("boom", "s03_gary_play_loss", sm["s03_gary_play_loss"]["start"] + 3.8)
+    t_go_word = find_word_t("go", "s07_final_phase1", sm["s07_final_phase1"]["start"] + 0.65)
+    t_tspin_word = find_word_t("spin", "s08_truth_slomo", sm["s08_truth_slomo"]["start"] + 11.2)
+    t_quad_word = find_word_t("quad", "s08_truth_slomo", sm["s08_truth_slomo"]["start"] + 14.0)
+    t_ko_word = find_word_t("k.o", "s09_victory_1m", sm["s09_victory_1m"]["start"] + 0.65)
+    t_boom10 = find_word_t("boom", "s02_gary_age10", sm["s02_gary_age10"]["end"] - 1.2)
+    t_cat_start = find_word_t("king", "s04_montage_yellow_cat", sm["s04_montage_yellow_cat"]["start"] + 6.0) - 0.35
+    t_briggs_m = find_word_t("rich", "s05_montage_mountains", sm["s05_montage_mountains"]["start"] + 3.6) - 0.15
+    t_tom_m = find_word_t("pro", "s05_montage_mountains", sm["s05_montage_mountains"]["start"] + 8.2) - 0.25
 
     tourney_p1_start = t_go_word
     tourney_p1_end = sm["drop_reveal"]["start"]
@@ -124,25 +157,27 @@ def main():
     sync = {
         "duration": round(dur, 3),
         "t_drone_hook": sm["s01_drone_hook"]["start"],
-        "t_gary_home": sm["s02_gary_home_bot"]["start"],
-        "t_gary_play": sm["s03_gary_play_loss"]["start"],
-        "t_boom_loss": round(t_boom_loss, 4),
-        "t_compare_1": sm["s04_town_compare_1"]["start"],
-        "t_cat_quarter": find_word_t("tuna", "s04_town_compare_1", sm["s04_town_compare_1"]["start"] + 5.2),
-        "t_compare_2": sm["s05_town_compare_2"]["start"],
-        "t_briggs_flex": find_word_t("briggs", "s05_town_compare_2", sm["s05_town_compare_2"]["start"] + 3.8),
-        "t_tom_pro": find_word_t("tom", "s05_town_compare_2", sm["s05_town_compare_2"]["start"] + 8.5) - 1.1,
-        "t_briggs_bully": sm["s06_briggs_bully"]["start"],
-        "t_tourney_start": sm["s07_match_phase1"]["start"],
+        "t_gary_age10": sm["s02_gary_age10"]["start"],
+        "t_boom10": round(t_boom10, 4),
+        "t_gary_progress": sm["s03_gary_progress"]["start"],
+        "t_gary_progress_end": sm["s03_gary_progress"]["end"],
+        "t_montage_yc": sm["s04_montage_yellow_cat"]["start"],
+        "t_yellow_ko": round(find_word_t("k.o", "s04_montage_yellow_cat", sm["s04_montage_yellow_cat"]["start"] + 4.4), 4),
+        "t_cat_start": round(t_cat_start, 4),
+        "t_cat_ko": round(find_word_t("quarter", "s04_montage_yellow_cat", t_cat_start + 3.0) - 0.35, 4),
+        "t_montage_m": sm["s05_montage_mountains"]["start"],
+        "t_briggs_m": round(t_briggs_m, 4),
+        "t_tom_m": round(t_tom_m, 4),
+        "t_briggs_bet": sm["s06_briggs_1m_bet"]["start"],
+        "t_tourney_start": sm["s07_final_phase1"]["start"],
         "t_go_word": round(t_go_word, 4),
         "t_drop_start": sm["drop_reveal"]["start"],
         "t_drop_end": sm["drop_reveal"]["end"],
-        "t_bot_truth": sm["s08_bot_truth"]["start"],
-        "t_slomo_godly": sm["s09_slomo_godly"]["start"],
+        "t_truth_slomo": sm["s08_truth_slomo"]["start"],
         "t_tspin_word": round(t_tspin_word, 4),
         "t_quad_word": round(t_quad_word, 4),
         "t_ko_word": round(t_ko_word, 4),
-        "t_victory": sm["s10_victory"]["start"],
+        "t_victory": sm["s09_victory_1m"]["start"],
         "tourney_p1_start": round(tourney_p1_start, 4),
         "tourney_p1_end": round(tourney_p1_end, 4),
         "tourney_p2_start": round(tourney_p2_start, 4),
@@ -152,9 +187,9 @@ def main():
         "slomo_windows": slomo_windows,
     }
     json.dump(sync, open(SYNC_JSON, "w", encoding="utf-8"), indent=2)
-    print(f"[3/5] Locked v2 timeline sync ({dur:.2f}s) -> {SYNC_JSON}", flush=True)
+    print(f"[3/5] Locked v3 1:45 timeline sync ({dur:.2f}s) -> {SYNC_JSON}", flush=True)
 
-    print("[4/5] Synthesizing 100% copyright-free multi-act BGM & event-synced BlockSpin SFX...", flush=True)
+    print("[4/5] Synthesizing 100% zero-copyright BGM & cash-win BlockSpin SFX...", flush=True)
     subprocess.run([sys.executable, BGM_SCRIPT, f"{dur:.3f}", SYNC_JSON, BGM_12K], check=True)
     subprocess.run([sys.executable, SFX_SCRIPT, f"{dur:.3f}", MATCHES_JSON, SYNC_JSON, SFX_12K], check=True)
 
@@ -163,7 +198,7 @@ def main():
         "[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=1.24,asplit=2[vo_m][vo_s];"
         "[1:a]aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=0.58[bg_p];"
         "[bg_p][vo_s]sidechaincompress=threshold=0.025:ratio=4.5:attack=15:release=220:makeup=1.0[bg_d];"
-        "[2:a]aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=0.80[sfx_p];"
+        "[2:a]aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=0.84[sfx_p];"
         "[vo_m][bg_d][sfx_p]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[mix]"
     )
     subprocess.run([
@@ -180,7 +215,7 @@ def main():
     ], check=True)
 
     final_dur, drop_rms = zero_silence_window(MIX_OUT, sync["t_drop_start"], sync["t_drop_end"])
-    print(f"[DONE] Master audio ready: {MIX_OUT} ({final_dur:.2f}s), drop_reveal RMS={drop_rms:.6f}", flush=True)
+    print(f"[DONE] Master v3 audio ready: {MIX_OUT} ({final_dur:.2f}s), drop_reveal RMS={drop_rms:.6f}", flush=True)
 
 
 if __name__ == "__main__":

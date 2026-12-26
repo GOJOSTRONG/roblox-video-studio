@@ -1,62 +1,62 @@
 {
   "project": "blockspin-town",
-  "title": "In This Town, BlockSpin Decides Everything",
+  "title": "In This Town, One $1,000,000 BlockSpin Match Changes Everything",
   "voice": "en-US-AndrewMultilingualNeural",
-  "target_duration_sec": 92,
+  "target_duration_sec": 105,
   "segments": [
     {
       "id": "s01_drone_hook",
       "tag": "town_drone_intro",
-      "text": "In this town, one game decides everything you own: BlockSpin. Every single line you clear pays real US dollars.",
-      "rate": "+17%",
+      "text": "In this town, one game decides how rich you get: BlockSpin. Win a match, collect real US dollars, and the best players sit on mountains of cash.",
+      "rate": "+19%",
       "pitch": "+38Hz",
-      "pause": 0.36
-    },
-    {
-      "id": "s02_gary_home_bot",
-      "tag": "gary_home_story_zero",
-      "text": "And me? I'm Gary. Sitting in my room with zero dollars to my name. Ever since I was ten, I've been playing at home against a bot... and losing. Over, and over, and over again.",
-      "rate": "+15%",
-      "pitch": "+34Hz",
       "pause": 0.34
     },
     {
-      "id": "s03_gary_play_loss",
-      "tag": "gary_playing_bot_loss",
-      "text": "Ugh—too slow! Another misdrop! Gray blocks shoot straight up my screen—boom, knocked out again! Zero dollars, while the whole town outside makes it look effortless.",
+      "id": "s02_gary_age10",
+      "tag": "gary_age10_bot_loss",
+      "text": "Then there's me. Gary. Sitting in my room with zero dollars. Ever since I was ten, I've played at home against a bot—and lost. Misdrop after misdrop, gray blocks slamming to the ceiling—boom, knocked out!",
+      "rate": "+18%",
+      "pitch": "+36Hz",
+      "pause": 0.32
+    },
+    {
+      "id": "s03_gary_progress",
+      "tag": "gary_bot_progress_years",
+      "text": "So I kept practicing. Fourteen, sixteen, eighteen—my fingers got faster, my clears got cleaner, I started dodging red warning bars—yet that stubborn bot still matched every move and beat me by one second. Eight whole years... still zero dollars.",
+      "rate": "+19%",
+      "pitch": "+38Hz",
+      "pause": 0.42
+    },
+    {
+      "id": "s04_montage_yellow_cat",
+      "tag": "yellow_and_cat_2screen_wins",
+      "text": "Meanwhile, outside my window, everybody makes winning look easy! Random guy Sir Yellow Man drops one clean combo—K.O., a hundred and twenty bucks! Even King Tuna, an actual cat, slaps one paw down, knocks someone out, and walks off with a shiny quarter! A cat wins cash faster than me!",
+      "rate": "+21%",
+      "pitch": "+42Hz",
+      "pause": 0.38
+    },
+    {
+      "id": "s05_montage_mountains",
+      "tag": "mayor_briggs_tom_mountains",
+      "text": "Mayor Sterling stacks five thousand dollars before breakfast. Rich boy Briggs sits on twenty-five thousand, cruising through matches with flashy combos. And pro legend Commander Tom? One hundred thousand a match—surrounded by literal mountains of money!",
+      "rate": "+20%",
+      "pitch": "+40Hz",
+      "pause": 0.40
+    },
+    {
+      "id": "s06_briggs_1m_bet",
+      "tag": "briggs_underestimates_1m_bet",
+      "text": "When Briggs saw my zero-dollar balance in the town square, he laughed so hard the whole crowd joined in. Lost to a bot since age ten?! he sneered. Even a stray cat beats you! Look—I'm so sure you'll lose, I'll bet one million dollars right now! Beat me once onstage, and it's all yours!",
       "rate": "+21%",
       "pitch": "+42Hz",
       "pause": 0.44
     },
     {
-      "id": "s04_town_compare_1",
-      "tag": "yellow_and_cat_quarter",
-      "text": "Down the street, some random guy like Sir Yellow Man casually clears a few rows and pockets a hundred and twenty bucks! Even King Tuna, an actual cat, slaps one tiny paw down, hits a lucky line, and struts off with a shiny twenty-five cent quarter! Seriously... a cat makes more than me!",
-      "rate": "+19%",
-      "pitch": "+40Hz",
-      "pause": 0.42
-    },
-    {
-      "id": "s05_town_compare_2",
-      "tag": "mayor_briggs_tom",
-      "text": "Mayor Sterling clears five thousand dollars before lunch. Rich kid Briggs has real skills, stacking twenty-five thousand and flexing on everyone. And pro legend Commander Tom? One hundred thousand dollars a match.",
-      "rate": "+18%",
-      "pitch": "+38Hz",
-      "pause": 0.44
-    },
-    {
-      "id": "s06_briggs_bully",
-      "tag": "briggs_bully_stage",
-      "text": "That afternoon, Briggs spotted my empty balance, laughed right in my face, and dragged me onto the town plaza stage. Come on, Zero-Dollar Gary! he mocked. Let everybody watch what real skills look like!",
-      "rate": "+19%",
-      "pitch": "+40Hz",
-      "pause": 0.46
-    },
-    {
-      "id": "s07_match_phase1",
-      "tag": "tourney_phase1_briggs_lead",
-      "text": "Three, two, one, GO! Briggs came out flying! Fast doubles, sharp drops—red warning bars climbing up my board! My stack's right at the top—one wrong move and I'm done!",
-      "rate": "+21%",
+      "id": "s07_final_phase1",
+      "tag": "final_1m_phase1_briggs_lead",
+      "text": "Three, two, one, GO! Briggs came out laughing, slamming fast doubles and firing red garbage straight up my screen until my stack hit the ceiling! Everybody yelled it was already over!",
+      "rate": "+22%",
       "pitch": "+42Hz",
       "pause": 0.10
     },
@@ -66,28 +66,20 @@
       "silence": 0.52
     },
     {
-      "id": "s08_bot_truth",
-      "tag": "neo_master_reveal",
-      "text": "Wait a second... Briggs' speed feels... slow. Everyone in town farmed easy beginner bots for quick cash. Since I was ten, the bot crushing me in my bedroom wasn't a beginner—it was the unbeatable Neo Master AI!",
-      "rate": "+17%",
-      "pitch": "+36Hz",
+      "id": "s08_truth_slomo",
+      "tag": "neo_master_reveal_and_slomo",
+      "text": "Wait a second... Briggs feels slow! Everyone in town farmed easy beginner bots. For eight years in my room, the bot pushing me every single night was the unbeatable Neo Master AI! Watch this—T-Spin Double! Canceled everything! Back-to-back Quad—sending a massive wall straight across to Briggs!",
+      "rate": "+21%",
+      "pitch": "+42Hz",
       "pause": 0.34
     },
     {
-      "id": "s09_slomo_godly",
-      "tag": "tourney_phase2_slomo_godly",
-      "text": "Every single loss trained my hands to keep up with a machine! Watch this—T-Spin Double! Canceled his entire attack! Back-to-back Quad—sending a massive wave straight across to Briggs!",
-      "rate": "+20%",
-      "pitch": "+42Hz",
-      "pause": 0.42
-    },
-    {
-      "id": "s10_victory",
-      "tag": "epic_victory_finale",
-      "text": "One last spin—K.O.! Briggs dropped his phone right onto the stone floor, Mayor Sterling's jaw hit the ground, Commander Tom gave me a crisp salute, and my zero dollars just turned into one hundred thousand.",
-      "rate": "+17%",
-      "pitch": "+38Hz",
-      "pause": 1.65
+      "id": "s09_victory_1m",
+      "tag": "epic_1m_victory",
+      "text": "One last spin—K.O.! Briggs dropped his phone onto the cobblestones, Mayor Sterling's jaw hit the ground, Commander Tom gave me a crisp salute—and my zero dollars just turned into one million dollars!",
+      "rate": "+19%",
+      "pitch": "+40Hz",
+      "pause": 1.60
     }
   ]
 }

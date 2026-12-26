@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-100% Original Zero-Copyright Multi-Act Procedural BGM (v2 — Gary-First Town & Home Arc)
-Synthesizes at 12,000 Hz stereo -> smoothly upsampled to 48 kHz during master mix.
+100% Original Zero-Copyright Multi-Act Procedural BGM (v3 — 1:45 Gary Progress + $1M Bet)
 """
 import array
 import json
@@ -21,10 +20,10 @@ def synth_bgm(dur, sync, out_wav):
     n = int(math.ceil(dur * SR))
     buf = array.array("h", [0] * (n * 2))
 
-    t_home = sync["t_gary_home"]
-    t_play = sync["t_gary_play"]
-    t_cmp1 = sync["t_compare_1"]
-    t_bully = sync["t_briggs_bully"]
+    t_home = sync["t_gary_age10"]
+    t_prog = sync["t_gary_progress"]
+    t_mont = sync["t_montage_yc"]
+    t_bet = sync["t_briggs_bet"]
     t_tourney = sync["t_tourney_start"]
     t_drop0 = sync["t_drop_start"]
     t_drop1 = sync["t_drop_end"]
@@ -55,54 +54,48 @@ def synth_bgm(dur, sync, out_wav):
         lv = rv = 0.0
 
         if t < t_home:
-            # --- ACT 1: Sunlit Aerial Town Drone Intro (Warm Acoustic-Like Plucks + Pad) ---
-            bpm = 114.0
+            bpm = 116.0
             beat = t * bpm / 60.0
             bar = int(beat // 4) % 4
-            sub = beat % 1.0
             step = int(beat * 2) % 16
             ch = town_chords[bar]
             pad = sum(math.sin(TWO_PI * note_freq(m) * t) for m in ch) * 0.075
             mf = note_freq(town_mel[step])
             harp = (math.sin(TWO_PI * mf * t) + 0.30 * math.sin(TWO_PI * mf * 2 * t)) * math.exp(-((beat * 2) % 1.0) * 6.0) * 0.22
-            lv = pad + harp * 0.85
-            rv = pad + harp * 1.15
+            lv = pad + harp * 0.85; rv = pad + harp * 1.15
 
-        elif t < t_cmp1:
-            # --- ACT 2: Gary at Home ($0) -> Playing Against Bot & Losing! ---
-            is_playing = t >= t_play
-            bpm = 118.0 if is_playing else 84.0
+        elif t < t_mont:
+            # Gary Age 10 -> Determined Training Progress (Age 14 -> 18)
+            is_prog = t >= t_prog
+            bpm = 126.0 if is_prog else 94.0
             beat = t * bpm / 60.0
             bar = int(beat // 4) % 4
             sub = beat % 1.0
             ch = home_chords[bar]
-            bf = note_freq(ch[0]) * (1.0 - 0.012 * math.exp(-sub * 3.0) if not is_playing else 1.0)
-            bass = math.sin(TWO_PI * bf * t) * math.exp(-sub * 3.2) * 0.24
-            pluck_f = note_freq(ch[1 + (int(beat * (2 if is_playing else 1)) % 3)])
-            pluck = (math.sin(TWO_PI * pluck_f * t) + 0.25 * math.sin(TWO_PI * pluck_f * 2 * t)) * math.exp(-((beat * (2 if is_playing else 1)) % 1.0) * 6.0) * 0.18
-            tick = math.sin(TWO_PI * (54.0 + 85.0 * math.exp(-sub * 30.0)) * sub) * math.exp(-sub * 18.0) * (0.22 if is_playing else 0.08)
-            lv = bass + pluck * 1.12 + tick
-            rv = bass + pluck * 0.88 + tick
+            bf = note_freq(ch[0])
+            bass = math.sin(TWO_PI * bf * t) * math.exp(-sub * 3.4) * 0.25
+            pluck_f = note_freq(ch[1 + (int(beat * 2) % 3)] + (12 if is_prog and int(beat) % 2 == 1 else 0))
+            pluck = (math.sin(TWO_PI * pluck_f * t) + 0.28 * math.sin(TWO_PI * pluck_f * 2 * t)) * math.exp(-((beat * 2) % 1.0) * 6.0) * 0.19
+            kick = math.sin(TWO_PI * (52.0 + 90.0 * math.exp(-sub * 32.0)) * sub) * math.exp(-sub * 18.0) * (0.25 if is_prog else 0.12)
+            lv = bass + pluck * 1.1 + kick; rv = bass + pluck * 0.9 + kick
 
         elif t < t_tourney:
-            # --- ACT 3: Town Comparisons ($120, $0.25 Cat, $5k, $25k, $100k) -> Briggs Bully Tension ---
-            u_bully = max(0.0, min(1.0, (t - t_bully) / 1.8))
-            bpm = 124.0
+            # All-Character Cash Montage -> Briggs $1M Bet Tension
+            u_bet = max(0.0, min(1.0, (t - t_bet) / 1.8))
+            bpm = 126.0
             beat = t * bpm / 60.0
             bar = int(beat // 4) % 4
             sub = beat % 1.0
             step = int(beat * 2) % 16
-            ch = home_chords[bar] if u_bully > 0.5 else town_chords[bar]
+            ch = home_chords[bar] if u_bet > 0.5 else town_chords[bar]
             mf = note_freq(town_mel[step])
-            mel = (math.sin(TWO_PI * mf * t) + 0.32 * math.sin(TWO_PI * mf * 2 * t)) * math.exp(-((beat * 2) % 1.0) * 6.5) * 0.22 * (1.0 - 0.5 * u_bully)
+            mel = (math.sin(TWO_PI * mf * t) + 0.32 * math.sin(TWO_PI * mf * 2 * t)) * math.exp(-((beat * 2) % 1.0) * 6.5) * 0.22 * (1.0 - 0.5 * u_bet)
             bf = note_freq(ch[0])
             bass = (math.sin(TWO_PI * bf * t) + 0.28 * math.sin(TWO_PI * bf * 2 * t)) * math.exp(-sub * 4.5) * 0.26
-            kick = math.sin(TWO_PI * (52.0 + 95.0 * math.exp(-sub * 32.0)) * sub) * math.exp(-sub * 18.0) * 0.24 if (int(beat) % 2 == 0 or u_bully > 0.5) else 0.0
-            lv = bass + kick + mel * 0.85
-            rv = bass + kick + mel * 1.15
+            kick = math.sin(TWO_PI * (52.0 + 95.0 * math.exp(-sub * 32.0)) * sub) * math.exp(-sub * 18.0) * 0.24 if (int(beat) % 2 == 0 or u_bet > 0.5) else 0.0
+            lv = bass + kick + mel * 0.85; rv = bass + kick + mel * 1.15
 
         elif t < t_victory:
-            # --- ACT 4 & 5: High-Energy Esports Synthwave (Phase 1 -> NEO MASTER Phase 2 + Slow-Mo Warp) ---
             is_p2 = t > t_drop1
             bpm = 148.0 if is_p2 else 138.0
             beat = t * bpm / 60.0
@@ -128,30 +121,25 @@ def synth_bgm(dur, sync, out_wav):
             rv = bass + kick + hat + lead + arp * (2.0 - pan)
 
         else:
-            # --- ACT 6: Pure Epic Victory Fanfare ---
             vt = t - t_victory
             bar = min(3, int(vt // 1.4))
             ch = vic_chords[bar]
             env_f = min(1.0, vt / 0.18) * max(0.0, 1.0 - max(0.0, t - (dur - 0.65)) / 0.65)
             brass = sum((math.sin(TWO_PI * note_freq(m) * t) + 0.40 * math.sin(TWO_PI * note_freq(m) * 2 * t)) * 0.11 for m in ch)
             shimmer = math.sin(TWO_PI * note_freq(84) * t) * (0.5 + 0.5 * math.sin(TWO_PI * 6.0 * vt)) * 0.08
-            lv = (brass + shimmer) * env_f
-            rv = (brass + shimmer * 0.85) * env_f
+            lv = (brass + shimmer) * env_f; rv = (brass + shimmer * 0.85) * env_f
 
         if t > dur - 0.35:
             fade = max(0.0, (dur - t) / 0.35)
-            lv *= fade
-            rv *= fade
+            lv *= fade; rv *= fade
 
         buf[i * 2] = max(-32000, min(32000, int(lv * 24000)))
         buf[i * 2 + 1] = max(-32000, min(32000, int(rv * 24000)))
 
     with wave.open(out_wav, "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
         wf.writeframes(buf.tobytes())
-    print(f"[OK] Synthesized v2 zero-copyright BGM ({dur:.2f}s) -> {out_wav}")
+    print(f"[OK] Synthesized v3 zero-copyright BGM ({dur:.2f}s) -> {out_wav}")
 
 
 if __name__ == "__main__":

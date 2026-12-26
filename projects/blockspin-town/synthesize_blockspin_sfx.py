@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
 """
-100% Original Event-Synced BlockSpin Arcade SFX & Foley Synthesizer (Pure Python Stdlib)
-for 'In This Town: BlockSpin' (projects/blockspin-town).
-
-Reads assets/sim/matches-timeline.json + assets/sim/timeline-sync.json and stamps
-every crisp custom BlockSpin SFX onto the exact video millisecond:
-  - Tactile rotate click & hard-drop punch thud
-  - Line clear chords (Single / Double / Triple / blazing 4-note Quad blast!)
-  - Cyber FM T-Spin resonance shimmer + rising pentatonic Combo chimes
-  - Garbage incoming alarm + neon laser whoosh + heavy block stack thud
-  - Slow-mo bass time-warp down/up sweep + impact shock boom
-  - Coin/Quarter clink ($0.25), sad tiny penny ping ($0.01), $100,000 cash cascade
-  - 3-2-1-GO countdown beeps, K.O. stadium impact, and procedural crowd gasp/cheer!
+100% Original Event-Synced BlockSpin Arcade & Cash-Register Win SFX Synthesizer (v3)
+Includes crisp zero-copyright Cash Register Ka-Ching!, paper bill-flutter rustles,
+metallic silver quarter clinks, million-dollar jackpot cascades, and event-synced
+2-screen gameplay SFX across EVERY character!
 """
 import array
 import json
@@ -76,6 +68,30 @@ def add_noise(buf, n, t0, dur, amp=0.25, decay=8.0, hp=False, pan=0.0):
         buf[idx * 2 + 1] += val * rg
 
 
+def stamp_cash_register(buf, n, t, tier="small"):
+    """Authentic zero-copyright mechanical Cash Register Ka-Ching! + bill flutter + metallic bell!"""
+    # 1. Crisp mechanical drawer slide click + paper bill flutter
+    add_noise(buf, n, t, 0.09, amp=0.28, decay=11.0, hp=True, pan=-0.15)
+    add_tone(buf, n, t, 0.055, 290, 620, amp=0.24, wave_type="square", decay=14.0, pan=-0.15)
+    # 2. Classic bright metallic cash-register double bell CHING!
+    bell_t = t + 0.075
+    add_tone(buf, n, bell_t, 0.42, 2093.0, 2093.0, amp=0.38, wave_type="sine", decay=4.6, pan=0.15)
+    add_tone(buf, n, bell_t, 0.36, 4186.0, 4186.0, amp=0.22, wave_type="sine", decay=5.8, pan=0.15)
+    add_tone(buf, n, bell_t + 0.045, 0.48, 2637.0, 2637.0, amp=0.40, wave_type="sine", decay=4.2, pan=0.20)
+    if tier in ("med", "big", "pro", "million"):
+        # Crisp crisp bill-stack count flutter!
+        reps = 3 if tier == "med" else (5 if tier == "big" else (7 if tier == "pro" else 12))
+        for j in range(reps):
+            bt = bell_t + 0.08 + j * 0.055
+            add_noise(buf, n, bt, 0.045, amp=0.22, decay=15.0, hp=True, pan=(j % 2 - 0.5) * 0.5)
+            add_tone(buf, n, bt, 0.24, 1568.0 + j * 140.0, 1568.0 + j * 145.0, amp=0.22, wave_type="sine", decay=5.2, pan=(j % 2 - 0.5) * 0.5)
+    if tier == "million":
+        # Colossal $1,000,000 Jackpot Bell Cascade + Crowd Roar!
+        for j, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0, 2637.0, 3136.0, 3520.0)):
+            add_tone(buf, n, bell_t + 0.04 + j * 0.06, 0.55, f, f * 1.01, amp=0.30, wave_type="sine", decay=3.4, pan=(j % 2 - 0.5) * 0.6)
+        add_noise(buf, n, bell_t + 0.12, 2.40, amp=0.24, decay=1.2, hp=False, pan=0.0)
+
+
 def stamp_sfx(buf, n, kind, t, side=0, extra=0):
     pan = -0.35 if side == 1 else (0.35 if side == 2 else 0.0)
     if kind == "rotate":
@@ -92,12 +108,10 @@ def stamp_sfx(buf, n, kind, t, side=0, extra=0):
         for j, f in enumerate((587.33, 739.99, 880.0, 1174.66)):
             add_tone(buf, n, t + j * 0.032, 0.30, f, f * 1.04, amp=0.28, wave_type="fm", decay=4.5, pan=pan)
     elif kind == "clear4":
-        # Blazing 4-Line Quad Blast!
         add_tone(buf, n, t, 0.45, 120, 42, amp=0.52, wave_type="sine", decay=4.0, pan=pan)
         for j, f in enumerate((523.25, 659.25, 783.99, 1046.50, 1318.5)):
             add_tone(buf, n, t + j * 0.035, 0.42, f, f * 1.06, amp=0.30, wave_type="fm", decay=3.8, pan=pan)
     elif kind == "tspin":
-        # Iconic Cyber T-Spin Warp Shimmer!
         add_tone(buf, n, t, 0.48, 380, 1520, amp=0.36, wave_type="fm", decay=3.2, pan=pan)
         add_tone(buf, n, t + 0.05, 0.46, 760, 2280, amp=0.28, wave_type="tri", decay=3.6, pan=pan)
         add_tone(buf, n, t, 0.35, 135, 48, amp=0.48, wave_type="sine", decay=4.2, pan=pan)
@@ -106,85 +120,98 @@ def stamp_sfx(buf, n, kind, t, side=0, extra=0):
         cf = pent[min(len(pent) - 1, max(0, int(extra)))]
         add_tone(buf, n, t, 0.22, cf, cf * 1.08, amp=0.26, wave_type="tri", decay=5.5, pan=pan)
     elif kind == "garbage_out":
-        # Laser whoosh across boards!
         add_tone(buf, n, t, 0.32, 920, 260, amp=0.26, wave_type="fm", decay=4.5, pan=pan)
         add_noise(buf, n, t, 0.24, amp=0.14, decay=6.0, hp=True, pan=pan)
     elif kind == "garbage_in":
         add_tone(buf, n, t, 0.24, 150, 44, amp=0.40, wave_type="sine", decay=6.5, pan=pan)
     elif kind == "slomo_in":
-        # Deep cinematic tape-stop bass warp!
         add_tone(buf, n, t, 0.42, 260, 46, amp=0.58, wave_type="sine", decay=2.6, pan=0.0)
         add_noise(buf, n, t, 0.28, amp=0.16, decay=5.0, hp=False, pan=0.0)
     elif kind == "slomo_peak":
-        # Sub-bass impact shock + crystalline ring!
         add_tone(buf, n, t, 0.55, 110, 34, amp=0.72, wave_type="sine", decay=3.2, pan=0.0)
         add_tone(buf, n, t, 0.38, 1760, 880, amp=0.24, wave_type="fm", decay=4.5, pan=0.0)
     elif kind == "slomo_out":
         add_tone(buf, n, t, 0.28, 70, 320, amp=0.34, wave_type="tri", decay=4.2, pan=0.0)
     elif kind == "quarter_clink":
-        # Crisp shiny $0.25 silver quarter clink!
-        add_tone(buf, n, t, 0.28, 2637.0, 2637.0, amp=0.34, wave_type="sine", decay=5.2, pan=0.0)
-        add_tone(buf, n, t + 0.06, 0.36, 3520.0, 3520.0, amp=0.32, wave_type="sine", decay=4.4, pan=0.0)
-    elif kind == "penny_ping":
-        # Tiny sad comedic $0.01 drop!
-        add_tone(buf, n, t, 0.20, 440, 310, amp=0.30, wave_type="tri", decay=4.8, pan=0.0)
-        add_tone(buf, n, t + 0.16, 0.32, 310, 215, amp=0.28, wave_type="tri", decay=3.8, pan=0.0)
-    elif kind == "cash_pop":
-        add_tone(buf, n, t, 0.18, 1318.5, 1318.5, amp=0.24, wave_type="sine", decay=6.0, pan=0.0)
-        add_tone(buf, n, t + 0.07, 0.28, 1760.0, 1760.0, amp=0.26, wave_type="sine", decay=5.0, pan=0.0)
+        add_tone(buf, n, t, 0.28, 2637.0, 2637.0, amp=0.36, wave_type="sine", decay=5.0, pan=0.0)
+        add_tone(buf, n, t + 0.06, 0.38, 3520.0, 3520.0, amp=0.34, wave_type="sine", decay=4.2, pan=0.0)
+        stamp_cash_register(buf, n, t + 0.12, "small")
+    elif kind == "sad_zero":
+        add_tone(buf, n, t, 0.20, 440, 310, amp=0.28, wave_type="tri", decay=4.8, pan=0.0)
+        add_tone(buf, n, t + 0.16, 0.32, 310, 210, amp=0.26, wave_type="tri", decay=3.8, pan=0.0)
     elif kind == "countdown":
         add_tone(buf, n, t, 0.16, 587.33, 587.33, amp=0.34, wave_type="square", decay=6.0, pan=0.0)
     elif kind == "go_horn":
         add_tone(buf, n, t, 0.38, 1174.66, 1174.66, amp=0.42, wave_type="fm", decay=3.5, pan=0.0)
         add_tone(buf, n, t, 0.35, 180, 75, amp=0.45, wave_type="sine", decay=4.2, pan=0.0)
     elif kind == "ko":
-        # Massive K.O. Arena Shock Boom + Stadium Cheer!
-        add_tone(buf, n, t, 0.72, 130, 32, amp=0.82, wave_type="sine", decay=2.4, pan=0.0)
-        add_noise(buf, n, t, 0.45, amp=0.36, decay=4.0, hp=False, pan=0.0)
-        add_noise(buf, n, t + 0.18, 1.80, amp=0.22, decay=1.4, hp=False, pan=0.0)
-    elif kind == "victory_cash":
-        # $100,000 Cha-Ching Cascade!
-        notes = [1046.5, 1318.5, 1568.0, 2093.0, 2637.0, 3136.0]
-        for j, f in enumerate(notes):
-            add_tone(buf, n, t + j * 0.065, 0.34, f, f * 1.01, amp=0.28, wave_type="sine", decay=4.2, pan=(j % 2 - 0.5) * 0.5)
-        add_noise(buf, n, t + 0.10, 2.10, amp=0.20, decay=1.2, hp=False, pan=0.0)
+        add_tone(buf, n, t, 0.65, 130, 32, amp=0.76, wave_type="sine", decay=2.6, pan=0.0)
+        add_noise(buf, n, t, 0.40, amp=0.34, decay=4.2, hp=False, pan=0.0)
 
 
 def build_sfx(dur, matches, sync, out_wav):
     n = int(math.ceil(dur * SR))
     fbuf = [0.0] * (n * 2)
 
-    # 1. Gary-first home losses & town comparison SFX (exact VO timestamps!)
-    t_gp = sync["t_gary_play"]
-    stamp_sfx(fbuf, n, "harddrop", t_gp + 0.45, side=1)
-    stamp_sfx(fbuf, n, "harddrop", t_gp + 1.05, side=1)
-    stamp_sfx(fbuf, n, "garbage_out", t_gp + 1.85, side=2)
-    stamp_sfx(fbuf, n, "garbage_in", t_gp + 2.45, side=1)
-    stamp_sfx(fbuf, n, "ko", sync.get("t_boom_loss", t_gp + 3.6), side=1)
-    stamp_sfx(fbuf, n, "penny_ping", sync.get("t_boom_loss", t_gp + 3.6) + 0.75)
+    # 1. Gary Age 10 bot losses -> Gary training progress (Age 14 -> 18) SFX!
+    t10 = sync["t_gary_age10"]
+    stamp_sfx(fbuf, n, "harddrop", t10 + 3.2, side=1)
+    stamp_sfx(fbuf, n, "garbage_in", t10 + 4.4, side=1)
+    stamp_sfx(fbuf, n, "ko", sync["t_boom10"], side=1)
 
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_compare_1"] + 1.6)
-    stamp_sfx(fbuf, n, "quarter_clink", sync["t_cat_quarter"] + 1.15)
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_compare_2"] + 0.4)
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_briggs_flex"] + 0.5)
-    stamp_sfx(fbuf, n, "cash_pop", sync["t_tom_pro"] + 0.6)
+    tp = sync["t_gary_progress"]
+    for dt_c in (1.4, 2.3, 3.3, 4.4, 5.5, 6.6):
+        stamp_sfx(fbuf, n, "harddrop", tp + dt_c, side=1)
+    stamp_sfx(fbuf, n, "clear2", tp + 3.6, side=1)
+    stamp_sfx(fbuf, n, "clear3", tp + 5.7, side=1)
+    stamp_sfx(fbuf, n, "ko", sync["t_gary_progress_end"] - 2.6, side=1)
+    stamp_sfx(fbuf, n, "sad_zero", sync["t_gary_progress_end"] - 1.5)
 
-    # 3-2-1-GO! Countdown right at start of s07_tourney_start -> GO horn exact on "GO!"
-    t_go = sync.get("t_go_word", sync["t_tourney_start"] + 0.65)
+    # 2. ALL-CHARACTER 2-SCREEN MONTAGE WINS + JUICY CASH REGISTER SOUNDS ON EVERY SINGLE WIN!
+    # Sir Yellow Man ($120 win!)
+    stamp_sfx(fbuf, n, "clear3", sync["t_yellow_ko"] - 0.35, side=1)
+    stamp_sfx(fbuf, n, "ko", sync["t_yellow_ko"], side=2)
+    stamp_cash_register(fbuf, n, sync["t_yellow_ko"] + 0.14, "small")
+
+    # King Tuna Cat ($0.25 paw-slap win!)
+    stamp_sfx(fbuf, n, "harddrop", sync["t_cat_ko"] - 0.35, side=1)
+    stamp_sfx(fbuf, n, "ko", sync["t_cat_ko"], side=2)
+    stamp_sfx(fbuf, n, "quarter_clink", sync["t_cat_ko"] + 0.10)
+
+    # Mayor Sterling ($5,000 win!)
+    tm_win = sync["t_montage_m"] + 1.55
+    stamp_sfx(fbuf, n, "clear4", tm_win - 0.30, side=1)
+    stamp_sfx(fbuf, n, "ko", tm_win, side=2)
+    stamp_cash_register(fbuf, n, tm_win + 0.12, "med")
+
+    # Briggs ($25,000 win!)
+    tb_win = sync["t_briggs_m"] + 1.75
+    stamp_sfx(fbuf, n, "clear3", tb_win - 0.30, side=1)
+    stamp_sfx(fbuf, n, "ko", tb_win, side=2)
+    stamp_cash_register(fbuf, n, tb_win + 0.12, "big")
+
+    # Commander Tom ($100,000 win!)
+    tt_win = sync["t_tom_m"] + 1.85
+    stamp_sfx(fbuf, n, "clear4", tt_win - 0.30, side=1)
+    stamp_sfx(fbuf, n, "ko", tt_win, side=2)
+    stamp_cash_register(fbuf, n, tt_win + 0.12, "pro")
+
+    # Briggs $1,000,000 Bet Cash Stack Slap!
+    stamp_cash_register(fbuf, n, sync["t_briggs_bet"] + 7.2, "big")
+
+    # 3. Final $1,000,000 1v1 Countdown + Exact Event-Synced BlockSpin SFX!
+    t_go = sync["t_go_word"]
     t_c0 = sync["t_tourney_start"]
     stamp_sfx(fbuf, n, "countdown", t_c0 + 0.02)
     stamp_sfx(fbuf, n, "countdown", t_c0 + (t_go - t_c0) * 0.36)
     stamp_sfx(fbuf, n, "countdown", t_c0 + (t_go - t_c0) * 0.70)
     stamp_sfx(fbuf, n, "go_horn", t_go)
-
-    # Awakening sub-bass boom right after 0.52s silence drop!
     stamp_sfx(fbuf, n, "slomo_peak", sync["t_drop_end"] + 0.04)
 
-    # 2. Exact piecewise-anchored event-synced SFX from real tournament1v1 simulation!
     t_sim = matches["tournament1v1"]
     sw_vt = t_sim["switchMatchVt"]
-    p1_anc = sync.get("p1_anchors", [[0.0, sync["tourney_p1_start"]], [sw_vt, sync["tourney_p1_end"]]])
-    p2_anc = sync.get("p2_anchors", [[sw_vt, sync["tourney_p2_start"]], [t_sim["koMatchVt"], sync["tourney_p2_end"]]])
+    p1_anc = sync["p1_anchors"]
+    p2_anc = sync["p2_anchors"]
 
     def interp_anc(anc, mvt):
         if mvt <= anc[0][0]:
@@ -192,50 +219,42 @@ def build_sfx(dur, matches, sync, out_wav):
         for i in range(1, len(anc)):
             if mvt <= anc[i][0]:
                 a0, b0 = anc[i - 1], anc[i]
-                u = (mvt - a0[0]) / max(1e-5, b0[0] - a0[0])
-                return a0[1] + u * (b0[1] - a0[1])
+                return a0[1] + ((mvt - a0[0]) / max(1e-5, b0[0] - a0[0])) * (b0[1] - a0[1])
         return anc[-1][1] + (mvt - anc[-1][0])
-
-    def map_match_vt_to_video(mvt):
-        return interp_anc(p1_anc, mvt) if mvt < sw_vt else interp_anc(p2_anc, mvt)
 
     last_click = -1.0
     for ev in t_sim["events"]:
-        vt = map_match_vt_to_video(ev["matchVt"])
-        # Never leak SFX inside exact silence drop!
+        vt = interp_anc(p1_anc, ev["matchVt"]) if ev["matchVt"] < sw_vt else interp_anc(p2_anc, ev["matchVt"])
         if sync["t_drop_start"] - 0.02 <= vt <= sync["t_drop_end"] + 0.02:
             continue
         et = ev["type"]
         if et == "move":
-            continue  # Keep rotate/harddrop crisp without clutter
+            continue
         if et == "rotate":
             if vt - last_click < 0.09:
                 continue
             last_click = vt
         stamp_sfx(fbuf, n, et, vt, side=ev.get("side", 0), extra=ev.get("combo", 0))
 
-    # 3. Act 5 Victory phone drop & $100,000 payout cascade!
+    # 4. Final $1,000,000 Phone Drop + Colossal Million-Dollar Cash Jackpot Cascade!
     tv = sync["t_victory"]
-    stamp_sfx(fbuf, n, "harddrop", tv + 1.55)  # Briggs drops PurrfectPhone!
-    stamp_sfx(fbuf, n, "victory_cash", tv + 4.35)
+    stamp_sfx(fbuf, n, "harddrop", tv + 1.55)
+    stamp_cash_register(fbuf, n, tv + 4.40, "million")
 
-    # Soft-clip & write 16-bit stereo WAV
     pcm = array.array("h", [0] * (n * 2))
     for i in range(n * 2):
-        v = math.tanh(fbuf[i] * 0.92)
-        pcm[i] = max(-32000, min(32000, int(v * 30000)))
+        pcm[i] = max(-32000, min(32000, int(math.tanh(fbuf[i] * 0.92) * 30000)))
 
     with wave.open(out_wav, "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
         wf.writeframes(pcm.tobytes())
-    print(f"[OK] Synthesized event-synced zero-copyright BlockSpin SFX ({dur:.2f}s) -> {out_wav}")
+    print(f"[OK] Synthesized v3 cash-win & gameplay SFX ({dur:.2f}s) -> {out_wav}")
 
 
 if __name__ == "__main__":
-    dur = float(sys.argv[1])
-    matches = json.load(open(sys.argv[2], encoding="utf-8"))
-    sync = json.load(open(sys.argv[3], encoding="utf-8"))
-    out_wav = sys.argv[4]
-    build_sfx(dur, matches, sync, out_wav)
+    build_sfx(
+        float(sys.argv[1]),
+        json.load(open(sys.argv[2], encoding="utf-8")),
+        json.load(open(sys.argv[3], encoding="utf-8")),
+        sys.argv[4],
+    )
