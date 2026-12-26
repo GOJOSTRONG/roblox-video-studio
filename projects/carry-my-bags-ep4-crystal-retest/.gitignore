@@ -1,0 +1,11 @@
+assets/models_v4/
+assets/textures/
+assets/audio/
+audio/
+qc/
+blender/cache/
+blender/*.blend
+blender/Review.flac
+blender/Episode 4.srt
+blender/Shot board.jpg
+__pycache__/

@@ -159,16 +159,28 @@ jobs:
             --ass-out "export/subtitles/$SLUG.ass" \
             $SKIP_FLAG
 
-      - name: Capture Real Ep3 / R15 Timeline (60fps cut.json + Word-Synced Speaker Lip-Sync + Hard Physics Audit!)
+      - name: Capture Real Ep3 / Ep4 / R15 Timeline (60fps cut.json + Word-Synced Speaker Lip-Sync + Hard Physics Audit!)
         if: steps.cfg.outputs.rebuild_blend == 'true'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
           EP_ARG=2
           if [[ "$SLUG" == *ep3* ]]; then EP_ARG=3; fi
-          if [ -f "projects/$SLUG/build_ep3_assets_v2.py" ]; then
+          if [[ "$SLUG" == *ep4* ]]; then EP_ARG=4; fi
+          if [ -f "projects/$SLUG/build_ep4_textures.py" ]; then
+            python3 "projects/$SLUG/build_ep4_textures.py"
+          fi
+          if [ -f "projects/$SLUG/build_ep4_assets.py" ]; then
+            python3 "projects/$SLUG/build_ep4_assets.py"
+          elif [ -f "projects/$SLUG/build_ep3_assets_v2.py" ]; then
             python3 "projects/$SLUG/build_ep3_assets_v2.py"
           fi
-          if [ -f "projects/$SLUG/blender/capture_ep3_real.mjs" ]; then
+          if [ -f "projects/$SLUG/blender/capture_ep4_real.mjs" ]; then
+            npm install --no-audit --no-fund --no-save three@0.170.0
+            node "projects/$SLUG/blender/capture_ep4_real.mjs" "$EP_ARG"
+            if [ -f "projects/$SLUG/blender/audit_ep4_physics.mjs" ]; then
+              node "projects/$SLUG/blender/audit_ep4_physics.mjs"
+            fi
+          elif [ -f "projects/$SLUG/blender/capture_ep3_real.mjs" ]; then
             npm install --no-audit --no-fund --no-save three@0.170.0
             node "projects/$SLUG/blender/capture_ep3_real.mjs" "$EP_ARG"
             if [ -f "projects/$SLUG/blender/audit_ep3_physics.mjs" ]; then
@@ -179,11 +191,13 @@ jobs:
             node "projects/$SLUG/blender/capture_r15.mjs" "$EP_ARG"
           fi
 
-      - name: Compile Native Blender 5.3 Scene (build_ep3.py / build.py)
+      - name: Compile Native Blender 5.3 Scene (build_ep4.py / build_ep3.py / build.py)
         if: steps.cfg.outputs.rebuild_blend == 'true'
         run: |
           SLUG="${{ steps.cfg.outputs.project_slug }}"
-          if [ -f "projects/$SLUG/blender/build_ep3.py" ]; then
+          if [ -f "projects/$SLUG/blender/build_ep4.py" ]; then
+            /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build_ep4.py"
+          elif [ -f "projects/$SLUG/blender/build_ep3.py" ]; then
             /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build_ep3.py"
           elif [ -f "projects/$SLUG/blender/build.py" ]; then
             /tmp/blender-install/blender -b --python-exit-code 1 -P "projects/$SLUG/blender/build.py" -- 2
@@ -267,12 +281,22 @@ jobs:
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           BLEND="prep-dl/projects/$SLUG/blender/${{ needs.prepare.outputs.blend_file }}"
           mkdir -p "projects/$SLUG/qc"
-          /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
-            -P scripts/render_ep3_preview.py -- \
-            --shard=${{ matrix.shard }}/32 \
-            --percent=${{ needs.prepare.outputs.percent }} \
-            --samples=${{ needs.prepare.outputs.samples }} \
-            --out="projects/$SLUG/qc/preview-shard-${{ matrix.shard }}.mp4"
+          if [[ "$SLUG" == *ep4* ]]; then
+            /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
+              -P scripts/render_ep4_preview.py -- \
+              --shard=${{ matrix.shard }}/32 \
+              --timing="projects/$SLUG/blender/Timing.json" \
+              --percent=${{ needs.prepare.outputs.percent }} \
+              --samples=${{ needs.prepare.outputs.samples }} \
+              --out="projects/$SLUG/qc/preview-shard-${{ matrix.shard }}.mp4"
+          else
+            /tmp/blender-install/blender -b "$BLEND" --python-exit-code 1 \
+              -P scripts/render_ep3_preview.py -- \
+              --shard=${{ matrix.shard }}/32 \
+              --percent=${{ needs.prepare.outputs.percent }} \
+              --samples=${{ needs.prepare.outputs.samples }} \
+              --out="projects/$SLUG/qc/preview-shard-${{ matrix.shard }}.mp4"
+          fi
 
       - name: Upload Preview Shard ${{ matrix.shard }}
         uses: actions/upload-artifact@v4
@@ -305,26 +329,39 @@ jobs:
         with:
           path: work
 
-      - name: Stitch 18.2s Real Cycles Preview MP4 & Verify
+      - name: Stitch 30s Real Cycles Preview MP4 & Verify
         run: |
           SLUG="${{ needs.prepare.outputs.project_slug }}"
           mkdir -p out/preview out/qc
-          python3 scripts/stitch_ep3_preview.py \
-            --work-dir "$PWD/work" \
-            --shards 32 \
-            --audio "$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav" \
-            --ass "$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass" \
-            --fonts-dir "$PWD/assets/fonts" \
-            --out "$PWD/out/preview/carry-my-bags-ep3-preview-16s.mp4"
+          if [[ "$SLUG" == *ep4* ]]; then
+            OUT_PREV="$PWD/out/preview/carry-my-bags-ep4-preview-30s.mp4"
+            python3 scripts/stitch_ep4_preview.py \
+              --work-dir "$PWD/work" \
+              --timing "$PWD/projects/$SLUG/blender/Timing.json" \
+              --shards 32 \
+              --audio "$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav" \
+              --ass "$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass" \
+              --fonts-dir "$PWD/assets/fonts" \
+              --out "$OUT_PREV"
+          else
+            OUT_PREV="$PWD/out/preview/carry-my-bags-ep3-preview-16s.mp4"
+            python3 scripts/stitch_ep3_preview.py \
+              --work-dir "$PWD/work" \
+              --shards 32 \
+              --audio "$PWD/work/prep-blender-$SLUG/projects/$SLUG/assets/audio/master-mix.wav" \
+              --ass "$PWD/work/prep-blender-$SLUG/export/subtitles/$SLUG.ass" \
+              --fonts-dir "$PWD/assets/fonts" \
+              --out "$OUT_PREV"
+          fi
           cp "work/prep-blender-$SLUG/projects/$SLUG/qc/"* out/qc/ || true
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,nb_frames,r_frame_rate,avg_frame_rate,sample_rate -of default=noprint_wrappers=1 out/preview/carry-my-bags-ep3-preview-16s.mp4
-          EBU=$(ffmpeg -hide_banner -nostats -i out/preview/carry-my-bags-ep3-preview-16s.mp4 -af ebur128=peak=true -f null - 2>&1)
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,nb_frames,r_frame_rate,avg_frame_rate,sample_rate -of default=noprint_wrappers=1 "$OUT_PREV"
+          EBU=$(ffmpeg -hide_banner -nostats -i "$OUT_PREV" -af ebur128=peak=true -f null - 2>&1)
           echo "$EBU" | tail -n 14
 
-      - name: Upload 18.2s Real Cycles Preview MP4 & Shot Board
+      - name: Upload 30s Real Cycles Preview MP4 & Shot Board
         uses: actions/upload-artifact@v4
         with:
-          name: carry-my-bags-ep3-preview-16s
+          name: ${{ needs.prepare.outputs.project_slug }}-preview
           retention-days: 14
           path: out/
 

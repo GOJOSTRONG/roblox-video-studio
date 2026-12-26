@@ -1,0 +1,526 @@
+{
+  "duration": 173.5,
+  "segments": [
+    {
+      "id": "e4_s01_doors",
+      "scene": 1,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Sunrise hit the Guild doors\u2014and the entire hall froze.",
+      "pause": 0.28,
+      "start": 0.0,
+      "end": 3.35
+    },
+    {
+      "id": "e4_s01_pack",
+      "scene": 1,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "In front walked an E-rank porter\u2014behind him, bruised and dented, Briggs hauled his eighty-kilo pack!",
+      "pause": 0.3,
+      "start": 3.35,
+      "end": 9.4
+    },
+    {
+      "id": "e4_s02_core",
+      "scene": 2,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Briggs stepped up and dropped a blazing A-rank Goblin King core on marble!",
+      "pause": 0.28,
+      "start": 9.4,
+      "end": 13.9
+    },
+    {
+      "id": "e4_s02_crowd",
+      "scene": 2,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Clerks gasped. Hunters crowded the crimson carpet\u2014until boots echoed down the grand stairs.",
+      "pause": 0.3,
+      "start": 13.9,
+      "end": 20.0
+    },
+    {
+      "id": "e4_s03_vance",
+      "scene": 3,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Director Vance\u2014the Guild Boss who fired Gary in the rain\u2014marched down smirking.",
+      "pause": 0.28,
+      "start": 20.0,
+      "end": 24.55
+    },
+    {
+      "id": "e4_s03_accuse",
+      "scene": 3,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Vance sneered. \"Cute stunt, trash. Stealing Briggs's A-rank clear will put you in a cell!\"",
+      "pause": 0.3,
+      "start": 24.55,
+      "end": 29.85,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Vance sneered.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.08
+        },
+        {
+          "speaker": "vance",
+          "quote": true,
+          "text": "Cute stunt, trash. Stealing Briggs's A-rank clear will put you in a cell!",
+          "rate": "+12%",
+          "pitch": "+8Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e4_s04_step",
+      "scene": 4,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Briggs stepped in front of Gary, gripping his broken sword hilt.",
+      "pause": 0.26,
+      "start": 29.85,
+      "end": 33.05
+    },
+    {
+      "id": "e4_s04_defend",
+      "scene": 4,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Briggs growled. \"No. I was finished on my knees. He caught a twelve-meter cleaver barehanded\u2014it's his.\"",
+      "pause": 0.3,
+      "start": 33.05,
+      "end": 39.15,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Briggs growled.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.08
+        },
+        {
+          "speaker": "briggs",
+          "quote": true,
+          "text": "No. I was finished on my knees. He caught a twelve-meter cleaver barehanded\u2014it's his.",
+          "rate": "+10%",
+          "pitch": "+16Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e4_s04_point",
+      "scene": 4,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Vance laughed sharply and pointed toward the towering sapphire Awakening Crystal.",
+      "pause": 0.26,
+      "start": 39.15,
+      "end": 43.95
+    },
+    {
+      "id": "e4_s04_dare",
+      "scene": 4,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Vance barked. \"Prove it! Touch the crystal in front of everyone\u2014or drop the core!\"",
+      "pause": 0.3,
+      "start": 43.95,
+      "end": 49.05,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Vance barked.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.08
+        },
+        {
+          "speaker": "vance",
+          "quote": true,
+          "text": "Prove it! Touch the crystal in front of everyone\u2014or drop the core!",
+          "rate": "+12%",
+          "pitch": "+8Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e4_s05_steps",
+      "scene": 5,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Fifty hunters held their breath as Gary climbed the gilded steps.",
+      "pause": 0.26,
+      "start": 49.05,
+      "end": 52.95
+    },
+    {
+      "id": "e4_s05_palm",
+      "scene": 5,
+      "rate": "+15%",
+      "pitch": "+36Hz",
+      "text": "He pressed his bare palm flat against cold glass\u2014and waited.",
+      "pause": 0.34,
+      "start": 52.95,
+      "end": 56.45
+    },
+    {
+      "id": "e4_s05_e12",
+      "scene": 5,
+      "rate": "+14%",
+      "pitch": "+35Hz",
+      "text": "The scanner hummed... then blinked dull grey. Rank E. Power: twelve.",
+      "pause": 0.38,
+      "start": 56.45,
+      "end": 60.9
+    },
+    {
+      "id": "e4_s06_laugh",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "For one heartbeat nobody moved\u2014then Vance and the hall erupted laughing!",
+      "pause": 0.26,
+      "start": 60.9,
+      "end": 65.15
+    },
+    {
+      "id": "e4_s06_mock",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Vance mocked. \"Rank E, power twelve! A stray dog beats that! Vice-Master Kael\u2014take the core!\"",
+      "pause": 0.3,
+      "start": 65.15,
+      "end": 71.25,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Vance mocked.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.08
+        },
+        {
+          "speaker": "vance",
+          "quote": true,
+          "text": "Rank E, power twelve! A stray dog beats that! Vice-Master Kael\u2014take the core!",
+          "rate": "+12%",
+          "pitch": "+8Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e4_s06_kael",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Violet lightning crackled as A-rank Vice-Master Kael spun a three-meter storm halberd.",
+      "pause": 0.26,
+      "start": 71.25,
+      "end": 76.65
+    },
+    {
+      "id": "e4_s06_shove",
+      "scene": 6,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Kael shoved Briggs onto marble and aimed a blazing spear tip at Gary's throat.",
+      "pause": 0.26,
+      "start": 76.65,
+      "end": 81.25
+    },
+    {
+      "id": "e4_s07_warn",
+      "scene": 7,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Kael warned coldly. \"Drop the core, porter. I won't swing twice.\"",
+      "pause": 0.28,
+      "start": 81.25,
+      "end": 84.95,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Kael warned coldly.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.09
+        },
+        {
+          "speaker": "kael",
+          "quote": true,
+          "text": "Drop the core, porter. I won't swing twice.",
+          "rate": "+12%",
+          "pitch": "+4Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "e4_s07_glance",
+      "scene": 7,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary didn't glance at the spear\u2014he looked back at the trembling crystal.",
+      "pause": 0.24,
+      "start": 84.95,
+      "end": 88.85
+    },
+    {
+      "id": "e4_s07_qi",
+      "scene": 7,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary murmured. \"Your glass reads gate mana... it doesn't know what qi is.\"",
+      "pause": 0.12,
+      "start": 88.85,
+      "end": 92.5,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Gary murmured.",
+          "rate": "+16%",
+          "pitch": "+38Hz",
+          "gap_after": 0.09
+        },
+        {
+          "speaker": "gary",
+          "quote": true,
+          "text": "Your glass reads gate mana... it doesn't know what qi is.",
+          "rate": "+10%",
+          "pitch": "+20Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "drop_crystal",
+      "scene": 8,
+      "text": "",
+      "silence": 0.65,
+      "silence_drop": true,
+      "start": 92.5,
+      "end": 93.15
+    },
+    {
+      "id": "e4_s08_explode",
+      "scene": 8,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Beneath Gary's handprint, a golden fracture snapped\u2014and the Awakening Crystal exploded!",
+      "pause": 0.26,
+      "start": 93.15,
+      "end": 98.35
+    },
+    {
+      "id": "e4_s08_seal",
+      "scene": 8,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Sapphire shards rained across marble\u2014leaving a spinning five-petal Mount Hua seal floating midair!",
+      "pause": 0.3,
+      "start": 98.35,
+      "end": 104.75
+    },
+    {
+      "id": "e4_s09_lunge",
+      "scene": 9,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Stunned for one beat, Kael roared and drove a lightning thrust at Gary's chest!",
+      "pause": 0.22,
+      "start": 104.75,
+      "end": 109.55
+    },
+    {
+      "id": "e4_s09_catch",
+      "scene": 9,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Cyan flash! Gary sidestepped\u2014and caught the crackling steel shaft between two bare fingers!",
+      "pause": 0.26,
+      "start": 109.55,
+      "end": 115.55
+    },
+    {
+      "id": "e4_s09_surge",
+      "scene": 9,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Golden qi surged down the spear, shocking Kael's gauntlets and blowing marble into dust!",
+      "pause": 0.26,
+      "start": 115.55,
+      "end": 121.1
+    },
+    {
+      "id": "e4_s10_sweep",
+      "scene": 10,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Kael wrenched free and whipped a cyclone sweep that sheared a stone rail clean!",
+      "pause": 0.22,
+      "start": 121.1,
+      "end": 125.3
+    },
+    {
+      "id": "e4_s10_vault",
+      "scene": 10,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary vaulted off the spinning blade, flipped over Kael's crown in rose petals, and landed weightless.",
+      "pause": 0.26,
+      "start": 125.3,
+      "end": 131.15
+    },
+    {
+      "id": "e4_s11_dome",
+      "scene": 11,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Enraged, Kael leaped high\u2014slamming a violet storm-dome down across the carpet!",
+      "pause": 0.12,
+      "start": 131.15,
+      "end": 136.4
+    },
+    {
+      "id": "drop_counter",
+      "scene": 11,
+      "text": "",
+      "silence": 0.55,
+      "silence_drop": true,
+      "start": 136.4,
+      "end": 136.95
+    },
+    {
+      "id": "e4_s11_palm",
+      "scene": 11,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Gary stepped into the lightning, coiled helical golden qi across his palm\u2014and struck once!",
+      "pause": 0.24,
+      "start": 136.95,
+      "end": 142.55
+    },
+    {
+      "id": "e4_s12_shatter",
+      "scene": 12,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "One palm shattered the halberd's rune collar and sent Kael skidding straight to Vance's shoes!",
+      "pause": 0.28,
+      "start": 142.55,
+      "end": 147.5
+    },
+    {
+      "id": "e4_s13_kneel",
+      "scene": 13,
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "text": "Vance dropped trembling to his knees as the Guild stared at the five-petal seal.",
+      "pause": 0.28,
+      "start": 147.5,
+      "end": 151.9
+    },
+    {
+      "id": "e4_s14_balcony",
+      "scene": 14,
+      "rate": "+15%",
+      "pitch": "+36Hz",
+      "text": "High on the balcony, the Association Chairman closed a glowing Mount Hua crest dossier.",
+      "pause": 0.26,
+      "start": 151.9,
+      "end": 157.15
+    },
+    {
+      "id": "e4_s14_heir",
+      "scene": 14,
+      "rate": "+15%",
+      "pitch": "+36Hz",
+      "text": "The Chairman whispered. \"Ten years we hid where the gates came from... and Mount Hua's heir just walked in.\"",
+      "pause": 0.14,
+      "start": 157.15,
+      "end": 162.35,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "The Chairman whispered.",
+          "rate": "+15%",
+          "pitch": "+36Hz",
+          "gap_after": 0.1
+        },
+        {
+          "speaker": "chairman",
+          "quote": true,
+          "text": "Ten years we hid where the gates came from... and Mount Hua's heir just walked in.",
+          "rate": "+8%",
+          "pitch": "-8Hz",
+          "gap_after": 0.0
+        }
+      ]
+    },
+    {
+      "id": "drop_capsule",
+      "scene": 15,
+      "text": "",
+      "silence": 0.5,
+      "silence_drop": true,
+      "start": 162.35,
+      "end": 162.85
+    },
+    {
+      "id": "e4_s15_midnight",
+      "scene": 15,
+      "rate": "+15%",
+      "pitch": "+36Hz",
+      "text": "Miles away at midnight, Gary's capsule opened alone\u2014and Master Tom broke through static.",
+      "pause": 0.26,
+      "start": 162.85,
+      "end": 167.85
+    },
+    {
+      "id": "e4_s16_tom",
+      "scene": 16,
+      "rate": "+14%",
+      "pitch": "+36Hz",
+      "text": "Master Tom warned. \"Gary... the gates didn't open by accident. They're hunting you.\"",
+      "pause": 1.65,
+      "start": 167.85,
+      "end": 173.5,
+      "parts": [
+        {
+          "speaker": "narrator",
+          "quote": false,
+          "text": "Master Tom warned.",
+          "rate": "+15%",
+          "pitch": "+36Hz",
+          "gap_after": 0.1
+        },
+        {
+          "speaker": "tom",
+          "quote": true,
+          "text": "Gary... the gates didn't open by accident. They're hunting you.",
+          "rate": "+8%",
+          "pitch": "-4Hz",
+          "gap_after": 0.0
+        }
+      ]
+    }
+  ]
+}
