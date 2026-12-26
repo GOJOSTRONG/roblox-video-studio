@@ -230,20 +230,20 @@ function buildMoneyProps3D() {
   const topMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.58 });
   const sideMat = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.65 });
   const billMats = [sideMat, sideMat, topMat, topMat, sideMat, sideMat];
-  const bundleGeo = new THREE.BoxGeometry(0.68, 0.22, 0.34);
+  const bundleGeo = new THREE.BoxGeometry(0.84, 0.28, 0.42);
 
   const makePyramid = (name, layers, baseW, baseD, cx = 0, cz = 0) => {
     const grp = new THREE.Group(); grp.name = `Money_${name}`;
     for (let ly = 0; ly < layers; ly++) {
-      const w = Math.max(1, baseW - ly);
-      const d = Math.max(1, baseD - Math.floor(ly * 0.65));
+      const w = Math.max(1, baseW - Math.floor(ly * 0.58));
+      const d = Math.max(1, baseD - Math.floor(ly * 0.45));
       for (let ix = 0; ix < w; ix++) {
         for (let iz = 0; iz < d; iz++) {
           const m = new THREE.Mesh(bundleGeo, billMats);
-          const ox = (ix - (w - 1) / 2) * 0.70 + Math.sin(ly * 3 + ix * 5) * 0.04;
-          const oz = (iz - (d - 1) / 2) * 0.38 + Math.cos(ly * 2 + iz * 7) * 0.03;
-          m.position.set(cx + ox, 0.11 + ly * 0.22, cz + oz);
-          m.rotation.y = ((ix + iz + ly) % 3 - 1) * 0.08;
+          const ox = (ix - (w - 1) / 2) * 0.86 + Math.sin(ly * 3 + ix * 5) * 0.04;
+          const oz = (iz - (d - 1) / 2) * 0.44 + Math.cos(ly * 2 + iz * 7) * 0.03;
+          m.position.set(cx + ox, 0.14 + ly * 0.28, cz + oz);
+          m.rotation.y = ((ix + iz + ly) % 3 - 1) * 0.07;
           m.castShadow = true; m.receiveShadow = true;
           grp.add(m);
         }
@@ -254,38 +254,45 @@ function buildMoneyProps3D() {
     return grp;
   };
 
-  // 1. King Tuna ($0.25) — Gleaming 3D Silver 25¢ Quarter Coin!
+  // 1. King Tuna ($0.25) — Gleaming Upright 3D Silver 25¢ Quarter Coin!
+  const qc = document.createElement('canvas'); qc.width = 256; qc.height = 256;
+  const qg = qc.getContext('2d');
+  qg.fillStyle = '#dde6f2'; qg.beginPath(); qg.arc(128, 128, 124, 0, Math.PI * 2); qg.fill();
+  qg.strokeStyle = '#8b99ad'; qg.lineWidth = 14; qg.stroke();
+  qg.strokeStyle = '#ffffff'; qg.lineWidth = 4; qg.beginPath(); qg.arc(128, 128, 102, 0, Math.PI * 2); qg.stroke();
+  qg.fillStyle = '#2c384a'; qg.font = '900 84px "Trebuchet MS", sans-serif'; qg.textAlign = 'center'; qg.textBaseline = 'middle';
+  qg.fillText('25¢', 128, 134);
+  const qTex = new THREE.CanvasTexture(qc); qTex.colorSpace = THREE.SRGBColorSpace;
+  const qRimMat = new THREE.MeshStandardMaterial({ color: '#cfd9e6', metalness: 0.85, roughness: 0.20 });
+  const qFaceMat = new THREE.MeshStandardMaterial({ map: qTex, metalness: 0.65, roughness: 0.24 });
   const qGrp = new THREE.Group(); qGrp.name = 'Money_Quarter';
-  const coin = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.32, 0.32, 0.06, 24),
-    new THREE.MeshStandardMaterial({ color: '#e2e9f2', metalness: 0.85, roughness: 0.18 }),
-  );
-  coin.position.y = 0.03; coin.castShadow = true; qGrp.add(coin);
+  const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 28), [qRimMat, qFaceMat, qFaceMat]);
+  coin.rotation.x = Math.PI / 2; coin.rotation.z = -0.18; coin.position.y = 0.44; coin.castShadow = true; qGrp.add(coin);
   qGrp.visible = false; scene.add(qGrp);
   MONEY.quarter = qGrp;
 
-  // 2. Sir Yellow Man ($120) — Neat small stack of crisp bills!
-  MONEY.small120 = makePyramid('Small120', 3, 2, 2, 0, 0);
+  // 2. Sir Yellow Man ($120) — Crisp visible hip-high stack of dollar bundles!
+  MONEY.small120 = makePyramid('Small120', 5, 2, 2, 0, 0);
 
-  // 3. Mayor Sterling ($5,000) — Twin neat waist-high money piles!
+  // 3. Mayor Sterling ($5,000) — Twin shoulder-high money piles clearly flanking above the 2 screens!
   const m5k = new THREE.Group(); m5k.name = 'Money_5k';
-  const left5 = makePyramid('L5k', 6, 3, 3, -2.35, -0.6); left5.visible = true; scene.remove(left5); m5k.add(left5);
-  const right5 = makePyramid('R5k', 6, 3, 3, 2.35, -0.6); right5.visible = true; scene.remove(right5); m5k.add(right5);
+  const left5 = makePyramid('L5k', 9, 3, 3, -2.55, -0.6); left5.visible = true; scene.remove(left5); m5k.add(left5);
+  const right5 = makePyramid('R5k', 9, 3, 3, 2.55, -0.6); right5.visible = true; scene.remove(right5); m5k.add(right5);
   m5k.visible = false; scene.add(m5k);
   MONEY.piles5k = m5k;
 
-  // 4. Briggs ($25,000) — Towering Stepped Money Mountain!
-  MONEY.mountain25k = makePyramid('Mtn25k', 9, 6, 4, 0, 0);
+  // 4. Briggs ($25,000) — Towering Stepped Money Mountain rising behind his shoulders!
+  MONEY.mountain25k = makePyramid('Mtn25k', 12, 7, 5, 0, 0);
 
-  // 5. Commander Tom ($100,000) — Monumental Twin Mountains of Money!
+  // 5. Commander Tom ($100,000) — Monumental Twin Mountains of Money towering above his flames!
   const m100k = new THREE.Group(); m100k.name = 'Money_100k';
-  const lt = makePyramid('LT100', 11, 6, 5, -3.1, -1.8); lt.visible = true; scene.remove(lt); m100k.add(lt);
-  const rt = makePyramid('RT100', 11, 6, 5, 3.1, -1.8); rt.visible = true; scene.remove(rt); m100k.add(rt);
+  const lt = makePyramid('LT100', 15, 6, 5, -3.25, -1.6); lt.visible = true; scene.remove(lt); m100k.add(lt);
+  const rt = makePyramid('RT100', 15, 6, 5, 3.25, -1.6); rt.visible = true; scene.remove(rt); m100k.add(rt);
   m100k.visible = false; scene.add(m100k);
   MONEY.twin100k = m100k;
 
   // 6. $1,000,000 Bet & Grand Victory — COLOSSAL Million-Dollar Pyramid Mountain!
-  MONEY.million = makePyramid('Million1M', 13, 8, 6, 0, 0);
+  MONEY.million = makePyramid('Million1M', 18, 9, 6, 0, 0);
 }
 
 // =============================================================================
@@ -745,16 +752,16 @@ function drawKaraokeCaptions(t, yCenter = 1545) {
   for (const ch of CAP_CHUNKS) if (t >= ch[0].start - 0.04 && t <= ch[ch.length - 1].end + 0.14) { active = ch; break; }
   if (!active) return;
   const fullText = active.map((w) => w.text).join(' ');
-  const wordGap = 16; let fontSize = 60;
+  const wordGap = 24; let fontSize = 58;
   ctx.font = `900 ${fontSize}px "Trebuchet MS", "Arial Black", sans-serif`;
-  while (ctx.measureText(fullText).width + wordGap * Math.max(0, active.length - 1) > W - 160 && fontSize > 40) { fontSize -= 3; ctx.font = `900 ${fontSize}px "Trebuchet MS", "Arial Black", sans-serif`; }
+  while (ctx.measureText(fullText).width + wordGap * Math.max(0, active.length - 1) > W - 160 && fontSize > 38) { fontSize -= 3; ctx.font = `900 ${fontSize}px "Trebuchet MS", "Arial Black", sans-serif`; }
   const spaceW = ctx.measureText(' ').width + wordGap;
   const widths = active.map((w) => ctx.measureText(w.text).width);
   let curX = (W - (widths.reduce((a, b) => a + b, 0) + spaceW * (active.length - 1))) / 2;
   ctx.save(); ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   for (let i = 0; i < active.length; i++) {
     const w = active[i], isAct = t >= w.start - 0.02 && t <= w.end + 0.08;
-    ctx.save(); ctx.translate(curX + widths[i] / 2, yCenter); ctx.scale(isAct ? 1.11 : 1.0, isAct ? 1.11 : 1.0);
+    ctx.save(); ctx.translate(curX + widths[i] / 2, yCenter); ctx.scale(isAct ? 1.07 : 1.0, isAct ? 1.07 : 1.0);
     ctx.font = `900 ${fontSize}px "Trebuchet MS", "Arial Black", sans-serif`; ctx.textAlign = 'center';
     ctx.strokeStyle = 'rgba(8, 12, 22, 0.94)'; ctx.lineWidth = Math.round(fontSize * 0.22); ctx.strokeText(w.text, 0, 0);
     ctx.fillStyle = isAct ? '#ffd84d' : '#ffffff'; ctx.fillText(w.text, 0, 0); ctx.restore();
@@ -842,8 +849,8 @@ function updateSceneAt(t) {
     const y = placeChar('yellow', -3.2, 0, 2.0, 0.35, 'yellow_casual_grin'); y.poseTwoHandPhone(t, 0.7, 'play'); attachPhoneBetweenHands(PHONES.yellow, y);
     const m = placeChar('mayor', 0.2, 0, -2.0, 0.0, 'sterling_proud_flex'); m.poseTwoHandPhone(t + 0.5, 0.5, 'flex'); attachPhoneBetweenHands(PHONES.mayor, m);
     const b = placeChar('briggs', 3.4, 0, 1.8, -0.35, 'briggs_confident_pro'); b.poseTwoHandPhone(t + 1.0, 0.9, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
-    showMoney('mountain25k', 4.6, 0, -1.8, 0.95);
-    showMoney('piles5k', 0.2, 0, -3.5, 0.90);
+    showMoney('mountain25k', 5.0, 0, -2.4, 0.78);
+    showMoney('piles5k', 0.2, 0, -4.2, 0.78);
 
     const u = easeIO(clamp((t - s1.start) / Math.max(0.1, s2.start - s1.start)));
     camera.position.set(lerp(-4.8, 0.2, u), lerp(14.2, 3.8, u), lerp(23.5, 11.2, u));
@@ -905,7 +912,7 @@ function updateSceneAt(t) {
     const wf = getSimFrame(MATCHES.yellowWin, clamp(u * (MATCHES.yellowWin.duration - 0.05), 0, MATCHES.yellowWin.duration - 0.05));
     const y = placeChar('yellow', 0, 0, 1.2, 0.12, 'yellow_hype_win');
     y.poseTwoHandPhone(t, 1.2, 'flex'); attachPhoneBetweenHands(PHONES.yellow, y);
-    showMoney('small120', 1.65, 0, 0.9, 1.15);
+    showMoney('small120', 2.0, 0, 0.4, 1.25);
 
     evalZoomThenLeft(u, [0.4, 3.1, 9.2], [0, 0.85, 1.2]);
 
@@ -933,7 +940,7 @@ function updateSceneAt(t) {
     currentActiveChars.push(cat);
 
     PHONES.cat.visible = true; PHONES.cat.position.set(0.55, 1.22, 1.30); PHONES.cat.rotation.set(-0.90, -0.32, 0.16);
-    if (cf.p2.over) showMoney('quarter', -1.05, 1.06, 1.25, 1.25);
+    if (cf.p2.over) showMoney('quarter', -1.42, 1.48, 0.72, 1.45);
 
     evalZoomThenLeft(u, [0.3, 3.25, 7.6], [0, 0.85, 0.85]);
 
@@ -973,7 +980,7 @@ function updateSceneAt(t) {
     const bf = getSimFrame(MATCHES.briggsWin, clamp(u * (MATCHES.briggsWin.duration - 0.05), 0, MATCHES.briggsWin.duration - 0.05));
     const b = placeChar('briggs', 0, 0, 1.6, 0.14, 'briggs_confident_pro');
     b.poseTwoHandPhone(t * 1.2, 1.3, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
-    showMoney('mountain25k', 0, 0, -1.8, 1.15);
+    showMoney('mountain25k', 0, 0, -2.4, 1.08);
 
     evalZoomThenLeft(u, [0.5, 3.25, 10.6], [0, 0.9, 1.4]);
 
@@ -994,7 +1001,7 @@ function updateSceneAt(t) {
     const tfm = getSimFrame(MATCHES.tomWin, clamp(u * (MATCHES.tomWin.duration - 0.05), 0, MATCHES.tomWin.duration - 0.05));
     const tm = placeChar('tom', 0, 0, 1.5, 0.0, 'tom_stoic_pro');
     tm.poseTwoHandPhone(t * 0.8, 0.9, 'focused'); attachPhoneBetweenHands(PHONES.tom, tm);
-    showMoney('twin100k', 0, 0, -0.4, 1.15);
+    showMoney('twin100k', 0, 0, -0.6, 1.02);
     auraGold.group.visible = true; auraGold.group.position.set(0, 0, 0.75); auraGold.update(t, 0.72);
 
     evalZoomThenLeft(u, [0.0, 3.3, 11.2], [0, 0.95, 1.2]);
@@ -1017,7 +1024,7 @@ function updateSceneAt(t) {
     b.poseTwoHandPhone(t, 1.2, 'flex'); attachPhoneBetweenHands(PHONES.briggs, b);
 
     // Colossal $1,000,000 Money Mountain sitting directly behind Briggs as his cocky bet!
-    showMoney('million', 0.2, 0, -3.2, 1.10);
+    showMoney('million', 0.1, 0, -3.6, 0.92);
 
     const u = easeIO(clamp((t - s6.start) / Math.max(0.1, s7.start - s6.start)));
     camera.position.set(lerp(0.6, -0.2, u), 3.1, lerp(11.6, 10.2, u));
@@ -1045,7 +1052,7 @@ function updateSceneAt(t) {
     hemi.intensity = isDrop ? 0.78 : 1.08; sunLight.intensity = isDrop ? 1.15 : 1.65;
 
     // The $1,000,000 Prize Mountain gleaming center-stage behind the players!
-    showMoney('million', 0.0, 0, -2.5, 0.72);
+    showMoney('million', 0.0, 0, -5.2, 0.68);
 
     const gFace = isDrop ? 'gary_locked_in' : (isPhase2 ? 'gary_fierce_focus' : 'gary_nervous');
     const bFace = tf.p2.over ? 'briggs_jaw_drop_shock' : (isPhase2 ? (tf.p2.danger ? 'briggs_panic_sweat' : 'briggs_confident_pro') : 'briggs_laugh_mock');
@@ -1153,7 +1160,7 @@ function updateSceneAt(t) {
     const g = placeChar('gary', 0.15, 0, 1.8, 0.0, 'gary_epic_grin'); g.poseCheer(t);
 
     // COLOSSAL $1,000,000 MOUNTAIN OF GREEN CASH BEHIND GARY!
-    showMoney('million', 0.15, 0, -1.6, 1.32);
+    showMoney('million', 0.15, 0, -2.8, 1.02);
 
     const b = placeChar('briggs', 2.45, 0, 0.9, -0.38, 'briggs_jaw_drop_shock'); b.poseShockDrop(t, v0);
     const dropDt = Math.max(0, t - v0);
@@ -1251,9 +1258,9 @@ window.renderDetailShot = (mode) => {
     gary_twohand: () => { const c = placeChar('gary', 0, 0, 0, 0.14, 'gary_fierce_focus'); c.poseTwoHandPhone(1.0, 1.0, 'focused'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.3, 2.35, 4.4); lastFocusPt.set(0, 2.05, 0); },
     briggs_mtn: () => { const c = placeChar('briggs', 0, 0, 0.8, -0.10, 'briggs_laugh_mock'); c.poseTwoHandPhone(0.8, 1.0, 'flex'); attachPhoneBetweenHands(PHONES.briggs, c); showMoney('mountain25k', 0, 0, -2.0, 1.05); camera.position.set(0.0, 2.8, 8.6); lastFocusPt.set(0, 2.0, 0); },
     tom_twin_mtn: () => { const c = placeChar('tom', 0, 0, 0.8, 0.0, 'tom_impressed_salute'); c.poseSalute(); showMoney('twin100k', 0, 0, -1.0, 1.05); camera.position.set(0.0, 2.9, 10.6); lastFocusPt.set(0, 2.0, 0); },
-    million_mtn: () => { showMoney('million', 0, 0, 0, 1.15); camera.position.set(0.8, 3.2, 8.8); lastFocusPt.set(0, 1.5, 0); },
+    million_mtn: () => { showMoney('million', 0, 0, 0, 0.95); camera.position.set(0.8, 3.8, 12.2); lastFocusPt.set(0, 2.2, 0); },
     sterling_5k: () => { const c = placeChar('mayor', 0, 0, 0, 0.12, 'sterling_proud_flex'); c.poseTwoHandPhone(0.5, 0.6, 'flex'); attachPhoneBetweenHands(PHONES.mayor, c); showMoney('piles5k', 0, 0, -0.4, 1.0); camera.position.set(0.0, 2.6, 7.6); lastFocusPt.set(0, 1.9, 0); },
-    cat_quarter: () => { SETS.cafeTable.visible = true; const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.25, 1.04, 0.72); cat.root.rotation.set(0, 0.25, 0); cat.setFace('cat_smug_quarter'); PHONES.cat.visible = true; PHONES.cat.position.set(0.58, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.05, 1.06, 1.25, 1.35); camera.position.set(0.2, 2.65, 4.6); lastFocusPt.set(0.0, 1.75, 0.9); },
+    cat_quarter: () => { SETS.cafeTable.visible = true; const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.25, 1.04, 0.72); cat.root.rotation.set(0, 0.25, 0); cat.setFace('cat_smug_quarter'); PHONES.cat.visible = true; PHONES.cat.position.set(0.58, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.42, 1.48, 0.72, 1.45); camera.position.set(-0.1, 2.55, 5.4); lastFocusPt.set(-0.25, 1.95, 0.8); },
     home_room_wide: () => { SETS.town.visible = false; SETS.home.visible = true; homeLampLight.intensity = 2.6; const c = placeChar('gary', -0.4, 0, 0.6, 0.15, 'gary_sad_penny'); c.poseTwoHandPhone(0.5, 0.5, 'slump'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.8, 3.3, 9.6); lastFocusPt.set(0, 2.2, -1.0); },
     gary_side_temple: () => { const c = placeChar('gary', 0, 0, 0, Math.PI / 2 - 0.18, 'gary_locked_in'); c.resetPose(); camera.position.set(0, 2.15, 4.4); lastFocusPt.set(0, 1.85, 0); },
     grounded_lineup: () => { placeChar('gary', -3.0, 0, 0, 0.08, 'gary_epic_grin').resetPose(); placeChar('briggs', -1.0, 0, 0, 0.04, 'briggs_smug_bully').resetPose(); placeChar('mayor', 1.0, 0, 0, -0.04, 'sterling_proud_flex').resetPose(); placeChar('tom', 3.0, 0, 0, -0.08, 'tom_stoic_pro').resetPose(); camera.position.set(0, 1.65, 14.4); lastFocusPt.set(0, 1.45, 0); },
