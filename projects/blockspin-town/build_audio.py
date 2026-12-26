@@ -94,44 +94,72 @@ def main():
     dur = float(wd["duration"])
     matches = json.load(open(MATCHES_JSON, encoding="utf-8"))
 
-    # Lock tournament simulation phases millisecond-exact to VO beats!
-    tourney_p1_start = sm["s07_tourney_start"]["start"] + 1.05  # right on "GO!"
+    # Find exact spoken word timestamps for millisecond-locked GO, T-Spin, Quad, K.O.!
+    words = wd.get("words", [])
+    def find_word_t(sub, seg_id, fallback):
+        for w in words:
+            if w.get("seg") == seg_id and sub in w.get("text", "").lower():
+                return float(w["start"])
+        return fallback
+
+    t_go_word = find_word_t("go", "s07_tourney_start", sm["s07_tourney_start"]["start"] + 0.60)
+    t_tspin_word = find_word_t("spin", "s09_slomo_godly", sm["s09_slomo_godly"]["start"] + 4.0)
+    t_quad_word = find_word_t("quad", "s09_slomo_godly", sm["s09_slomo_godly"]["start"] + 6.7)
+    t_ko_word = find_word_t("k.o", "s10_victory", sm["s10_victory"]["start"] + 0.65)
+
+    tourney_p1_start = t_go_word
     tourney_p1_end = sm["drop_reveal"]["start"]
     tourney_p2_start = sm["drop_reveal"]["end"]
-    tourney_p2_end = sm["s10_victory"]["start"] + 0.95  # right on "One last spin—K.O.!"
+    tourney_p2_end = t_ko_word + 0.05
 
     t_sim = matches["tournament1v1"]
-    sw_vt = t_sim["switchMatchVt"]
-    ko_vt = t_sim["koMatchVt"]
+    marks = t_sim["slomoMarks"]
+    # Piecewise anchors: [matchVt, videoT] locking each slow-mo directly onto its spoken syllable!
+    anchors = [
+        [0.0, round(tourney_p1_start, 4)],
+        [t_sim["switchMatchVt"], round(tourney_p1_end, 4)],
+    ]
+    p2_anchors = [[t_sim["switchMatchVt"], round(tourney_p2_start, 4)]]
+    if len(marks) >= 3:
+        p2_anchors.append([marks[0]["matchVt"], round(t_tspin_word + 0.06, 4)])
+        p2_anchors.append([marks[1]["matchVt"], round(t_quad_word + 0.08, 4)])
+        p2_anchors.append([marks[2]["matchVt"], round(t_ko_word + 0.04, 4)])
+    else:
+        p2_anchors.append([t_sim["koMatchVt"], round(tourney_p2_end, 4)])
 
-    slomo_windows = []
-    for m in t_sim["slomoMarks"]:
-        mvt = m["matchVt"]
-        u = max(0.0, min(1.0, (mvt - sw_vt) / max(0.1, ko_vt - sw_vt)))
-        vp = tourney_p2_start + u * (tourney_p2_end - tourney_p2_start)
-        slomo_windows.append([round(vp - 0.55, 3), round(vp, 3), round(vp + 0.55, 3)])
+    slomo_windows = [
+        [round(t_tspin_word - 0.55, 3), round(t_tspin_word + 0.06, 3), round(t_tspin_word + 0.62, 3)],
+        [round(t_quad_word - 0.55, 3), round(t_quad_word + 0.08, 3), round(t_quad_word + 0.62, 3)],
+        [round(t_ko_word - 0.55, 3), round(t_ko_word + 0.04, 3), round(t_ko_word + 0.65, 3)],
+    ]
 
     sync = {
         "duration": round(dur, 3),
         "t_hook": sm["s01_hook"]["start"],
         "t_random_win": sm["s02_random_cat"]["start"] + 1.4,
-        "t_cat_quarter": sm["s02_random_cat"]["start"] + (sm["s02_random_cat"]["end"] - sm["s02_random_cat"]["start"]) * 0.52,
+        "t_cat_quarter": find_word_t("tuna", "s02_random_cat", sm["s02_random_cat"]["start"] + 4.5),
         "t_mayor_flex": sm["s03_mayor_briggs"]["start"] + 0.3,
-        "t_briggs_flex": sm["s03_mayor_briggs"]["start"] + (sm["s03_mayor_briggs"]["end"] - sm["s03_mayor_briggs"]["start"]) * 0.34,
-        "t_tom_pro": sm["s03_mayor_briggs"]["start"] + (sm["s03_mayor_briggs"]["end"] - sm["s03_mayor_briggs"]["start"]) * 0.72,
+        "t_briggs_flex": find_word_t("briggs", "s03_mayor_briggs", sm["s03_mayor_briggs"]["start"] + 4.0),
+        "t_tom_pro": find_word_t("tom", "s03_mayor_briggs", sm["s03_mayor_briggs"]["start"] + 9.0) - 1.2,
         "t_gary_penny": sm["s04_gary_penny"]["start"],
         "t_age10_bot": sm["s05_age10_bot"]["start"],
         "t_briggs_bully": sm["s06_briggs_bully"]["start"],
         "t_tourney_start": sm["s07_tourney_start"]["start"],
+        "t_go_word": round(t_go_word, 4),
         "t_drop_start": sm["drop_reveal"]["start"],
         "t_drop_end": sm["drop_reveal"]["end"],
         "t_twist_bot": sm["s08_twist_bot"]["start"],
         "t_slomo_godly": sm["s09_slomo_godly"]["start"],
+        "t_tspin_word": round(t_tspin_word, 4),
+        "t_quad_word": round(t_quad_word, 4),
+        "t_ko_word": round(t_ko_word, 4),
         "t_victory": sm["s10_victory"]["start"],
         "tourney_p1_start": round(tourney_p1_start, 4),
         "tourney_p1_end": round(tourney_p1_end, 4),
         "tourney_p2_start": round(tourney_p2_start, 4),
         "tourney_p2_end": round(tourney_p2_end, 4),
+        "p1_anchors": anchors,
+        "p2_anchors": p2_anchors,
         "slomo_windows": slomo_windows,
     }
     json.dump(sync, open(SYNC_JSON, "w", encoding="utf-8"), indent=2)

@@ -164,31 +164,35 @@ def build_sfx(dur, matches, sync, out_wav):
     stamp_sfx(fbuf, n, "garbage_in", sync["t_age10_bot"] + 1.2, side=1)
     stamp_sfx(fbuf, n, "ko", sync["t_age10_bot"] + 3.8, side=1)
 
-    # 3-2-1-GO! Countdown right at start of s07_tourney_start
-    t_go = sync["t_tourney_start"]
-    stamp_sfx(fbuf, n, "countdown", t_go + 0.05)
-    stamp_sfx(fbuf, n, "countdown", t_go + 0.38)
-    stamp_sfx(fbuf, n, "countdown", t_go + 0.72)
-    stamp_sfx(fbuf, n, "go_horn", t_go + 1.06)
+    # 3-2-1-GO! Countdown right at start of s07_tourney_start -> GO horn exact on "GO!"
+    t_go = sync.get("t_go_word", sync["t_tourney_start"] + 0.65)
+    t_c0 = sync["t_tourney_start"]
+    stamp_sfx(fbuf, n, "countdown", t_c0 + 0.02)
+    stamp_sfx(fbuf, n, "countdown", t_c0 + (t_go - t_c0) * 0.36)
+    stamp_sfx(fbuf, n, "countdown", t_c0 + (t_go - t_c0) * 0.70)
+    stamp_sfx(fbuf, n, "go_horn", t_go)
 
     # Awakening sub-bass boom right after 0.52s silence drop!
     stamp_sfx(fbuf, n, "slomo_peak", sync["t_drop_end"] + 0.04)
 
-    # 2. Exact event-synced SFX from real tournament1v1 simulation!
-    t_map_p1_start = sync["tourney_p1_start"]
-    t_map_p1_end = sync["tourney_p1_end"]
-    t_map_p2_start = sync["tourney_p2_start"]
-    t_map_p2_end = sync["tourney_p2_end"]
+    # 2. Exact piecewise-anchored event-synced SFX from real tournament1v1 simulation!
     t_sim = matches["tournament1v1"]
     sw_vt = t_sim["switchMatchVt"]
-    ko_vt = t_sim["koMatchVt"]
+    p1_anc = sync.get("p1_anchors", [[0.0, sync["tourney_p1_start"]], [sw_vt, sync["tourney_p1_end"]]])
+    p2_anc = sync.get("p2_anchors", [[sw_vt, sync["tourney_p2_start"]], [t_sim["koMatchVt"], sync["tourney_p2_end"]]])
+
+    def interp_anc(anc, mvt):
+        if mvt <= anc[0][0]:
+            return anc[0][1]
+        for i in range(1, len(anc)):
+            if mvt <= anc[i][0]:
+                a0, b0 = anc[i - 1], anc[i]
+                u = (mvt - a0[0]) / max(1e-5, b0[0] - a0[0])
+                return a0[1] + u * (b0[1] - a0[1])
+        return anc[-1][1] + (mvt - anc[-1][0])
 
     def map_match_vt_to_video(mvt):
-        if mvt < sw_vt:
-            u = max(0.0, min(1.0, mvt / max(0.1, sw_vt)))
-            return t_map_p1_start + u * (t_map_p1_end - t_map_p1_start)
-        u = max(0.0, min(1.0, (mvt - sw_vt) / max(0.1, ko_vt - sw_vt)))
-        return t_map_p2_start + u * (t_map_p2_end - t_map_p2_start)
+        return interp_anc(p1_anc, mvt) if mvt < sw_vt else interp_anc(p2_anc, mvt)
 
     last_click = -1.0
     for ev in t_sim["events"]:
