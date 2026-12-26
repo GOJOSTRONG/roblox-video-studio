@@ -223,42 +223,50 @@ export function detectTSpin(board, piece, lastWasRotate, kickIndex, linesCleared
 // =============================================================================
 
 export const AI_PROFILES = {
+  cat_paw: {
+    label: 'KING TUNA',
+    moveDelayMs: 165,
+    dropDelayMs: 260,
+    mistakeChance: 0.45,
+    useLookahead: false,
+    seekTSpin: false,
+  },
   clumsy: {
     label: 'GARY',
-    moveDelayMs: 95,
-    dropDelayMs: 130,
-    mistakeChance: 0.72,
+    moveDelayMs: 78,
+    dropDelayMs: 95,
+    mistakeChance: 0.78,
     useLookahead: false,
     seekTSpin: false,
   },
   easy: {
-    label: 'NOVICE BOT',
-    moveDelayMs: 72,
-    dropDelayMs: 110,
-    mistakeChance: 0.12,
+    label: 'ROOKIE',
+    moveDelayMs: 68,
+    dropDelayMs: 95,
+    mistakeChance: 0.24,
     useLookahead: false,
     seekTSpin: false,
   },
   hard: {
-    label: 'ARCADE PRO',
+    label: 'PRO',
     moveDelayMs: 32,
-    dropDelayMs: 38,
+    dropDelayMs: 36,
     mistakeChance: 0.0,
     useLookahead: true,
     seekTSpin: false,
   },
   expert: {
-    label: 'NEO MASTER',
-    moveDelayMs: 22,
-    dropDelayMs: 24,
+    label: 'BOT',
+    moveDelayMs: 24,
+    dropDelayMs: 26,
     mistakeChance: 0.0,
     useLookahead: true,
     seekTSpin: false,
   },
   godly: {
-    label: 'NEO MASTER',
-    moveDelayMs: 16,
-    dropDelayMs: 14,
+    label: 'CHAMPION',
+    moveDelayMs: 14,
+    dropDelayMs: 12,
     mistakeChance: 0.0,
     useLookahead: true,
     seekTSpin: true,
@@ -517,18 +525,35 @@ export class BlockSpinPlayer {
     return g.y;
   }
 
+  /**
+   * Verbatim GOJOSTRONG/Tetris-Battle-APK DuoGame.ts addGarbageLine(player) mechanics:
+   * - Checks if row 0 already has occupied blocks -> pushing them off ceiling causes real Game Over!
+   * - Shifts rows up 1, inserts bottom garbage row (value 8) with 1 random open hole.
+   * - Nudges active piece up at most 1 row if colliding; if still blocked, real Game Over!
+   */
   addGarbageLines(count, holeCol = null) {
-    const col = holeCol !== null ? holeCol : Math.floor(this.rng() * this.board.width);
     for (let i = 0; i < count; i++) {
-      // Check if top row occupied -> push up
+      if (this.isGameOver) return;
+      let topRowOccupied = false;
+      for (let x = 0; x < this.board.width; x++) {
+        if (this.board.grid[0][x] > 0) { topRowOccupied = true; break; }
+      }
+      const col = holeCol !== null ? holeCol : Math.floor(this.rng() * this.board.width);
       this.board.grid.shift();
       const row = new Array(this.board.width).fill(8);
       row[col] = 0;
       this.board.grid.push(row);
-    }
-    if (this.currentPiece && !canFit(this.board, this.currentPiece)) {
-      this.currentPiece.y -= count;
-      if (this.currentPiece.y < -2) this.isGameOver = true;
+      if (topRowOccupied) {
+        this.isGameOver = true;
+        return;
+      }
+      if (this.currentPiece && !canFit(this.board, this.currentPiece)) {
+        this.currentPiece.y -= 1;
+        if (!canFit(this.board, this.currentPiece) || !canFit(this.board, new Tetromino(this.currentPiece.type, this.currentPiece.x, this.currentPiece.y + 1, this.currentPiece.rotationIndex))) {
+          this.isGameOver = true;
+          return;
+        }
+      }
     }
   }
 
@@ -550,27 +575,35 @@ export class BlockSpinPlayer {
     if (cleared > 0) {
       this.linesCleared += cleared;
       this.combo += 1;
+      // Exact GOJOSTRONG/Tetris-Battle-APK DuoGame.ts getGarbageLines() + SRS T-Spin table
       const difficult = cleared === 4 || (tspin.isTSpin && !tspin.isMini);
       const b2bBonus = difficult && this.b2b ? 1 : 0;
+      let baseAttack = 0;
       if (tspin.isTSpin && !tspin.isMini) {
-        attack = cleared * 2 + b2bBonus;
-        banner = { text: tspin.name, subtext: b2bBonus ? 'BACK-TO-BACK!' : `+${attack} ATTACK`, color: '#d56bff', t: simTime };
+        baseAttack = cleared * 2 + b2bBonus;
+        banner = { text: tspin.name, subtext: b2bBonus ? 'BACK-TO-BACK!' : `+${baseAttack} LINES`, color: '#d56bff', t: simTime };
       } else if (cleared === 4) {
-        attack = 4 + b2bBonus;
-        banner = { text: b2bBonus ? 'B2B QUAD!' : 'QUAD!', subtext: `+${attack} LINES`, color: '#00f5ff', t: simTime };
+        baseAttack = 4 + b2bBonus;
+        banner = { text: b2bBonus ? 'B2B QUAD!' : 'QUAD!', subtext: `+${baseAttack} LINES`, color: '#00f5ff', t: simTime };
       } else if (cleared === 3) {
-        attack = 2;
+        baseAttack = 2;
         banner = { text: 'TRIPLE!', subtext: this.combo > 0 ? `${this.combo} COMBO` : '+2 LINES', color: '#ffb74d', t: simTime };
       } else if (cleared === 2) {
-        attack = 1;
+        baseAttack = 1;
         banner = this.combo >= 1
           ? { text: `${this.combo} COMBO!`, subtext: 'DOUBLE', color: '#81c784', t: simTime }
           : { text: 'DOUBLE', subtext: '+1 LINE', color: '#81c784', t: simTime };
-      } else if (this.combo >= 2) {
-        attack = Math.min(3, Math.floor(this.combo / 2));
-        banner = { text: `${this.combo} COMBO!`, subtext: `+${attack} ATTACK`, color: '#4dd0e1', t: simTime };
       }
-      if (this.combo >= 2 && cleared >= 2) attack += Math.min(3, Math.floor(this.combo / 2));
+      let comboBonus = 0;
+      if (this.combo >= 8) comboBonus = 4;
+      else if (this.combo >= 6) comboBonus = 3;
+      else if (this.combo >= 4) comboBonus = 2;
+      else if (this.combo >= 2) comboBonus = 1;
+      else if (this.combo === 1 && cleared >= 1) comboBonus = 1;
+      attack = baseAttack + comboBonus;
+      if (!banner && comboBonus > 0) {
+        banner = { text: `${this.combo} COMBO!`, subtext: `+${attack} LINES`, color: '#4dd0e1', t: simTime };
+      }
       this.b2b = difficult;
       this.score += (tspin.isTSpin ? 1200 : [0, 100, 300, 500, 800][cleared] || 800) + Math.max(0, this.combo) * 150;
       this.lastClearEffect = {

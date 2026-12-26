@@ -410,31 +410,76 @@ function attachPhoneBetweenHands(phone, rig, tiltX = -0.20, forwardPush = 0.16) 
   phone.visible = true;
 }
 
-function buildKingTunaCat3D() {
+function wrapGalaCatAsset(gltfScene, galaFaceImg) {
   const root = new THREE.Group(); root.name = 'Char_KingTuna';
-  const furMat = new THREE.MeshStandardMaterial({ color: '#eb9844', roughness: 0.60 });
-  const stripeMat = new THREE.MeshStandardMaterial({ color: '#a85820', roughness: 0.66 });
-  const creamMat = new THREE.MeshStandardMaterial({ color: '#ffe5be', roughness: 0.62 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: '#ffd248', metalness: 0.72, roughness: 0.25 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.88, 1.45), furMat); body.position.set(0, 0.82, 0); body.castShadow = true; root.add(body);
-  for (const dz of [-0.36, 0.05, 0.44]) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.16, 0.18), stripeMat); st.position.set(0, 1.22, dz); root.add(st); }
-  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.22, 1.15), creamMat); belly.position.set(0, 0.44, 0); root.add(belly);
-  const collar = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.16, 0.22), new THREE.MeshStandardMaterial({ color: '#d92638', roughness: 0.45 })); collar.position.set(0, 0.90, 0.78); root.add(collar);
-  const bell = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 14), goldMat); bell.position.set(0, 0.76, 0.92); root.add(bell);
-  const head = new THREE.Group(); head.position.set(0, 1.44, 0.66); root.add(head);
+  const holder = new THREE.Group(); root.add(holder); holder.add(gltfScene);
+
+  // Composite user's authentic gala_cat_face.png (transparent RGBA) onto warm ginger-orange cat fur!
   const fc = document.createElement('canvas'); fc.width = 512; fc.height = 512;
-  const fctx = fc.getContext('2d'); const ftex = new THREE.CanvasTexture(fc); ftex.colorSpace = THREE.SRGBColorSpace;
-  const headMesh = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.96, 0.96), [furMat, furMat, furMat, furMat, new THREE.MeshStandardMaterial({ map: ftex, roughness: 0.52 }), furMat]);
-  headMesh.castShadow = true; head.add(headMesh);
-  for (const sx of [-0.36, 0.36]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.44, 4), furMat); ear.position.set(sx, 0.66, 0.06); ear.rotation.y = Math.PI / 4; head.add(ear); }
-  const pawFL = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.48, 0.34), creamMat); pawFL.position.set(-0.36, 0.24, 0.50); root.add(pawFL);
-  const pawFR = new THREE.Group(); pawFR.position.set(0.36, 0.52, 0.56);
-  const pawFRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.52, 0.36), creamMat); pawFRMesh.position.set(0, -0.24, 0.08); pawFR.add(pawFRMesh); root.add(pawFR);
-  for (const sx of [-0.36, 0.36]) { const bp = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.48, 0.36), furMat); bp.position.set(sx, 0.24, -0.50); root.add(bp); }
-  const tail = new THREE.Group(); tail.position.set(0, 0.94, -0.72);
-  const tailM = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.20, 0.92), stripeMat); tailM.position.set(0, 0.16, -0.40); tailM.rotation.x = 0.45; tail.add(tailM); root.add(tail);
-  let curFace = '';
-  return { root, head, pawFR, tail, setFace(key) { if (curFace === key || !FACES[key]) return; curFace = key; fctx.drawImage(FACES[key], 0, 0, 512, 512); ftex.needsUpdate = true; } };
+  const fctx = fc.getContext('2d');
+  const ftex = new THREE.CanvasTexture(fc);
+  ftex.colorSpace = THREE.SRGBColorSpace;
+  ftex.flipY = false; // glTF UV convention!
+
+  const drawCatFace = (smug = false) => {
+    fctx.fillStyle = '#ff9a36';
+    fctx.fillRect(0, 0, 512, 512);
+    if (galaFaceImg) fctx.drawImage(galaFaceImg, 0, 0, 512, 512);
+    if (smug) {
+      // Subtle smug brow tilt after winning the shiny quarter!
+      fctx.strokeStyle = '#6b2f06'; fctx.lineWidth = 10; fctx.lineCap = 'round';
+      fctx.beginPath(); fctx.moveTo(118, 166); fctx.lineTo(192, 180); fctx.stroke();
+      fctx.beginPath(); fctx.moveTo(394, 166); fctx.lineTo(320, 180); fctx.stroke();
+    }
+    ftex.needsUpdate = true;
+  };
+  drawCatFace(false);
+
+  let pawFR = null, tail = null;
+  gltfScene.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true; o.receiveShadow = true;
+      o.material = o.material.clone();
+      const mn = o.material.name || '';
+      if (/Face/i.test(mn)) {
+        o.material.map = ftex;
+        o.material.color.set('#ffffff');
+        o.material.roughness = 0.52;
+      } else if (/Bell/i.test(mn) || /Bell/i.test(o.name)) {
+        o.material.color.set('#ffd248');
+        o.material.metalness = 0.72;
+        o.material.roughness = 0.24;
+      } else {
+        o.material.color.set('#ff9a36');
+        o.material.roughness = 0.58;
+      }
+    }
+    if (/Paw_0\.3_-0\.28/i.test(o.name)) pawFR = o;
+    else if (/Tail/i.test(o.name)) tail = o;
+  });
+
+  gltfScene.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(gltfScene);
+  if (Number.isFinite(box.min.y)) holder.position.y = -box.min.y;
+  root.scale.setScalar(1.36);
+
+  const pawBaseY = pawFR ? pawFR.position.y : 0.12;
+  const tailBaseRotY = tail ? tail.rotation.y : 0;
+  let curSmug = null;
+  return {
+    root,
+    name: 'KingTuna',
+    pawFR: pawFR || { rotation: { x: 0 }, position: { y: 0.12 } },
+    tail: tail || { rotation: { y: 0 } },
+    pawBaseY,
+    tailBaseRotY,
+    setFace(key) {
+      const wantSmug = key === 'cat_smug_quarter';
+      if (curSmug === wantSmug) return;
+      curSmug = wantSmug;
+      drawCatFace(wantSmug);
+    },
+  };
 }
 
 // =============================================================================
@@ -933,14 +978,15 @@ function updateSceneAt(t) {
     const cf = getSimFrame(MATCHES.catWin, catT);
     const pawSlap = snap(catT, 1.05, 0.18);
 
-    const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.35, 1.04, 0.72); cat.root.rotation.set(0, 0.26, 0);
+    const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.22, 1.04, 0.68); cat.root.rotation.set(0, 0.22, 0);
     cat.setFace(cf.p2.over ? 'cat_smug_quarter' : 'cat_derpy_paw');
-    cat.pawFR.rotation.x = catT < 1.0 ? -0.95 : lerp(-0.95, 0.22, pawSlap);
-    cat.tail.rotation.y = Math.sin(t * 7.0) * 0.36;
+    cat.pawFR.position.y = cat.pawBaseY + (catT < 1.0 ? 0.22 : lerp(0.22, 0.0, pawSlap));
+    cat.pawFR.rotation.x = catT < 1.0 ? -0.55 : lerp(-0.55, 0.10, pawSlap);
+    cat.tail.rotation.y = cat.tailBaseRotY + Math.sin(t * 7.0) * 0.34;
     currentActiveChars.push(cat);
 
-    PHONES.cat.visible = true; PHONES.cat.position.set(0.55, 1.22, 1.30); PHONES.cat.rotation.set(-0.90, -0.32, 0.16);
-    if (cf.p2.over) showMoney('quarter', -1.42, 1.48, 0.72, 1.45);
+    PHONES.cat.visible = true; PHONES.cat.position.set(0.76, 1.24, 1.32); PHONES.cat.rotation.set(-0.90, -0.32, 0.16);
+    if (cf.p2.over) showMoney('quarter', -1.48, 1.48, 0.68, 1.42);
 
     evalZoomThenLeft(u, [0.3, 3.25, 7.6], [0, 0.85, 0.85]);
 
@@ -1260,7 +1306,7 @@ window.renderDetailShot = (mode) => {
     tom_twin_mtn: () => { const c = placeChar('tom', 0, 0, 0.8, 0.0, 'tom_impressed_salute'); c.poseSalute(); showMoney('twin100k', 0, 0, -1.0, 1.05); camera.position.set(0.0, 2.9, 10.6); lastFocusPt.set(0, 2.0, 0); },
     million_mtn: () => { showMoney('million', 0, 0, 0, 0.95); camera.position.set(0.8, 3.8, 12.2); lastFocusPt.set(0, 2.2, 0); },
     sterling_5k: () => { const c = placeChar('mayor', 0, 0, 0, 0.12, 'sterling_proud_flex'); c.poseTwoHandPhone(0.5, 0.6, 'flex'); attachPhoneBetweenHands(PHONES.mayor, c); showMoney('piles5k', 0, 0, -0.4, 1.0); camera.position.set(0.0, 2.6, 7.6); lastFocusPt.set(0, 1.9, 0); },
-    cat_quarter: () => { SETS.cafeTable.visible = true; const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.25, 1.04, 0.72); cat.root.rotation.set(0, 0.25, 0); cat.setFace('cat_smug_quarter'); PHONES.cat.visible = true; PHONES.cat.position.set(0.58, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.42, 1.48, 0.72, 1.45); camera.position.set(-0.1, 2.55, 5.4); lastFocusPt.set(-0.25, 1.95, 0.8); },
+    cat_quarter: () => { SETS.cafeTable.visible = true; const cat = CHARS.kingTuna; cat.root.visible = true; cat.root.position.set(-0.22, 1.04, 0.68); cat.root.rotation.set(0, 0.22, 0); cat.setFace('cat_smug_quarter'); PHONES.cat.visible = true; PHONES.cat.position.set(0.76, 1.24, 1.32); PHONES.cat.rotation.set(-0.75, -0.25, 0.12); showMoney('quarter', -1.48, 1.48, 0.68, 1.42); camera.position.set(-0.1, 2.55, 5.4); lastFocusPt.set(-0.22, 1.95, 0.75); },
     home_room_wide: () => { SETS.town.visible = false; SETS.home.visible = true; homeLampLight.intensity = 2.6; const c = placeChar('gary', -0.4, 0, 0.6, 0.15, 'gary_sad_penny'); c.poseTwoHandPhone(0.5, 0.5, 'slump'); attachPhoneBetweenHands(PHONES.gary, c); camera.position.set(0.8, 3.3, 9.6); lastFocusPt.set(0, 2.2, -1.0); },
     gary_side_temple: () => { const c = placeChar('gary', 0, 0, 0, Math.PI / 2 - 0.18, 'gary_locked_in'); c.resetPose(); camera.position.set(0, 2.15, 4.4); lastFocusPt.set(0, 1.85, 0); },
     grounded_lineup: () => { placeChar('gary', -3.0, 0, 0, 0.08, 'gary_epic_grin').resetPose(); placeChar('briggs', -1.0, 0, 0, 0.04, 'briggs_smug_bully').resetPose(); placeChar('mayor', 1.0, 0, 0, -0.04, 'sterling_proud_flex').resetPose(); placeChar('tom', 3.0, 0, 0, -0.08, 'tom_stoic_pro').resetPose(); camera.position.set(0, 1.65, 14.4); lastFocusPt.set(0, 1.45, 0); },
@@ -1286,11 +1332,11 @@ window.getGate2Picks = () => {
       ['Town Drone & Cash', s1.start + 1.4],
       ['Gary Age 10 2-Screen', s2.start + 6.2],
       ['Gary Age 16 Progress', s3.start + 5.8],
-      ['Sir Yellow 2-Scr $120', lerp(s4.start, SYNC.t_cat_start, 0.58)],
-      ['King Tuna 2-Scr $0.25', lerp(SYNC.t_cat_start, s5.start, 0.58)],
-      ['Sterling 2-Scr $5k', lerp(s5.start, SYNC.t_briggs_m, 0.60)],
-      ['Briggs Mtn 2-Scr $25k', lerp(SYNC.t_briggs_m, SYNC.t_tom_m, 0.60)],
-      ['Tom Twin Mtns $100k', lerp(SYNC.t_tom_m, s6.start, 0.55)],
+      ['Sir Yellow 2-Scr $120', lerp(s4.start, SYNC.t_cat_start, 0.68)],
+      ['King Tuna 2-Scr $0.25', lerp(SYNC.t_cat_start, s5.start, 0.68)],
+      ['Sterling 2-Scr $5k', lerp(s5.start, SYNC.t_briggs_m, 0.68)],
+      ['Briggs Mtn 2-Scr $25k', lerp(SYNC.t_briggs_m, SYNC.t_tom_m, 0.68)],
+      ['Tom Twin Mtns $100k', lerp(SYNC.t_tom_m, s6.start, 0.68)],
       ['Briggs $1M Bet Plaza', s6.start + 6.8],
     ],
     tournament: [
@@ -1298,7 +1344,7 @@ window.getGate2Picks = () => {
       ['Briggs Leads Phase 1', s7.start + 4.4],
       ['Silence Drop Locked In', drop.start + 0.25],
       ['Gary Awakening', s8.start + 2.5],
-      ['SlowMo 1 Spin Clear', sw[0] ? sw[0][1] : s8.start + 11.2],
+      ['SlowMo 1 Four-Line', sw[0] ? sw[0][1] : s8.start + 11.2],
       ['Godly Rally Lasers', sw[0] ? sw[0][1] + 1.4 : s8.start + 12.6],
       ['SlowMo 2 Giant Clear', sw[1] ? sw[1][1] : s8.start + 14.0],
       ['SlowMo 3 K.O. $1M', sw[2] ? sw[2][1] : s9.start + 0.72],
@@ -1354,7 +1400,7 @@ async function init() {
       return hit ? Number(hit.start) : fb;
     };
     const t_go_word = findWordT('go', 's07_final_phase1', SEG.s07_final_phase1.start + 0.65);
-    const t_tspin_word = findWordT('spin', 's08_truth_slomo', SEG.s08_truth_slomo.start + 11.2);
+    const t_tspin_word = findWordT('four', 's08_truth_slomo', SEG.s08_truth_slomo.start + 11.2);
     const t_quad_word = findWordT('giant', 's08_truth_slomo', SEG.s08_truth_slomo.start + 14.0);
     const t_ko_word = findWordT('k.o', 's09_victory_1m', SEG.s09_victory_1m.start + 0.65);
     const t_cat_start = findWordT('king', 's04_montage_yellow_cat', SEG.s04_montage_yellow_cat.start + 6.0) - 0.35;
@@ -1382,12 +1428,14 @@ async function init() {
       p1_anchors, p2_anchors, t_drop_start: SEG.drop_reveal.start, t_drop_end: SEG.drop_reveal.end, slomo_windows,
     };
 
-    const [gGlb, bGlb, mGlb, tGlb, yGlb] = await Promise.all([
+    const [gGlb, bGlb, mGlb, tGlb, yGlb, catGlb, galaFaceImg] = await Promise.all([
       loadGlb('/assets/characters/king_gary_v4.glb'),
       loadGlb('/assets/characters/briggs_prince_v4.glb'),
       loadGlb('/assets/characters/rival_mayor_v3.glb'),
       loadGlb('/assets/characters/valley_tom_v5.glb'),
       loadGlb('/assets/characters/sir_yellow_man_v3.glb'),
+      loadGlb('/assets/characters/gala_cat_v3.glb'),
+      loadImg('/assets/characters/textures/gala_cat_face.png'),
     ]);
 
     buildSets();
@@ -1398,7 +1446,7 @@ async function init() {
     CHARS.mayor = wrapRobloxRig(mGlb, 'MayorSterling', { skinHex: '#f1caa6', scale: 0.68, hidePatterns: [/GoldenHoe|Scroll|Shades/i] });
     CHARS.tom = wrapRobloxRig(tGlb, 'CommanderTom', { skinHex: '#eac29e', scale: 0.68, hidePatterns: [/HexSigil/i] });
     CHARS.yellow = wrapRobloxRig(yGlb, 'SirYellowMan', { skinHex: '#f3cfad', scale: 0.67, hidePatterns: [/Crown|Shades/i] });
-    CHARS.kingTuna = buildKingTunaCat3D();
+    CHARS.kingTuna = wrapGalaCatAsset(catGlb, galaFaceImg);
     for (const k of Object.keys(CHARS)) scene.add(CHARS[k].root);
 
     PHONES.gary = buildPurrfectPhone3D('gary', '#58d5ff', 0.90);

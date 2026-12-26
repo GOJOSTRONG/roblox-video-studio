@@ -124,7 +124,7 @@ def main():
         return fallback
 
     t_go_word = find_word_t("go", "s07_final_phase1", sm["s07_final_phase1"]["start"] + 0.65)
-    t_tspin_word = find_word_t("spin", "s08_truth_slomo", sm["s08_truth_slomo"]["start"] + 11.2)
+    t_tspin_word = find_word_t("four", "s08_truth_slomo", sm["s08_truth_slomo"]["start"] + 11.2)
     t_quad_word = find_word_t("giant", "s08_truth_slomo", sm["s08_truth_slomo"]["start"] + 14.0)
     t_ko_word = find_word_t("k.o", "s09_victory_1m", sm["s09_victory_1m"]["start"] + 0.65)
     t_boom10 = find_word_t("boom", "s02_gary_age10", sm["s02_gary_age10"]["end"] - 1.2)

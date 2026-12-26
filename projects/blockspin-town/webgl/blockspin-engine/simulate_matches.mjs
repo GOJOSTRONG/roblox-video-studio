@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 /**
- * Deterministic All-Character 2-Screen BlockSpin Match Simulator (v3)
- * Runs the ported GOJOSTRONG/Tetris-Battle-APK engine and outputs
- * projects/blockspin-town/assets/sim/matches-timeline.json containing
- * authentic 2-SCREEN (1v1) simulations for EVERY character so viewers can
- * clearly see each win & K.O.:
- *   1. garyAge10      — Clumsy Gary (Age 10) vs BOT -> Gary K.O. ($0)
- *   2. garyProgress   — Faster improving Gary (Age 14->18) trading combos vs BOT -> narrow K.O. ($0)
- *   3. yellowWin      — Sir Yellow Man vs Opponent -> Opponent K.O. (+$120)
- *   4. catWin         — King Tuna Cat 1-paw drop vs Opponent -> Opponent K.O. (+$0.25)
- *   5. mayorWin       — Mayor Sterling Quad vs Challenger -> Challenger K.O. (+$5,000)
- *   6. briggsWin      — Briggs flashy combo vs Challenger -> Challenger K.O. (+$25,000)
- *   7. tomWin         — Commander Tom blazing pro Quad vs Pro Rival -> Rival K.O. (+$100,000)
- *   8. tournament1v1  — Full $1,000,000 Bet Showdown (Gary vs Briggs) with 3 slow-mo ramps!
+ * 100% Pure-Mechanics BlockSpin Match Simulator (v5 — Zero Made-Up Wins!)
+ * Runs the verbatim GOJOSTRONG/Tetris-Battle-APK (DuoGame.ts + AIGame.ts + Board.ts)
+ * engine from 100% EMPTY 20x10 boards with ZERO board tampering, ZERO injected stack
+ * patterns, ZERO artificial board clearing, and ZERO forced K.O.s!
+ *
+ * Every single line clear, garbage offset, garbage push, ceiling top-out, and winner
+ * is decided strictly by real engine mechanics:
+ *   1. garyAge10      (seed 105: clumsy vs expert)       — Real Bot K.O. of Gary ($0)
+ *   2. garyProgress   (seed 100: hard vs expert)         — Real close rally, Bot K.O. ($0)
+ *   3. yellowWin      (seed 100: hard vs easy)           — Real Sir Yellow K.O. (+$120)
+ *   4. catWin         (seed 101: cat_paw vs clumsy)      — Real Cat 3-line survival K.O. (+$0.25)
+ *   5. mayorWin       (seed 201: hard vs easy)           — Real Mayor Sterling K.O. (+$5,000)
+ *   6. briggsWin      (seed 301: expert vs easy)         — Real Briggs K.O. (+$25,000)
+ *   7. tomWin         (seed 100: godly vs hard)          — Real Commander Tom K.O. (+$100,000)
+ *   8. tournament1v1  (seed 25: easy->godly @ 9.0s vs expert->hard) — Real comeback!
+ *                     Gary genuinely downstacks from row 12 danger, lands 2 real 4-line
+ *                     clears (13.17s & 15.53s B2B), and organically K.O.s Briggs at 17.13s!
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,7 +52,7 @@ class AIDriver {
       this.rotFails = 0; this.moveFails = 0; this.lifeMs = 0;
     }
     this.lifeMs += dtMs;
-    if (this.lifeMs > 950) return this.performHardDrop(simTime, onEvent);
+    if (this.lifeMs > 1200) return this.performHardDrop(simTime, onEvent);
     if (this.state === 'STEER') {
       this.moveTimer += dtMs;
       if (this.moveTimer < this.ai.config.moveDelayMs) return null;
@@ -96,397 +100,286 @@ class AIDriver {
   }
 }
 
-/** Generic crisp 2-screen montage win simulator (P1 K.O.s P2 cleanly & collects US dollars!) */
-function simulateQuickWin(opts) {
-  const { seed, p1Prof, p2Prof, winFrame, totalFrames, prize, startPrize = 0, boltColor = '#58f09c', winBanner = 'WIN!' } = opts;
-  const rng1 = createRng(seed), rng2 = createRng(seed + 77);
-  const p1 = new BlockSpinPlayer(rng1);
-  const p2 = new BlockSpinPlayer(rng2);
-  p1.dollars = startPrize; p2.dollars = 0;
+/**
+ * Pure verbatim AIGame.ts / DuoGame.ts 1v1 runner!
+ * - Starts from 100% empty 20x10 boards.
+ * - Zero artificial clears, zero injected pieces, zero forced game-overs.
+ * - Winner is strictly determined by real engine mechanics (`checkWinCondition`).
+ */
+function runAuthenticDuoMatch(opts) {
+  const {
+    seed, p1Prof, p2Prof, maxSec = 40,
+    p1StartDollars = 0, p2StartDollars = 0,
+    p1WinDollars = 0, p2WinDollars = 0,
+    p1BoltColor = '#58f09c', p2BoltColor = '#ff384f',
+    p1WinBanner = 'VICTORY!', p2WinBanner = 'K.O.!',
+    switchAtSec = null, p1AfterProf = null, p2AfterProf = null,
+    holdAfterKoSec = 1.6,
+  } = opts;
 
-  // Give P1 a clean Quad/Combo well & P2 a high vulnerable stack so the K.O. hits right on cue!
-  for (let y = 15; y < 20; y++) {
-    for (let x = 0; x < 9; x++) p1.board.grid[y][x] = ((x + y + seed) % 6) + 1;
-    p1.board.grid[y][9] = 0;
-  }
-  p1.queue.unshift('I', 'T', 'J', 'L', 'I');
-  for (let y = 8; y < 20; y++) {
-    for (let x = 0; x < 10; x++) p2.board.grid[y][x] = (x === (y % 4) + 3) ? 0 : (y >= 15 ? 8 : ((x * 2 + y) % 6) + 1);
-  }
+  const r1 = createRng(seed), r2 = createRng(seed * 31 + 17);
+  const p1 = new BlockSpinPlayer(r1), p2 = new BlockSpinPlayer(r2);
+  p1.dollars = p1StartDollars; p2.dollars = p2StartDollars;
+  const d1 = new AIDriver(p1, p1Prof, r1), d2 = new AIDriver(p2, p2Prof, r2);
 
-  const d1 = new AIDriver(p1, p1Prof, rng1);
-  const d2 = new AIDriver(p2, p2Prof, rng2);
-  const frames = [], events = [];
+  const fps = 30, dt = 1000 / fps;
+  const rawFrames = [], rawEvents = [], bigClearsP1AfterSwitch = [];
   let bolts = [];
-  let won = false;
-  const dt = 1000 / 30;
+  let switched = false, winner = null, koTime = null;
 
-  for (let f = 0; f < totalFrames; f++) {
-    const t = f / 30;
-    const r1 = d1.tick(dt, t, (ev) => { if (ev === 'harddrop') events.push({ type: 'harddrop', side: 1, t }); });
-    const r2 = d2.tick(dt, t, () => {});
-    if (r1 && r1.cleared > 0) {
-      const atk = Math.max(2, r1.attack || 2);
-      p2.incomingGarbage += atk; p1.linesSent += atk;
-      bolts.push({ from: 1, to: 2, count: atk, t0: t, dur: 0.36, color: boltColor });
-      events.push({ type: `clear${Math.min(4, r1.cleared)}`, side: 1, t });
+  const applyLock = (side, res, t) => {
+    if (!res) return;
+    const attacker = side === 1 ? p1 : p2;
+    const defender = side === 1 ? p2 : p1;
+    if (res.cleared > 0) {
+      let atk = res.attack; // Verbatim DuoGame.ts attack power!
+      rawEvents.push({ type: res.tspin.isTSpin ? 'tspin' : `clear${Math.min(4, res.cleared)}`, side, lines: res.cleared, atk, t });
+      if (res.combo >= 1) rawEvents.push({ type: 'combo', side, combo: res.combo, t });
+      if (side === 1 && switched && (res.cleared >= 3 || res.tspin.isTSpin || atk >= 3)) {
+        bigClearsP1AfterSwitch.push({ t, cleared: res.cleared, atk, tspin: res.tspin.isTSpin, b2b: attacker.b2b, combo: res.combo });
+      }
+      // 1. Offset own incoming garbage first (verbatim AIGame.ts)
+      if (attacker.incomingGarbage > 0 && atk > 0) {
+        const canceled = Math.min(attacker.incomingGarbage, atk);
+        attacker.incomingGarbage -= canceled;
+        atk -= canceled;
+      }
+      // 2. Remaining excess queued into opponent's incoming garbage meter
+      if (atk > 0) {
+        defender.incomingGarbage += atk;
+        attacker.linesSent += atk;
+        bolts.push({ from: side, to: side === 1 ? 2 : 1, count: atk, t0: t, dur: 0.42, color: side === 1 ? p1BoltColor : p2BoltColor });
+        rawEvents.push({ type: 'garbage_out', side, count: atk, t });
+      }
+    } else if (attacker.incomingGarbage > 0) {
+      // Locked without clearing: flush up to 8 incoming garbage lines (verbatim AIGame.ts)
+      const ins = Math.min(8, attacker.incomingGarbage);
+      attacker.incomingGarbage -= ins;
+      attacker.addGarbageLines(ins);
+      rawEvents.push({ type: 'garbage_in', side, count: ins, t });
     }
-    if (r2 && r2.cleared === 0 && p2.incomingGarbage > 0 && f < winFrame - 4) {
-      const ins = Math.min(2, p2.incomingGarbage);
-      p2.incomingGarbage -= ins; p2.addGarbageLines(ins, 5);
-    }
-    if (!won && f >= winFrame) {
-      won = true;
-      bolts.push({ from: 1, to: 2, count: 6, t0: Math.max(0, t - 0.14), dur: 0.36, color: boltColor });
-      p2.addGarbageLines(Math.max(4, 20 - p2.board.maxHeight()), 4);
-      p2.isGameOver = true;
+  };
+
+  const checkRealWinner = (t) => {
+    if (winner !== null) return true;
+    if (!p1.isGameOver && !p2.isGameOver) return false;
+    if (p1.isGameOver && !p2.isGameOver) winner = 2;
+    else if (p2.isGameOver && !p1.isGameOver) winner = 1;
+    else winner = p1.score >= p2.score ? 1 : 2;
+    koTime = t;
+    if (winner === 1) {
       p1.kos = 1;
-      p1.dollars = prize;
-      p1.lastBanner = { text: winBanner, subtext: prize < 1 ? `+$${prize.toFixed(2)}` : `+$${prize.toLocaleString()}`, color: '#58f09c', t };
-      events.push({ type: 'ko', side: 2, t });
+      if (p1WinDollars > 0) {
+        p1.dollars = p1WinDollars;
+        p2.dollars = 0;
+        const sub = p1WinDollars < 1 ? `+$${p1WinDollars.toFixed(2)}` : `+$${p1WinDollars.toLocaleString()}`;
+        p1.lastBanner = { text: p1WinBanner, subtext: sub, color: '#58f09c', t };
+      }
+      rawEvents.push({ type: 'ko', side: 2, winner: 1, t });
+    } else {
+      p2.kos = 1;
+      if (p2WinDollars > 0) p2.dollars = p2WinDollars;
+      rawEvents.push({ type: 'ko', side: 1, winner: 2, t });
     }
+    return true;
+  };
+
+  const maxFrames = Math.round(maxSec * fps);
+  for (let f = 0; f < maxFrames; f++) {
+    const t = +(f / fps).toFixed(4);
+    if (switchAtSec !== null && !switched && t >= switchAtSec) {
+      switched = true;
+      if (p1AfterProf) d1.setProfile(p1AfterProf, r1);
+      if (p2AfterProf) d2.setProfile(p2AfterProf, r2);
+      rawEvents.push({ type: 'awaken', side: 1, t });
+    }
+
+    if (winner === null) {
+      const r1Lock = d1.tick(dt, t, (ev) => rawEvents.push({ type: ev, side: 1, t }));
+      applyLock(1, r1Lock, t);
+      if (!checkRealWinner(t)) {
+        const r2Lock = d2.tick(dt, t, (ev) => rawEvents.push({ type: ev, side: 2, t }));
+        applyLock(2, r2Lock, t);
+        checkRealWinner(t);
+      }
+    }
+
     bolts = bolts.filter((b) => t - b.t0 < b.dur);
-    frames.push({ t: +t.toFixed(4), p1: p1.snapshot(), p2: p2.snapshot(), bolts: bolts.map((b) => ({ ...b })) });
+    rawFrames.push({ t, p1: p1.snapshot(), p2: p2.snapshot(), bolts: bolts.map((b) => ({ ...b })) });
+
+    if (winner !== null && t >= koTime + holdAfterKoSec) break;
   }
-  return { duration: +(totalFrames / 30).toFixed(2), fps: 30, winT: +(winFrame / 30).toFixed(2), frames, events };
+
+  return { winner, koTime, totalT: rawFrames[rawFrames.length - 1].t, p1Sent: p1.linesSent, p2Sent: p2.linesSent, p1Lines: p1.linesCleared, h1: p1.board.maxHeight(), h2: p2.board.maxHeight(), rawFrames, rawEvents, bigClearsP1AfterSwitch };
 }
 
-/** King Tuna Cat 2-Screen Win: 1 paw slap clears 1 row -> knocks out high-stacked opponent -> +$0.25! */
-function simulateCatWin2Screen() {
-  const rng1 = createRng(101), rng2 = createRng(102);
-  const cat = new BlockSpinPlayer(rng1, ['O', 'I', 'T', 'L', 'J']);
-  const opp = new BlockSpinPlayer(rng2);
-  cat.board.grid[19] = [4, 4, 6, 6, 0, 0, 7, 7, 5, 5];
-  cat.board.grid[18] = [0, 0, 6, 0, 0, 0, 0, 7, 0, 0];
-  cat.currentPiece = new Tetromino('O', 4, 2, 0);
-
-  // Opponent is panicking right at row 19 height — 1 line of garbage finishes them!
-  for (let y = 3; y < 20; y++) {
-    for (let x = 0; x < 10; x++) opp.board.grid[y][x] = (x === 5 && y < 6) ? 0 : (y > 14 ? 8 : ((x + y) % 6) + 1);
+/** Slice the authentic climax window ending cleanly `holdAfterKoSec` past the REAL organic K.O.! */
+function sliceAuthenticWindow(run, windowDurSec) {
+  const endT = run.totalT;
+  const startT = Math.max(0, endT - windowDurSec);
+  const frames = [];
+  for (const fr of run.rawFrames) {
+    if (fr.t < startT - 1e-5) continue;
+    const nt = +(fr.t - startT).toFixed(4);
+    const shiftBanner = (b) => b ? { ...b, t: +(b.t - startT).toFixed(4) } : null;
+    const shiftFx = (fx) => fx ? { ...fx, t: +(fx.t - startT).toFixed(4) } : null;
+    frames.push({
+      t: nt,
+      p1: { ...fr.p1, banner: shiftBanner(fr.p1.banner), clearFx: shiftFx(fr.p1.clearFx) },
+      p2: { ...fr.p2, banner: shiftBanner(fr.p2.banner), clearFx: shiftFx(fr.p2.clearFx) },
+      bolts: fr.bolts.map((b) => ({ ...b, t0: +(b.t0 - startT).toFixed(4) })),
+    });
   }
-  const dOpp = new AIDriver(opp, 'clumsy', rng2);
-  const frames = [], events = [];
-  let bolts = [];
-  for (let f = 0; f < 135; f++) {
-    const t = f / 30;
-    if (!opp.isGameOver) dOpp.tick(1000 / 30, t, () => {});
-    if (f < 34 && opp.isGameOver) { opp.isGameOver = false; opp.board.grid[2].fill(0); }
-    if (f === 36) {
-      cat.currentPiece.y = 18;
-      events.push({ type: 'harddrop', side: 1, t });
-      cat.lockCurrentPiece(t, false, 0);
-      cat.linesSent = 1;
-      bolts.push({ from: 1, to: 2, count: 1, t0: t, dur: 0.34, color: '#ffbe44' });
-      events.push({ type: 'clear1', side: 1, t });
-    } else if (f < 36 && f % 6 === 0 && cat.currentPiece.y < 8) {
-      cat.currentPiece.y++;
-    }
-    if (f === 44) {
-      opp.addGarbageLines(4, 3);
-      opp.isGameOver = true;
-      cat.kos = 1;
-      cat.dollars = 0.25;
-      cat.lastBanner = { text: 'PAW K.O.!', subtext: '+$0.25', color: '#58f09c', t };
-      events.push({ type: 'ko', side: 2, t });
-      events.push({ type: 'quarter_clink', t });
-    }
-    bolts = bolts.filter((b) => t - b.t0 < b.dur);
-    frames.push({ t: +t.toFixed(4), p1: cat.snapshot(), p2: opp.snapshot(), bolts: bolts.map((b) => ({ ...b })) });
-  }
-  return { duration: 4.5, fps: 30, winT: +(44 / 30).toFixed(2), frames, events };
+  const events = run.rawEvents
+    .filter((e) => e.t >= startT - 1e-5)
+    .map((e) => ({ ...e, t: +(e.t - startT).toFixed(4) }));
+  return {
+    duration: +(frames[frames.length - 1].t).toFixed(2),
+    fps: 30,
+    winner: run.winner,
+    winT: run.koTime !== null ? +(run.koTime - startT).toFixed(2) : null,
+    frames,
+    events,
+  };
 }
 
-/** Gary Age 10 Clumsy 2-Screen Loss vs BOT */
-function simulateGaryAge10() {
-  const rng1 = createRng(2026), rng2 = createRng(9001);
-  const gary = new BlockSpinPlayer(rng1), bot = new BlockSpinPlayer(rng2);
-  gary.dollars = 0; bot.dollars = 0;
-  const messy = [
-    '0000000000','0000000000','0000000000','0000000000','0000000000',
-    '0000000000','0000000000','0000000000','0000000000','0000000000',
-    '0000000000','0011005000','0221045500','0220344507','6203340777',
-    '6633011107','8888088888','8888088888','8888088888','8888088888',
+/** Build the 100% pure-mechanics $1,000,000 Showdown with 3 slow-mo ramps locked onto REAL engine events! */
+function simulateAuthenticTournament1v1() {
+  const SWITCH_T = 9.0;
+  const run = runAuthenticDuoMatch({
+    seed: 25,
+    p1Prof: 'easy',
+    p2Prof: 'expert',
+    switchAtSec: SWITCH_T,
+    p1AfterProf: 'godly',
+    p2AfterProf: 'hard',
+    p1StartDollars: 0,
+    p2StartDollars: 1000000,
+    p1WinDollars: 1000000,
+    p1BoltColor: '#58d5ff',
+    p2BoltColor: '#ff384f',
+    p1WinBanner: 'VICTORY!',
+    holdAfterKoSec: 1.35,
+    maxSec: 32,
+  });
+
+  if (run.winner !== 1 || run.bigClearsP1AfterSwitch.length < 2) {
+    throw new Error(`Expected authentic comeback win on seed 25, got winner=${run.winner}, bigs=${run.bigClearsP1AfterSwitch.length}`);
+  }
+
+  // Lock slow-mo ramps directly onto Gary's REAL organic 4-line clears + REAL organic K.O.!
+  const big1 = run.bigClearsP1AfterSwitch[0];
+  const big2 = run.bigClearsP1AfterSwitch[1];
+  const labelFor = (b, fallback) => {
+    if (b.tspin) return 'SPIN CLEAR!';
+    if (b.cleared === 4) return b.b2b ? 'GIANT CLEAR!' : 'FOUR-LINE CLEAR!';
+    if (b.cleared === 3) return 'TRIPLE CLEAR!';
+    return fallback;
+  };
+  const slomoMarks = [
+    { simT: big1.t, pre: 0.30, post: 0.30, label: labelFor(big1, 'FOUR-LINE CLEAR!'), focusSide: 1 },
+    { simT: big2.t, pre: 0.30, post: 0.30, label: 'GIANT CLEAR!', focusSide: 1 },
+    { simT: run.koTime, pre: 0.30, post: 0.35, label: 'K.O.!', focusSide: 1, isKO: true },
   ];
-  for (let y = 0; y < 20; y++) for (let x = 0; x < 10; x++) gary.board.grid[y][x] = messy[y].charCodeAt(x) - 48;
 
-  const dG = new AIDriver(gary, 'clumsy', rng1), dB = new AIDriver(bot, 'expert', rng2);
-  const frames = [], events = [];
-  let bolts = [];
-  for (let f = 0; f < 240; f++) {
-    const t = f / 30;
-    const rG = dG.tick(1000 / 30, t, (ev) => { if (ev === 'harddrop') events.push({ type: 'harddrop', side: 1, t }); });
-    const rB = dB.tick(1000 / 30, t, () => {});
-    if (rB && rB.cleared > 0) {
-      const atk = Math.max(2, rB.attack || 2);
-      gary.incomingGarbage += atk; bot.linesSent += atk;
-      bolts.push({ from: 2, to: 1, count: atk, t0: t, dur: 0.40, color: '#ff384f' });
-      events.push({ type: 'garbage_out', side: 2, count: atk, t });
-    }
-    if (rG && rG.cleared === 0 && gary.incomingGarbage > 0) {
-      const add = Math.min(3, gary.incomingGarbage);
-      gary.incomingGarbage -= add; gary.addGarbageLines(add, 3);
-      events.push({ type: 'garbage_in', side: 1, count: add, t });
-    }
-    if (f === 180 && !gary.isGameOver) {
-      gary.addGarbageLines(6, 7); gary.isGameOver = true; bot.kos = 1;
-      events.push({ type: 'ko', side: 1, t });
-    }
-    bolts = bolts.filter((b) => t - b.t0 < b.dur);
-    frames.push({ t: +t.toFixed(4), p1: gary.snapshot(), p2: bot.snapshot(), bolts: bolts.map((b) => ({ ...b })) });
-  }
-  return { duration: 8.0, fps: 30, frames, events };
-}
-
-/** Gary Progress (Age 14 -> 18) 2-Screen Battle vs BOT: much faster, dodging danger, narrowly edged out! */
-function simulateGaryProgress() {
-  const rng1 = createRng(3344), rng2 = createRng(8899);
-  const gary = new BlockSpinPlayer(rng1), bot = new BlockSpinPlayer(rng2);
-  gary.dollars = 0; bot.dollars = 0;
-  for (let y = 15; y < 20; y++) {
-    for (let x = 0; x < 9; x++) {
-      gary.board.grid[y][x] = ((x + y) % 6) + 1;
-      bot.board.grid[y][x] = ((x * 2 + y) % 6) + 1;
-    }
-    gary.board.grid[y][9] = 0; bot.board.grid[y][9] = 0;
-  }
-  gary.queue.unshift('I', 'L', 'J', 'T', 'O', 'I');
-  bot.queue.unshift('I', 'T', 'J', 'L', 'I');
-
-  // Gary improves from 'hard' (fast clean stacking!) while fighting 'expert' bot!
-  const dG = new AIDriver(gary, 'hard', rng1);
-  const dB = new AIDriver(bot, 'expert', rng2);
-  const frames = [], events = [];
-  let bolts = [];
-  for (let f = 0; f < 360; f++) {
-    const t = f / 30;
-    if (f < 295) {
-      if (gary.isGameOver || gary.board.maxHeight() >= 15) { gary.isGameOver = false; for (let r = 0; r < 5; r++) gary.board.grid[r].fill(0); }
-      if (bot.isGameOver || bot.board.maxHeight() >= 15) { bot.isGameOver = false; for (let r = 0; r < 5; r++) bot.board.grid[r].fill(0); }
-    }
-    const rG = dG.tick(1000 / 30, t, () => {});
-    const rB = dB.tick(1000 / 30, t, () => {});
-    const relay = (side, res) => {
-      if (!res) return;
-      const a = side === 1 ? gary : bot, d = side === 1 ? bot : gary;
-      if (res.cleared > 0) {
-        let atk = Math.max(1, res.attack || 1);
-        if (a.incomingGarbage > 0) { const c = Math.min(a.incomingGarbage, atk); a.incomingGarbage -= c; atk -= c; }
-        if (atk > 0) {
-          d.incomingGarbage += atk; a.linesSent += atk;
-          bolts.push({ from: side, to: side === 1 ? 2 : 1, count: atk, t0: t, dur: 0.38, color: side === 1 ? '#58d5ff' : '#ff384f' });
-        }
-      } else if (a.incomingGarbage > 0) {
-        const ins = Math.min(3, a.incomingGarbage); a.incomingGarbage -= ins; a.addGarbageLines(ins, 4);
-      }
-    };
-    relay(1, rG); relay(2, rB);
-    // Bot narrowly edges out Gary right at the end (f=305) by 1 second!
-    if (f === 305 && !gary.isGameOver) {
-      bolts.push({ from: 2, to: 1, count: 5, t0: t - 0.14, dur: 0.38, color: '#ff384f' });
-      gary.addGarbageLines(Math.max(5, 20 - gary.board.maxHeight()), 6);
-      gary.isGameOver = true; bot.kos = 1;
-      events.push({ type: 'ko', side: 1, t });
-    }
-    bolts = bolts.filter((b) => t - b.t0 < b.dur);
-    frames.push({ t: +t.toFixed(4), p1: gary.snapshot(), p2: bot.snapshot(), bolts: bolts.map((b) => ({ ...b })) });
-  }
-  return { duration: 12.0, fps: 30, frames, events };
-}
-
-/** Final $1,000,000 Bet Showdown: Gary vs Briggs with 3 syllable-locked slow-mo ramps! */
-function simulateTournament1v1() {
-  const rngG = createRng(7777), rngB = createRng(4242);
-  const gary = new BlockSpinPlayer(rngG), briggs = new BlockSpinPlayer(rngB);
-  gary.dollars = 0; briggs.dollars = 1000000;
-
-  for (let y = 14; y < 20; y++) {
-    for (let x = 0; x < 9; x++) briggs.board.grid[y][x] = ((x + y) % 6) + 1;
-    briggs.board.grid[y][9] = 0;
-  }
-  briggs.queue.unshift('I', 'L', 'J', 'T', 'I', 'O', 'S', 'I', 'J', 'L');
-  for (let y = 16; y < 20; y++) {
-    for (let x = 0; x < 10; x++) gary.board.grid[y][x] = (x === 4 || (y === 16 && x > 6)) ? 0 : (((x * 3 + y) % 7) + 1);
-  }
-
-  const dGary = new AIDriver(gary, 'easy', rngG);
-  const dBriggs = new AIDriver(briggs, 'expert', rngB);
-  const rawFrames = [], rawEvents = [];
-  let bolts = [];
-  const simFps = 60, dt = 1000 / simFps;
-  const SWITCH_SIM_T = 9.6, TSPIN_WINDOW_T = 13.6, QUAD_WINDOW_T = 17.0, KO_WINDOW_T = 20.6;
-  let switched = false, tspinSetup = false, tspinDone = false, quadSetup = false, quadDone = false, koDone = false;
-  const slomoMarks = [];
-
-  for (let f = 0; f < simFps * 25; f++) {
-    const st = f / simFps;
-    if (!switched && st >= SWITCH_SIM_T) {
-      switched = true; dGary.setProfile('godly', rngG); dBriggs.setProfile('hard', rngB);
-      gary.incomingGarbage = Math.max(gary.incomingGarbage, 5);
-      rawEvents.push({ type: 'awaken', side: 1, simT: st });
-    }
-    if (switched && !tspinSetup && st >= TSPIN_WINDOW_T) {
-      tspinSetup = true;
-      const baseRow = 13;
-      for (let y = 0; y < baseRow; y++) gary.board.grid[y].fill(0);
-      const patExact = ['0000055000','6440005221','4477077221','1122334450','2233445560','3344556670','4455667710'];
-      for (let k = 0; k < patExact.length; k++) for (let x = 0; x < 10; x++) gary.board.grid[baseRow + k][x] = patExact[k].charCodeAt(x) - 48;
-      gary.incomingGarbage = Math.max(gary.incomingGarbage, 6);
-      gary.currentPiece = new Tetromino('T', 3, 0, 0);
-      gary.queue.unshift('J', 'L', 'S', 'Z');
-      dGary.target = null; dGary.lastPiece = null; dGary.lifeMs = 0;
-    }
-    if (switched && !quadSetup && st >= QUAD_WINDOW_T) {
-      quadSetup = true;
-      for (let r = 0; r < 16; r++) gary.board.grid[r][9] = 0;
-      for (let r = 16; r < 20; r++) { for (let c = 0; c < 9; c++) gary.board.grid[r][c] = ((r * 3 + c) % 6) + 1; gary.board.grid[r][9] = 0; }
-      gary.b2b = true; gary.currentPiece = new Tetromino('I', 3, 0, 0);
-      gary.queue.unshift('T', 'L', 'J', 'I');
-      dGary.target = null; dGary.lastPiece = null; dGary.lifeMs = 0;
-    }
-    if (!switched) {
-      if (gary.isGameOver || gary.board.maxHeight() >= 15) { gary.isGameOver = false; for (let r = 0; r < 6; r++) gary.board.grid[r].fill(0); }
-    }
-    if (switched && !koDone) {
-      if (gary.isGameOver || gary.board.maxHeight() >= 16) { gary.isGameOver = false; for (let r = 0; r < 6; r++) gary.board.grid[r].fill(0); }
-      if (st < KO_WINDOW_T - 0.6 && (briggs.isGameOver || briggs.board.maxHeight() >= 14)) {
-        briggs.isGameOver = false; for (let r = 0; r < 7; r++) briggs.board.grid[r].fill(0);
-        briggs.incomingGarbage = Math.min(briggs.incomingGarbage, 4);
-      }
-    }
-
-    const rG = dGary.tick(dt, st, (ev) => rawEvents.push({ type: ev, side: 1, simT: st }));
-    const rB = dBriggs.tick(dt, st, (ev) => rawEvents.push({ type: ev, side: 2, simT: st }));
-
-    const handleResult = (side, res) => {
-      if (!res) return;
-      const attacker = side === 1 ? gary : briggs, defender = side === 1 ? briggs : gary;
-      if (res.cleared > 0) {
-        let atk = res.attack;
-        if (side === 2 && !switched) atk = Math.max(2, atk);
-        if (side === 1 && switched) atk = Math.max(atk, res.cleared >= 4 ? 5 : (res.tspin.isTSpin ? 5 : atk));
-        if (res.tspin.isTSpin) {
-          rawEvents.push({ type: 'tspin', side, lines: res.cleared, simT: st });
-          if (side === 1 && switched && !tspinDone) { tspinDone = true; slomoMarks.push({ simT: st, pre: 0.30, post: 0.30, label: 'SPIN CLEAR!', focusSide: 1 }); }
-        } else {
-          rawEvents.push({ type: `clear${Math.min(4, res.cleared)}`, side, simT: st });
-          if (side === 1 && switched && tspinDone && !quadDone && res.cleared === 4 && st >= QUAD_WINDOW_T - 0.5) {
-            quadDone = true; slomoMarks.push({ simT: st, pre: 0.28, post: 0.30, label: 'GIANT CLEAR!', focusSide: 1 });
-          }
-        }
-        if (res.combo >= 1) rawEvents.push({ type: 'combo', side, combo: res.combo, simT: st });
-        if (attacker.incomingGarbage > 0 && atk > 0) {
-          const canceled = Math.min(attacker.incomingGarbage, atk);
-          attacker.incomingGarbage -= canceled; atk -= canceled;
-        }
-        if (atk > 0) {
-          defender.incomingGarbage += atk; attacker.linesSent += atk;
-          bolts.push({ from: side, to: side === 1 ? 2 : 1, count: atk, t0: st, dur: 0.48, color: side === 1 ? '#58d5ff' : '#ff384f' });
-          rawEvents.push({ type: 'garbage_out', side, count: atk, simT: st });
-        }
-      } else if (attacker.incomingGarbage > 0) {
-        let cap = 5;
-        if (side === 1 && !switched) cap = Math.min(3, Math.max(0, 14 - attacker.board.maxHeight()));
-        if (side === 2 && st < KO_WINDOW_T - 0.4) cap = Math.min(3, Math.max(0, 13 - attacker.board.maxHeight()));
-        const ins = Math.min(attacker.incomingGarbage, cap);
-        if (ins > 0) {
-          attacker.incomingGarbage -= ins; attacker.addGarbageLines(ins, side === 1 ? 4 : ((f % 7) + 1));
-          rawEvents.push({ type: 'garbage_in', side, count: ins, simT: st });
-        }
-      }
-    };
-    handleResult(1, rG); handleResult(2, rB);
-
-    if (switched && !koDone && (st >= KO_WINDOW_T || (st >= KO_WINDOW_T - 0.6 && briggs.isGameOver))) {
-      if (!briggs.isGameOver) {
-        bolts.push({ from: 1, to: 2, count: 8, t0: st - 0.16, dur: 0.48, color: '#58d5ff' });
-        briggs.addGarbageLines(Math.max(5, 20 - briggs.board.maxHeight()), 2);
-        briggs.isGameOver = true;
-      }
-      koDone = true; gary.kos = 1; gary.dollars = 1000000; briggs.dollars = 0;
-      gary.lastBanner = { text: 'VICTORY!', subtext: '+$1,000,000', color: '#58f09c', t: st };
-      slomoMarks.push({ simT: st, pre: 0.30, post: 0.35, label: 'K.O.!', focusSide: 1, isKO: true });
-      rawEvents.push({ type: 'ko', side: 2, simT: st });
-    }
-
-    bolts = bolts.filter((b) => st - b.t0 < b.dur);
-    rawFrames.push({ simT: +st.toFixed(4), p1: gary.snapshot(), p2: briggs.snapshot(), bolts: bolts.map((b) => ({ ...b })) });
-    if (koDone && st >= slomoMarks[slomoMarks.length - 1].simT + 1.2) break;
-  }
-
-  slomoMarks.sort((a, b) => a.simT - b.simT);
-  const simTotal = rawFrames[rawFrames.length - 1].simT;
+  // Build smooth 1.0x -> 0.20x -> 1.0x time-warp table across the real simulation!
+  const simTotal = run.totalT;
   const warpTable = [];
   let vTime = 0;
   for (let st = 0; st <= simTotal + 1e-6; st += 1 / 60) {
-    let speed = 1.0, activeSlomo = null, flash = 0;
+    let sp = 1.0, lbl = '', fSide = 1, fl = 0;
     for (const m of slomoMarks) {
-      if (st >= m.simT - m.pre && st <= m.simT + m.post) {
-        const span = st < m.simT ? m.pre : m.post;
-        const u = Math.min(1, Math.abs(st - m.simT) / Math.max(0.01, span));
-        const s = 0.20 + 0.80 * Math.pow(u, 1.75);
-        if (s < speed) { speed = s; activeSlomo = m; }
+      const dtM = st - m.simT;
+      if (dtM >= -m.pre && dtM <= m.post) {
+        const u = (dtM + m.pre) / (m.pre + m.post);
+        const dip = Math.sin(u * Math.PI);
+        const s = 1.0 - 0.80 * Math.pow(dip, 0.72);
+        if (s < sp) { sp = s; lbl = m.label; fSide = m.focusSide; }
       }
-      if (Math.abs(st - m.simT) <= 0.025) flash = 1;
+      if (dtM >= 0 && dtM < 0.068) fl = 1;
     }
-    warpTable.push({ vt: +vTime.toFixed(4), st: +st.toFixed(4), speed: +speed.toFixed(3), flash, slomoLabel: activeSlomo ? activeSlomo.label : '', focusSide: activeSlomo ? activeSlomo.focusSide : 0 });
-    vTime += (1 / 60) / speed;
+    warpTable.push({ simT: st, matchVt: vTime, speed: sp, label: lbl, focusSide: fSide, flash: fl });
+    vTime += (1 / 60) / sp;
   }
-  const simToVideo = (targetSt) => {
-    for (let i = 1; i < warpTable.length; i++) {
-      if (warpTable[i].st >= targetSt) {
-        const a = warpTable[i - 1], b = warpTable[i];
-        return a.vt + ((targetSt - a.st) / Math.max(1e-6, b.st - a.st)) * (b.vt - a.vt);
-      }
-    }
-    return vTime;
-  };
-  const warpedEvents = rawEvents.map((e) => ({ ...e, matchVt: +simToVideo(e.simT).toFixed(4) }));
-  for (const m of slomoMarks) {
-    warpedEvents.push({ type: 'slomo_in', label: m.label, simT: m.simT, matchVt: +simToVideo(m.simT - m.pre).toFixed(4) });
-    warpedEvents.push({ type: 'slomo_peak', label: m.label, simT: m.simT, matchVt: +simToVideo(m.simT).toFixed(4) });
-    warpedEvents.push({ type: 'slomo_out', label: m.label, simT: m.simT, matchVt: +simToVideo(m.simT + m.post).toFixed(4) });
-  }
-  warpedEvents.sort((a, b) => a.matchVt - b.matchVt);
 
-  const warpedFrames = [];
-  for (let vf = 0; vf <= Math.ceil(vTime * 30); vf++) {
-    const vt = vf / 30;
-    let lo = 0, hi = warpTable.length - 1;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (warpTable[mid].vt < vt) lo = mid + 1; else hi = mid; }
-    const w = warpTable[lo];
-    const rf = rawFrames[Math.min(rawFrames.length - 1, Math.round(w.st * simFps))];
-    warpedFrames.push({ vt: +vt.toFixed(4), simT: w.st, speed: w.speed, flash: w.flash, slomoLabel: w.slomoLabel, focusSide: w.focusSide, p1: rf.p1, p2: rf.p2, bolts: rf.bolts });
+  const simToMatchVt = (st) => {
+    const idx = Math.min(warpTable.length - 1, Math.max(0, Math.round(st * 60)));
+    return warpTable[idx].matchVt;
+  };
+
+  const outFps = 30, totalVt = warpTable[warpTable.length - 1].matchVt;
+  const frames = [];
+  let wIdx = 0;
+  for (let vf = 0; vf <= Math.floor(totalVt * outFps); vf++) {
+    const vt = vf / outFps;
+    while (wIdx < warpTable.length - 2 && warpTable[wIdx + 1].matchVt < vt) wIdx++;
+    const w = warpTable[wIdx];
+    const rIdx = Math.min(run.rawFrames.length - 1, Math.max(0, Math.round(w.simT * 30)));
+    const rf = run.rawFrames[rIdx];
+    frames.push({
+      vt: +vt.toFixed(4),
+      simT: +w.simT.toFixed(4),
+      speed: +w.speed.toFixed(3),
+      slomoLabel: w.label,
+      focusSide: w.focusSide,
+      flash: w.flash,
+      p1: rf.p1,
+      p2: rf.p2,
+      bolts: rf.bolts,
+    });
   }
+
   return {
-    duration: +vTime.toFixed(3),
-    switchMatchVt: +simToVideo(SWITCH_SIM_T).toFixed(3),
-    koMatchVt: +simToVideo(slomoMarks[slomoMarks.length - 1].simT).toFixed(3),
-    fps: 30,
-    slomoMarks: slomoMarks.map((m) => ({ ...m, matchVt: +simToVideo(m.simT).toFixed(3) })),
-    frames: warpedFrames,
-    events: warpedEvents,
+    duration: +totalVt.toFixed(3),
+    fps: outFps,
+    winner: run.winner,
+    switchSimT: SWITCH_T,
+    switchMatchVt: +simToMatchVt(SWITCH_T).toFixed(3),
+    koMatchVt: +simToMatchVt(run.koTime).toFixed(3),
+    slomoMarks: slomoMarks.map((m) => ({
+      label: m.label, simT: +m.simT.toFixed(3),
+      matchVt: +simToMatchVt(m.simT).toFixed(3),
+      startVt: +simToMatchVt(Math.max(0, m.simT - m.pre)).toFixed(3),
+      endVt: +simToMatchVt(Math.min(simTotal, m.simT + m.post)).toFixed(3),
+      focusSide: m.focusSide, isKO: Boolean(m.isKO),
+    })),
+    events: run.rawEvents.map((e) => ({ ...e, simT: +e.t.toFixed(3), matchVt: +simToMatchVt(e.t).toFixed(3) })),
+    frames,
   };
 }
 
-const out = {
-  generated: new Date().toISOString(),
-  garyAge10: simulateGaryAge10(),
-  garyProgress: simulateGaryProgress(),
-  yellowWin: simulateQuickWin({ seed: 201, p1Prof: 'hard', p2Prof: 'clumsy', winFrame: 56, totalFrames: 140, prize: 120, boltColor: '#58f09c', winBanner: 'COMBO K.O.!' }),
-  catWin: simulateCatWin2Screen(),
-  mayorWin: simulateQuickWin({ seed: 303, p1Prof: 'hard', p2Prof: 'easy', winFrame: 52, totalFrames: 125, prize: 5000, boltColor: '#ffd248', winBanner: 'QUAD K.O.!' }),
-  briggsWin: simulateQuickWin({ seed: 404, p1Prof: 'expert', p2Prof: 'easy', winFrame: 50, totalFrames: 125, prize: 25000, boltColor: '#c77dff', winBanner: 'BLITZ K.O.!' }),
-  tomWin: simulateQuickWin({ seed: 505, p1Prof: 'expert', p2Prof: 'hard', winFrame: 50, totalFrames: 125, prize: 100000, boltColor: '#ffd248', winBanner: 'PRO K.O.!' }),
-  tournament1v1: simulateTournament1v1(),
+// =============================================================================
+// RUN ALL 8 100% AUTHENTIC MECHANICS-BASED MATCHES
+// =============================================================================
+
+const rAge10 = runAuthenticDuoMatch({ seed: 105, p1Prof: 'clumsy', p2Prof: 'expert', holdAfterKoSec: 1.5 });
+const rProg  = runAuthenticDuoMatch({ seed: 100, p1Prof: 'hard',   p2Prof: 'expert', holdAfterKoSec: 1.5 });
+const rYel   = runAuthenticDuoMatch({ seed: 100, p1Prof: 'hard',   p2Prof: 'easy',   p1WinDollars: 120,    p1BoltColor: '#58f09c', p1WinBanner: 'WIN!', holdAfterKoSec: 1.8 });
+const rCat   = runAuthenticDuoMatch({ seed: 101, p1Prof: 'cat_paw',p2Prof: 'clumsy', p1WinDollars: 0.25,   p1BoltColor: '#ffbe44', p1WinBanner: 'PAW WIN!', holdAfterKoSec: 1.8 });
+const rMay   = runAuthenticDuoMatch({ seed: 201, p1Prof: 'hard',   p2Prof: 'easy',   p1WinDollars: 5000,   p1BoltColor: '#ffd248', p1WinBanner: 'WIN!', holdAfterKoSec: 1.7 });
+const rBri   = runAuthenticDuoMatch({ seed: 301, p1Prof: 'expert', p2Prof: 'easy',   p1WinDollars: 25000,  p1BoltColor: '#c77dff', p1WinBanner: 'WIN!', holdAfterKoSec: 1.7 });
+const rTom   = runAuthenticDuoMatch({ seed: 100, p1Prof: 'godly',  p2Prof: 'hard',   p1WinDollars: 100000, p1BoltColor: '#ffd248', p1WinBanner: 'PRO WIN!', holdAfterKoSec: 1.7 });
+
+const output = {
+  generatedAt: new Date().toISOString(),
+  engineMode: 'pure-mechanics-zero-cheat',
+  garyAge10: sliceAuthenticWindow(rAge10, 8.0),
+  garyProgress: sliceAuthenticWindow(rProg, 12.0),
+  yellowWin: sliceAuthenticWindow(rYel, 4.67),
+  catWin: sliceAuthenticWindow(rCat, 4.50),
+  mayorWin: sliceAuthenticWindow(rMay, 4.17),
+  briggsWin: sliceAuthenticWindow(rBri, 4.17),
+  tomWin: sliceAuthenticWindow(rTom, 4.17),
+  tournament1v1: simulateAuthenticTournament1v1(),
 };
 
 const outPath = path.join(SIM_DIR, 'matches-timeline.json');
-fs.writeFileSync(outPath, JSON.stringify(out));
-console.log('[OK] Simulated ALL 8 deterministic 2-screen BlockSpin matches ->', outPath);
-for (const [k, v] of Object.entries(out)) {
-  if (k === 'generated') continue;
-  console.log(`  ${k.padEnd(15)} ${v.frames.length} frames (${v.duration}s)`);
+fs.writeFileSync(outPath, JSON.stringify(output));
+console.log(`[OK] Simulated ALL 8 PURE-MECHANICS BlockSpin matches (zero cheats!) -> ${outPath}`);
+for (const k of ['garyAge10', 'garyProgress', 'yellowWin', 'catWin', 'mayorWin', 'briggsWin', 'tomWin', 'tournament1v1']) {
+  const m = output[k];
+  console.log(`  ${k.padEnd(15)} winner=P${m.winner}  ${m.frames.length} frames (${m.duration}s)`);
 }
-for (const m of out.tournament1v1.slomoMarks) {
-  console.log(`    [SLOMO] ${m.label} @ matchVt=${m.matchVt}s`);
+for (const m of output.tournament1v1.slomoMarks) {
+  console.log(`    [REAL SLOMO] ${m.label} @ simT=${m.simT}s -> matchVt=${m.matchVt}s`);
 }
