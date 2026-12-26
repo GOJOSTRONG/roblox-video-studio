@@ -518,7 +518,7 @@ function buildSets() {
     new THREE.BoxGeometry(6.4, 1.55, 0.22),
     new THREE.MeshBasicMaterial({ map: makeNeonSignTex('TRAINING ZONE', 'NEO MASTER MODE', '#ff4d88') }),
   );
-  alleySign.position.set(0, 7.45, -6.2); alley.add(alleySign);
+  alleySign.position.set(0, 8.95, -6.4); alley.add(alleySign);
   alley.visible = false;
   scene.add(alley);
   SETS.alley = alley;
@@ -866,11 +866,11 @@ function updateSceneAt(t) {
     scene.fog = new THREE.FogExp2('#132244', 0.015);
 
     const g = placeChar('gary', -2.15, 0, 1.1, 0.24, 'gary_nervous'); g.posePlayPhone(t, 0.6);
-    attachPhoneToHand(PHONES.gary, g, [0.0, 0.04, 0.44], [-0.45, Math.PI - 0.12, 0]);
+    attachPhoneToHand(PHONES.gary, g, [0.0, 0.04, 0.44], [1.18, Math.PI - 0.12, 0]);
     const y = placeChar('yellow', 0.0, 0, 0.6, 0.0, 'yellow_casual_grin'); y.poseFlexPhone(t);
-    attachPhoneToHand(PHONES.yellow, y, [0.0, 0.14, 0.44], [-1.35, Math.PI, 0]);
+    attachPhoneToHand(PHONES.yellow, y, [0.0, 0.10, 0.46], [1.52, Math.PI, 0]);
     const b = placeChar('briggs', 2.15, 0, 1.1, -0.24, 'briggs_smug_bully'); b.poseFlexPhone(t + 0.5);
-    attachPhoneToHand(PHONES.briggs, b, [0.0, 0.14, 0.44], [-1.35, Math.PI + 0.14, 0]);
+    attachPhoneToHand(PHONES.briggs, b, [0.0, 0.10, 0.46], [1.52, Math.PI + 0.14, 0]);
 
     const u = clamp((t - s1.start) / Math.max(0.1, s2.start - s1.start));
     camera.position.set(lerp(-0.6, 0.6, u), 3.3, lerp(12.8, 11.8, u));
@@ -888,13 +888,13 @@ function updateSceneAt(t) {
     scene.fog = new THREE.FogExp2('#15294c', 0.015);
     const y = placeChar('yellow', 0, 0, 1.2, 0.12, 'yellow_hype_win');
     y.poseFlexPhone(t * 1.4);
-    attachPhoneToHand(PHONES.yellow, y, [0.0, 0.16, 0.46], [-1.38, Math.PI - 0.18, 0.08]);
+    attachPhoneToHand(PHONES.yellow, y, [0.0, 0.10, 0.48], [1.52, Math.PI - 0.18, 0.06]);
     camera.position.set(1.1, 2.75, 8.6);
     lastFocusPt.set(0, 2.2, 1.2);
     camera.lookAt(lastFocusPt);
     overlayJob = () => {
       drawRunningSpeedLines(t, '#4cff8f', 0.22);
-      drawDollarBanner('SIR YELLOW MAN', '$120', '#4cff8f', W / 2, 220);
+      drawDollarBanner('SIR YELLOW MAN', '$120', '#4cff8f', W / 2, 1300);
       drawEmoticonBubble(810, 620, 'money', t, 1.2);
     };
 
@@ -942,12 +942,12 @@ function updateSceneAt(t) {
     scene.fog = new THREE.FogExp2('#18284c', 0.015);
     const m = placeChar('mayor', 0, 0, 1.2, -0.14, 'sterling_proud_flex');
     m.poseFlexPhone(t);
-    attachPhoneToHand(PHONES.mayor, m, [0.0, 0.16, 0.46], [-1.38, Math.PI + 0.16, 0]);
+    attachPhoneToHand(PHONES.mayor, m, [0.0, 0.10, 0.48], [1.52, Math.PI + 0.16, 0]);
     camera.position.set(-1.1, 2.8, 8.6);
     lastFocusPt.set(0, 2.2, 1.2);
     camera.lookAt(lastFocusPt);
     overlayJob = () => {
-      drawDollarBanner('MAYOR STERLING', '$5,000', '#ffd248', W / 2, 220);
+      drawDollarBanner('MAYOR STERLING', '$5,000', '#ffd248', W / 2, 1300);
       drawEmoticonBubble(280, 620, 'money', t, 1.15);
     };
 
@@ -959,13 +959,13 @@ function updateSceneAt(t) {
     scene.fog = new THREE.FogExp2('#16102d', 0.015);
     const b = placeChar('briggs', 0, 0, 1.2, 0.16, 'briggs_confident_pro');
     b.poseFlexPhone(t * 1.2);
-    attachPhoneToHand(PHONES.briggs, b, [0.0, 0.16, 0.48], [-1.38, Math.PI - 0.16, -0.10]);
+    attachPhoneToHand(PHONES.briggs, b, [0.0, 0.10, 0.50], [1.52, Math.PI - 0.16, -0.06]);
     camera.position.set(1.1, 2.8, 8.4);
     lastFocusPt.set(0, 2.2, 1.2);
     camera.lookAt(lastFocusPt);
     overlayJob = () => {
       drawRunningSpeedLines(t, '#d56bff', 0.25);
-      drawDollarBanner('BRIGGS', '$25,000', '#d56bff', W / 2, 220);
+      drawDollarBanner('BRIGGS', '$25,000', '#d56bff', W / 2, 1300);
       drawEmoticonBubble(800, 600, 'money', t, 1.25);
     };
 
@@ -977,7 +977,7 @@ function updateSceneAt(t) {
     scene.fog = new THREE.FogExp2('#131728', 0.014);
     const tm = placeChar('tom', 0, 0, 1.2, 0.0, 'tom_stoic_pro');
     tm.poseFlexPhone(t * 0.7);
-    attachPhoneToHand(PHONES.tom, tm, [0.0, 0.16, 0.48], [-1.38, Math.PI, 0]);
+    attachPhoneToHand(PHONES.tom, tm, [0.0, 0.10, 0.50], [1.52, Math.PI, 0]);
     // Backlight golden aura cleanly BEHIND Commander Tom so his face stays crisp!
     auraGold.group.visible = true; auraGold.group.position.set(0, 0, 0.48); auraGold.update(t, 0.85);
     camera.position.set(0.0, 2.75, 8.8);
@@ -985,7 +985,7 @@ function updateSceneAt(t) {
     camera.lookAt(lastFocusPt);
     overlayJob = () => {
       drawRunningSpeedLines(t, '#ffd248', 0.26);
-      drawDollarBanner('COMMANDER TOM', '$100,000', '#ffd248', W / 2, 220);
+      drawDollarBanner('COMMANDER TOM', '$100,000', '#ffd248', W / 2, 1300);
     };
 
   } else if (t < s6.start) {
@@ -997,7 +997,7 @@ function updateSceneAt(t) {
     const isAge10 = t >= s5.start;
     const g = placeChar('gary', -1.45, 0, 1.2, 0.22, isAge10 ? 'gary_clumsy_sweat' : 'gary_sad_penny');
     g.poseSlump(t);
-    attachPhoneToHand(PHONES.gary, g, [0.0, 0.04, 0.44], [-0.45, Math.PI - 0.18, 0.06]);
+    attachPhoneToHand(PHONES.gary, g, [0.0, 0.04, 0.44], [0.95, Math.PI - 0.18, 0.06]);
 
     camera.position.set(0.3, 2.75, 8.6);
     lastFocusPt.set(-0.5, 1.9, 1.2);
@@ -1066,12 +1066,12 @@ function updateSceneAt(t) {
 
     const g = placeChar('gary', -3.2, 0, 0.25, 0.18, gFace);
     g.posePlayPhone(t, isPhase2 ? 2.2 : 0.8, 0.12);
-    attachPhoneToHand(PHONES.gary, g, [0.0, 0.04, 0.44], [0.28, Math.PI - 0.18, 0]);
+    attachPhoneToHand(PHONES.gary, g, [0.0, 0.04, 0.46], [1.18, Math.PI - 0.18, 0]);
 
     const b = placeChar('briggs', 3.2, 0, 0.25, -0.18, bFace);
     if (tf.p2.over) b.poseShockDrop(t, SYNC.tourney_p2_end - 0.2);
     else b.posePlayPhone(t, isPhase2 ? 1.8 : 1.5, -0.12);
-    attachPhoneToHand(PHONES.briggs, b, [0.0, 0.04, 0.44], [0.28, Math.PI + 0.18, 0]);
+    attachPhoneToHand(PHONES.briggs, b, [0.0, 0.04, 0.46], [1.18, Math.PI + 0.18, 0]);
 
     // Mayor Sterling & Commander Tom watching from VIP Rail behind!
     const m = placeChar('mayor', -1.25, 0, -3.4, 0.06, tf.p2.over ? 'sterling_jaw_drop' : 'sterling_announcer_grin');
@@ -1222,7 +1222,7 @@ function updateSceneAt(t) {
     const v0 = s10.start + 1.35;
     const g = placeChar('gary', 0.15, 0, 1.45, 0.0, 'gary_epic_grin');
     g.poseCheer(t);
-    attachPhoneToHand(PHONES.gary, g, [0.0, 0.16, 0.42], [-1.55, Math.PI, 0.08]);
+    attachPhoneToHand(PHONES.gary, g, [0.0, 0.12, 0.42], [2.45, Math.PI, 0.06]);
 
     // Briggs drops his golden PurrfectPhone in jaw-drop shock! (All 4 framed cleanly!)
     const b = placeChar('briggs', 2.25, 0, 0.5, -0.35, 'briggs_jaw_drop_shock');
@@ -1258,7 +1258,7 @@ function updateSceneAt(t) {
 
     overlayJob = () => {
       drawRunningSpeedLines(t, '#ffd248', 0.22);
-      drawDollarBanner('GARY — CHAMPION', '$100,000', '#ffd248', W / 2, 220, 1.04);
+      drawDollarBanner('GARY — CHAMPION', '$100,000', '#ffd248', W / 2, 1310, 1.04);
       drawEmoticonBubble(915, 620, 'panic', t, 1.12);
       drawEmoticonBubble(165, 620, 'panic', t + 0.3, 1.12);
     };
