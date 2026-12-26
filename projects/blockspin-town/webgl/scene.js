@@ -1301,6 +1301,7 @@ window.auditCameraSightline = (t) => {
   const targetDist = dir.length();
   dir.normalize();
   const rc = new THREE.Raycaster(camera.position, dir, 0.25, targetDist - 1.15);
+  rc.camera = camera;
   const hits = rc.intersectObjects(scene.children, true);
   for (const h of hits) {
     if (!isWorldVisible(h.object)) continue;
