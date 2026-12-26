@@ -151,13 +151,13 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
   ctx.save();
   ctx.translate(x + shakeX, y + shakeY);
 
-  // --- CLEAN CONTAINER-LESS EDITORIAL HEADER (NO BOX, NO NEON BORDER!) ---
+  // --- CLEAN CONTAINER-LESS EDITORIAL HEADER (NO BOX, CRISP READABILITY ON LIGHT OR DARK!) ---
   ctx.save();
+  ctx.lineJoin = 'round';
   ctx.shadowColor = 'rgba(0,0,0,0.65)';
   ctx.shadowBlur = 8;
   ctx.shadowOffsetY = 2;
 
-  // Small refined color indicator dot + clean uppercase player name
   ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(wellX + 6, 17, 5, 0, Math.PI * 2);
@@ -165,19 +165,24 @@ export function drawBlockSpinBoard(ctx, snap, simTime, opts) {
 
   ctx.font = '800 22px "Trebuchet MS", "Segoe UI", sans-serif';
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = 'rgba(10,14,24,0.88)'; ctx.lineWidth = 4.5;
+  ctx.strokeText(label, wellX + 18, 18);
   ctx.fillStyle = '#f5f8ff';
   ctx.fillText(label, wellX + 18, 18);
 
   if (subBadge) {
-    ctx.font = '600 13px "Trebuchet MS", "Segoe UI", sans-serif';
-    ctx.fillStyle = 'rgba(215, 228, 250, 0.72)';
+    ctx.font = '700 13px "Trebuchet MS", "Segoe UI", sans-serif';
+    ctx.strokeStyle = 'rgba(10,14,24,0.82)'; ctx.lineWidth = 3.5;
+    ctx.strokeText(subBadge, wellX + 18, 38);
+    ctx.fillStyle = 'rgba(230, 238, 255, 0.92)';
     ctx.fillText(subBadge, wellX + 18, 38);
   }
 
-  // Crisp right-aligned dollar counter (pure editorial typography)
   ctx.font = '900 26px "Trebuchet MS", "Segoe UI", sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillStyle = dollarStr === '$0' ? '#eef3ff' : '#58f09c';
+  ctx.strokeStyle = 'rgba(10,14,24,0.88)'; ctx.lineWidth = 4.5;
+  ctx.strokeText(dollarStr, wellX + bw, 24);
+  ctx.fillStyle = dollarStr === '$0' ? '#ffffff' : '#58f09c';
   ctx.fillText(dollarStr, wellX + bw, 24);
   ctx.restore();
 

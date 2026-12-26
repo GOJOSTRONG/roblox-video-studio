@@ -293,7 +293,7 @@ function wrapRobloxRig(gltfScene, name, opts = {}) {
       const tapL = Math.sin(t * (11 + intensity * 12));
       const tapR = Math.cos(t * (13 + intensity * 12));
       const lean = mood === 'slump' ? 0.18 : (mood === 'focused' ? 0.10 : 0.05);
-      const lift = mood === 'flex' ? -1.32 : (mood === 'slump' ? -1.04 : -1.16);
+      const lift = mood === 'flex' ? -1.16 : (mood === 'slump' ? -1.00 : -1.10);
       if (torso) {
         torso.rotation.x = lean;
         torso.rotation.z = Math.sin(t * 5.5) * 0.025 * intensity;
@@ -379,7 +379,7 @@ function attachPhoneBetweenHands(phone, rig, tiltX = -0.22, forwardPush = 0.16) 
   // Push slightly forward along character's facing +Z direction so fingertips wrap cleanly behind edges
   _fwd.set(0, 0, forwardPush).applyQuaternion(rig.root.quaternion);
   phone.position.copy(_mid).add(_fwd);
-  phone.position.y += 0.14;
+  phone.position.y += 0.03;
   // Face character's forward direction so -Z (PurrfectPhone back logo!) faces the audience/camera upright!
   phone.rotation.set(0, 0, 0);
   phone.quaternion.copy(rig.root.quaternion);
@@ -744,24 +744,29 @@ function buildSets() {
 // PROFESSIONAL CONTAINER-LESS EDITORIAL UI (ZERO TEXT CONTAINERS / ZERO NEON BOXES!)
 // =============================================================================
 
-/** Clean floating editorial typography — NO box, NO neon border! */
+/** Clean floating editorial typography — NO box, NO neon border, crisp on bright daylight OR dusk! */
 function drawEditorialStat(name, amount, accent, x, y, align = 'center', alpha = 1.0) {
   ctx.save();
   ctx.globalAlpha = clamp(alpha);
   ctx.translate(x, y);
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(0,0,0,0.72)';
-  ctx.shadowBlur = 14;
+  ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,0.58)';
+  ctx.shadowBlur = 12;
   ctx.shadowOffsetY = 3;
 
   // Minimalist tracked uppercase character eyebrow
   ctx.font = '800 26px "Trebuchet MS", "Segoe UI", sans-serif';
-  ctx.fillStyle = 'rgba(244, 248, 255, 0.88)';
+  ctx.strokeStyle = 'rgba(12, 16, 28, 0.85)'; ctx.lineWidth = 5;
+  ctx.strokeText(name.toUpperCase(), 0, -34);
+  ctx.fillStyle = '#ffffff';
   ctx.fillText(name.toUpperCase(), 0, -34);
 
   // Clean bold US Dollar hero numeral
   ctx.font = '900 72px "Trebuchet MS", "Segoe UI", sans-serif';
+  ctx.strokeStyle = 'rgba(12, 16, 28, 0.88)'; ctx.lineWidth = 8;
+  ctx.strokeText(amount, 0, 22);
   ctx.fillStyle = amount === '$0' ? '#ffffff' : '#58f09c';
   ctx.fillText(amount, 0, 22);
 
@@ -1196,7 +1201,7 @@ function updateSceneAt(t) {
     attachPhoneBetweenHands(PHONES.gary, g, -0.24, 0.16);
 
     const b = placeChar('briggs', 1.55, 0, 1.2, -0.58, 'briggs_laugh_mock');
-    b.poseBullyPoint(t);
+    b.poseTwoHandPhone(t, 1.1, 'flex');
     attachPhoneBetweenHands(PHONES.briggs, b, -0.18, 0.16);
 
     const u = easeIO(clamp((t - s6.start) / Math.max(0.1, s7.start - s6.start)));
