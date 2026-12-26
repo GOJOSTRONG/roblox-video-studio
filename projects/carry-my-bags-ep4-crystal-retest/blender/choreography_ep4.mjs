@@ -246,7 +246,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
   props.awakening_crystal.position.set(DAIS_CENTER.x, DAIS_CENTER.y, DAIS_CENTER.z);
   props.awakening_crystal.rotation.set(0, 0, 0);
   const exploded = t >= dropCrystal[1];
-  const cracking = (activeScene === 5 && t >= segMap.e4_s05_e12.start + 1.8) || activeScene === 6 || activeScene === 7 || (activeScene === 8 && !exploded);
+  // Pure smooth blue glass during `RANK E / POWER: 12`; Clue #2 golden fracture snaps ONLY on final beat after "twelve."!
+  const cracking = (activeScene === 5 && t >= segMap.e4_s05_e12.end - 0.38) || activeScene === 6 || activeScene === 7 || (activeScene === 8 && !exploded);
   if (props.crystalIntact) props.crystalIntact.visible = !cracking && !exploded;
   if (props.crystalCracking) props.crystalCracking.visible = cracking && !exploded;
   if (props.clue1Pulse) {
@@ -314,21 +315,22 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setRefs.doorL.rotation.y = lerp(0.0, 1.24, doorOpen);
     setRefs.doorR.rotation.y = lerp(0.0, -1.24, doorOpen);
 
-    // Gary strides calmly in front; humbled bruised Briggs trudges behind carrying Gary's 80kg pack!
+    // Gary strides calmly in front; humbled bruised Briggs trudges behind hauling Gary's massive 80kg pack high over his shoulders!
     const gz = lerp(19.6, 11.4, smooth(s.u));
-    const bz = lerp(22.2, 13.8, smooth(s.u));
+    const bz = lerp(22.0, 13.6, smooth(s.u));
     gary.root.visible = true;
-    poseR15Stride(gary, -0.85, gz, Math.PI, t * 5.2, { strideLen: 0.62, liftH: 0.22, leanFwd: 0.06 });
+    poseR15Stride(gary, -1.05, gz, Math.PI, t * 5.2, { strideLen: 0.62, liftH: 0.22, leanFwd: 0.06 });
     setFace(gary, 'hero_calm');
 
     briggs.root.visible = true;
-    poseR15Stride(briggs, 1.05, bz, Math.PI, t * 4.8 + 1.2, { strideLen: 0.56, liftH: 0.18, crouch: 0.14, leanFwd: 0.26, armSwing: 0.25 });
-    // Briggs grips the heavy pack straps with both hands!
-    briggs.bones.upperArmL.rotation.set(-0.72, 0, -0.35);
-    briggs.bones.lowerArmL.rotation.set(-1.15, 0, 0);
-    briggs.bones.upperArmR.rotation.set(-0.72, 0, 0.35);
-    briggs.bones.lowerArmR.rotation.set(-1.15, 0, 0);
-    attachToBack(props.heavy_pack, briggs, [0.0, 0.30, -0.82], [0.08, 0, 0]);
+    poseR15Stride(briggs, 1.25, bz, Math.PI, t * 4.6 + 1.2, { strideLen: 0.52, liftH: 0.16, crouch: 0.20, leanFwd: 0.34, armSwing: 0.18 });
+    // Briggs grips the heavy pack straps tight over his dented shoulders!
+    briggs.bones.upperArmL.rotation.set(-0.92, 0.14, -0.32);
+    briggs.bones.lowerArmL.rotation.set(-1.28, 0, 0);
+    briggs.bones.upperArmR.rotation.set(-0.92, -0.14, 0.32);
+    briggs.bones.lowerArmR.rotation.set(-1.28, 0, 0);
+    attachToBack(props.heavy_pack, briggs, [0.0, 0.84, -0.82], [0.16, 0, 0]);
+    props.heavy_pack.scale.set(1.16, 1.18, 1.14);
     setFace(briggs, 'briggs_humbled');
 
     clerk.root.visible = true;
@@ -336,9 +338,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(clerk, 'clerk_shock');
     placeSpectators(spectators, t, 'shock');
 
-    // Heroic low front-3/4 push-in down crimson carpet (BOTH faces + pack + dented pauldron clear!)
-    camPos.set(lerp(2.8, 2.2, s.u), lerp(3.15, 3.2, s.u), lerp(6.0, 5.2, s.u));
-    camTgt.set(0.10, 3.15, lerp(18.5, 13.0, s.u));
+    // Heroic low front-3/4 push-in down crimson carpet (BOTH faces + towering 80kg pack + dented pauldron clear!)
+    camPos.set(lerp(3.55, 2.85, s.u), lerp(3.30, 3.35, s.u), lerp(6.6, 5.8, s.u));
+    camTgt.set(0.15, 3.25, lerp(18.6, 13.0, s.u));
     fov = 50;
   }
 
@@ -379,9 +381,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     poseR15Stance(gary, -3.1, 6.2, -2.55, { crouch: 0.04, breath: Math.sin(t * 2.0) });
     setFace(gary, 'hero_calm');
 
-    poseR15Stance(clerk, -9.35, 8.5, Math.PI * 0.5, { crouch: 0.08, torsoPitch: 0.18, headPitch: 0.12 });
-    clerk.bones.upperArmL.rotation.set(-0.75, 0, -0.22);
-    clerk.bones.upperArmR.rotation.set(-0.75, 0, 0.22);
+    const clkShock = easeOutCubic(invLerp(1.50, 1.95, sgCore.lt));
+    poseR15Stance(clerk, -9.35 - clkShock * 0.25, 8.5, Math.PI * 0.5, { crouch: 0.08 + clkShock * 0.10, torsoPitch: lerp(0.18, -0.14, clkShock), headPitch: lerp(0.12, -0.10, clkShock) });
+    clerk.bones.upperArmL.rotation.set(-0.75 - clkShock * 0.45, 0, -0.22 - clkShock * 0.18);
+    clerk.bones.upperArmR.rotation.set(-0.75 - clkShock * 0.45, 0, 0.22 + clkShock * 0.18);
     setFace(clerk, 'clerk_shock');
 
     if (inCore) {
@@ -434,11 +437,12 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       camTgt.set(lerp(1.4, 0.2, sgV.u), 3.6, lerp(-0.8, 2.6, sgV.u));
       fov = 48;
     } else {
-      poseR15Stance(vance, 0.15, 2.6, 0.0, { crouch: 0.06, torsoYaw: -0.18, headPitch: -0.04, breath: Math.sin(t * 3.0) });
-      // Vance jabs his gold-signet right finger accusingly at Gary!
-      const jab = Math.sin(sgA.u * Math.PI) * 0.28;
+      const pace = smooth(sgA.u);
+      poseR15Stance(vance, 0.15, lerp(2.6, 3.15, pace), 0.0, { crouch: 0.06, torsoYaw: -0.18 + Math.sin(sgA.u * Math.PI * 2) * 0.14, headPitch: -0.04, breath: Math.sin(t * 3.0) });
+      // Vance jabs his gold-signet right finger accusingly twice on key syllables!
+      const jab = Math.sin(sgA.u * Math.PI * 2.0) * 0.30;
       vance.bones.upperArmR.rotation.set(-1.32 - jab, -0.15, 0.18);
-      vance.bones.lowerArmR.rotation.set(-0.22, 0, 0);
+      vance.bones.lowerArmR.rotation.set(-0.22 - Math.max(0, -jab) * 0.4, 0, 0);
       setFace(vance, 'vance_smug');
       camPos.set(lerp(3.2, 2.8, sgA.u), 3.55, lerp(9.4, 8.8, sgA.u));
       camTgt.set(0.15, 3.55, 2.6);
@@ -478,8 +482,9 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     } else {
       poseR15Stance(briggs, -0.15, 5.8, Math.PI, { crouch: 0.14, torsoPitch: 0.10, breath: Math.sin(t * 2.8) });
     }
-    briggs.bones.upperArmR.rotation.set(-0.98, 0.18, 0.22);
-    briggs.bones.lowerArmR.rotation.set(-0.72, 0, 0);
+    const hiltEmph = Math.sin(clamp((t - sgDef.a) / Math.max(0.5, sgDef.dur)) * Math.PI * 2.0) * 0.22;
+    briggs.bones.upperArmR.rotation.set(-0.98 - hiltEmph, 0.18, 0.22);
+    briggs.bones.lowerArmR.rotation.set(-0.72 + hiltEmph * 0.5, 0, 0);
     attachToHand(props.broken_sword_hilt, briggs, 'R', [0, 0, 0.04], [0.22, 0, 0]);
     setFace(briggs, 'briggs_grit');
 
@@ -541,21 +546,21 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       setFace(gary, 'hero_calm');
 
       if (t >= sgE12.a + 0.85) {
-        // Diegetic cold-grey `HUNTER REGISTRY / RANK E / POWER : 12` panel fully uncropped above crystal!
+        // Diegetic cold-grey `HUNTER REGISTRY / RANK E / POWER : 12` panel positioned cleanly ABOVE Gary's head (ZERO overlap!)
         setRefs.e12Panel.mesh.visible = true;
         const pop = easeOutBack(clamp((t - (sgE12.a + 0.85)) / 0.28));
-        setRefs.e12Panel.mesh.position.set(0.20, 5.25, -4.65);
+        setRefs.e12Panel.mesh.position.set(0.28, 6.08, -4.65);
         setRefs.e12Panel.mesh.scale.setScalar(clamp(pop, 0.05, 0.96));
-        setRefs.e12Panel.mesh.rotation.y = 0.36;
+        setRefs.e12Panel.mesh.rotation.y = 0.38;
       }
-      if (t >= sgE12.a + 1.8) {
+      if (t >= sgE12.b - 0.38) {
         lights.warm.position.set(0.0, DAIS_CENTER.y + 2.6, -4.7);
-        lights.warm.intensity = 1.65;
+        lights.warm.intensity = 1.85;
       }
 
-      // Wide front-side retest framing: Gary's calm face + palm on sapphire + FULL UNCROPPED `RANK E / 12` readout!
-      camPos.set(lerp(4.4, 3.8, sgE12.u), lerp(4.05, 4.15, sgE12.u), lerp(2.2, 1.8, sgE12.u));
-      camTgt.set(-0.25, 3.95, -4.65);
+      // Clean open front-side retest framing: Gary's calm face + palm on sapphire + 100% UNCROPPED `RANK E / 12` ABOVE his head!
+      camPos.set(lerp(4.65, 4.05, sgE12.u), lerp(4.25, 4.35, sgE12.u), lerp(2.55, 2.05, sgE12.u));
+      camTgt.set(-0.15, 4.45, -4.65);
       fov = 52;
     }
   }
@@ -626,12 +631,16 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       camTgt.set(kx, 3.2, kz);
       fov = 50;
     } else {
-      // Kael shoves Briggs hard onto the white marble & aims blazing spear tip inches from Gary's throat!
+    // Kael shoves Briggs hard onto the white marble, strides forward, & aims blazing spear tip inches from Gary's throat!
       kael.root.visible = true;
-      const shoveU = easeOutCubic(clamp(sgShove.lt / 1.1));
-      const aimU = easeOutCubic(invLerp(1.1, 2.4, sgShove.lt));
-      const kz = lerp(2.2, 1.45, aimU);
-      poseR15Stance(kael, 0.25, kz, Math.PI, { crouch: 0.14, torsoYaw: lerp(-0.55, 0.12, aimU) });
+      const shoveU = easeOutCubic(clamp(sgShove.lt / 1.35));
+      const aimU = easeOutCubic(invLerp(1.35, 3.65, sgShove.lt));
+      const kz = lerp(2.6, 1.45, aimU);
+      if (aimU > 0.05 && aimU < 0.88) {
+        poseR15Stride(kael, 0.25, kz, Math.PI, t * 5.2, { strideLen: 0.48, liftH: 0.18, crouch: 0.14 });
+      } else {
+        poseR15Stance(kael, 0.25, kz, Math.PI, { crouch: 0.14, torsoYaw: lerp(-0.55, 0.12, aimU) });
+      }
       animateKaelCape(chars.kaelCape, t, 1.8, 0.7);
       kael.bones.upperArmR.rotation.set(-1.35, -0.10, 0.12);
       kael.bones.lowerArmR.rotation.set(-0.20, 0, 0);
@@ -682,7 +691,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     const vib = isErr ? Math.sin(t * 70) * 0.06 : Math.sin(t * 38) * 0.02;
     props.awakening_crystal.position.set(DAIS_CENTER.x + vib, DAIS_CENTER.y, DAIS_CENTER.z);
 
-    poseR15Stance(kael, 0.20, 1.45, Math.PI, { crouch: 0.14, torsoYaw: 0.12, breath: Math.sin(t * 3.0) });
+    const pressK = easeOutCubic(invLerp(0.0, 2.4, t - segMap.e4_s07_warn.start)) * 0.25;
+    poseR15Stance(kael, 0.20, 1.45 - pressK, Math.PI, { crouch: 0.14 + pressK * 0.2, torsoYaw: 0.12, breath: Math.sin(t * 3.0) });
     animateKaelCape(chars.kaelCape, t, 1.3, 0.3);
     kael.bones.upperArmR.rotation.set(-1.38, -0.10, 0.10);
     kael.bones.lowerArmR.rotation.set(-0.18, 0, 0);
@@ -692,9 +702,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     solveR15ArmIK(kael, 'L', _wp);
     setFace(kael, 'kael_fierce');
 
-    // Gary completely unfazed — glances slightly back toward the trembling crystal!
+    // Gary completely unfazed — glances slightly back toward the trembling crystal & opens his shoulders as Qi awakens!
     const glanceYaw = t >= segMap.e4_s07_glance.start ? 0.42 : 0.05;
-    poseR15Stance(gary, 0.0, -3.55, 0.0, { floorY: DAIS_CENTER.y, crouch: 0.04, headYaw: glanceYaw, breath: Math.sin(t * 1.8) });
+    const qiShift = easeOutCubic(invLerp(sgQi.a, sgQi.b, t));
+    poseR15Stance(gary, 0.0, -3.55 + qiShift * 0.22, 0.0, { floorY: DAIS_CENTER.y, crouch: 0.04, torsoYaw: -0.18 * qiShift, headYaw: glanceYaw, breath: Math.sin(t * 1.8) });
     setFace(gary, t >= sgQi.a ? 'hero_glow_eyes' : 'hero_half_lid');
 
     poseR15Kneel(briggs, -4.6, 3.8, 0.9, 0.25);
@@ -794,92 +805,132 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     poseR15Stance(vance, -3.2, 11.4, Math.PI, { crouch: 0.10 });
     setFace(vance, 'vance_shock');
 
-    // Exact hitstop moment when Gary catches the speeding Lightning Halberd!
-    const catchT = sgCatch.a + 0.55;
+    // ========================================================================
+    // 4-PHASE KINETIC SPEAR CATCH (ZERO CHEST CLIPPING & ZERO STATIC HOLD!)
+    //   1. `e4_s09_lunge` (104.75..109.55): Kael coils back -> charges lightning -> ROCKETS in!
+    //   2. `e4_s09_catch` first beat (109.55..111.15): Cyan Flash sidestep + Two-Finger Snap Catch!
+    //   3. `e4_s09_catch` tension (111.15..115.55): Kael strains pushing hard; Gary effortlessly
+    //      DEFLECTS/TILTS the halberd shaft UPWARD 24° so crescent blade rises cleanly ABOVE his
+    //      shoulder (ZERO blade-through-chest clipping!) with crackling lightning arcs!
+    //   4. `e4_s09_surge` (115.55..121.10): Gary twists & blasts Golden Qi rings down the spear,
+    //      buckling Kael skidding backward & shattering marble beneath Kael's boots!
+    // ========================================================================
+    const catchT = sgCatch.a + 1.45;
     const hs = applyHitstop(t, catchT, 0.067);
     const tE = hs.tEff;
 
-    const lungeU = easeInQuart(clamp((tE - sgLunge.a) / Math.max(0.5, catchT - sgLunge.a)));
+    const coilU = clamp((tE - sgLunge.a) / Math.max(0.5, sgLunge.dur * 0.45));
+    const thrustU = easeInQuart(invLerp(sgLunge.a + sgLunge.dur * 0.42, catchT, tE));
+    const strainU = smooth(invLerp(catchT + 0.10, sgSurge.a - 0.15, tE));
     const surgeU = easeOutCubic(clamp((tE - sgSurge.a) / Math.max(0.6, sgSurge.dur * 0.72)));
 
-    // Kael drives horizontally along +X from (-5.2, 0, +3.0) -> (-2.15, 0, +3.0) so ENTIRE 3.6m glowing crescent blade sits dead-center!
-    const kx = lerp(-5.2, -2.15, lungeU) - surgeU * 1.95 + hs.vib * 0.08;
+    // Kael coils at -6.4 -> rockets forward to -2.55 -> strains pressing +0.30 -> blasted back -2.55!
+    const deflectUp = easeOutCubic(invLerp(catchT + 0.05, sgSurge.a - 0.35, tE)) * 0.48;
+    const strainTremor = (tE > catchT && tE < sgSurge.a) ? Math.sin(t * 42) * 0.045 : 0;
+    const kx = lerp(-6.40, -2.55, thrustU) + strainU * 0.30 - surgeU * 2.55 + strainTremor + hs.vib * 0.08;
     const kz = 3.0;
-    poseR15Stance(kael, kx, kz, Math.PI * 0.5, { crouch: 0.22, torsoPitch: 0.22 - surgeU * 0.34, torsoYaw: -0.14 });
-    animateKaelCape(chars.kaelCape, t, 2.4, 0.9);
+    const kaelPitch = lerp(-0.14 * coilU, 0.22, thrustU) - deflectUp * 0.22 - surgeU * 0.52;
+    poseR15Stance(kael, kx, kz, Math.PI * 0.5, {
+      crouch: lerp(0.16, 0.26, thrustU) + strainU * 0.06 - surgeU * 0.12,
+      torsoPitch: kaelPitch,
+      torsoYaw: lerp(-0.34 * coilU, -0.12, thrustU) + surgeU * 0.28,
+    });
+    animateKaelCape(chars.kaelCape, t, 2.6 + thrustU * 1.4, 0.9);
 
-    // Hold halberd DEAD HORIZONTAL along +X pointing straight at Gary's chest!
-    kael.bones.upperArmR.rotation.set(-1.42, 0, 0.12);
-    kael.bones.lowerArmR.rotation.set(-0.14, 0, 0);
-    attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [Math.PI * 0.5 + 0.04, 0, 0]);
+    // Deflect pitch cleanly lifts the spear blade UPWARD (`Y > 4.4m`, ABOVE Gary's shoulder — ZERO chest pierce!)
+    const armPitch = lerp(-1.18, -1.42, thrustU) - deflectUp * 0.72 + surgeU * 0.42;
+    kael.bones.upperArmR.rotation.set(armPitch, 0, 0.10);
+    kael.bones.lowerArmR.rotation.set(-0.14 - surgeU * 0.45, 0, 0);
+    attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [Math.PI * 0.5 + 0.02 - deflectUp * 0.50, 0, 0]);
     kael.root.updateMatrixWorld(true);
     props.lightning_halberd.updateMatrixWorld(true);
     props.halberdOffHand.getWorldPosition(_wp);
     solveR15ArmIK(kael, 'L', _wp);
-    setFace(kael, t >= sgSurge.a ? 'kael_shock' : 'kael_fierce');
+    setFace(kael, t >= sgSurge.a ? 'kael_shock' : (t >= catchT + 0.5 ? 'kael_strain' : 'kael_fierce'));
 
-    // Gary sidesteps cleanly inside the arc (`Cyan Flash`!) and pins `Halberd_CatchSocket` between two bare fingers!
-    const sideU = easeOutCubic(clamp((tE - (sgCatch.a - 0.15)) / 0.45));
-    const gx = lerp(2.25, 1.35, sideU) - surgeU * 0.35;
-    const gz = lerp(2.20, 1.30, sideU);
-    poseR15Stance(gary, gx, gz, -Math.PI * 0.5, { crouch: 0.12, torsoYaw: 0.22, headYaw: -0.14 });
-    setFace(gary, 'hero_battle');
+    // Gary waits poised -> vanishes in Cyan Flash sidestepping cleanly OUTSIDE spear centerline (`Z = 2.15`) -> pins CatchSocket!
+    const sideU = easeOutCubic(invLerp(sgCatch.a - 0.10, catchT - 0.10, tE));
+    const gx = lerp(3.35, 1.40, sideU) + strainU * 0.10 - surgeU * 0.32;
+    const gz = lerp(3.00, 2.15, sideU);
+    poseR15Stance(gary, gx, gz, -Math.PI * 0.5, {
+      crouch: lerp(0.06, 0.16, sideU) + strainU * 0.04,
+      torsoYaw: lerp(0.0, 0.46, sideU) - surgeU * 0.38,
+      torsoPitch: lerp(0.02, 0.10, sideU) + surgeU * 0.14,
+      headYaw: -0.26 * sideU,
+    });
+    setFace(gary, t >= catchT ? 'hero_glow_eyes' : 'hero_battle');
 
     props.lightning_halberd.updateMatrixWorld(true);
     props.halberdCatch.getWorldPosition(_wp2);
-    if (t >= catchT - 0.06 && t < sgSurge.a + sgSurge.dur * 0.55) {
-      // Exact 2-bone Arm IK pins Gary's right hand within <= 0.06m of `Halberd_CatchSocket`!
+    if (t >= catchT - 0.10 && t < sgSurge.a + sgSurge.dur * 0.58) {
+      // Exact 2-bone Arm IK pins Gary's bare hand directly onto `Halberd_CatchSocket` throughout the deflection & tension!
       solveR15ArmIK(gary, 'R', _wp2, V3(0.45, -0.35, 0.55));
-    } else if (t >= sgSurge.a + sgSurge.dur * 0.55) {
-      gary.bones.upperArmR.rotation.set(-1.15, 0, 0.18);
-      gary.bones.lowerArmR.rotation.set(-0.35, 0, 0);
+      gary.bones.upperArmL.rotation.set(-0.35, 0, -0.32 - strainU * 0.18);
+      gary.bones.lowerArmL.rotation.set(-0.65, 0, 0);
+    } else if (t >= sgSurge.a + sgSurge.dur * 0.58) {
+      // Sharp martial-arts wrist snap release after Qi shock blasts Kael back!
+      gary.bones.upperArmR.rotation.set(-1.24, 0.25, 0.26);
+      gary.bones.lowerArmR.rotation.set(-0.28, 0, 0);
     }
 
-    // Cyan sidestep ghost afterimages right behind Gary during catch!
-    if (t >= sgCatch.a - 0.15 && t <= sgCatch.a + 1.35) {
-      const cu = invLerp(sgCatch.a - 0.15, sgCatch.a + 1.35, t);
+    // Cyan sidestep ghost afterimages right behind Gary during sidestep + catch!
+    if (t >= sgCatch.a - 0.10 && t <= catchT + 1.10) {
+      const cu = invLerp(sgCatch.a - 0.10, catchT + 1.10, t);
       vfx.cyanSidestep.group.visible = true;
       for (let i = 0; i < vfx.cyanSidestep.ghosts.length; i++) {
         const gh = vfx.cyanSidestep.ghosts[i];
-        gh.group.position.set(3.4 - i * 0.55, 0.0, 3.0 - i * 0.22);
+        gh.group.position.set(3.45 - i * 0.65, 0.0, 3.05 - i * 0.28);
         gh.group.rotation.y = -Math.PI * 0.5;
-        gh.mat.opacity = (0.42 - i * 0.12) * (1 - cu);
+        gh.mat.opacity = (0.44 - i * 0.12) * (1 - cu);
+      }
+    }
+
+    // Crackling violet lightning arcs dancing down the halberd during the Kael tension push!
+    if (t >= sgLunge.a + sgLunge.dur * 0.4 && t < sgSurge.a) {
+      for (let i = 0; i < 3; i++) {
+        const b = vfx.bolts[i];
+        b.mesh.visible = true;
+        b.mesh.position.set(lerp(kx + 1.2, _wp2.x, (i + 0.5) / 3), _wp2.y + Math.sin(t * 22 + i) * 0.16, _wp2.z);
+        b.mesh.rotation.set(t * 9 + i, Math.PI * 0.5, i * 1.4);
+        b.mat.opacity = 0.85;
       }
     }
 
     if (hs.frozen) impactFlash = 1.0;
-    if (t >= catchT) triggerImpactBurst(vfx, _wp2, t - catchT, 0xffd24a, 1.05);
+    if (t >= catchT) triggerImpactBurst(vfx, _wp2, t - catchT, 0xffd24a, 1.10);
 
     // Golden Qi Surge Rings racing down the halberd shaft straight into Kael's gauntlets + marble floor burst!
     if (t >= sgSurge.a) {
       const dtS = t - sgSurge.a;
       for (let i = 0; i < vfx.surgeRings.length; i++) {
-        const ru = (dtS * 2.2 - i * 0.22) % 1.0;
+        const ru = (dtS * 2.4 - i * 0.22) % 1.0;
         const rg = vfx.surgeRings[i];
-        rg.mesh.visible = dtS < 2.2 && ru >= 0;
+        rg.mesh.visible = dtS < 2.6 && ru >= 0;
         if (rg.mesh.visible) {
-          rg.mesh.position.set(lerp(_wp2.x, kx + 0.5, ru), _wp2.y, _wp2.z);
+          rg.mesh.position.set(lerp(_wp2.x, kx + 0.5, ru), lerp(_wp2.y, 2.85, ru), _wp2.z);
           rg.mesh.rotation.set(0, Math.PI * 0.5, 0);
-          rg.mesh.scale.setScalar(0.8 + ru * 1.4);
-          rg.mat.opacity = 0.92 * (1 - ru * 0.5);
+          rg.mesh.scale.setScalar(0.85 + ru * 1.45);
+          rg.mat.opacity = 0.94 * (1 - ru * 0.45);
         }
       }
-      animateMarbleDebris(setRefs.marbleDebris, V3(kx, 0.2, kz), dtS - 0.35);
-      lights.warm.intensity = 2.6;
+      animateMarbleDebris(setRefs.marbleDebris, V3(kx, 0.2, kz), dtS - 0.25);
+      lights.warm.intensity = 2.8;
       lights.warm.position.copy(_wp2);
     } else {
-      lights.accent.intensity = 2.0;
+      lights.accent.intensity = 2.1;
       lights.accent.position.copy(_wp2);
     }
 
-    // Strict 90° wide open front-side duel flank framing FULL Kael + FULL 3.6m glowing crescent halberd + FULL Gary!
-    camPos.set(lerp(-0.4, 0.0, sgCatch.u), 3.45, lerp(14.2, 13.4, sgCatch.u));
-    camTgt.set(lerp(-0.3, -0.2, sgCatch.u), 3.25, 2.6);
+    // Dynamic wide 90° open flank tracking the thrust -> tightening subtly during the strained catch -> pulling out on Qi surge!
+    const camX = lerp(-0.8, 0.1, thrustU) - strainU * 0.35 - surgeU * 0.95;
+    const camZ = lerp(14.8, 13.0, thrustU) - strainU * 0.95 + surgeU * 1.65;
+    camPos.set(camX, lerp(3.45, 3.65, strainU), camZ);
+    camTgt.set(lerp(-0.4, -0.1, thrustU) - surgeU * 0.85, lerp(3.25, 3.50, strainU), 2.5);
     fov = 52;
   }
 
   // ==========================================================================
-  // SCENE 10 — EXCHANGE 2: CYCLONE SWEEP SHEARS RAIL -> BLADE-VAULT BACKFLIP!
+  // SCENE 10 — EXCHANGE 2: CYCLONE SWEEP SHEARS RAIL -> HIGH BLADE-VAULT FLIP!
   // ==========================================================================
   else if (activeScene === 10) {
     const sgSw = segU('e4_s10_sweep');
@@ -894,7 +945,6 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     vance.root.visible = true;
     placeSpectators(spectators, t, 'shock');
 
-    // Also keep Sc 10 Vance cleanly clear of Sc 10 wide tracking camera (`z=15.0`)
     poseR15Stance(briggs, -6.6, 10.6, 2.7);
     setFace(briggs, 'briggs_stunned');
     poseR15Stance(vance, -3.6, 16.4, Math.PI - 0.2);
@@ -902,8 +952,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
 
     // Kael whips a roaring 360° Violet Cyclone Sweep shearing the marble balustrade!
     const spinAng = lerp(Math.PI * 0.5, Math.PI * 0.5 + Math.PI * 2.6, smooth(clamp((t - sgSw.a) / (sgSw.dur + 1.4))));
-    poseR15Stance(kael, -2.4, 2.2, spinAng, { crouch: 0.24, torsoPitch: 0.16 });
-    animateKaelCape(chars.kaelCape, t, 3.0, 1.0);
+    poseR15Stance(kael, -2.2, 2.2, spinAng, { crouch: 0.24, torsoPitch: 0.16 });
+    animateKaelCape(chars.kaelCape, t, 2.4, 0.72);
     kael.bones.upperArmR.rotation.set(-1.45, 0, 0.25);
     kael.bones.lowerArmR.rotation.set(-0.14, 0, 0);
     attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [Math.PI * 0.5, 0, 0]);
@@ -915,11 +965,11 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     // Swirling double-layer violet-cyan crescent slash ribbon!
     const arcAlpha = t < sgVt.a + 1.4 ? 0.90 : clamp(1 - (t - (sgVt.a + 1.4)) / 0.6) * 0.90;
     vfx.halberdArc.mesh.visible = arcAlpha > 0.04;
-    vfx.halberdArc.mesh.position.set(-2.4, 2.75, 2.2);
+    vfx.halberdArc.mesh.position.set(-2.2, 2.75, 2.2);
     vfx.halberdArc.mesh.rotation.set(0.08, spinAng - 0.6, 0);
     vfx.halberdArc.mat.opacity = arcAlpha;
     vfx.halberdArcInner.mesh.visible = arcAlpha > 0.04;
-    vfx.halberdArcInner.mesh.position.set(-2.4, 2.78, 2.2);
+    vfx.halberdArcInner.mesh.position.set(-2.2, 2.78, 2.2);
     vfx.halberdArcInner.mesh.rotation.set(0.08, spinAng - 0.4, 0);
     vfx.halberdArcInner.mat.opacity = arcAlpha * 0.85;
 
@@ -928,36 +978,49 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       triggerImpactBurst(vfx, V3(-5.8, 1.5, 1.8), t - shearT, 0x8656ff, 0.95);
     }
 
-    // Gary vaults cleanly off the spinning blade flat, backflips ABOVE Kael's crown in drifting petals, lands poised!
+    // Gary crouch-springs off the spinning blade -> vaults 8.0m HIGH cleanly OVER Kael's crown (ZERO overlap/clipping!) -> martial-arts landing crouch!
     if (t < sgVt.a) {
-      poseR15Stance(gary, 2.2, 2.2, -Math.PI * 0.5, { crouch: 0.28, torsoPitch: 0.20 });
+      const prepU = invLerp(sgSw.b - 0.65, sgSw.b, t);
+      poseR15Stance(gary, 2.2, 2.2, -Math.PI * 0.5, { crouch: lerp(0.18, 0.46, prepU), torsoPitch: lerp(0.14, 0.34, prepU) });
       setFace(gary, 'hero_battle');
     } else {
-      const flipU = clamp(sgVt.lt / (sgVt.dur * 0.68));
+      const flipDur = sgVt.dur * 0.66;
+      const flipU = clamp(sgVt.lt / flipDur);
       if (flipU < 1.0) {
-        const gx = lerp(2.6, -5.6, flipU);
-        const gz = lerp(2.2, 4.8, flipU);
-        const gy = 1.4 + Math.sin(flipU * Math.PI) * 5.85; // Clears Kael's 5.58m crown cleanly at 7.25m peak!
+        // Stay cleanly on duel plane (`Z = 2.2 -> 1.8`) and soar to `Y = 8.0m` cleanly ABOVE Kael's 5.3m crown!
+        const gx = lerp(2.2, -6.2, flipU);
+        const gz = lerp(2.2, 1.8, flipU);
+        const gy = 1.65 + Math.sin(flipU * Math.PI) * 6.45;
         poseR15VaultFlip(gary, gx, gy, gz, -Math.PI * 0.5 - flipU * 0.6, flipU);
-        updateSwirlingPetals(vfx, V3(gx, gy + 1.4, gz), t, 0.96, 1.2);
+        updateSwirlingPetals(vfx, V3(gx, gy + 1.4, gz), t, 0.96, 1.25);
       } else {
-        const landU = easeOutCubic(clamp((sgVt.lt - sgVt.dur * 0.68) / 0.55));
-        poseR15Stance(gary, -5.6, 4.8, 0.72, { crouch: lerp(0.42, 0.08, landU), torsoPitch: lerp(0.28, 0.06, landU) });
-        updateSwirlingPetals(vfx, V3(-5.6, 2.2, 4.8), t, 0.75 * (1 - landU * 0.4), 1.3);
+        const landDt = sgVt.lt - flipDur;
+        const landU = easeOutCubic(clamp(landDt / 0.55));
+        poseR15Stance(gary, -6.2, 1.8, 0.82, { crouch: lerp(0.46, 0.08, landU), torsoPitch: lerp(0.32, 0.06, landU) });
+        updateSwirlingPetals(vfx, V3(-6.2, 2.2, 1.8), t, 0.78 * (1 - landU * 0.4), 1.35);
+        if (landDt < 0.65) {
+          const ru = landDt / 0.65;
+          vfx.shockGold.mesh.visible = true;
+          vfx.shockGold.mesh.position.set(-6.2, 0.14, 1.8);
+          vfx.shockGold.mesh.rotation.set(Math.PI * 0.5, 0, 0);
+          vfx.shockGold.mesh.scale.setScalar(0.5 + easeOutCubic(ru) * 2.8);
+          vfx.shockGold.mat.opacity = 0.72 * (1 - ru);
+        }
       }
       setFace(gary, 'hero_calm');
     }
     lights.accent.intensity = 2.1;
-    lights.accent.position.set(-2.4, 3.4, 2.2);
+    lights.accent.position.set(-2.2, 3.4, 2.2);
 
-    // Wide open right-flank tracking arc framing full 360° cyclone, sheared rail & Gary's high airborne flip!
-    camPos.set(lerp(4.4, 1.8, sgVt.u), lerp(4.4, 4.8, sgVt.u), lerp(14.8, 15.2, sgVt.u));
-    camTgt.set(lerp(-1.6, -2.4, sgVt.u), lerp(3.6, 4.2, sgVt.u), lerp(2.4, 3.0, sgVt.u));
+    // Wide uncropped open tracking arc following Gary from takeoff (+2.2) -> high zenith (Y=8.0) -> clean landing (-6.2)!
+    const panU = smooth(clamp(sgVt.u / 0.82));
+    camPos.set(lerp(3.0, -1.6, panU), lerp(4.6, 5.4, Math.sin(panU * Math.PI * 0.75)), lerp(16.8, 17.4, panU));
+    camTgt.set(lerp(-1.0, -3.0, panU), lerp(3.8, 4.9, Math.sin(panU * Math.PI * 0.75)), 2.0);
     fov = 52;
   }
 
   // ==========================================================================
-  // SCENE 11 — VIOLET STORM-DOME -> 0.55s SILENCE DROP -> HELICAL GOLDEN PALM!
+  // SCENE 11 — VIOLET STORM-DOME -> 0.55s SILENCE -> CHAMBER -> EXPLOSIVE PALM!
   // ==========================================================================
   else if (activeScene === 11) {
     const sgDome = segU('e4_s11_dome');
@@ -1005,7 +1068,7 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
         triggerImpactBurst(vfx, V3(-0.4, 0.6, 2.2), slamDt, 0x8656ff, 1.15);
       }
 
-      poseR15Stance(gary, 4.4, 2.2, -Math.PI * 0.5, { crouch: 0.06 });
+      poseR15Stance(gary, 4.6, 2.2, -Math.PI * 0.5, { crouch: 0.06 });
       setFace(gary, 'hero_calm');
       lights.accent.intensity = 2.6;
       lights.accent.position.set(-0.4, 3.5, 2.2);
@@ -1014,82 +1077,147 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
       camTgt.set(0.8, 3.2, 2.2);
       fov = 50;
     } else if (inSil) {
-      // 0.55s SILENCE DROP — Gary calmly steps inside the glowing storm & coils Helical Golden Qi!
+      // 0.55s SILENCE DROP — Kael raises his blazing storm halberd HIGH overhead while Gary steps calm into the lightning!
       const silU = clamp((t - dropCounter[0]) / Math.max(0.1, dropCounter[1] - dropCounter[0]));
-      poseR15Stance(kael, -0.4, 2.2, Math.PI * 0.5, { crouch: 0.28, torsoPitch: 0.24 });
-      attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [0.45, 0, 0]);
+      poseR15Stance(kael, -2.0, 2.2, Math.PI * 0.5, { crouch: 0.22, torsoPitch: -0.14 * silU });
+      animateKaelCape(chars.kaelCape, t, 2.4, 0.8);
+      kael.bones.upperArmR.rotation.set(lerp(-1.2, -2.55, silU), 0, 0.18);
+      kael.bones.lowerArmR.rotation.set(-0.35, 0, 0);
+      attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [lerp(0.6, 0.2, silU), 0, 0]);
       setFace(kael, 'kael_fierce');
-      vfx.stormDome.mesh.visible = true;
-      vfx.stormDome.mesh.position.set(-0.4, 0.0, 2.2);
-      vfx.stormDome.mesh.scale.setScalar(1.35);
-      vfx.stormDome.mat.opacity = 0.36;
 
-      poseR15Stance(gary, lerp(3.4, 2.7, silU), 2.2, -Math.PI * 0.5, { crouch: 0.14, torsoYaw: -0.26 });
-      gary.bones.upperArmR.rotation.set(-1.18, -0.18, 0.28);
-      gary.bones.lowerArmR.rotation.set(-0.52, 0, 0);
+      vfx.stormDome.mesh.visible = true;
+      vfx.stormDome.mesh.position.set(-2.0, 0.0, 2.2);
+      vfx.stormDome.mesh.scale.setScalar(1.38);
+      vfx.stormDome.mat.opacity = 0.34;
+
+      const gxSil = lerp(4.6, 4.0, silU);
+      poseR15Stride(gary, gxSil, 2.2, -Math.PI * 0.5, silU * Math.PI, { strideLen: 0.52, liftH: 0.16, crouch: 0.10 });
       gary.root.updateMatrixWorld(true);
       gary.bones.weaponMountR.getWorldPosition(_wp);
-      updatePalmQi(vfx, _wp, t, 0.75 + silU * 0.45, 0.95);
+      updatePalmQi(vfx, _wp, t, 0.42 + silU * 0.30, 0.90);
       setFace(gary, 'hero_glow_eyes');
-      lights.warm.intensity = 2.8;
+      lights.warm.intensity = 2.6;
       lights.warm.position.copy(_wp);
 
-      // Tight heroic front-3/4 framing BOTH Gary's blazing golden face & Helical Palm Qi Vortex dead-center!
-      const gxSil = lerp(3.4, 2.7, silU);
-      camPos.set(gxSil - 0.15, 3.45, 10.4);
-      camTgt.set(gxSil - 1.05, 3.45, 2.6);
-      fov = 50;
+      camPos.set(lerp(3.2, 2.1, silU), 3.45, lerp(11.6, 13.6, silU));
+      camTgt.set(lerp(2.2, 1.2, silU), 3.40, 2.2);
+      fov = 52;
     } else {
-      // HELICAL GOLDEN MOUNT HUA PALM COUNTER STRIKES THE HALBERD RUNE COLLAR (ZERO torso overlap!)
-      const hitT = sgPalm.a + sgPalm.dur * 0.54;
+      // ======================================================================
+      // 4-BEAT ANIME CLIMAX SYNCED TO SYLLABLES (ZERO 5-SECOND STATIC HOLD!):
+      //   Beat A (0.00..0.34): "Gary stepped into the lightning," -> real stride in!
+      //   Beat B (0.34..0.66): "coiled helical golden qi across his palm—" -> low horse stance + HIP CHAMBER!
+      //   Beat C (0.66..0.78): "—and struck ONCE!" -> Kael slams overhead cleave; Gary EXPLODES forward!
+      //   Beat D (0.78..1.00): Instant hitstop + flash + HALBERD SNAPS IN TWO + Kael launches back!
+      // ======================================================================
+      const hitT = sgPalm.a + sgPalm.dur * 0.78;
       const hs = applyHitstop(t, hitT, 0.067);
       const tE = hs.tEff;
-      const rushU = easeInQuart(clamp((tE - sgPalm.a) / Math.max(0.3, hitT - sgPalm.a)));
-      const gx = lerp(3.15, 2.05, rushU) + hs.vib * 0.08;
+      const uE = clamp((tE - sgPalm.a) / Math.max(0.1, sgPalm.dur));
 
-      poseR15Stance(kael, -1.75, 2.2, Math.PI * 0.5, { crouch: 0.24, torsoPitch: 0.16 });
-      animateKaelCape(chars.kaelCape, t, 2.8, 1.0);
-      kael.bones.upperArmR.rotation.set(-1.32, 0, 0.14);
-      kael.bones.lowerArmR.rotation.set(-0.20, 0, 0);
-      attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [Math.PI * 0.5 + 0.05, 0, 0]);
+      const stepU = smooth(invLerp(0.0, 0.34, uE));
+      const chambU = smooth(invLerp(0.32, 0.64, uE));
+      const strikeU = easeInQuart(invLerp(0.64, 0.78, uE));
+      const postDt = Math.max(0, t - hitT);
+      const shatterOn = postDt >= 0.07;
+      const recoilU = easeOutCubic(clamp(postDt / 0.85));
+
+      // --- KAEL: Overhead Storm Charge -> Lightning Cleave Down -> Shatter Recoil Launch! ---
+      const kx = -2.10 + strikeU * 0.42 - recoilU * 2.15 + hs.vib * 0.08;
+      const ky = recoilU > 0.05 ? Math.sin(clamp(postDt / 0.75) * Math.PI) * 1.45 : (strikeU > 0.05 ? Math.sin(strikeU * Math.PI) * 0.75 : 0.0);
+      poseR15Stance(kael, kx, 2.2, Math.PI * 0.5, {
+        floorY: ky,
+        crouch: lerp(0.18, 0.30, strikeU) * (1 - recoilU),
+        torsoPitch: lerp(-0.24, 0.30, strikeU) - recoilU * 0.92,
+        torsoYaw: lerp(-0.22, 0.14, strikeU) + recoilU * 0.32,
+      });
+      animateKaelCape(chars.kaelCape, t, 3.2, 1.0);
+      const kArmX = lerp(-2.62, -1.26, strikeU) - recoilU * 0.75;
+      kael.bones.upperArmR.rotation.set(kArmX, 0, 0.16);
+      kael.bones.lowerArmR.rotation.set(lerp(-0.38, -0.14, strikeU), 0, 0);
+      if (!shatterOn) {
+        attachToHand(props.lightning_halberd, kael, 'R', [0, 0, 0], [lerp(0.18, Math.PI * 0.5 + 0.08, strikeU), 0, 0]);
+        kael.root.updateMatrixWorld(true);
+        props.lightning_halberd.updateMatrixWorld(true);
+        props.halberdOffHand.getWorldPosition(_wp2);
+        solveR15ArmIK(kael, 'L', _wp2);
+      } else {
+        // Halberd visibly SNAPS IN HALF RIGHT AT THE PALM IMPACT POINT!
+        props.halberd_shaft_broken.visible = true;
+        props.halberd_blade_broken.visible = true;
+        const dtBrk = postDt - 0.07;
+        const sPos = ballisticBounce(V3(0.05, 2.85, 2.2), V3(-3.2, 3.6, 2.2), dtBrk, 0.14, 22.0, 0.35, 0.7);
+        const bPos = ballisticBounce(V3(0.55, 3.05, 2.2), V3(1.4, 6.2, 4.4), dtBrk, 0.18, 22.0, 0.44, 0.7);
+        props.halberd_shaft_broken.position.copy(sPos.pos);
+        props.halberd_shaft_broken.rotation.set(0.2, 0.5 + dtBrk * 4.5, Math.PI * 0.5 + dtBrk * 3.0);
+        props.halberd_blade_broken.position.copy(bPos.pos);
+        props.halberd_blade_broken.rotation.set(dtBrk * 8.0, 0.6 + dtBrk * 3.2, 0.3);
+        kael.bones.upperArmL.rotation.set(-1.6, 0, -0.65);
+      }
       setFace(kael, t >= hitT ? 'kael_shock' : 'kael_fierce');
 
-      poseR15Stance(gary, gx, 2.2, -Math.PI * 0.5, { crouch: 0.18, torsoPitch: 0.22, torsoYaw: lerp(-0.32, 0.35, rushU) });
-      gary.bones.upperArmR.rotation.set(-1.45, 0.12, 0.10);
-      gary.bones.lowerArmR.rotation.set(-0.14, 0, 0);
+      // --- GARY: Step Into Storm -> Low Stance Hip-Chamber -> Explosive Single Golden Palm Thrust! ---
+      const gx = lerp(4.00, 2.55, stepU) - strikeU * 1.15 + hs.vib * 0.06;
+      if (uE < 0.34) {
+        poseR15Stride(gary, gx, 2.2, -Math.PI * 0.5, stepU * Math.PI * 2.2, { strideLen: 0.60, liftH: 0.20, crouch: 0.12 });
+      } else {
+        poseR15Stance(gary, gx, 2.2, -Math.PI * 0.5, {
+          crouch: lerp(0.14, 0.34, chambU) - strikeU * 0.12,
+          torsoPitch: lerp(0.06, 0.14, chambU) + strikeU * 0.18,
+          torsoYaw: lerp(0.0, -0.62, chambU) + strikeU * 1.08,
+          headYaw: lerp(0.0, 0.42, chambU) - strikeU * 0.42,
+        });
+        // Left guard hand forward during chamber, sweeping back on strike!
+        gary.bones.upperArmL.rotation.set(lerp(-1.25, -0.35, strikeU), 0.18, -0.22);
+        gary.bones.lowerArmL.rotation.set(-0.32, 0, 0);
+        // Right palm pulls ALL THE WAY BACK to hip chamber (+0.52), then EXPLODES straight forward (-1.54)!
+        gary.bones.upperArmR.rotation.set(lerp(0.52 * chambU - 0.55 * (1 - chambU), -1.54, strikeU), lerp(-0.28, 0.14, strikeU), lerp(0.32, 0.08, strikeU));
+        gary.bones.lowerArmR.rotation.set(lerp(-1.38 * chambU - 0.4 * (1 - chambU), -0.08, strikeU), 0, 0);
+      }
       gary.root.updateMatrixWorld(true);
       gary.bones.weaponMountR.getWorldPosition(_wp);
-      updatePalmQi(vfx, _wp, t, 1.25, 0.96);
-      setFace(gary, 'hero_battle');
+      const qiScale = uE < 0.34 ? (0.45 + stepU * 0.25) : lerp(0.70, 1.18, chambU) + strikeU * 0.25 - recoilU * 0.45;
+      updatePalmQi(vfx, _wp, t, Math.max(0.05, qiScale), 0.96 * (1 - recoilU * 0.35));
+      setFace(gary, uE >= 0.60 ? 'hero_battle' : 'hero_glow_eyes');
 
       if (hs.frozen) impactFlash = 1.0;
-      const postDt = t - hitT;
-      if (postDt >= 0) {
-        triggerImpactBurst(vfx, _wp, postDt, 0xffd048, 1.4);
-        // Dual Gold + Violet Thin Band-Pass Shockwave Rings!
+      if (t >= hitT) {
+        triggerImpactBurst(vfx, _wp, postDt, 0xffd048, 1.45);
         const ru = clamp(postDt / 0.65);
         vfx.shockGold.mesh.visible = ru < 1.0;
         vfx.shockGold.mesh.position.copy(_wp);
         vfx.shockGold.mesh.rotation.set(0, Math.PI * 0.5, 0);
-        vfx.shockGold.mesh.scale.setScalar(0.6 + easeOutCubic(ru) * 5.2);
-        vfx.shockGold.mat.opacity = 0.92 * (1 - ru);
+        vfx.shockGold.mesh.scale.setScalar(0.6 + easeOutCubic(ru) * 5.6);
+        vfx.shockGold.mat.opacity = 0.94 * (1 - ru);
         vfx.shockViolet.mesh.visible = ru < 1.0;
         vfx.shockViolet.mesh.position.copy(_wp);
         vfx.shockViolet.mesh.rotation.set(0, Math.PI * 0.5, 0.4);
-        vfx.shockViolet.mesh.scale.setScalar(0.8 + easeOutCubic(ru) * 4.4);
-        vfx.shockViolet.mat.opacity = 0.80 * (1 - ru);
-        updateSwirlingPetals(vfx, _wp, t, 0.95, 1.25);
+        vfx.shockViolet.mesh.scale.setScalar(0.8 + easeOutCubic(ru) * 4.8);
+        vfx.shockViolet.mat.opacity = 0.82 * (1 - ru);
+        updateSwirlingPetals(vfx, _wp, t, 0.96, 1.35);
       } else {
+        // Storm dome crackles around Kael until Gary's single palm SHATTERS it!
         vfx.stormDome.mesh.visible = true;
-        vfx.stormDome.mesh.position.set(-1.75, 0.0, 2.2);
-        vfx.stormDome.mesh.scale.setScalar(1.35);
-        vfx.stormDome.mat.opacity = 0.34;
+        vfx.stormDome.mesh.position.set(kx, 0.0, 2.2);
+        vfx.stormDome.mesh.scale.setScalar(1.38);
+        vfx.stormDome.mat.opacity = 0.32;
+        for (let i = 0; i < 3; i++) {
+          const b = vfx.bolts[i];
+          b.mesh.visible = true;
+          const a = (i / 3) * Math.PI * 2 + t * 3.8;
+          b.mesh.position.set(kx + Math.cos(a) * 1.4, 3.6 + Math.sin(t * 14 + i) * 0.3, 2.2 + Math.sin(a) * 1.4);
+          b.mesh.rotation.set(0.4, a, t * 7);
+        }
+        updateSwirlingPetals(vfx, _wp, t, 0.55 + chambU * 0.4, 0.9);
       }
-      lights.warm.intensity = 3.2;
+      lights.warm.intensity = 2.6 + chambU * 0.9;
       lights.warm.position.copy(_wp);
 
-      camPos.set(lerp(1.4, 0.4, sgPalm.u), 3.60, lerp(13.0, 13.4, sgPalm.u));
-      camTgt.set(lerp(0.6, 0.15, sgPalm.u), 3.35, 2.2);
+      // Dynamic heroic tracking camera: seamless glide from 0.55s silence -> step-in -> hip-chamber -> punch-whip on impact -> wide shatter!
+      const shake = (postDt > 0 && postDt < 0.35) ? Math.sin(postDt * 85) * 0.22 * (1 - postDt / 0.35) : 0;
+      camPos.set(lerp(2.1, 0.5, stepU) - strikeU * 0.45 + shake, lerp(3.45, 3.65, chambU), lerp(13.6, 12.6, chambU) + recoilU * 1.8);
+      camTgt.set(lerp(1.2, 0.25, stepU) - recoilU * 0.75, 3.35, 2.2);
       fov = 52;
     }
   }
@@ -1163,10 +1291,13 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     poseR15SkidFall(kael, -1.8, 0.0, 10.6, Math.PI, 1.0, { leanBack: -0.95, armFlail: 0.2 });
     setFace(kael, 'kael_strain');
 
-    // Heroic victorious pair beneath the spinning 5-petal golden seal: Gary calm + bruised Briggs grinning proudly!
+    // Heroic victorious pair beneath the spinning 5-petal golden seal: Gary calm + bruised Briggs grinning & nodding proudly!
     poseR15Stance(gary, 0.5, 1.6, 0.0, { crouch: 0.04, breath: Math.sin(t * 1.8) });
     setFace(gary, 'hero_calm');
-    poseR15Stance(briggs, -1.9, 2.1, -0.18, { crouch: 0.06, torsoYaw: 0.15, breath: Math.sin(t * 2.2) });
+    const nod = Math.sin(s.u * Math.PI) * 0.14;
+    poseR15Stance(briggs, -1.9, 2.1, -0.18 + nod * 0.6, { crouch: 0.06, torsoYaw: 0.15 + nod, headPitch: nod * 0.8, breath: Math.sin(t * 2.2) });
+    briggs.bones.upperArmR.rotation.set(-0.55 - nod * 1.2, 0, 0.25);
+    briggs.bones.lowerArmR.rotation.set(-0.75, 0, 0);
     setFace(briggs, 'briggs_proud');
 
     updateSwirlingPetals(vfx, V3(0, 3.2, -2.5), t, 0.85, 1.6);
@@ -1187,15 +1318,24 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     poseR15Stance(gary, 0.5, 1.6, 0.0);
     setFace(gary, 'hero_calm');
 
-    // Tall white-coated Association Chairman stands on royal balcony (`Y = 6.20m, Z = -12.6`)
-    poseR15Stance(chairman, 0.0, -12.6, 0.0, { floorY: BALCONY_DECK_Y, crouch: 0.04, headPitch: 0.14, breath: Math.sin(t * 1.8) });
-    const lowerU = easeOutCubic(invLerp(0.55, 0.95, sgHeir.u));
-    chairman.bones.upperArmR.rotation.set(lerp(-1.12, -0.78, lowerU), -0.22, 0.16);
-    chairman.bones.lowerArmR.rotation.set(lerp(-0.68, -0.45, lowerU), 0, 0);
-    // Glowing Association Archive Tablet positioned cleanly at chest height facing camera (`chairman_seal_dossier.png`!)
+    // Tall white-coated Association Chairman stands on royal balcony (`Y = 6.20m, Z = -12.6`) physically holding & closing the 5-petal dossier!
+    const lowerU = easeOutCubic(invLerp(0.60, 0.96, sgHeir.u));
+    poseR15Stance(chairman, 0.0, -12.6, 0.0, {
+      floorY: BALCONY_DECK_Y,
+      crouch: 0.04,
+      torsoYaw: lerp(-0.14, 0.06, lowerU),
+      headPitch: lerp(0.10, 0.24, lowerU),
+      headYaw: lerp(0.12, -0.08, lowerU),
+      breath: Math.sin(t * 1.8),
+    });
+    chairman.bones.upperArmR.rotation.set(lerp(-1.26, -0.58, lowerU), -0.12, 0.22);
+    chairman.bones.lowerArmR.rotation.set(lerp(-0.62, -0.35, lowerU), 0, 0);
+    // Attach glowing Association Archive Tablet directly into Chairman's RIGHT HAND so it visibly lowers/closes with his arm!
+    chairman.root.updateMatrixWorld(true);
+    chairman.bones.weaponMountR.getWorldPosition(_wp);
     props.archive_tablet.visible = true;
-    props.archive_tablet.position.set(0.45, BALCONY_DECK_Y + 2.52 - lowerU * 0.35, -11.35);
-    props.archive_tablet.rotation.set(-0.18 - lowerU * 0.22, 0.32, 0.0);
+    props.archive_tablet.position.set(_wp.x - 0.12, _wp.y + 0.18, _wp.z + 0.24);
+    props.archive_tablet.rotation.set(-0.14 - lowerU * 0.55, 0.36, 0.0);
     setFace(chairman, 'chairman_cold');
 
     lights.warm.intensity = 1.6;
@@ -1256,10 +1396,10 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     props.game_capsule.rotation.set(0, 0.25, 0);
     if (props.capsuleLid) props.capsuleLid.rotation.set(0, 0, -1.28);
 
-    // Master Tom holographic sage hovers inside the flickering cyan-gold projector beam!
+    // Master Tom holographic sage hovers inside a crisp translucent cyan beam (subtle 0.12 opacity so face reads razor sharp!)
     setRefs.holoBeam.visible = true;
     setRefs.holoBeam.position.set(0.0, 3.45, -0.5);
-    setRefs.holoBeamMat.opacity = 0.30 + 0.09 * Math.sin(t * 36);
+    setRefs.holoBeamMat.opacity = 0.12 + 0.04 * Math.sin(t * 36);
 
     tomHolo.root.visible = true;
     poseR15Stance(tomHolo, 0.0, -0.5, 0.22, { floorY: 1.15 + 0.08 * Math.sin(t * 3.0), crouch: 0.04, torsoPitch: 0.08 });
@@ -1272,7 +1412,7 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
     setFace(gary, 'hero_glow_eyes');
 
     lights.cold.color.setHex(0x3ce4ff);
-    lights.cold.intensity = 2.6;
+    lights.cold.intensity = 2.0;
     lights.cold.position.set(0.0, 3.6, -0.5);
     lights.warm.color.setHex(0xffc23c);
     lights.warm.intensity = cutToGary ? 2.4 : 0.8;
@@ -1280,8 +1420,8 @@ export function evaluateEp4Frame(ctx, t, f, timing) {
 
     if (!cutToGary) {
       const u1 = sgTom.u / 0.72;
-      camPos.set(lerp(2.2, 1.7, u1), lerp(4.45, 4.65, u1), lerp(4.6, 3.9, u1));
-      camTgt.set(0.0, 4.85, -0.5);
+      camPos.set(lerp(2.45, 1.95, u1), lerp(4.45, 4.55, u1), lerp(5.25, 4.55, u1));
+      camTgt.set(0.0, 4.82, -0.5);
       fov = 45;
     } else {
       // Iconic final punch-in onto Gary's blazing Mount Hua golden eyes (clean head & shoulders!)

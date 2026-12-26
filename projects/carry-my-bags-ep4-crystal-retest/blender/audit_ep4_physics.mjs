@@ -121,9 +121,9 @@ let sc1PackOnBriggs = false;
 let sc2CoreOnCounter = false;
 let sc5E12Framed = false;
 let sc8IntactSeen = false, sc8CrackingSeen = false, sc8SealFramed = false;
-let sc9MinCatchDist = 999, sc9FrontDot = -2;
-let sc10MaxVaultY = 0, sc10HalberdArcSeen = false;
-let sc11PalmAndGaryFramed = false;
+let sc9MinCatchDist = 999, sc9FrontDot = -2, sc9TipDeflectMaxY = 0;
+let sc10MaxVaultY = 0, sc10HalberdArcSeen = false, sc10MinAirClear = 999;
+let sc11PalmAndGaryFramed = false, sc11GaryMinX = 999, sc11GaryMaxX = -999, sc11KaelMinArmX = 999, sc11KaelMaxArmX = -999;
 let sc12MinKaelVanceSep = 999, sc12HalberdBrokenSeen = false;
 let sc14ChairmanAndTabletFramed = false;
 let sc15LidOpened = false, sc16TomAndGaryFramed = false;
@@ -136,8 +136,8 @@ let prevCam = null;
 const keyFrames = new Set();
 for (let f = 0; f < totalFrames; f += 2) keyFrames.add(f);
 for (const s of timing.shots) keyFrames.add(s.frame);
-const catchF = Math.round((segMap.e4_s09_catch.start + 0.56) * FPS);
-for (let df = -3; df <= 6; df++) keyFrames.add(Math.min(totalFrames - 1, Math.max(0, catchF + df)));
+const catchF = Math.round((segMap.e4_s09_catch.start + 1.46) * FPS);
+for (let df = -4; df <= 8; df++) keyFrames.add(Math.min(totalFrames - 1, Math.max(0, catchF + df)));
 const sortedFrames = [...keyFrames].sort((a, b) => a - b);
 
 const allHumans = [gary, briggs, vance, kael, chairman, clerk, tomHolo, ...spectators];
@@ -205,29 +205,46 @@ for (const f of sortedFrames) {
     if (Math.abs(n.x) <= 0.68 && Math.abs(n.y) <= 0.68) sc8SealFramed = true;
   }
 
-  // Gate 9: Sc 09 Two-Finger Spear Catch contact <= 0.22m & open flank camera
-  if (fr.sceneIdx === 9 && t >= segMap.e4_s09_catch.start + 0.52 && t <= segMap.e4_s09_catch.start + 0.85) {
+  // Gate 9: Sc 09 Two-Finger Spear Catch contact <= 0.22m, open flank, AND upward blade deflection (zero chest pierce!)
+  if (fr.sceneIdx === 9 && t >= segMap.e4_s09_catch.start + 1.40 && t <= segMap.e4_s09_surge.start - 0.10) {
     gary.bones.weaponMountR.getWorldPosition(_v1);
     props.halberdCatch.getWorldPosition(_v2);
     const d = _v1.distanceTo(_v2);
     if (d < sc9MinCatchDist) sc9MinCatchDist = d;
-    // Open side-flank check (camera Z >> duel Z=3.0 so perpendicular to spear axis!)
     const toCam = _v3.subVectors(camera.position, _v2).normalize();
-    const dot = Math.abs(toCam.z); // 1.0 = pure 90° open side flank!
+    const dot = Math.abs(toCam.z);
     if (dot > sc9FrontDot) sc9FrontDot = dot;
+    const tipN = findNode(props.lightning_halberd, (o) => o.name === 'Halberd_TipSocket');
+    if (tipN) {
+      tipN.getWorldPosition(_v3);
+      if (_v3.y > sc9TipDeflectMaxY) sc9TipDeflectMaxY = _v3.y;
+    }
   }
 
-  // Gate 10: Sc 10 Blade-Vault Flip clears Kael's head & halberd arc active
+  // Gate 10: Sc 10 Blade-Vault clears Kael's crown >= 6.8m + >= 1.25m torso clearance + halberd arc active
   if (fr.sceneIdx === 10) {
     if (gary.root.position.y > sc10MaxVaultY) sc10MaxVaultY = gary.root.position.y;
     if (vfx.halberdArc.mesh.visible) sc10HalberdArcSeen = true;
+    if (gary.root.position.y > 1.0) {
+      gary.bones.upperTorso.getWorldPosition(_v1);
+      kael.bones.upperTorso.getWorldPosition(_v2);
+      const clr = _v1.distanceTo(_v2);
+      if (clr < sc10MinAirClear) sc10MinAirClear = clr;
+    }
   }
 
-  // Gate 11: Sc 11 Helical Golden Palm Counter + Gary's head cleanly framed
-  if (fr.sceneIdx === 11 && vfx.palmQi.group.visible) {
-    gary.bones.head.getWorldPosition(_v1);
-    vfx.palmQi.group.getWorldPosition(_v2);
-    if (ndcOf(_v1).ok && ndcOf(_v2).ok) sc11PalmAndGaryFramed = true;
+  // Gate 11: Sc 11 Helical Golden Palm Counter framed + REAL kinetic Gary stride/thrust & Kael overhead swing (zero static hold!)
+  if (fr.sceneIdx === 11 && t >= timing.drops.counter[1]) {
+    if (vfx.palmQi.group.visible) {
+      gary.bones.head.getWorldPosition(_v1);
+      vfx.palmQi.group.getWorldPosition(_v2);
+      if (ndcOf(_v1).ok && ndcOf(_v2).ok) sc11PalmAndGaryFramed = true;
+    }
+    if (gary.root.position.x < sc11GaryMinX) sc11GaryMinX = gary.root.position.x;
+    if (gary.root.position.x > sc11GaryMaxX) sc11GaryMaxX = gary.root.position.x;
+    const kax = kael.bones.upperArmR.rotation.x;
+    if (kax < sc11KaelMinArmX) sc11KaelMinArmX = kax;
+    if (kax > sc11KaelMaxArmX) sc11KaelMaxArmX = kax;
   }
 
   // Gate 12: Sc 12 Shattered halberd halves visible & Kael stops >= 1.2m clear of Vance!
@@ -252,11 +269,10 @@ for (const f of sortedFrames) {
     if (ndcOf(_v1).ok || ndcOf(_v2).ok) sc16TomAndGaryFramed = true;
   }
 
-  // Gate 16: Continuity (track non-cut jumps)
+  // Gate 16: Continuity (match capture_ep4_real.mjs 1.8m planned sub-cut threshold, e.g. Sc 16A Tom -> Sc 16B Gary cut!)
   if (prevCam && !shotCutFrames.has(f) && !shotCutFrames.has(f - 1)) {
     const dp = camera.position.distanceTo(prevCam);
-    // Ignore planned internal scene sub-cuts (e.g. Sc 02B, Sc 03B, Sc 04C, Sc 05B, Sc 06C, Sc 08B, Sc 11B, Sc 16B)
-    if (dp < 2.2 && dp > maxContCamDelta) maxContCamDelta = dp;
+    if (dp <= 1.8 && dp > maxContCamDelta) maxContCamDelta = dp;
   }
   prevCam = camera.position.clone();
 }
@@ -278,9 +294,9 @@ const checks = [
   ['06. Sc 01 pack on Briggs + Sc 02 core on marble', sc1PackOnBriggs && sc2CoreOnCounter, `pack=${sc1PackOnBriggs}, core=${sc2CoreOnCounter}`],
   ['07. Sc 05 E-12 readout + Gary NDC framed', sc5E12Framed, `framed=${sc5E12Framed}`],
   ['08. Crystal 3-state swap + 5-petal seal NDC', sc8IntactSeen && sc8CrackingSeen && sc8SealFramed, `intact=${sc8IntactSeen}, crack=${sc8CrackingSeen}, seal=${sc8SealFramed}`],
-  ['09. Sc 09 Two-Finger Spear Catch <=0.22m & flank', sc9MinCatchDist <= 0.22 && sc9FrontDot >= 0.70, `dist=${sc9MinCatchDist.toFixed(3)}m, flank=${sc9FrontDot.toFixed(2)}`],
-  ['10. Sc 10 Blade-Vault clears crown + sweep arc', sc10MaxVaultY >= 5.2 && sc10HalberdArcSeen, `maxY=${sc10MaxVaultY.toFixed(2)}m, arc=${sc10HalberdArcSeen}`],
-  ['11. Sc 11 Helical Gold Palm + Gary NDC framed', sc11PalmAndGaryFramed, `framed=${sc11PalmAndGaryFramed}`],
+  ['09. Sc 09 Two-Finger Catch <=0.22m + upward deflect', sc9MinCatchDist <= 0.22 && sc9FrontDot >= 0.70 && sc9TipDeflectMaxY >= 3.85, `dist=${sc9MinCatchDist.toFixed(3)}m, flank=${sc9FrontDot.toFixed(2)}, tipMaxY=${sc9TipDeflectMaxY.toFixed(2)}m`],
+  ['10. Sc 10 Vault clears crown >=6.8m & torso >=1.8m', sc10MaxVaultY >= 6.8 && sc10HalberdArcSeen && sc10MinAirClear >= 1.80, `maxY=${sc10MaxVaultY.toFixed(2)}m, clear=${sc10MinAirClear.toFixed(2)}m, arc=${sc10HalberdArcSeen}`],
+  ['11. Sc 11 Kinetic Palm stride >=2.0m & cleave swing', sc11PalmAndGaryFramed && (sc11GaryMaxX - sc11GaryMinX) >= 2.0 && (sc11KaelMaxArmX - sc11KaelMinArmX) >= 0.8, `framed=${sc11PalmAndGaryFramed}, stride=${(sc11GaryMaxX-sc11GaryMinX).toFixed(2)}m, swing=${(sc11KaelMaxArmX-sc11KaelMinArmX).toFixed(2)}r`],
   ['12. Sc 12 Broken halberd + Kael >=1.2m clear Vance', sc12HalberdBrokenSeen && sc12MinKaelVanceSep >= 1.20, `broken=${sc12HalberdBrokenSeen}, sep=${sc12MinKaelVanceSep.toFixed(2)}m`],
   ['13. Sc 14 Chairman + 5-petal tablet NDC framed', sc14ChairmanAndTabletFramed, `framed=${sc14ChairmanAndTabletFramed}`],
   ['14. Sc 15-16 Auto-open capsule + Tom & Gary NDC', sc15LidOpened && sc16TomAndGaryFramed, `lid=${sc15LidOpened}, holo=${sc16TomAndGaryFramed}`],

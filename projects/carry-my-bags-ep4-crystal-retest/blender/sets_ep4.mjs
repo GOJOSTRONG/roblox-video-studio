@@ -249,15 +249,15 @@ export function buildAllSetsEp4(scene, texLoader) {
     addCyl(dais, 4.48, 4.48, 0.05, 24, mGold, 0, 0.53, 0);
     g.add(dais);
 
-    // Diegetic Floating Scanner Readouts above Awakening Crystal (`retest_e12.png` & `retest_err.png`)!
-    const e12Panel = makeDecalPanel(texLoader, 'retest_e12.png', 2.85, 1.78, 'RetestReadout_E12', 0.94);
-    e12Panel.mesh.position.set(0.0, 5.15, -4.45);
+    // Diegetic Floating Scanner Readouts positioned cleanly ABOVE Gary's 5.3m crown (`Y = 6.08m`)!
+    const e12Panel = makeDecalPanel(texLoader, 'retest_e12.png', 2.85, 1.78, 'RetestReadout_E12', 0.96);
+    e12Panel.mesh.position.set(0.28, 6.08, -4.65);
     e12Panel.mesh.visible = false;
     g.add(e12Panel.mesh);
     refs.e12Panel = e12Panel;
 
-    const errPanel = makeDecalPanel(texLoader, 'retest_err.png', 2.95, 1.85, 'RetestReadout_ERR', 0.96);
-    errPanel.mesh.position.set(0.0, 5.15, -4.45);
+    const errPanel = makeDecalPanel(texLoader, 'retest_err.png', 2.95, 1.85, 'RetestReadout_ERR', 0.98);
+    errPanel.mesh.position.set(0.28, 6.08, -4.65);
     errPanel.mesh.visible = false;
     g.add(errPanel.mesh);
     refs.errPanel = errPanel;
@@ -393,10 +393,10 @@ export function buildAllSetsEp4(scene, texLoader) {
     g.add(clockPanel.mesh);
     refs.clockPanel = clockPanel;
 
-    // Translucent Cyan-Gold Master Tom Hologram Projector Beam rising straight out of the capsule!
-    const mHoloBeam = new T.MeshBasicMaterial({ name: 'HoloConeMat', color: 0x3ce0ff, transparent: true, opacity: 0.34, side: T.DoubleSide });
+    // Crisp translucent Cyan-Gold Master Tom Hologram Projector Beam (subtle opacity so Tom's face stays razor sharp!)
+    const mHoloBeam = new T.MeshBasicMaterial({ name: 'HoloConeMat', color: 0x3ce0ff, transparent: true, opacity: 0.14, side: T.DoubleSide });
     mHoloBeam.userData.shader = 'rays';
-    const holoBeam = new T.Mesh(new T.CylinderGeometry(1.75, 0.55, 5.2, 20, 1, true), mHoloBeam);
+    const holoBeam = new T.Mesh(new T.CylinderGeometry(1.55, 0.50, 5.2, 20, 1, true), mHoloBeam);
     holoBeam.name = 'HoloProjectorCone';
     holoBeam.position.set(0.0, 3.45, -0.45);
     holoBeam.visible = false;
