@@ -1,0 +1,43 @@
+{
+  "duration": 107.1959,
+  "t_hook_feast": 7.3984,
+  "t_gary_hungry": 10.9615,
+  "t_three_defeats": 17.3902,
+  "t_hooks_start": 22.0028,
+  "t_zara_start": 27.6595,
+  "t_vip_pearl_cat": 32.6057,
+  "t_cat_start": 39.3936,
+  "t_vip_tom_briggs": 45.6238,
+  "t_briggs_vip": 51.0757,
+  "t_cake_clue": 53.8825,
+  "t_briggs_bet": 59.3631,
+  "t_tourney_start": 71.9443,
+  "t_drop_start": 81.1947,
+  "t_drop_end": 81.621,
+  "t_victory": 95.1434,
+  "t_briggs_dishes": 102.5636,
+  "t_bob_ko": 20.5947,
+  "t_hooks_ko": 26.0668,
+  "t_zara_ko": 31.0958,
+  "t_pearl_ko": 36.9321,
+  "t_cat_ko": 43.4596,
+  "t_tom_ko": 49.0986,
+  "t_briggs_ko": 52.8646,
+  "slomo_windows": [
+    [
+      81.801,
+      82.919,
+      84.129
+    ],
+    [
+      90.288,
+      91.406,
+      92.617
+    ],
+    [
+      94.106,
+      95.143,
+      96.666
+    ]
+  ]
+}

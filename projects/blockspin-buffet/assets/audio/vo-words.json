@@ -1,0 +1,2786 @@
+{
+  "duration": 107.1959,
+  "segments": [
+    {
+      "id": "s01_buffet_hook",
+      "tag": "festival_drone_intro",
+      "text": "In this town, restaurants don't take money. You have to beat the chef at BlockSpin just to eat! Clear rows of falling blocks to push gray blocks onto their screen. Win, and a giant feast rains down! Lose, and you get one tiny dry cracker.",
+      "start": 0.0,
+      "end": 10.732
+    },
+    {
+      "id": "s02_gary_hungry",
+      "tag": "gary_starving_cracker",
+      "text": "And that's why I\u2014Gary\u2014am SO hungry! My stomach's been growling all week while my hands shake over one sad dry cracker!",
+      "start": 10.9615,
+      "end": 17.1443
+    },
+    {
+      "id": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses",
+      "text": "At breakfast, farmer Bacon Bob cleared rows way faster\u2014knocked out! One baby carrot! At lunch on the pier, Captain Hooks didn't even use two hands\u2014he tapped his phone with a metal pirate hook\u2014and STILL knocked me out! By dinner, Alchemist Zara sipped a potion and knocked me out again! Three stalls, zero dinners!",
+      "start": 17.3902,
+      "end": 32.3434
+    },
+    {
+      "id": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins",
+      "text": "Meanwhile, everyone else eats like kings! Madam Pearl clears a quick streak\u2014ding ding!\u2014and giant strawberry cakes rain onto her table! Even Chef Cat, an actual grey cat in a chef hat, taps one paw and wins a fish-cake tower! A cat eats better than me!",
+      "start": 32.6057,
+      "end": 45.3779
+    },
+    {
+      "id": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue",
+      "text": "Master Baker Tom blasts clean rows nonstop\u2014ding ding!\u2014summoning a swirling storm of pies and cakes! And smug food critic Briggs builds a giant golden buffet! Wait\u2014while nobody looked, Chef Cat quietly slid one glowing slice of Starfruit Cake right beside my elbow.",
+      "start": 45.6238,
+      "end": 59.0844
+    },
+    {
+      "id": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet",
+      "text": "Then Briggs saw my dry cracker and laughed. You lost to a pirate hook?! he teased. I'm so sure you'll lose, I'll bet the All-You-Can-Eat Royal Buffet for LIFE! Beat me once onstage, every cake is yours. Lose... and you wash my dishes for ten whole years!",
+      "start": 59.3631,
+      "end": 71.6492
+    },
+    {
+      "id": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry",
+      "text": "Three, two, one, GO! Briggs came out laughing, shoving gray blocks halfway up my screen! My stomach growled loud and my hands shook\u2014until I grabbed Chef Cat's glowing slice of cake and took one big bite!",
+      "start": 71.9443,
+      "end": 81.1131
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "text": "",
+      "start": 81.1947,
+      "end": 81.621
+    },
+    {
+      "id": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback",
+      "text": "WHOA! My stomach stopped growling... and my hands stopped shaking! I was NEVER bad at BlockSpin\u2014I was just playing HANGRY! Watch this\u2014three rows gone at once! Three quick clears in a row! Another three-row clear! Now this super spin\u2014sending FOUR gray rows at Briggs!",
+      "start": 81.6213,
+      "end": 94.9139
+    },
+    {
+      "id": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes",
+      "text": "Three fast drops\u2014KNOCKED OUT! Ding ding! Giant cakes, warm pies, and golden stars rained from the sky for me and Chef Cat! Baker Tom cheered\u2014and cocky critic Briggs? Looks like somebody's washing dishes for the next ten years!",
+      "start": 95.1434,
+      "end": 105.8844
+    }
+  ],
+  "words": [
+    {
+      "text": "In",
+      "start": 0.041,
+      "end": 0.0943,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "this",
+      "start": 0.0943,
+      "end": 0.2,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "town",
+      "start": 0.2,
+      "end": 0.4648,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "restaurants",
+      "start": 0.668,
+      "end": 0.9951,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "don't",
+      "start": 0.9951,
+      "end": 1.127,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "take",
+      "start": 1.127,
+      "end": 1.2779,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "money",
+      "start": 1.2779,
+      "end": 1.5336,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "You",
+      "start": 1.8254,
+      "end": 1.8697,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "have",
+      "start": 1.8697,
+      "end": 1.9754,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "to",
+      "start": 1.9754,
+      "end": 2.0287,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "beat",
+      "start": 2.0287,
+      "end": 2.1697,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "the",
+      "start": 2.1697,
+      "end": 2.2139,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "chef",
+      "start": 2.2139,
+      "end": 2.4615,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "at",
+      "start": 2.4697,
+      "end": 2.523,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "BlockSpin",
+      "start": 2.523,
+      "end": 3.009,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "just",
+      "start": 3.141,
+      "end": 3.2648,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "to",
+      "start": 3.2648,
+      "end": 3.3,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "eat",
+      "start": 3.3,
+      "end": 3.5385,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "Clear",
+      "start": 3.8213,
+      "end": 4.0246,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "rows",
+      "start": 4.0246,
+      "end": 4.2721,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "of",
+      "start": 4.2721,
+      "end": 4.3164,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "falling",
+      "start": 4.3164,
+      "end": 4.5721,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "blocks",
+      "start": 4.5811,
+      "end": 4.9516,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "to",
+      "start": 5.1107,
+      "end": 5.173,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "push",
+      "start": 5.173,
+      "end": 5.3762,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "gray",
+      "start": 5.3762,
+      "end": 5.5787,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "blocks",
+      "start": 5.5877,
+      "end": 5.9852,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "onto",
+      "start": 6.0557,
+      "end": 6.1885,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "their",
+      "start": 6.1975,
+      "end": 6.3033,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "screen",
+      "start": 6.3033,
+      "end": 6.6033,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "Win",
+      "start": 6.8861,
+      "end": 7.1246,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "and",
+      "start": 7.3107,
+      "end": 7.3541,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "a",
+      "start": 7.3541,
+      "end": 7.3902,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "giant",
+      "start": 7.3984,
+      "end": 7.6721,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "feast",
+      "start": 7.6721,
+      "end": 7.9549,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "rains",
+      "start": 7.9549,
+      "end": 8.1934,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "down",
+      "start": 8.2025,
+      "end": 8.4852,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "Lose",
+      "start": 8.768,
+      "end": 9.1475,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "and",
+      "start": 9.3328,
+      "end": 9.3861,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "you",
+      "start": 9.3951,
+      "end": 9.4393,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "get",
+      "start": 9.4393,
+      "end": 9.5361,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "one",
+      "start": 9.5361,
+      "end": 9.7213,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "tiny",
+      "start": 9.7213,
+      "end": 10.0221,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "dry",
+      "start": 10.0221,
+      "end": 10.2254,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "cracker",
+      "start": 10.2254,
+      "end": 10.6582,
+      "seg": "s01_buffet_hook",
+      "tag": "festival_drone_intro"
+    },
+    {
+      "text": "And",
+      "start": 11.0025,
+      "end": 11.0459,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "that's",
+      "start": 11.0459,
+      "end": 11.1697,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "why",
+      "start": 11.1697,
+      "end": 11.3205,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "I",
+      "start": 11.3287,
+      "end": 11.5582,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "Gary",
+      "start": 11.709,
+      "end": 11.9918,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "am",
+      "start": 12.0,
+      "end": 12.0705,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "SO",
+      "start": 12.0705,
+      "end": 12.327,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "hungry",
+      "start": 12.3361,
+      "end": 12.8393,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "My",
+      "start": 13.1131,
+      "end": 13.1926,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "stomach's",
+      "start": 13.1926,
+      "end": 13.4311,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "been",
+      "start": 13.4311,
+      "end": 13.5197,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "growling",
+      "start": 13.5197,
+      "end": 13.9434,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "all",
+      "start": 13.9525,
+      "end": 14.173,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "week",
+      "start": 14.182,
+      "end": 14.4115,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "while",
+      "start": 14.482,
+      "end": 14.5533,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "my",
+      "start": 14.5615,
+      "end": 14.668,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "hands",
+      "start": 14.6762,
+      "end": 14.959,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "shake",
+      "start": 14.959,
+      "end": 15.2598,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "over",
+      "start": 15.3656,
+      "end": 15.5689,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "one",
+      "start": 15.5689,
+      "end": 15.7984,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "sad",
+      "start": 15.8074,
+      "end": 16.2049,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "dry",
+      "start": 16.2049,
+      "end": 16.4869,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "cracker",
+      "start": 16.5664,
+      "end": 17.0705,
+      "seg": "s02_gary_hungry",
+      "tag": "gary_starving_cracker"
+    },
+    {
+      "text": "At",
+      "start": 17.4311,
+      "end": 17.5189,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "breakfast",
+      "start": 17.5279,
+      "end": 17.9869,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "farmer",
+      "start": 18.1459,
+      "end": 18.3672,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Bacon",
+      "start": 18.3672,
+      "end": 18.5967,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Bob",
+      "start": 18.6057,
+      "end": 18.9328,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "cleared",
+      "start": 19.0828,
+      "end": 19.3295,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "rows",
+      "start": 19.3295,
+      "end": 19.5598,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "way",
+      "start": 19.5598,
+      "end": 19.7361,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "faster",
+      "start": 19.7451,
+      "end": 20.1869,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "knocked",
+      "start": 20.4689,
+      "end": 20.6639,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "out",
+      "start": 20.6721,
+      "end": 20.8754,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "One",
+      "start": 21.1672,
+      "end": 21.3352,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "baby",
+      "start": 21.3434,
+      "end": 21.5205,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "carrot",
+      "start": 21.5205,
+      "end": 21.8205,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "At",
+      "start": 22.1123,
+      "end": 22.1828,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "lunch",
+      "start": 22.1828,
+      "end": 22.3598,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "on",
+      "start": 22.368,
+      "end": 22.4303,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "the",
+      "start": 22.4303,
+      "end": 22.4656,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "pier",
+      "start": 22.4656,
+      "end": 22.7393,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Captain",
+      "start": 23.0303,
+      "end": 23.2689,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Hooks",
+      "start": 23.2779,
+      "end": 23.5434,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "didn't",
+      "start": 23.6049,
+      "end": 23.7377,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "even",
+      "start": 23.7377,
+      "end": 23.8967,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "use",
+      "start": 23.8967,
+      "end": 24.1262,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "two",
+      "start": 24.1344,
+      "end": 24.3115,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "hands",
+      "start": 24.3205,
+      "end": 24.7533,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "he",
+      "start": 25.027,
+      "end": 25.0975,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "tapped",
+      "start": 25.0975,
+      "end": 25.2918,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "his",
+      "start": 25.3008,
+      "end": 25.3713,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "phone",
+      "start": 25.3803,
+      "end": 25.5836,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "with",
+      "start": 25.5836,
+      "end": 25.6631,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "a",
+      "start": 25.6631,
+      "end": 25.6803,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "metal",
+      "start": 25.6803,
+      "end": 25.9459,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "pirate",
+      "start": 25.9541,
+      "end": 26.2016,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "hook",
+      "start": 26.2107,
+      "end": 26.3959,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "and",
+      "start": 26.7844,
+      "end": 26.8377,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "STILL",
+      "start": 26.8377,
+      "end": 27.023,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "knocked",
+      "start": 27.023,
+      "end": 27.2,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "me",
+      "start": 27.2,
+      "end": 27.3057,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "out",
+      "start": 27.3057,
+      "end": 27.491,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "By",
+      "start": 27.7918,
+      "end": 27.8713,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "dinner",
+      "start": 27.8795,
+      "end": 28.1533,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Alchemist",
+      "start": 28.4803,
+      "end": 28.7893,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Zara",
+      "start": 28.7893,
+      "end": 29.0016,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "sipped",
+      "start": 29.0107,
+      "end": 29.1869,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "a",
+      "start": 29.1869,
+      "end": 29.2221,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "potion",
+      "start": 29.2221,
+      "end": 29.5754,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "and",
+      "start": 29.6902,
+      "end": 29.7877,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "knocked",
+      "start": 29.7877,
+      "end": 30.0082,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "me",
+      "start": 30.0172,
+      "end": 30.132,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "out",
+      "start": 30.132,
+      "end": 30.2295,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "again",
+      "start": 30.2295,
+      "end": 30.4943,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Three",
+      "start": 30.8303,
+      "end": 30.9803,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "stalls",
+      "start": 30.9803,
+      "end": 31.4131,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "zero",
+      "start": 31.5721,
+      "end": 31.8549,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "dinners",
+      "start": 31.8631,
+      "end": 32.2697,
+      "seg": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses"
+    },
+    {
+      "text": "Meanwhile",
+      "start": 32.6467,
+      "end": 33.0352,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "everyone",
+      "start": 33.2213,
+      "end": 33.4508,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "else",
+      "start": 33.459,
+      "end": 33.6361,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "eats",
+      "start": 33.7246,
+      "end": 33.9189,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "like",
+      "start": 33.9189,
+      "end": 34.0598,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "kings",
+      "start": 34.0598,
+      "end": 34.5369,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "Madam",
+      "start": 34.8287,
+      "end": 35.0492,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "Pearl",
+      "start": 35.0492,
+      "end": 35.4115,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "clears",
+      "start": 35.4648,
+      "end": 35.7115,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "a",
+      "start": 35.7115,
+      "end": 35.7557,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "quick",
+      "start": 35.7557,
+      "end": 35.977,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "streak",
+      "start": 35.977,
+      "end": 36.3738,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "ding",
+      "start": 36.5598,
+      "end": 36.7541,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "ding",
+      "start": 36.7541,
+      "end": 36.9746,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "and",
+      "start": 37.2402,
+      "end": 37.3197,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "giant",
+      "start": 37.4074,
+      "end": 37.6549,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "strawberry",
+      "start": 37.6549,
+      "end": 38.0082,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "cakes",
+      "start": 38.0172,
+      "end": 38.2648,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "rain",
+      "start": 38.2648,
+      "end": 38.5557,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "onto",
+      "start": 38.6352,
+      "end": 38.768,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "her",
+      "start": 38.777,
+      "end": 38.8475,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "table",
+      "start": 38.8566,
+      "end": 39.1918,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "Even",
+      "start": 39.4746,
+      "end": 39.6336,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "Chef",
+      "start": 39.6336,
+      "end": 39.8631,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "Cat",
+      "start": 39.8631,
+      "end": 40.1279,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "an",
+      "start": 40.2959,
+      "end": 40.3844,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "actual",
+      "start": 40.3934,
+      "end": 40.6844,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "grey",
+      "start": 40.6844,
+      "end": 40.932,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "cat",
+      "start": 40.932,
+      "end": 41.2148,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "in",
+      "start": 41.2148,
+      "end": 41.2943,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "a",
+      "start": 41.2943,
+      "end": 41.3205,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "chef",
+      "start": 41.3205,
+      "end": 41.559,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "hat",
+      "start": 41.559,
+      "end": 41.7795,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "taps",
+      "start": 41.9656,
+      "end": 42.2123,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "one",
+      "start": 42.2213,
+      "end": 42.3984,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "paw",
+      "start": 42.4066,
+      "end": 42.7246,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "and",
+      "start": 42.8926,
+      "end": 43.0164,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "wins",
+      "start": 43.0254,
+      "end": 43.2287,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "a",
+      "start": 43.2721,
+      "end": 43.3082,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "fish-cake",
+      "start": 43.3164,
+      "end": 43.7672,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "tower",
+      "start": 43.7672,
+      "end": 44.1025,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "A",
+      "start": 44.3852,
+      "end": 44.4205,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "cat",
+      "start": 44.4205,
+      "end": 44.6238,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "eats",
+      "start": 44.7033,
+      "end": 44.8451,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "better",
+      "start": 44.8533,
+      "end": 45.0303,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "than",
+      "start": 45.0303,
+      "end": 45.1189,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "me",
+      "start": 45.127,
+      "end": 45.3041,
+      "seg": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins"
+    },
+    {
+      "text": "Master",
+      "start": 45.6648,
+      "end": 45.9123,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Baker",
+      "start": 45.9123,
+      "end": 46.1418,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Tom",
+      "start": 46.1418,
+      "end": 46.3713,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "blasts",
+      "start": 46.3713,
+      "end": 46.7336,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "clean",
+      "start": 46.7336,
+      "end": 47.0336,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "rows",
+      "start": 47.0426,
+      "end": 47.2631,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "nonstop",
+      "start": 47.2631,
+      "end": 47.8639,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "ding",
+      "start": 48.1467,
+      "end": 48.35,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "ding",
+      "start": 48.35,
+      "end": 48.5352,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "summoning",
+      "start": 48.8533,
+      "end": 49.1713,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "a",
+      "start": 49.2066,
+      "end": 49.2418,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "swirling",
+      "start": 49.2418,
+      "end": 49.7369,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "storm",
+      "start": 49.7451,
+      "end": 50.0369,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "of",
+      "start": 50.0369,
+      "end": 50.0984,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "pies",
+      "start": 50.0984,
+      "end": 50.4434,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "and",
+      "start": 50.4434,
+      "end": 50.4959,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "cakes",
+      "start": 50.4959,
+      "end": 50.9115,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "And",
+      "start": 51.1943,
+      "end": 51.2557,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "smug",
+      "start": 51.2557,
+      "end": 51.4852,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "food",
+      "start": 51.4852,
+      "end": 51.7238,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "critic",
+      "start": 51.7238,
+      "end": 51.927,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Briggs",
+      "start": 51.9361,
+      "end": 52.2451,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "builds",
+      "start": 52.3066,
+      "end": 52.4836,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "a",
+      "start": 52.4836,
+      "end": 52.5541,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "giant",
+      "start": 52.6336,
+      "end": 53.0311,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "golden",
+      "start": 53.0402,
+      "end": 53.2959,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "buffet",
+      "start": 53.3049,
+      "end": 53.7115,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Wait",
+      "start": 54.0025,
+      "end": 54.2148,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "while",
+      "start": 54.5418,
+      "end": 54.6385,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "nobody",
+      "start": 54.6475,
+      "end": 54.868,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "looked",
+      "start": 54.877,
+      "end": 55.1066,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Chef",
+      "start": 55.2566,
+      "end": 55.4598,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Cat",
+      "start": 55.4598,
+      "end": 55.6541,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "quietly",
+      "start": 55.6541,
+      "end": 56.0426,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "slid",
+      "start": 56.0426,
+      "end": 56.3344,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "one",
+      "start": 56.3967,
+      "end": 56.6344,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "glowing",
+      "start": 56.6434,
+      "end": 57.0057,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "slice",
+      "start": 57.0057,
+      "end": 57.2885,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "of",
+      "start": 57.2885,
+      "end": 57.3238,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Starfruit",
+      "start": 57.3238,
+      "end": 57.7033,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Cake",
+      "start": 57.7123,
+      "end": 57.9246,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "right",
+      "start": 58.1631,
+      "end": 58.2869,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "beside",
+      "start": 58.2869,
+      "end": 58.5516,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "my",
+      "start": 58.5516,
+      "end": 58.6574,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "elbow",
+      "start": 58.6574,
+      "end": 59.0107,
+      "seg": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue"
+    },
+    {
+      "text": "Then",
+      "start": 59.4041,
+      "end": 59.4836,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "Briggs",
+      "start": 59.4836,
+      "end": 59.7221,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "saw",
+      "start": 59.7311,
+      "end": 59.8549,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "my",
+      "start": 59.8549,
+      "end": 59.9426,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "dry",
+      "start": 59.9426,
+      "end": 60.1459,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "cracker",
+      "start": 60.1459,
+      "end": 60.482,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "and",
+      "start": 60.482,
+      "end": 60.5525,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "laughed",
+      "start": 60.5615,
+      "end": 60.8877,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "You",
+      "start": 61.1705,
+      "end": 61.2328,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "lost",
+      "start": 61.2328,
+      "end": 61.3738,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "to",
+      "start": 61.3738,
+      "end": 61.427,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "a",
+      "start": 61.427,
+      "end": 61.4713,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "pirate",
+      "start": 61.4713,
+      "end": 61.7008,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "hook",
+      "start": 61.7008,
+      "end": 61.9041,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "he",
+      "start": 62.2131,
+      "end": 62.2746,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "teased",
+      "start": 62.2746,
+      "end": 62.7254,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "I'm",
+      "start": 63.0082,
+      "end": 63.0787,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "so",
+      "start": 63.0787,
+      "end": 63.2025,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "sure",
+      "start": 63.2115,
+      "end": 63.3697,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "you'll",
+      "start": 63.3697,
+      "end": 63.4852,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "lose",
+      "start": 63.4934,
+      "end": 63.8295,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "I'll",
+      "start": 64.1033,
+      "end": 64.1828,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "bet",
+      "start": 64.1828,
+      "end": 64.2885,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "the",
+      "start": 64.2885,
+      "end": 64.368,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "All-You-Can-Eat",
+      "start": 64.4033,
+      "end": 65.0746,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "Royal",
+      "start": 65.0836,
+      "end": 65.3131,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "Buffet",
+      "start": 65.3221,
+      "end": 65.7639,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "for",
+      "start": 65.9139,
+      "end": 66.0467,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "LIFE",
+      "start": 66.0467,
+      "end": 66.4172,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "Beat",
+      "start": 66.709,
+      "end": 66.8148,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "me",
+      "start": 66.8148,
+      "end": 66.9033,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "once",
+      "start": 66.9123,
+      "end": 67.177,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "onstage",
+      "start": 67.177,
+      "end": 67.6984,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "every",
+      "start": 67.9803,
+      "end": 68.1754,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "cake",
+      "start": 68.1754,
+      "end": 68.4402,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "is",
+      "start": 68.6082,
+      "end": 68.7049,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "yours",
+      "start": 68.7049,
+      "end": 69.1115,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "Lose",
+      "start": 69.4025,
+      "end": 69.8443,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "and",
+      "start": 70.0475,
+      "end": 70.127,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "you",
+      "start": 70.127,
+      "end": 70.1885,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "wash",
+      "start": 70.1885,
+      "end": 70.3656,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "my",
+      "start": 70.3656,
+      "end": 70.4541,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "dishes",
+      "start": 70.4541,
+      "end": 70.7008,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "for",
+      "start": 70.7008,
+      "end": 70.7893,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "ten",
+      "start": 70.7984,
+      "end": 70.9926,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "whole",
+      "start": 70.9926,
+      "end": 71.1516,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "years",
+      "start": 71.1516,
+      "end": 71.5754,
+      "seg": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet"
+    },
+    {
+      "text": "Three",
+      "start": 71.9852,
+      "end": 72.127,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "two",
+      "start": 72.127,
+      "end": 72.3033,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "one",
+      "start": 72.3033,
+      "end": 72.4803,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "GO",
+      "start": 72.4893,
+      "end": 72.727,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "Briggs",
+      "start": 73.0098,
+      "end": 73.1959,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "came",
+      "start": 73.1959,
+      "end": 73.3549,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "out",
+      "start": 73.3549,
+      "end": 73.4779,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "laughing",
+      "start": 73.4869,
+      "end": 73.8582,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "shoving",
+      "start": 74.0172,
+      "end": 74.3,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "gray",
+      "start": 74.3082,
+      "end": 74.582,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "blocks",
+      "start": 74.582,
+      "end": 74.8738,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "halfway",
+      "start": 74.8828,
+      "end": 75.2451,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "up",
+      "start": 75.2451,
+      "end": 75.2975,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "my",
+      "start": 75.2975,
+      "end": 75.377,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "screen",
+      "start": 75.377,
+      "end": 75.6861,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "My",
+      "start": 75.9689,
+      "end": 76.0484,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "stomach",
+      "start": 76.0484,
+      "end": 76.3402,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "growled",
+      "start": 76.3402,
+      "end": 76.6934,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "loud",
+      "start": 76.6934,
+      "end": 77.0467,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "and",
+      "start": 77.1434,
+      "end": 77.2148,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "my",
+      "start": 77.2148,
+      "end": 77.3205,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "hands",
+      "start": 77.3205,
+      "end": 77.5762,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "shook",
+      "start": 77.5762,
+      "end": 77.8328,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "until",
+      "start": 78.1951,
+      "end": 78.3541,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "I",
+      "start": 78.3541,
+      "end": 78.4246,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "grabbed",
+      "start": 78.4246,
+      "end": 78.6541,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "Chef",
+      "start": 78.6541,
+      "end": 78.8836,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "Cat's",
+      "start": 78.8836,
+      "end": 79.1131,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "glowing",
+      "start": 79.1131,
+      "end": 79.4049,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "slice",
+      "start": 79.4049,
+      "end": 79.6254,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "of",
+      "start": 79.6254,
+      "end": 79.6787,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "cake",
+      "start": 79.6787,
+      "end": 79.9262,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "and",
+      "start": 80.182,
+      "end": 80.2443,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "took",
+      "start": 80.2443,
+      "end": 80.3762,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "one",
+      "start": 80.3762,
+      "end": 80.5623,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "big",
+      "start": 80.5705,
+      "end": 80.7475,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "bite",
+      "start": 80.7566,
+      "end": 81.0393,
+      "seg": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry"
+    },
+    {
+      "text": "WHOA",
+      "start": 81.6623,
+      "end": 81.8566,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "My",
+      "start": 82.1385,
+      "end": 82.227,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "stomach",
+      "start": 82.2361,
+      "end": 82.4566,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "stopped",
+      "start": 82.4566,
+      "end": 82.7303,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "growling",
+      "start": 82.7303,
+      "end": 83.1369,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "and",
+      "start": 83.4549,
+      "end": 83.5082,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "my",
+      "start": 83.5082,
+      "end": 83.6049,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "hands",
+      "start": 83.6049,
+      "end": 83.8082,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "stopped",
+      "start": 83.8082,
+      "end": 83.9934,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "shaking",
+      "start": 83.9934,
+      "end": 84.3828,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "I",
+      "start": 84.6648,
+      "end": 84.7,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "was",
+      "start": 84.7,
+      "end": 84.8066,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "NEVER",
+      "start": 84.8156,
+      "end": 85.0451,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "bad",
+      "start": 85.0451,
+      "end": 85.1951,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "at",
+      "start": 85.1951,
+      "end": 85.2303,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "BlockSpin",
+      "start": 85.2393,
+      "end": 85.6541,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "I",
+      "start": 85.9721,
+      "end": 85.9902,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "was",
+      "start": 85.9902,
+      "end": 86.0869,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "just",
+      "start": 86.0869,
+      "end": 86.2107,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "playing",
+      "start": 86.2197,
+      "end": 86.4844,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "HANGRY",
+      "start": 86.4844,
+      "end": 86.882,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "Watch",
+      "start": 87.1738,
+      "end": 87.368,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "this",
+      "start": 87.368,
+      "end": 87.659,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "three",
+      "start": 87.818,
+      "end": 88.0484,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "rows",
+      "start": 88.0484,
+      "end": 88.2246,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "gone",
+      "start": 88.2246,
+      "end": 88.3656,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "at",
+      "start": 88.3656,
+      "end": 88.4189,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "once",
+      "start": 88.4189,
+      "end": 88.7902,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "Three",
+      "start": 89.0992,
+      "end": 89.2402,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "quick",
+      "start": 89.2402,
+      "end": 89.4434,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "clears",
+      "start": 89.4434,
+      "end": 89.8057,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "in",
+      "start": 89.8943,
+      "end": 89.9557,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "a",
+      "start": 89.9557,
+      "end": 89.9738,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "row",
+      "start": 89.9738,
+      "end": 90.2385,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "Another",
+      "start": 90.5213,
+      "end": 90.7246,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "three-row",
+      "start": 90.768,
+      "end": 91.2803,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "clear",
+      "start": 91.2803,
+      "end": 91.6516,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "Now",
+      "start": 91.9344,
+      "end": 92.1025,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "this",
+      "start": 92.2525,
+      "end": 92.3934,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "super",
+      "start": 92.4025,
+      "end": 92.7738,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "spin",
+      "start": 92.782,
+      "end": 93.0828,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "sending",
+      "start": 93.3033,
+      "end": 93.5598,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "FOUR",
+      "start": 93.568,
+      "end": 93.8246,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "gray",
+      "start": 93.8246,
+      "end": 94.0451,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "rows",
+      "start": 94.0451,
+      "end": 94.3369,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "at",
+      "start": 94.3459,
+      "end": 94.3984,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "Briggs",
+      "start": 94.4074,
+      "end": 94.8402,
+      "seg": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback"
+    },
+    {
+      "text": "Three",
+      "start": 95.1844,
+      "end": 95.2992,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "fast",
+      "start": 95.2992,
+      "end": 95.5287,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "drops",
+      "start": 95.5287,
+      "end": 95.9262,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "KNOCKED",
+      "start": 96.0852,
+      "end": 96.2885,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "OUT",
+      "start": 96.2975,
+      "end": 96.518,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Ding",
+      "start": 96.8098,
+      "end": 96.9426,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "ding",
+      "start": 96.9426,
+      "end": 97.1631,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Giant",
+      "start": 97.4549,
+      "end": 97.7016,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "cakes",
+      "start": 97.7016,
+      "end": 98.0549,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "warm",
+      "start": 98.1787,
+      "end": 98.391,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "pies",
+      "start": 98.391,
+      "end": 98.7705,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "and",
+      "start": 98.7795,
+      "end": 98.868,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "golden",
+      "start": 98.8762,
+      "end": 99.1418,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "stars",
+      "start": 99.1508,
+      "end": 99.4328,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "rained",
+      "start": 99.4328,
+      "end": 99.6451,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "from",
+      "start": 99.6451,
+      "end": 99.7156,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "the",
+      "start": 99.7246,
+      "end": 99.7689,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "sky",
+      "start": 99.7689,
+      "end": 100.1131,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "for",
+      "start": 100.2189,
+      "end": 100.3254,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "me",
+      "start": 100.3254,
+      "end": 100.6082,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "and",
+      "start": 100.6959,
+      "end": 100.7582,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Chef",
+      "start": 100.7582,
+      "end": 101.023,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Cat",
+      "start": 101.023,
+      "end": 101.323,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Baker",
+      "start": 101.6057,
+      "end": 101.8,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Tom",
+      "start": 101.809,
+      "end": 102.0385,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "cheered",
+      "start": 102.0385,
+      "end": 102.3828,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "and",
+      "start": 102.5779,
+      "end": 102.6746,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "cocky",
+      "start": 102.6836,
+      "end": 102.9484,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "critic",
+      "start": 102.9574,
+      "end": 103.1426,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Briggs",
+      "start": 103.1426,
+      "end": 103.4869,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "Looks",
+      "start": 103.7697,
+      "end": 103.8762,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "like",
+      "start": 103.8762,
+      "end": 103.973,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "somebody's",
+      "start": 103.973,
+      "end": 104.2738,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "washing",
+      "start": 104.2738,
+      "end": 104.627,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "dishes",
+      "start": 104.627,
+      "end": 104.918,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "for",
+      "start": 104.918,
+      "end": 104.9803,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "the",
+      "start": 104.9885,
+      "end": 105.0328,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "next",
+      "start": 105.0418,
+      "end": 105.2541,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "ten",
+      "start": 105.2541,
+      "end": 105.4041,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    },
+    {
+      "text": "years",
+      "start": 105.4041,
+      "end": 105.8107,
+      "seg": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes"
+    }
+  ]
+}

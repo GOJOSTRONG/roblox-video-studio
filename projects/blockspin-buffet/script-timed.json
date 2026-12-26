@@ -1,0 +1,85 @@
+{
+  "project": "blockspin-buffet",
+  "title": "In This Town, Your BlockSpin Score Decides Your Dinner!",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "target_duration_sec": 105,
+  "segments": [
+    {
+      "id": "s01_buffet_hook",
+      "tag": "festival_drone_intro",
+      "text": "In this town, restaurants don't take money. You have to beat the chef at BlockSpin just to eat! Clear rows of falling blocks to push gray blocks onto their screen. Win, and a giant feast rains down! Lose, and you get one tiny dry cracker.",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.28
+    },
+    {
+      "id": "s02_gary_hungry",
+      "tag": "gary_starving_cracker",
+      "text": "And that's why I—Gary—am SO hungry! My stomach's been growling all week while my hands shake over one sad dry cracker!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.30
+    },
+    {
+      "id": "s03_three_defeats",
+      "tag": "bob_hooks_zara_losses",
+      "text": "At breakfast, farmer Bacon Bob cleared rows way faster—knocked out! One baby carrot! At lunch on the pier, Captain Hooks didn't even use two hands—he tapped his phone with a metal pirate hook—and STILL knocked me out! By dinner, Alchemist Zara sipped a potion and knocked me out again! Three stalls, zero dinners!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.32
+    },
+    {
+      "id": "s04_vip_pearl_cat",
+      "tag": "pearl_and_chef_cat_wins",
+      "text": "Meanwhile, everyone else eats like kings! Madam Pearl clears a quick streak—ding ding!—and giant strawberry cakes rain onto her table! Even Chef Cat, an actual grey cat in a chef hat, taps one paw and wins a fish-cake tower! A cat eats better than me!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.30
+    },
+    {
+      "id": "s05_vip_tom_briggs",
+      "tag": "tom_briggs_feasts_and_cake_clue",
+      "text": "Master Baker Tom blasts clean rows nonstop—ding ding!—summoning a swirling storm of pies and cakes! And smug food critic Briggs builds a giant golden buffet! Wait—while nobody looked, Chef Cat quietly slid one glowing slice of Starfruit Cake right beside my elbow.",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.34
+    },
+    {
+      "id": "s06_briggs_dish_bet",
+      "tag": "briggs_buffet_vs_dishes_bet",
+      "text": "Then Briggs saw my dry cracker and laughed. You lost to a pirate hook?! he teased. I'm so sure you'll lose, I'll bet the All-You-Can-Eat Royal Buffet for LIFE! Beat me once onstage, every cake is yours. Lose... and you wash my dishes for ten whole years!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.36
+    },
+    {
+      "id": "s07_final_phase1",
+      "tag": "final_kitchen_phase1_hangry",
+      "text": "Three, two, one, GO! Briggs came out laughing, shoving gray blocks halfway up my screen! My stomach growled loud and my hands shook—until I grabbed Chef Cat's glowing slice of cake and took one big bite!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.10
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "silence": 0.52
+    },
+    {
+      "id": "s08_hangry_comeback",
+      "tag": "hangry_twist_and_pure_comeback",
+      "text": "WHOA! My stomach stopped growling... and my hands stopped shaking! I was NEVER bad at BlockSpin—I was just playing HANGRY! Watch this—three rows gone at once! Three quick clears in a row! Another three-row clear! Now this super spin—sending FOUR gray rows at Briggs!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.28
+    },
+    {
+      "id": "s09_buffet_dishes_ending",
+      "tag": "royal_buffet_and_briggs_dishes",
+      "text": "Three fast drops—KNOCKED OUT! Ding ding! Giant cakes, warm pies, and golden stars rained from the sky for me and Chef Cat! Baker Tom cheered—and cocky critic Briggs? Looks like somebody's washing dishes for the next ten years!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 1.60
+    }
+  ]
+}
