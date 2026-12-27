@@ -13,6 +13,7 @@ import {
   G_EARTH, V9_DIMS, ballisticBounce, frictionSlide, skidStopLean,
   springImpulse, solve2BoneSagittalIK, eval2BoneSagittalFK,
   computeEarthGravityCoM, computeFootTrajectory, strideLengthForSpeed,
+  applyV9HumanoidPhysics,
 } from './physics_anim.js';
 
 // 1. Exact Earth gravity fall test (4.15m corridor ceiling -> floor)
@@ -68,4 +69,32 @@ const a1 = computeEarthGravityCoM(4.321, 5.8) + springImpulse(0.123, 34, 0.36) +
 const a2 = computeEarthGravityCoM(4.321, 5.8) + springImpulse(0.123, 34, 0.36) + strideLengthForSpeed(5.8);
 assert.equal(a1, a2, 'Physics engine must be 100% deterministic for 20-VM parallel rendering!');
 console.log('  [PASS] Stance-Foot Ground-Zero Lock (|soleY| < 0.001u) & 20-VM Shard Determinism Verified!');
+
+// 5. Full 19-Pivot Mock-Rig NaN / Finite Rotation Regression Guard!
+const mkNode = () => ({ position: { x: 0, y: 0, z: 0, set(a, b, c) { this.x = a; this.y = b; this.z = c; } }, rotation: { x: 0, y: 0, z: 0, set(a, b, c) { this.x = a; this.y = b; this.z = c; } } });
+const mockRig = {
+  root: { rotation: { y: 0 }, updateMatrixWorld() {} },
+  pelvis: mkNode(), lowerTorso: mkNode(), upperTorso: mkNode(), neck: mkNode(), head: mkNode(),
+  ahoge: mkNode(), scarfTail: mkNode(), cape: mkNode(),
+  arms: { L: { shoulder: mkNode(), elbow: mkNode(), wrist: mkNode() }, R: { shoulder: mkNode(), elbow: mkNode(), wrist: mkNode() } },
+  legs: { L: { hip: mkNode(), knee: mkNode(), ankle: mkNode() }, R: { hip: mkNode(), knee: mkNode(), ankle: mkNode() } },
+};
+for (const spd of [0, 1.9, 6.0]) {
+  applyV9HumanoidPhysics(mockRig, 2.5, { speedMps: spd, arcDist: 16.4, skidDecel: spd === 0 ? 7.5 : 0 });
+  const allNodes = [
+    mockRig.pelvis, mockRig.lowerTorso, mockRig.upperTorso, mockRig.neck, mockRig.head,
+    mockRig.ahoge, mockRig.scarfTail, mockRig.cape,
+    mockRig.arms.L.shoulder, mockRig.arms.L.elbow, mockRig.arms.L.wrist,
+    mockRig.arms.R.shoulder, mockRig.arms.R.elbow, mockRig.arms.R.wrist,
+    mockRig.legs.L.hip, mockRig.legs.L.knee, mockRig.legs.L.ankle,
+    mockRig.legs.R.hip, mockRig.legs.R.knee, mockRig.legs.R.ankle,
+  ];
+  for (const nd of allNodes) {
+    for (const ax of ['x', 'y', 'z']) {
+      assert.ok(Number.isFinite(nd.rotation[ax]), `Non-finite rotation detected at speed=${spd}!`);
+      assert.ok(Number.isFinite(nd.position[ax]), `Non-finite position detected at speed=${spd}!`);
+    }
+  }
+}
+console.log('  [PASS] All 19 Humanoid Pivots Verified Finite (ZERO NaN Rotations across Idle/Walk/Sprint/Skid!)');
 console.log('[OK] All Earth-Gravity Physics & 2-Bone IK unit tests PASSED!');

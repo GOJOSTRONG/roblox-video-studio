@@ -359,18 +359,18 @@ export function applyV9HumanoidPhysics(rig, t, opts = {}) {
     const ik = solve2BoneSagittalIK(ft.y, ft.z, V9_DIMS.thighLen, V9_DIMS.shinLen, true);
     // Cancel pelvis pitch on hip so world foot coordinates stay pinned!
     const pelPitch = rig.pelvis ? rig.pelvis.rotation.x : 0;
-    leg.hip.rotation.set(ik.hipPitch - pelPitch, 0, -hipRoll * 0.45);
-    leg.knee.rotation.set(ik.kneePitch, 0, 0);
+    leg.hip.rotation.set(ik.upperPitch - pelPitch, 0, -hipRoll * 0.45);
+    leg.knee.rotation.set(ik.lowerPitch, 0, 0);
     // Keep foot flat in world space during stance, plus anatomical heel-strike/toe-off roll!
-    const worldLegPitch = ik.hipPitch + ik.kneePitch;
+    const worldLegPitch = ik.upperPitch + ik.lowerPitch;
     leg.ankle.rotation.set(-worldLegPitch + ft.anklePitch, 0, 0);
   }
 
   // --- ARMS: EXACT 2-BONE ARM IK TO STABILIZED SPIN BLOX PHONE (OR NATURAL ARM SWING!) ---
   if (holdingPhone && panicArms < 0.5) {
-    // Phone target relative to UpperTorso shoulder frame (stabilized against sprint bounce!)
-    const phoneY = -0.44 - stepShock * 0.45 + clrPop * 0.10 - dropTap * 0.045;
-    const phoneZ = 0.88 + lerp(0.0, 0.08, sprintBlend) - hitShock * 0.08;
+    // Phone target relative to UpperTorso shoulder frame (chest height, safely clear of chin!)
+    const phoneY = -0.62 - stepShock * 0.42 + clrPop * 0.08 - dropTap * 0.045;
+    const phoneZ = 0.96 + lerp(0.0, 0.08, sprintBlend) - hitShock * 0.08;
     const ikL = solve2BoneSagittalIK(phoneY + dropTap * 0.035, phoneZ, V9_DIMS.upperArmLen, V9_DIMS.forearmLen + 0.14, false);
     const ikR = solve2BoneSagittalIK(phoneY - dropTap * 0.035, phoneZ, V9_DIMS.upperArmLen, V9_DIMS.forearmLen + 0.14, false);
 
@@ -391,12 +391,12 @@ export function applyV9HumanoidPhysics(rig, t, opts = {}) {
       const pL = rig.arms.L.socket ? rig.arms.L.socket.getWorldPosition(rig._vL) : null;
       const pR = rig.arms.R.socket ? rig.arms.R.socket.getWorldPosition(rig._vR) : null;
       if (pL && pR) {
-        phoneObj.position.set((pL.x + pR.x) * 0.5, (pL.y + pR.y) * 0.5 + 0.08, (pL.z + pR.z) * 0.5);
-        phoneObj.rotation.set(-0.28 + fwdLean * 0.25 + dropTap * 0.05, rig.root.rotation.y + (rig.upperTorso ? rig.upperTorso.rotation.y * 0.45 : 0), swerveLean * 0.16);
+        phoneObj.position.set((pL.x + pR.x) * 0.5, (pL.y + pR.y) * 0.5 + 0.02, (pL.z + pR.z) * 0.5);
+        phoneObj.rotation.set(-0.26 + fwdLean * 0.25 + dropTap * 0.05, rig.root.rotation.y + (rig.upperTorso ? rig.upperTorso.rotation.y * 0.45 : 0), swerveLean * 0.16);
         // Push phone slightly forward along character facing direction so hands cradle its back edges cleanly!
         const sy = Math.sin(rig.root.rotation.y), cy = Math.cos(rig.root.rotation.y);
-        phoneObj.position.x += sy * 0.06;
-        phoneObj.position.z += cy * 0.06;
+        phoneObj.position.x += sy * 0.14;
+        phoneObj.position.z += cy * 0.14;
       }
     }
   } else {
