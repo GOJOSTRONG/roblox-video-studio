@@ -168,22 +168,33 @@ def main():
     }
     json.dump(sync, open(SYNC_JSON, "w", encoding="utf-8"), indent=2)
 
-    print("[3/4] Synthesizing zero-copyright Midnight Horror BGM & Interactive SFX...", flush=True)
-    subprocess.run([sys.executable, BGM_SCRIPT, str(dur), SYNC_JSON, BGM_12K], check=True)
+    print("[3/4] Preparing BGM (Lyria studio track if present, else procedural fallback) & Interactive SFX...", flush=True)
+    lyria_bgm = os.path.join(AUDIO_DIR, "lyria-bgm.mp3")
+    use_lyria = os.path.exists(lyria_bgm)
+    if use_lyria:
+        bgm_input = lyria_bgm
+        bgm_vol = "0.24"
+        bgm_eq = ",equalizer=f=2400:t=q:w=1.2:g=-2.5,apad"
+        print(f"  [bgm] Using Google Lyria studio track -> {lyria_bgm}", flush=True)
+    else:
+        subprocess.run([sys.executable, BGM_SCRIPT, str(dur), SYNC_JSON, BGM_12K], check=True)
+        bgm_input = BGM_12K
+        bgm_vol = "0.31"
+        bgm_eq = ""
     subprocess.run([sys.executable, SFX_SCRIPT, str(dur), MATCHES_JSON, SYNC_JSON, SFX_12K], check=True)
 
     print("[4/4] Mixing 3-bus master -> -14 LUFS & exact 0.000000 RMS silence drop...", flush=True)
     fc = (
         "[0:a]aresample=48000,volume=1.18,asplit=2[vo][vo_sc];"
-        "[1:a]aresample=48000,volume=0.31[bgm_raw];"
-        "[bgm_raw][vo_sc]sidechaincompress=threshold=0.028:ratio=3.6:attack=12:release=140:makeup=1[bgm_duck];"
-        "[2:a]aresample=48000,volume=0.62[sfx];"
+        f"[1:a]aresample=48000{bgm_eq},volume={bgm_vol}[bgm_raw];"
+        "[bgm_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=3.2:attack=15:release=180:makeup=1[bgm_duck];"
+        "[2:a]aresample=48000,volume=0.58[sfx];"
         "[vo][bgm_duck][sfx]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
         "loudnorm=I=-14:TP=-1.5:LRA=9"
     )
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
-        "-i", VO_SIG, "-i", BGM_12K, "-i", SFX_12K,
+        "-i", VO_SIG, "-i", bgm_input, "-i", SFX_12K,
         "-filter_complex", fc,
         "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", MIX_RAW,
     ], check=True)
