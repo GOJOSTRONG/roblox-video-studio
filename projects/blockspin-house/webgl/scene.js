@@ -137,6 +137,47 @@ function makeAwningTex(colA, colB = '#fff9f0') {
   return t;
 }
 
+function makePhoneBackTex(key) {
+  const palettes = {
+    gary:   ['#244c8a', '#3b7be0', '#ffd858'],
+    briggs: ['#3d1c68', '#7a3ec4', '#f6cc4c'],
+    hooks:  ['#164468', '#2c82b8', '#78e6ff'],
+    tom:    ['#8a282c', '#d44842', '#ffd248'],
+    pearl:  ['#9a3668', '#e66ea4', '#fff0f6'],
+    bob:    ['#8a441c', '#d87a38', '#ffe088'],
+    cat:    ['#b86e18', '#f2aa36', '#fff2c2'],
+  };
+  const [c1, c2, rim] = palettes[key] || palettes.gary;
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+  const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 256, 512);
+  gr.addColorStop(0, c1); gr.addColorStop(0.55, c2); gr.addColorStop(1, c1);
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
+  // Subtle diagonal glass highlight sheen
+  g.fillStyle = 'rgba(255,255,255,0.14)';
+  g.beginPath(); g.moveTo(0, 80); g.lineTo(256, 0); g.lineTo(256, 120); g.lineTo(0, 210); g.closePath(); g.fill();
+  // Sleek rounded triple-lens camera island
+  g.fillStyle = 'rgba(14, 18, 28, 0.72)';
+  g.beginPath(); g.roundRect(22, 24, 108, 126, 24); g.fill();
+  g.strokeStyle = rim; g.lineWidth = 3; g.stroke();
+  for (const [lx, ly] of [[54, 58], [54, 114], [98, 86]]) {
+    g.fillStyle = '#0a0e18'; g.beginPath(); g.arc(lx, ly, 20, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = rim; g.lineWidth = 3; g.stroke();
+    g.fillStyle = '#2a588c'; g.beginPath(); g.arc(lx, ly, 11, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.arc(lx - 4, ly - 4, 3.5, 0, Math.PI * 2); g.fill();
+  }
+  // Minimal geometric cat-ear crest icon in center (zero text!)
+  g.save(); g.translate(128, 275);
+  g.fillStyle = rim; g.globalAlpha = 0.85;
+  g.beginPath(); g.arc(0, 8, 28, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.moveTo(-24, -6); g.lineTo(-18, -36); g.lineTo(-4, -14); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(24, -6); g.lineTo(18, -36); g.lineTo(4, -14); g.closePath(); g.fill();
+  g.restore();
+  g.strokeStyle = rim; g.lineWidth = 8; g.strokeRect(4, 4, 248, 504);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function makePhoneScreenTex(accentHex = '#ffd858') {
   const c = document.createElement('canvas'); c.width = 256; c.height = 512;
   const g = c.getContext('2d');
@@ -1613,13 +1654,15 @@ window.getGate2Picks = () => {
 async function init() {
   try {
     const phoneKeys = ['gary', 'briggs', 'hooks', 'tom', 'pearl', 'bob', 'cat'];
+    for (const k of phoneKeys) PHONE_TEX[k] = makePhoneBackTex(k);
     const gltfLoader = new GLTFLoader();
-    const loadGlb = (url) => new Promise((res, rej) => gltfLoader.load(url, (g) => res(g.scene), undefined, rej));
+    const loadGlb = (url) => new Promise((res, rej) => gltfLoader.load(
+      url, (g) => res(g.scene), undefined, (e) => rej(new Error(`GLB load failed (${url}): ${e && e.message ? e.message : e}`)),
+    ));
 
     const [voResp, simResp] = await Promise.all([
-      fetch('/projects/blockspin-house/assets/audio/vo-words.json').then((r) => r.json()),
-      fetch('/projects/blockspin-house/assets/sim/matches-timeline.json').then((r) => r.json()),
-      ...phoneKeys.map(async (k) => { PHONE_TEX[k] = await loadTex(`/projects/blockspin-buffet/assets/textures/purrfectphone_back_${k}.png`); }),
+      fetch('/projects/blockspin-house/assets/audio/vo-words.json').then((r) => { if (!r.ok) throw new Error('404 vo-words.json'); return r.json(); }),
+      fetch('/projects/blockspin-house/assets/sim/matches-timeline.json').then((r) => { if (!r.ok) throw new Error('404 matches-timeline.json'); return r.json(); }),
     ]);
 
     VO_WORDS = voResp.words || [];
