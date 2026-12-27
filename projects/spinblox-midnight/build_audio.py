@@ -168,33 +168,81 @@ def main():
     }
     json.dump(sync, open(SYNC_JSON, "w", encoding="utf-8"), indent=2)
 
-    print("[3/4] Preparing BGM (Lyria studio track if present, else procedural fallback) & Interactive SFX...", flush=True)
-    lyria_bgm = os.path.join(AUDIO_DIR, "lyria-bgm.mp3")
-    use_lyria = os.path.exists(lyria_bgm)
-    if use_lyria:
-        bgm_input = lyria_bgm
-        bgm_vol = "0.24"
-        bgm_eq = ",equalizer=f=2400:t=q:w=1.2:g=-2.5,apad"
-        print(f"  [bgm] Using Google Lyria studio track -> {lyria_bgm}", flush=True)
+    print("[3/4] Assembling Multi-Mood Google Lyria BGM + Real Recorded Foley SFX Pack...", flush=True)
+    sys.path.insert(0, os.path.join(STUDIO_DIR, "scripts"))
+    from studio_audio_pack import build_lyria_multimood_bgm, build_real_foley_layer, lyria_path  # noqa: E402
+
+    subprocess.run([sys.executable, SFX_SCRIPT, str(dur), MATCHES_JSON, SYNC_JSON, SFX_12K], check=True)
+
+    bgm_master = os.path.join(AUDIO_DIR, "bgm-lyria-master.wav")
+    sfx_master = os.path.join(AUDIO_DIR, "sfx-foley-master.wav")
+
+    if lyria_path("midnight_window_seat.mp3"):
+        cues = [
+            # Acts 0-5: Dreamy uncanny midnight liminal bed -> hard stop into 0.000000 RMS dead silence!
+            {"file": "midnight_window_seat.mp3", "start": 0.0, "end": t_drop0 - 0.01, "offset": 0.0, "vol": 1.00, "fade_in": 0.08, "fade_out": 0.06},
+            # Act 6: Slams into high-energy Lyria duel/comeback right after dead silence!
+            {"file": "last_life_victory.mp3", "start": t_drop1 + 0.01, "end": t_victory + 0.45, "offset": 12.0, "vol": 1.08, "fade_in": 0.05, "fade_out": 0.55},
+            # Act 7 Part A: Warm golden dawn relief via Lyria emotional bed!
+            {"file": "cold_tea_and_open_windows.mp3", "start": t_victory - 0.15, "end": t_phone_stinger + 0.35, "offset": 3.0, "vol": 0.96, "fade_in": 0.45, "fade_out": 0.45},
+            # Act 7 Part B: Eerie quiet midnight outro tail on the 11:59 cracked-phone grin stinger!
+            {"file": "midnight_window_seat.mp3", "start": t_phone_stinger, "end": dur, "offset": 62.5, "vol": 0.92, "fade_in": 0.25, "fade_out": 0.85},
+        ]
+        build_lyria_multimood_bgm(cues, dur, bgm_master)
+        bgm_input = bgm_master
+        bgm_vol = "0.25"
+        print("  [bgm] Assembled 3-Track Multi-Mood Google Lyria BGM (midnight -> comeback -> dawn -> stinger)", flush=True)
     else:
         subprocess.run([sys.executable, BGM_SCRIPT, str(dur), SYNC_JSON, BGM_12K], check=True)
         bgm_input = BGM_12K
         bgm_vol = "0.31"
-        bgm_eq = ""
-    subprocess.run([sys.executable, SFX_SCRIPT, str(dur), MATCHES_JSON, SYNC_JSON, SFX_12K], check=True)
+
+    slomo_peaks = [w[1] for w in slomo_windows]
+    foley_events = [
+        # Cold-open snappy shutter transition whooshes
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": 0.88, "vol": 0.52},
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": 1.76, "vol": 0.52},
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": 2.62, "vol": 0.56},
+        # Briggs K.O. shatter & window grin horror breath + heavy impact
+        {"file": "stu9-large-break-363165.mp3", "t": t_briggs_ko, "dur": 1.2, "vol": 0.58},
+        {"file": "dragon-studio-hard-heavy-impact-515256.mp3", "t": t_rumor_grin, "dur": 1.8, "vol": 0.68},
+        {"file": "alesiadavina-horror-sound-monster-breath-189934.mp3", "t": t_rumor_grin + 0.35, "offset": 0.5, "dur": 2.4, "vol": 0.38, "fade_in": 0.15, "fade_out": 0.45},
+        # Madam Pearl & Baker Tom bright rescue chimes
+        {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_pearl_ko, "dur": 1.4, "vol": 0.55},
+        {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_tom_ko, "dur": 1.4, "vol": 0.55},
+        # Gary window sash pry + monster growl on the glass!
+        {"file": "dragon-studio-opening-door-450444.mp3", "t": t_monster_reveal - 0.15, "dur": 1.4, "vol": 0.62},
+        {"file": "dragon-studio-monster-growl-376892.mp3", "t": t_monster_reveal + 0.15, "offset": 0.2, "dur": 2.0, "vol": 0.48, "fade_in": 0.08, "fade_out": 0.45},
+        # Massive plot-twist slam right AFTER 0.000000 RMS dead silence!
+        {"file": "dragon-studio-heavy-impact-loud-515259.mp3", "t": t_drop1 + 0.01, "dur": 1.9, "vol": 0.85, "fade_in": 0.01, "fade_out": 0.40},
+        # Chilling 11:59 cracked-phone grin dark portal undertone + soft monster breath
+        {"file": "alesiadavina-dark-portal-opening-sound-effect-demonic-drone-543157.mp3", "t": t_phone_stinger, "offset": 1.0, "dur": max(1.0, dur - t_phone_stinger - 0.3), "vol": 0.32, "fade_in": 0.35, "fade_out": 0.90},
+        {"file": "alesiadavina-horror-sound-monster-breath-189934.mp3", "t": min(dur - 2.0, t_phone_stinger + 2.2), "offset": 1.2, "dur": 2.0, "vol": 0.30, "fade_in": 0.20, "fade_out": 0.55},
+    ]
+    # Add real light-banish sparkle & portal-banish impacts on Gary's 3 slow-mo comeback blasts!
+    for j, sp in enumerate(slomo_peaks[:3]):
+        foley_events.append({"file": "humordome-fairy-sparkle-451415.mp3", "t": sp, "dur": 1.5, "vol": 0.65})
+        if j == 2:
+            foley_events.append({"file": "chisper-magic-portal-close-645306.mp3", "t": sp + 0.06, "dur": 2.2, "vol": 0.72})
+            foley_events.append({"file": "stu9-large-break-363165.mp3", "t": sp, "dur": 1.4, "vol": 0.65})
+        else:
+            foley_events.append({"file": "dragon-studio-hard-heavy-impact-515256.mp3", "t": sp, "dur": 1.2, "vol": 0.58})
+
+    build_real_foley_layer(foley_events, dur, sfx_master, base_sfx_wav=SFX_12K, base_vol=0.65)
+    print(f"  [sfx] Layered {len(foley_events)} real recorded studio foley cues over Spin Blox game SFX", flush=True)
 
     print("[4/4] Mixing 3-bus master -> -14 LUFS & exact 0.000000 RMS silence drop...", flush=True)
     fc = (
         "[0:a]aresample=48000,volume=1.18,asplit=2[vo][vo_sc];"
-        f"[1:a]aresample=48000{bgm_eq},volume={bgm_vol}[bgm_raw];"
+        f"[1:a]aresample=48000,volume={bgm_vol}[bgm_raw];"
         "[bgm_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=3.2:attack=15:release=180:makeup=1[bgm_duck];"
-        "[2:a]aresample=48000,volume=0.58[sfx];"
+        "[2:a]aresample=48000,volume=0.68[sfx];"
         "[vo][bgm_duck][sfx]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
         "loudnorm=I=-14:TP=-1.5:LRA=9"
     )
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
-        "-i", VO_SIG, "-i", bgm_input, "-i", SFX_12K,
+        "-i", VO_SIG, "-i", bgm_input, "-i", sfx_master,
         "-filter_complex", fc,
         "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", MIX_RAW,
     ], check=True)

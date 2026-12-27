@@ -1,0 +1,132 @@
+{
+  "lyria_bgm": {
+    "cold_tea_and_open_windows.mp3": {
+      "path": "assets/audio-packs/lyria-bgm/cold_tea_and_open_windows.mp3",
+      "duration": 91.22,
+      "moods": [
+        "emotional",
+        "sunrise",
+        "nostalgic",
+        "bittersweet"
+      ]
+    },
+    "last_life_victory.mp3": {
+      "path": "assets/audio-packs/lyria-bgm/last_life_victory.mp3",
+      "duration": 76.774,
+      "moods": [
+        "duel",
+        "comeback",
+        "action",
+        "tournament"
+      ]
+    },
+    "midnight_window_seat.mp3": {
+      "path": "assets/audio-packs/lyria-bgm/midnight_window_seat.mp3",
+      "duration": 73.613,
+      "moods": [
+        "horror",
+        "mystery",
+        "liminal",
+        "midnight"
+      ]
+    }
+  },
+  "foley_sfx": {
+    "alesiadavina-dark-portal-opening-sound-effect-demonic-drone-543157.mp3": {
+      "path": "assets/audio-packs/foley-sfx/alesiadavina-dark-portal-opening-sound-effect-demonic-drone-543157.mp3",
+      "duration": 18.155
+    },
+    "alesiadavina-horror-sound-monster-breath-189934.mp3": {
+      "path": "assets/audio-packs/foley-sfx/alesiadavina-horror-sound-monster-breath-189934.mp3",
+      "duration": 11.337
+    },
+    "chisper-magic-portal-close-645306.mp3": {
+      "path": "assets/audio-packs/foley-sfx/chisper-magic-portal-close-645306.mp3",
+      "duration": 3.384
+    },
+    "daviddumaisaudio-super-long-unsheathing-sword-scrape-185436.mp3": {
+      "path": "assets/audio-packs/foley-sfx/daviddumaisaudio-super-long-unsheathing-sword-scrape-185436.mp3",
+      "duration": 6.264
+    },
+    "daviddumaisaudio-sword-slash-and-swing-185432.mp3": {
+      "path": "assets/audio-packs/foley-sfx/daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "duration": 1.584
+    },
+    "dragon-studio-armor-impact-from-sword-393843.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-armor-impact-from-sword-393843.mp3",
+      "duration": 1.698
+    },
+    "dragon-studio-hard-heavy-impact-515256.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-hard-heavy-impact-515256.mp3",
+      "duration": 2.904
+    },
+    "dragon-studio-heavy-impact-loud-515259.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-heavy-impact-loud-515259.mp3",
+      "duration": 3.24
+    },
+    "dragon-studio-monster-growl-376892.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-monster-growl-376892.mp3",
+      "duration": 5.068
+    },
+    "dragon-studio-opening-door-450444.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-opening-door-450444.mp3",
+      "duration": 1.632
+    },
+    "dragon-studio-scary-scream-401725.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-scary-scream-401725.mp3",
+      "duration": 3.312
+    },
+    "dragon-studio-sword-slice-2-393845.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-sword-slice-2-393845.mp3",
+      "duration": 2.194
+    },
+    "dragon-studio-whoosh-effect-382717.mp3": {
+      "path": "assets/audio-packs/foley-sfx/dragon-studio-whoosh-effect-382717.mp3",
+      "duration": 0.575
+    },
+    "floraphonic-wood-smash-3-170418.mp3": {
+      "path": "assets/audio-packs/foley-sfx/floraphonic-wood-smash-3-170418.mp3",
+      "duration": 2.4
+    },
+    "freesound_community-monster-roar-6985.mp3": {
+      "path": "assets/audio-packs/foley-sfx/freesound_community-monster-roar-6985.mp3",
+      "duration": 1.959
+    },
+    "freesound_community-stones-falling-6375.mp3": {
+      "path": "assets/audio-packs/foley-sfx/freesound_community-stones-falling-6375.mp3",
+      "duration": 4.272
+    },
+    "freesound_community-us-soldier-war-chant-88647.mp3": {
+      "path": "assets/audio-packs/foley-sfx/freesound_community-us-soldier-war-chant-88647.mp3",
+      "duration": 1.872
+    },
+    "humordome-fairy-sparkle-451415.mp3": {
+      "path": "assets/audio-packs/foley-sfx/humordome-fairy-sparkle-451415.mp3",
+      "duration": 1.802
+    },
+    "musicholder-sword-sound-260274.mp3": {
+      "path": "assets/audio-packs/foley-sfx/musicholder-sword-sound-260274.mp3",
+      "duration": 0.84
+    },
+    "soundmarker33-war-horn-and-drums-512545.mp3": {
+      "path": "assets/audio-packs/foley-sfx/soundmarker33-war-horn-and-drums-512545.mp3",
+      "duration": 18.155
+    },
+    "stu9-large-break-363165.mp3": {
+      "path": "assets/audio-packs/foley-sfx/stu9-large-break-363165.mp3",
+      "duration": 2.064
+    },
+    "u_fe12rqkbth-sword-clash-241729.mp3": {
+      "path": "assets/audio-packs/foley-sfx/u_fe12rqkbth-sword-clash-241729.mp3",
+      "duration": 1.724
+    },
+    "universfield-men-laughing-03-242216.mp3": {
+      "path": "assets/audio-packs/foley-sfx/universfield-men-laughing-03-242216.mp3",
+      "duration": 2.472
+    },
+    "voicebosch-monster-roars-177261.mp3": {
+      "path": "assets/audio-packs/foley-sfx/voicebosch-monster-roars-177261.mp3",
+      "duration": 36.676
+    }
+  }
+}
