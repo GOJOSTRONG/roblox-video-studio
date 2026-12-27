@@ -804,24 +804,47 @@ function getSimFrame(sim, lt) {
   return sim.frames[idx];
 }
 
+function drawAttackBolts(bolts, nowT, lInfo, rInfo) {
+  for (const bolt of (bolts || [])) {
+    const u = clamp((nowT - bolt.t0) / Math.max(0.05, bolt.dur));
+    if (u <= 0 || u >= 1) continue;
+    const x0 = bolt.from === 1 ? lInfo.wellCenterX : rInfo.wellCenterX;
+    const x1 = bolt.from === 1 ? rInfo.wellCenterX : lInfo.wellCenterX;
+    const y0 = lInfo.wellCenterY + 60, y1 = rInfo.wellCenterY - 60;
+    const bx = lerp(x0, x1, u), by = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 140;
+    ctx.save();
+    ctx.strokeStyle = bolt.color || '#68f2ff'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(lerp(x0, x1, Math.max(0, u - 0.14)), lerp(y0, y1, Math.max(0, u - 0.14)) - Math.sin(Math.max(0, u - 0.14) * Math.PI) * 140);
+    ctx.lineTo(bx, by); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+}
+
 function drawSplitBoards(frame, opts = {}) {
-  const { leftLabel = 'GARY', rightLabel = '???', leftAccent = '#68f2ff', rightAccent = '#ff3850', distText = '', distColor = '#ff5268', topY = TOP_H + 36, boardH = 880, alpha = 1.0 } = opts;
+  const { leftLabel = 'GARY', rightLabel = '???', leftAccent = '#68f2ff', rightAccent = '#ff3850', distText = '', distColor = '#ff5268', alpha = 1.0 } = opts;
   ctx.save();
   ctx.globalAlpha = clamp(alpha);
-  const bw = 468, bh = boardH, gap = 36;
-  const xL = (W - (bw * 2 + gap)) / 2, xR = xL + bw + gap;
-
-  drawBlockSpinBoard(ctx, frame.p1, { x: xL, y: topY, w: bw, h: bh, title: leftLabel, accent: leftAccent });
-  drawBlockSpinBoard(ctx, frame.p2, { x: xR, y: topY, w: bw, h: bh, title: rightLabel, accent: rightAccent });
+  const bY = TOP_H + 54, cell = 38;
+  const nowT = Number.isFinite(frame.simT) ? frame.simT : (frame.t || 0);
+  const lInfo = drawBlockSpinBoard(ctx, frame.p1, nowT, {
+    x: 24, y: bY, cellSize: cell, accent: leftAccent, label: leftLabel, showNext: true, showGarbage: true,
+    shakeX: frame.p1.hitAgo < 0.24 ? Math.sin(nowT * 90) * 7 : 0,
+  });
+  const rInfo = drawBlockSpinBoard(ctx, frame.p2, nowT, {
+    x: 556, y: bY, cellSize: cell, accent: rightAccent, label: rightLabel, showNext: true, showGarbage: true,
+    shakeX: frame.p2.hitAgo < 0.24 ? Math.sin(nowT * 90) * 7 : 0,
+  });
+  drawAttackBolts(frame.bolts, nowT, lInfo, rInfo);
 
   // Clean container-less diegetic distance proximity readout (honestly delivers Clues #1 & #2!)
   if (distText) {
-    ctx.font = '900 44px "Trebuchet MS", sans-serif';
+    ctx.font = '900 42px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
     ctx.strokeStyle = 'rgba(4,6,14,0.94)'; ctx.lineWidth = 10;
-    ctx.strokeText(distText, xR + bw - 6, topY - 8);
+    ctx.strokeText(distText, W - 30, bY - 4);
     ctx.fillStyle = distColor;
-    ctx.fillText(distText, xR + bw - 6, topY - 8);
+    ctx.fillText(distText, W - 30, bY - 4);
   }
   ctx.restore();
 }
@@ -830,17 +853,24 @@ function drawCompact2Boards(frame, opts = {}) {
   const { leftLabel, rightLabel, leftAccent, rightAccent, distText = '', distColor = '#68f2ff', alpha = 1.0 } = opts;
   ctx.save();
   ctx.globalAlpha = clamp(alpha);
-  const bw = 276, bh = 510, gap = 22;
-  const xL = (W - (bw * 2 + gap)) / 2, xR = xL + bw + gap, y0 = 965;
-  drawBlockSpinBoard(ctx, frame.p1, { x: xL, y: y0, w: bw, h: bh, title: leftLabel, accent: leftAccent, compact: true });
-  drawBlockSpinBoard(ctx, frame.p2, { x: xR, y: y0, w: bw, h: bh, title: rightLabel, accent: rightAccent, compact: true });
+  const y0 = 935, cell = 23;
+  const nowT = Number.isFinite(frame.t) ? frame.t : (frame.simT || 0);
+  const lInfo = drawBlockSpinBoard(ctx, frame.p1, nowT, {
+    x: 42, y: y0, cellSize: cell, accent: leftAccent, label: leftLabel, showNext: true, showGarbage: true,
+    shakeX: frame.p1.hitAgo < 0.22 ? Math.sin(nowT * 85) * 6 : 0,
+  });
+  const rInfo = drawBlockSpinBoard(ctx, frame.p2, nowT, {
+    x: 560, y: y0, cellSize: cell, accent: rightAccent, label: rightLabel, showNext: true, showGarbage: true,
+    shakeX: frame.p2.hitAgo < 0.22 ? Math.sin(nowT * 85) * 6 : 0,
+  });
+  drawAttackBolts(frame.bolts, nowT, lInfo, rInfo);
   if (distText) {
     ctx.font = '900 36px "Trebuchet MS", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.strokeStyle = 'rgba(4,6,14,0.94)'; ctx.lineWidth = 8;
-    ctx.strokeText(distText, W / 2, y0 - 10);
+    ctx.strokeText(distText, W / 2, y0 - 8);
     ctx.fillStyle = distColor;
-    ctx.fillText(distText, W / 2, y0 - 10);
+    ctx.fillText(distText, W / 2, y0 - 8);
   }
   ctx.restore();
 }
