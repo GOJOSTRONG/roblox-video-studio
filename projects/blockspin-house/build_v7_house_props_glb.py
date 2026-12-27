@@ -257,12 +257,14 @@ def export_cat_tree_condo():
     # Cute cat ears on top of the cubby!
     for sx in (-0.42, 0.42):
         box(gb, f"CAT_Ear_{sx}", root, (0.36, 0.40, 0.22), (1.05 + sx, 4.22, 0.12), m_pink, 0.04, quat=euler_xyz_to_quat(0, 0, -sx * 0.45))
-    # Top royal throne basket, cushioned hammock, paw-print plaque & curved fishing-rod yarn toy!
+    # Top royal throne basket, cushioned hammock, cute paw-print plaque & curved fishing-rod yarn toy!
     m_cush = gb.add_material("CAT_Cush", hex255("#fff4df"), roughness=0.84)
     cyl(gb, "CAT_TopBed",   root, 0.96, 1.06, 0.34, (0.0, 4.02, -0.45), m_pink, 20)
     cyl(gb, "CAT_TopCush",  root, 0.82, 0.84, 0.14, (0.0, 4.18, -0.45), m_cush, 18)
     cyl(gb, "CAT_Hammock",  root, 0.62, 0.42, 0.28, (0.0, 1.85,  0.48), m_pink, 16)
-    sph(gb, "CAT_PawPad",   root, 0.22, (0.0, 0.32, 1.38), m_pink, (1.15, 0.9, 0.35))
+    sph(gb, "CAT_PawPad",   root, 0.20, (0.0, 0.24, 1.40), m_pink, (0.24, 0.18, 0.08))
+    for px, py in ((-0.16, 0.36), (0.0, 0.42), (0.16, 0.36)):
+        sph(gb, f"CAT_Toe_{px}", root, 0.07, (px, py, 1.41), m_pink, (0.07, 0.08, 0.06))
     cyl(gb, "CAT_Rod",      root, 0.03, 0.03, 0.72, (-1.05, 2.52, 0.42), m_gold, 8, quat=euler_xyz_to_quat(0.42, 0, 0.22))
     cyl(gb, "CAT_Cord",     root, 0.025, 0.025, 0.72, (-1.05, 1.72, 0.56), m_gold, 8)
     sph(gb, "CAT_YarnBall", root, 0.26, (-1.05, 1.30, 0.56), m_gold)
@@ -334,9 +336,11 @@ def export_briggs_penthouse():
         box(gb, f"BP_Pil2_{px}", root, (0.20, 2.38, 0.20), (px, 4.62, 1.48), m_gold, 0.03)
     for y, w in ((1.92, 3.4), (4.62, 2.6), (6.78, 1.6)):
         box(gb, f"BP_Win_{y}", root, (w, 1.05, 0.14), (0, y, 1.92 if y < 3 else (1.52 if y < 5 else 1.12)), m_cyan, 0.02)
-    # Giant spinning diamond crown spire atop Penthouse!
-    cyl(gb, "BP_CrownB", root, 0.88, 1.05, 0.42, (0, 7.82, 0), m_gold, 16)
-    sph(gb, "BP_Diamond", root, 0.72, (0, 8.76, 0), m_gem, (0.64, 1.02, 0.64))
+    # Giant faceted spinning diamond crown spire atop Penthouse!
+    cyl(gb, "BP_CrownB",  root, 0.88, 1.05, 0.42, (0, 7.82, 0), m_gold, 16)
+    diam = gb.add_node("BP_Diamond", parent=root, translation=[0.0, 8.76, 0.0])
+    cyl(gb, "BP_DiamTop", diam, 0.64, 0.04, 0.86, (0,  0.42, 0), m_gem, 6)
+    cyl(gb, "BP_DiamBot", diam, 0.04, 0.64, 0.72, (0, -0.35, 0), m_gem, 6)
 
     out = os.path.join(OUT_DIR, "briggs_penthouse_v7.glb")
     gb.save_glb(out); validate_prop_glb(out)
@@ -394,22 +398,22 @@ def export_royal_sky_castle():
 # =============================================================================
 def export_tiny_raincloud():
     gb = GLBBuilder("TinyRaincloud_v7")
-    m_cld  = gb.add_material("CLD_Dark", hex255("#50607a"), roughness=0.82)
-    m_cld2 = gb.add_material("CLD_Mid",  hex255("#6c7e9c"), roughness=0.78)
-    m_drop = gb.add_material("CLD_Drop", hex255("#6cd4ff"), roughness=0.15, emissive255=(55, 150, 220))
+    m_cld  = gb.add_material("CLD_Dark", hex255("#3a4860"), roughness=0.84)
+    m_cld2 = gb.add_material("CLD_Mid",  hex255("#586a88"), roughness=0.78)
+    m_drop = gb.add_material("CLD_Drop", hex255("#58d0ff"), roughness=0.14, emissive255=(45, 155, 235))
 
     root = gb.add_node("TinyRaincloud_v7")
     for idx, (x, y, z, r, m) in enumerate([
-        (0.0, 0.35, 0.0, 0.62, m_cld2),
-        (-0.56, 0.22, 0.08, 0.46, m_cld),
-        ( 0.56, 0.24, -0.05, 0.48, m_cld),
-        (-0.26, 0.55, -0.06, 0.42, m_cld2),
-        ( 0.28, 0.52,  0.08, 0.40, m_cld2),
+        (0.0,  0.34,  0.0,  0.66, m_cld2),
+        (-0.62, 0.20,  0.08, 0.50, m_cld),
+        ( 0.62, 0.22, -0.05, 0.52, m_cld),
+        (-0.28, 0.58, -0.06, 0.46, m_cld2),
+        ( 0.30, 0.54,  0.08, 0.44, m_cld2),
+        ( 0.0,  0.14,  0.22, 0.48, m_cld),
     ]):
         sph(gb, f"CLD_Puff_{idx}", root, r, (x, y, z), m)
-    # 6 hanging comical 3D teardrops!
-    for k, (dx, dy, dz) in enumerate([(-0.42, -0.45, 0.12), (-0.14, -0.78, -0.10), (0.18, -0.42, 0.14), (0.44, -0.82, 0.04), (0.0, -1.15, 0.06), (-0.30, -1.08, -0.06)]):
-        cyl(gb, f"CLD_Drop_{k}", root, 0.09, 0.02, 0.26, (dx, dy, dz), m_drop, 10)
+    for k, (dx, dy, dz) in enumerate([(-0.46, -0.38, 0.12), (-0.16, -0.68, -0.10), (0.18, -0.36, 0.14), (0.46, -0.70, 0.04), (0.0, -0.96, 0.06), (-0.32, -0.88, -0.06)]):
+        cyl(gb, f"CLD_Drop_{k}", root, 0.08, 0.02, 0.24, (dx, dy, dz), m_drop, 10)
 
     out = os.path.join(OUT_DIR, "tiny_raincloud_v7.glb")
     gb.save_glb(out); validate_prop_glb(out)

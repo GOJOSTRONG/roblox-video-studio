@@ -42,7 +42,7 @@ renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = FAST_SHADOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.16;
+renderer.toneMappingExposure = 1.07;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
@@ -74,10 +74,10 @@ const loadTex = (url) => new Promise((res, rej) => {
 // GOLDEN-HOUR 3-POINT + BACK RIM LIGHTING & PROCEDURAL STORYBOOK TEXTURES
 // =============================================================================
 
-const hemi = new THREE.HemisphereLight('#fff7e6', '#58785e', 1.18);
+const hemi = new THREE.HemisphereLight('#fff3dc', '#4a6b54', 1.02);
 scene.add(hemi);
 
-const sunLight = new THREE.DirectionalLight('#fff1cc', 2.08);
+const sunLight = new THREE.DirectionalLight('#ffefc6', 2.18);
 sunLight.position.set(14, 23, 16);
 sunLight.castShadow = true;
 const sRes = FAST_SHADOW ? 512 : 1024;
@@ -113,14 +113,14 @@ function makeGrassTownTex() {
 function makePlazaStoneTex() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#d4c8b4'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = '#9e8c74'; g.fillRect(0, 0, 512, 512);
   for (let row = 0; row < 10; row++) {
     const off = (row % 2) * 26;
     for (let col = -1; col < 10; col++) {
-      const cols = ['#ece2d0', '#dfd2bc', '#f4ecdc'];
+      const cols = ['#dfceb6', '#cfb99c', '#e8dac4'];
       g.fillStyle = cols[(row * 13 + col * 19 + 40) % 3];
       g.fillRect(col * 52 + off + 3, row * 52 + 3, 46, 46);
-      g.fillStyle = 'rgba(255,255,255,0.28)';
+      g.fillStyle = 'rgba(255,250,240,0.26)';
       g.fillRect(col * 52 + off + 3, row * 52 + 3, 46, 5);
     }
   }
@@ -223,20 +223,20 @@ let lastFocusPt = new THREE.Vector3(0, 2.2, 0);
 let currentActiveChars = [];
 let activeTalkingNow = 0;
 
-// Unbroken 3-Phase Continuous Aerial Drone Splines (High Town -> Canal/Fountain -> Standing Gary!)
+// Unbroken 3-Phase Continuous Aerial Drone Splines (High Town -> Canal/Fountain -> Standing Gary + Box!)
 const DRONE_CAM_CURVE = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-19.5, 18.8, 22.0),
   new THREE.Vector3( -6.0, 14.5, 25.5),
   new THREE.Vector3( 12.5, 11.2, 17.0),
-  new THREE.Vector3(  6.5,  6.2, 13.5),
-  new THREE.Vector3( -0.65, 2.75, 11.4), // Exact s02_gary_box handoff point!
+  new THREE.Vector3(  6.2,  6.4, 15.2),
+  new THREE.Vector3( -0.35, 2.90, 13.4), // Exact s02_gary_box handoff point (full Gary + Box!)
 ]);
 const DRONE_LOOK_CURVE = new THREE.CatmullRomCurve3([
   new THREE.Vector3( 0.0, 2.6, -12.0),
   new THREE.Vector3(-1.2, 2.4,  -6.5),
   new THREE.Vector3( 1.2, 2.2,  -4.5),
-  new THREE.Vector3(-0.3, 2.0,   1.8),
-  new THREE.Vector3(-0.55, 1.85, 4.8),   // Exact s02_gary_box focus point!
+  new THREE.Vector3(-0.2, 2.0,   1.8),
+  new THREE.Vector3(-0.30, 1.65, 4.6),   // Exact s02_gary_box focus point!
 ]);
 
 // =============================================================================
@@ -403,8 +403,10 @@ function attachPhoneCloseToHands(phone, rig, tiltX = -0.28, forwardPush = 0.015,
   phone.rotateY(Math.PI);
   phone.rotateX(tiltX);
   phone.visible = true;
+  // Measure true inner-palm-to-phone-edge gap (subtracting inner fist half-widths ~0.27m from socket centers!)
   const actualW = (phone.userData.baseW || 0.65) * fitScaleX;
-  return Math.max(0, (palmDist - actualW) * 0.5);
+  const innerPalmSpan = Math.max(0, palmDist - 0.27);
+  return Math.max(0, (innerPalmSpan - actualW) * 0.5);
 }
 
 function wrapChefCat3D(gltfScene) {
@@ -988,9 +990,9 @@ function updateSceneAt(t) {
     const bob = placeChar('bob', -6.8, 0, -2.5, 0.35, 'grin', t); bob.poseStandingPhone(t, { intensity: 0.7 }); attachPhoneCloseToHands(PHONES.bob, bob);
     const prl = placeChar('pearl', 6.8, 0, -2.2, -0.35, 'sparkle', t); prl.poseStandingPhone(t, { intensity: 0.8, mood: 'flex' }); attachPhoneCloseToHands(PHONES.pearl, prl);
 
-    const g = placeChar('gary', -1.85, 0, 5.2, 0.18, u > 0.72 ? 'sad' : 'chill', t, { lookX: 0.2, talk: u > 0.78 ? activeTalkingNow : 0 });
+    const g = placeChar('gary', -1.45, 0, 5.1, 0.20, u > 0.72 ? 'sad' : 'chill', t, { lookX: 0.2, talk: u > 0.78 ? activeTalkingNow : 0 });
     g.poseAwkwardShrug(t);
-    showHouse('box', 0.65, 0, 4.4, 1.05, -0.18);
+    showHouse('box', 0.85, 0, 4.4, 0.98, -0.22);
 
     if (t >= SYNC.t_hook_boom - 0.35) {
       const dropAge = Math.max(0, t - (SYNC.t_hook_boom - 0.35));
@@ -1015,12 +1017,12 @@ function updateSceneAt(t) {
     const canRoll  = easeOut(clamp((u - 0.46) / 0.38));
 
     const expr = u < 0.34 ? 'sad' : (u < 0.62 ? 'shock' : 'annoyed');
-    const g = placeChar('gary', -1.85, 0, 5.2, 0.18, expr, t, {
+    const g = placeChar('gary', -1.45, 0, 5.1, 0.20, expr, t, {
       lookX: u > 0.34 ? 0.55 : 0.0, lookY: u > 0.48 ? 0.46 : 0.0, talk: activeTalkingNow,
     });
     g.poseAwkwardShrug(t);
 
-    const bh = showHouse('box', 0.65, 0, 4.4, 1.05, -0.18, flapFall > 0.05 && flapFall < 0.95 ? 0.07 : 0, t);
+    const bh = showHouse('box', 0.85, 0, 4.4, 0.98, -0.22, flapFall > 0.05 && flapFall < 0.95 ? 0.07 : 0, t);
     if (bh.doorFlap) {
       bh.doorFlap.rotation.set(flapFall * 1.48, 0.65 * (1 - flapFall), 0.06);
       bh.doorFlap.position.set(-1.45 + flapFall * 0.65, lerp(0.88, 0.08, flapFall), lerp(1.18, 1.75, flapFall));
@@ -1031,7 +1033,7 @@ function updateSceneAt(t) {
     }
 
     const shockRoll = (u > 0.34 && u < 0.62) ? Math.sin((u - 0.34) / 0.28 * Math.PI) * 0.025 : 0;
-    smoothGlideCamera(u, [-0.65, 2.75, 11.4], [-0.45, 2.42, 9.8], [-0.55, 1.85, 4.8], [-0.45, 1.62, 4.8], t, shockRoll);
+    smoothGlideCamera(u, [-0.35, 2.90, 13.4], [-0.20, 2.65, 12.2], [-0.30, 1.65, 4.6], [-0.25, 1.55, 4.6], t, shockRoll);
 
   } else if (t < SYNC.t_hooks_start) {
     // --- ACT 3A: STANDING VS BACON BOB — BOB WINS & COZY COTTAGE DROPS FROM THE SKY! ---
@@ -1047,25 +1049,25 @@ function updateSceneAt(t) {
     const bDrop   = (f.p2.dropAgo !== undefined && f.p2.dropAgo < 0.12) ? (1 - f.p2.dropAgo / 0.12) : 0;
 
     const gExpr = f.p1.over ? 'shock' : (gFlinch > 0.1 ? 'flinch' : (f.p1.danger ? 'panic' : 'focus'));
-    const g = placeChar('gary', -1.65, 0, 1.4, 0.22, gExpr, t, { lookY: 0.42 });
+    const g = placeChar('gary', -1.35, 0, 1.4, 0.22, gExpr, t, { lookY: 0.42 });
     g.poseStandingPhone(t, { intensity: f.p1.over ? 0.2 : 1.1, mood: f.p1.over ? 'slump' : 'play', flinch: gFlinch, dropTap: gDrop });
     attachPhoneCloseToHands(PHONES.gary, g, -0.28, 0.015, gDrop);
 
     const bExpr = f.p1.over ? 'hype' : (f.p2.clrAgo < 0.30 ? 'grin' : 'focus');
-    const bob = placeChar('bob', 1.65, 0, 1.2, -0.22, bExpr, t, { lookY: f.p1.over ? -0.1 : 0.40 });
+    const bob = placeChar('bob', 1.35, 0, 1.2, -0.22, bExpr, t, { lookY: f.p1.over ? -0.1 : 0.40 });
     if (f.p1.over) {
       bob.poseCheer(t);
       const koAge = Math.max(0, lt - (sim.winT || 2.8));
       const dropY = lerp(8.5, 0.0, easeOut(clamp(koAge / 0.38)));
-      showHouse('cottage', 2.4, dropY, -2.8, 0.92, -0.22, 0, t, Math.max(0, koAge - 0.34));
-      if (koAge > 0.30) showSparkleBurst(t, 2.4, 1.2, -2.8, 22, 3.0);
+      showHouse('cottage', 2.2, dropY, -2.8, 0.90, -0.22, 0, t, Math.max(0, koAge - 0.34));
+      if (koAge > 0.30) showSparkleBurst(t, 2.2, 1.2, -2.8, 22, 3.0);
     } else {
       bob.poseStandingPhone(t, { intensity: 1.2, pump: f.p2.clrAgo < 0.25 ? 0.6 : 0, dropTap: bDrop });
       attachPhoneCloseToHands(PHONES.bob, bob, -0.28, 0.015, bDrop);
     }
-    showHouse('box', -2.6, 0, -2.4, 0.85, 0.25, gFlinch * 0.12, t);
+    showHouse('box', -2.3, 0, -2.4, 0.84, 0.25, gFlinch * 0.12, t);
 
-    smoothGlideCamera(u, [-1.4, 3.1, 10.2], [0.25, 2.85, 8.6], [-0.3, 0.98, 0.8], [0.1, 0.90, 0.8], t);
+    smoothGlideCamera(u, [-1.0, 3.15, 11.4], [0.20, 2.95, 10.6], [-0.15, 0.98, 0.8], [0.05, 0.90, 0.8], t);
     overlayJob = () => {
       const a = u > 0.86 ? (1 - (u - 0.86) / 0.14) : 1;
       drawCompact2ScreenOverlay(f, { leftLabel: 'GARY', rightLabel: 'BACON BOB', leftAccent: '#58d5ff', rightAccent: '#f27834', alpha: a });
@@ -1082,16 +1084,16 @@ function updateSceneAt(t) {
     const f = getSimFrame(sim, lt);
     const gFlinch = f.p1.hitAgo < 0.28 ? (1 - f.p1.hitAgo / 0.28) : 0;
 
-    const g = placeChar('gary', -1.65, 0, 1.4, 0.24, f.p1.over ? 'sad' : (gFlinch > 0.1 ? 'flinch' : 'annoyed'), t, { lookY: 0.42 });
+    const g = placeChar('gary', -1.35, 0, 1.4, 0.24, f.p1.over ? 'sad' : (gFlinch > 0.1 ? 'flinch' : 'annoyed'), t, { lookY: 0.42 });
     g.poseStandingPhone(t, { intensity: f.p1.over ? 0.2 : 1.0, mood: f.p1.over ? 'slump' : 'play', flinch: gFlinch });
     attachPhoneCloseToHands(PHONES.gary, g);
 
-    const hk = placeChar('hooks', 1.65, 0, 1.2, -0.24, f.p1.over ? 'laugh' : 'smug', t, { lookY: 0.38 });
+    const hk = placeChar('hooks', 1.35, 0, 1.2, -0.24, f.p1.over ? 'laugh' : 'smug', t, { lookY: 0.38 });
     hk.poseHookPhone(t);
     attachPhoneCloseToHands(PHONES.hooks, hk, -0.24, 0.03);
-    showHouse('box', -2.6, 0, -2.5, 0.88, 0.22, gFlinch * 0.14, t);
+    showHouse('box', -2.3, 0, -2.5, 0.86, 0.22, gFlinch * 0.14, t);
 
-    smoothGlideCamera(u, [2.2, 3.10, 9.8], [-0.25, 2.80, 8.4], [0.5, 1.00, 0.9], [0.0, 0.92, 0.9], t);
+    smoothGlideCamera(u, [1.6, 3.15, 11.4], [-0.20, 2.95, 10.6], [0.2, 1.00, 0.9], [0.0, 0.92, 0.9], t);
     overlayJob = () => {
       const a = u > 0.86 ? (1 - (u - 0.86) / 0.14) : 1;
       drawCompact2ScreenOverlay(f, { leftLabel: 'GARY', rightLabel: 'CAPT. HOOKS', leftAccent: '#58d5ff', rightAccent: '#48b8ff', alpha: a });
@@ -1243,10 +1245,10 @@ function updateSceneAt(t) {
 
     if (isTapeDetail) {
       const ut = clamp((t - SYNC.t_tape_clue) / Math.max(0.1, s6.start - SYNC.t_tape_clue));
-      smoothGlideCamera(ut, [-0.5, 2.45, 7.6], [-1.35, 2.05, 5.4], [-0.95, 1.55, 2.1], [-1.45, 1.62, 2.0], t);
+      smoothGlideCamera(ut, [-0.5, 2.55, 8.6], [-1.15, 2.22, 7.2], [-0.95, 1.72, 2.1], [-1.30, 1.76, 2.0], t);
     } else {
       const ub = clamp((t - s5.start) / Math.max(0.1, SYNC.t_tape_clue - s5.start));
-      smoothGlideCamera(ub, [0.9, 3.2, 11.4], [-0.2, 3.05, 10.2], [0.0, 1.95, 0.4], [0.0, 1.88, 0.4], t);
+      smoothGlideCamera(ub, [0.9, 3.2, 12.2], [-0.2, 3.05, 11.2], [0.0, 1.95, 0.4], [0.0, 1.88, 0.4], t);
     }
 
   } else if (isSplitHighlight) {
@@ -1332,24 +1334,24 @@ function updateSceneAt(t) {
     } else if (isP2 && tf.simT >= tM1) {
       garyHouseKey = 'cottage'; garyHouseScale = 0.90; garyUpAge = tf.simT - tM1;
     }
-    showHouse(garyHouseKey, -3.55, 0, -4.4, garyHouseScale, 0.14, gFlinch * 0.16, t, garyUpAge);
+    showHouse(garyHouseKey, -3.25, 0, -4.6, garyHouseScale * 1.06, 0.16, gFlinch * 0.16, t, garyUpAge);
     if (garyUpAge < 0.75) {
       upgradeBeamMesh.visible = true;
-      upgradeBeamMesh.position.set(-3.55, 10.5, -4.4);
+      upgradeBeamMesh.position.set(-3.25, 10.5, -4.6);
       upgradeBeamMesh.material.opacity = (1 - garyUpAge / 0.75) * 0.38;
-      showSparkleBurst(t, -3.55, 1.5, -4.4, 28, 3.4);
+      showSparkleBurst(t, -3.25, 1.5, -4.6, 28, 3.4);
     }
 
     const sentProg = clamp((tf.p1.sent || 0) / 14.0);
     const briggsScale = lerp(0.84, 0.38, sentProg);
-    showHouse('penthouse', 3.55, 0, -4.5, briggsScale, -0.14, bFlinch * 0.25, t);
+    showHouse('penthouse', 3.25, 0, -4.6, briggsScale, -0.16, bFlinch * 0.25, t);
 
     // REAL 3D TETROMINO PROJECTILES LAUNCHING FROM ATTACKER'S PHONE ACROSS THE 3D ARENA!
     let tIdx = 0;
     for (const bolt of (tf.bolts || [])) {
       const bu = clamp((tf.simT - bolt.t0) / Math.max(0.05, bolt.dur));
       const xStart = bolt.from === 1 ? -2.75 : 2.75;
-      const xEnd   = bolt.to === 1 ? -3.40 : 3.40;
+      const xEnd   = bolt.to === 1 ? -3.20 : 3.20;
       const zEnd   = -2.2;
       for (let k = 0; k < Math.min(2, bolt.count || 1); k++) {
         if (tIdx >= tetrominoProjectiles.length) break;
@@ -1362,9 +1364,9 @@ function updateSceneAt(t) {
     }
 
     if (inDrop) {
-      camera.position.set(-2.95, 2.38, 5.1); lastFocusPt.set(-3.0, 2.28, 0.8);
+      camera.position.set(-2.95, 2.38, 5.4); lastFocusPt.set(-3.0, 2.28, 0.8);
     } else if (isSlomo && tf.focusSide === 1) {
-      camera.position.set(-2.25, 2.65, 7.8); lastFocusPt.set(-2.65, 2.15, 0.2);
+      camera.position.set(-0.95, 2.85, 10.6); lastFocusPt.set(-1.15, 2.25, -1.2);
     } else {
       camera.position.set(Math.sin(t * 0.72) * 0.32, 3.05, 11.8); lastFocusPt.set(0.0, 2.08, -0.4);
     }
@@ -1459,8 +1461,8 @@ function updateSceneAt(t) {
       b.poseRainShiver(t);
       showHouse('box', 1.25, 0, 1.35, 1.04, -0.26);
 
-      const cldY = 4.55 + Math.sin(t * 3.4) * 0.08;
-      showHouse('raincloud', -0.95, cldY, 2.15, 1.18, Math.sin(t * 1.2) * 0.12);
+      const cldY = 3.62 + Math.sin(t * 3.4) * 0.07;
+      showHouse('raincloud', -0.95, cldY, 2.15, 1.16, Math.sin(t * 1.2) * 0.12);
       for (let i = 0; i < rainDrops.length; i++) {
         const d = rainDrops[i], du = d.userData;
         d.visible = true;
@@ -1468,10 +1470,10 @@ function updateSceneAt(t) {
         d.position.set(-0.95 + du.ox * 0.85, lerp(cldY - 0.1, 0.18, prog), 2.15 + du.oz * 0.85);
       }
 
-      showHouse('castle', 3.6, 2.2 + Math.sin(t * 2.0) * 0.16, -9.8, 0.88, -0.24);
+      showHouse('castle', 3.4, 2.1 + Math.sin(t * 2.0) * 0.16, -9.8, 0.86, -0.24);
       const g = placeChar('gary', -3.6, 0, -2.5, 0.32, 'hype', t); g.poseCheer(t);
 
-      smoothGlideCamera(uR, [0.55, 3.15, 9.8], [-0.25, 2.85, 8.2], [-0.15, 2.20, 1.6], [-0.35, 2.15, 1.7], t);
+      smoothGlideCamera(uR, [0.45, 3.25, 11.4], [-0.20, 3.05, 10.4], [-0.15, 2.35, 1.6], [-0.25, 2.30, 1.7], t);
     }
   }
 
@@ -1548,10 +1550,10 @@ window.renderDetailShot = (mode) => {
       camera.position.set(1.65, 2.25, 3.65); lastFocusPt.set(0.15, 1.92, 0.38);
     },
     animated_faces_trio: () => {
-      placeChar('gary',   -2.1, 0, 0,  0.10, 'sparkle', 0.8).resetPose(0.8);
-      placeChar('briggs',  0.0, 0, 0,  0.00, 'horror',  1.4).resetPose(1.4);
-      placeChar('pearl',   2.1, 0, 0, -0.10, 'laugh',   2.1).resetPose(2.1);
-      camera.position.set(0, 2.55, 7.6); lastFocusPt.set(0, 2.35, 0);
+      placeChar('gary',   -1.75, 0, 0,  0.10, 'sparkle', 0.8).resetPose(0.8);
+      placeChar('briggs',  0.00, 0, 0,  0.00, 'horror',  1.4).resetPose(1.4);
+      placeChar('pearl',   1.75, 0, 0, -0.10, 'laugh',   2.1).resetPose(2.1);
+      camera.position.set(0, 2.55, 11.4); lastFocusPt.set(0, 2.15, 0);
     },
     v7_box: () => {
       showHouse('box', 0, 0, 0, 1.15, -0.25);
@@ -1582,12 +1584,12 @@ window.renderDetailShot = (mode) => {
     briggs_raincloud: () => {
       const b = placeChar('briggs', -0.7, 0, 0.8, 0.14, 'horror', 2.2); b.poseRainShiver(2.2);
       showHouse('box', 1.3, 0, 0.2, 0.95, -0.28);
-      showHouse('raincloud', -0.7, 4.5, 0.8, 1.18, 0.05);
+      showHouse('raincloud', -0.7, 3.60, 0.8, 1.14, 0.05);
       for (let i = 0; i < rainDrops.length; i++) {
         const d = rainDrops[i], du = d.userData; d.visible = true;
-        d.position.set(-0.7 + du.ox * 0.8, lerp(4.3, 0.4, i / rainDrops.length), 0.8 + du.oz * 0.8);
+        d.position.set(-0.7 + du.ox * 0.8, lerp(3.4, 0.35, i / rainDrops.length), 0.8 + du.oz * 0.8);
       }
-      camera.position.set(0.2, 2.75, 7.2); lastFocusPt.set(0.0, 2.25, 0.5);
+      camera.position.set(0.2, 2.85, 8.8); lastFocusPt.set(0.0, 2.35, 0.5);
     },
   };
   if (map[mode]) map[mode]();
