@@ -178,26 +178,29 @@ function drawCrackedPhoneScreen(fctx, t, revealU) {
   if (flicker > 0.05) {
     fctx.save();
     fctx.globalAlpha = flicker;
-    fctx.fillStyle = '#ff3850';
-    fctx.font = '900 72px "Trebuchet MS", sans-serif';
-    fctx.textAlign = 'center'; fctx.textBaseline = 'middle';
-    fctx.shadowColor = '#ff2040'; fctx.shadowBlur = 22;
-    fctx.fillText('11:59', 256, 108);
 
-    const grinAlpha = clamp((revealU - 0.20) / 0.42);
+    // 1. THE GIANT GLOWING GRIN MATERIALIZING INSIDE THE CRACKED GLASS!!
+    const grinAlpha = clamp((revealU - 0.18) / 0.40);
     if (grinAlpha > 0.02) {
       fctx.save();
       fctx.globalAlpha = grinAlpha * flicker;
-      fctx.translate(0, 48);
-      fctx.scale(1.0, 0.86);
-      drawMonsterGrinFace(fctx, t, { widen: clamp((revealU - 0.30) / 0.55), eyeJitter: 1.4 });
+      fctx.translate(0, 96);
+      fctx.scale(1.0, 0.78);
+      drawMonsterGrinFace(fctx, t, { widen: clamp((revealU - 0.28) / 0.52), eyeJitter: 1.4 });
       fctx.restore();
     }
+
+    // 2. Eerie glowing crimson 11:59 curfew clock drawn ON TOP cleanly at top of screen!
+    fctx.fillStyle = '#ff3850';
+    fctx.font = '900 76px "Trebuchet MS", sans-serif';
+    fctx.textAlign = 'center'; fctx.textBaseline = 'middle';
+    fctx.shadowColor = '#ff2040'; fctx.shadowBlur = 24;
+    fctx.fillText('11:59', 256, 76);
     fctx.restore();
   }
 
   fctx.save();
-  fctx.strokeStyle = 'rgba(210, 232, 255, 0.52)';
+  fctx.strokeStyle = 'rgba(210, 232, 255, 0.55)';
   fctx.lineWidth = 3;
   const cx = 365, cy = 148;
   for (let i = 0; i < 9; i++) {
@@ -443,10 +446,11 @@ function wrapStandingRig(gltfScene, name, charKey, opts = {}) {
     },
     poseRelief(t) {
       rig.resetPose(t);
-      if (torso) torso.rotation.x = -0.06;
-      if (armL) armL.rotation.set(-0.32, 0, 0.22);
-      if (armR) armR.rotation.set(-0.32, 0, -0.22);
-      if (head) head.rotation.x = -0.10;
+      const bob = Math.sin(t * 2.2) * 0.02;
+      if (torso) torso.rotation.set(-0.04 + bob, 0, 0);
+      if (armL) armL.rotation.set(0.08, 0,  0.14);
+      if (armR) armR.rotation.set(0.08, 0, -0.14);
+      if (head) head.rotation.set(-0.06, Math.sin(t * 1.4) * 0.04, 0);
     },
   };
   return rig;
@@ -782,9 +786,9 @@ function makeMidnightTownAndBedrooms(templates, clockGlb, townhouseGlb) {
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.42, 0.52, 14), BEDROOM_SHADE_MAT); shade.position.set(3.45, 1.98, -1.95); lampG.add(shade);
   room.add(lampG);
 
-  // Distant dark rooftop silhouette visible OUTSIDE the bedroom window!
-  const outBg = new THREE.Mesh(new THREE.BoxGeometry(24, 14, 2.0), new THREE.MeshStandardMaterial({ color: '#101626', roughness: 0.90 }));
-  outBg.position.set(0, 3.0, -14.5); outBg.name = 'SkyDome_FarRoof'; room.add(outBg);
+  // Distant low midnight skyline silhouette OUTSIDE window (leaves upper starry sky & golden sunrise clearly visible!)
+  const outBg = new THREE.Mesh(new THREE.BoxGeometry(26, 4.6, 2.0), new THREE.MeshStandardMaterial({ color: '#10182b', roughness: 0.90 }));
+  outBg.position.set(0, 0.4, -15.5); outBg.name = 'SkyDome_FarRoof'; room.add(outBg);
 
   room.visible = false;
   scene.add(room); SETS.bedroom = room;
@@ -801,10 +805,10 @@ function makeMidnightTownAndBedrooms(templates, clockGlb, townhouseGlb) {
 }
 
 const ROOM_THEMES = {
-  gary:   { wall: '#384a68', blanket: '#284a7a', curtain: '#2a3954' },
-  briggs: { wall: '#462666', blanket: '#7a2038', curtain: '#581c48' },
-  pearl:  { wall: '#2c5860', blanket: '#9e446c', curtain: '#3c6870' },
-  tom:    { wall: '#663c32', blanket: '#c8a878', curtain: '#72302c' },
+  gary:   { wall: '#465c80', blanket: '#345e98', curtain: '#384b6e' },
+  briggs: { wall: '#5c3482', blanket: '#962c48', curtain: '#6e265c' },
+  pearl:  { wall: '#386e78', blanket: '#b85680', curtain: '#4a7e88' },
+  tom:    { wall: '#7c4c40', blanket: '#d8ba88', curtain: '#8c3c36' },
 };
 
 function activateBedroom(themeKey, lampStrength = 1.0, flicker = false, t = 0, sashLift = 0.0) {
@@ -1042,25 +1046,25 @@ function updateSceneAt(t) {
 
     if (clipIdx === 0) {
       // Clip 1: Pitch-black thin Monster pressing its giant glowing grin against Briggs' dark bedroom window!
-      activateBedroom('briggs', 0.12, true, t, 0.0);
-      skyDomeMesh.material = skyPitchMat; scene.fog = new THREE.FogExp2('#03050c', 0.028);
-      hemi.intensity = 0.24; moonLight.intensity = 0.45; rimLight.intensity = 0.55;
-      const b = placeChar('briggs', -1.25, 0, 1.35, 0.28, 'horror', t, { lookX: 0.4 }); b.poseTurnInHorror(t);
-      placeMonster(0.45, -0.20, -3.75, -0.10, t, { widen: 1.0, reach: 0.72 });
-      phoneFaceLight.intensity = 0.9; phoneFaceLight.color.set('#b478ff'); phoneFaceLight.position.set(-1.0, 1.7, 2.3);
-      smoothGlideCamera(cu, [0.1, 2.55, 6.2], [0.25, 2.75, 4.4], [0.25, 2.75, -3.0], [0.35, 2.95, -3.5], t, -0.025);
+      activateBedroom('briggs', 0.22, true, t, 0.0);
+      skyDomeMesh.material = skyPitchMat; scene.fog = new THREE.FogExp2('#040712', 0.024);
+      hemi.intensity = 0.34; moonLight.intensity = 0.55; rimLight.intensity = 0.65;
+      const b = placeChar('briggs', -1.05, 0, 1.35, 0.28, 'horror', t, { lookX: 0.4 }); b.poseTurnInHorror(t);
+      placeMonster(0.55, -0.20, -3.72, -0.10, t, { widen: 1.0, reach: 0.72 });
+      phoneFaceLight.intensity = 1.1; phoneFaceLight.color.set('#b478ff'); phoneFaceLight.position.set(-0.9, 1.7, 2.3);
+      smoothGlideCamera(cu, [-0.15, 2.55, 7.8], [0.05, 2.65, 6.4], [-0.15, 2.35, -1.6], [0.05, 2.55, -2.5], t, -0.022);
     } else if (clipIdx === 1) {
       // Clip 2: Chef Cat hissing inside Gary's bedroom as long pitch-black claws pry the window open!
-      activateBedroom('gary', 0.35, true, t, 0.45 + cu * 0.35);
-      skyDomeMesh.material = skyNightMat; scene.fog = new THREE.FogExp2('#050918', 0.022);
-      hemi.intensity = 0.36; moonLight.intensity = 0.72; rimLight.intensity = 0.78;
-      const g = placeChar('gary', -1.45, 0, 1.55, 0.30, 'horror', t); g.poseStandingPhone(t, { tremble: 1.0 });
+      activateBedroom('gary', 0.48, true, t, 0.45 + cu * 0.35);
+      skyDomeMesh.material = skyNightMat; scene.fog = new THREE.FogExp2('#060b1d', 0.018);
+      hemi.intensity = 0.46; moonLight.intensity = 0.85; rimLight.intensity = 0.82;
+      const g = placeChar('gary', -1.10, 0, 1.55, 0.28, 'horror', t); g.poseStandingPhone(t, { tremble: 1.0 });
       attachPhoneCloseToHands(PHONES.gary, g, -0.28, 0.015, 0.95);
-      const cat = CHARS.chefCat; cat.root.visible = true; cat.root.position.set(1.25, 0, 1.35); cat.root.rotation.set(0, -2.5, 0);
+      const cat = CHARS.chefCat; cat.root.visible = true; cat.root.position.set(1.35, 0, 1.35); cat.root.rotation.set(0, -2.5, 0);
       cat.setWinFace(false); cat.tail.rotation.z = Math.sin(t * 20) * 0.48; currentActiveChars.push(cat);
-      placeMonster(0.15, -0.15, -3.45 + cu * 0.55, -0.05, t, { widen: 0.95, reach: 0.95 });
-      phoneFaceLight.intensity = 2.4; phoneFaceLight.color.set('#68d8ff'); phoneFaceLight.position.set(-1.2, 1.9, 2.4);
-      smoothGlideCamera(cu, [0.2, 2.35, 6.6], [-0.15, 2.55, 5.4], [0.0, 2.35, -1.8], [0.0, 2.55, -2.6], t, 0.024);
+      placeMonster(0.35, -0.15, -3.45 + cu * 0.55, -0.08, t, { widen: 0.95, reach: 0.95 });
+      phoneFaceLight.intensity = 2.6; phoneFaceLight.color.set('#68d8ff'); phoneFaceLight.position.set(-1.0, 1.9, 2.4);
+      smoothGlideCamera(cu, [0.0, 2.45, 7.8], [-0.15, 2.55, 6.8], [-0.1, 2.25, -1.4], [-0.05, 2.35, -2.0], t, 0.022);
     } else if (clipIdx === 2) {
       // Clip 3: Blinding 3D Tetromino Light Spears slamming the pitch-black Monster out Gary's bedroom window!
       activateBedroom('gary', 1.15, false, t, 0.85);
@@ -1097,8 +1101,8 @@ function updateSceneAt(t) {
     if (u < 0.62) {
       // Part A: Sweeping Aerial Drone over towering 3-story Gothic Townhouses, giant Penthouse, 26m Clocktower & EMPTY streets!
       SETS.town.visible = true;
-      skyDomeMesh.material = skyNightMat; scene.fog = new THREE.FogExp2('#070c1c', 0.015);
-      hemi.intensity = 0.56; moonLight.intensity = 1.12; rimLight.intensity = 0.92;
+      skyDomeMesh.material = skyNightMat; scene.fog = new THREE.FogExp2('#0a1228', 0.011);
+      hemi.intensity = 0.82; moonLight.intensity = 1.52; rimLight.intensity = 1.08;
       setStreetLamps(t, 4, true); phoneFaceLight.intensity = 0;
       // Zero townspeople outside — ONLY the eerie distant pitch-black silhouette lurking alone beneath a streetlamp!
       placeMonster(3.2, 0, -9.2, -0.35, t, { widen: 0.65 });
@@ -1159,16 +1163,16 @@ function updateSceneAt(t) {
     } else {
       // Bedside lamp SNAPS DEAD OFF — Pitch-Black Thin Monster presses its GIANT GLOWING GRIN straight against Briggs' window glass!
       const u = clamp((t - SYNC.t_rumor_grin) / Math.max(0.1, s3.start - SYNC.t_rumor_grin));
-      const b = placeChar('briggs', -1.25, 0, 1.55, 0.28, 'horror', t, { lookX: 0.48 });
+      const b = placeChar('briggs', -1.05, 0, 1.55, 0.28, 'horror', t, { lookX: 0.48 });
       b.poseTurnInHorror(t);
       DROPPED_PHONE.root.visible = true;
       DROPPED_PHONE.root.position.set(-0.35, 0.04, 2.55); DROPPED_PHONE.root.rotation.set(0, 0.45, 0);
       DROPPED_PHONE.updateScreen(t, 0.06);
-      phoneFaceLight.intensity = 0.50; phoneFaceLight.color.set('#6888ff'); phoneFaceLight.position.set(-0.8, 1.4, 2.6);
+      phoneFaceLight.intensity = 0.95; phoneFaceLight.color.set('#7a94ff'); phoneFaceLight.position.set(-0.8, 1.6, 2.6);
 
-      placeMonster(0.45, -0.18, -3.72, -0.08, t, { widen: lerp(0.60, 1.0, u), reach: 0.72 + u * 0.28 });
-      smoothGlideCamera(u, [0.1, 2.55, 6.8], [0.25, 2.75, 4.9], [0.25, 2.55, -2.5], [0.35, 2.85, -3.5], t, -0.024 * u);
-      overlayJob = () => drawHorrorVignette(0.84);
+      placeMonster(0.55, -0.18, -3.72, -0.08, t, { widen: lerp(0.60, 1.0, u), reach: 0.72 + u * 0.28 });
+      smoothGlideCamera(u, [-0.15, 2.60, 8.0], [0.0, 2.65, 6.8], [-0.10, 2.35, -1.5], [0.05, 2.50, -2.2], t, -0.022 * u);
+      overlayJob = () => drawHorrorVignette(0.76);
     }
 
   } else if (t < s4.start) {
@@ -1213,13 +1217,13 @@ function updateSceneAt(t) {
     scene.fog = new THREE.FogExp2(isRev ? '#040610' : '#070e20', isRev ? 0.028 : 0.018);
     hemi.intensity = isRev ? 0.30 : 0.46; moonLight.intensity = isRev ? 0.60 : 0.88; rimLight.intensity = 0.85;
 
-    const g = placeChar('gary', -1.45, 0, 1.65, isRev ? 0.42 : 0.12, isRev ? 'horror' : 'shock', t, {
+    const g = placeChar('gary', -1.10, 0, 1.65, isRev ? 0.36 : 0.12, isRev ? 'horror' : 'shock', t, {
       lookX: isRev ? 0.55 : 0.0, lookY: isRev ? -0.1 : 0.38, talk: !isRev ? activeTalkingNow : 0,
     });
     if (isRev) g.poseTurnInHorror(t);
     else g.poseStandingPhone(t, { intensity: 0.4, tremble: 0.85 });
     attachPhoneCloseToHands(PHONES.gary, g, -0.28, 0.015, 0.95);
-    phoneFaceLight.intensity = 2.6; phoneFaceLight.color.set('#58c8ff'); phoneFaceLight.position.set(-1.3, 1.9, 2.5);
+    phoneFaceLight.intensity = 2.6; phoneFaceLight.color.set('#58c8ff'); phoneFaceLight.position.set(-1.0, 1.9, 2.5);
 
     const cat = CHARS.chefCat; cat.root.visible = true;
     const isHiss = t >= SYNC.t_cat_hiss;
@@ -1228,32 +1232,32 @@ function updateSceneAt(t) {
     cat.setWinFace(false); cat.tail.rotation.z = Math.sin(t * 18) * 0.46; currentActiveChars.push(cat);
 
     const ur = isRev ? clamp((t - SYNC.t_monster_reveal) / Math.max(0.1, s5.start - SYNC.t_monster_reveal)) : 0;
-    placeMonster(lerp(0.85, 0.25, ur), -0.18, lerp(-5.2, -3.62, easeOut(ur)), -0.12, t, {
+    placeMonster(lerp(0.85, 0.45, ur), -0.18, lerp(-5.2, -3.62, easeOut(ur)), -0.12, t, {
       widen: lerp(0.50, 1.0, ur), reach: 0.35 + ur * 0.55,
     });
 
     if (!isRev) {
       const u1 = clamp((t - s4.start) / Math.max(0.1, SYNC.t_monster_reveal - s4.start));
-      smoothGlideCamera(u1, [-0.5, 2.65, 7.6], [-0.3, 2.48, 6.6], [-0.4, 1.85, 0.8], [-0.1, 1.95, 0.2], t);
+      smoothGlideCamera(u1, [-0.5, 2.65, 8.2], [-0.25, 2.52, 7.4], [-0.3, 1.85, 0.8], [-0.1, 1.95, 0.2], t);
     } else {
-      smoothGlideCamera(ur, [-0.2, 2.52, 6.8], [0.15, 2.75, 5.2], [0.1, 2.35, -1.6], [0.25, 2.75, -3.4], t, 0.025 * ur);
+      smoothGlideCamera(ur, [-0.2, 2.55, 7.8], [0.0, 2.65, 6.8], [-0.1, 2.25, -1.2], [0.05, 2.45, -2.2], t, 0.022 * ur);
     }
     overlayJob = () => drawHorrorVignette(isRev ? 0.78 : 0.60);
 
   } else if (isCallbackFlash) {
     // --- 0.35s RAPID CLUE CALLBACK FLASH RIGHT AFTER DEAD SILENCE (BRIGGS' DIM PHONE!) ---
     const cf = clamp((t - drop.end) / 0.36);
-    activateBedroom('briggs', 0.08, false, t, 0.0);
-    skyDomeMesh.material = skyPitchMat; scene.fog = new THREE.FogExp2('#03050c', 0.024);
-    hemi.intensity = 0.28; moonLight.intensity = 0.50;
-    const b = placeChar('briggs', 0.0, 0, 1.45, 0.0, 'horror', t, { lookY: 0.45 });
+    activateBedroom('briggs', 0.25, false, t, 0.0);
+    skyDomeMesh.material = skyPitchMat; scene.fog = new THREE.FogExp2('#040712', 0.022);
+    hemi.intensity = 0.48; moonLight.intensity = 0.78;
+    const b = placeChar('briggs', 0.0, 0, 1.45, 0.0, 'horror', t, { lookY: 0.42 });
     b.poseStandingPhone(t, { mood: 'slump', tremble: 1.0 });
-    attachPhoneCloseToHands(PHONES.briggs, b, -0.28, 0.015, 0.05); // Dim dark 1% phone!
-    phoneFaceLight.intensity = 0.25; phoneFaceLight.color.set('#a868ff'); phoneFaceLight.position.set(0, 1.8, 2.3);
-    smoothGlideCamera(cf, [0.0, 2.15, 4.4], [0.0, 1.95, 3.6], [0.0, 1.85, 1.6], [0.0, 1.75, 1.6], t);
+    attachPhoneCloseToHands(PHONES.briggs, b, -0.28, 0.015, 0.06); // Dim dark 1% phone!
+    phoneFaceLight.intensity = 1.25; phoneFaceLight.color.set('#a878ff'); phoneFaceLight.position.set(0.3, 2.1, 2.8);
+    smoothGlideCamera(cf, [0.45, 2.45, 6.4], [0.25, 2.32, 5.6], [0.0, 2.05, 1.5], [0.0, 2.00, 1.5], t);
     overlayJob = () => {
       ctx.save(); ctx.fillStyle = 'rgba(130, 224, 255, 0.16)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-      drawHorrorVignette(0.70);
+      drawHorrorVignette(0.64);
     };
 
   } else if (isSplitHighlight) {
@@ -1443,13 +1447,13 @@ function updateSceneAt(t) {
       phoneFaceLight.intensity = 2.0 * clamp((uS - 0.10) / 0.25); phoneFaceLight.color.set('#ff3850'); phoneFaceLight.position.set(0.2, 2.3, -2.6);
 
       DROPPED_PHONE.root.visible = true;
-      DROPPED_PHONE.root.position.set(0.20, 1.38, -2.76);
-      DROPPED_PHONE.root.rotation.set(0.52, 0.05, 0); // Tilted cleanly toward camera on wooden windowsill!
-      DROPPED_PHONE.root.scale.setScalar(1.38);
+      DROPPED_PHONE.root.position.set(0.20, 1.40, -2.76);
+      DROPPED_PHONE.root.rotation.set(0.54, 0.04, 0);
+      DROPPED_PHONE.root.scale.setScalar(1.22);
       DROPPED_PHONE.updateScreen(t, uS);
 
-      smoothGlideCamera(uS, [0.20, 2.75, 0.15], [0.20, 2.38, -0.78], [0.20, 1.48, -2.76], [0.20, 1.46, -2.76], t, Math.sin(t * 2.5) * 0.02);
-      overlayJob = () => drawHorrorVignette(0.76);
+      smoothGlideCamera(uS, [0.20, 2.95, 0.85], [0.20, 2.62, -0.10], [0.20, 1.52, -2.76], [0.20, 1.50, -2.76], t, Math.sin(t * 2.5) * 0.018);
+      overlayJob = () => drawHorrorVignette(0.72);
     }
   }
   return { isSplitHighlight, overlayJob };
@@ -1536,14 +1540,16 @@ window.renderDetailShot = (mode) => {
       camera.position.set(0.0, 2.55, 7.6); lastFocusPt.set(0.0, 2.05, -0.8);
     },
     briggs_penthouse_bedroom: () => {
-      activateBedroom('briggs', 0.16, false, 2.0, 0.0); skyDomeMesh.material = skyPitchMat;
-      const b = placeChar('briggs', -1.25, 0, 1.55, 0.28, 'horror', 2.0); b.poseTurnInHorror(2.0);
-      placeMonster(0.45, -0.18, -3.72, -0.08, 2.0, { widen: 1.0, reach: 0.85 });
-      phoneFaceLight.intensity = 0.85; phoneFaceLight.color.set('#a868ff'); phoneFaceLight.position.set(-0.9, 1.6, 2.5);
-      camera.position.set(0.1, 2.65, 6.4); lastFocusPt.set(0.2, 2.45, -2.4);
+      activateBedroom('briggs', 0.24, false, 2.0, 0.0); skyDomeMesh.material = skyPitchMat;
+      hemi.intensity = 0.36; moonLight.intensity = 0.60;
+      const b = placeChar('briggs', -1.05, 0, 1.55, 0.28, 'horror', 2.0); b.poseTurnInHorror(2.0);
+      placeMonster(0.55, -0.18, -3.72, -0.08, 2.0, { widen: 1.0, reach: 0.85 });
+      phoneFaceLight.intensity = 1.1; phoneFaceLight.color.set('#a868ff'); phoneFaceLight.position.set(-0.9, 1.7, 2.5);
+      camera.position.set(-0.1, 2.65, 7.6); lastFocusPt.set(0.0, 2.35, -1.6);
     },
     deserted_big_buildings: () => {
       SETS.town.visible = true; setStreetLamps(1.2, 4, false);
+      hemi.intensity = 0.82; moonLight.intensity = 1.52; rimLight.intensity = 1.08; scene.fog = new THREE.FogExp2('#0a1228', 0.011);
       placeMonster(2.0, 0, -7.5, -0.25, 1.2, { widen: 0.75 });
       camera.position.set(-14.0, 18.0, 22.0); lastFocusPt.set(0, 6.0, -14.0);
     },
@@ -1556,11 +1562,11 @@ window.renderDetailShot = (mode) => {
       camera.position.set(1.65, 2.25, 4.85); lastFocusPt.set(0.15, 1.92, 1.58);
     },
     windowsill_phone_grin: () => {
-      activateBedroom('gary', 0.10, false, 2.2, 0.55); skyDomeMesh.material = skyPitchMat;
-      DROPPED_PHONE.root.visible = true; DROPPED_PHONE.root.position.set(0.2, 1.38, -2.76);
-      DROPPED_PHONE.root.rotation.set(0.52, 0.05, 0); DROPPED_PHONE.root.scale.setScalar(1.38);
+      activateBedroom('gary', 0.14, false, 2.2, 0.55); skyDomeMesh.material = skyPitchMat;
+      DROPPED_PHONE.root.visible = true; DROPPED_PHONE.root.position.set(0.2, 1.40, -2.76);
+      DROPPED_PHONE.root.rotation.set(0.54, 0.04, 0); DROPPED_PHONE.root.scale.setScalar(1.22);
       DROPPED_PHONE.updateScreen(2.2, 0.92);
-      camera.position.set(0.2, 2.38, -0.78); lastFocusPt.set(0.2, 1.46, -2.76);
+      camera.position.set(0.2, 2.62, -0.10); lastFocusPt.set(0.2, 1.50, -2.76);
     },
     light_recoil_blast: () => {
       activateBedroom('gary', 1.15, false, 3.2, 0.85);
@@ -1572,12 +1578,12 @@ window.renderDetailShot = (mode) => {
       camera.position.set(0.0, 2.65, 6.8); lastFocusPt.set(0.3, 2.25, -2.4);
     },
     dawn_bedroom_relief: () => {
-      activateBedroom('gary', 0.35, false, 1.4, 0.55);
+      activateBedroom('gary', 0.45, false, 1.4, 0.55);
       skyDomeMesh.material = skyDawnMat; scene.fog = new THREE.FogExp2('#c29498', 0.008);
-      hemi.intensity = 1.15; moonLight.intensity = 1.85; moonLight.color.set('#ffdcb0');
-      placeChar('gary', -0.95, 0, 1.65, 0.14, 'grin', 1.4).poseRelief(1.4);
+      hemi.intensity = 1.25; moonLight.intensity = 1.95; moonLight.color.set('#ffdcb0');
+      placeChar('gary', -0.95, 0, 1.65, 0.14, 'sparkle', 9.9).poseRelief(1.4);
       CHARS.chefCat.root.visible = true; CHARS.chefCat.root.position.set(1.25, 0, 1.75); CHARS.chefCat.root.rotation.set(0, -0.3, 0); CHARS.chefCat.setWinFace(true);
-      camera.position.set(0.0, 2.55, 7.2); lastFocusPt.set(0.0, 1.85, 0.6);
+      camera.position.set(0.0, 2.55, 7.6); lastFocusPt.set(0.0, 1.95, 0.2);
     },
   };
   if (map[mode]) map[mode]();
