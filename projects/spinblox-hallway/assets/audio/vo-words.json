@@ -1,0 +1,3360 @@
+{
+  "duration": 140.2145,
+  "segments": [
+    {
+      "id": "s00_cold_open",
+      "tag": "four_clip_horror_hook",
+      "text": "Wait\u2014never stop walking when Spin Blox opens in this hallway... and never run toward the voice calling your name.",
+      "start": 0.0,
+      "end": 4.5774
+    },
+    {
+      "id": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule",
+      "text": "In this town's tallest apartment tower, the blackout hits at midnight sharp. Every fluorescent bulb clicks off down sixty meters of cold wet tile. Every phone locks onto Spin Blox\u2014and one rule keeps you safe: keep moving while you play, and never let the footsteps catch up.",
+      "start": 4.8194,
+      "end": 17.4089
+    },
+    {
+      "id": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call",
+      "text": "Tonight, Madam Pearl kept calm on floor three, walked steady toward the elevator, and cleared two bright rows without stopping. Her distance tracker climbed fourteen... twenty-two... thirty-one feet\u2014safe inside! Below her, Baker Tom heard echoing steps round the corner, slammed a clutch three-row combo on the move, and slipped inside just in time.",
+      "start": 17.6831,
+      "end": 34.5177
+    },
+    {
+      "id": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1",
+      "text": "Last night, cocky Briggs laughed at the rule and sprinted straight toward the red exit without watching the floor. His sneaker slipped\u2014his phone flew out and bounced three times across the wet tile. Briggs stopped for two seconds to grab it, froze at icy breath on his neck... and turned around. Nobody ever saw Briggs again.",
+      "start": 34.8081,
+      "end": 48.9444
+    },
+    {
+      "id": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint",
+      "text": "Tonight, midnight trapped me halfway down floor four. My phone buzzed\u2014no rival name, just pitch black and one glowing number: thirty-six feet away. I started walking fast, gripping my phone with both hands, glancing back over my shoulder. Then heavy footsteps slapped the tiles behind me. Tap... tap... tap! Three... two... one... RUN!",
+      "start": 49.2992,
+      "end": 65.9145
+    },
+    {
+      "id": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2",
+      "text": "I broke into a full-speed sprint, knees pumping, still spinning Spin Blox blocks mid-run! Every gray row my rival dropped shattered another ceiling bulb behind me\u2014raining glass across the floor! Suddenly apartment door four-oh-seven slammed wide open inches away\u2014razor-thin pitch-black claws lunged out! I leaned hard and swerved barely past its fingertips!",
+      "start": 66.0919,
+      "end": 84.429
+    },
+    {
+      "id": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3",
+      "text": "Ahead, the red exit door cracked open! Someone waved from the warm doorway yelling, Gary! Hurry! Over here! I sprinted harder as my tracker shrank: eighteen feet... twelve... six... three feet! One desperate four-row clear\u2014KNOCKOUT! I whipped back over my shoulder to watch the shadow shatter... and froze. The entire corridor behind me was empty.",
+      "start": 84.6065,
+      "end": 102.2637
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "text": "",
+      "start": 102.328,
+      "end": 102.8119
+    },
+    {
+      "id": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape",
+      "text": "WAIT\u2014nothing was behind me! The echoes came from ahead\u2014my tracker only shrank because I was sprinting STRAIGHT AT IT! The figure in the doorway stretched ten feet tall and unhinged a giant white grin\u2014ZERO FEET AWAY! I spun on my heel, fired one blinding max-light clear into its teeth, and sprinted straight into the glowing elevator!",
+      "start": 102.8121,
+      "end": 119.5274
+    },
+    {
+      "id": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop",
+      "text": "Steel doors slammed shut across its scraping claws. Warm golden elevator light washed over me. Floor four... three... two... I finally exhaled and smiled. Until my phone buzzed: Next match... one foot away. I froze and tilted my eyes up to the metal mirror on the elevator ceiling\u2014that giant white grin was clinging right above my head! So never run toward the voice calling your name.",
+      "start": 119.721,
+      "end": 139.0048
+    }
+  ],
+  "words": [
+    {
+      "text": "Wait",
+      "start": 0.0403,
+      "end": 0.2565,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "never",
+      "start": 0.5444,
+      "end": 0.7153,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "stop",
+      "start": 0.7153,
+      "end": 0.904,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "walking",
+      "start": 0.904,
+      "end": 1.2194,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "when",
+      "start": 1.2194,
+      "end": 1.3274,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "Spin",
+      "start": 1.3274,
+      "end": 1.5613,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "Blox",
+      "start": 1.5702,
+      "end": 1.9121,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "opens",
+      "start": 1.9218,
+      "end": 2.1371,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "in",
+      "start": 2.1371,
+      "end": 2.1823,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "this",
+      "start": 2.1823,
+      "end": 2.2815,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "hallway",
+      "start": 2.2815,
+      "end": 2.6863,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "and",
+      "start": 2.9927,
+      "end": 3.1274,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "never",
+      "start": 3.1274,
+      "end": 3.3976,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "run",
+      "start": 3.3976,
+      "end": 3.5952,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "toward",
+      "start": 3.5952,
+      "end": 3.7395,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "the",
+      "start": 3.7395,
+      "end": 3.7758,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "voice",
+      "start": 3.7758,
+      "end": 4.046,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "calling",
+      "start": 4.046,
+      "end": 4.2347,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "your",
+      "start": 4.2435,
+      "end": 4.2976,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "name",
+      "start": 4.2976,
+      "end": 4.5048,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_horror_hook"
+    },
+    {
+      "text": "In",
+      "start": 4.8597,
+      "end": 4.921,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "this",
+      "start": 4.921,
+      "end": 5.0363,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "town's",
+      "start": 5.0363,
+      "end": 5.3371,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "tallest",
+      "start": 5.3815,
+      "end": 5.7169,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "apartment",
+      "start": 5.7169,
+      "end": 6.0,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "tower",
+      "start": 6.0,
+      "end": 6.3097,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "the",
+      "start": 6.4685,
+      "end": 6.5218,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "blackout",
+      "start": 6.5218,
+      "end": 6.9024,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "hits",
+      "start": 6.9024,
+      "end": 7.1766,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "at",
+      "start": 7.2645,
+      "end": 7.3355,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "midnight",
+      "start": 7.3355,
+      "end": 7.6363,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "sharp",
+      "start": 7.6363,
+      "end": 7.9371,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "Every",
+      "start": 8.2282,
+      "end": 8.3968,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "fluorescent",
+      "start": 8.3968,
+      "end": 8.7855,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "bulb",
+      "start": 8.7944,
+      "end": 9.0508,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "clicks",
+      "start": 9.1218,
+      "end": 9.3694,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "off",
+      "start": 9.4492,
+      "end": 9.5992,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "down",
+      "start": 9.6081,
+      "end": 9.8202,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "sixty",
+      "start": 9.829,
+      "end": 10.1476,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "meters",
+      "start": 10.1476,
+      "end": 10.5895,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "of",
+      "start": 10.6871,
+      "end": 10.7573,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "cold",
+      "start": 10.7573,
+      "end": 11.0137,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "wet",
+      "start": 11.0226,
+      "end": 11.1823,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "tile",
+      "start": 11.1823,
+      "end": 11.5,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "Every",
+      "start": 11.7742,
+      "end": 11.925,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "phone",
+      "start": 11.925,
+      "end": 12.1282,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "locks",
+      "start": 12.1282,
+      "end": 12.3492,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "onto",
+      "start": 12.3581,
+      "end": 12.4556,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "Spin",
+      "start": 12.4645,
+      "end": 12.6944,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "Blox",
+      "start": 12.7032,
+      "end": 13.1452,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "and",
+      "start": 13.3129,
+      "end": 13.4371,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "one",
+      "start": 13.4371,
+      "end": 13.6758,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "rule",
+      "start": 13.6758,
+      "end": 13.9589,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "keeps",
+      "start": 14.0823,
+      "end": 14.2766,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "you",
+      "start": 14.2855,
+      "end": 14.3476,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "safe",
+      "start": 14.3565,
+      "end": 14.7282,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "keep",
+      "start": 15.0903,
+      "end": 15.25,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "moving",
+      "start": 15.25,
+      "end": 15.4177,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "while",
+      "start": 15.4177,
+      "end": 15.5145,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "you",
+      "start": 15.5145,
+      "end": 15.5855,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "play",
+      "start": 15.5855,
+      "end": 15.8597,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "and",
+      "start": 16.1605,
+      "end": 16.3105,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "never",
+      "start": 16.3105,
+      "end": 16.4613,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "let",
+      "start": 16.4613,
+      "end": 16.5492,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "the",
+      "start": 16.5492,
+      "end": 16.5935,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "footsteps",
+      "start": 16.5935,
+      "end": 16.9742,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "catch",
+      "start": 16.9742,
+      "end": 17.1774,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "up",
+      "start": 17.1774,
+      "end": 17.3363,
+      "seg": "s01_tower_blackout",
+      "tag": "surveillance_corridor_crane_and_rule"
+    },
+    {
+      "text": "Tonight",
+      "start": 17.7234,
+      "end": 17.9887,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Madam",
+      "start": 18.2984,
+      "end": 18.4927,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Pearl",
+      "start": 18.4927,
+      "end": 18.7226,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "kept",
+      "start": 18.7226,
+      "end": 18.8823,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "calm",
+      "start": 18.8911,
+      "end": 19.121,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "on",
+      "start": 19.2089,
+      "end": 19.3065,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "floor",
+      "start": 19.3153,
+      "end": 19.5363,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "three",
+      "start": 19.5363,
+      "end": 19.8726,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "walked",
+      "start": 20.2435,
+      "end": 20.4468,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "steady",
+      "start": 20.4468,
+      "end": 20.721,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "toward",
+      "start": 20.721,
+      "end": 20.9073,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "the",
+      "start": 20.9073,
+      "end": 20.9508,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "elevator",
+      "start": 20.9597,
+      "end": 21.3935,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "and",
+      "start": 21.6589,
+      "end": 21.7202,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "cleared",
+      "start": 21.729,
+      "end": 21.9766,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "two",
+      "start": 21.9855,
+      "end": 22.1806,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "bright",
+      "start": 22.1895,
+      "end": 22.4806,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "rows",
+      "start": 22.4895,
+      "end": 22.7548,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "without",
+      "start": 22.7548,
+      "end": 23.0379,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "stopping",
+      "start": 23.0468,
+      "end": 23.3742,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Her",
+      "start": 23.6484,
+      "end": 23.7097,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "distance",
+      "start": 23.7185,
+      "end": 23.9927,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "tracker",
+      "start": 24.0016,
+      "end": 24.4177,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "climbed",
+      "start": 24.5145,
+      "end": 24.8065,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "fourteen",
+      "start": 24.8065,
+      "end": 25.3105,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "twenty-two",
+      "start": 25.6113,
+      "end": 26.0532,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "thirty-one",
+      "start": 26.2476,
+      "end": 26.6194,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "feet",
+      "start": 26.6194,
+      "end": 26.929,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "safe",
+      "start": 27.0968,
+      "end": 27.3532,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "inside",
+      "start": 27.3532,
+      "end": 27.8218,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Below",
+      "start": 28.1137,
+      "end": 28.3435,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "her",
+      "start": 28.3435,
+      "end": 28.5468,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Baker",
+      "start": 28.7065,
+      "end": 28.9274,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Tom",
+      "start": 28.9274,
+      "end": 29.1484,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "heard",
+      "start": 29.1573,
+      "end": 29.3871,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "echoing",
+      "start": 29.4847,
+      "end": 29.7581,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "steps",
+      "start": 29.7581,
+      "end": 30.0589,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "round",
+      "start": 30.0589,
+      "end": 30.2008,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "the",
+      "start": 30.2008,
+      "end": 30.2363,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "corner",
+      "start": 30.2363,
+      "end": 30.5452,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "slammed",
+      "start": 30.8105,
+      "end": 31.1911,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "a",
+      "start": 31.2,
+      "end": 31.2444,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "clutch",
+      "start": 31.2532,
+      "end": 31.5355,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "three-row",
+      "start": 31.5444,
+      "end": 31.9694,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "combo",
+      "start": 31.9782,
+      "end": 32.3403,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "on",
+      "start": 32.3492,
+      "end": 32.4202,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "the",
+      "start": 32.4202,
+      "end": 32.4468,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "move",
+      "start": 32.4468,
+      "end": 32.7823,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "and",
+      "start": 33.0742,
+      "end": 33.154,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "slipped",
+      "start": 33.1629,
+      "end": 33.4194,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "inside",
+      "start": 33.4194,
+      "end": 33.8169,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "just",
+      "start": 33.9411,
+      "end": 34.1177,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "in",
+      "start": 34.1266,
+      "end": 34.1798,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "time",
+      "start": 34.1798,
+      "end": 34.4452,
+      "seg": "s02_pearl_and_tom",
+      "tag": "pearl_clue1_walk_and_tom_close_call"
+    },
+    {
+      "text": "Last",
+      "start": 34.8484,
+      "end": 35.0621,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "night",
+      "start": 35.071,
+      "end": 35.3032,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "cocky",
+      "start": 35.4726,
+      "end": 35.7581,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "Briggs",
+      "start": 35.7669,
+      "end": 36.0347,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "laughed",
+      "start": 36.0435,
+      "end": 36.3645,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "at",
+      "start": 36.3645,
+      "end": 36.4097,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "the",
+      "start": 36.4185,
+      "end": 36.4629,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "rule",
+      "start": 36.4629,
+      "end": 36.8016,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "and",
+      "start": 36.9629,
+      "end": 37.0161,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "sprinted",
+      "start": 37.0161,
+      "end": 37.3637,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "straight",
+      "start": 37.3637,
+      "end": 37.6944,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "toward",
+      "start": 37.8097,
+      "end": 37.9621,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "the",
+      "start": 37.9621,
+      "end": 38.0065,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "red",
+      "start": 38.0065,
+      "end": 38.1758,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "exit",
+      "start": 38.1758,
+      "end": 38.4702,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "without",
+      "start": 38.479,
+      "end": 38.7379,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "watching",
+      "start": 38.7379,
+      "end": 38.979,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "the",
+      "start": 38.979,
+      "end": 39.0234,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "floor",
+      "start": 39.0323,
+      "end": 39.371,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "His",
+      "start": 39.6742,
+      "end": 39.7637,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "sneaker",
+      "start": 39.7726,
+      "end": 40.0403,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "slipped",
+      "start": 40.0403,
+      "end": 40.4065,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "his",
+      "start": 40.5847,
+      "end": 40.6734,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "phone",
+      "start": 40.6734,
+      "end": 40.8524,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "flew",
+      "start": 40.8613,
+      "end": 41.1468,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "out",
+      "start": 41.1468,
+      "end": 41.3516,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "and",
+      "start": 41.4048,
+      "end": 41.4944,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "bounced",
+      "start": 41.5032,
+      "end": 41.8605,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "three",
+      "start": 41.8694,
+      "end": 42.1371,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "times",
+      "start": 42.1371,
+      "end": 42.4226,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "across",
+      "start": 42.4315,
+      "end": 42.7073,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "the",
+      "start": 42.7073,
+      "end": 42.7702,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "wet",
+      "start": 42.779,
+      "end": 42.9306,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "tile",
+      "start": 42.9306,
+      "end": 43.2605,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "Briggs",
+      "start": 43.5548,
+      "end": 43.7339,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "stopped",
+      "start": 43.7339,
+      "end": 43.9476,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "for",
+      "start": 43.9476,
+      "end": 44.0726,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "two",
+      "start": 44.0726,
+      "end": 44.296,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "seconds",
+      "start": 44.3048,
+      "end": 44.6169,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "to",
+      "start": 44.6169,
+      "end": 44.679,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "grab",
+      "start": 44.679,
+      "end": 44.929,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "it",
+      "start": 44.929,
+      "end": 45.0274,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "froze",
+      "start": 45.1879,
+      "end": 45.4911,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "at",
+      "start": 45.4911,
+      "end": 45.5621,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "icy",
+      "start": 45.571,
+      "end": 45.8742,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "breath",
+      "start": 45.8742,
+      "end": 46.1597,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "on",
+      "start": 46.1694,
+      "end": 46.2403,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "his",
+      "start": 46.2403,
+      "end": 46.3121,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "neck",
+      "start": 46.3121,
+      "end": 46.6242,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "and",
+      "start": 46.7935,
+      "end": 46.8734,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "turned",
+      "start": 46.8823,
+      "end": 47.0524,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "around",
+      "start": 47.0524,
+      "end": 47.3911,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "Nobody",
+      "start": 47.6855,
+      "end": 47.9444,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "ever",
+      "start": 47.9532,
+      "end": 48.1315,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "saw",
+      "start": 48.1315,
+      "end": 48.3282,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "Briggs",
+      "start": 48.3371,
+      "end": 48.5952,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "again",
+      "start": 48.5952,
+      "end": 48.8718,
+      "seg": "s03_briggs_jumpscare1",
+      "tag": "briggs_dropped_phone_and_jumpscare1"
+    },
+    {
+      "text": "Tonight",
+      "start": 49.3395,
+      "end": 49.5694,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "midnight",
+      "start": 49.8613,
+      "end": 50.1266,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "trapped",
+      "start": 50.1266,
+      "end": 50.3653,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "me",
+      "start": 50.3653,
+      "end": 50.454,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "halfway",
+      "start": 50.4629,
+      "end": 50.8516,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "down",
+      "start": 50.8516,
+      "end": 51.0726,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "floor",
+      "start": 51.0726,
+      "end": 51.2677,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "four",
+      "start": 51.2677,
+      "end": 51.5766,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "My",
+      "start": 51.8597,
+      "end": 51.9573,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "phone",
+      "start": 51.9573,
+      "end": 52.2048,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "buzzed",
+      "start": 52.2048,
+      "end": 52.6911,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "no",
+      "start": 53.0008,
+      "end": 53.2218,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "rival",
+      "start": 53.2218,
+      "end": 53.4871,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "name",
+      "start": 53.496,
+      "end": 53.7435,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "just",
+      "start": 53.9024,
+      "end": 54.0532,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "pitch",
+      "start": 54.0532,
+      "end": 54.2121,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "black",
+      "start": 54.2121,
+      "end": 54.5484,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "and",
+      "start": 54.6452,
+      "end": 54.7427,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "one",
+      "start": 54.7516,
+      "end": 54.946,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "glowing",
+      "start": 54.9548,
+      "end": 55.2379,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "number",
+      "start": 55.2379,
+      "end": 55.4411,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "thirty-six",
+      "start": 55.7597,
+      "end": 56.1218,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "feet",
+      "start": 56.1306,
+      "end": 56.246,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "away",
+      "start": 56.246,
+      "end": 56.5202,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "I",
+      "start": 56.8032,
+      "end": 56.8468,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "started",
+      "start": 56.8468,
+      "end": 57.0855,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "walking",
+      "start": 57.0855,
+      "end": 57.3774,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "fast",
+      "start": 57.3774,
+      "end": 57.8637,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "gripping",
+      "start": 57.8726,
+      "end": 58.0935,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "my",
+      "start": 58.1024,
+      "end": 58.1911,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "phone",
+      "start": 58.2,
+      "end": 58.4653,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "with",
+      "start": 58.4653,
+      "end": 58.5718,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "both",
+      "start": 58.5806,
+      "end": 58.775,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "hands",
+      "start": 58.775,
+      "end": 59.1371,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "glancing",
+      "start": 59.3056,
+      "end": 59.7032,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "back",
+      "start": 59.7121,
+      "end": 60.0306,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "over",
+      "start": 60.0306,
+      "end": 60.1363,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "my",
+      "start": 60.1363,
+      "end": 60.225,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "shoulder",
+      "start": 60.225,
+      "end": 60.6403,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "Then",
+      "start": 60.9145,
+      "end": 61.0387,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "heavy",
+      "start": 61.0387,
+      "end": 61.2774,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "footsteps",
+      "start": 61.2774,
+      "end": 61.8702,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "slapped",
+      "start": 62.0202,
+      "end": 62.3121,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "the",
+      "start": 62.3121,
+      "end": 62.3742,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "tiles",
+      "start": 62.3823,
+      "end": 62.6565,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "behind",
+      "start": 62.6565,
+      "end": 62.9129,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "me",
+      "start": 62.9129,
+      "end": 63.0815,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "Tap",
+      "start": 63.3903,
+      "end": 63.6121,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "tap",
+      "start": 63.6556,
+      "end": 63.9565,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "tap",
+      "start": 63.9919,
+      "end": 64.3105,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "Three",
+      "start": 64.6113,
+      "end": 64.7879,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "two",
+      "start": 64.7879,
+      "end": 65.0355,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "one",
+      "start": 65.0444,
+      "end": 65.3185,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "RUN",
+      "start": 65.6016,
+      "end": 65.8403,
+      "seg": "s04_gary_walk_to_run",
+      "tag": "gary_floor4_walk_then_footsteps_sprint"
+    },
+    {
+      "text": "I",
+      "start": 66.1331,
+      "end": 66.1766,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "broke",
+      "start": 66.1855,
+      "end": 66.3871,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "into",
+      "start": 66.3871,
+      "end": 66.5185,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "a",
+      "start": 66.5185,
+      "end": 66.5532,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "full-speed",
+      "start": 66.5532,
+      "end": 67.0532,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "sprint",
+      "start": 67.0621,
+      "end": 67.3774,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "knees",
+      "start": 67.5355,
+      "end": 67.8153,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "pumping",
+      "start": 67.8153,
+      "end": 68.2185,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "still",
+      "start": 68.4202,
+      "end": 68.6306,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "spinning",
+      "start": 68.6395,
+      "end": 68.8766,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "Spin",
+      "start": 68.8766,
+      "end": 69.0871,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "Blox",
+      "start": 69.0871,
+      "end": 69.3056,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "blocks",
+      "start": 69.3145,
+      "end": 69.5073,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "mid-run",
+      "start": 69.5161,
+      "end": 69.9016,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "Every",
+      "start": 70.1653,
+      "end": 70.3403,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "gray",
+      "start": 70.3403,
+      "end": 70.5944,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "row",
+      "start": 70.5944,
+      "end": 70.7782,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "my",
+      "start": 70.7871,
+      "end": 70.9274,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "rival",
+      "start": 70.9274,
+      "end": 71.2782,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "dropped",
+      "start": 71.2782,
+      "end": 71.5589,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "shattered",
+      "start": 71.5589,
+      "end": 71.9879,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "another",
+      "start": 72.0492,
+      "end": 72.3742,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "ceiling",
+      "start": 72.3742,
+      "end": 72.6371,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "bulb",
+      "start": 72.6371,
+      "end": 72.8298,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "behind",
+      "start": 72.8298,
+      "end": 73.1363,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "me",
+      "start": 73.1363,
+      "end": 73.2589,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "raining",
+      "start": 73.7065,
+      "end": 73.9258,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "glass",
+      "start": 73.9339,
+      "end": 74.4427,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "across",
+      "start": 74.4952,
+      "end": 74.8105,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "the",
+      "start": 74.8105,
+      "end": 74.8637,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "floor",
+      "start": 74.8718,
+      "end": 75.2315,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "Suddenly",
+      "start": 75.5121,
+      "end": 75.8016,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "apartment",
+      "start": 75.8105,
+      "end": 76.196,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "door",
+      "start": 76.3008,
+      "end": 76.6169,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "four-oh-seven",
+      "start": 76.7218,
+      "end": 77.3613,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "slammed",
+      "start": 77.3702,
+      "end": 77.7911,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "wide",
+      "start": 77.9927,
+      "end": 78.3435,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "open",
+      "start": 78.4315,
+      "end": 78.6331,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "inches",
+      "start": 78.6331,
+      "end": 78.8605,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "away",
+      "start": 78.8605,
+      "end": 79.1234,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "razor-thin",
+      "start": 79.5089,
+      "end": 80.0702,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "pitch-black",
+      "start": 80.1226,
+      "end": 80.5871,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "claws",
+      "start": 80.5871,
+      "end": 81.0524,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "lunged",
+      "start": 81.1218,
+      "end": 81.4379,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "out",
+      "start": 81.4379,
+      "end": 81.7008,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "I",
+      "start": 81.9903,
+      "end": 82.0339,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "leaned",
+      "start": 82.0339,
+      "end": 82.2266,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "hard",
+      "start": 82.2355,
+      "end": 82.4548,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "and",
+      "start": 82.4548,
+      "end": 82.5161,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "swerved",
+      "start": 82.5161,
+      "end": 82.9718,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "barely",
+      "start": 83.0766,
+      "end": 83.3315,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "past",
+      "start": 83.3315,
+      "end": 83.6903,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "its",
+      "start": 83.6903,
+      "end": 83.7605,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "fingertips",
+      "start": 83.7694,
+      "end": 84.3565,
+      "seg": "s05_sprint_and_jumpscare2",
+      "tag": "full_speed_sprint_bulbs_and_door407_jumpscare2"
+    },
+    {
+      "text": "Ahead",
+      "start": 84.6468,
+      "end": 84.9476,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "the",
+      "start": 85.1508,
+      "end": 85.2129,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "red",
+      "start": 85.2129,
+      "end": 85.4073,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "exit",
+      "start": 85.4161,
+      "end": 85.6992,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "door",
+      "start": 85.6992,
+      "end": 85.9911,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "cracked",
+      "start": 86.1242,
+      "end": 86.4419,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "open",
+      "start": 86.4508,
+      "end": 86.7161,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "Someone",
+      "start": 86.9992,
+      "end": 87.2113,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "waved",
+      "start": 87.2202,
+      "end": 87.4589,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "from",
+      "start": 87.4589,
+      "end": 87.5387,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "the",
+      "start": 87.5387,
+      "end": 87.6008,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "warm",
+      "start": 87.6008,
+      "end": 87.8661,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "doorway",
+      "start": 87.8661,
+      "end": 88.1403,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "yelling",
+      "start": 88.1403,
+      "end": 88.4758,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "Gary",
+      "start": 88.6613,
+      "end": 88.9798,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "Hurry",
+      "start": 89.2806,
+      "end": 89.5016,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "Over",
+      "start": 89.7935,
+      "end": 89.9258,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "here",
+      "start": 89.9347,
+      "end": 90.2089,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "I",
+      "start": 90.5008,
+      "end": 90.5274,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "sprinted",
+      "start": 90.5274,
+      "end": 90.7839,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "harder",
+      "start": 90.7839,
+      "end": 91.0226,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "as",
+      "start": 91.0226,
+      "end": 91.0935,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "my",
+      "start": 91.1024,
+      "end": 91.1726,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "tracker",
+      "start": 91.1815,
+      "end": 91.4911,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "shrank",
+      "start": 91.4911,
+      "end": 91.8185,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "eighteen",
+      "start": 92.225,
+      "end": 92.5169,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "feet",
+      "start": 92.5169,
+      "end": 92.8089,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "twelve",
+      "start": 93.0298,
+      "end": 93.3839,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "six",
+      "start": 93.596,
+      "end": 93.9935,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "three",
+      "start": 94.0468,
+      "end": 94.4185,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "feet",
+      "start": 94.4274,
+      "end": 94.7274,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "One",
+      "start": 95.0194,
+      "end": 95.1879,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "desperate",
+      "start": 95.1968,
+      "end": 95.4613,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "four-row",
+      "start": 95.4613,
+      "end": 95.8153,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "clear",
+      "start": 95.8242,
+      "end": 96.1339,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "KNOCKOUT",
+      "start": 96.3016,
+      "end": 96.7435,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "I",
+      "start": 97.0266,
+      "end": 97.071,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "whipped",
+      "start": 97.071,
+      "end": 97.2653,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "back",
+      "start": 97.2653,
+      "end": 97.4685,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "over",
+      "start": 97.4685,
+      "end": 97.5839,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "my",
+      "start": 97.5927,
+      "end": 97.6726,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "shoulder",
+      "start": 97.6815,
+      "end": 98.0169,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "to",
+      "start": 98.0169,
+      "end": 98.0968,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "watch",
+      "start": 98.0968,
+      "end": 98.3621,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "the",
+      "start": 98.371,
+      "end": 98.4242,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "shadow",
+      "start": 98.4242,
+      "end": 98.7331,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "shatter",
+      "start": 98.7331,
+      "end": 99.0871,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "and",
+      "start": 99.379,
+      "end": 99.4323,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "froze",
+      "start": 99.4323,
+      "end": 99.9363,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "The",
+      "start": 100.2194,
+      "end": 100.2452,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "entire",
+      "start": 100.2452,
+      "end": 100.6613,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "corridor",
+      "start": 100.6702,
+      "end": 101.1121,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "behind",
+      "start": 101.1742,
+      "end": 101.4395,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "me",
+      "start": 101.4484,
+      "end": 101.554,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "was",
+      "start": 101.554,
+      "end": 101.7927,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "empty",
+      "start": 101.8548,
+      "end": 102.1911,
+      "seg": "s06_exit_trap",
+      "tag": "cracked_exit_door_clues2_and_3"
+    },
+    {
+      "text": "WAIT",
+      "start": 102.8524,
+      "end": 103.0363,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "nothing",
+      "start": 103.3347,
+      "end": 103.5363,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "was",
+      "start": 103.5363,
+      "end": 103.6145,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "behind",
+      "start": 103.6234,
+      "end": 103.904,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "me",
+      "start": 103.9129,
+      "end": 104.0879,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "The",
+      "start": 104.3774,
+      "end": 104.4129,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "echoes",
+      "start": 104.421,
+      "end": 104.7016,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "came",
+      "start": 104.7016,
+      "end": 104.8597,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "from",
+      "start": 104.8597,
+      "end": 104.9556,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "ahead",
+      "start": 104.9645,
+      "end": 105.2274,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "my",
+      "start": 105.5694,
+      "end": 105.6573,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "tracker",
+      "start": 105.6661,
+      "end": 106.0169,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "only",
+      "start": 106.0258,
+      "end": 106.2274,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "shrank",
+      "start": 106.2274,
+      "end": 106.604,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "because",
+      "start": 106.7177,
+      "end": 106.9105,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "I",
+      "start": 106.9105,
+      "end": 106.9371,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "was",
+      "start": 106.946,
+      "end": 107.0508,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "sprinting",
+      "start": 107.0597,
+      "end": 107.3927,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "STRAIGHT",
+      "start": 107.3927,
+      "end": 107.6823,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "AT",
+      "start": 107.6823,
+      "end": 107.7782,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "IT",
+      "start": 107.7871,
+      "end": 107.9016,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "The",
+      "start": 108.1815,
+      "end": 108.2347,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "figure",
+      "start": 108.2347,
+      "end": 108.4532,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "in",
+      "start": 108.4532,
+      "end": 108.4798,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "the",
+      "start": 108.4798,
+      "end": 108.5411,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "doorway",
+      "start": 108.5411,
+      "end": 108.8484,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "stretched",
+      "start": 108.8484,
+      "end": 109.2774,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "ten",
+      "start": 109.2952,
+      "end": 109.5315,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "feet",
+      "start": 109.5315,
+      "end": 109.7331,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "tall",
+      "start": 109.7331,
+      "end": 110.0048,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "and",
+      "start": 110.2944,
+      "end": 110.3911,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "unhinged",
+      "start": 110.4435,
+      "end": 110.9347,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "a",
+      "start": 111.0129,
+      "end": 111.0831,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "giant",
+      "start": 111.171,
+      "end": 111.4774,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "white",
+      "start": 111.4774,
+      "end": 111.6879,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "grin",
+      "start": 111.6879,
+      "end": 112.004,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "ZERO",
+      "start": 112.4242,
+      "end": 112.7661,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "FEET",
+      "start": 112.775,
+      "end": 112.9766,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "AWAY",
+      "start": 112.9766,
+      "end": 113.2919,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "I",
+      "start": 113.5726,
+      "end": 113.625,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "spun",
+      "start": 113.625,
+      "end": 113.8355,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "on",
+      "start": 113.8355,
+      "end": 113.9056,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "my",
+      "start": 113.9056,
+      "end": 114.0113,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "heel",
+      "start": 114.0113,
+      "end": 114.3266,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "fired",
+      "start": 114.4758,
+      "end": 114.879,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "one",
+      "start": 114.9927,
+      "end": 115.2734,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "blinding",
+      "start": 115.3347,
+      "end": 115.6855,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "max-light",
+      "start": 115.6944,
+      "end": 116.1766,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "clear",
+      "start": 116.3081,
+      "end": 116.5798,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "into",
+      "start": 116.5798,
+      "end": 116.7637,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "its",
+      "start": 116.7726,
+      "end": 116.8774,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "teeth",
+      "start": 116.8774,
+      "end": 117.1927,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "and",
+      "start": 117.4734,
+      "end": 117.5435,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "sprinted",
+      "start": 117.5435,
+      "end": 117.8855,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "straight",
+      "start": 117.8944,
+      "end": 118.254,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "into",
+      "start": 118.3153,
+      "end": 118.4202,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "the",
+      "start": 118.4202,
+      "end": 118.4903,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "glowing",
+      "start": 118.4903,
+      "end": 118.9202,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "elevator",
+      "start": 119.0073,
+      "end": 119.4548,
+      "seg": "s07_twist_jumpscare3",
+      "tag": "callback_twist_jumpscare3_and_pivot_escape"
+    },
+    {
+      "text": "Steel",
+      "start": 119.7613,
+      "end": 120.004,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "doors",
+      "start": 120.004,
+      "end": 120.229,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "slammed",
+      "start": 120.2379,
+      "end": 120.5984,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "shut",
+      "start": 120.7242,
+      "end": 120.9758,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "across",
+      "start": 121.0395,
+      "end": 121.471,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "its",
+      "start": 121.4798,
+      "end": 121.5613,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "scraping",
+      "start": 121.5702,
+      "end": 121.8855,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "claws",
+      "start": 121.8855,
+      "end": 122.3081,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "Warm",
+      "start": 122.6056,
+      "end": 122.8847,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "golden",
+      "start": 122.9565,
+      "end": 123.2806,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "elevator",
+      "start": 123.2806,
+      "end": 123.6137,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "light",
+      "start": 123.6137,
+      "end": 123.8742,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "washed",
+      "start": 124.0,
+      "end": 124.2702,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "over",
+      "start": 124.2702,
+      "end": 124.4145,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "me",
+      "start": 124.4145,
+      "end": 124.5855,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "Floor",
+      "start": 124.8911,
+      "end": 125.0621,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "four",
+      "start": 125.0718,
+      "end": 125.3411,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "three",
+      "start": 125.5395,
+      "end": 125.7911,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "two",
+      "start": 125.8008,
+      "end": 126.0524,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "I",
+      "start": 126.3492,
+      "end": 126.3855,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "finally",
+      "start": 126.3855,
+      "end": 126.7097,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "exhaled",
+      "start": 126.7185,
+      "end": 127.1323,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "and",
+      "start": 127.1323,
+      "end": 127.2048,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "smiled",
+      "start": 127.2137,
+      "end": 127.6274,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "Until",
+      "start": 127.8976,
+      "end": 128.0323,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "my",
+      "start": 128.0419,
+      "end": 128.1315,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "phone",
+      "start": 128.1403,
+      "end": 128.3927,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "buzzed",
+      "start": 128.3927,
+      "end": 128.7073,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "Next",
+      "start": 129.0589,
+      "end": 129.2653,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "match",
+      "start": 129.2653,
+      "end": 129.6081,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "one",
+      "start": 129.8056,
+      "end": 130.0669,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "foot",
+      "start": 130.0758,
+      "end": 130.2468,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "away",
+      "start": 130.2468,
+      "end": 130.5621,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "I",
+      "start": 130.8677,
+      "end": 130.9484,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "froze",
+      "start": 130.9484,
+      "end": 131.4621,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "and",
+      "start": 131.5879,
+      "end": 131.7411,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "tilted",
+      "start": 131.75,
+      "end": 132.0105,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "my",
+      "start": 132.0105,
+      "end": 132.1371,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "eyes",
+      "start": 132.146,
+      "end": 132.479,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "up",
+      "start": 132.479,
+      "end": 132.596,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "to",
+      "start": 132.6048,
+      "end": 132.6677,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "the",
+      "start": 132.6677,
+      "end": 132.7218,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "metal",
+      "start": 132.7306,
+      "end": 132.9645,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "mirror",
+      "start": 132.9742,
+      "end": 133.325,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "on",
+      "start": 133.3339,
+      "end": 133.4419,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "the",
+      "start": 133.4419,
+      "end": 133.4871,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "elevator",
+      "start": 133.496,
+      "end": 133.8742,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "ceiling",
+      "start": 133.8831,
+      "end": 134.2516,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "that",
+      "start": 134.45,
+      "end": 134.6032,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "giant",
+      "start": 134.7113,
+      "end": 135.0258,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "white",
+      "start": 135.0347,
+      "end": 135.2419,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "grin",
+      "start": 135.2508,
+      "end": 135.4944,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "was",
+      "start": 135.4944,
+      "end": 135.5927,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "clinging",
+      "start": 135.5927,
+      "end": 135.9532,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "right",
+      "start": 135.9621,
+      "end": 136.1242,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "above",
+      "start": 136.1331,
+      "end": 136.3129,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "my",
+      "start": 136.3129,
+      "end": 136.4395,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "head",
+      "start": 136.4484,
+      "end": 136.7452,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "So",
+      "start": 137.0419,
+      "end": 137.15,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "never",
+      "start": 137.15,
+      "end": 137.3839,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "run",
+      "start": 137.3839,
+      "end": 137.6629,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "toward",
+      "start": 137.7266,
+      "end": 137.9331,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "the",
+      "start": 137.9331,
+      "end": 137.9782,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "voice",
+      "start": 137.9782,
+      "end": 138.3742,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "calling",
+      "start": 138.4194,
+      "end": 138.6532,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "your",
+      "start": 138.6532,
+      "end": 138.7161,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    },
+    {
+      "text": "name",
+      "start": 138.725,
+      "end": 138.9323,
+      "seg": "s08_elevator_mirror_loop",
+      "tag": "safe_elevator_to_ceiling_mirror_stinger_loop"
+    }
+  ]
+}
