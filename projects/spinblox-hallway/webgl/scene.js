@@ -127,18 +127,18 @@ function drawSmilerFace(fctx, t, opts = {}) {
 
   fctx.save();
   fctx.shadowColor = recoil > 0.2 ? '#78ecff' : '#eef6ff';
-  fctx.shadowBlur = 32;
+  fctx.shadowBlur = 30;
   fctx.beginPath();
   fctx.moveTo(leftX, cornerY);
   fctx.quadraticCurveTo(256, topMidY, rightX, cornerY);
   fctx.quadraticCurveTo(256, botMidY, leftX, cornerY);
   fctx.closePath();
-  fctx.fillStyle = unhinge > 0.55 ? '#06060b' : '#f8fbff';
+  fctx.fillStyle = unhinge > 0.35 ? '#030306' : '#f8fbff';
   fctx.fill();
 
   fctx.save();
   fctx.clip();
-  if (unhinge <= 0.55) {
+  if (unhinge <= 0.35) {
     fctx.strokeStyle = '#05050a';
     fctx.lineWidth = 6.5;
     const midY = lerp(topMidY, botMidY, 0.48);
@@ -156,17 +156,13 @@ function drawSmilerFace(fctx, t, opts = {}) {
       fctx.stroke();
     }
   } else {
-    // Upper glowing razor teeth arch visible above the gaping void as 3D LowerJaw swings down!
-    fctx.fillStyle = '#ffffff';
-    for (let i = 0; i < 10; i++) {
-      const tx = lerp(leftX + 26, rightX - 26, i / 9);
-      fctx.beginPath();
-      fctx.moveTo(tx - 16, topMidY - 8);
-      fctx.lineTo(tx, topMidY + 56);
-      fctx.lineTo(tx + 16, topMidY - 8);
-      fctx.closePath();
-      fctx.fill();
-    }
+    // Crisp glowing white upper lip rim framing the gaping black abyss + 3D conical fangs below!
+    fctx.strokeStyle = '#eef6ff';
+    fctx.lineWidth = 10;
+    fctx.beginPath();
+    fctx.moveTo(leftX, cornerY);
+    fctx.quadraticCurveTo(256, topMidY, rightX, cornerY);
+    fctx.stroke();
   }
   fctx.restore();
   fctx.restore();
@@ -558,11 +554,12 @@ function buildCorridorSet() {
     GLASS_SHARDS.push(s);
   }
 
-  // 3D Light-Blast Banish Tetromino Spears
-  const beamGeo = new THREE.BoxGeometry(0.32, 0.32, 0.95);
-  const beamCols = ['#68f4ff', '#ffe268', '#98ff88', '#ffffff'];
+  // Sleek 3D Electric Cyan-White Light-Blast Banish Bolts (pointed streaks aimed straight along corridor!)
+  const beamGeo = new THREE.CylinderGeometry(0.015, 0.055, 1.45, 8);
+  beamGeo.rotateX(Math.PI / 2);
+  const beamCols = ['#68f4ff', '#d6fbff', '#3ae0ff', '#ffffff'];
   for (let i = 0; i < 8; i++) {
-    const b = new THREE.Mesh(beamGeo, new THREE.MeshStandardMaterial({ color: beamCols[i % 4], emissive: beamCols[i % 4], emissiveIntensity: 2.2, roughness: 0.1 }));
+    const b = new THREE.Mesh(beamGeo, new THREE.MeshStandardMaterial({ color: beamCols[i % 4], emissive: beamCols[i % 4], emissiveIntensity: 2.6, roughness: 0.1 }));
     b.name = 'VFX_LightSpear'; b.visible = false;
     corr.add(b); LIGHT_SPEARS.push(b);
   }
@@ -974,10 +971,10 @@ function updateSceneAt(t) {
       // Clip 2: Door 407 slamming open as gaunt pitch-black claws & unhinged grin lunge toward swerving Gary!
       updateCorridorLights(t, -18, 0.70);
       DOOR_407_PIVOT.rotation.y = -easeOut(cu) * 1.85;
-      placeHuman('gary', -0.95, -22.2, Math.PI, 'horror', t, { speedMps: 5.6, arcDist: t * 10, swerveLean: -0.95, tremble: 1.0 });
-      placeSmiler(1.25 - cu * 0.35, 0, -22.0, -Math.PI * 0.55, t, 'jumpscare_unhinge', { lunge: 0.95, jawOpen: 0.85, scale: 0.62 }, { unhinge: 0.85 });
+      placeHuman('gary', -0.62, -22.2, Math.PI, 'horror', t, { speedMps: 5.6, arcDist: t * 10, swerveLean: -0.90, tremble: 1.0 });
+      placeSmiler(1.20 - cu * 0.30, 0, -22.0, -Math.PI * 0.55, t, 'jumpscare_unhinge', { lunge: 0.95, jawOpen: 0.85, scale: 0.62 }, { unhinge: 0.85 });
       jumpscareLight.intensity = 5.6; jumpscareLight.position.set(0.2, 2.5, -24.5);
-      setHorrorCamera([-0.35, 1.85, -29.2], [0.05, 1.80, -22.0], t, { trauma: 0.48, roll: 0.05 });
+      setHorrorCamera([-0.18, 1.90, -30.5], [-0.12, 1.75, -22.2], t, { trauma: 0.45, roll: 0.04, fov: 54 });
     } else if (clip === 2) {
       // Clip 3: Tall uncanny silhouette waving from cracked glowing red EXIT doorway!
       updateCorridorLights(t, -36, 0.45);
@@ -1189,16 +1186,16 @@ function updateSceneAt(t) {
       const u2 = clamp(dt2 / 1.15);
       const doorSwing = -1.88 * easeOut(clamp(dt2 / 0.14)) + springImpulse(Math.max(0, dt2 - 0.14), 26, 0.35) * 0.22;
       DOOR_407_PIVOT.rotation.y = doorSwing;
-      const gx = -1.05 * Math.sin(clamp(u2 * 1.4) * Math.PI);
-      placeHuman('gary', gx, -22.2 - dt2 * 2.4, Math.PI, 'horror', t, {
-        speedMps: 5.8, arcDist: arc, swerveLean: -1.0, tremble: 1.0, dropAgo: f.p1.dropAgo,
+      const gx = -0.68 * Math.sin(clamp(u2 * 1.4) * Math.PI);
+      placeHuman('gary', gx, -22.2 - dt2 * 2.0, Math.PI, 'horror', t, {
+        speedMps: 5.8, arcDist: arc, swerveLean: -0.90, tremble: 1.0, dropAgo: f.p1.dropAgo,
       });
-      placeSmiler(1.35 - easeOut(clamp(dt2 / 0.22)) * 0.55, 0, -22.0, -Math.PI * 0.55, t, 'jumpscare_unhinge', {
+      placeSmiler(1.28 - easeOut(clamp(dt2 / 0.22)) * 0.48, 0, -22.0, -Math.PI * 0.55, t, 'jumpscare_unhinge', {
         lunge: 1.0, jawOpen: smoothstep(0.0, 0.18, dt2), scale: 0.62,
       }, { unhinge: 0.95, widen: 1.0 });
       jumpscareLight.intensity = 6.4; jumpscareLight.color.set('#e2f0ff'); jumpscareLight.position.set(0.1, 2.5, -26.5);
-      setHorrorCamera([-0.35, 1.85, -29.8 - dt2 * 0.8], [0.10, 1.85, -22.2], t, {
-        trauma: 0.72 * Math.exp(-dt2 * 2.2), roll: 0.06, fov: 52,
+      setHorrorCamera([-0.18, 1.90, -30.5 - dt2 * 0.6], [-0.12, 1.75, -22.2], t, {
+        trauma: 0.68 * Math.exp(-dt2 * 2.2), roll: 0.05, fov: 54,
       });
       overlayJob = () => drawHorrorVignette(0.68);
     } else {
@@ -1223,7 +1220,7 @@ function updateSceneAt(t) {
 
       if (isLookBack) {
         // CLUE #3 PAYOFF: Camera whips behind Gary's shoulder looking BACK down the 60m corridor — COMPLETELY EMPTY!
-        setHorrorCamera([1.25, 2.10, gz - 4.4], [-0.10, 1.80, gz + 18.0], t, { fov: 44, trauma: 0.12 });
+        setHorrorCamera([1.35, 2.05, gz - 6.0], [-0.25, 1.55, gz + 12.0], t, { fov: 50, trauma: 0.10 });
       } else if (inExitAct) {
         // Over-the-shoulder sprint chase cam toward waving silhouette in cracked EXIT doorway!
         setHorrorCamera([1.35, 2.15, gz + 6.4], [0.05, 1.85, -50.0], t, { fov: 44, stepBob: Math.sin(arc * 2.4) * 0.035, roll: -0.025 });
@@ -1326,9 +1323,14 @@ function updateSceneAt(t) {
         });
         placeSmiler(0.25, 0, lerp(-47.5, -51.2, easeOut(ub)), 0, t, 'recoil', { recoil: 1.0, jawOpen: 0.5, scale: 0.64 }, { recoil: 1.0 });
         for (let i = 0; i < LIGHT_SPEARS.length; i++) {
-          LIGHT_SPEARS[i].visible = true;
-          LIGHT_SPEARS[i].position.set(lerp(-0.6, 0.25, (i / 8 + ub) % 1) + Math.sin(i * 2.1) * 0.45, 2.1 + Math.cos(i * 1.9) * 0.45, lerp(-43.6, -51.0, (i / 8 + ub) % 1));
-          LIGHT_SPEARS[i].rotation.set(t * 9 + i, t * 8, i);
+          const sp = LIGHT_SPEARS[i];
+          const p = ((i / LIGHT_SPEARS.length) + ub * 1.45) % 1.0;
+          sp.visible = true;
+          const sx = lerp(-0.85, 0.25, p) + Math.sin(i * 2.1) * 0.26 * (1 - p * 0.4);
+          const sy = lerp(1.75, 2.35, p) + Math.cos(i * 1.9) * 0.24;
+          const sz = lerp(-44.0, -51.0, p);
+          sp.position.set(sx, sy, sz);
+          sp.rotation.set(0.06 * Math.cos(i), -0.14, 0);
         }
         phoneFaceLight.intensity = 5.5; phoneFaceLight.color.set('#8cf8ff'); phoneFaceLight.position.set(-0.8, 2.0, -44.2);
         setHorrorCamera([1.45, 2.05, -38.5], [-0.15, 1.95, -47.2], t, { trauma: 0.28 * (1 - ub) });
@@ -1373,35 +1375,36 @@ function updateSceneAt(t) {
       setHorrorCamera([lerp(0.65, 0.0, easeIO(u)), 2.05, 4.45], [0, 1.95, 0.1], t, { safeCorridor: false, trauma: uDoor < 1.0 ? 0.35 : 0.0 });
       overlayJob = () => drawHorrorVignette(0.28);
     } else if (t < tCeil) {
-      // Phone buzzes `NEXT MATCH: 1 FT AWAY` — warm light flickers cold blue-red!
+      // Phone buzzes `NEXT MATCH: 1 FT AWAY` — Gary cradles the buzzing alert phone in BOTH hands!
       const u = clamp((t - tBuzz) / Math.max(0.1, tCeil - tBuzz));
       hemi.intensity = lerp(0.85, 0.36, u); dirKey.intensity = 0.45; elevLight.intensity = lerp(3.4, 1.2, u);
-      placeHuman('gary', -0.55, 0.15, 0.14, 'horror', t, {
-        speedMps: 0.0, arcDist: 108, holdingPhone: false, lookPitch: lerp(0.25, -0.55, easeIO(u)), tremble: 0.9,
+      const gRef = placeHuman('gary', -0.20, 0.15, 0.12, 'horror', t, {
+        speedMps: 0.0, arcDist: 108, holdingPhone: true, lookPitch: lerp(0.22, -0.45, easeIO(u)), tremble: 0.9,
       });
+      PHONES.gary.visible = false;
       ELEV_ALERT_PHONE.group.visible = true;
-      ELEV_ALERT_PHONE.group.position.set(0.55, 2.05, 1.45);
-      ELEV_ALERT_PHONE.group.rotation.set(-0.06, -0.20, 0.02);
+      ELEV_ALERT_PHONE.group.position.set(0.05, 1.66, 1.05);
+      ELEV_ALERT_PHONE.group.rotation.set(-0.06, -0.14, 0.02);
       ELEV_ALERT_PHONE.updateAlert(t, '1 FT AWAY');
-      phoneFaceLight.intensity = 3.2; phoneFaceLight.color.set('#ff3850'); phoneFaceLight.position.set(0.3, 2.0, 2.3);
-      setHorrorCamera([0.05, 2.15, 5.45], [0.0, lerp(2.05, 2.25, u), 0.75], t, { safeCorridor: false, trauma: 0.14 });
+      phoneFaceLight.intensity = 3.2; phoneFaceLight.color.set('#ff3850'); phoneFaceLight.position.set(0.1, 1.9, 1.9);
+      setHorrorCamera([0.10, 2.05, 5.25], [-0.05, lerp(1.90, 2.15, u), 0.55], t, { safeCorridor: false, trauma: 0.14 });
       overlayJob = () => drawHorrorVignette(lerp(0.38, 0.68, u));
     } else {
-      // CHILLING FINAL REVEAL: Slow terrifying upward tilt — SMILER CLINGING TO ELEVATOR CEILING FACING STRAIGHT DOWN AT GARY!
+      // CHILLING FINAL REVEAL: Slow terrifying upward tilt — SMILER CLINGING TO ELEVATOR CEILING LOCKING DEAD-ON EYES WITH CAMERA & GARY!
       const u = clamp((t - tCeil) / Math.max(0.1, DUR - tCeil));
       hemi.intensity = 0.30; dirKey.intensity = 0.36; elevLight.intensity = 1.6; elevLight.color.set('#b8d4ff');
       placeHuman('gary', 0.0, 0.25, 0.0, 'horror', t, {
         speedMps: 0.0, arcDist: 108, holdingPhone: false, lookPitch: -0.78, tremble: 1.0,
       });
-      // Feet clinging back at z=-2.15, HEAD hanging forward at z=+0.55 facing straight DOWN & FORWARD at camera!
-      const jaw = smoothstep(0.15, 0.40, u);
-      placeSmiler(0.0, 4.18, -2.05, 0.0, t, 'ceiling_cling', { jawOpen: jaw, lunge: 0.85, scale: 0.56 }, { unhinge: jaw, widen: 1.0 });
-      SMILER.root.rotation.x = Math.PI * 0.56;
-      jumpscareLight.intensity = 6.8; jumpscareLight.color.set('#e2f0ff'); jumpscareLight.position.set(0.0, 2.8, 2.4);
-      setHorrorCamera([0.0, lerp(1.85, 1.65, u), 5.15], [0.0, lerp(2.35, 3.35, easeOut(clamp(u * 1.35))), 0.25], t, {
-        safeCorridor: false, trauma: u > 0.22 ? 0.50 * Math.exp(-(u - 0.22) * 3.0) : 0.12, fov: 56,
+      // Spider-clinging along ceiling at y=3.55..4.25 with neck+head craned forward-downward (dot=+0.996 dead-on camera eye contact!)
+      const jaw = smoothstep(0.10, 0.35, u);
+      placeSmiler(0.0, 3.55, -2.15, 0.0, t, 'ceiling_cling', { jawOpen: jaw, lunge: 0.90, scale: 0.54 }, { unhinge: jaw, widen: 1.0 });
+      SMILER.root.rotation.x = Math.PI * 0.45;
+      jumpscareLight.intensity = 7.4; jumpscareLight.color.set('#e6f4ff'); jumpscareLight.position.set(0.0, 3.1, 2.6);
+      setHorrorCamera([0.0, 1.80, 5.15], [0.0, lerp(2.45, 3.10, easeOut(clamp(u * 1.35))), 0.25], t, {
+        safeCorridor: false, trauma: u > 0.20 ? 0.48 * Math.exp(-(u - 0.20) * 3.0) : 0.12, fov: 56,
       });
-      overlayJob = () => drawHorrorVignette(0.70);
+      overlayJob = () => drawHorrorVignette(0.68);
     }
   }
 
@@ -1500,10 +1503,10 @@ window.renderDetailShot = (mode) => {
     },
     v9_door407_jumpscare2: () => {
       DOOR_407_PIVOT.rotation.y = -1.85;
-      placeHuman('gary', -0.95, -22.8, Math.PI, 'horror', 3.0, { speedMps: 5.8, arcDist: 22.0, swerveLean: -1.0 });
+      placeHuman('gary', -0.62, -22.5, Math.PI, 'horror', 3.0, { speedMps: 5.8, arcDist: 22.0, swerveLean: -0.90 });
       placeSmiler(1.05, 0, -22.0, -Math.PI * 0.55, 3.0, 'jumpscare_unhinge', { jawOpen: 0.95, lunge: 1.0, scale: 0.62 }, { unhinge: 0.95 });
       jumpscareLight.intensity = 6.4; jumpscareLight.position.set(0.2, 2.5, -26.5);
-      setHorrorCamera([-0.35, 1.85, -29.8], [0.10, 1.80, -22.2], 3.0, { fov: 52 });
+      setHorrorCamera([-0.18, 1.90, -30.5], [-0.12, 1.75, -22.2], 3.0, { fov: 54 });
     },
     v9_briggs_phone_bounce: () => {
       const bnc = ballisticBounce(0.58, 1.55, 1.35, 0.44, G_EARTH, 0.06);
@@ -1527,18 +1530,19 @@ window.renderDetailShot = (mode) => {
     v9_elevator_alert_phone: () => {
       SETS.corridor.visible = false; SETS.elevator.visible = true;
       hemi.intensity = 0.55; elevLight.intensity = 2.0; drawElevatorFloor('1', true);
-      placeHuman('gary', -0.55, 0.15, 0.14, 'horror', 2.0, { holdingPhone: false, lookPitch: -0.25, tremble: 1.0 });
-      ELEV_ALERT_PHONE.group.visible = true; ELEV_ALERT_PHONE.group.position.set(0.55, 2.05, 1.45); ELEV_ALERT_PHONE.updateAlert(2.0, '1 FT AWAY');
-      setHorrorCamera([0.05, 2.15, 5.45], [0.0, 2.05, 0.75], 2.0, { safeCorridor: false, fov: 50 });
+      placeHuman('gary', -0.20, 0.15, 0.12, 'horror', 2.0, { holdingPhone: true, lookPitch: -0.25, tremble: 1.0 });
+      PHONES.gary.visible = false;
+      ELEV_ALERT_PHONE.group.visible = true; ELEV_ALERT_PHONE.group.position.set(0.05, 1.66, 1.05); ELEV_ALERT_PHONE.group.rotation.set(-0.06, -0.14, 0.02); ELEV_ALERT_PHONE.updateAlert(2.0, '1 FT AWAY');
+      setHorrorCamera([0.10, 2.05, 5.25], [-0.05, 1.95, 0.55], 2.0, { safeCorridor: false, fov: 50 });
     },
     v9_elevator_ceiling_mirror: () => {
       SETS.corridor.visible = false; SETS.elevator.visible = true;
       hemi.intensity = 0.30; elevLight.intensity = 1.6; drawElevatorFloor('1', true);
       placeHuman('gary', 0.0, 0.25, 0.0, 'horror', 2.8, { holdingPhone: false, lookPitch: -0.78, tremble: 1.0 });
-      placeSmiler(0.0, 4.18, -2.05, 0.0, 2.8, 'ceiling_cling', { jawOpen: 1.0, lunge: 0.9, scale: 0.56 }, { unhinge: 1.0, widen: 1.0 });
-      SMILER.root.rotation.x = Math.PI * 0.56;
-      jumpscareLight.intensity = 6.8; jumpscareLight.position.set(0.0, 2.8, 2.4);
-      setHorrorCamera([0.0, 1.65, 5.15], [0.0, 3.25, 0.25], 2.8, { safeCorridor: false, fov: 56 });
+      placeSmiler(0.0, 3.55, -2.15, 0.0, 2.8, 'ceiling_cling', { jawOpen: 1.0, lunge: 0.90, scale: 0.54 }, { unhinge: 1.0, widen: 1.0 });
+      SMILER.root.rotation.x = Math.PI * 0.45;
+      jumpscareLight.intensity = 7.4; jumpscareLight.position.set(0.0, 3.1, 2.6);
+      setHorrorCamera([0.0, 1.80, 5.15], [0.0, 3.05, 0.25], 2.8, { safeCorridor: false, fov: 56 });
     },
   };
   if (map[mode]) map[mode]();

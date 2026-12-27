@@ -460,10 +460,15 @@ export function applySmilerV9Pose(smiler, t, mode = 'stalk', opts = {}) {
     if (smiler.arms.R.shoulder) smiler.arms.R.shoulder.rotation.set(-1.55, 0, -0.45 + Math.sin(t * 3.6) * 0.28 * wave);
     if (smiler.arms.R.elbow)    smiler.arms.R.elbow.rotation.set(-0.55 + Math.sin(t * 3.6 - 0.5) * 0.32 * wave, 0, 0);
   } else if (mode === 'ceiling_cling') {
-    // Spider-like splayed arms & knees clinging flat against the elevator ceiling mirror!
+    // Crane neck & head forward-downward so glowing pinpoint eyes + unhinged jaw lock dead-on with camera & Gary!
+    if (smiler.lowerSpine) smiler.lowerSpine.rotation.set(-0.08, 0, Math.sin(t * 2.4) * 0.04);
+    if (smiler.upperSpine) smiler.upperSpine.rotation.set(-0.12, 0, -Math.sin(t * 2.4) * 0.04);
+    if (smiler.neck)       smiler.neck.rotation.set(-0.42, 0, Math.sin(t * 4.5) * 0.08);
+    if (smiler.head)       smiler.head.rotation.set(-0.48, Math.sin(t * 3.0) * 0.06, Math.sin(t * 2.2) * 0.08);
+    // Spider-like splayed arms & knees clinging flat against the steel elevator ceiling!
     for (const [s, sign] of [['L', -1], ['R', 1]]) {
-      if (smiler.arms[s].shoulder) smiler.arms[s].shoulder.rotation.set(-1.15, sign * 0.45, sign * 0.85);
-      if (smiler.arms[s].elbow)    smiler.arms[s].elbow.rotation.set(-1.10, 0, 0);
+      if (smiler.arms[s].shoulder) smiler.arms[s].shoulder.rotation.set(-0.72, sign * 0.55, sign * 1.10);
+      if (smiler.arms[s].elbow)    smiler.arms[s].elbow.rotation.set(-0.95, 0, 0);
       if (smiler.legs[s].hip)      smiler.legs[s].hip.rotation.set(-0.95, 0, sign * 0.55);
       if (smiler.legs[s].knee)     smiler.legs[s].knee.rotation.set(+1.35, 0, 0);
     }

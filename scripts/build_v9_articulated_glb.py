@@ -474,20 +474,21 @@ def export_corridor_smiler_v9():
     gb.add_node(f"{name}_MonsterHeadMesh", parent=head, mesh_idx=gb.add_mesh(f"{name}_HeadMesh", h_md, m_head), translation=(0.0, 0.62, 0.02))
 
     # Pitch-black inner throat cavity revealed when LowerJaw unhinges 68° during jumpscares!
-    gb.add_node(f"{name}_ThroatVoid", parent=head, mesh_idx=gb.add_mesh(f"{name}_TV", make_beveled_box(0.84, 0.56, 0.66, 0.06, 2), m_throat), translation=(0.0, 0.26, 0.02))
+    gb.add_node(f"{name}_ThroatVoid", parent=head, mesh_idx=gb.add_mesh(f"{name}_TV", make_beveled_box(0.84, 0.50, 0.66, 0.06, 2), m_throat), translation=(0.0, 0.24, 0.00))
 
-    # Upper 3D glowing fang teeth row (exposed cleanly when jaw unhinges!)
-    tooth_m = gb.add_mesh(f"{name}_ToothM", make_beveled_box(0.085, 0.16, 0.07, 0.02, 2), m_teeth)
-    for ti in range(9):
-        u = (ti / 8.0) * 2.0 - 1.0
-        gb.add_node(f"{name}_UpperTooth_{ti}", parent=head, mesh_idx=tooth_m, translation=(u * 0.42, 0.22, 0.45 - abs(u) * 0.09))
+    # Crisp pointed conical 3D fangs (upper pointing DOWN, lower pointing UP inside hinged LowerJaw!)
+    upper_fang_m = gb.add_mesh(f"{name}_UpperFangM", make_cylinder(0.004, 0.036, 0.15, 8, 0.003), m_teeth)
+    lower_fang_m = gb.add_mesh(f"{name}_LowerFangM", make_cylinder(0.036, 0.004, 0.15, 8, 0.003), m_teeth)
+    for ti in range(7):
+        u = (ti / 6.0) * 2.0 - 1.0
+        gb.add_node(f"{name}_UpperTooth_{ti}", parent=head, mesh_idx=upper_fang_m, translation=(u * 0.36, 0.13, 0.43 - abs(u) * 0.08))
 
-    # Physically Hinged LowerJaw Pivot (rotates +X from 0.0 rad closed -> +1.18 rad wide unhinged scream!)
-    jaw = gb.add_node(f"{name}_LowerJaw", parent=head, translation=(0.0, 0.22, -0.18))
-    gb.add_node(f"{name}_JawBlock", parent=jaw, mesh_idx=gb.add_mesh(f"{name}_JB", make_beveled_box(0.98, 0.30, 0.86, 0.10, 2), m_void), translation=(0.0, -0.14, 0.22))
-    for ti in range(9):
-        u = (ti / 8.0) * 2.0 - 1.0
-        gb.add_node(f"{name}_LowerTooth_{ti}", parent=jaw, mesh_idx=tooth_m, translation=(u * 0.40, 0.04, 0.62 - abs(u) * 0.09))
+    # Physically Hinged LowerJaw Pivot (rotates +X from 0.0 rad closed -> +1.15 rad wide unhinged scream!)
+    jaw = gb.add_node(f"{name}_LowerJaw", parent=head, translation=(0.0, 0.16, -0.16))
+    gb.add_node(f"{name}_JawBlock", parent=jaw, mesh_idx=gb.add_mesh(f"{name}_JB", make_beveled_box(0.92, 0.24, 0.80, 0.08, 2), m_void), translation=(0.0, -0.10, 0.22))
+    for ti in range(7):
+        u = (ti / 6.0) * 2.0 - 1.0
+        gb.add_node(f"{name}_LowerTooth_{ti}", parent=jaw, mesh_idx=lower_fang_m, translation=(u * 0.34, 0.04, 0.56 - abs(u) * 0.08))
 
     out = os.path.join(OUT_DIR, "corridor_smiler_v9.glb")
     gb.save_glb(out)
