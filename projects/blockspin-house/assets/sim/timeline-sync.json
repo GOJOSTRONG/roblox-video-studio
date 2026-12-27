@@ -1,0 +1,41 @@
+{
+  "duration": 91.1156,
+  "t_hook_boom": 9.4123,
+  "t_gary_box": 11.6148,
+  "t_early": 16.8434,
+  "t_hooks_start": 19.823,
+  "t_cat_town": 23.9434,
+  "t_pearl_start": 30.8728,
+  "t_tom_start": 32.7187,
+  "t_briggs_m": 34.9449,
+  "t_briggs_bet": 37.9672,
+  "t_tape_clue": 49.3107,
+  "t_tourney_start": 53.5172,
+  "t_drop_start": 65.1435,
+  "t_drop_end": 65.5533,
+  "t_victory": 79.0492,
+  "t_briggs_rain": 85.4357,
+  "t_bob_ko": 18.8298,
+  "t_hooks_ko": 22.5699,
+  "t_cat_ko": 28.4037,
+  "t_pearl_ko": 32.061,
+  "t_tom_ko": 34.1517,
+  "t_briggs_ko": 36.8903,
+  "slomo_windows": [
+    [
+      67.679,
+      68.656,
+      69.712
+    ],
+    [
+      74.547,
+      75.522,
+      76.578
+    ],
+    [
+      78.145,
+      79.049,
+      80.378
+    ]
+  ]
+}

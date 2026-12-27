@@ -1,0 +1,2380 @@
+{
+  "duration": 91.1156,
+  "segments": [
+    {
+      "id": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc",
+      "text": "In this town, nobody buys a house with cash. Every BlockSpin win upgrades your home right on the spot! Clear full rows of falling blocks to push gray rows onto your rival until they hit the top\u2014and boom, a brand-new house drops from the sky!",
+      "start": 0.0,
+      "end": 11.3852
+    },
+    {
+      "id": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy",
+      "text": "Lose, and you live in THIS... my soggy cardboard box! Yesterday my front flap fell off and a tin can rolled out!",
+      "start": 11.6148,
+      "end": 16.6139
+    },
+    {
+      "id": "s03_early_losses",
+      "tag": "bob_and_hooks_losses",
+      "text": "Against farmer Bacon Bob? Knocked out\u2014he got a cozy cottage! Against Captain Hooks tapping with a metal pirate hook? Knocked out again\u2014still stuck in cardboard!",
+      "start": 16.8434,
+      "end": 23.6975
+    },
+    {
+      "id": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs",
+      "text": "Meanwhile, everybody else upgrades like crazy! Chef Cat taps one fuzzy paw\u2014ding!\u2014and upgrades a box into a giant three-story plush cat condo! Madam Pearl wins a sunlit villa, Master Baker Tom builds a bakery mansion, and rich boy Briggs towers over town in a diamond penthouse!",
+      "start": 23.9434,
+      "end": 37.7049
+    },
+    {
+      "id": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet",
+      "text": "When Briggs saw my tape-covered box, he laughed so hard he nearly dropped his phone! Your front door is literally tape! he teased. Tell you what\u2014beat me once onstage, and my diamond penthouse is yours. Lose... and I bulldoze your box! Wait\u2014right before the match, Chef Cat noticed sticky box tape stuck across my screen...",
+      "start": 37.9672,
+      "end": 53.2385
+    },
+    {
+      "id": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze",
+      "text": "Three, two, one, GO! Briggs cleared rows super fast, shaking my box and shoving gray blocks halfway up my screen! My thumbs kept slipping on that sticky tape\u2014until Chef Cat hopped onto my shoulder, peeled it off, and let out one giant sneeze!",
+      "start": 53.5172,
+      "end": 65.0615
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "text": "",
+      "start": 65.1435,
+      "end": 65.5533
+    },
+    {
+      "id": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback",
+      "text": "WAIT A SECOND\u2014my thumbs aren't slipping anymore! Watch this\u2014three full rows gone at once! My box just turned into a cottage! Nonstop streak\u2014now a giant mansion! And watch this four-row clear\u2014sending four gray rows straight at Briggs while his penthouse shrinks right behind him!",
+      "start": 65.5533,
+      "end": 78.8197
+    },
+    {
+      "id": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud",
+      "text": "One last drop\u2014KNOCKED OUT! Ding ding! A giant floating Royal Sky Castle dropped right out of the clouds for me and Chef Cat! And cocky Briggs? Enjoy your brand-new soggy cardboard box... with your own private raincloud!",
+      "start": 79.0492,
+      "end": 89.7631
+    }
+  ],
+  "words": [
+    {
+      "text": "In",
+      "start": 0.041,
+      "end": 0.0943,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "this",
+      "start": 0.0943,
+      "end": 0.2,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "town",
+      "start": 0.209,
+      "end": 0.4738,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "nobody",
+      "start": 0.6861,
+      "end": 0.8885,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "buys",
+      "start": 0.8975,
+      "end": 1.0836,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "a",
+      "start": 1.0836,
+      "end": 1.1098,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "house",
+      "start": 1.1098,
+      "end": 1.3393,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "with",
+      "start": 1.3393,
+      "end": 1.4279,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "cash",
+      "start": 1.4369,
+      "end": 1.9049,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "Every",
+      "start": 2.1877,
+      "end": 2.3467,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "BlockSpin",
+      "start": 2.3467,
+      "end": 2.7795,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "win",
+      "start": 2.7877,
+      "end": 2.9557,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "upgrades",
+      "start": 2.9648,
+      "end": 3.3533,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "your",
+      "start": 3.4328,
+      "end": 3.5566,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "home",
+      "start": 3.5566,
+      "end": 3.8566,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "right",
+      "start": 4.0246,
+      "end": 4.1656,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "on",
+      "start": 4.1656,
+      "end": 4.2279,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "the",
+      "start": 4.2279,
+      "end": 4.2631,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "spot",
+      "start": 4.2631,
+      "end": 4.6164,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "Clear",
+      "start": 4.8902,
+      "end": 5.1459,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "full",
+      "start": 5.1549,
+      "end": 5.4467,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "rows",
+      "start": 5.4467,
+      "end": 5.7738,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "of",
+      "start": 5.7738,
+      "end": 5.8262,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "falling",
+      "start": 5.8262,
+      "end": 6.0738,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "blocks",
+      "start": 6.0828,
+      "end": 6.4975,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "to",
+      "start": 6.7008,
+      "end": 6.7803,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "push",
+      "start": 6.7893,
+      "end": 7.0008,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "gray",
+      "start": 7.0008,
+      "end": 7.2221,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "rows",
+      "start": 7.2221,
+      "end": 7.5574,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "onto",
+      "start": 7.5664,
+      "end": 7.7516,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "your",
+      "start": 7.7607,
+      "end": 7.8492,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "rival",
+      "start": 7.8492,
+      "end": 8.1762,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "until",
+      "start": 8.2377,
+      "end": 8.3877,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "they",
+      "start": 8.3877,
+      "end": 8.4672,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "hit",
+      "start": 8.4762,
+      "end": 8.609,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "the",
+      "start": 8.609,
+      "end": 8.6705,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "top",
+      "start": 8.6795,
+      "end": 8.9443,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "and",
+      "start": 9.2975,
+      "end": 9.4033,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "boom",
+      "start": 9.4123,
+      "end": 9.7836,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "a",
+      "start": 9.9516,
+      "end": 9.9869,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "brand-new",
+      "start": 9.9951,
+      "end": 10.3484,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "house",
+      "start": 10.3484,
+      "end": 10.5787,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "drops",
+      "start": 10.5869,
+      "end": 10.8525,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "from",
+      "start": 10.8525,
+      "end": 10.923,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "the",
+      "start": 10.932,
+      "end": 10.9672,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "sky",
+      "start": 10.9762,
+      "end": 11.3115,
+      "seg": "s01_town_drone",
+      "tag": "aerial_town_drone_to_mc"
+    },
+    {
+      "text": "Lose",
+      "start": 11.6557,
+      "end": 11.9205,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "and",
+      "start": 11.9295,
+      "end": 12.0,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "you",
+      "start": 12.0,
+      "end": 12.0705,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "live",
+      "start": 12.0705,
+      "end": 12.2295,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "in",
+      "start": 12.2295,
+      "end": 12.2918,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "THIS",
+      "start": 12.2918,
+      "end": 12.6098,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "my",
+      "start": 12.7598,
+      "end": 12.9098,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "soggy",
+      "start": 12.9189,
+      "end": 13.2016,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "cardboard",
+      "start": 13.2016,
+      "end": 13.4926,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "box",
+      "start": 13.4926,
+      "end": 13.8902,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "Yesterday",
+      "start": 14.182,
+      "end": 14.491,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "my",
+      "start": 14.5,
+      "end": 14.6057,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "front",
+      "start": 14.6148,
+      "end": 14.809,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "flap",
+      "start": 14.809,
+      "end": 15.0295,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "fell",
+      "start": 15.0295,
+      "end": 15.2598,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "off",
+      "start": 15.268,
+      "end": 15.5066,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "and",
+      "start": 15.5951,
+      "end": 15.6566,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "a",
+      "start": 15.6566,
+      "end": 15.7008,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "tin",
+      "start": 15.7008,
+      "end": 15.9393,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "can",
+      "start": 15.9393,
+      "end": 16.0811,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "rolled",
+      "start": 16.0811,
+      "end": 16.3016,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "out",
+      "start": 16.3016,
+      "end": 16.5402,
+      "seg": "s02_gary_box",
+      "tag": "gary_cardboard_box_comedy"
+    },
+    {
+      "text": "Against",
+      "start": 16.8844,
+      "end": 17.0967,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "farmer",
+      "start": 17.0967,
+      "end": 17.3262,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Bacon",
+      "start": 17.3262,
+      "end": 17.5115,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Bob",
+      "start": 17.5205,
+      "end": 17.759,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Knocked",
+      "start": 18.05,
+      "end": 18.227,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "out",
+      "start": 18.227,
+      "end": 18.4303,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "he",
+      "start": 18.7303,
+      "end": 18.7746,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "got",
+      "start": 18.7746,
+      "end": 18.8721,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "a",
+      "start": 18.8721,
+      "end": 18.8984,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "cozy",
+      "start": 18.8984,
+      "end": 19.1721,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "cottage",
+      "start": 19.1721,
+      "end": 19.5787,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Against",
+      "start": 19.8434,
+      "end": 20.073,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Captain",
+      "start": 20.073,
+      "end": 20.391,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Hooks",
+      "start": 20.391,
+      "end": 20.6205,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "tapping",
+      "start": 20.6295,
+      "end": 20.9295,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "with",
+      "start": 21.0713,
+      "end": 21.1508,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "a",
+      "start": 21.1508,
+      "end": 21.177,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "metal",
+      "start": 21.177,
+      "end": 21.3361,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "pirate",
+      "start": 21.3451,
+      "end": 21.5566,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "hook",
+      "start": 21.5566,
+      "end": 21.7689,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Knocked",
+      "start": 22.0426,
+      "end": 22.2016,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "out",
+      "start": 22.2016,
+      "end": 22.2992,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "again",
+      "start": 22.2992,
+      "end": 22.5107,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "still",
+      "start": 22.7844,
+      "end": 22.9615,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "stuck",
+      "start": 22.9705,
+      "end": 23.1377,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "in",
+      "start": 23.1377,
+      "end": 23.2,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "cardboard",
+      "start": 23.2,
+      "end": 23.6238,
+      "seg": "s03_early_losses",
+      "tag": "bob_and_hooks_losses"
+    },
+    {
+      "text": "Meanwhile",
+      "start": 23.9844,
+      "end": 24.373,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "everybody",
+      "start": 24.5672,
+      "end": 24.7967,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "else",
+      "start": 24.8057,
+      "end": 24.9738,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "upgrades",
+      "start": 24.9828,
+      "end": 25.318,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "like",
+      "start": 25.318,
+      "end": 25.4328,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "crazy",
+      "start": 25.4328,
+      "end": 25.9803,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Chef",
+      "start": 26.2631,
+      "end": 26.4311,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Cat",
+      "start": 26.4311,
+      "end": 26.6254,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "taps",
+      "start": 26.6254,
+      "end": 26.9525,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "one",
+      "start": 26.9877,
+      "end": 27.2352,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "fuzzy",
+      "start": 27.2434,
+      "end": 27.5,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "paw",
+      "start": 27.5,
+      "end": 27.7295,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "ding",
+      "start": 27.7475,
+      "end": 28.0213,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "and",
+      "start": 28.277,
+      "end": 28.3656,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "upgrades",
+      "start": 28.3746,
+      "end": 28.6393,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "a",
+      "start": 28.6393,
+      "end": 28.6836,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "box",
+      "start": 28.6836,
+      "end": 28.9484,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "into",
+      "start": 28.9484,
+      "end": 29.0811,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "a",
+      "start": 29.0811,
+      "end": 29.1426,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "giant",
+      "start": 29.1516,
+      "end": 29.4516,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "three-story",
+      "start": 29.4607,
+      "end": 29.9197,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "plush",
+      "start": 29.9197,
+      "end": 30.1762,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "cat",
+      "start": 30.1762,
+      "end": 30.3615,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "condo",
+      "start": 30.3615,
+      "end": 30.759,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Madam",
+      "start": 31.0328,
+      "end": 31.2713,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Pearl",
+      "start": 31.2713,
+      "end": 31.5541,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "wins",
+      "start": 31.5541,
+      "end": 31.7926,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "a",
+      "start": 31.7926,
+      "end": 31.8279,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "sunlit",
+      "start": 31.8369,
+      "end": 32.2344,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "villa",
+      "start": 32.2344,
+      "end": 32.5254,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Master",
+      "start": 32.8787,
+      "end": 33.1352,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Baker",
+      "start": 33.1352,
+      "end": 33.3467,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Tom",
+      "start": 33.3467,
+      "end": 33.6385,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "builds",
+      "start": 33.8156,
+      "end": 34.027,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "a",
+      "start": 34.027,
+      "end": 34.0713,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "bakery",
+      "start": 34.0803,
+      "end": 34.3631,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "mansion",
+      "start": 34.3713,
+      "end": 34.7074,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "and",
+      "start": 34.9721,
+      "end": 35.0959,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "rich",
+      "start": 35.1049,
+      "end": 35.2459,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "boy",
+      "start": 35.2549,
+      "end": 35.4049,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "Briggs",
+      "start": 35.4049,
+      "end": 35.7057,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "towers",
+      "start": 35.7057,
+      "end": 36.1385,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "over",
+      "start": 36.1467,
+      "end": 36.3238,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "town",
+      "start": 36.3328,
+      "end": 36.6418,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "in",
+      "start": 36.7303,
+      "end": 36.7918,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "a",
+      "start": 36.7918,
+      "end": 36.8361,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "diamond",
+      "start": 36.8451,
+      "end": 37.1008,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "penthouse",
+      "start": 37.1008,
+      "end": 37.6311,
+      "seg": "s04_cat_and_town",
+      "tag": "cat_condo_pearl_tom_briggs"
+    },
+    {
+      "text": "When",
+      "start": 38.0082,
+      "end": 38.0877,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Briggs",
+      "start": 38.0967,
+      "end": 38.3082,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "saw",
+      "start": 38.3082,
+      "end": 38.432,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "my",
+      "start": 38.432,
+      "end": 38.5467,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "tape-covered",
+      "start": 38.5557,
+      "end": 38.9533,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "box",
+      "start": 38.9533,
+      "end": 39.3066,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "he",
+      "start": 39.3238,
+      "end": 39.4033,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "laughed",
+      "start": 39.4033,
+      "end": 39.6246,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "so",
+      "start": 39.7484,
+      "end": 39.9779,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "hard",
+      "start": 39.9779,
+      "end": 40.2074,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "he",
+      "start": 40.2074,
+      "end": 40.2689,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "nearly",
+      "start": 40.2689,
+      "end": 40.4992,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "dropped",
+      "start": 40.4992,
+      "end": 40.773,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "his",
+      "start": 40.773,
+      "end": 40.8434,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "phone",
+      "start": 40.8525,
+      "end": 41.0992,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Your",
+      "start": 41.373,
+      "end": 41.4352,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "front",
+      "start": 41.4352,
+      "end": 41.6205,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "door",
+      "start": 41.6205,
+      "end": 41.9033,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "is",
+      "start": 42.009,
+      "end": 42.1238,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "literally",
+      "start": 42.1238,
+      "end": 42.4598,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "tape",
+      "start": 42.4689,
+      "end": 42.7508,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "he",
+      "start": 43.0426,
+      "end": 43.1041,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "teased",
+      "start": 43.1041,
+      "end": 43.5369,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Tell",
+      "start": 43.8197,
+      "end": 43.9434,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "you",
+      "start": 43.9434,
+      "end": 44.0492,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "what",
+      "start": 44.0492,
+      "end": 44.2795,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "beat",
+      "start": 44.5885,
+      "end": 44.7648,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "me",
+      "start": 44.7648,
+      "end": 44.9156,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "once",
+      "start": 44.9861,
+      "end": 45.2689,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "onstage",
+      "start": 45.277,
+      "end": 45.8426,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "and",
+      "start": 46.0369,
+      "end": 46.0631,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "my",
+      "start": 46.0631,
+      "end": 46.1516,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "diamond",
+      "start": 46.1516,
+      "end": 46.4787,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "penthouse",
+      "start": 46.4787,
+      "end": 46.8934,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "is",
+      "start": 46.9467,
+      "end": 47.0352,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "yours",
+      "start": 47.0352,
+      "end": 47.45,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Lose",
+      "start": 47.7418,
+      "end": 48.1213,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "and",
+      "start": 48.3156,
+      "end": 48.3951,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "I",
+      "start": 48.3951,
+      "end": 48.4303,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "bulldoze",
+      "start": 48.4303,
+      "end": 48.6959,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "your",
+      "start": 48.6959,
+      "end": 48.7484,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "box",
+      "start": 48.7484,
+      "end": 49.1197,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Wait",
+      "start": 49.4107,
+      "end": 49.623,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "right",
+      "start": 49.8172,
+      "end": 49.95,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "before",
+      "start": 49.95,
+      "end": 50.1352,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "the",
+      "start": 50.1443,
+      "end": 50.1885,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "match",
+      "start": 50.1967,
+      "end": 50.568,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Chef",
+      "start": 50.6918,
+      "end": 50.8861,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Cat",
+      "start": 50.8861,
+      "end": 51.1066,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "noticed",
+      "start": 51.1066,
+      "end": 51.3631,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "sticky",
+      "start": 51.3721,
+      "end": 51.5926,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "box",
+      "start": 51.5926,
+      "end": 51.9549,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "tape",
+      "start": 52.0516,
+      "end": 52.2459,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "stuck",
+      "start": 52.3254,
+      "end": 52.5205,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "across",
+      "start": 52.5205,
+      "end": 52.7762,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "my",
+      "start": 52.7762,
+      "end": 52.8738,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "screen",
+      "start": 52.882,
+      "end": 53.1648,
+      "seg": "s05_briggs_bet",
+      "tag": "briggs_penthouse_vs_box_bet"
+    },
+    {
+      "text": "Three",
+      "start": 53.5582,
+      "end": 53.7,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "two",
+      "start": 53.7,
+      "end": 53.841,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "one",
+      "start": 53.841,
+      "end": 53.991,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "GO",
+      "start": 54.0,
+      "end": 54.2205,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "Briggs",
+      "start": 54.4943,
+      "end": 54.7066,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "cleared",
+      "start": 54.7066,
+      "end": 54.9893,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "rows",
+      "start": 55.1393,
+      "end": 55.3869,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "super",
+      "start": 55.3959,
+      "end": 55.7492,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "fast",
+      "start": 55.7492,
+      "end": 56.1639,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "shaking",
+      "start": 56.323,
+      "end": 56.5615,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "my",
+      "start": 56.5615,
+      "end": 56.6582,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "box",
+      "start": 56.6582,
+      "end": 57.0557,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "and",
+      "start": 57.2238,
+      "end": 57.3656,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "shoving",
+      "start": 57.3656,
+      "end": 57.6566,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "gray",
+      "start": 57.6656,
+      "end": 57.9303,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "blocks",
+      "start": 57.9393,
+      "end": 58.1598,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "halfway",
+      "start": 58.1598,
+      "end": 58.4697,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "up",
+      "start": 58.4779,
+      "end": 58.5221,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "my",
+      "start": 58.5221,
+      "end": 58.6016,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "screen",
+      "start": 58.6016,
+      "end": 58.9107,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "My",
+      "start": 59.1934,
+      "end": 59.282,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "thumbs",
+      "start": 59.282,
+      "end": 59.4852,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "kept",
+      "start": 59.4852,
+      "end": 59.6705,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "slipping",
+      "start": 59.6795,
+      "end": 60.0418,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "on",
+      "start": 60.0418,
+      "end": 60.1213,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "that",
+      "start": 60.1213,
+      "end": 60.227,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "sticky",
+      "start": 60.227,
+      "end": 60.4918,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "tape",
+      "start": 60.5008,
+      "end": 60.7393,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "until",
+      "start": 61.0131,
+      "end": 61.2516,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "Chef",
+      "start": 61.4107,
+      "end": 61.6311,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "Cat",
+      "start": 61.6402,
+      "end": 61.8344,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "hopped",
+      "start": 61.8344,
+      "end": 62.0287,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "onto",
+      "start": 62.0377,
+      "end": 62.1434,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "my",
+      "start": 62.1434,
+      "end": 62.232,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "shoulder",
+      "start": 62.241,
+      "end": 62.6475,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "peeled",
+      "start": 62.8418,
+      "end": 63.0533,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "it",
+      "start": 63.0623,
+      "end": 63.1066,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "off",
+      "start": 63.1066,
+      "end": 63.3623,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "and",
+      "start": 63.6541,
+      "end": 63.7246,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "let",
+      "start": 63.7246,
+      "end": 63.8221,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "out",
+      "start": 63.8221,
+      "end": 63.9721,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "one",
+      "start": 63.9721,
+      "end": 64.2107,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "giant",
+      "start": 64.2197,
+      "end": 64.4664,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "sneeze",
+      "start": 64.4664,
+      "end": 64.9877,
+      "seg": "s06_final_phase1",
+      "tag": "interactive_phase1_and_cat_sneeze"
+    },
+    {
+      "text": "WAIT",
+      "start": 65.5943,
+      "end": 65.7533,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "A",
+      "start": 65.7623,
+      "end": 65.7975,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "SECOND",
+      "start": 65.7975,
+      "end": 66.1246,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "my",
+      "start": 66.4951,
+      "end": 66.6369,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "thumbs",
+      "start": 66.6451,
+      "end": 66.8836,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "aren't",
+      "start": 66.8926,
+      "end": 67.0426,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "slipping",
+      "start": 67.0426,
+      "end": 67.4049,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "anymore",
+      "start": 67.4049,
+      "end": 67.7934,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "Watch",
+      "start": 68.0852,
+      "end": 68.2615,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "this",
+      "start": 68.2705,
+      "end": 68.5623,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "three",
+      "start": 68.7656,
+      "end": 68.9951,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "full",
+      "start": 69.0041,
+      "end": 69.2246,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "rows",
+      "start": 69.2336,
+      "end": 69.4279,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "gone",
+      "start": 69.4279,
+      "end": 69.5598,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "at",
+      "start": 69.5689,
+      "end": 69.6221,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "once",
+      "start": 69.6221,
+      "end": 69.9844,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "My",
+      "start": 70.2754,
+      "end": 70.3639,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "box",
+      "start": 70.3639,
+      "end": 70.6287,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "just",
+      "start": 70.6287,
+      "end": 70.7525,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "turned",
+      "start": 70.7525,
+      "end": 70.8943,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "into",
+      "start": 70.8943,
+      "end": 71.0172,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "a",
+      "start": 71.0172,
+      "end": 71.0443,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "cottage",
+      "start": 71.0533,
+      "end": 71.477,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "Nonstop",
+      "start": 71.768,
+      "end": 72.1041,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "streak",
+      "start": 72.1131,
+      "end": 72.4311,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "now",
+      "start": 72.7049,
+      "end": 72.9082,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "a",
+      "start": 73.0582,
+      "end": 73.0844,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "giant",
+      "start": 73.0844,
+      "end": 73.3672,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "mansion",
+      "start": 73.3672,
+      "end": 73.7295,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "And",
+      "start": 74.0295,
+      "end": 74.118,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "watch",
+      "start": 74.118,
+      "end": 74.3385,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "this",
+      "start": 74.3475,
+      "end": 74.4803,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "four-row",
+      "start": 74.4803,
+      "end": 74.8779,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "clear",
+      "start": 74.8861,
+      "end": 75.1598,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "sending",
+      "start": 75.4779,
+      "end": 75.7164,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "four",
+      "start": 75.7164,
+      "end": 75.9902,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "gray",
+      "start": 75.9902,
+      "end": 76.1844,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "rows",
+      "start": 76.1844,
+      "end": 76.4148,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "straight",
+      "start": 76.423,
+      "end": 76.7238,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "at",
+      "start": 76.732,
+      "end": 76.8115,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "Briggs",
+      "start": 76.8115,
+      "end": 77.0328,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "while",
+      "start": 77.0418,
+      "end": 77.1213,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "his",
+      "start": 77.1213,
+      "end": 77.1918,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "penthouse",
+      "start": 77.1918,
+      "end": 77.6689,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "shrinks",
+      "start": 77.8008,
+      "end": 78.1631,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "right",
+      "start": 78.1721,
+      "end": 78.3221,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "behind",
+      "start": 78.3221,
+      "end": 78.5959,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "him",
+      "start": 78.5959,
+      "end": 78.7459,
+      "seg": "s07_castle_comeback",
+      "tag": "interactive_house_upgrade_comeback"
+    },
+    {
+      "text": "One",
+      "start": 79.0902,
+      "end": 79.2139,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "last",
+      "start": 79.2139,
+      "end": 79.391,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "drop",
+      "start": 79.391,
+      "end": 79.6648,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "KNOCKED",
+      "start": 79.841,
+      "end": 80.0533,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "OUT",
+      "start": 80.0623,
+      "end": 80.2656,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Ding",
+      "start": 80.5393,
+      "end": 80.6893,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "ding",
+      "start": 80.6893,
+      "end": 80.9189,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "A",
+      "start": 81.2016,
+      "end": 81.2459,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "giant",
+      "start": 81.2459,
+      "end": 81.5639,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "floating",
+      "start": 81.5721,
+      "end": 81.9344,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Royal",
+      "start": 81.9344,
+      "end": 82.1639,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Sky",
+      "start": 82.1639,
+      "end": 82.509,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Castle",
+      "start": 82.5172,
+      "end": 82.8705,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "dropped",
+      "start": 82.8795,
+      "end": 83.1885,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "right",
+      "start": 83.3123,
+      "end": 83.4975,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "out",
+      "start": 83.4984,
+      "end": 83.5861,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "of",
+      "start": 83.5951,
+      "end": 83.6213,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "the",
+      "start": 83.6213,
+      "end": 83.6566,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "clouds",
+      "start": 83.6656,
+      "end": 83.9393,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "for",
+      "start": 83.9393,
+      "end": 84.0369,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "me",
+      "start": 84.0369,
+      "end": 84.3369,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "and",
+      "start": 84.4697,
+      "end": 84.5664,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Chef",
+      "start": 84.5664,
+      "end": 84.8492,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Cat",
+      "start": 84.8492,
+      "end": 85.1672,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "And",
+      "start": 85.468,
+      "end": 85.5475,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "cocky",
+      "start": 85.5557,
+      "end": 85.7943,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Briggs",
+      "start": 85.7943,
+      "end": 86.1746,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "Enjoy",
+      "start": 86.4566,
+      "end": 86.6951,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "your",
+      "start": 86.6951,
+      "end": 86.8098,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "brand-new",
+      "start": 86.8189,
+      "end": 87.2434,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "soggy",
+      "start": 87.2516,
+      "end": 87.5697,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "cardboard",
+      "start": 87.5787,
+      "end": 87.8967,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "box",
+      "start": 87.8967,
+      "end": 88.25,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "with",
+      "start": 88.559,
+      "end": 88.6566,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "your",
+      "start": 88.6648,
+      "end": 88.7443,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "own",
+      "start": 88.7443,
+      "end": 88.9123,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "private",
+      "start": 88.9123,
+      "end": 89.2213,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    },
+    {
+      "text": "raincloud",
+      "start": 89.2303,
+      "end": 89.6893,
+      "seg": "s08_raincloud_ending",
+      "tag": "sky_castle_and_briggs_raincloud"
+    }
+  ]
+}
