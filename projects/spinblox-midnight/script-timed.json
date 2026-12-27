@@ -1,0 +1,77 @@
+{
+  "project": "spinblox-midnight",
+  "title": "In This Town, Every Night You Play Spin Blox to Survive!",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "target_duration_sec": 70,
+  "segments": [
+    {
+      "id": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook",
+      "text": "Wait—NEVER open your curtains at midnight... unless you want THAT smiling outside your window!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.18
+    },
+    {
+      "id": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom",
+      "text": "In this town, once midnight strikes, not a single person steps outside. Everyone locks their bedroom door—and plays one game of Spin Blox to survive the night.",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.26
+    },
+    {
+      "id": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin",
+      "text": "Last week, cocky Briggs lost inside his penthouse room—and was never seen again. All anyone saw outside his dark window was a pitch-black, razor-thin shadow... with one giant grinning smile.",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.28
+    },
+    {
+      "id": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms",
+      "text": "Every night since, everyone hides in their rooms! Madam Pearl barely clears her final row—safe! Baker Tom hangs on by one block—safe! Whenever bright light flashes from their screens, the shadow outside pulls back.",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.26
+    },
+    {
+      "id": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal",
+      "text": "Then at midnight, MY phone buzzed in my locked bedroom. No rival name—just pitch black! Chef Cat hissed at my window. Pressed right against the glass was that towering, razor-thin shadow... staring straight in with a giant glowing grin!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.26
+    },
+    {
+      "id": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1",
+      "text": "Three, two, one... SURVIVE! Every gray row that slammed my board dimmed my bedroom lamp darker—as its long black fingers pried my window open and crept inside!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.08
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "silence": 0.55
+    },
+    {
+      "id": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback",
+      "text": "WAIT—that's why Briggs vanished! His screen dimmed out—it can't stand bright light! Max brightness—LOCK IN! Three-row clear—blinding light blasting it backward! Four-row clear—shoving it straight back out my window!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 0.22
+    },
+    {
+      "id": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop",
+      "text": "One last drop—KNOCKED OUT! Sunrise melted the shadow into mist! Wait—sitting right on my windowsill was Briggs' cracked phone... its screen flickered on for tomorrow night with that giant smile still grinning inside... so remember—never open your curtains at midnight!",
+      "rate": "+16%",
+      "pitch": "+38Hz",
+      "pause": 1.15
+    }
+  ]
+}

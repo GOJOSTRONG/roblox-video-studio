@@ -1,0 +1,1855 @@
+{
+  "duration": 74.2885,
+  "segments": [
+    {
+      "id": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook",
+      "text": "Wait\u2014NEVER open your curtains at midnight... unless you want THAT smiling outside your window!",
+      "start": 0.0,
+      "end": 3.9926
+    },
+    {
+      "id": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom",
+      "text": "In this town, once midnight strikes, not a single person steps outside. Everyone locks their bedroom door\u2014and plays one game of Spin Blox to survive the night.",
+      "start": 4.1402,
+      "end": 11.0205
+    },
+    {
+      "id": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin",
+      "text": "Last week, cocky Briggs lost inside his penthouse room\u2014and was never seen again. All anyone saw outside his dark window was a pitch-black, razor-thin shadow... with one giant grinning smile.",
+      "start": 11.2336,
+      "end": 20.1811
+    },
+    {
+      "id": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms",
+      "text": "Every night since, everyone hides in their rooms! Madam Pearl barely clears her final row\u2014safe! Baker Tom hangs on by one block\u2014safe! Whenever bright light flashes from their screens, the shadow outside pulls back.",
+      "start": 20.4107,
+      "end": 31.2484
+    },
+    {
+      "id": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal",
+      "text": "Then at midnight, MY phone buzzed in my locked bedroom. No rival name\u2014just pitch black! Chef Cat hissed at my window. Pressed right against the glass was that towering, razor-thin shadow... staring straight in with a giant glowing grin!",
+      "start": 31.4615,
+      "end": 42.3254
+    },
+    {
+      "id": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1",
+      "text": "Three, two, one... SURVIVE! Every gray row that slammed my board dimmed my bedroom lamp darker\u2014as its long black fingers pried my window open and crept inside!",
+      "start": 42.5385,
+      "end": 50.7352
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "text": "",
+      "start": 50.8007,
+      "end": 51.2515
+    },
+    {
+      "id": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback",
+      "text": "WAIT\u2014that's why Briggs vanished! His screen dimmed out\u2014it can't stand bright light! Max brightness\u2014LOCK IN! Three-row clear\u2014blinding light blasting it backward! Four-row clear\u2014shoving it straight back out my window!",
+      "start": 51.2516,
+      "end": 61.3295
+    },
+    {
+      "id": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop",
+      "text": "One last drop\u2014KNOCKED OUT! Sunrise melted the shadow into mist! Wait\u2014sitting right on my windowsill was Briggs' cracked phone... its screen flickered on for tomorrow night with that giant smile still grinning inside... so remember\u2014never open your curtains at midnight!",
+      "start": 61.5098,
+      "end": 73.3459
+    }
+  ],
+  "words": [
+    {
+      "text": "Wait",
+      "start": 0.041,
+      "end": 0.2615,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "NEVER",
+      "start": 0.5795,
+      "end": 0.827,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "open",
+      "start": 0.827,
+      "end": 0.9951,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "your",
+      "start": 0.9951,
+      "end": 1.0656,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "curtains",
+      "start": 1.0746,
+      "end": 1.3574,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "at",
+      "start": 1.3574,
+      "end": 1.4098,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "midnight",
+      "start": 1.4189,
+      "end": 1.7811,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "unless",
+      "start": 2.2139,
+      "end": 2.3992,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "you",
+      "start": 2.3992,
+      "end": 2.4697,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "want",
+      "start": 2.4697,
+      "end": 2.5844,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "THAT",
+      "start": 2.5844,
+      "end": 2.7082,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "smiling",
+      "start": 2.7082,
+      "end": 3.1238,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "outside",
+      "start": 3.1238,
+      "end": 3.4861,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "your",
+      "start": 3.4861,
+      "end": 3.5475,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "window",
+      "start": 3.5475,
+      "end": 3.9189,
+      "seg": "s00_cold_open",
+      "tag": "four_clip_best_moments_hook"
+    },
+    {
+      "text": "In",
+      "start": 4.1811,
+      "end": 4.2426,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "this",
+      "start": 4.2426,
+      "end": 4.3664,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "town",
+      "start": 4.3664,
+      "end": 4.6664,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "once",
+      "start": 4.8082,
+      "end": 4.9934,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "midnight",
+      "start": 4.9934,
+      "end": 5.2934,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "strikes",
+      "start": 5.2934,
+      "end": 5.7615,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "not",
+      "start": 5.9385,
+      "end": 6.0795,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "a",
+      "start": 6.0795,
+      "end": 6.1148,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "single",
+      "start": 6.1156,
+      "end": 6.3803,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "person",
+      "start": 6.3803,
+      "end": 6.6361,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "steps",
+      "start": 6.6361,
+      "end": 6.8836,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "outside",
+      "start": 6.8836,
+      "end": 7.3074,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "Everyone",
+      "start": 7.5902,
+      "end": 7.8992,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "locks",
+      "start": 7.8992,
+      "end": 8.182,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "their",
+      "start": 8.191,
+      "end": 8.2705,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "bedroom",
+      "start": 8.2705,
+      "end": 8.509,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "door",
+      "start": 8.509,
+      "end": 8.7385,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "and",
+      "start": 9.0475,
+      "end": 9.1008,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "plays",
+      "start": 9.1008,
+      "end": 9.2951,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "one",
+      "start": 9.2951,
+      "end": 9.4631,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "game",
+      "start": 9.4631,
+      "end": 9.6221,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "of",
+      "start": 9.6221,
+      "end": 9.6656,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "Spin",
+      "start": 9.6656,
+      "end": 9.8516,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "Blox",
+      "start": 9.8516,
+      "end": 10.2049,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "to",
+      "start": 10.2139,
+      "end": 10.2844,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "survive",
+      "start": 10.2844,
+      "end": 10.6197,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "the",
+      "start": 10.6287,
+      "end": 10.6639,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "night",
+      "start": 10.6639,
+      "end": 10.9467,
+      "seg": "s01_midnight_drone",
+      "tag": "deserted_big_buildings_drone_to_bedroom"
+    },
+    {
+      "text": "Last",
+      "start": 11.2746,
+      "end": 11.4869,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "week",
+      "start": 11.4869,
+      "end": 11.7336,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "cocky",
+      "start": 11.8926,
+      "end": 12.1844,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "Briggs",
+      "start": 12.1934,
+      "end": 12.4139,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "lost",
+      "start": 12.4139,
+      "end": 12.7139,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "inside",
+      "start": 12.7139,
+      "end": 13.0238,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "his",
+      "start": 13.0238,
+      "end": 13.0852,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "penthouse",
+      "start": 13.0852,
+      "end": 13.4566,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "room",
+      "start": 13.4566,
+      "end": 13.6508,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "and",
+      "start": 14.0566,
+      "end": 14.1008,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "was",
+      "start": 14.1098,
+      "end": 14.1984,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "never",
+      "start": 14.1984,
+      "end": 14.3836,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "seen",
+      "start": 14.3926,
+      "end": 14.5516,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "again",
+      "start": 14.5607,
+      "end": 14.7811,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "All",
+      "start": 15.073,
+      "end": 15.1787,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "anyone",
+      "start": 15.1877,
+      "end": 15.4082,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "saw",
+      "start": 15.4082,
+      "end": 15.5934,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "outside",
+      "start": 15.5934,
+      "end": 16.0,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "his",
+      "start": 16.0,
+      "end": 16.0885,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "dark",
+      "start": 16.0975,
+      "end": 16.2918,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "window",
+      "start": 16.3,
+      "end": 16.5918,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "was",
+      "start": 16.6008,
+      "end": 16.7066,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "a",
+      "start": 16.7066,
+      "end": 16.7508,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "pitch-black",
+      "start": 16.7508,
+      "end": 17.2631,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "razor-thin",
+      "start": 17.4393,
+      "end": 17.9787,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "shadow",
+      "start": 17.9787,
+      "end": 18.4115,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "with",
+      "start": 18.7115,
+      "end": 18.8352,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "one",
+      "start": 18.8352,
+      "end": 19.0918,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "giant",
+      "start": 19.1,
+      "end": 19.4533,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "grinning",
+      "start": 19.4623,
+      "end": 19.7189,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "smile",
+      "start": 19.7189,
+      "end": 20.1074,
+      "seg": "s02_first_lost_rumor",
+      "tag": "briggs_penthouse_bedroom_loss_and_grin"
+    },
+    {
+      "text": "Every",
+      "start": 20.4516,
+      "end": 20.6107,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "night",
+      "start": 20.6197,
+      "end": 20.8492,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "since",
+      "start": 20.8574,
+      "end": 21.3082,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "everyone",
+      "start": 21.5025,
+      "end": 21.7238,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "hides",
+      "start": 21.732,
+      "end": 22.0057,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "in",
+      "start": 22.0057,
+      "end": 22.05,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "their",
+      "start": 22.05,
+      "end": 22.1648,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "rooms",
+      "start": 22.1648,
+      "end": 22.5623,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "Madam",
+      "start": 22.8361,
+      "end": 23.1098,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "Pearl",
+      "start": 23.1098,
+      "end": 23.4189,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "barely",
+      "start": 23.5254,
+      "end": 23.8344,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "clears",
+      "start": 23.8434,
+      "end": 24.1787,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "her",
+      "start": 24.1787,
+      "end": 24.2492,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "final",
+      "start": 24.2582,
+      "end": 24.55,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "row",
+      "start": 24.55,
+      "end": 24.7705,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "safe",
+      "start": 24.8852,
+      "end": 25.2828,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "Baker",
+      "start": 25.5656,
+      "end": 25.7156,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "Tom",
+      "start": 25.7246,
+      "end": 25.8836,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "hangs",
+      "start": 25.8926,
+      "end": 26.0779,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "on",
+      "start": 26.0779,
+      "end": 26.2016,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "by",
+      "start": 26.2107,
+      "end": 26.2984,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "one",
+      "start": 26.2984,
+      "end": 26.5287,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "block",
+      "start": 26.5287,
+      "end": 26.8287,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "safe",
+      "start": 26.8287,
+      "end": 27.2262,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "Whenever",
+      "start": 27.509,
+      "end": 27.7385,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "bright",
+      "start": 27.7385,
+      "end": 28.0738,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "light",
+      "start": 28.0828,
+      "end": 28.3393,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "flashes",
+      "start": 28.3475,
+      "end": 28.7721,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "from",
+      "start": 28.7803,
+      "end": 28.8598,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "their",
+      "start": 28.8598,
+      "end": 28.9393,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "screens",
+      "start": 28.9393,
+      "end": 29.4344,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "the",
+      "start": 29.5844,
+      "end": 29.6377,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "shadow",
+      "start": 29.6459,
+      "end": 29.991,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "outside",
+      "start": 29.991,
+      "end": 30.4762,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "pulls",
+      "start": 30.5648,
+      "end": 30.8385,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "back",
+      "start": 30.8385,
+      "end": 31.1746,
+      "seg": "s03_tonight_survivors",
+      "tag": "pearl_and_tom_locked_bedrooms"
+    },
+    {
+      "text": "Then",
+      "start": 31.5025,
+      "end": 31.5992,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "at",
+      "start": 31.5992,
+      "end": 31.6615,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "midnight",
+      "start": 31.6615,
+      "end": 32.0148,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "MY",
+      "start": 32.1557,
+      "end": 32.2975,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "phone",
+      "start": 32.2975,
+      "end": 32.5533,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "buzzed",
+      "start": 32.5623,
+      "end": 32.8623,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "in",
+      "start": 32.8623,
+      "end": 32.8885,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "my",
+      "start": 32.8885,
+      "end": 32.9598,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "locked",
+      "start": 32.9598,
+      "end": 33.2156,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "bedroom",
+      "start": 33.2156,
+      "end": 33.4893,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "No",
+      "start": 33.7721,
+      "end": 33.8869,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "rival",
+      "start": 33.8869,
+      "end": 34.1164,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "name",
+      "start": 34.1164,
+      "end": 34.3287,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "just",
+      "start": 34.4525,
+      "end": 34.5934,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "pitch",
+      "start": 34.6025,
+      "end": 34.7705,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "black",
+      "start": 34.7795,
+      "end": 35.1238,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "Chef",
+      "start": 35.4066,
+      "end": 35.5738,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "Cat",
+      "start": 35.5738,
+      "end": 35.7418,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "hissed",
+      "start": 35.7418,
+      "end": 35.927,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "at",
+      "start": 35.927,
+      "end": 35.9541,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "my",
+      "start": 35.9541,
+      "end": 36.0508,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "window",
+      "start": 36.0508,
+      "end": 36.4484,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "Pressed",
+      "start": 36.7311,
+      "end": 36.9787,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "right",
+      "start": 37.0311,
+      "end": 37.1459,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "against",
+      "start": 37.1549,
+      "end": 37.323,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "the",
+      "start": 37.323,
+      "end": 37.3672,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "glass",
+      "start": 37.3762,
+      "end": 37.7205,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "was",
+      "start": 37.7205,
+      "end": 37.8352,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "that",
+      "start": 37.8352,
+      "end": 37.968,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "towering",
+      "start": 37.9762,
+      "end": 38.4713,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "razor-thin",
+      "start": 38.6213,
+      "end": 39.2041,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "shadow",
+      "start": 39.2041,
+      "end": 39.6107,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "staring",
+      "start": 39.9639,
+      "end": 40.3082,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "straight",
+      "start": 40.3172,
+      "end": 40.609,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "in",
+      "start": 40.6615,
+      "end": 40.8557,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "with",
+      "start": 40.9705,
+      "end": 41.068,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "a",
+      "start": 41.068,
+      "end": 41.1295,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "giant",
+      "start": 41.209,
+      "end": 41.6156,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "glowing",
+      "start": 41.6598,
+      "end": 41.9336,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "grin",
+      "start": 41.9426,
+      "end": 42.2516,
+      "seg": "s04_gary_curfew",
+      "tag": "gary_locked_bedroom_window_reveal"
+    },
+    {
+      "text": "Three",
+      "start": 42.5795,
+      "end": 42.7385,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "two",
+      "start": 42.7385,
+      "end": 42.9508,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "one",
+      "start": 42.959,
+      "end": 43.1975,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "SURVIVE",
+      "start": 43.4713,
+      "end": 43.8426,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "Every",
+      "start": 44.1164,
+      "end": 44.2926,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "gray",
+      "start": 44.2926,
+      "end": 44.5664,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "row",
+      "start": 44.5754,
+      "end": 44.823,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "that",
+      "start": 44.823,
+      "end": 44.9115,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "slammed",
+      "start": 44.9205,
+      "end": 45.291,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "my",
+      "start": 45.291,
+      "end": 45.4057,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "board",
+      "start": 45.4148,
+      "end": 45.759,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "dimmed",
+      "start": 45.8123,
+      "end": 46.0861,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "my",
+      "start": 46.0861,
+      "end": 46.2361,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "bedroom",
+      "start": 46.3246,
+      "end": 46.7041,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "lamp",
+      "start": 46.7041,
+      "end": 46.9254,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "darker",
+      "start": 46.9254,
+      "end": 47.2254,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "as",
+      "start": 47.6402,
+      "end": 47.6934,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "its",
+      "start": 47.7025,
+      "end": 47.773,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "long",
+      "start": 47.773,
+      "end": 48.0557,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "black",
+      "start": 48.0557,
+      "end": 48.2762,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "fingers",
+      "start": 48.2762,
+      "end": 48.5861,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "pried",
+      "start": 48.5861,
+      "end": 48.8238,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "my",
+      "start": 48.8238,
+      "end": 48.9303,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "window",
+      "start": 48.9303,
+      "end": 49.3451,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "open",
+      "start": 49.4426,
+      "end": 49.7254,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "and",
+      "start": 49.8221,
+      "end": 49.9197,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "crept",
+      "start": 49.9197,
+      "end": 50.1844,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "inside",
+      "start": 50.1934,
+      "end": 50.6615,
+      "seg": "s05_horror_phase1",
+      "tag": "interactive_bedroom_survival_phase1"
+    },
+    {
+      "text": "WAIT",
+      "start": 51.2926,
+      "end": 51.4959,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "that's",
+      "start": 51.6984,
+      "end": 51.8139,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "why",
+      "start": 51.8221,
+      "end": 51.9902,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "Briggs",
+      "start": 51.9992,
+      "end": 52.2902,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "vanished",
+      "start": 52.2902,
+      "end": 52.7148,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "His",
+      "start": 53.0057,
+      "end": 53.059,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "screen",
+      "start": 53.059,
+      "end": 53.2443,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "dimmed",
+      "start": 53.2443,
+      "end": 53.3943,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "out",
+      "start": 53.4033,
+      "end": 53.5893,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "it",
+      "start": 53.7836,
+      "end": 53.827,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "can't",
+      "start": 53.827,
+      "end": 53.9861,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "stand",
+      "start": 53.9951,
+      "end": 54.2164,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "bright",
+      "start": 54.2246,
+      "end": 54.4631,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "light",
+      "start": 54.4721,
+      "end": 54.7459,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "Max",
+      "start": 55.0287,
+      "end": 55.1787,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "brightness",
+      "start": 55.1787,
+      "end": 55.709,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "LOCK",
+      "start": 55.7262,
+      "end": 55.9205,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "IN",
+      "start": 55.9295,
+      "end": 56.2123,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "Three-row",
+      "start": 56.5566,
+      "end": 56.8574,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "clear",
+      "start": 56.8574,
+      "end": 57.2016,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "blinding",
+      "start": 57.3959,
+      "end": 57.7844,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "light",
+      "start": 57.7844,
+      "end": 58.032,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "blasting",
+      "start": 58.041,
+      "end": 58.4295,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "it",
+      "start": 58.4295,
+      "end": 58.491,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "backward",
+      "start": 58.491,
+      "end": 58.8623,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "Four-row",
+      "start": 59.1713,
+      "end": 59.5246,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "clear",
+      "start": 59.5246,
+      "end": 59.8336,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "shoving",
+      "start": 60.0369,
+      "end": 60.2664,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "it",
+      "start": 60.2664,
+      "end": 60.3107,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "straight",
+      "start": 60.3107,
+      "end": 60.5311,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "back",
+      "start": 60.5311,
+      "end": 60.6992,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "out",
+      "start": 60.6992,
+      "end": 60.7697,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "my",
+      "start": 60.7697,
+      "end": 60.8492,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "window",
+      "start": 60.8492,
+      "end": 61.2557,
+      "seg": "s06_light_comeback",
+      "tag": "callback_flash_and_max_brightness_comeback"
+    },
+    {
+      "text": "One",
+      "start": 61.5508,
+      "end": 61.6746,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "last",
+      "start": 61.6746,
+      "end": 61.8598,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "drop",
+      "start": 61.8598,
+      "end": 62.1426,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "KNOCKED",
+      "start": 62.3189,
+      "end": 62.5402,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "OUT",
+      "start": 62.5402,
+      "end": 62.7434,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "Sunrise",
+      "start": 63.0344,
+      "end": 63.4852,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "melted",
+      "start": 63.4852,
+      "end": 63.8123,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "the",
+      "start": 63.8123,
+      "end": 63.8557,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "shadow",
+      "start": 63.8648,
+      "end": 64.2533,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "into",
+      "start": 64.2623,
+      "end": 64.3951,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "mist",
+      "start": 64.3951,
+      "end": 64.7746,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "Wait",
+      "start": 65.0664,
+      "end": 65.2516,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "sitting",
+      "start": 65.5254,
+      "end": 65.7025,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "right",
+      "start": 65.7025,
+      "end": 65.7902,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "on",
+      "start": 65.7902,
+      "end": 65.8434,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "my",
+      "start": 65.8434,
+      "end": 65.932,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "windowsill",
+      "start": 65.932,
+      "end": 66.382,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "was",
+      "start": 66.382,
+      "end": 66.541,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "Briggs'",
+      "start": 66.55,
+      "end": 66.8066,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "cracked",
+      "start": 66.8066,
+      "end": 67.0361,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "phone",
+      "start": 67.0361,
+      "end": 67.3189,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "its",
+      "start": 67.6541,
+      "end": 67.7426,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "screen",
+      "start": 67.7426,
+      "end": 68.0254,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "flickered",
+      "start": 68.0254,
+      "end": 68.3082,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "on",
+      "start": 68.3082,
+      "end": 68.4664,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "for",
+      "start": 68.4664,
+      "end": 68.5549,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "tomorrow",
+      "start": 68.5549,
+      "end": 68.8287,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "night",
+      "start": 68.8287,
+      "end": 69.041,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "with",
+      "start": 69.041,
+      "end": 69.1295,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "that",
+      "start": 69.1295,
+      "end": 69.2795,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "giant",
+      "start": 69.2885,
+      "end": 69.5443,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "smile",
+      "start": 69.5443,
+      "end": 69.8803,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "still",
+      "start": 69.8885,
+      "end": 70.1713,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "grinning",
+      "start": 70.1713,
+      "end": 70.4803,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "inside",
+      "start": 70.4803,
+      "end": 70.9131,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "so",
+      "start": 71.2492,
+      "end": 71.3811,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "remember",
+      "start": 71.382,
+      "end": 71.7082,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "never",
+      "start": 72.15,
+      "end": 72.318,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "open",
+      "start": 72.327,
+      "end": 72.468,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "your",
+      "start": 72.468,
+      "end": 72.5295,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "curtains",
+      "start": 72.5295,
+      "end": 72.8033,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "at",
+      "start": 72.8123,
+      "end": 72.8566,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    },
+    {
+      "text": "midnight",
+      "start": 72.8656,
+      "end": 73.2721,
+      "seg": "s07_sunrise_twist",
+      "tag": "sunrise_and_windowsill_cracked_phone_loop"
+    }
+  ]
+}

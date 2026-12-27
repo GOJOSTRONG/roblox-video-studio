@@ -1,0 +1,36 @@
+{
+  "duration": 74.2885,
+  "t_drone": 4.1402,
+  "t_rumor": 11.2336,
+  "t_rumor_grin": 16.6108,
+  "t_survivors": 20.4107,
+  "t_tom_start": 25.3856,
+  "t_curfew": 31.4615,
+  "t_cat_hiss": 35.5918,
+  "t_monster_reveal": 36.6111,
+  "t_tourney_start": 42.5385,
+  "t_drop_start": 50.8007,
+  "t_drop_end": 51.2515,
+  "t_victory": 61.5098,
+  "t_phone_stinger": 64.9264,
+  "t_briggs_ko": 14.8184,
+  "t_pearl_ko": 23.7273,
+  "t_tom_ko": 29.4362,
+  "slomo_windows": [
+    [
+      52.868,
+      53.61,
+      54.412
+    ],
+    [
+      58.088,
+      58.829,
+      59.631
+    ],
+    [
+      60.823,
+      61.51,
+      62.519
+    ]
+  ]
+}
