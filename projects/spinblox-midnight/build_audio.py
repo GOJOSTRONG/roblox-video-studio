@@ -175,8 +175,8 @@ def main():
     print("[4/4] Mixing 3-bus master -> -14 LUFS & exact 0.000000 RMS silence drop...", flush=True)
     fc = (
         "[0:a]aresample=48000,volume=1.18,asplit=2[vo][vo_sc];"
-        "[1:a]aresample=48000,volume=0.25[bgm_raw];"
-        "[bgm_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=140:makeup=1[bgm_duck];"
+        "[1:a]aresample=48000,volume=0.31[bgm_raw];"
+        "[bgm_raw][vo_sc]sidechaincompress=threshold=0.028:ratio=3.6:attack=12:release=140:makeup=1[bgm_duck];"
         "[2:a]aresample=48000,volume=0.62[sfx];"
         "[vo][bgm_duck][sfx]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
         "loudnorm=I=-14:TP=-1.5:LRA=9"
