@@ -1025,7 +1025,7 @@ function setSceneAt(t) {
     const lookEmptyU = smoothstep(tLastOn - 0.5, tLastOn + 2.2, t);
 
     // Gary stands beside left chair, looking down at LAST ONLINE phone -> slowly turns toward empty scarf-draped chair!
-    placeRig(garyRig, -1.32, 0, 0.30, lerp(0.36, 0.74, lookEmptyU), 'sad', 'heartbroken', smoothstep(0.25, 0.85, u), t, {
+    placeRig(garyRig, -1.02, 0, 0.28, lerp(0.32, 0.72, lookEmptyU), 'sad', 'heartbroken', smoothstep(0.25, 0.85, u), t, {
       lookX: lerp(0.05, 0.62, lookEmptyU),
       lookY: lerp(0.28, 0.04, lookEmptyU),
     }).poseStandingPhone(t, {
@@ -1035,9 +1035,9 @@ function setSceneAt(t) {
     heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexOffline;
     positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
 
-    // Wide rain-lit rooftop balcony composition showing Gary + table + BOTH mugs + empty scarf-draped chair + glowing village!
-    camera.position.set(lerp(-0.15, 0.42, easeIO(u)), lerp(2.60, 2.32, easeIO(u)), lerp(7.05, 6.25, easeIO(u)));
-    activeTargetPos.set(lerp(0.05, 0.32, easeIO(u)), lerp(1.58, 1.42, easeIO(u)), -0.25);
+    // Wide rain-lit rooftop balcony composition keeping BOTH Gary's full face AND the full empty scarf chair cleanly in frame!
+    camera.position.set(lerp(-0.05, 0.26, easeIO(u)), lerp(2.58, 2.38, easeIO(u)), lerp(7.45, 6.95, easeIO(u)));
+    activeTargetPos.set(lerp(0.02, 0.16, easeIO(u)), lerp(1.60, 1.48, easeIO(u)), -0.25);
     camera.lookAt(activeTargetPos);
 
     overlayState.letter = 'B';
@@ -1092,10 +1092,10 @@ function setSceneAt(t) {
       activeTargetPos.set(lerp(-1.25, -0.45, s2), lerp(2.05, 2.00, s2), lerp(-1.95, -2.10, s2));
       overlayState.vignette = 0.42;
     } else {
-      // Shot C3: Intimate side-3/4 portrait showing Gary's full tearful face + trembling reaching hand + blinking desk phone!
+      // Shot C3: Intimate side-3/4 portrait keeping Gary's FULL tearful face + trembling reaching hand + blinking desk phone in frame!
       const s3 = easeIO((u - 0.66) / 0.34);
-      camera.position.set(lerp(0.75, 1.25, s3), lerp(2.42, 2.25, s3), lerp(5.45, 4.45, s3));
-      activeTargetPos.set(lerp(-0.28, -0.05, s3), lerp(1.88, 1.72, s3), lerp(-0.15, -0.65, s3));
+      camera.position.set(lerp(0.55, 0.88, s3), lerp(2.42, 2.30, s3), lerp(5.65, 5.15, s3));
+      activeTargetPos.set(lerp(-0.36, -0.24, s3), lerp(1.88, 1.76, s3), lerp(-0.15, -0.55, s3));
       if (u > 0.78) overlayState.phoneCardMode = 'press_start';
       overlayState.vignette = lerp(0.42, 0.50, s3);
     }
