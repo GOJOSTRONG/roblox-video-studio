@@ -82,6 +82,19 @@ def main():
             "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
         ], check=True)
         wd = json.load(open(WORDS_JSON, encoding="utf-8"))
+        # Always write SRT so CI merge-and-verify step finds export/subtitles/spinblox-harder.srt cleanly!
+        def _fmt_srt(sec):
+            ms = int(round(sec * 1000))
+            h = ms // 3600000; ms %= 3600000
+            m = ms // 60000; ms %= 60000
+            s = ms // 1000; ms %= 1000
+            return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+        _w = wd.get("words", [])
+        with open(SRT_OUT, "w", encoding="utf-8") as _sf:
+            for _ci, _i in enumerate(range(0, len(_w), 3), 1):
+                _ch = _w[_i:_i + 3]
+                if _ch:
+                    _sf.write(f"{_ci}\n{_fmt_srt(_ch[0]['start'])} --> {_fmt_srt(_ch[-1]['end'])}\n{' '.join(x['text'] for x in _ch)}\n\n")
     else:
         print("[2/4] Fallback Edge TTS synthesis...", flush=True)
         cache_dir = os.path.join(AUDIO_DIR, "tts-cache")
@@ -96,6 +109,19 @@ def main():
             "-af", "aresample=48000", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
         ], check=True)
         wd = json.load(open(WORDS_JSON, encoding="utf-8"))
+        # Always write SRT so CI merge-and-verify step finds export/subtitles/spinblox-harder.srt cleanly!
+        def _fmt_srt(sec):
+            ms = int(round(sec * 1000))
+            h = ms // 3600000; ms %= 3600000
+            m = ms // 60000; ms %= 60000
+            s = ms // 1000; ms %= 1000
+            return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+        _w = wd.get("words", [])
+        with open(SRT_OUT, "w", encoding="utf-8") as _sf:
+            for _ci, _i in enumerate(range(0, len(_w), 3), 1):
+                _ch = _w[_i:_i + 3]
+                if _ch:
+                    _sf.write(f"{_ci}\n{_fmt_srt(_ch[0]['start'])} --> {_fmt_srt(_ch[-1]['end'])}\n{' '.join(x['text'] for x in _ch)}\n\n")
 
     sm = {s["id"]: s for s in wd["segments"]}
     dur = float(wd["duration"])
