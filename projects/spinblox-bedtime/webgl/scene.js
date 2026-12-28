@@ -850,9 +850,9 @@ function buildVillageAndBedroomSets(blds) {
   const fBase = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.65, 0.72, 24), new THREE.MeshStandardMaterial({ color: '#c4b8a4', roughness: 0.72 }));
   fBase.position.set(0, 0.36, -5.2); fBase.receiveShadow = true; fBase.name = 'TownProp_Fountain'; v.add(fBase);
   const fWater = new THREE.Mesh(new THREE.CylinderGeometry(2.08, 2.08, 0.14, 24), new THREE.MeshStandardMaterial({ color: '#58c6f2', roughness: 0.16, metalness: 0.2 }));
-  fWater.position.set(0, 0.68, -5.2); v.add(fWater);
+  fWater.position.set(0, 0.68, -5.2); fWater.name = 'TownProp_FountainWater'; v.add(fWater);
   const fCol = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 2.1, 14), new THREE.MeshStandardMaterial({ color: '#d0c4b0', roughness: 0.68 }));
-  fCol.position.set(0, 1.4, -5.2); v.add(fCol);
+  fCol.position.set(0, 1.4, -5.2); fCol.name = 'TownProp_FountainCol'; v.add(fCol);
   const dropM = new THREE.MeshBasicMaterial({ color: '#ccf4ff' });
   for (let i = 0; i < 18; i++) {
     const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), dropM);
@@ -1440,7 +1440,7 @@ function updateSceneAt(t) {
         const gu = smoothstep(0.55, 0.95, u);
         placeMonster(0.4, 0, lerp(-16.5, -10.5, gu), -0.10, t, { widen: 0.72, creep: 1.0 });
       }
-      smoothGlideCamera(u, [0.6, 2.65, 9.6], [0.0, 3.35, 11.4], [0.0, 1.85, 1.2], [0.0, 2.15, -8.0], t);
+      smoothGlideCamera(u, [0.6, 2.65, 9.6], [1.2, 4.45, 11.4], [0.0, 1.85, 1.2], [0.2, 2.45, -10.5], t);
       overlayJob = () => drawHorrorVignette(lerp(0.14, 0.62, u));
     } else {
       // CHILLING PROOF: Briggs' sunlit next-morning striped-wallpaper room — CLAW-SLASHED SMASHED BED + WALL SCRATCHES + FEATHERS!
