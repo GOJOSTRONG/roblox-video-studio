@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Master 3-Bus Zero-Copyright Emotional Rollercoaster Audio Builder (Episode 7: spinblox-harder)
-  - Hook -> Choice A -> Choice B -> Choice C (Grief of Losing Potential):
-      cold_tea_and_open_windows.mp3 (heartbreaking nostalgic Lyria piano)
-      + warm slow D-minor cello swells + soft window rain + antique clock ticks
-  - 0.80s EXACT 0.000000 RMS DEAD SILENCE DROP (lets Option C sink straight into the chest!)
-  - Choice D (Hilarious Cat-Forfeit Whiplash!):
-      LOUD VINYL RECORD SCRATCH -> last_life_victory.mp3 upbeat comedy track
-      + paw tap-tap-tap + FORFEIT error buzz + smug cat meow + popcorn burst + Briggs laugh!
+Master 3-Bus Emotional Rollercoaster Audio Builder (Episode 7 v2 — Gemini 3.8 Flash TTS!)
+  - Primary Voiceover: pre-generated Gemini 3.8 Flash TTS (`assets/audio/vo-gemini.mp3` + `vo-words.json`)
+    (Falls back to Edge TTS only if `vo-gemini.mp3` does not exist — ZERO API key needed in CI!)
+  - LOWERED Background Music (`volume=0.16` pre-duck -> soft sidechain ducking underneath voice!):
+      * Hook -> Option A -> Option B -> Option C (C1..C4):
+          Hushed melancholic piano (`cold_tea_and_open_windows.mp3`) + gentle D-minor cello & soft rain
+      * 0.85s EXACT 0.000000 RMS DEAD SILENCE DROP!
+      * Option D (Spin Blox Comedy Whiplash!):
+          Loud vinyl record-scratch -> bright comedy track (`last_life_victory.mp3` @ restrained 0.20)
+          + Spin Blox clears + cat paw taps + FORFEIT buzzer + smug meow + popcorn + Briggs laugh!
 """
 import array
 import json
@@ -36,6 +38,7 @@ SCRIPT_JSON  = os.path.join(PROJ_DIR, "script-timed.json")
 MATCHES_JSON = os.path.join(SIM_DIR, "matches-timeline.json")
 SYNC_JSON    = os.path.join(SIM_DIR, "timeline-sync.json")
 
+VO_GEMINI  = os.path.join(AUDIO_DIR, "vo-gemini.mp3")
 VO_RAW     = os.path.join(AUDIO_DIR, "vo-raw.wav")
 VO_SIG     = os.path.join(AUDIO_DIR, "vo-signature.wav")
 WORDS_JSON = os.path.join(AUDIO_DIR, "vo-words.json")
@@ -66,46 +69,38 @@ def zero_silence_window(wav_path, t0, t1):
 
 def main():
     if not os.path.exists(MATCHES_JSON):
-        print("[1/4] Simulating ALL pure-mechanics 60 FPS Choices matches...", flush=True)
+        print("[1/4] Simulating ALL pure-mechanics 60 FPS matches...", flush=True)
         subprocess.run(["node", SIM_SCRIPT], check=True)
     else:
         print(f"[1/4] Reusing verified 60 FPS matches -> {MATCHES_JSON}", flush=True)
 
-    print("[2/4] Synthesizing Episode 7 Emotional Rollercoaster VO (AndrewMultilingualNeural + 1.09x signature)...", flush=True)
-    cache_dir = os.path.join(AUDIO_DIR, "tts-cache")
-    os.makedirs(cache_dir, exist_ok=True)
-    subprocess.run([
-        sys.executable, TTS_SCRIPT, SCRIPT_JSON,
-        "--out-wav", VO_RAW, "--out-json", WORDS_JSON, "--out-srt", SRT_OUT,
-        "--cache-dir", cache_dir, "--concurrency", "1",
-    ], check=True)
-
-    wd = json.load(open(WORDS_JSON, encoding="utf-8"))
-    raw_dur = float(wd["duration"])
-    # Tight, emotional, short-but-hurts pacing (~69.0s total!)
-    speed_mult = max(0.95, min(1.16, raw_dur / 69.0))
-    atempo_val = speed_mult / 1.09
-
-    subprocess.run([
-        "ffmpeg", "-y", "-v", "error", "-i", VO_RAW,
-        "-af", f"asetrate=48000*1.09,aresample=48000,atempo={atempo_val:.8f}",
-        "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
-    ], check=True)
-
-    inv_s = 1.0 / speed_mult
-    wd["duration"] = round(raw_dur * inv_s, 4)
-    for s in wd.get("segments", []):
-        s["start"] = round(float(s["start"]) * inv_s, 4)
-        s["end"] = round(float(s["end"]) * inv_s, 4)
-    for w in wd.get("words", []):
-        w["start"] = round(float(w["start"]) * inv_s, 4)
-        w["end"] = round(float(w["end"]) * inv_s, 4)
-    json.dump(wd, open(WORDS_JSON, "w", encoding="utf-8"), indent=2)
+    if os.path.exists(VO_GEMINI) and os.path.exists(WORDS_JSON):
+        print(f"[2/4] Using studio Gemini 3.8 Flash TTS master -> {VO_GEMINI}", flush=True)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", VO_GEMINI,
+            "-af", "highpass=f=65,acompressor=threshold=-18dB:ratio=2.2:attack=12:release=140:makeup=2dB,aresample=48000",
+            "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
+        ], check=True)
+        wd = json.load(open(WORDS_JSON, encoding="utf-8"))
+    else:
+        print("[2/4] Fallback Edge TTS synthesis...", flush=True)
+        cache_dir = os.path.join(AUDIO_DIR, "tts-cache")
+        os.makedirs(cache_dir, exist_ok=True)
+        subprocess.run([
+            sys.executable, TTS_SCRIPT, SCRIPT_JSON,
+            "--out-wav", VO_RAW, "--out-json", WORDS_JSON, "--out-srt", SRT_OUT,
+            "--cache-dir", cache_dir, "--concurrency", "1",
+        ], check=True)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", VO_RAW,
+            "-af", "aresample=48000", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
+        ], check=True)
+        wd = json.load(open(WORDS_JSON, encoding="utf-8"))
 
     sm = {s["id"]: s for s in wd["segments"]}
     dur = float(wd["duration"])
     words = wd.get("words", [])
-    print(f"  [pace] Scaled {raw_dur:.2f}s -> {dur:.2f}s (speed={speed_mult:.3f}x, locked 1.09x channel pitch)", flush=True)
+    print(f"  [voice] Engine={wd.get('engine', 'tts')} | Duration={dur:.2f}s | Words={len(words)}", flush=True)
 
     def find_word_t(sub, seg_id, fallback, exact=False):
         for w in words:
@@ -116,85 +111,91 @@ def main():
                 return float(w["start"])
         return fallback
 
-    t_hook         = sm["s00_hook"]["start"]
-    t_choice_a     = sm["s01_choice_a"]["start"]
-    t_a_slip       = find_word_t("slips", "s01_choice_a", t_choice_a + 6.2)
-    t_choice_b     = sm["s02_choice_b"]["start"]
-    t_last_online  = find_word_t("online", "s02_choice_b", t_choice_b + 7.2)
-    t_choice_c     = sm["s03_choice_c"]["start"]
-    t_c_tomorrow   = find_word_t("tomorrow", "s03_choice_c", t_choice_c + 6.5)
-    t_c_trophies   = find_word_t("trophies", "s03_choice_c", t_choice_c + 14.5)
-    t_press_start  = find_word_t("pressed", "s03_choice_c", sm["drop_comedy"]["start"] - 1.6)
-    t_drop0        = sm["drop_comedy"]["start"]
-    t_drop1        = sm["drop_comedy"]["end"]
-    t_choice_d     = sm["s04_choice_d"]["start"]
-    t_cat_step     = find_word_t("walks", "s04_choice_d", t_choice_d + 4.4)
-    t_forfeit      = find_word_t("forfeit", "s04_choice_d", t_choice_d + 7.2)
-    t_outro_ask    = find_word_t("honest", "s04_choice_d", dur - 3.6)
+    t_hook     = sm["s00_hook"]["start"]
+    t_choice_a = sm["s01_choice_a"]["start"]
+    t_a_short  = find_word_t("short", "s01_choice_a", t_choice_a + 6.0)
+    t_a_notice = find_word_t("notice", "s01_choice_a", sm["s01_choice_a"]["end"] - 1.2)
+    t_choice_b = sm["s02_choice_b"]["start"]
+    t_b_chair  = find_word_t("chair", "s02_choice_b", t_choice_b + 5.5)
+    t_b_call   = find_word_t("calling", "s02_choice_b", sm["s02_choice_b"]["end"] - 2.5)
+    t_c1       = sm["s03_c1"]["start"]
+    t_c1_tom   = find_word_t("tomorrow", "s03_c1", sm["s03_c1"]["end"] - 1.4)
+    t_c2       = sm["s03_c2"]["start"]
+    t_c3       = sm["s03_c3"]["start"]
+    t_c4       = sm["s03_c4"]["start"]
+    t_c4_begin = find_word_t("begin", "s03_c4", sm["s03_c4"]["end"] - 1.2)
+    t_drop0    = sm["drop_comedy"]["start"]
+    t_drop1    = sm["drop_comedy"]["end"]
+    t_choice_d = sm["s04_choice_d"]["start"]
+    t_cat_step = find_word_t("walks", "s04_choice_d", t_choice_d + 4.4)
+    t_forfeit  = find_word_t("forfeit", "s04_choice_d", t_choice_d + 7.5)
+    t_outro    = find_word_t("honest", "s04_choice_d", dur - 3.6)
 
     sync = {
         "duration": round(dur, 4),
         "t_hook": round(t_hook, 4),
         "t_choice_a": round(t_choice_a, 4),
-        "t_a_slip": round(t_a_slip, 4),
+        "t_a_short": round(t_a_short, 4),
+        "t_a_notice": round(t_a_notice, 4),
         "t_choice_b": round(t_choice_b, 4),
-        "t_last_online": round(t_last_online, 4),
-        "t_choice_c": round(t_choice_c, 4),
-        "t_c_tomorrow": round(t_c_tomorrow, 4),
-        "t_c_trophies": round(t_c_trophies, 4),
-        "t_press_start": round(t_press_start, 4),
+        "t_b_chair": round(t_b_chair, 4),
+        "t_b_call": round(t_b_call, 4),
+        "t_c1": round(t_c1, 4),
+        "t_c1_tom": round(t_c1_tom, 4),
+        "t_c2": round(t_c2, 4),
+        "t_c3": round(t_c3, 4),
+        "t_c4": round(t_c4, 4),
+        "t_c4_begin": round(t_c4_begin, 4),
         "t_drop_start": round(t_drop0, 4),
         "t_drop_end": round(t_drop1, 4),
         "t_choice_d": round(t_choice_d, 4),
         "t_cat_step": round(t_cat_step, 4),
         "t_forfeit": round(t_forfeit, 4),
-        "t_outro_ask": round(t_outro_ask, 4),
+        "t_outro": round(t_outro, 4),
     }
     json.dump(sync, open(SYNC_JSON, "w", encoding="utf-8"), indent=2)
 
-    print("[3/4] Mixing Emotional Sad Piano + Cello/Rain -> 0.80s Dead Silence -> Comedy Whiplash...", flush=True)
+    print("[3/4] Mixing LOWERED Emotional Sad Piano + Hushed Cello/Rain -> 0.85s Dead Silence -> Comedy Whiplash...", flush=True)
     sys.path.insert(0, os.path.join(STUDIO_DIR, "scripts"))
     from studio_audio_pack import build_lyria_multimood_bgm, build_real_foley_layer  # noqa: E402
 
     subprocess.run([sys.executable, SFX_SCRIPT, str(dur), MATCHES_JSON, SYNC_JSON, SFX_12K], check=True)
 
     cues = [
-        # Heartbreaking nostalgic piano continuously swelling across Hook -> A -> B -> C!
+        # Soft, gentle, lowered emotional sad piano across Hook -> A -> B -> C1..C4!
         {
             "file": "cold_tea_and_open_windows.mp3",
             "start": 0.0, "end": t_drop0 - 0.02, "offset": 2.0,
-            "vol": 1.15, "fade_in": 0.35, "fade_out": 0.45,
+            "vol": 0.62, "fade_in": 0.65, "fade_out": 0.55,
         },
-        # Sudden bouncy upbeat comedy music right after the vinyl record-scratch!
+        # Restrained bouncy upbeat comedy music right after the loud record scratch!
         {
             "file": "last_life_victory.mp3",
-            "start": t_drop1 + 0.32, "end": dur, "offset": 12.0,
-            "vol": 1.10, "fade_in": 0.14, "fade_out": 0.55,
+            "start": t_drop1 + 0.34, "end": dur, "offset": 12.0,
+            "vol": 0.64, "fade_in": 0.12, "fade_out": 0.55,
         },
     ]
     build_lyria_multimood_bgm(cues, dur, BGM_MASTER)
 
     foley_events = [
-        # Soft cinematic transition whooshes between A -> B -> C
-        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": max(0.2, t_choice_a - 0.15), "dur": 0.7, "vol": 0.34},
-        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": max(0.2, t_choice_b - 0.15), "dur": 0.7, "vol": 0.30},
-        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": max(0.2, t_choice_c - 0.15), "dur": 0.8, "vol": 0.28},
-        # Choice A painful game-over thud
-        {"file": "dragon-studio-hard-heavy-impact-515256.mp3", "t": t_a_slip + 0.25, "dur": 1.2, "vol": 0.44, "fade_in": 0.01, "fade_out": 0.45},
-        # Choice D golden $100,000 sparkle tease right before Chef Cat ruins it!
-        {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_choice_d + 1.2, "dur": 1.4, "vol": 0.48},
+        # Soft subtle transition breaths between Hook -> A -> B -> C
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": max(0.2, t_choice_a - 0.20), "dur": 0.65, "vol": 0.22},
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": max(0.2, t_choice_b - 0.20), "dur": 0.65, "vol": 0.20},
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": max(0.2, t_c1 - 0.22),       "dur": 0.75, "vol": 0.20},
+        # Choice D golden $100,000 sparkle tease right before Chef Cat ruins everything!
+        {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_choice_d + 1.1, "dur": 1.3, "vol": 0.42},
         # Briggs bursting in wheeze-laughing at Gary after Chef Cat taps FORFEIT!
-        {"file": "universfield-men-laughing-03-242216.mp3", "t": min(dur - 1.8, t_forfeit + 1.25), "dur": 2.2, "vol": 0.44, "fade_in": 0.08, "fade_out": 0.45},
+        {"file": "universfield-men-laughing-03-242216.mp3", "t": min(dur - 1.8, t_forfeit + 1.15), "dur": 2.1, "vol": 0.40, "fade_in": 0.08, "fade_out": 0.45},
     ]
     build_real_foley_layer(foley_events, dur, SFX_MASTER)
 
-    print("[4/4] Sidechain ducking, 3-bus stereo master (-14 LUFS) & exact 0.000000 RMS silence verification...", flush=True)
+    print("[4/4] Voice-forward sidechain ducking (LOWERED BGM=0.19), -14 LUFS stereo master & 0.000000 RMS silence...", flush=True)
     fc = (
-        "[0:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[vo_main][vo_sc];"
-        "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.40[bgm_pre];"
-        "[bgm_pre][vo_sc]sidechaincompress=threshold=0.03:ratio=2.4:attack=22:release=260[bgm_duck];"
-        "[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.58[foley];"
-        "[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.68[micro];"
+        "[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.18,asplit=2[vo_main][vo_sc];"
+        "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.13[bgm_pre];"
+        "[bgm_pre][vo_sc]sidechaincompress=threshold=0.025:ratio=3.5:attack=15:release=300[bgm_duck];"
+        "[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.40[foley];"
+        "[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.34[micro];"
         "[vo_main][bgm_duck][foley][micro]amix=inputs=4:duration=first:normalize=0,"
         "alimiter=limit=0.95[mix]"
     )
@@ -212,7 +213,7 @@ def main():
     ], check=True)
 
     final_dur, drop_rms = zero_silence_window(MIX_OUT, t_drop0, t_drop1)
-    print(f"[OK] Master Episode 7 Emotional Rollercoaster Audio -> {MIX_OUT}")
+    print(f"[OK] Master Episode 7 v2 Audio -> {MIX_OUT}")
     print(f"     Duration={final_dur:.2f}s | drop_comedy RMS={drop_rms:.6f} | sync={SYNC_JSON}")
     assert drop_rms < 1e-6, f"Dead silence RMS too high: {drop_rms}"
 

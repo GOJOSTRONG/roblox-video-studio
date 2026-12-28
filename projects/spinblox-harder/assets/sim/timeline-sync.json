@@ -1,0 +1,22 @@
+{
+  "duration": 95.3458,
+  "t_hook": 0.0,
+  "t_choice_a": 9.6944,
+  "t_a_short": 16.7544,
+  "t_a_notice": 20.4744,
+  "t_choice_b": 21.472,
+  "t_b_chair": 27.792,
+  "t_b_call": 32.812,
+  "t_c1": 35.3258,
+  "t_c1_tom": 46.7258,
+  "t_c2": 48.0541,
+  "t_c3": 57.1599,
+  "t_c4": 64.5586,
+  "t_c4_begin": 74.8186,
+  "t_drop_start": 75.4624,
+  "t_drop_end": 76.3124,
+  "t_choice_d": 76.3124,
+  "t_cat_step": 83.3524,
+  "t_forfeit": 87.9524,
+  "t_outro": 91.8324
+}

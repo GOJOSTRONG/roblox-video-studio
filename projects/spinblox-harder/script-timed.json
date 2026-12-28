@@ -1,43 +1,58 @@
 {
   "voice": "en-US-AndrewMultilingualNeural",
+  "gemini_model": "gemini-3.8-flash-tts",
+  "gemini_voice": "Charon",
   "segments": [
     {
       "id": "s00_hook",
-      "text": "Which Spin Blox loss actually hits harder? Pick A, B, C, or D... and wait until you hear C.",
-      "rate": "+2%",
-      "pitch": "-1Hz",
-      "pause_after": 0.28
+      "tempo": 0.90,
+      "text": "Which pain... actually hurts the most? Take a breath... pick A, B, C, or D... and wait until you hear C.",
+      "pause_after": 0.50
     },
     {
       "id": "s01_choice_a",
-      "text": "Option A. Twelve hours of grinding. One single line away from beating your best friend's record... and your thumb slips by one tiny tile. Game over at nine hundred ninety-nine thousand points.",
-      "rate": "+2%",
-      "pitch": "-2Hz",
-      "pause_after": 0.34
+      "tempo": 1.00,
+      "text": "Option A. Staying up past two in the morning pouring your whole heart into something... only to fall one step short, while the people you wanted to make proud barely even notice.",
+      "pause_after": 0.50
     },
     {
       "id": "s02_choice_b",
-      "text": "Option B. Logging into Spin Blox on a rainy night, tapping your childhood co-op partner... and seeing those five quiet words. Last online... four years ago.",
-      "rate": "-4%",
-      "pitch": "-4Hz",
-      "pause_after": 0.42
+      "tempo": 1.00,
+      "text": "Option B. Passing the spot where you and your closest friend used to laugh until sunset... seeing that empty chair... and realizing you never even had a fight. You just grew up, stopped calling, and became strangers.",
+      "pause_after": 0.55
     },
     {
-      "id": "s03_choice_c",
-      "text": "Option C. The heaviest loss you never see coming. You do not lose to a pro. You do not lose to a bad piece. You lose to every quiet night you told yourself, I will try tomorrow. You watch everyone else climb the board you swore you were born to win... while your own screen stays paused on level one. The opportunities you were too scared to tap. The trophies collecting dust inside a future you never unlocked. Because the hardest grief in Spin Blox, and in life, is not losing the match you played. It is mourning the version of yourself you could have become... if you had just pressed start.",
-      "rate": "-6%",
-      "pitch": "-5Hz",
+      "id": "s03_c1",
+      "tempo": 0.96,
+      "text": "Option C... the quietest heartbreak you never see coming. You do not lose to bad luck, or someone stronger. You lose to every quiet night you whispered... I will start tomorrow.",
+      "pause_after": 0.45
+    },
+    {
+      "id": "s03_c2",
+      "tempo": 0.96,
+      "text": "You stand behind the glass watching everyone else live the dream you swore you were born for... while your own life stays paused on page one.",
+      "pause_after": 0.45
+    },
+    {
+      "id": "s03_c3",
+      "tempo": 0.95,
+      "text": "The doors you were too afraid to knock on. The trophies collecting dust inside a future you never unlocked.",
+      "pause_after": 0.48
+    },
+    {
+      "id": "s03_c4",
+      "tempo": 0.94,
+      "text": "Because the heaviest grief in this world... is not losing the race you ran. It is mourning the person you could have become... if you had only been brave enough to begin.",
       "pause_after": 0.14
     },
     {
       "id": "drop_comedy",
-      "silence": 0.80
+      "silence": 0.85
     },
     {
       "id": "s04_choice_d",
-      "text": "Or Option D! You are ONE second away from winning a hundred thousand dollars live on stage... and your chubby cat walks straight across your screen, drops three blocks sideways, taps forfeit, and stares at you like YOU messed up! Be honest... did C break your heart, or did D fix it?",
-      "rate": "+9%",
-      "pitch": "+4Hz",
+      "tempo": 1.09,
+      "text": "Or Option D! You are literally ONE second away from winning a hundred thousand dollars in Spin Blox... and your chubby cat walks straight across your phone screen, drops three blocks sideways, taps forfeit, and stares at you like YOU ruined dinner! Be honest... did C break your heart, or did D save it?",
       "pause_after": 0.55
     }
   ]

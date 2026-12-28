@@ -214,41 +214,53 @@ const catPortraitTex = makeTex(256, 256, (x, w, h) => {
   x.fillStyle = '#e03a48'; x.fillRect(102, 186, 52, 18);
 }, 1, 1);
 
-// Diegetic Phone Screen Textures (Choice B: LAST ONLINE 4 YEARS AGO; Choice C: PRESS START!)
+// Diegetic Phone Screen Textures (Option A: 2:14 AM 0 New Messages; Option B: LAST CALL 4 YEARS AGO; Option C: BEGIN!)
 function makePhoneScreenTex(mode) {
   return makeTex(256, 448, (x, w, h) => {
-    if (mode === 'offline') {
+    if (mode === 'late_night') {
+      const g = x.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#0a101e'); g.addColorStop(1, '#141e32');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#dce8ff'; x.font = '900 58px sans-serif'; x.textAlign = 'center';
+      x.fillText('2:14', w / 2, 148);
+      x.fillStyle = '#8aa0c4'; x.font = '700 20px sans-serif';
+      x.fillText('AM  •  RAIN', w / 2, 184);
+      x.fillStyle = 'rgba(255,255,255,0.08)';
+      x.beginPath(); x.roundRect(26, 238, w - 52, 86, 16); x.fill();
+      x.fillStyle = '#a8bad8'; x.font = '800 18px sans-serif';
+      x.fillText('0 NEW MESSAGES', w / 2, 278);
+      x.fillStyle = '#6c7c9a'; x.font = '600 15px sans-serif';
+      x.fillText('NO NOTIFICATIONS', w / 2, 306);
+    } else if (mode === 'offline') {
       const g = x.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#101828'); g.addColorStop(1, '#1a243a');
       x.fillStyle = g; x.fillRect(0, 0, w, h);
-      // Avatar circle
       x.fillStyle = '#2d3a54'; x.beginPath(); x.arc(w / 2, 124, 52, 0, Math.PI * 2); x.fill();
       x.strokeStyle = '#667696'; x.lineWidth = 5; x.stroke();
       x.fillStyle = '#e0b892'; x.beginPath(); x.arc(w / 2, 124, 34, 0, Math.PI * 2); x.fill();
-      // Grey offline dot
       x.fillStyle = '#6c7484'; x.beginPath(); x.arc(w / 2 + 38, 160, 12, 0, Math.PI * 2); x.fill();
       x.fillStyle = '#e6eefc'; x.font = '800 24px sans-serif'; x.textAlign = 'center';
-      x.fillText('BAKER TOM', w / 2, 224);
+      x.fillText('BEST FRIEND', w / 2, 224);
       x.fillStyle = '#8a9ab8'; x.font = '700 18px sans-serif';
-      x.fillText('LAST ONLINE', w / 2, 272);
+      x.fillText('LAST CALL', w / 2, 272);
       x.fillStyle = '#ffd27a'; x.font = '900 26px sans-serif';
       x.fillText('4 YEARS AGO', w / 2, 308);
       x.fillStyle = '#283248'; x.beginPath(); x.roundRect(38, 348, w - 76, 48, 12); x.fill();
       x.fillStyle = '#70809c'; x.font = '700 18px sans-serif';
-      x.fillText('INVITE TO CO-OP', w / 2, 378);
+      x.fillText('CALL AGAIN?', w / 2, 378);
     } else if (mode === 'press_start') {
       const g = x.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#0b1222'); g.addColorStop(1, '#14203c');
       x.fillStyle = g; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#68d4ff'; x.font = '900 32px sans-serif'; x.textAlign = 'center';
-      x.fillText('SPIN BLOX', w / 2, 118);
-      x.fillStyle = '#9aa8c4'; x.font = '700 20px sans-serif';
-      x.fillText('LEVEL 1 — PAUSED', w / 2, 168);
-      x.fillStyle = '#ffd84a'; x.beginPath(); x.roundRect(34, 232, w - 68, 66, 16); x.fill();
-      x.fillStyle = '#121622'; x.font = '900 26px sans-serif';
-      x.fillText('PRESS START', w / 2, 274);
+      x.fillStyle = '#9aa8c4'; x.font = '700 20px sans-serif'; x.textAlign = 'center';
+      x.fillText('CHAPTER ONE', w / 2, 132);
+      x.fillStyle = '#68d4ff'; x.font = '800 22px sans-serif';
+      x.fillText('PAUSED ON PAGE 1', w / 2, 174);
+      x.fillStyle = '#ffd84a'; x.beginPath(); x.roundRect(36, 228, w - 72, 68, 16); x.fill();
+      x.fillStyle = '#121622'; x.font = '900 30px sans-serif';
+      x.fillText('BEGIN', w / 2, 272);
       x.fillStyle = 'rgba(255,255,255,0.45)'; x.font = '600 16px sans-serif';
-      x.fillText('0 MATCHES PLAYED', w / 2, 356);
+      x.fillText('WAITING FOR YOU...', w / 2, 352);
     } else {
       const g = x.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#102458'); g.addColorStop(1, '#1a4288');
@@ -262,6 +274,7 @@ function makePhoneScreenTex(mode) {
   }, 1, 1);
 }
 
+const phoneTexLate    = makePhoneScreenTex('late_night');
 const phoneTexPlay    = makePhoneScreenTex('play');
 const phoneTexOffline = makePhoneScreenTex('offline');
 const phoneTexStart   = makePhoneScreenTex('press_start');
@@ -834,19 +847,28 @@ function placeRig(rig, x, y, z, rotY, exprA, exprB, blendU, t, faceOpts = {}) {
   return rig;
 }
 
-// ==================== ACTIVE OVERLAY STATE (CLEAN, ZERO NEON BOXES!) ====================
+// ==================== ACTIVE OVERLAY STATE (CLEAN, ZERO NEON BOXES + SAD CINEMA EFFECTS!) ====================
 let overlayState = {
-  letter: null,       // 'A' | 'B' | 'C' | 'D'
-  subLabel: null,     // short diegetic subtitle e.g. '999,980 / 1,000,000' or 'LAST ONLINE: 4 YEARS AGO'
-  matchKey: null,     // 'choiceA_oneTileSlip' | 'choiceD_catForfeit'
+  letter: null,
+  subLabel: null,
+  matchKey: null,
   matchU: 0,
-  p1Label: 'GARY', p2Label: 'RECORD',
+  p1Label: 'GARY', p2Label: 'BRIGGS',
   showForfeitPopup: false,
   forfeitPressed: false,
-  phoneCardMode: null, // 'offline' | 'press_start'
+  phoneCardMode: null, // 'late_night' | 'offline' | 'press_start'
   vignette: 0.25,
-  warmTint: 0.0,
+  sadGrade: 0.0,       // 0..1 desaturated cold blue-slate sad cinema wash + falling lens raindrops & bokeh!
+  dipBlack: 0.0,       // 0..1 smooth cinema transition dip between Hook/A/B/C1/C2/C3/C4!
+  flashWhite: 0.0,     // 0..1 sudden sunny comedy whiplash flash at start of Option D!
 };
+
+function dipTransitionAlpha(t, edgeT, halfDur = 0.24) {
+  const d = Math.abs(t - edgeT);
+  if (d >= halfDur) return 0;
+  const u = 1.0 - d / halfDur;
+  return u * u * (3 - 2 * u) * 0.92;
+}
 
 function getMatchFrame(matchKey, u) {
   const m = matchesData?.[matchKey];
@@ -912,9 +934,9 @@ function setSceneAt(t) {
   updatePopcornBurst(-1);
   overlayState = {
     letter: null, subLabel: null, matchKey: null, matchU: 0,
-    p1Label: 'GARY', p2Label: 'RECORD',
+    p1Label: 'GARY — $100K FINAL', p2Label: 'BRIGGS',
     showForfeitPopup: false, forfeitPressed: false,
-    phoneCardMode: null, vignette: 0.26, warmTint: 0.0,
+    phoneCardMode: null, vignette: 0.28, sadGrade: 0.0, dipBlack: 0.0, flashWhite: 0.0,
   };
 
   activeTalkingNow = 0;
@@ -922,196 +944,210 @@ function setSceneAt(t) {
     if (t >= w.start - 0.03 && t <= w.end + 0.04) { activeTalkingNow = 1; break; }
   }
 
-  const tA = SYNC.t_choice_a ?? 4.5;
-  const tB = SYNC.t_choice_b ?? 15.5;
-  const tC = SYNC.t_choice_c ?? 27.5;
-  const tDrop0 = SYNC.t_drop_start ?? 53.8;
-  const tDrop1 = SYNC.t_drop_end ?? 54.6;
-  const tD = SYNC.t_choice_d ?? 54.6;
-  const tSlip = SYNC.t_a_slip ?? (tA + 6.2);
-  const tLastOn = SYNC.t_last_online ?? (tB + 7.2);
+  const tA = SYNC.t_choice_a ?? 9.5;
+  const tAShort = SYNC.t_a_short ?? (tA + 5.5);
+  const tANotice = SYNC.t_a_notice ?? (tA + 8.5);
+  const tB = SYNC.t_choice_b ?? 21.5;
+  const tBChair = SYNC.t_b_chair ?? (tB + 5.2);
+  const tBCall = SYNC.t_b_call ?? (tB + 9.2);
+  const tC1 = SYNC.t_c1 ?? 35.2;
+  const tC2 = SYNC.t_c2 ?? 45.5;
+  const tC3 = SYNC.t_c3 ?? 54.5;
+  const tC4 = SYNC.t_c4 ?? 62.5;
+  const tDrop0 = SYNC.t_drop_start ?? 72.5;
+  const tDrop1 = SYNC.t_drop_end ?? 73.35;
+  const tD = SYNC.t_choice_d ?? 73.35;
   const tCatStep = SYNC.t_cat_step ?? (tD + 4.4);
-  const tForfeit = SYNC.t_forfeit ?? (tD + 7.2);
-  const dur = SYNC.duration ?? 69.0;
+  const tForfeit = SYNC.t_forfeit ?? (tD + 7.5);
+  const dur = SYNC.duration ?? 88.0;
 
-  // ==================== BEAT 0: HOOK — RAPID GLIMPSES OF ALL 4 DETAILED WORLDS! ====================
+  // Smooth cinematic dip-to-dark transitions across EVERY emotional cut (Hook -> A -> B -> C1 -> C2 -> C3 -> C4)!
+  for (const edge of [tA, tB, tC1, tC2, tC3, tC4]) {
+    overlayState.dipBlack = Math.max(overlayState.dipBlack, dipTransitionAlpha(t, edge, 0.24));
+  }
+  // Sudden bright sunny comedy whiplash flash right after the 0.85s dead silence!
+  if (t >= tDrop1 && t < tDrop1 + 0.22) {
+    overlayState.flashWhite = (1.0 - (t - tDrop1) / 0.22) * 0.88;
+  }
+
+  // ==================== BEAT 0: SLOWER REFLECTIVE OPENING QUESTION (HOOK) ====================
   if (t < tA) {
     const u = clamp(t / Math.max(0.1, tA));
     const clip = Math.min(3, Math.floor(u * 4));
     const cu = (u * 4) - clip;
+    // Gentle micro-crossfade between the 4 slow preview glimpses!
+    if (clip > 0) overlayState.dipBlack = Math.max(overlayState.dipBlack, dipTransitionAlpha(cu, 0.0, 0.14) * 0.72);
+    if (clip < 3) overlayState.dipBlack = Math.max(overlayState.dipBlack, dipTransitionAlpha(cu, 1.0, 0.14) * 0.72);
     if (clip === 0) {
       setWorldVisibility('A'); applyLighting('A', t); updateRain(t, true, -2.5);
-      placeRig(garyRig, -0.25, 0, 0.35, 0.16, 'focused', 'shock', cu, t).poseStandingPhone(t, { intensity: 1.4, frantic: 0.4 });
-      heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
-      positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
-      camera.position.set(lerp(0.85, 0.25, cu), 2.45, lerp(6.6, 5.9, cu));
-      activeTargetPos.set(-0.15, 1.85, -0.35);
-      overlayState.letter = 'A';
+      placeRig(garyRig, -0.25, 0, 0.35, 0.14, 'sad', 'sad', cu, t, { lookY: 0.25 }).poseStandingPhone(t, { intensity: 0.0, slump: 0.45, phoneLower: 0.45 });
+      heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexLate;
+      positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
+      camera.position.set(lerp(0.75, 0.25, cu), 2.42, lerp(6.4, 5.8, cu));
+      activeTargetPos.set(-0.15, 1.85, -0.25);
+      overlayState.letter = 'A'; overlayState.sadGrade = 0.55;
     } else if (clip === 1) {
       setWorldVisibility('B'); applyLighting('B', t); updateRain(t, true, -1.5); updateCafeSteam(t);
-      placeRig(garyRig, -1.28, 0, 0.32, 0.48, 'sad', 'heartbroken', cu * 0.5, t, { lookX: 0.45 }).poseStandingPhone(t, { intensity: 0.1, slump: 0.25, phoneLower: 0.3 });
+      placeRig(garyRig, -1.02, 0, 0.28, 0.48, 'sad', 'heartbroken', cu * 0.6, t, { lookX: 0.48 }).poseStandingPhone(t, { intensity: 0.0, slump: 0.35, phoneLower: 0.4 });
       heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexOffline;
       positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
-      camera.position.set(lerp(0.15, 0.55, cu), 2.55, 6.75);
-      activeTargetPos.set(0.05, 1.55, -0.35);
-      overlayState.letter = 'B';
+      camera.position.set(lerp(0.0, 0.28, cu), 2.52, 7.15);
+      activeTargetPos.set(0.05, 1.55, -0.25);
+      overlayState.letter = 'B'; overlayState.sadGrade = 0.65;
     } else if (clip === 2) {
       setWorldVisibility('C'); applyLighting('C', t); updateRain(t, true, -3.5); updateDustAndFireworks(t);
-      placeRig(garyRig, -0.82, 0, 0.12, 0.34, 'yearning', 'heartbroken', 0.45, t, { lookX: 0.32 }).poseHesitateReach(t, 0.45);
-      camera.position.set(lerp(-0.15, 0.45, cu), 2.48, lerp(6.2, 5.6, cu));
+      placeRig(garyRig, -0.82, 0, 0.14, 0.34, 'yearning', 'heartbroken', 0.65, t, { lookX: 0.32 }).poseHesitateReach(t, 0.45);
+      camera.position.set(lerp(-0.15, 0.45, cu), 2.46, lerp(6.2, 5.6, cu));
       activeTargetPos.set(-0.20, 1.85, -0.85);
-      overlayState.letter = 'C';
+      overlayState.letter = 'C'; overlayState.sadGrade = 0.82;
     } else {
       setWorldVisibility('D'); applyLighting('D', t); updateRain(t, false);
-      placeRig(garyRig, -0.72, 0, 0.38, 0.14, 'grin', 'panic', cu, t).poseStandingPhone(t, { intensity: 1.5, frantic: 0.5 });
+      placeRig(garyRig, -0.72, 0, 0.38, 0.14, 'grin', 'grin', 0, t).poseStandingPhone(t, { intensity: 1.4 });
       heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
       positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
       if (chefCatRoot) { chefCatRoot.visible = true; chefCatRoot.position.set(-1.85, 1.28, -0.95); chefCatRoot.rotation.set(0, 0.6, 0); }
       camera.position.set(0.15, 2.38, lerp(6.6, 6.1, cu));
       activeTargetPos.set(-0.10, 1.78, -0.20);
-      overlayState.letter = 'D';
+      overlayState.letter = 'D'; overlayState.sadGrade = 0.0;
     }
     camera.lookAt(activeTargetPos);
     return;
   }
 
-  // ==================== CHOICE A: THE 1-TILE SLIP AT 999,980 (CLUTTERED RAINY GAMING SANCTUARY) ====================
+  // ==================== OPTION A: REAL-LIFE 2:14 AM HEARTBREAK (NO GAME YET — FULL-SCREEN CINEMA!) ====================
   if (t < tB) {
     setWorldVisibility('A'); applyLighting('A', t); updateRain(t, true, -2.5);
     const u = clamp((t - tA) / Math.max(0.1, tB - tA));
-    const slipU = smoothstep(tSlip - 0.1, tSlip + 1.4, t);
-    const postKo = smoothstep(tSlip + 0.6, tSlip + 2.8, t);
+    const fallShortU = smoothstep(tAShort - 0.3, tAShort + 1.8, t);
+    const noticeU = smoothstep(tANotice - 0.5, tANotice + 1.8, t);
 
-    const exprA = slipU < 0.35 ? 'focused' : 'shock';
-    const exprB = slipU < 0.35 ? 'panic' : 'heartbroken';
-    const bU = slipU < 0.35 ? smoothstep(0.15, 0.55, u) : postKo;
-    placeRig(garyRig, -0.25, 0, 0.35, 0.14, exprA, exprB, bU, t, {
-      lookY: lerp(0.26, 0.42, postKo),
-      eyesClosed: postKo > 0.72 ? smoothstep(0.72, 0.96, postKo) * 0.85 : 0,
+    placeRig(garyRig, -0.22, 0, 0.36, lerp(0.14, 0.04, fallShortU), 'worried', 'heartbroken', smoothstep(0.10, 0.72, u), t, {
+      lookY: lerp(0.22, 0.44, fallShortU),
+      eyesClosed: noticeU * 0.88,
     }).poseStandingPhone(t, {
-      intensity: lerp(1.6, 0.0, slipU),
-      frantic: (1 - slipU) * 0.85,
-      slump: postKo * 0.92,
-      phoneLower: postKo * 0.78,
+      intensity: 0.0,
+      slump: lerp(0.28, 0.94, fallShortU),
+      phoneLower: lerp(0.24, 0.82, fallShortU),
     });
 
-    heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
-    positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
+    heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexLate;
+    positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
 
-    // Wide cinematic 9:16 composition: Gary + full oak desk + dual monitors + lamp + energy cans sit cleanly ABOVE the 60 FPS board!
-    const camX = lerp(0.75, 0.05, easeIO(u));
-    const camY = lerp(2.55, 2.38, easeIO(u));
-    const camZ = lerp(6.75, 5.55, easeIO(u));
-    camera.position.set(camX, camY, camZ);
-    activeTargetPos.set(lerp(-0.10, -0.20, postKo), lerp(1.22, 1.38, postKo), 0.15);
+    // Telling visual impact: starts framing the late-night lamp-lit rainy oak desk & energy cans,
+    // then slowly pushes into Gary's exhausted tearful face on "fall one step short... barely even notice"!
+    camera.position.set(lerp(0.82, -0.05, easeIO(u)), lerp(2.50, 2.34, easeIO(u)), lerp(6.45, 4.35, easeIO(u)));
+    activeTargetPos.set(lerp(-0.10, -0.20, easeIO(u)), lerp(1.75, 2.08, easeIO(u)), lerp(-0.35, 0.32, easeIO(u)));
     camera.lookAt(activeTargetPos);
 
     overlayState.letter = 'A';
-    overlayState.matchKey = 'choiceA_oneTileSlip';
-    const koFrac = 0.79;
-    overlayState.matchU = t < tSlip
-      ? lerp(0.08, koFrac - 0.02, clamp((t - tA) / Math.max(0.1, tSlip - tA)))
-      : lerp(koFrac, 1.0, clamp((t - tSlip) / Math.max(0.1, tB - tSlip)));
-    overlayState.p1Label = 'GARY — 999,980';
-    overlayState.p2Label = 'RECORD — 1,000,000';
-    overlayState.vignette = lerp(0.24, 0.42, postKo);
+    if (t >= tAShort - 0.2) overlayState.phoneCardMode = 'late_night';
+    overlayState.sadGrade = lerp(0.45, 0.78, fallShortU);
+    overlayState.vignette = lerp(0.32, 0.52, noticeU);
     return;
   }
 
-  // ==================== CHOICE B: EMPTY CO-OP CHAIR ("LAST ONLINE: 4 YEARS AGO") ====================
-  if (t < tC) {
+  // ==================== OPTION B: REAL-LIFE DRIFTING APART FROM CLOSEST FRIEND (EMPTY CAFE CHAIR!) ====================
+  if (t < tC1) {
     setWorldVisibility('B'); applyLighting('B', t); updateRain(t, true, -1.6); updateCafeSteam(t);
-    const u = clamp((t - tB) / Math.max(0.1, tC - tB));
-    const lookEmptyU = smoothstep(tLastOn - 0.5, tLastOn + 2.2, t);
+    const u = clamp((t - tB) / Math.max(0.1, tC1 - tB));
+    const lookEmptyU = smoothstep(tBChair - 0.5, tBChair + 2.0, t);
+    const callU = smoothstep(tBCall - 0.4, tBCall + 1.8, t);
 
-    // Gary stands beside left chair, looking down at LAST ONLINE phone -> slowly turns toward empty scarf-draped chair!
-    placeRig(garyRig, -1.02, 0, 0.28, lerp(0.32, 0.72, lookEmptyU), 'sad', 'heartbroken', smoothstep(0.25, 0.85, u), t, {
-      lookX: lerp(0.05, 0.62, lookEmptyU),
-      lookY: lerp(0.28, 0.04, lookEmptyU),
+    placeRig(garyRig, -1.02, 0, 0.28, lerp(0.32, 0.74, lookEmptyU), 'sad', 'heartbroken', smoothstep(0.20, 0.82, u), t, {
+      lookX: lerp(0.08, 0.64, lookEmptyU),
+      lookY: lerp(0.24, 0.04, lookEmptyU),
     }).poseStandingPhone(t, {
-      intensity: 0.0, slump: 0.25 + lookEmptyU * 0.35, phoneLower: lerp(0.12, 0.72, lookEmptyU),
+      intensity: 0.0, slump: 0.26 + lookEmptyU * 0.40, phoneLower: lerp(0.14, 0.78, callU),
     });
 
     heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexOffline;
     positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
 
-    // Wide rain-lit rooftop balcony composition keeping BOTH Gary's full face AND the full empty scarf chair cleanly in frame!
-    camera.position.set(lerp(-0.05, 0.26, easeIO(u)), lerp(2.58, 2.38, easeIO(u)), lerp(7.45, 6.95, easeIO(u)));
-    activeTargetPos.set(lerp(0.02, 0.16, easeIO(u)), lerp(1.60, 1.48, easeIO(u)), -0.25);
+    // Wide rain-lit balcony framing BOTH Gary's full face AND the empty scarf-draped chair & cold cocoa!
+    camera.position.set(lerp(-0.08, 0.26, easeIO(u)), lerp(2.58, 2.38, easeIO(u)), lerp(7.45, 6.85, easeIO(u)));
+    activeTargetPos.set(lerp(0.02, 0.16, easeIO(u)), lerp(1.62, 1.48, easeIO(u)), -0.25);
     camera.lookAt(activeTargetPos);
 
     overlayState.letter = 'B';
-    if (t >= tLastOn - 0.6) overlayState.phoneCardMode = 'offline';
-    overlayState.vignette = 0.38;
+    if (t >= tBCall - 0.4) overlayState.phoneCardMode = 'offline';
+    overlayState.sadGrade = lerp(0.58, 0.82, lookEmptyU);
+    overlayState.vignette = 0.46;
     return;
   }
 
-  // ==================== CHOICE C: ELABORATED GRIEF OF LOSING POTENTIAL & MISSED OPPORTUNITIES! ====================
+  // ==================== OPTION C: 4 LINKED SAD SCENES (GRIEF OF LOST POTENTIAL & MISSED OPPORTUNITIES!) ====================
   if (t < tDrop1) {
     setWorldVisibility('C'); applyLighting('C', t); updateRain(t, true, -4.0); updateDustAndFireworks(t);
     const inSilence = (t >= tDrop0);
-    const u = clamp((t - tC) / Math.max(0.1, tDrop0 - tC));
 
-    // Distant celebratory silhouettes far across the valley at the golden Championship Castle (authentic distant scale!)
+    // Distant golden castle celebration silhouettes far outside the arched window
     if (briggsRig) { briggsRig.root.scale.setScalar(0.30); placeRig(briggsRig, -1.0, 0.6, -14.8, 0.2, 'grin', 'laugh', 0.8, t).poseCheer(t); }
     if (zaraRig)   { zaraRig.root.scale.setScalar(0.30);   placeRig(zaraRig,    0.0, 0.6, -15.0, 0.0, 'grin', 'laugh', 0.6, t).poseCheer(t); }
     if (pearlRig)  { pearlRig.root.scale.setScalar(0.30);  placeRig(pearlRig,   1.0, 0.6, -14.8, -0.2, 'grin', 'laugh', 0.7, t).poseCheer(t); }
-
-    let reach = 0;
-    if (u > 0.64 && !inSilence) {
-      const ru = (u - 0.64) / 0.36;
-      reach = ru < 0.60 ? easeOut(ru / 0.60) : lerp(1.0, 0.12, easeIO((ru - 0.60) / 0.40));
-    }
-    placeRig(garyRig, -0.82, 0, 0.14, lerp(0.30, 0.58, smoothstep(0.55, 0.92, u)), 'yearning', 'heartbroken', smoothstep(0.18, 0.78, u), t, {
-      lookX: lerp(0.10, 0.45, smoothstep(0.55, 0.90, u)),
-      lookY: lerp(-0.08, 0.24, smoothstep(0.62, 0.95, u)),
-    }).poseHesitateReach(t, reach);
 
     if (pressStartDeskPhone) {
       pressStartDeskPhone.userData.glow.intensity = 1.4 + Math.sin(t * 3.8) * 0.65;
     }
 
-    // 3 Seamless Cinematic Camera Movements across Choice C's 26.5s poetic core (full head + full mahogany sanctuary!):
-    if (inSilence) {
-      // 0.80s DEAD SILENCE: Intimate push-in cleanly framing the untouched blinking PRESS START phone + wax invites!
+    if (t < tC2) {
+      // SCENE C1 ("I will start tomorrow"): Unopened wax-sealed golden invites, slipping hourglass sand & flickering candle!
+      const s1 = clamp((t - tC1) / Math.max(0.1, tC2 - tC1));
+      placeRig(garyRig, -0.88, 0, 0.12, 0.42, 'sad', 'yearning', s1, t, { lookX: 0.35, lookY: 0.24 }).poseHesitateReach(t, 0.0);
+      camera.position.set(lerp(1.55, 0.78, easeIO(s1)), lerp(2.26, 2.16, easeIO(s1)), lerp(2.65, 1.35, easeIO(s1)));
+      activeTargetPos.set(lerp(0.55, 0.62, easeIO(s1)), lerp(1.48, 1.36, easeIO(s1)), -1.48);
+      overlayState.sadGrade = 0.85;
+      overlayState.vignette = 0.50;
+    } else if (t < tC3) {
+      // SCENE C2 ("watching everyone else live the dream"): Gary in cold blue shadow beside arched rainy window + golden fireworks!
+      const s2 = clamp((t - tC2) / Math.max(0.1, tC3 - tC2));
+      placeRig(garyRig, -0.78, 0, 0.18, 0.28, 'yearning', 'heartbroken', smoothstep(0.15, 0.85, s2), t, { lookX: 0.22, lookY: -0.06 }).poseHesitateReach(t, 0.0);
+      camera.position.set(lerp(-0.35, 0.25, easeIO(s2)), lerp(2.44, 2.48, easeIO(s2)), lerp(5.45, 4.75, easeIO(s2)));
+      activeTargetPos.set(lerp(-0.32, -0.15, easeIO(s2)), lerp(2.08, 2.12, easeIO(s2)), lerp(-0.55, -2.20, easeIO(s2)));
+      overlayState.sadGrade = 0.92;
+      overlayState.vignette = 0.52;
+    } else if (t < tC4) {
+      // SCENE C3 ("doors too scared to knock on... trophies collecting dust"): Mahogany trophy cabinet & drifting moonlight dust motes!
+      const s3 = clamp((t - tC3) / Math.max(0.1, tC4 - tC3));
+      placeRig(garyRig, -0.55, 0, 0.45, -0.55, 'heartbroken', 'heartbroken', 1.0, t, { lookX: -0.35 }).poseHesitateReach(t, 0.0);
+      camera.position.set(lerp(-0.15, -0.68, easeIO(s3)), lerp(2.58, 2.38, easeIO(s3)), lerp(4.15, 2.65, easeIO(s3)));
+      activeTargetPos.set(lerp(-1.95, -2.35, easeIO(s3)), lerp(2.25, 2.15, easeIO(s3)), -2.35);
+      overlayState.sadGrade = 0.95;
+      overlayState.vignette = 0.54;
+    } else if (!inSilence) {
+      // SCENE C4 ("mourning the person you could have become... brave enough to begin"): Gary's tearful face + trembling reaching hand!
+      const s4 = clamp((t - tC4) / Math.max(0.1, tDrop0 - tC4));
+      const reach = s4 < 0.62 ? easeOut(s4 / 0.62) : lerp(1.0, 0.10, easeIO((s4 - 0.62) / 0.38));
+      placeRig(garyRig, -0.82, 0, 0.14, lerp(0.32, 0.54, s4), 'heartbroken', 'heartbroken', 1.0, t, {
+        lookX: lerp(0.24, 0.44, s4),
+        lookY: lerp(0.06, 0.28, s4),
+      }).poseHesitateReach(t, reach);
+      camera.position.set(lerp(0.50, 0.85, easeIO(s4)), lerp(2.42, 2.30, easeIO(s4)), lerp(5.45, 4.95, easeIO(s4)));
+      activeTargetPos.set(lerp(-0.36, -0.24, easeIO(s4)), lerp(1.90, 1.76, easeIO(s4)), lerp(-0.15, -0.55, easeIO(s4)));
+      if (s4 > 0.68) overlayState.phoneCardMode = 'press_start';
+      overlayState.sadGrade = 1.0;
+      overlayState.vignette = 0.56;
+    } else {
+      // 0.85s EXACT 0.000000 RMS DEAD SILENCE: Haunting push-in on untouched blinking BEGIN phone & wax envelopes!
       const su = clamp((t - tDrop0) / Math.max(0.05, tDrop1 - tDrop0));
+      placeRig(garyRig, -0.82, 0, 0.14, 0.54, 'heartbroken', 'heartbroken', 1.0, t).poseHesitateReach(t, 0.08);
       camera.position.set(lerp(0.92, 0.84, su), lerp(2.08, 1.94, su), lerp(0.65, 0.25, su));
       activeTargetPos.set(0.74, 1.28, -1.48);
       overlayState.phoneCardMode = 'press_start';
-      overlayState.vignette = 0.52;
-    } else if (u < 0.34) {
-      // Shot C1: Slow emotional dolly showcasing unopened wax-sealed golden invites, candle, hourglass & Gary!
-      const s1 = easeIO(u / 0.34);
-      camera.position.set(lerp(1.45, 0.45, s1), lerp(2.38, 2.48, s1), lerp(4.85, 5.55, s1));
-      activeTargetPos.set(lerp(0.25, -0.35, s1), lerp(1.62, 1.85, s1), lerp(-1.35, -0.65, s1));
-      overlayState.vignette = 0.40;
-    } else if (u < 0.66) {
-      // Shot C2: Wide crane glide revealing dusty crimson-velvet trophy cabinet + Gary + distant golden castle fireworks!
-      const s2 = easeIO((u - 0.34) / 0.32);
-      camera.position.set(lerp(-0.15, 0.95, s2), lerp(2.55, 2.65, s2), lerp(6.05, 6.40, s2));
-      activeTargetPos.set(lerp(-1.25, -0.45, s2), lerp(2.05, 2.00, s2), lerp(-1.95, -2.10, s2));
-      overlayState.vignette = 0.42;
-    } else {
-      // Shot C3: Intimate side-3/4 portrait keeping Gary's FULL tearful face + trembling reaching hand + blinking desk phone in frame!
-      const s3 = easeIO((u - 0.66) / 0.34);
-      camera.position.set(lerp(0.55, 0.88, s3), lerp(2.42, 2.30, s3), lerp(5.65, 5.15, s3));
-      activeTargetPos.set(lerp(-0.36, -0.24, s3), lerp(1.88, 1.76, s3), lerp(-0.15, -0.55, s3));
-      if (u > 0.78) overlayState.phoneCardMode = 'press_start';
-      overlayState.vignette = lerp(0.42, 0.50, s3);
+      overlayState.sadGrade = 1.0;
+      overlayState.vignette = 0.60;
     }
     camera.lookAt(activeTargetPos);
     overlayState.letter = 'C';
     return;
   }
 
-  // ==================== CHOICE D: HILARIOUS COMEDY WHIPLASH (CHEF CAT FORFEITS $100,000 FINAL!) ====================
+  // ==================== OPTION D: SUDDEN HILARIOUS SPIN BLOX COMEDY WHIPLASH! ====================
   setWorldVisibility('D'); applyLighting('D', t); updateRain(t, false);
   const catWalkU = smoothstep(tCatStep - 0.3, tForfeit + 0.1, t);
   const postForfeit = smoothstep(tForfeit - 0.05, tForfeit + 0.45, t);
   const popcornAge = t - (tForfeit + 0.02);
   if (popcornAge > 0) updatePopcornBurst(popcornAge);
 
-  // Restore full indoor character scale on Briggs for Choice D!
   if (briggsRig) briggsRig.root.scale.setScalar(0.54);
 
   const garyPanic = smoothstep(tCatStep + 0.4, tForfeit + 0.25, t);
@@ -1137,7 +1173,6 @@ function setSceneAt(t) {
     heldPhone.rotation.set(-Math.PI / 2, 0.10, 0.06);
   }
 
-  // 3D Chef Cat (chef_cat_v1.glb): perched on sofa arm -> leaps across Gary's phone -> sits smugly on coffee table!
   if (chefCatRoot) {
     chefCatRoot.visible = true;
     if (t < tCatStep - 0.3) {
@@ -1157,13 +1192,11 @@ function setSceneAt(t) {
     }
   }
 
-  // Briggs enters cleanly on right side (zero overlap with Gary!) pointing & wheeze-laughing!
   if (briggsRig && postForfeit > 0.15) {
     const enterU = easeOut(smoothstep(tForfeit + 0.10, tForfeit + 0.85, t));
     placeRig(briggsRig, lerp(3.4, 1.32, enterU), 0, 0.42, -0.42, 'laugh', 'laugh', 1.0, t).poseWheezeLaugh(t);
   }
 
-  // Wide sunny lounge framing: Gary + Chef Cat + Briggs + Chesterfield sofa + $100K TV ALL sit cleanly ABOVE the 60 FPS board!
   camera.position.set(lerp(0.05, 0.18, postForfeit), lerp(2.55, 2.48, postForfeit), lerp(6.85, 6.75, postForfeit));
   activeTargetPos.set(lerp(-0.15, 0.16, postForfeit), lerp(1.18, 1.22, postForfeit), 0.20);
   camera.lookAt(activeTargetPos);
@@ -1178,7 +1211,8 @@ function setSceneAt(t) {
   overlayState.p2Label = 'BRIGGS';
   overlayState.showForfeitPopup = (t >= tForfeit - 0.65 && t <= tForfeit + 2.8);
   overlayState.forfeitPressed = (t >= tForfeit);
-  overlayState.vignette = 0.12;
+  overlayState.vignette = 0.10;
+  overlayState.sadGrade = 0.0;
 }
 
 // ==================== CLEAN 2D COMPOSITING OVERLAY (ZERO NEON CONTAINERS!) ====================
@@ -1194,10 +1228,48 @@ const grainCanvas = document.createElement('canvas'); grainCanvas.width = 256; g
   gx.putImageData(img, 0, 0);
 }
 
+function drawSadAtmosphereEffects(ctx, t, sadAmt) {
+  if (sadAmt <= 0.02) return;
+  ctx.save();
+  // 1. Melancholic desaturated cool blue-slate cinema grade wash!
+  ctx.fillStyle = `rgba(12, 24, 52, ${(sadAmt * 0.24).toFixed(3)})`;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Soft falling rain streaks & melancholic blurred teardrop bokeh orbs gliding slowly down the lens!
+  ctx.strokeStyle = `rgba(176, 214, 255, ${(sadAmt * 0.16).toFixed(3)})`;
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 24; i++) {
+    const rx = hash1(i * 19.7) * W;
+    const spd = 480 + hash1(i * 31.3) * 380;
+    const ry = ((hash1(i * 47.9) * H + t * spd) % (H + 220)) - 110;
+    const len = 38 + hash1(i * 13.1) * 58;
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - len * 0.16, ry + len); ctx.stroke();
+  }
+
+  // 3. Soft out-of-focus glistening lens raindrop bokehs along edges (never blocking faces!)
+  for (let i = 0; i < 14; i++) {
+    const side = (i % 2 === 0) ? (0.04 + hash1(i * 17.3) * 0.18) : (0.78 + hash1(i * 23.1) * 0.18);
+    const bx = side * W;
+    const by = ((hash1(i * 61.7) * H + t * (26 + (i % 4) * 14)) % (H + 140)) - 70;
+    const br = 12 + hash1(i * 41.9) * 26;
+    const g = ctx.createRadialGradient(bx, by, 1, bx, by, br);
+    g.addColorStop(0, `rgba(210, 232, 255, ${(sadAmt * 0.22).toFixed(3)})`);
+    g.addColorStop(0.65, `rgba(120, 172, 238, ${(sadAmt * 0.10).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(120, 172, 238, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 function drawCleanOverlays(ctx, t) {
+  // 0. Sad cinematic atmosphere grade + falling raindrop lens bokehs (Options A, B, and full Option C!)
+  drawSadAtmosphereEffects(ctx, t, overlayState.sadGrade);
+
   // 1. Subtle cinematic edge vignette
   if (overlayState.vignette > 0.01) {
-    const vg = ctx.createRadialGradient(W / 2, H * 0.44, W * 0.24, W / 2, H * 0.50, H * 0.72);
+    const vg = ctx.createRadialGradient(W / 2, H * 0.44, W * 0.22, W / 2, H * 0.50, H * 0.72);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(1, `rgba(4,8,18,${overlayState.vignette.toFixed(3)})`);
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
@@ -1221,28 +1293,37 @@ function drawCleanOverlays(ctx, t) {
     ctx.restore();
   }
 
-  // 3. Clean Diegetic Phone-Screen Card (Choice B: LAST ONLINE 4 YEARS AGO; Choice C: PRESS START)
+  // 3. Clean Diegetic Phone-Screen Callouts (Option A: 2:14 AM 0 New Messages; Option B: LAST CALL 4 YEARS AGO; Option C: BEGIN)
   if (overlayState.phoneCardMode) {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
-    if (overlayState.phoneCardMode === 'offline') {
+    if (overlayState.phoneCardMode === 'late_night') {
+      ctx.font = '800 34px "Segoe UI", system-ui, sans-serif';
+      ctx.fillStyle = '#a8bee0';
+      ctx.fillText('2:14 AM', W / 2, 1350);
+      ctx.font = '900 48px "Segoe UI", system-ui, sans-serif';
+      ctx.fillStyle = '#dceaff';
+      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(8,12,24,0.86)';
+      ctx.strokeText('0 NEW MESSAGES', W / 2, 1410);
+      ctx.fillText('0 NEW MESSAGES', W / 2, 1410);
+    } else if (overlayState.phoneCardMode === 'offline') {
       ctx.font = '800 32px "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = '#b4c6e4';
-      ctx.fillText('BAKER TOM', W / 2, 1350);
+      ctx.fillText('BEST FRIEND', W / 2, 1350);
       ctx.font = '900 50px "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = '#ffd480';
       ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(8,12,24,0.85)';
-      ctx.strokeText('LAST ONLINE: 4 YEARS AGO', W / 2, 1412);
-      ctx.fillText('LAST ONLINE: 4 YEARS AGO', W / 2, 1412);
+      ctx.strokeText('LAST CALL: 4 YEARS AGO', W / 2, 1412);
+      ctx.fillText('LAST CALL: 4 YEARS AGO', W / 2, 1412);
     } else if (overlayState.phoneCardMode === 'press_start') {
       const pulse = 0.65 + 0.35 * Math.sin(t * 4.2);
       ctx.globalAlpha = pulse;
       ctx.font = '900 54px "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = '#ffe278';
       ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(8,12,24,0.88)';
-      ctx.strokeText('PRESS START', W / 2, 1400);
-      ctx.fillText('PRESS START', W / 2, 1400);
+      ctx.strokeText('BEGIN', W / 2, 1400);
+      ctx.fillText('BEGIN', W / 2, 1400);
     }
     ctx.restore();
   }
@@ -1318,6 +1399,16 @@ function drawCleanOverlays(ctx, t) {
     for (let gy = -oy; gy < H; gy += 256) ctx.drawImage(grainCanvas, gx, gy);
   }
   ctx.restore();
+
+  // 7. Smooth cinema dip-to-dark transitions (Hook -> A -> B -> C1 -> C2 -> C3 -> C4) & sunny Option D snap flash!
+  if (overlayState.dipBlack > 0.01) {
+    ctx.fillStyle = `rgba(6, 10, 20, ${clamp(overlayState.dipBlack, 0, 0.96).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+  if (overlayState.flashWhite > 0.01) {
+    ctx.fillStyle = `rgba(255, 246, 212, ${clamp(overlayState.flashWhite, 0, 0.92).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
 }
 
 function drawKaraokeCaptions(ctx, t) {
@@ -1483,33 +1574,34 @@ window.renderDetailJpg = (key, q = 0.92) => {
 };
 
 window.getGate2Picks = () => {
-  const tA = SYNC.t_choice_a ?? 4.5, tB = SYNC.t_choice_b ?? 15.5, tC = SYNC.t_choice_c ?? 27.5;
-  const tD = SYNC.t_choice_d ?? 54.6, tDrop0 = SYNC.t_drop_start ?? 53.8;
-  const tSlip = SYNC.t_a_slip ?? (tA + 6.2), tLastOn = SYNC.t_last_online ?? (tB + 7.2);
-  const tCat = SYNC.t_cat_step ?? (tD + 4.4), tForf = SYNC.t_forfeit ?? (tD + 7.2);
-  const dur = SYNC.duration ?? 69.0;
+  const tA = SYNC.t_choice_a ?? 9.5, tB = SYNC.t_choice_b ?? 21.5;
+  const tC1 = SYNC.t_c1 ?? 35.2, tC2 = SYNC.t_c2 ?? 45.5, tC3 = SYNC.t_c3 ?? 54.5, tC4 = SYNC.t_c4 ?? 62.5;
+  const tD = SYNC.t_choice_d ?? 73.35, tDrop0 = SYNC.t_drop_start ?? 72.5;
+  const tAShort = SYNC.t_a_short ?? (tA + 5.5), tBChair = SYNC.t_b_chair ?? (tB + 5.2);
+  const tCat = SYNC.t_cat_step ?? (tD + 4.4), tForf = SYNC.t_forfeit ?? (tD + 7.5);
+  const dur = SYNC.duration ?? 88.0;
   return {
     montage: [
-      ['Hook A Preview',      0.5],
-      ['Hook C Preview',      tA * 0.65],
-      ['Choice A Desk Grind', tA + 2.2],
-      ['Choice A 1-Tile K.O.', tSlip + 1.1],
-      ['Choice B Rainy Cafe', tB + 2.4],
-      ['Choice B 4 Years Ago', tLastOn + 1.0],
-      ['Choice C Invites',    tC + 3.2],
-      ['Choice C Trophy Case', tC + 13.5],
-      ['Silence Press Start', tDrop0 + 0.35],
+      ['Slow Hook A',          1.2],
+      ['Slow Hook C',          tA * 0.62],
+      ['Option A 2:14 AM',     tA + 2.5],
+      ['Option A Fall Short',  tAShort + 1.6],
+      ['Option B Rainy Cafe',  tB + 2.4],
+      ['Option B Empty Chair', tBChair + 2.2],
+      ['Option C1 Invites',    tC1 + 3.0],
+      ['Option C2 Fireworks',  tC2 + 3.0],
+      ['Option C3 Trophy Case', tC3 + 2.8],
     ],
     tournament: [
-      ['Choice A Live Board',  tA + 4.2],
-      ['Choice A Slump',       tB - 1.2],
-      ['Choice B Empty Chair', tC - 1.5],
-      ['Choice C Fireworks',   tC + 15.5],
-      ['Choice C Hesitation',  tDrop0 - 2.6],
-      ['Choice D $100K Match', tD + 1.8],
-      ['Choice D Cat Stomps',  tCat + 1.2],
-      ['Choice D FORFEIT!',    tForf + 0.45],
-      ['Choice D Briggs Laugh', dur - 1.4],
+      ['Option C4 Tear Reach', tC4 + 4.5],
+      ['Silence BEGIN Phone',  tDrop0 + 0.40],
+      ['Option D Sunny Cut',   tD + 0.8],
+      ['Option D $100K Match', tD + 2.5],
+      ['Option D Cat Stomps',  tCat + 1.2],
+      ['Option D FORFEIT!',    tForf + 0.45],
+      ['Option D Popcorn Pop', tForf + 0.95],
+      ['Option D Briggs Laugh', dur - 2.2],
+      ['Option D Outro',       dur - 0.9],
     ],
     details: [
       ['v11 Gaming Desk',      0, 'det_a_desk'],

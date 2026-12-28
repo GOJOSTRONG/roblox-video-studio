@@ -1,0 +1,1575 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "duration": 95.3458,
+  "segments": [
+    {
+      "id": "s00_hook",
+      "start": 0.0,
+      "end": 9.1944,
+      "text": "Which pain... actually hurts the most? Take a breath... pick A, B, C, or D... and wait until you hear C."
+    },
+    {
+      "id": "s01_choice_a",
+      "start": 9.6944,
+      "end": 20.972,
+      "text": "Option A. Staying up past two in the morning pouring your whole heart into something... only to fall one step short, while the people you wanted to make proud barely even notice."
+    },
+    {
+      "id": "s02_choice_b",
+      "start": 21.472,
+      "end": 34.7758,
+      "text": "Option B. Passing the spot where you and your closest friend used to laugh until sunset... seeing that empty chair... and realizing you never even had a fight. You just grew up, stopped calling, and became strangers."
+    },
+    {
+      "id": "s03_c1",
+      "start": 35.3258,
+      "end": 47.6041,
+      "text": "Option C... the quietest heartbreak you never see coming. You do not lose to bad luck, or someone stronger. You lose to every quiet night you whispered... I will start tomorrow."
+    },
+    {
+      "id": "s03_c2",
+      "start": 48.0541,
+      "end": 56.7099,
+      "text": "You stand behind the glass watching everyone else live the dream you swore you were born for... while your own life stays paused on page one."
+    },
+    {
+      "id": "s03_c3",
+      "start": 57.1599,
+      "end": 64.0786,
+      "text": "The doors you were too afraid to knock on. The trophies collecting dust inside a future you never unlocked."
+    },
+    {
+      "id": "s03_c4",
+      "start": 64.5586,
+      "end": 75.3224,
+      "text": "Because the heaviest grief in this world... is not losing the race you ran. It is mourning the person you could have become... if you had only been brave enough to begin."
+    },
+    {
+      "id": "drop_comedy",
+      "start": 75.4624,
+      "end": 76.3124,
+      "silence": 0.85
+    },
+    {
+      "id": "s04_choice_d",
+      "start": 76.3124,
+      "end": 94.7958,
+      "text": "Or Option D! You are literally ONE second away from winning a hundred thousand dollars in Spin Blox... and your chubby cat walks straight across your phone screen, drops three blocks sideways, taps forfeit, and stares at you like YOU ruined dinner! Be honest... did C break your heart, or did D save it?"
+    }
+  ],
+  "words": [
+    {
+      "text": "Which",
+      "start": 0.0,
+      "end": 0.36,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "pain",
+      "start": 0.36,
+      "end": 0.84,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "actually",
+      "start": 0.84,
+      "end": 1.8,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "hurts",
+      "start": 1.8,
+      "end": 2.1,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "the",
+      "start": 2.1,
+      "end": 2.38,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "most?",
+      "start": 2.38,
+      "end": 2.78,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "Take",
+      "start": 2.78,
+      "end": 3.8,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "a",
+      "start": 3.8,
+      "end": 3.94,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "breath",
+      "start": 3.94,
+      "end": 5.36,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "pick",
+      "start": 5.36,
+      "end": 5.76,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "A,",
+      "start": 5.76,
+      "end": 5.96,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "B,",
+      "start": 5.96,
+      "end": 6.26,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "C,",
+      "start": 6.26,
+      "end": 6.46,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "or",
+      "start": 6.46,
+      "end": 6.62,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "D",
+      "start": 6.62,
+      "end": 6.94,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "and",
+      "start": 6.94,
+      "end": 7.7,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "wait",
+      "start": 7.7,
+      "end": 7.96,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "until",
+      "start": 7.96,
+      "end": 8.36,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "you",
+      "start": 8.36,
+      "end": 8.58,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "hear",
+      "start": 8.58,
+      "end": 8.84,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "C.",
+      "start": 8.84,
+      "end": 9.1944,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "Option",
+      "start": 9.6944,
+      "end": 10.0144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "A.",
+      "start": 10.0144,
+      "end": 10.2744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "Staying",
+      "start": 10.2744,
+      "end": 11.3944,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "up",
+      "start": 11.3944,
+      "end": 11.5144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "past",
+      "start": 11.5144,
+      "end": 11.8144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "two",
+      "start": 11.8144,
+      "end": 11.9744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "in",
+      "start": 11.9744,
+      "end": 12.1344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "the",
+      "start": 12.1344,
+      "end": 12.2944,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "morning",
+      "start": 12.2944,
+      "end": 12.6344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "pouring",
+      "start": 12.6344,
+      "end": 13.3144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "your",
+      "start": 13.3144,
+      "end": 13.5344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "whole",
+      "start": 13.5344,
+      "end": 13.9144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "heart",
+      "start": 13.9144,
+      "end": 14.1544,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "into",
+      "start": 14.1544,
+      "end": 14.4344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "something",
+      "start": 14.4344,
+      "end": 14.9944,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "only",
+      "start": 14.9944,
+      "end": 15.9744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "to",
+      "start": 15.9744,
+      "end": 16.0944,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "fall",
+      "start": 16.0944,
+      "end": 16.3944,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "one",
+      "start": 16.3944,
+      "end": 16.5544,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "step",
+      "start": 16.5544,
+      "end": 16.7544,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "short,",
+      "start": 16.7544,
+      "end": 17.1144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "while",
+      "start": 17.1144,
+      "end": 17.7744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "the",
+      "start": 17.7744,
+      "end": 18.2144,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "people",
+      "start": 18.2144,
+      "end": 18.5744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "you",
+      "start": 18.5744,
+      "end": 18.7344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "wanted",
+      "start": 18.7344,
+      "end": 19.0344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "to",
+      "start": 19.0344,
+      "end": 19.1744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "make",
+      "start": 19.1744,
+      "end": 19.4344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "proud",
+      "start": 19.4344,
+      "end": 19.9344,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "barely",
+      "start": 19.9344,
+      "end": 20.2744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "even",
+      "start": 20.2744,
+      "end": 20.4744,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "notice.",
+      "start": 20.4744,
+      "end": 20.972,
+      "seg": "s01_choice_a"
+    },
+    {
+      "text": "Option",
+      "start": 21.472,
+      "end": 21.832,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "B.",
+      "start": 21.832,
+      "end": 22.052,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "Passing",
+      "start": 22.052,
+      "end": 23.032,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "the",
+      "start": 23.032,
+      "end": 23.192,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "spot",
+      "start": 23.192,
+      "end": 23.452,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "where",
+      "start": 23.452,
+      "end": 23.692,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "you",
+      "start": 23.692,
+      "end": 23.852,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "and",
+      "start": 23.852,
+      "end": 24.012,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "your",
+      "start": 24.012,
+      "end": 24.212,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "closest",
+      "start": 24.212,
+      "end": 24.632,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "friend",
+      "start": 24.632,
+      "end": 25.012,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "used",
+      "start": 25.012,
+      "end": 25.212,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "to",
+      "start": 25.212,
+      "end": 25.372,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "laugh",
+      "start": 25.372,
+      "end": 25.612,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "until",
+      "start": 25.612,
+      "end": 25.932,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "sunset",
+      "start": 25.932,
+      "end": 26.372,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "seeing",
+      "start": 26.372,
+      "end": 26.652,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "that",
+      "start": 26.652,
+      "end": 27.552,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "empty",
+      "start": 27.552,
+      "end": 27.792,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "chair",
+      "start": 27.792,
+      "end": 28.212,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "and",
+      "start": 28.212,
+      "end": 28.372,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "realizing",
+      "start": 28.372,
+      "end": 29.212,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "you",
+      "start": 29.212,
+      "end": 29.372,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "never",
+      "start": 29.372,
+      "end": 29.612,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "even",
+      "start": 29.612,
+      "end": 29.812,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "had",
+      "start": 29.812,
+      "end": 29.972,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "a",
+      "start": 29.972,
+      "end": 30.092,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "fight.",
+      "start": 30.092,
+      "end": 30.432,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "You",
+      "start": 30.432,
+      "end": 30.672,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "just",
+      "start": 30.672,
+      "end": 31.592,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "grew",
+      "start": 31.592,
+      "end": 31.852,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "up,",
+      "start": 31.852,
+      "end": 32.032,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "stopped",
+      "start": 32.032,
+      "end": 32.812,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "calling,",
+      "start": 32.812,
+      "end": 33.292,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "and",
+      "start": 33.292,
+      "end": 33.932,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "became",
+      "start": 33.932,
+      "end": 34.212,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "strangers.",
+      "start": 34.212,
+      "end": 34.7758,
+      "seg": "s02_choice_b"
+    },
+    {
+      "text": "Option",
+      "start": 35.3258,
+      "end": 35.7058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "C",
+      "start": 35.7058,
+      "end": 36.0258,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "the",
+      "start": 36.0258,
+      "end": 36.6058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "quietest",
+      "start": 36.6058,
+      "end": 37.1858,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "heartbreak",
+      "start": 37.1858,
+      "end": 37.7058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "you",
+      "start": 37.7058,
+      "end": 37.9658,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "never",
+      "start": 37.9658,
+      "end": 38.2458,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "see",
+      "start": 38.2458,
+      "end": 38.4458,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "coming.",
+      "start": 38.4458,
+      "end": 38.9258,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "You",
+      "start": 38.9258,
+      "end": 39.6858,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "do",
+      "start": 39.6858,
+      "end": 39.8058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "not",
+      "start": 39.8058,
+      "end": 40.0058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "lose",
+      "start": 40.0058,
+      "end": 40.2458,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "to",
+      "start": 40.2458,
+      "end": 40.3858,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "bad",
+      "start": 40.3858,
+      "end": 40.6058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "luck,",
+      "start": 40.6058,
+      "end": 40.9058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "or",
+      "start": 40.9058,
+      "end": 41.0458,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "someone",
+      "start": 41.0458,
+      "end": 41.8258,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "stronger.",
+      "start": 41.8258,
+      "end": 42.3858,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "You",
+      "start": 42.3858,
+      "end": 42.5658,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "lose",
+      "start": 42.5658,
+      "end": 43.3658,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "to",
+      "start": 43.3658,
+      "end": 43.5058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "every",
+      "start": 43.5058,
+      "end": 43.8058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "quiet",
+      "start": 43.8058,
+      "end": 44.0858,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "night",
+      "start": 44.0858,
+      "end": 44.5058,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "you",
+      "start": 44.5058,
+      "end": 44.7258,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "whispered",
+      "start": 44.7258,
+      "end": 45.4658,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "I",
+      "start": 45.4658,
+      "end": 45.6658,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "will",
+      "start": 45.6658,
+      "end": 46.4458,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "start",
+      "start": 46.4458,
+      "end": 46.7258,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "tomorrow.",
+      "start": 46.7258,
+      "end": 47.6041,
+      "seg": "s03_c1"
+    },
+    {
+      "text": "You",
+      "start": 48.0541,
+      "end": 48.2941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "stand",
+      "start": 48.2941,
+      "end": 48.6141,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "behind",
+      "start": 48.6141,
+      "end": 48.9741,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "the",
+      "start": 48.9741,
+      "end": 49.1741,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "glass",
+      "start": 49.1741,
+      "end": 49.4941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "watching",
+      "start": 49.4941,
+      "end": 50.0941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "everyone",
+      "start": 50.0941,
+      "end": 50.5541,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "else",
+      "start": 50.5541,
+      "end": 50.8341,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "live",
+      "start": 50.8341,
+      "end": 51.0941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "the",
+      "start": 51.0941,
+      "end": 51.3141,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "dream",
+      "start": 51.3141,
+      "end": 51.6341,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "you",
+      "start": 51.6341,
+      "end": 51.8341,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "swore",
+      "start": 51.8341,
+      "end": 52.2141,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "you",
+      "start": 52.2141,
+      "end": 52.4141,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "were",
+      "start": 52.4141,
+      "end": 52.6741,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "born",
+      "start": 52.6741,
+      "end": 52.9341,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "for",
+      "start": 52.9341,
+      "end": 53.3141,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "while",
+      "start": 53.3141,
+      "end": 54.0941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "your",
+      "start": 54.0941,
+      "end": 54.5741,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "own",
+      "start": 54.5741,
+      "end": 54.7741,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "life",
+      "start": 54.7741,
+      "end": 55.0341,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "stays",
+      "start": 55.0341,
+      "end": 55.4941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "paused",
+      "start": 55.4941,
+      "end": 55.8541,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "on",
+      "start": 55.8541,
+      "end": 55.9941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "page",
+      "start": 55.9941,
+      "end": 56.2941,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "one.",
+      "start": 56.2941,
+      "end": 56.7099,
+      "seg": "s03_c2"
+    },
+    {
+      "text": "The",
+      "start": 57.1599,
+      "end": 57.3599,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "doors",
+      "start": 57.3599,
+      "end": 57.6399,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "you",
+      "start": 57.6399,
+      "end": 57.8199,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "were",
+      "start": 57.8199,
+      "end": 58.1199,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "too",
+      "start": 58.1199,
+      "end": 58.4199,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "afraid",
+      "start": 58.4199,
+      "end": 58.7999,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "to",
+      "start": 58.7999,
+      "end": 58.9199,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "knock",
+      "start": 58.9199,
+      "end": 59.2599,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "on.",
+      "start": 59.2599,
+      "end": 60.1599,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "The",
+      "start": 60.1599,
+      "end": 60.5399,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "trophies",
+      "start": 60.5399,
+      "end": 60.9999,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "collecting",
+      "start": 60.9999,
+      "end": 61.7199,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "dust",
+      "start": 61.7199,
+      "end": 61.9399,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "inside",
+      "start": 61.9399,
+      "end": 62.3199,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "a",
+      "start": 62.3199,
+      "end": 62.4399,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "future",
+      "start": 62.4399,
+      "end": 62.8999,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "you",
+      "start": 62.8999,
+      "end": 63.0999,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "never",
+      "start": 63.0999,
+      "end": 63.3799,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "unlocked.",
+      "start": 63.3799,
+      "end": 64.0786,
+      "seg": "s03_c3"
+    },
+    {
+      "text": "Because",
+      "start": 64.5586,
+      "end": 65.0386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "the",
+      "start": 65.0386,
+      "end": 65.2386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "heaviest",
+      "start": 65.2386,
+      "end": 65.6786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "grief",
+      "start": 65.6786,
+      "end": 66.0586,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "in",
+      "start": 66.0586,
+      "end": 66.1786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "this",
+      "start": 66.1786,
+      "end": 66.4386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "world",
+      "start": 66.4386,
+      "end": 66.9186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "is",
+      "start": 66.9186,
+      "end": 67.0586,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "not",
+      "start": 67.0586,
+      "end": 67.6986,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "losing",
+      "start": 67.6986,
+      "end": 68.0386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "the",
+      "start": 68.0386,
+      "end": 68.2386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "race",
+      "start": 68.2386,
+      "end": 68.4786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "you",
+      "start": 68.4786,
+      "end": 68.6786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "ran.",
+      "start": 68.6786,
+      "end": 68.9786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "It",
+      "start": 68.9786,
+      "end": 69.1186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "is",
+      "start": 69.1186,
+      "end": 69.2586,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "mourning",
+      "start": 69.2586,
+      "end": 70.4186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "the",
+      "start": 70.4186,
+      "end": 70.6186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "person",
+      "start": 70.6186,
+      "end": 71.0186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "you",
+      "start": 71.0186,
+      "end": 71.2186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "could",
+      "start": 71.2186,
+      "end": 71.5786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "have",
+      "start": 71.5786,
+      "end": 71.8186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "become",
+      "start": 71.8186,
+      "end": 72.3786,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "if",
+      "start": 72.3786,
+      "end": 72.5186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "you",
+      "start": 72.5186,
+      "end": 73.2586,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "had",
+      "start": 73.2586,
+      "end": 73.4586,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "only",
+      "start": 73.4586,
+      "end": 73.6986,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "been",
+      "start": 73.6986,
+      "end": 73.9386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "brave",
+      "start": 73.9386,
+      "end": 74.2386,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "enough",
+      "start": 74.2386,
+      "end": 74.5986,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "to",
+      "start": 74.5986,
+      "end": 74.8186,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "begin.",
+      "start": 74.8186,
+      "end": 75.3224,
+      "seg": "s03_c4"
+    },
+    {
+      "text": "Or",
+      "start": 76.3124,
+      "end": 76.4524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "Option",
+      "start": 76.4524,
+      "end": 76.9724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "D!",
+      "start": 76.9724,
+      "end": 77.2124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "You",
+      "start": 77.2124,
+      "end": 77.3924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "are",
+      "start": 77.3924,
+      "end": 77.5524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "literally",
+      "start": 77.5524,
+      "end": 78.3724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "ONE",
+      "start": 78.3724,
+      "end": 78.5524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "second",
+      "start": 78.5524,
+      "end": 78.8724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "away",
+      "start": 78.8724,
+      "end": 79.0924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "from",
+      "start": 79.0924,
+      "end": 79.3324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "winning",
+      "start": 79.3324,
+      "end": 79.7324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "a",
+      "start": 79.7324,
+      "end": 79.8524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "hundred",
+      "start": 79.8524,
+      "end": 80.2924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "thousand",
+      "start": 80.2924,
+      "end": 80.7724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "dollars",
+      "start": 80.7724,
+      "end": 81.1324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "in",
+      "start": 81.1324,
+      "end": 81.2524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "Spin",
+      "start": 81.2524,
+      "end": 81.4924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "Blox",
+      "start": 81.4924,
+      "end": 81.9124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "and",
+      "start": 81.9124,
+      "end": 82.1524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "your",
+      "start": 82.1524,
+      "end": 82.8124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "chubby",
+      "start": 82.8124,
+      "end": 83.1324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "cat",
+      "start": 83.1324,
+      "end": 83.3524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "walks",
+      "start": 83.3524,
+      "end": 83.6724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "straight",
+      "start": 83.6724,
+      "end": 84.1124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "across",
+      "start": 84.1124,
+      "end": 84.4724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "your",
+      "start": 84.4724,
+      "end": 84.7524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "phone",
+      "start": 84.7524,
+      "end": 85.0724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "screen,",
+      "start": 85.0724,
+      "end": 85.7724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "drops",
+      "start": 85.7724,
+      "end": 86.0324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "three",
+      "start": 86.0324,
+      "end": 86.3324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "blocks",
+      "start": 86.3324,
+      "end": 86.6324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "sideways,",
+      "start": 86.6324,
+      "end": 87.4524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "taps",
+      "start": 87.4524,
+      "end": 87.9524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "forfeit,",
+      "start": 87.9524,
+      "end": 88.9324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "and",
+      "start": 88.9324,
+      "end": 89.1124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "stares",
+      "start": 89.1124,
+      "end": 89.4324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "at",
+      "start": 89.4324,
+      "end": 89.5524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "you",
+      "start": 89.5524,
+      "end": 89.7324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "like",
+      "start": 89.7324,
+      "end": 90.0924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "YOU",
+      "start": 90.0924,
+      "end": 90.2724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "ruined",
+      "start": 90.2724,
+      "end": 90.5724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "dinner!",
+      "start": 90.5724,
+      "end": 91.7124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "Be",
+      "start": 91.7124,
+      "end": 91.8324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "honest",
+      "start": 91.8324,
+      "end": 92.5724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "did",
+      "start": 92.5724,
+      "end": 92.7524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "C",
+      "start": 92.7524,
+      "end": 92.8724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "break",
+      "start": 92.8724,
+      "end": 93.1724,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "your",
+      "start": 93.1724,
+      "end": 93.4124,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "heart,",
+      "start": 93.4124,
+      "end": 93.7924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "or",
+      "start": 93.7924,
+      "end": 93.9324,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "did",
+      "start": 93.9324,
+      "end": 94.0924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "D",
+      "start": 94.0924,
+      "end": 94.2524,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "save",
+      "start": 94.2524,
+      "end": 94.4924,
+      "seg": "s04_choice_d"
+    },
+    {
+      "text": "it?",
+      "start": 94.4924,
+      "end": 94.7958,
+      "seg": "s04_choice_d"
+    }
+  ]
+}
