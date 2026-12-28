@@ -1040,7 +1040,6 @@ function setSceneAt(t) {
     camera.lookAt(activeTargetPos);
 
     overlayState.letter = 'A';
-    if (t >= tAShort - 0.2) overlayState.phoneCardMode = 'late_night';
     overlayState.sadGrade = lerp(0.45, 0.78, fallShortU);
     overlayState.vignette = lerp(0.32, 0.52, noticeU);
     return;
