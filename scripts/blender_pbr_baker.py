@@ -168,14 +168,44 @@ def create_beveled_prism(name, size=(1, 1, 1), loc=(0, 0, 0), rot=(0, 0, 0), bev
     return obj
 
 
-def create_tube_along_points(name, pts_xyzr, ring_segs=20, mat=None, cap_ends=True):
+def _catmull_rom_pts(pts_xyzr, steps_per_seg=5):
+    """Smoothly subdivide [(x,y,z,r), ...] along a centripetal-like Catmull-Rom spline."""
+    n = len(pts_xyzr)
+    if n < 3 or steps_per_seg <= 1:
+        return list(pts_xyzr)
+    out = []
+    for i in range(n - 1):
+        p0 = pts_xyzr[max(0, i - 1)]
+        p1 = pts_xyzr[i]
+        p2 = pts_xyzr[i + 1]
+        p3 = pts_xyzr[min(n - 1, i + 2)]
+        seg_steps = steps_per_seg if i < n - 2 else steps_per_seg + 1
+        for s in range(seg_steps):
+            t = s / float(steps_per_seg)
+            t2, t3 = t * t, t * t * t
+            row = []
+            for k in range(4):
+                v = 0.5 * (
+                    (2.0 * p1[k])
+                    + (-p0[k] + p2[k]) * t
+                    + (2.0 * p0[k] - 5.0 * p1[k] + 4.0 * p2[k] - p3[k]) * t2
+                    + (-p0[k] + 3.0 * p1[k] - 3.0 * p2[k] + p3[k]) * t3
+                )
+                row.append(v)
+            out.append(tuple(row))
+    return out
+
+
+def create_tube_along_points(name, pts_xyzr, ring_segs=24, mat=None, cap_ends=True, smooth_steps=5):
     """
     Sweep a smooth circular cross-section along [(x, y, z, radius), ...] using
-    parallel-transport frames (zero twist flipping!) for handles, pipes, cables, and arches.
+    Catmull-Rom spline smoothing + parallel-transport frames (zero angular kinks
+    and zero twist flipping!) for buttery-smooth handles, pipes, cables, and arches.
     """
+    pts_dense = _catmull_rom_pts(pts_xyzr, steps_per_seg=smooth_steps)
     bm = bmesh.new()
-    pts = [Vector((p[0], p[1], p[2])) for p in pts_xyzr]
-    rads = [p[3] for p in pts_xyzr]
+    pts = [Vector((p[0], p[1], p[2])) for p in pts_dense]
+    rads = [max(0.002, p[3]) for p in pts_dense]
     n = len(pts)
     assert n >= 2, "Need at least 2 points for tube sweep"
 
@@ -794,8 +824,19 @@ def render_4panel_pbr_qa(hero_obj, albedo_png, orm_png, normal_png, out_sheet, r
     center = (bmin + bmax) * 0.5
     radius = max(0.35, (bmax - bmin).length * 0.52)
 
-    # Studio turntable floor disc
-    floor_mat = make_stone_marble_mat("QA_StudioFloor", (32, 38, 50), roughness=0.42)
+    # Clean smooth satin slate studio turntable floor (zero zebra banding!)
+    floor_mat = make_procedural_pbr_mat(
+        "QA_StudioFloor",
+        base_255=(26, 32, 44),
+        crevice_255=(18, 22, 32),
+        edge_255=(40, 48, 62),
+        roughness=0.38,
+        rough_var=0.05,
+        metallic=0.04,
+        noise_scale=6.0,
+        bump_strength=0.02,
+        wave_scale=0.0,
+    )
     floor = create_lathe_mesh(
         "QA_TurntableFloor",
         [(0.0, -0.06), (radius * 5.0, -0.06), (radius * 5.0, 0.0), (0.0, 0.0)],

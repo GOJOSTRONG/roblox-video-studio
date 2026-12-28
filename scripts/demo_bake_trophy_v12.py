@@ -149,22 +149,22 @@ def build_championship_trophy_v12(bake_res=1024, bake_samples=16, out_dir=None, 
             segments=18, mat=m_brass, loc=(side * 0.97, 0.0, 1.88),
         ))
 
-    # 4. Crown of Iconic Beveled Spin Blox Tetromino Gems emerging from the cup!
-    # Center-back Violet T-piece (4 beveled cubes)
-    t_coords = [(-0.15, 0.04, 1.86), (0.0, 0.04, 1.86), (0.15, 0.04, 1.86), (0.0, 0.04, 2.01)]
+    # 4. Crown of Iconic Beveled Spin Blox Tetromino Gems rising boldly above the cup rim!
+    # Center-back Violet T-piece (4 beveled cubes crowning the center)
+    t_coords = [(-0.155, 0.04, 2.22), (0.0, 0.04, 2.22), (0.155, 0.04, 2.22), (0.0, 0.04, 2.375)]
     for idx, (tx, ty, tz) in enumerate(t_coords):
-        parts.append(create_beveled_prism(f"Gem_T_{idx}", (0.145, 0.145, 0.145), (tx, ty, tz), rot=(0.08, -0.06, 0.14), bevel_w=0.022, bevel_segs=3, mat=m_violet_gem))
+        parts.append(create_beveled_prism(f"Gem_T_{idx}", (0.15, 0.15, 0.15), (tx, ty, tz), rot=(0.06, -0.05, 0.12), bevel_w=0.022, bevel_segs=3, mat=m_violet_gem))
 
     # Diagonal Cyan I-bar rising heroically on the right
     for idx in range(4):
-        z = 1.80 + idx * 0.142
-        x = 0.22 + idx * 0.045
-        parts.append(create_beveled_prism(f"Gem_I_{idx}", (0.135, 0.135, 0.135), (x, -0.08, z), rot=(-0.10, -0.26, 0.18), bevel_w=0.020, bevel_segs=3, mat=m_cyan_gem))
+        z = 2.08 + idx * 0.148
+        x = 0.24 + idx * 0.048
+        parts.append(create_beveled_prism(f"Gem_I_{idx}", (0.14, 0.14, 0.14), (x, -0.08, z), rot=(-0.08, -0.24, 0.16), bevel_w=0.020, bevel_segs=3, mat=m_cyan_gem))
 
-    # Front-left Coral L-cluster
-    l_coords = [(-0.24, -0.10, 1.78), (-0.24, -0.10, 1.92), (-0.10, -0.12, 1.78)]
+    # Front-left Coral L-cluster emerging prominently on the left
+    l_coords = [(-0.26, -0.10, 2.12), (-0.26, -0.10, 2.265), (-0.115, -0.12, 2.12)]
     for idx, (lx, ly, lz) in enumerate(l_coords):
-        parts.append(create_beveled_prism(f"Gem_L_{idx}", (0.135, 0.135, 0.135), (lx, ly, lz), rot=(0.12, 0.22, -0.16), bevel_w=0.020, bevel_segs=3, mat=m_coral_gem))
+        parts.append(create_beveled_prism(f"Gem_L_{idx}", (0.14, 0.14, 0.14), (lx, ly, lz), rot=(0.10, 0.20, -0.14), bevel_w=0.020, bevel_segs=3, mat=m_coral_gem))
 
     out_glb = os.path.join(out_dir, "spinblox_championship_trophy_v12.glb")
     qa_png = os.path.join(qc_dir, "trophy-v12-pbr-qa.png")
