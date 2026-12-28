@@ -35,22 +35,23 @@ export const CHAR_FACE_STYLES = {
 };
 
 // Every parameter is strictly numeric so ANY two emotions morph seamlessly at 60 FPS!
-// mouthCurve: +1.0 (huge happy grin), 0.0 (flat), -1.0 (deep frightened frown)
-// mouthOpen:  0.0 (closed line), 0.55 (medium open grin/shock), 1.0 (wide open laugh/scream)
-// mouthW:     half-width in px (28..88)
-// gritTeeth:  0..1 clenched teeth bar
-// happySquint:0..1 joyful crescent laugh eyes
+// ZERO OVAL MOUTHS:
+//   - Happy closed (smile/smug): crisp inked smile / asymmetric smirk stroke
+//   - Happy open (grin/laugh):   classic flat-top wide Roblox-anime D-shape (flat top lip, deep U chin!)
+//   - Tense/Panic (annoyed/nervous/panic): crisp wide clenched grit-teeth box
+//   - Fear closed (worried):     crisp expressive trembling downward frown stroke
+//   - Fear open (shock/horror):  dramatic wide inverted-D / arched frown-scream with crisp upper teeth (ZERO oval/egg!)
 const EXPR = {
-  smile:     { eyeR: 50, pin: 0.0, sharp: 0.0, lidTilt: 0,  browY: 186, browSlope: -0.15, blush: 0.85, sweat: 0.0, tear: 0.0, happySquint: 0.0,  mouthCurve: +0.92, mouthOpen: 0.25, mouthW: 66, gritTeeth: 0.0 },
-  grin:      { eyeR: 52, pin: 0.0, sharp: 0.0, lidTilt: 0,  browY: 180, browSlope: -0.22, blush: 0.95, sweat: 0.0, tear: 0.0, happySquint: 0.0,  mouthCurve: +1.00, mouthOpen: 0.65, mouthW: 78, gritTeeth: 0.0 },
-  laugh:     { eyeR: 50, pin: 0.0, sharp: 0.0, lidTilt: 0,  browY: 178, browSlope: -0.25, blush: 0.95, sweat: 0.0, tear: 0.4, happySquint: 1.0,  mouthCurve: +1.00, mouthOpen: 0.88, mouthW: 84, gritTeeth: 0.0 },
-  smug:      { eyeR: 48, pin: 0.0, sharp: 0.85,lidTilt: 10, browY: 182, browSlope: +0.42, blush: 0.22, sweat: 0.0, tear: 0.0, happySquint: 0.0,  mouthCurve: +0.52, mouthOpen: 0.08, mouthW: 58, gritTeeth: 0.0 },
-  worried:   { eyeR: 51, pin: 0.25,sharp: 0.0, lidTilt: 0,  browY: 174, browSlope: -0.78, blush: 0.20, sweat: 0.55,tear: 0.2, happySquint: 0.0,  mouthCurve: -0.58, mouthOpen: 0.16, mouthW: 48, gritTeeth: 0.0 },
-  annoyed:   { eyeR: 48, pin: 0.0, sharp: 1.0, lidTilt: 16, browY: 172, browSlope: +0.95, blush: 0.60, sweat: 0.15,tear: 0.0, happySquint: 0.0,  mouthCurve: -0.50, mouthOpen: 0.36, mouthW: 62, gritTeeth: 0.85 },
-  nervous:   { eyeR: 54, pin: 0.65,sharp: 0.0, lidTilt: 0,  browY: 168, browSlope: -0.68, blush: 0.15, sweat: 0.90,tear: 0.0, happySquint: 0.0,  mouthCurve: -0.64, mouthOpen: 0.44, mouthW: 64, gritTeeth: 0.72 },
-  shock:     { eyeR: 57, pin: 0.95,sharp: 0.0, lidTilt: 0,  browY: 162, browSlope: -0.50, blush: 0.10, sweat: 0.95,tear: 0.1, happySquint: 0.0,  mouthCurve: -0.42, mouthOpen: 0.78, mouthW: 48, gritTeeth: 0.0 },
-  panic:     { eyeR: 58, pin: 1.00,sharp: 0.0, lidTilt: 0,  browY: 160, browSlope: -0.65, blush: 0.12, sweat: 1.00,tear: 0.3, happySquint: 0.0,  mouthCurve: -0.72, mouthOpen: 0.56, mouthW: 70, gritTeeth: 0.92 },
-  horror:    { eyeR: 60, pin: 1.00,sharp: 0.0, lidTilt: 0,  browY: 156, browSlope: -0.85, blush: 0.06, sweat: 1.00,tear: 0.85,happySquint: 0.0,  mouthCurve: -0.92, mouthOpen: 0.98, mouthW: 62, gritTeeth: 0.0 },
+  smile:     { eyeR: 50, pin: 0.0, sharp: 0.0, lidTilt: 0,  browY: 186, browSlope: -0.15, blush: 0.85, sweat: 0.0, tear: 0.0, happySquint: 0.0,  mouthCurve: +0.92, mouthOpen: 0.00, mouthW: 54, gritTeeth: 0.0, smileFill: 0.0, asym: 0.0 },
+  grin:      { eyeR: 52, pin: 0.0, sharp: 0.0, lidTilt: 0,  browY: 180, browSlope: -0.22, blush: 0.95, sweat: 0.0, tear: 0.0, happySquint: 0.0,  mouthCurve: +1.00, mouthOpen: 0.62, mouthW: 72, gritTeeth: 0.0, smileFill: 1.0, asym: 0.0 },
+  laugh:     { eyeR: 50, pin: 0.0, sharp: 0.0, lidTilt: 0,  browY: 178, browSlope: -0.25, blush: 0.95, sweat: 0.0, tear: 0.4, happySquint: 1.0,  mouthCurve: +1.00, mouthOpen: 0.94, mouthW: 80, gritTeeth: 0.0, smileFill: 0.0, asym: 0.0 },
+  smug:      { eyeR: 48, pin: 0.0, sharp: 0.85,lidTilt: 10, browY: 182, browSlope: +0.42, blush: 0.22, sweat: 0.0, tear: 0.0, happySquint: 0.0,  mouthCurve: +0.58, mouthOpen: 0.00, mouthW: 54, gritTeeth: 0.0, smileFill: 0.0, asym: 1.0 },
+  worried:   { eyeR: 51, pin: 0.25,sharp: 0.0, lidTilt: 0,  browY: 174, browSlope: -0.78, blush: 0.20, sweat: 0.55,tear: 0.2, happySquint: 0.0,  mouthCurve: -0.68, mouthOpen: 0.00, mouthW: 46, gritTeeth: 0.0, smileFill: 0.0, asym: 0.0 },
+  annoyed:   { eyeR: 48, pin: 0.0, sharp: 1.0, lidTilt: 16, browY: 172, browSlope: +0.95, blush: 0.60, sweat: 0.15,tear: 0.0, happySquint: 0.0,  mouthCurve: -0.48, mouthOpen: 0.36, mouthW: 62, gritTeeth: 0.92, smileFill: 0.0, asym: 0.0 },
+  nervous:   { eyeR: 54, pin: 0.65,sharp: 0.0, lidTilt: 0,  browY: 168, browSlope: -0.68, blush: 0.15, sweat: 0.90,tear: 0.0, happySquint: 0.0,  mouthCurve: -0.62, mouthOpen: 0.42, mouthW: 64, gritTeeth: 0.88, smileFill: 0.0, asym: 0.0 },
+  shock:     { eyeR: 57, pin: 0.95,sharp: 0.0, lidTilt: 0,  browY: 162, browSlope: -0.52, blush: 0.10, sweat: 0.95,tear: 0.1, happySquint: 0.0,  mouthCurve: -0.72, mouthOpen: 0.66, mouthW: 58, gritTeeth: 0.0, smileFill: 0.0, asym: 0.0 },
+  panic:     { eyeR: 58, pin: 1.00,sharp: 0.0, lidTilt: 0,  browY: 160, browSlope: -0.65, blush: 0.12, sweat: 1.00,tear: 0.3, happySquint: 0.0,  mouthCurve: -0.75, mouthOpen: 0.54, mouthW: 68, gritTeeth: 0.96, smileFill: 0.0, asym: 0.0 },
+  horror:    { eyeR: 60, pin: 1.00,sharp: 0.0, lidTilt: 0,  browY: 156, browSlope: -0.85, blush: 0.06, sweat: 1.00,tear: 0.85,happySquint: 0.0,  mouthCurve: -0.96, mouthOpen: 0.96, mouthW: 68, gritTeeth: 0.0, smileFill: 0.0, asym: 0.0 },
 };
 
 function blendExpr(nameA, nameB, u) {
@@ -238,61 +239,134 @@ export function drawMorphedFace(ctx, charKey, exprA, exprB, blendU, t, opts = {}
     ctx.save();
     ctx.fillStyle = st.mustache; ctx.strokeStyle = INK; ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.moveTo(256, 336);
-    ctx.bezierCurveTo(222, 318, 178, 336, 174, 354);
-    ctx.bezierCurveTo(198, 362, 232, 356, 256, 348);
-    ctx.bezierCurveTo(280, 356, 314, 362, 338, 354);
-    ctx.bezierCurveTo(334, 336, 290, 318, 256, 336);
+    ctx.moveTo(256, 326);
+    ctx.bezierCurveTo(222, 308, 178, 326, 174, 344);
+    ctx.bezierCurveTo(198, 352, 232, 346, 256, 338);
+    ctx.bezierCurveTo(280, 346, 314, 352, 338, 344);
+    ctx.bezierCurveTo(334, 326, 290, 308, 256, 326);
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
-  // ==================== SMOOTH CONTINUOUS MORPHING MOUTH ====================
-  const talkPulse = talk > 0 ? Math.abs(Math.sin(t * 17.5 + phaseOffset)) * 0.36 : 0;
+  // ==================== ZERO-OVAL EXPRESSIVE ANIME-ROBLOX MOUTH ====================
+  // Strictly zero oval/ellipse mouth shapes:
+  //   - Clenched grit-teeth box (annoyed / nervous / panic)
+  //   - Crisp inked smile / asymmetric smirk / trembling frown lines (smile / smug / worried)
+  //   - Classic flat-top wide Roblox-anime D-grin & open D-laugh (grin / laugh)
+  //   - Dramatic wide inverted-D / arched frown-scream with teeth (shock / horror)
+  const talkPulse = (talk > 0 && P.mouthOpen >= 0.12) ? Math.abs(Math.sin(t * 16.0 + phaseOffset)) * 0.12 : 0;
   const openAmt = clamp(P.mouthOpen + talkPulse * (1.0 - P.gritTeeth * 0.7), 0, 1.05);
   const mw = P.mouthW;
-  const my = 368 + (P.mouthCurve < 0 ? 6 : 0);
-  const cornerY = my - P.mouthCurve * 20;
-  const topMidY = my + P.mouthCurve * 16 - openAmt * 18;
-  const botMidY = my + P.mouthCurve * 26 + openAmt * 46;
+  const trembleY = P.pin > 0.55 ? Math.sin(t * 48 + phaseOffset) * 1.6 * P.pin : 0;
 
   ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
   if (P.gritTeeth > 0.45) {
-    // Clenched trembling grit-teeth mouth (smoothly sized)
-    const gh = lerp(24, 44, openAmt);
-    ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 7.5;
-    ctx.beginPath(); ctx.roundRect(256 - mw, my - gh * 0.5, mw * 2, gh, 14); ctx.fill(); ctx.stroke();
+    // Wide clenched grit-teeth box (iconic panic / annoyed / nervous expression)
+    const gy = 382 + trembleY;
+    const gh = lerp(30, 44, openAmt);
+    ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 8.0;
+    ctx.beginPath(); ctx.roundRect(256 - mw, gy - gh * 0.5, mw * 2, gh, 12); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 4.5;
-    ctx.beginPath(); ctx.moveTo(256 - mw + 6, my); ctx.lineTo(256 + mw - 6, my); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(256 - mw + 6, gy); ctx.lineTo(256 + mw - 6, gy); ctx.stroke();
     for (let k = -2; k <= 2; k++) {
-      ctx.beginPath(); ctx.moveTo(256 + k * (mw * 0.34), my - gh * 0.45); ctx.lineTo(256 + k * (mw * 0.34), my + gh * 0.45); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(256 + k * (mw * 0.34), gy - gh * 0.46);
+      ctx.lineTo(256 + k * (mw * 0.34), gy + gh * 0.46);
+      ctx.stroke();
     }
-  } else if (openAmt < 0.14) {
-    // Clean expressive closed curve (smile / smug / worried frown)
-    ctx.strokeStyle = INK; ctx.lineWidth = 9.5; ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(256 - mw, cornerY);
-    ctx.quadraticCurveTo(256, my + P.mouthCurve * 34, 256 + mw, cornerY);
-    ctx.stroke();
+  } else if (P.mouthCurve >= -0.05) {
+    if (openAmt < 0.24) {
+      // Crisp inked smile or asymmetric smug smirk line (NEVER an oval!)
+      ctx.strokeStyle = INK; ctx.lineWidth = 9.5;
+      if (P.asym > 0.35) {
+        ctx.beginPath();
+        ctx.moveTo(256 - mw * 0.84, 376);
+        ctx.quadraticCurveTo(256 + 6, 386, 256 + mw, 348);
+        ctx.stroke();
+      } else {
+        const sag = 34 * Math.max(0.22, P.mouthCurve);
+        ctx.beginPath();
+        ctx.moveTo(256 - mw, 364);
+        ctx.quadraticCurveTo(256, 364 + sag, 256 + mw, 364);
+        ctx.stroke();
+      }
+    } else {
+      // Classic flat-top wide Roblox-anime D-shape (grin = gleaming white D; laugh = open D + teeth!)
+      const topY = 358;
+      const dH = lerp(32, 72, clamp((openAmt - 0.24) / 0.76, 0, 1));
+      ctx.beginPath();
+      ctx.moveTo(256 - mw, topY);
+      ctx.lineTo(256 + mw, topY);
+      ctx.bezierCurveTo(256 + mw * 0.90, topY + dH, 256 - mw * 0.90, topY + dH, 256 - mw, topY);
+      ctx.closePath();
+      if (P.smileFill > 0.5) {
+        ctx.fillStyle = WHITE;
+        ctx.fill();
+      } else {
+        ctx.fillStyle = MOUTH_DK;
+        ctx.fill();
+        ctx.save(); ctx.clip();
+        // Flat-bottomed soft lower tongue arc (NO floating oval dot!)
+        ctx.fillStyle = TONGUE;
+        ctx.beginPath();
+        ctx.moveTo(256 - mw * 0.66, topY + dH);
+        ctx.quadraticCurveTo(256, topY + dH * 0.54, 256 + mw * 0.66, topY + dH);
+        ctx.closePath();
+        ctx.fill();
+        // Crisp gleaming upper teeth strip along the flat top lip
+        ctx.fillStyle = WHITE;
+        ctx.fillRect(256 - mw, topY, mw * 2, 16);
+        ctx.restore();
+      }
+      ctx.strokeStyle = INK; ctx.lineWidth = 8.5; ctx.stroke();
+    }
   } else {
-    // Smoothly interpolated open mouth shape (grin / laugh / shock / jawdrop horror!)
-    ctx.beginPath();
-    ctx.moveTo(256 - mw, cornerY);
-    ctx.quadraticCurveTo(256, topMidY, 256 + mw, cornerY);
-    ctx.quadraticCurveTo(256, botMidY, 256 - mw, cornerY);
-    ctx.closePath();
-    ctx.fillStyle = MOUTH_DK; ctx.fill();
-    ctx.save(); ctx.clip();
-    // Soft tongue highlight
-    ctx.fillStyle = TONGUE;
-    ctx.beginPath(); ctx.ellipse(256, botMidY - 8, mw * 0.62, 22, 0, 0, Math.PI * 2); ctx.fill();
-    // Clean upper teeth strip on smiles/laughs
-    if (P.mouthCurve > 0.15) {
-      ctx.fillStyle = WHITE;
-      ctx.fillRect(256 - mw, Math.min(cornerY, topMidY) - 6, mw * 2, 18);
+    if (openAmt < 0.28) {
+      // Crisp expressive worried downward frown curve (ZERO oval!)
+      const fy = 386 + trembleY * 0.5;
+      const arch = 24 * Math.abs(P.mouthCurve);
+      ctx.strokeStyle = INK; ctx.lineWidth = 9.5;
+      ctx.beginPath();
+      ctx.moveTo(256 - mw, fy);
+      ctx.quadraticCurveTo(256, fy - arch, 256 + mw, fy);
+      ctx.stroke();
+    } else {
+      // Dramatic wide inverted-D / arched anime frown-scream (ZERO oval or circle!)
+      const f = clamp((openAmt - 0.28) / 0.72, 0, 1);
+      const baseY = lerp(396, 416, f) + trembleY;
+      const peakY = lerp(366, 344, f) + trembleY;
+      const dipY = baseY - lerp(8, 13, f);
+
+      ctx.beginPath();
+      ctx.moveTo(256 - mw, baseY);
+      ctx.bezierCurveTo(256 - mw * 0.58, peakY, 256 + mw * 0.58, peakY, 256 + mw, baseY);
+      ctx.quadraticCurveTo(256, dipY, 256 - mw, baseY);
+      ctx.closePath();
+
+      ctx.fillStyle = MOUTH_DK;
+      ctx.fill();
+      ctx.save(); ctx.clip();
+      // Gleaming upper teeth strip hugging the arched top frown lip
+      ctx.strokeStyle = WHITE; ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.moveTo(256 - mw, baseY + 2);
+      ctx.bezierCurveTo(256 - mw * 0.58, peakY + 4, 256 + mw * 0.58, peakY + 4, 256 + mw, baseY + 2);
+      ctx.stroke();
+      // Subtle lower teeth rim along tense lower jaw during full horror scream
+      if (f > 0.45) {
+        ctx.strokeStyle = WHITE; ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(256 - mw * 0.85, baseY + 2);
+        ctx.quadraticCurveTo(256, dipY + 4, 256 + mw * 0.85, baseY + 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = INK; ctx.lineWidth = 8.5; ctx.stroke();
     }
-    ctx.restore();
-    ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.stroke();
   }
   ctx.restore();
 
