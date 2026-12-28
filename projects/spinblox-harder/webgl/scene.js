@@ -411,33 +411,48 @@ function wrapStandingRig(gltfScene, name, charKey, opts = {}) {
 function makeHeldPhone(screenTex) {
   const g = new THREE.Group(); g.name = 'HeldPhone';
   const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.46, 0.78, 0.055),
-    new THREE.MeshStandardMaterial({ color: '#1a243c', roughness: 0.28, metalness: 0.78 }),
+    new THREE.BoxGeometry(0.36, 0.62, 0.052),
+    new THREE.MeshStandardMaterial({ color: '#1b2640', roughness: 0.24, metalness: 0.80 }),
   );
   body.castShadow = true; g.add(body);
+  // Front glowing display (+Z)
   const scrMat = new THREE.MeshBasicMaterial({ map: screenTex });
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.40, 0.70), scrMat);
-  scr.position.z = 0.030; g.add(scr);
-  const glow = new THREE.PointLight('#4cc4ff', 1.6, 3.8, 1.8);
-  glow.position.set(0, 0.04, 0.35); g.add(glow);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.55), scrMat);
+  scr.position.z = 0.028; g.add(scr);
+  // Realistic sleek metallic backplate with triple-camera sapphire lens island (-Z)!
+  const island = new THREE.Mesh(
+    new THREE.BoxGeometry(0.14, 0.16, 0.018),
+    new THREE.MeshStandardMaterial({ color: '#0e1424', roughness: 0.20, metalness: 0.90 }),
+  );
+  island.position.set(0.08, 0.19, -0.032); g.add(island);
+  const ringMat = new THREE.MeshStandardMaterial({ color: '#7896c8', roughness: 0.20, metalness: 0.92 });
+  const lensMat = new THREE.MeshStandardMaterial({ color: '#09152b', roughness: 0.10, metalness: 0.95, emissive: '#183868', emissiveIntensity: 0.7 });
+  for (const [lx, ly] of [[0.048, 0.225], [0.048, 0.155], [0.112, 0.190]]) {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.014, 12), ringMat);
+    ring.rotation.x = Math.PI / 2; ring.position.set(lx, ly, -0.042); g.add(ring);
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.016, 12), lensMat);
+    lens.rotation.x = Math.PI / 2; lens.position.set(lx, ly, -0.044); g.add(lens);
+  }
+  const glow = new THREE.PointLight('#4cc4ff', 1.4, 3.4, 1.8);
+  glow.position.set(0, 0.04, 0.30); g.add(glow);
   g.userData = { scrMat, glow };
   return g;
 }
 
-function positionPhoneBetweenHands(phone, rig, forwardOffset = 0.16, faceCamera = false) {
+function positionPhoneBetweenHands(phone, rig, forwardOffset = 0.14, faceCamera = false) {
   rig.root.updateMatrixWorld(true);
   const pL = new THREE.Vector3(), pR = new THREE.Vector3();
   if (rig.handSocketL && rig.handSocketR) {
     rig.handSocketL.getWorldPosition(pL);
     rig.handSocketR.getWorldPosition(pR);
   } else {
-    rig.root.getWorldPosition(pL); pL.y += 1.5; pR.copy(pL);
+    rig.root.getWorldPosition(pL); pL.y += 1.3; pR.copy(pL);
   }
   const mid = pL.add(pR).multiplyScalar(0.5);
   const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(rig.root.quaternion);
   phone.position.copy(mid).addScaledVector(fwd, forwardOffset);
-  phone.position.y += 0.04;
-  phone.rotation.set(faceCamera ? -0.15 : -0.30, rig.root.rotation.y + (faceCamera ? 0 : Math.PI), 0);
+  phone.position.y += 0.03;
+  phone.rotation.set(faceCamera ? -0.18 : -0.26, rig.root.rotation.y + (faceCamera ? 0 : Math.PI), 0);
 }
 
 // ==================== BUILD THE 4 ULTRA-DETAILED 3D WORLDS ====================
@@ -641,11 +656,11 @@ let pressStartDeskPhone = null;
   handM.position.set(0.06, 2.68, 0.27); handM.rotation.z = -1.4; clk.add(handM);
   worldC.add(clk);
 
-  // Untouched softly glowing PRESS START phone resting flat on the memory desk leather blotter!
+  // Untouched softly glowing PRESS START phone resting cleanly ON TOP of the green leather desk blotter (zero z-clip!)
   pressStartDeskPhone = makeHeldPhone(phoneTexStart);
-  pressStartDeskPhone.position.set(0.74, 1.24, -1.52);
-  pressStartDeskPhone.rotation.set(-Math.PI / 2, 0.18, 0.12);
-  pressStartDeskPhone.scale.setScalar(0.95);
+  pressStartDeskPhone.position.set(0.84, 1.30, -1.46);
+  pressStartDeskPhone.rotation.set(-1.38, -0.12, 0.10);
+  pressStartDeskPhone.scale.setScalar(1.12);
   worldC.add(pressStartDeskPhone);
 
   // 55 Distant golden fireworks bursting over the Championship Castle outside the arched window!
@@ -926,34 +941,34 @@ function setSceneAt(t) {
     const cu = (u * 4) - clip;
     if (clip === 0) {
       setWorldVisibility('A'); applyLighting('A', t); updateRain(t, true, -2.5);
-      placeRig(garyRig, -0.35, 0, 0.55, 0.14, 'focused', 'shock', cu, t).poseStandingPhone(t, { intensity: 1.4, frantic: 0.4 });
+      placeRig(garyRig, -0.25, 0, 0.35, 0.16, 'focused', 'shock', cu, t).poseStandingPhone(t, { intensity: 1.4, frantic: 0.4 });
       heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
-      positionPhoneBetweenHands(heldPhone, garyRig, 0.16);
-      camera.position.set(lerp(0.6, 0.1, cu), 2.25, lerp(5.4, 4.7, cu));
-      activeTargetPos.set(-0.25, 1.95, 0.25);
+      positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
+      camera.position.set(lerp(0.85, 0.25, cu), 2.45, lerp(6.6, 5.9, cu));
+      activeTargetPos.set(-0.15, 1.85, -0.35);
       overlayState.letter = 'A';
     } else if (clip === 1) {
       setWorldVisibility('B'); applyLighting('B', t); updateRain(t, true, -1.5); updateCafeSteam(t);
-      placeRig(garyRig, -1.30, 0, 0.40, 0.48, 'sad', 'heartbroken', cu * 0.5, t, { lookX: 0.45 }).poseStandingPhone(t, { intensity: 0.1, slump: 0.25, phoneLower: 0.3 });
+      placeRig(garyRig, -1.28, 0, 0.32, 0.48, 'sad', 'heartbroken', cu * 0.5, t, { lookX: 0.45 }).poseStandingPhone(t, { intensity: 0.1, slump: 0.25, phoneLower: 0.3 });
       heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexOffline;
-      positionPhoneBetweenHands(heldPhone, garyRig, 0.16);
-      camera.position.set(lerp(0.3, 0.8, cu), 2.30, 5.15);
-      activeTargetPos.set(-0.15, 1.65, -0.2);
+      positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
+      camera.position.set(lerp(0.15, 0.55, cu), 2.55, 6.75);
+      activeTargetPos.set(0.05, 1.55, -0.35);
       overlayState.letter = 'B';
     } else if (clip === 2) {
       setWorldVisibility('C'); applyLighting('C', t); updateRain(t, true, -3.5); updateDustAndFireworks(t);
-      placeRig(garyRig, -0.78, 0, 0.20, 0.36, 'yearning', 'heartbroken', 0.45, t, { lookX: 0.32 }).poseHesitateReach(t, 0.45);
-      camera.position.set(lerp(-0.2, 0.4, cu), 2.28, lerp(4.8, 4.3, cu));
-      activeTargetPos.set(-0.2, 1.85, -0.6);
+      placeRig(garyRig, -0.82, 0, 0.12, 0.34, 'yearning', 'heartbroken', 0.45, t, { lookX: 0.32 }).poseHesitateReach(t, 0.45);
+      camera.position.set(lerp(-0.15, 0.45, cu), 2.48, lerp(6.2, 5.6, cu));
+      activeTargetPos.set(-0.20, 1.85, -0.85);
       overlayState.letter = 'C';
     } else {
       setWorldVisibility('D'); applyLighting('D', t); updateRain(t, false);
-      placeRig(garyRig, -0.35, 0, 0.85, 0.10, 'grin', 'panic', cu, t).poseStandingPhone(t, { intensity: 1.5, frantic: 0.5 });
+      placeRig(garyRig, -0.72, 0, 0.38, 0.14, 'grin', 'panic', cu, t).poseStandingPhone(t, { intensity: 1.5, frantic: 0.5 });
       heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
-      positionPhoneBetweenHands(heldPhone, garyRig, 0.16);
-      if (chefCatRoot) { chefCatRoot.visible = true; chefCatRoot.position.set(-1.35, 1.24, -0.85); chefCatRoot.rotation.set(0, 0.6, 0); }
-      camera.position.set(0.2, 2.25, lerp(5.2, 4.6, cu));
-      activeTargetPos.set(-0.2, 1.85, 0.4);
+      positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
+      if (chefCatRoot) { chefCatRoot.visible = true; chefCatRoot.position.set(-1.85, 1.28, -0.95); chefCatRoot.rotation.set(0, 0.6, 0); }
+      camera.position.set(0.15, 2.38, lerp(6.6, 6.1, cu));
+      activeTargetPos.set(-0.10, 1.78, -0.20);
       overlayState.letter = 'D';
     }
     camera.lookAt(activeTargetPos);
@@ -970,8 +985,8 @@ function setSceneAt(t) {
     const exprA = slipU < 0.35 ? 'focused' : 'shock';
     const exprB = slipU < 0.35 ? 'panic' : 'heartbroken';
     const bU = slipU < 0.35 ? smoothstep(0.15, 0.55, u) : postKo;
-    placeRig(garyRig, -0.30, 0, 0.58, 0.16, exprA, exprB, bU, t, {
-      lookY: lerp(0.28, 0.42, postKo),
+    placeRig(garyRig, -0.25, 0, 0.35, 0.14, exprA, exprB, bU, t, {
+      lookY: lerp(0.26, 0.42, postKo),
       eyesClosed: postKo > 0.72 ? smoothstep(0.72, 0.96, postKo) * 0.85 : 0,
     }).poseStandingPhone(t, {
       intensity: lerp(1.6, 0.0, slipU),
@@ -981,19 +996,18 @@ function setSceneAt(t) {
     });
 
     heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
-    positionPhoneBetweenHands(heldPhone, garyRig, 0.16);
+    positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
 
-    // Smooth camera: starts framing desk + Gary + bottom 60 FPS board, then slowly pushes into Gary's heartbroken face after slip!
-    const camX = lerp(0.55, -0.10, easeIO(u));
-    const camY = lerp(2.45, 2.15, easeIO(u));
-    const camZ = lerp(5.55, 4.15, easeIO(u));
+    // Wide cinematic 9:16 composition: Gary + full oak desk + dual monitors + lamp + energy cans sit cleanly ABOVE the 60 FPS board!
+    const camX = lerp(0.75, 0.05, easeIO(u));
+    const camY = lerp(2.55, 2.38, easeIO(u));
+    const camZ = lerp(6.75, 5.55, easeIO(u));
     camera.position.set(camX, camY, camZ);
-    activeTargetPos.set(lerp(-0.15, -0.26, postKo), lerp(1.55, 1.92, postKo), 0.35);
+    activeTargetPos.set(lerp(-0.10, -0.20, postKo), lerp(1.22, 1.38, postKo), 0.15);
     camera.lookAt(activeTargetPos);
 
     overlayState.letter = 'A';
     overlayState.matchKey = 'choiceA_oneTileSlip';
-    // Sync authentic K.O. frame (at 5.7/7.2 = 0.792) directly to the spoken word "slips"!
     const koFrac = 0.79;
     overlayState.matchU = t < tSlip
       ? lerp(0.08, koFrac - 0.02, clamp((t - tA) / Math.max(0.1, tSlip - tA)))
@@ -1010,8 +1024,8 @@ function setSceneAt(t) {
     const u = clamp((t - tB) / Math.max(0.1, tC - tB));
     const lookEmptyU = smoothstep(tLastOn - 0.5, tLastOn + 2.2, t);
 
-    // Gary stands tenderly beside the left chair, looking down at his phone -> slowly looks over to the empty scarf-draped chair!
-    placeRig(garyRig, -1.32, 0, 0.38, lerp(0.40, 0.78, lookEmptyU), 'sad', 'heartbroken', smoothstep(0.25, 0.85, u), t, {
+    // Gary stands beside left chair, looking down at LAST ONLINE phone -> slowly turns toward empty scarf-draped chair!
+    placeRig(garyRig, -1.32, 0, 0.30, lerp(0.36, 0.74, lookEmptyU), 'sad', 'heartbroken', smoothstep(0.25, 0.85, u), t, {
       lookX: lerp(0.05, 0.62, lookEmptyU),
       lookY: lerp(0.28, 0.04, lookEmptyU),
     }).poseStandingPhone(t, {
@@ -1019,11 +1033,11 @@ function setSceneAt(t) {
     });
 
     heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexOffline;
-    positionPhoneBetweenHands(heldPhone, garyRig, 0.16, true);
+    positionPhoneBetweenHands(heldPhone, garyRig, 0.14, true);
 
-    // Smooth cinematic balcony crane: frames Gary + table + empty scarf chair + glowing village skyline!
-    camera.position.set(lerp(-0.45, 0.62, easeIO(u)), lerp(2.45, 2.15, easeIO(u)), lerp(5.45, 4.75, easeIO(u)));
-    activeTargetPos.set(lerp(-0.25, 0.28, easeIO(u)), lerp(1.85, 1.52, easeIO(u)), -0.15);
+    // Wide rain-lit rooftop balcony composition showing Gary + table + BOTH mugs + empty scarf-draped chair + glowing village!
+    camera.position.set(lerp(-0.15, 0.42, easeIO(u)), lerp(2.60, 2.32, easeIO(u)), lerp(7.05, 6.25, easeIO(u)));
+    activeTargetPos.set(lerp(0.05, 0.32, easeIO(u)), lerp(1.58, 1.42, easeIO(u)), -0.25);
     camera.lookAt(activeTargetPos);
 
     overlayState.letter = 'B';
@@ -1038,55 +1052,52 @@ function setSceneAt(t) {
     const inSilence = (t >= tDrop0);
     const u = clamp((t - tC) / Math.max(0.1, tDrop0 - tC));
 
-    // Distant celebratory silhouettes cheering in golden light at the championship castle outside the Gothic window!
-    if (briggsRig) placeRig(briggsRig, -1.2, 2.2, -13.5, 0.2, 'grin', 'laugh', 0.8, t).poseCheer(t);
-    if (zaraRig)   placeRig(zaraRig,    0.0, 2.2, -13.8, 0.0, 'grin', 'laugh', 0.6, t).poseCheer(t);
-    if (pearlRig)  placeRig(pearlRig,   1.2, 2.2, -13.5, -0.2, 'grin', 'laugh', 0.7, t).poseCheer(t);
+    // Distant celebratory silhouettes far across the valley at the golden Championship Castle (authentic distant scale!)
+    if (briggsRig) { briggsRig.root.scale.setScalar(0.30); placeRig(briggsRig, -1.0, 0.6, -14.8, 0.2, 'grin', 'laugh', 0.8, t).poseCheer(t); }
+    if (zaraRig)   { zaraRig.root.scale.setScalar(0.30);   placeRig(zaraRig,    0.0, 0.6, -15.0, 0.0, 'grin', 'laugh', 0.6, t).poseCheer(t); }
+    if (pearlRig)  { pearlRig.root.scale.setScalar(0.30);  placeRig(pearlRig,   1.0, 0.6, -14.8, -0.2, 'grin', 'laugh', 0.7, t).poseCheer(t); }
 
-    // Gary standing beside the vintage memory desk & empty trophy case:
-    // Reach halfway toward PRESS START phone during the final third, tremble, and retreat!
     let reach = 0;
     if (u > 0.64 && !inSilence) {
       const ru = (u - 0.64) / 0.36;
       reach = ru < 0.60 ? easeOut(ru / 0.60) : lerp(1.0, 0.12, easeIO((ru - 0.60) / 0.40));
     }
-    placeRig(garyRig, -0.82, 0, 0.18, lerp(0.32, 0.62, smoothstep(0.55, 0.92, u)), 'yearning', 'heartbroken', smoothstep(0.18, 0.78, u), t, {
+    placeRig(garyRig, -0.82, 0, 0.14, lerp(0.30, 0.58, smoothstep(0.55, 0.92, u)), 'yearning', 'heartbroken', smoothstep(0.18, 0.78, u), t, {
       lookX: lerp(0.10, 0.45, smoothstep(0.55, 0.90, u)),
-      lookY: lerp(-0.08, 0.26, smoothstep(0.62, 0.95, u)),
+      lookY: lerp(-0.08, 0.24, smoothstep(0.62, 0.95, u)),
     }).poseHesitateReach(t, reach);
 
-    // Soft pulsing glow on the untouched PRESS START phone resting on the desk!
     if (pressStartDeskPhone) {
       pressStartDeskPhone.userData.glow.intensity = 1.4 + Math.sin(t * 3.8) * 0.65;
     }
 
-    // 3 Seamless Cinematic Camera Movements across Choice C's 26.5s poetic core:
+    // 3 Seamless Cinematic Camera Movements across Choice C's 26.5s poetic core (full head + full mahogany sanctuary!):
     if (inSilence) {
-      // 0.80s DEAD SILENCE: Haunting close-up push-in on Gary's quiet face & untouched blinking PRESS START phone!
+      // 0.80s DEAD SILENCE: Intimate push-in cleanly framing the untouched blinking PRESS START phone + wax invites!
       const su = clamp((t - tDrop0) / Math.max(0.05, tDrop1 - tDrop0));
-      camera.position.set(lerp(0.68, 0.56, su), lerp(2.05, 1.92, su), lerp(2.25, 1.85, su));
-      activeTargetPos.set(0.35, 1.38, -1.25);
+      camera.position.set(lerp(0.92, 0.84, su), lerp(2.08, 1.94, su), lerp(0.65, 0.25, su));
+      activeTargetPos.set(0.74, 1.28, -1.48);
       overlayState.phoneCardMode = 'press_start';
-      overlayState.vignette = 0.54;
+      overlayState.vignette = 0.52;
     } else if (u < 0.34) {
-      // Shot C1: Slow emotional dolly past the unopened wax-sealed golden invites, candle & hourglass up to Gary!
+      // Shot C1: Slow emotional dolly showcasing unopened wax-sealed golden invites, candle, hourglass & Gary!
       const s1 = easeIO(u / 0.34);
-      camera.position.set(lerp(1.55, 0.35, s1), lerp(2.15, 2.25, s1), lerp(3.45, 4.35, s1));
-      activeTargetPos.set(lerp(0.45, -0.35, s1), lerp(1.52, 1.88, s1), lerp(-1.35, -0.45, s1));
-      overlayState.vignette = 0.42;
+      camera.position.set(lerp(1.45, 0.45, s1), lerp(2.38, 2.48, s1), lerp(4.85, 5.55, s1));
+      activeTargetPos.set(lerp(0.25, -0.35, s1), lerp(1.62, 1.85, s1), lerp(-1.35, -0.65, s1));
+      overlayState.vignette = 0.40;
     } else if (u < 0.66) {
-      // Shot C2: Crane glide revealing the dusty empty crimson-velvet trophy cabinet + distant golden castle fireworks!
+      // Shot C2: Wide crane glide revealing dusty crimson-velvet trophy cabinet + Gary + distant golden castle fireworks!
       const s2 = easeIO((u - 0.34) / 0.32);
-      camera.position.set(lerp(-0.20, 0.95, s2), lerp(2.35, 2.55, s2), lerp(4.65, 5.10, s2));
-      activeTargetPos.set(lerp(-1.45, -0.45, s2), lerp(2.25, 2.15, s2), lerp(-2.20, -2.60, s2));
-      overlayState.vignette = 0.44;
+      camera.position.set(lerp(-0.15, 0.95, s2), lerp(2.55, 2.65, s2), lerp(6.05, 6.40, s2));
+      activeTargetPos.set(lerp(-1.25, -0.45, s2), lerp(2.05, 2.00, s2), lerp(-1.95, -2.10, s2));
+      overlayState.vignette = 0.42;
     } else {
-      // Shot C3: Intimate portrait of Gary reaching halfway toward PRESS START, trembling, tear glistening!
+      // Shot C3: Intimate side-3/4 portrait showing Gary's full tearful face + trembling reaching hand + blinking desk phone!
       const s3 = easeIO((u - 0.66) / 0.34);
-      camera.position.set(lerp(0.55, 0.95, s3), lerp(2.28, 2.10, s3), lerp(4.15, 3.35, s3));
-      activeTargetPos.set(lerp(-0.35, -0.15, s3), lerp(1.92, 1.65, s3), lerp(0.05, -0.55, s3));
+      camera.position.set(lerp(0.75, 1.25, s3), lerp(2.42, 2.25, s3), lerp(5.45, 4.45, s3));
+      activeTargetPos.set(lerp(-0.28, -0.05, s3), lerp(1.88, 1.72, s3), lerp(-0.15, -0.65, s3));
       if (u > 0.78) overlayState.phoneCardMode = 'press_start';
-      overlayState.vignette = lerp(0.44, 0.52, s3);
+      overlayState.vignette = lerp(0.42, 0.50, s3);
     }
     camera.lookAt(activeTargetPos);
     overlayState.letter = 'C';
@@ -1095,21 +1106,22 @@ function setSceneAt(t) {
 
   // ==================== CHOICE D: HILARIOUS COMEDY WHIPLASH (CHEF CAT FORFEITS $100,000 FINAL!) ====================
   setWorldVisibility('D'); applyLighting('D', t); updateRain(t, false);
-  const uD = clamp((t - tD) / Math.max(0.1, dur - tD));
   const catWalkU = smoothstep(tCatStep - 0.3, tForfeit + 0.1, t);
   const postForfeit = smoothstep(tForfeit - 0.05, tForfeit + 0.45, t);
   const popcornAge = t - (tForfeit + 0.02);
   if (popcornAge > 0) updatePopcornBurst(popcornAge);
 
-  // Gary: excited winning grin -> suddenly horrified clenched grit-teeth disbelief when Chef Cat hits FORFEIT!
+  // Restore full indoor character scale on Briggs for Choice D!
+  if (briggsRig) briggsRig.root.scale.setScalar(0.54);
+
   const garyPanic = smoothstep(tCatStep + 0.4, tForfeit + 0.25, t);
   const g = placeRig(
-    garyRig, -0.42, 0, 0.85, lerp(0.12, 0.02, postForfeit),
+    garyRig, -0.78, 0, 0.38, lerp(0.16, 0.06, postForfeit),
     garyPanic < 0.4 ? 'grin' : 'panic',
     postForfeit > 0.5 ? 'horror' : 'panic',
     postForfeit > 0.5 ? smoothstep(0.45, 0.95, postForfeit) : garyPanic,
     t,
-    { lookY: postForfeit > 0.4 ? 0.15 : 0.28 },
+    { lookY: postForfeit > 0.4 ? 0.12 : 0.26 },
   );
   if (postForfeit > 0.35) {
     g.poseComedicDisbelief(t, postForfeit);
@@ -1117,47 +1129,43 @@ function setSceneAt(t) {
     g.poseStandingPhone(t, { intensity: 1.6, frantic: garyPanic * 0.9 });
   }
 
-  // Glowing phone: held by Gary until FORFEIT, then drops cleanly onto the coffee table right under smug Chef Cat!
   heldPhone.visible = true; heldPhone.userData.scrMat.map = phoneTexPlay;
   if (postForfeit < 0.35) {
-    positionPhoneBetweenHands(heldPhone, garyRig, 0.18);
+    positionPhoneBetweenHands(heldPhone, garyRig, 0.14);
   } else {
-    heldPhone.position.set(-0.22, 0.70, 1.15);
-    heldPhone.rotation.set(-Math.PI / 2, 0.12, 0.06);
+    heldPhone.position.set(0.05, 0.68, 1.12);
+    heldPhone.rotation.set(-Math.PI / 2, 0.10, 0.06);
   }
 
-  // 3D Chef Cat (chef_cat_v1.glb): perched on sofa arm -> leaps & trots straight across Gary's phone -> sits smugly on top!
+  // 3D Chef Cat (chef_cat_v1.glb): perched on sofa arm -> leaps across Gary's phone -> sits smugly on coffee table!
   if (chefCatRoot) {
     chefCatRoot.visible = true;
     if (t < tCatStep - 0.3) {
-      // Waiting innocently on the sofa armrest!
-      chefCatRoot.position.set(-1.85, 1.28, -0.95);
+      chefCatRoot.position.set(-1.88, 1.28, -0.95);
       chefCatRoot.rotation.set(0, 0.65, 0);
     } else if (t < tForfeit + 0.35) {
-      // Strutting right across Gary's arms and stomping straight across the phone screen!
       const stride = Math.abs(Math.sin(t * 22)) * 0.14;
       chefCatRoot.position.set(
-        lerp(-1.45, -0.28, easeIO(catWalkU)),
-        lerp(1.42, 1.72, Math.sin(catWalkU * Math.PI)) + stride,
-        lerp(-0.15, 1.38, easeIO(catWalkU)),
+        lerp(-1.60, -0.35, easeIO(catWalkU)),
+        lerp(1.28, 1.52, Math.sin(catWalkU * Math.PI)) + stride,
+        lerp(-0.45, 0.95, easeIO(catWalkU)),
       );
-      chefCatRoot.rotation.set(0, lerp(0.95, 0.22, catWalkU), Math.sin(t * 20) * 0.08);
+      chefCatRoot.rotation.set(0, lerp(0.95, 0.18, catWalkU), Math.sin(t * 20) * 0.08);
     } else {
-      // Sitting smugly right on top of the coffee table & phone staring straight at camera!
-      chefCatRoot.position.set(-0.22, 0.72, 1.18);
+      chefCatRoot.position.set(0.06, 0.68, 1.15);
       chefCatRoot.rotation.set(0, Math.sin(t * 3.0) * 0.10, Math.sin(t * 5.0) * 0.04);
     }
   }
 
-  // Briggs bursts in from the right pointing & wheeze-laughing after FORFEIT!
+  // Briggs enters cleanly on right side (zero overlap with Gary!) pointing & wheeze-laughing!
   if (briggsRig && postForfeit > 0.15) {
     const enterU = easeOut(smoothstep(tForfeit + 0.10, tForfeit + 0.85, t));
-    placeRig(briggsRig, lerp(3.4, 1.48, enterU), 0, 0.75, -0.48, 'laugh', 'laugh', 1.0, t).poseWheezeLaugh(t);
+    placeRig(briggsRig, lerp(3.4, 1.32, enterU), 0, 0.42, -0.42, 'laugh', 'laugh', 1.0, t).poseWheezeLaugh(t);
   }
 
-  // Energetic comedic camera framing!
-  camera.position.set(lerp(0.35, 0.25, postForfeit), lerp(2.38, 2.22, postForfeit), lerp(5.45, 5.15, postForfeit));
-  activeTargetPos.set(lerp(-0.25, 0.15, postForfeit), lerp(1.52, 1.65, postForfeit), 0.55);
+  // Wide sunny lounge framing: Gary + Chef Cat + Briggs + Chesterfield sofa + $100K TV ALL sit cleanly ABOVE the 60 FPS board!
+  camera.position.set(lerp(0.05, 0.18, postForfeit), lerp(2.55, 2.48, postForfeit), lerp(6.85, 6.75, postForfeit));
+  activeTargetPos.set(lerp(-0.15, 0.16, postForfeit), lerp(1.18, 1.22, postForfeit), 0.20);
   camera.lookAt(activeTargetPos);
 
   overlayState.letter = 'D';
@@ -1170,7 +1178,7 @@ function setSceneAt(t) {
   overlayState.p2Label = 'BRIGGS';
   overlayState.showForfeitPopup = (t >= tForfeit - 0.65 && t <= tForfeit + 2.8);
   overlayState.forfeitPressed = (t >= tForfeit);
-  overlayState.vignette = 0.14;
+  overlayState.vignette = 0.12;
 }
 
 // ==================== CLEAN 2D COMPOSITING OVERLAY (ZERO NEON CONTAINERS!) ====================
@@ -1423,40 +1431,41 @@ window.renderFramePng = (t) => {
 function setupDetailShot(key) {
   hideAllCharacters();
   updatePopcornBurst(-1);
+  if (briggsRig) briggsRig.root.scale.setScalar(0.54);
   overlayState = { letter: null, subLabel: null, matchKey: null, matchU: 0, showForfeitPopup: false, forfeitPressed: false, phoneCardMode: null, vignette: 0.22, warmTint: 0 };
   if (key === 'det_a_desk') {
     setWorldVisibility('A'); applyLighting('A', 6.0); updateRain(6.0, true, -2.5);
-    camera.position.set(0.35, 2.25, 2.55); activeTargetPos.set(-0.05, 1.48, -1.55);
+    camera.position.set(0.35, 2.35, 3.05); activeTargetPos.set(-0.05, 1.48, -1.55);
   } else if (key === 'det_a_face') {
     setWorldVisibility('A'); applyLighting('A', 12.0); updateRain(12.0, true, -2.5);
-    placeRig(garyRig, -0.20, 0, 0.55, 0.12, 'heartbroken', 'heartbroken', 1.0, 12.0).poseStandingPhone(12.0, { slump: 0.65, phoneLower: 0.72 });
-    camera.position.set(-0.15, 2.08, 2.75); activeTargetPos.set(-0.20, 1.98, 0.55);
+    placeRig(garyRig, -0.20, 0, 0.55, 0.10, 'heartbroken', 'heartbroken', 1.0, 12.0).poseStandingPhone(12.0, { slump: 0.35, phoneLower: 0.65 });
+    camera.position.set(-0.15, 2.48, 2.85); activeTargetPos.set(-0.20, 2.28, 0.55);
   } else if (key === 'det_b_cafe') {
     setWorldVisibility('B'); applyLighting('B', 20.0); updateRain(20.0, true, -1.6); updateCafeSteam(20.0);
-    placeRig(garyRig, -1.32, 0, 0.38, 0.62, 'sad', 'heartbroken', 0.75, 20.0, { lookX: 0.45 }).poseStandingPhone(20.0, { slump: 0.45, phoneLower: 0.5 });
-    camera.position.set(0.45, 2.15, 3.65); activeTargetPos.set(0.15, 1.45, -0.15);
+    placeRig(garyRig, -1.32, 0, 0.30, 0.62, 'sad', 'heartbroken', 0.75, 20.0, { lookX: 0.45 }).poseStandingPhone(20.0, { slump: 0.35, phoneLower: 0.5 });
+    camera.position.set(0.42, 2.35, 5.45); activeTargetPos.set(0.38, 1.38, -0.20);
   } else if (key === 'det_c_invites') {
     setWorldVisibility('C'); applyLighting('C', 32.0); updateRain(32.0, true, -4.0); updateDustAndFireworks(32.0);
-    camera.position.set(1.10, 2.18, 0.85); activeTargetPos.set(0.60, 1.38, -1.55);
+    camera.position.set(1.05, 2.18, 0.85); activeTargetPos.set(0.66, 1.35, -1.52);
   } else if (key === 'det_c_cabinet') {
     setWorldVisibility('C'); applyLighting('C', 40.0); updateRain(40.0, true, -4.0); updateDustAndFireworks(40.0);
-    camera.position.set(-0.65, 2.35, 1.85); activeTargetPos.set(-2.35, 2.18, -2.35);
+    camera.position.set(-0.45, 2.42, 2.15); activeTargetPos.set(-2.35, 2.18, -2.35);
   } else if (key === 'det_c_gary_tear') {
     setWorldVisibility('C'); applyLighting('C', 48.0); updateRain(48.0, true, -4.0); updateDustAndFireworks(48.0);
-    placeRig(garyRig, -0.75, 0, 0.25, 0.38, 'heartbroken', 'heartbroken', 1.0, 48.0, { lookX: 0.25 }).poseHesitateReach(48.0, 0.82);
-    camera.position.set(0.25, 2.10, 2.45); activeTargetPos.set(-0.68, 1.98, 0.25);
+    placeRig(garyRig, -0.75, 0, 0.25, 0.30, 'heartbroken', 'heartbroken', 1.0, 48.0, { lookX: 0.25 }).poseHesitateReach(48.0, 0.82);
+    camera.position.set(0.05, 2.48, 2.75); activeTargetPos.set(-0.72, 2.32, 0.25);
   } else if (key === 'det_d_lounge') {
     setWorldVisibility('D'); applyLighting('D', 58.0); updateRain(58.0, false);
-    camera.position.set(0.25, 2.25, 4.45); activeTargetPos.set(0.0, 1.45, -0.55);
+    camera.position.set(0.25, 2.25, 4.65); activeTargetPos.set(0.0, 1.45, -0.55);
   } else if (key === 'det_d_cat_panic') {
     setWorldVisibility('D'); applyLighting('D', 64.0); updateRain(64.0, false); updatePopcornBurst(0.45);
-    placeRig(garyRig, -0.55, 0, 0.78, 0.08, 'panic', 'horror', 0.5, 64.0).poseComedicDisbelief(64.0, 1.0);
-    if (chefCatRoot) { chefCatRoot.visible = true; chefCatRoot.position.set(-0.18, 0.72, 1.18); chefCatRoot.rotation.set(0, 0.08, 0); }
-    camera.position.set(-0.10, 1.95, 3.65); activeTargetPos.set(-0.35, 1.55, 0.85);
+    placeRig(garyRig, -0.75, 0, 0.38, 0.12, 'panic', 'horror', 0.45, 64.0).poseComedicDisbelief(64.0, 1.0);
+    if (chefCatRoot) { chefCatRoot.visible = true; chefCatRoot.position.set(0.06, 0.68, 1.15); chefCatRoot.rotation.set(0, 0.08, 0); }
+    camera.position.set(-0.22, 2.25, 4.85); activeTargetPos.set(-0.35, 1.65, 0.55);
   } else {
     setWorldVisibility('D'); applyLighting('D', 66.0); updateRain(66.0, false);
-    placeRig(briggsRig, 0.15, 0, 0.80, -0.18, 'laugh', 'laugh', 1.0, 66.0).poseWheezeLaugh(66.0);
-    camera.position.set(0.0, 2.15, 3.25); activeTargetPos.set(0.12, 1.95, 0.80);
+    placeRig(briggsRig, 0.15, 0, 0.55, -0.16, 'laugh', 'laugh', 1.0, 66.0).poseWheezeLaugh(66.0);
+    camera.position.set(0.0, 2.48, 3.05); activeTargetPos.set(0.14, 2.30, 0.55);
   }
   camera.lookAt(activeTargetPos);
 }
@@ -1582,11 +1591,11 @@ async function init() {
 
   prepProp(gLounge,  worldD,  0.0, 0,  0.0,   0.0,  1.02, 'PlushLoungeD');
 
-  // Wrap our richly textured v4/v6 cast (hide royal crown on everyday Gary!)
-  garyRig   = wrapStandingRig(gGary.scene,   'Gary',   'gary',   { skinHex: '#f4d0ae', scale: 0.68, hidePatterns: [/Crown/i], phaseOffset: 0.0 });
-  briggsRig = wrapStandingRig(gBriggs.scene, 'Briggs', 'briggs', { skinHex: '#efc7a4', scale: 0.70, phaseOffset: 1.4 });
-  zaraRig   = wrapStandingRig(gZara.scene,   'Zara',   'zara',   { skinHex: '#f4d4b8', scale: 0.66, phaseOffset: 2.3 });
-  pearlRig  = wrapStandingRig(gPearl.scene,  'Pearl',  'pearl',  { skinHex: '#f5d4bc', scale: 0.66, phaseOffset: 3.1 });
+  // Wrap our richly textured v4/v6 cast at exact architectural room proportions (scale 0.52 -> height 2.75u, head Y=2.40!)
+  garyRig   = wrapStandingRig(gGary.scene,   'Gary',   'gary',   { skinHex: '#f4d0ae', scale: 0.52, hidePatterns: [/Crown/i], phaseOffset: 0.0 });
+  briggsRig = wrapStandingRig(gBriggs.scene, 'Briggs', 'briggs', { skinHex: '#efc7a4', scale: 0.54, phaseOffset: 1.4 });
+  zaraRig   = wrapStandingRig(gZara.scene,   'Zara',   'zara',   { skinHex: '#f4d4b8', scale: 0.52, phaseOffset: 2.3 });
+  pearlRig  = wrapStandingRig(gPearl.scene,  'Pearl',  'pearl',  { skinHex: '#f5d4bc', scale: 0.52, phaseOffset: 3.1 });
   scene.add(garyRig.root, briggsRig.root, zaraRig.root, pearlRig.root);
 
   // 3D Chef Cat (star of Choice D's hilarious FORFEIT sabotage!)
@@ -1597,7 +1606,7 @@ async function init() {
   const cb = new THREE.Box3().setFromObject(catS);
   if (Number.isFinite(cb.min.y)) catS.position.y = -cb.min.y;
   chefCatRoot.add(catS);
-  chefCatRoot.scale.setScalar(0.68);
+  chefCatRoot.scale.setScalar(0.56);
   scene.add(chefCatRoot);
 
   heldPhone = makeHeldPhone(phoneTexPlay);
