@@ -785,13 +785,12 @@ function buildBedroomSet() {
   const bWallB = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.25, 0.18), wallM); bWallB.position.set(-1.2, 0.625, -3.4); bWallB.name = 'RoomWall_BackB'; b.add(bWallB);
   const bWallT = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.85, 0.18), wallM); bWallT.position.set(-1.2, 3.975, -3.4); bWallT.name = 'RoomWall_BackT'; b.add(bWallT);
 
-  // Wooden Window Frame, Sill, Mullion Crossbars & Cozy Parted Curtains
-  b.add(new THREE.Mesh(new THREE.BoxGeometry(2.76, 0.14, 0.34), woodM).translateX(-1.2).translateY(1.22).translateZ(-3.32));
-  b.add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.38, 0.10), woodM).translateX(-1.2).translateY(2.40).translateZ(-3.38));
-  b.add(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.08, 0.10), woodM).translateX(-1.2).translateY(2.45).translateZ(-3.38));
+  // Wooden Window Frame, Sill, Side Jambs & Cozy Parted Curtains (center glass 100% unobstructed so monster's BIG EYES & GRIN shine cleanly!)
+  const wSill = new THREE.Mesh(new THREE.BoxGeometry(2.76, 0.14, 0.34), woodM); wSill.position.set(-1.2, 1.22, -3.32); wSill.name = 'Prop_WindowFrame'; b.add(wSill);
+  const wTop  = new THREE.Mesh(new THREE.BoxGeometry(2.76, 0.12, 0.24), woodM); wTop.position.set(-1.2, 3.58, -3.34);  wTop.name = 'Prop_WindowFrame'; b.add(wTop);
   const curtM = new THREE.MeshStandardMaterial({ color: '#445d82', roughness: 0.84 });
-  b.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 2.68, 0.18), curtM).translateX(-2.36).translateY(2.42).translateZ(-3.24));
-  b.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 2.68, 0.18), curtM).translateX(-0.04).translateY(2.42).translateZ(-3.24));
+  const cL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.68, 0.18), curtM); cL.position.set(-2.40, 2.42, -3.24); cL.name = 'Prop_Curtain'; b.add(cL);
+  const cR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 2.68, 0.18), curtM); cR.position.set( 0.00, 2.42, -3.24); cR.name = 'Prop_Curtain'; b.add(cR);
 
   // Real 3D Exterior Moonlit/Sunlit Village Courtyard DIRECTLY OUTSIDE the Bedroom Window (z = -4 .. -18)!
   const outGround = new THREE.Mesh(new THREE.PlaneGeometry(28, 18), new THREE.MeshStandardMaterial({ map: makeGrassTex(), roughness: 0.88 }));
