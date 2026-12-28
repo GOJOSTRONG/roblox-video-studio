@@ -30,6 +30,8 @@ export const CHAR_FACE_STYLES = {
   briggs: { skin: '#efc7a4', irisTop: '#561b9c', irisMid: '#a852f4', irisBot: '#e2a4ff', lashes: false, mustache: null,      blush: 'rgba(242,126,138,0.28)' },
   tom:    { skin: '#f0c8a4', irisTop: '#442610', irisMid: '#8a562e', irisBot: '#dfb06c', lashes: false, mustache: '#583824', blush: 'rgba(246,144,136,0.32)' },
   pearl:  { skin: '#f5d4bc', irisTop: '#146266', irisMid: '#2ca8a4', irisBot: '#8ceee2', lashes: true,  mustache: null,      blush: 'rgba(252,140,172,0.38)' },
+  zara:   { skin: '#f4d4b8', irisTop: '#4c1e9c', irisMid: '#9852f8', irisBot: '#88f4e2', lashes: true,  mustache: null,      blush: 'rgba(242,134,182,0.32)' },
+  bob:    { skin: '#f0c8a2', irisTop: '#1e5c26', irisMid: '#469c4e', irisBot: '#98ea92', lashes: false, mustache: null,      blush: 'rgba(246,140,130,0.32)' },
 };
 
 // Every parameter is strictly numeric so ANY two emotions morph seamlessly at 60 FPS!

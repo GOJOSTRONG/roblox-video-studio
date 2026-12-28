@@ -83,8 +83,8 @@ def main():
 
     wd = json.load(open(WORDS_JSON, encoding="utf-8"))
     raw_dur = float(wd["duration"])
-    # Keep natural crisp storytelling cadence (~1.09x locked pitch, gentle pacing to ~96s!)
-    speed_mult = max(0.95, min(1.16, raw_dur / 96.0))
+    # Tight punchy retention cadence (~88.0s total -> fits 58.75s terminal_dissonance horror second half seamlessly!)
+    speed_mult = max(0.96, min(1.18, raw_dur / 88.0))
     atempo_val = speed_mult / 1.09
 
     subprocess.run([
@@ -117,28 +117,30 @@ def main():
                 return float(w["start"])
         return fallback
 
+    t_cold         = sm["s00_cold_open"]["start"]
     t_daytime      = sm["s01_daytime_smiles"]["start"]
     t_sunset       = sm["s02_sunset_rule"]["start"]
-    t_shutters     = find_word_t("shutters", "s02_sunset_rule", t_sunset + 3.2)
-    t_briggs_bed   = find_word_t("briggs", "s02_sunset_rule", t_sunset + 12.0)
+    t_shutters     = find_word_t("doors", "s02_sunset_rule", t_sunset + 2.8)
+    t_briggs_bed   = find_word_t("briggs", "s02_sunset_rule", t_sunset + 10.5)
     t_gary_laughs  = sm["s03_gary_laughs"]["start"]
-    t_laugh_word   = find_word_t("laughed", "s03_gary_laughs", t_gary_laughs + 3.8)
-    t_gary_bed     = find_word_t("snuck", "s03_gary_laughs", t_gary_laughs + 8.5)
+    t_laugh_word   = find_word_t("laughed", "s03_gary_laughs", t_gary_laughs + 3.0)
+    t_gary_bed     = find_word_t("locked", "s03_gary_laughs", t_gary_laughs + 7.2)
     t_loss1        = sm["s04_loss_one"]["start"]
-    t_window_eyes  = find_word_t("outside", "s04_loss_one", t_loss1 + 6.2)
+    t_window_eyes  = find_word_t("behind", "s04_loss_one", t_loss1 + 5.8)
     t_loss2        = sm["s05_loss_two"]["start"]
-    t_glass_tap    = find_word_t("tap", "s05_loss_two", t_loss2 + 5.2, exact=True)
-    t_door_creak   = find_word_t("door", "s05_loss_two", t_loss2 + 8.2)
+    t_glass_tap    = find_word_t("tap", "s05_loss_two", t_loss2 + 4.8, exact=True)
+    t_door_creak   = find_word_t("door", "s05_loss_two", t_loss2 + 7.5)
     t_loss3        = sm["s06_loss_three"]["start"]
     t_lamp_dies    = find_word_t("lamp", "s06_loss_three", sm["drop_reveal"]["start"] - 0.8)
     t_drop0        = sm["drop_reveal"]["start"]
     t_drop1        = sm["drop_reveal"]["end"]
     t_monster      = sm["s07_monster_arrives"]["start"]
     t_morning      = sm["s08_morning_destroyed_bed"]["start"]
-    t_under_bed    = find_word_t("underneath", "s08_morning_destroyed_bed", t_morning + 6.8)
+    t_under_bed    = find_word_t("underneath", "s08_morning_destroyed_bed", t_morning + 6.4)
 
     sync = {
         "duration": round(dur, 4),
+        "t_cold": round(t_cold, 4),
         "t_daytime": round(t_daytime, 4),
         "t_sunset": round(t_sunset, 4),
         "t_shutters": round(t_shutters, 4),
@@ -176,29 +178,38 @@ def main():
     #          Destroyed Bed -> Under):   terminal_dissonance.mp3 (0:36..0:58.75 screeching terror -> hollow void drop -> haunting ringing!)
     cues = [
         {
+            "file": "terminal_dissonance.mp3",
+            "start": 0.0, "end": t_daytime + 0.35, "offset": 12.0,
+            "vol": 1.05, "fade_in": 0.04, "fade_out": 0.45,
+        },
+        {
             "file": "cold_tea_and_open_windows.mp3",
-            "start": 0.0, "end": t_sunset + 1.4, "offset": 4.0,
-            "vol": 0.92, "fade_in": 0.15, "fade_out": 1.4,
+            "start": max(0.0, t_daytime - 0.15), "end": t_sunset + 1.3, "offset": 4.0,
+            "vol": 0.92, "fade_in": 0.35, "fade_out": 1.3,
         },
         {
             "file": "the_unplayed_lobby.mp3",
-            "start": t_sunset + 0.2, "end": t_loss1 + 0.4, "offset": 0.0,
-            "vol": 0.72, "fade_in": 1.2, "fade_out": 0.65,
+            "start": t_sunset + 0.15, "end": t_loss1 + 0.4, "offset": 0.0,
+            "vol": 0.72, "fade_in": 1.1, "fade_out": 0.60,
         },
         {
             "file": "terminal_dissonance.mp3",
             "start": max(0.0, t_loss1 - 0.15), "end": t_drop0 - 0.01, "offset": 0.0,
-            "vol": 1.18, "fade_in": 0.25, "fade_out": 0.06,
+            "vol": 1.22, "fade_in": 0.22, "fade_out": 0.05,
         },
         {
             "file": "terminal_dissonance.mp3",
             "start": t_drop1 + 0.01, "end": dur, "offset": max(31.0, 48.0 - (t_morning - t_drop1)),
-            "vol": 1.24, "fade_in": 0.04, "fade_out": 0.75,
+            "vol": 1.26, "fade_in": 0.04, "fade_out": 0.75,
         },
     ]
     build_lyria_multimood_bgm(cues, dur, BGM_MASTER)
 
     foley_events = [
+        # Cold-open horror shutter-flash whooshes!
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": t_daytime * 0.25, "vol": 0.56},
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": t_daytime * 0.50, "vol": 0.58},
+        {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": t_daytime * 0.75, "vol": 0.60},
         # Daytime friendly Spin Blox sparkle win
         {"file": "humordome-fairy-sparkle-451415.mp3", "t": max(0.5, t_sunset - 2.4), "dur": 1.5, "vol": 0.46},
         # Sunset ominous drone underneath Briggs' destroyed bed legend!

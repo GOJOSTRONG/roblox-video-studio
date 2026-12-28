@@ -79,6 +79,7 @@ jobs:
           path: |
             projects/${{ inputs.project_slug }}/assets/audio/master-mix.wav
             projects/${{ inputs.project_slug }}/assets/audio/vo-words.json
+            projects/${{ inputs.project_slug }}/assets/sim/timeline-sync.json
             projects/${{ inputs.project_slug }}/assets/textures/
             projects/${{ inputs.project_slug }}/qc/gate2-*.png
             projects/${{ inputs.project_slug }}/qc/textures-qa-sheet.png
@@ -161,7 +162,7 @@ jobs:
             -i "$AUDIO" \
             -map 0:v:0 -map 1:a:0 \
             -c:v copy \
-            -c:a aac -b:a 192k -ar 48000 \
+            -c:a aac -b:a 320k -ar 48000 \
             -shortest -movflags +faststart \
             "$MP4"
           cp work/prep-$SLUG/export/subtitles/$SLUG.srt out/export/subtitles/

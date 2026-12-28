@@ -107,11 +107,16 @@ async function renderChunk(puppeteer, chromePath, port, fps, f0, f1, outPath, wI
     defaultViewport: { width: 1080, height: 1920, deviceScaleFactor: 1 }, args: buildChromeArgs(),
   });
   const count = f1 - f0;
+  // True Master-Grade Lossless PNG Pipe -> Dark-Scene aq-mode=3 CRF 8 High-Bitrate H.264 (~250-310 MB true quality!)
   const ff = spawn('ffmpeg', [
     '-y', '-loglevel', 'error',
-    '-f', 'image2pipe', '-vcodec', 'mjpeg', '-r', String(fps), '-i', '-',
+    '-f', 'image2pipe', '-vcodec', 'png', '-r', String(fps), '-i', '-',
     '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '8',
+    '-maxrate', '34M', '-bufsize', '48M',
+    '-profile:v', 'high', '-level', '4.2', '-g', String(fps), '-bf', '2',
+    '-x264-params', 'aq-mode=3:aq-strength=1.22:deblock=-1,-1',
+    '-pix_fmt', 'yuv420p', '-color_range', 'tv',
     outPath,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });
 
@@ -119,11 +124,11 @@ async function renderChunk(puppeteer, chromePath, port, fps, f0, f1, outPath, wI
   try {
     const page = await openScenePage(browser, port, query);
     for (let f = f0; f < f1; f++) {
-      const b64 = await page.evaluate((ts) => window.renderFrameJpg(ts, 0.89), f / fps);
-      const jpg = Buffer.from(b64, 'base64');
-      if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r));
+      const b64 = await page.evaluate((ts) => window.renderFramePng(ts), f / fps);
+      const png = Buffer.from(b64, 'base64');
+      if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
       const done = f - f0 + 1;
-      if (done % 60 === 0 || done === count) {
+      if (done % 45 === 0 || done === count) {
         const el = (Date.now() - t0) / 1000;
         console.log(`  [W${wIdx}] ${done}/${count} (${(done / Math.max(0.1, el)).toFixed(2)} fps)`);
       }

@@ -230,25 +230,35 @@ def export_bedroom_bed_destroyed_v10():
 
     gb.add_node(f"{name}_FootBroken", parent=root, mesh_idx=gb.add_mesh(f"{name}_FBB", make_beveled_box(2.54, 0.72, 0.15, 0.03, 2), m_oak_dk), translation=(0.15, 0.36, 2.02), rotation_euler=(0.82, 0.14, -0.12))
 
-    # Slumped crooked mattress slid half off the smashed bedframe!
-    gb.add_node(f"{name}_Mattress", parent=root, mesh_idx=gb.add_mesh(f"{name}_MT", make_beveled_box(2.40, 0.40, 3.36, 0.10, 3), m_matt), translation=(0.24, 0.86, 0.18), rotation_euler=(0.10, -0.12, -0.16))
+    # Slumped crooked mattress with top-down planar UVs for realistic claw-slashed ripped fabric texture!
+    matt_md = make_beveled_box(2.40, 0.40, 3.36, 0.10, 3)
+    matt_md.uvs = [(max(0.0, min(1.0, (p[0] + 1.20) / 2.40)), max(0.0, min(1.0, (p[2] + 1.68) / 3.36))) for p in matt_md.positions]
+    gb.add_node(f"{name}_Mattress", parent=root, mesh_idx=gb.add_mesh(f"{name}_MT", matt_md, m_matt), translation=(0.24, 0.86, 0.18), rotation_euler=(0.10, -0.12, -0.16))
 
-    # Shredded rumpled blanket thrown onto the wooden floor beside the bed!
+    # 3D Exposed Dark Claw-Rip Gashes + Bursting Cotton Stuffing Clumps right on top of the shredded mattress!
+    m_gash = gb.add_material(f"{name}_RipGash", (36, 30, 34), roughness=0.95)
+    gash_m = gb.add_mesh(f"{name}_GashM", make_beveled_box(0.11, 0.06, 1.65, 0.02, 2), m_gash)
+    for gi, (gx, gz, gry) in enumerate([(-0.32, 0.10, 0.24), (0.04, 0.20, 0.21), (0.40, 0.28, 0.18)]):
+        gb.add_node(f"{name}_ClawGash_{gi}", parent=root, mesh_idx=gash_m, translation=(gx + 0.22, 1.07 - gx * 0.14, gz), rotation_euler=(0.10, gry, -0.16))
+
+    # Shredded rumpled blanket thrown onto the wooden floor & hanging off the snapped edge!
     gb.add_node(f"{name}_QuiltTorn1", parent=root, mesh_idx=gb.add_mesh(f"{name}_QT1", make_beveled_box(1.55, 0.24, 1.65, 0.09, 3), m_quilt), translation=(1.55, 0.14, 0.65), rotation_euler=(0.04, 0.38, -0.08))
-    gb.add_node(f"{name}_QuiltTorn2", parent=root, mesh_idx=gb.add_mesh(f"{name}_QT2", make_beveled_box(1.35, 0.22, 1.15, 0.08, 3), m_quilt), translation=(-0.42, 1.04, 0.55), rotation_euler=(0.14, -0.25, 0.10))
+    gb.add_node(f"{name}_QuiltTorn2", parent=root, mesh_idx=gb.add_mesh(f"{name}_QT2", make_beveled_box(1.10, 0.22, 1.45, 0.08, 3), m_quilt), translation=(-1.12, 0.56, 0.45), rotation_euler=(0.14, -0.25, 0.62))
 
-    # Torn pillows & scattered fluffy stuffing puffs across the floor!
+    # Torn pillows & scattered fluffy stuffing puffs bursting out of the gashes & across the floor!
     pil_m = gb.add_mesh(f"{name}_Pil", make_beveled_box(0.96, 0.24, 0.62, 0.10, 3), m_pillow)
     gb.add_node(f"{name}_PillowFloor1", parent=root, mesh_idx=pil_m, translation=(-1.62, 0.12, 0.88), rotation_euler=(0.02, 0.55, 0.0))
     gb.add_node(f"{name}_PillowFloor2", parent=root, mesh_idx=pil_m, translation=(1.35, 0.14, -0.75), rotation_euler=(0.05, -0.42, 0.10))
 
     puff_m = gb.add_mesh(f"{name}_Puff", make_soft_sphere(0.11, 2), m_pillow)
-    for i, (px, pz, sc) in enumerate([
-        (-1.45, 1.55, 1.0), (-0.85, 2.05, 0.85), (0.95, 1.88, 1.15),
-        ( 1.72, 0.10, 0.90), (-1.15, 0.15, 0.75), (0.35, 2.35, 0.95),
-        ( 1.52, -0.22, 0.80), (-0.35, 2.50, 0.70),
+    for i, (px, py, pz, sc) in enumerate([
+        (-1.45, 0.11, 1.55, 1.0), (-0.85, 0.09, 2.05, 0.85), (0.95, 0.13, 1.88, 1.15),
+        ( 1.72, 0.10, 0.10, 0.90), (-1.15, 0.08, 0.15, 0.75), (0.35, 0.10, 2.35, 0.95),
+        ( 1.52, 0.09,-0.22, 0.80), (-0.35, 0.08, 2.50, 0.70),
+        # Cotton stuffing bursting right out of the mattress claw rips!
+        (-0.08, 1.12, -0.15, 0.95), (0.28, 1.06, 0.35, 1.10), (0.58, 0.99, 0.55, 0.90), (0.12, 1.08, 0.75, 0.85),
     ]):
-        gb.add_node(f"{name}_Puff_{i}", parent=root, mesh_idx=puff_m, translation=(px, 0.11 * sc, pz), scale=(sc * 1.25, sc * 0.65, sc * 1.1))
+        gb.add_node(f"{name}_Puff_{i}", parent=root, mesh_idx=puff_m, translation=(px, py, pz), scale=(sc * 1.25, sc * 0.65, sc * 1.1))
 
     out = os.path.join(PROP_OUT_DIR, "bedroom_bed_destroyed_v10.glb")
     gb.save_glb(out)
