@@ -1667,8 +1667,8 @@ function updateSceneAt(t) {
       BED_DESTROYED.position.set(-1.35, 0.56, -1.35);
       BED_DESTROYED.rotation.set(-0.22, 0.04, 0.0);
       UNDER_BED_SHADOW.visible = true;
-      // midnight_grin_v8 head sits at local y ~ 4.45 * 0.76 = 3.38m -> root y = -2.88 places head center cleanly at y = +0.50m inside the dark shadow cave!
-      placeMonster(-1.35, -2.88, -0.35, 0.0, t, { widen: lerp(0.65, 1.0, easeOut(u)), reach: 0.25, tiltOverride: Math.sin(t * 1.8) * 0.06 });
+      // Tuck shoulders cleanly below floor line so ONLY the huge haunting glowing eyes & razor grin emerge from the dark shadow under the bed!
+      placeMonster(-1.35, -3.04, -0.35, 0.0, t, { widen: lerp(0.65, 1.0, easeOut(u)), reach: 0.25, tiltOverride: Math.sin(t * 1.8) * 0.06 });
       monsterSpotLight.intensity = 4.6; monsterSpotLight.position.set(-1.35, 0.58, 1.85);
       smoothGlideCamera(u, [-0.55, 1.15, 3.85], [-1.35, 0.52, 2.75], [-1.35, 0.50, -0.35], [-1.35, 0.50, -0.35], t, 0, u > 0.35 ? 0.14 : 0);
       overlayJob = () => drawHorrorVignette(lerp(0.28, 0.68, easeIO(u)));
@@ -1811,7 +1811,7 @@ window.renderDetailShot = (mode) => {
       activateBedroom('gary', 'morning', 2.0, 0.45);
       BED_DESTROYED.visible = true; BED_DESTROYED.position.set(-1.35, 0.56, -1.35); BED_DESTROYED.rotation.set(-0.22, 0.04, 0.0);
       UNDER_BED_SHADOW.visible = true;
-      placeMonster(-1.35, -2.88, -0.35, 0.0, 2.0, { widen: 0.96, reach: 0.25, tiltOverride: 0.05 });
+      placeMonster(-1.35, -3.04, -0.35, 0.0, 2.0, { widen: 0.96, reach: 0.25, tiltOverride: 0.05 });
       monsterSpotLight.intensity = 4.6; monsterSpotLight.position.set(-1.35, 0.58, 1.85);
       smoothGlideCamera(0, [-1.35, 0.52, 2.75], [-1.35, 0.52, 2.75], [-1.35, 0.50, -0.35], [-1.35, 0.50, -0.35], 2.0);
     },
@@ -1931,6 +1931,7 @@ async function init() {
     const prepBed = (gScene, propName, applySlash) => {
       const gr = new THREE.Group(); gr.name = propName; gr.add(gScene);
       gScene.traverse((o) => {
+        if (applySlash && /ClawGash/i.test(o.name)) { o.visible = false; return; }
         if (o.isMesh) {
           o.castShadow = true; o.receiveShadow = true;
           if (applySlash && /Mattress/i.test(o.name)) {
