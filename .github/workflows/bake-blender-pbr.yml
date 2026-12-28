@@ -1,0 +1,78 @@
+name: Bake Blender 5.3 PBR GLB Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: "Headless Blender baker script path (e.g. scripts/demo_bake_trophy_v12.py)"
+        required: true
+        default: "scripts/demo_bake_trophy_v12.py"
+      bake_res:
+        description: "PBR map bake resolution (1024 recommended; 512 fast draft)"
+        required: true
+        default: "1024"
+      bake_samples:
+        description: "Cycles bake samples (16 recommended for crisp AO + Normal)"
+        required: true
+        default: "16"
+
+env:
+  BLENDER_VERSION: "5.3.1"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+
+jobs:
+  bake-pbr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Install Blender runtime libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libx11-6 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libgomp1
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }} Linux x64
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-install
+          key: blender-linux-x64-${{ env.BLENDER_VERSION }}
+
+      - name: Download & extract Blender ${{ env.BLENDER_VERSION }} (if not cached)
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender-install
+          curl -sSL --retry 4 "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp/blender-install --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Verify Blender & ensure Pillow inside Blender Python
+        run: |
+          /tmp/blender-install/blender --version
+          BL_PY=$(ls /tmp/blender-install/*/python/bin/python3* | head -n 1)
+          "$BL_PY" -m pip install -q pillow
+
+      - name: Run Headless Cycles PBR Baker & 4-Panel QA
+        run: |
+          mkdir -p bake-out/props bake-out/qc
+          /tmp/blender-install/blender \
+            --background --factory-startup \
+            --python "${{ inputs.script_path }}" -- \
+            --res "${{ inputs.bake_res }}" \
+            --samples "${{ inputs.bake_samples }}" \
+            --out-dir "$PWD/bake-out/props" \
+            --qc-dir "$PWD/bake-out/qc"
+          echo "=== BAKE OUTPUTS ==="
+          ls -lh bake-out/props bake-out/qc
+          cat bake-out/qc/bake-report.json
+
+      - name: Upload Baked GLB & 4-Panel Cycles QA Sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: baked-pbr-assets
+          retention-days: 14
+          path: bake-out/
