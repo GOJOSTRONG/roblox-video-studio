@@ -29,6 +29,29 @@
         "liminal",
         "midnight"
       ]
+    },
+    "terminal_dissonance.mp3": {
+      "path": "assets/audio-packs/lyria-bgm/terminal_dissonance.mp3",
+      "duration": 58.749,
+      "moods": [
+        "horror",
+        "eerie",
+        "dissonance",
+        "dread",
+        "climax",
+        "midnight"
+      ]
+    },
+    "the_unplayed_lobby.mp3": {
+      "path": "assets/audio-packs/lyria-bgm/the_unplayed_lobby.mp3",
+      "duration": 109.035,
+      "moods": [
+        "dark",
+        "liminal",
+        "suspense",
+        "night",
+        "beat"
+      ]
     }
   },
   "foley_sfx": {

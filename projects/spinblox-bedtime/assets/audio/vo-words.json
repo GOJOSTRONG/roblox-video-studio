@@ -1,0 +1,2548 @@
+{
+  "duration": 109.881,
+  "segments": [
+    {
+      "id": "s01_daytime_smiles",
+      "tag": "vo",
+      "text": "In this village, daytime is the happiest place you will ever see. Kids laugh in the sunny square, neighbors wave from every porch, and everyone plays Spin Blox with big warm smiles.",
+      "start": 0.0,
+      "end": 10.094
+    },
+    {
+      "id": "s02_sunset_rule",
+      "tag": "vo",
+      "text": "But the moment the sun drops behind the hills, every single smile vanishes. Shutters slam shut, front doors lock tight, and the whole village rushes straight to bed early. Because everyone knows the midnight rule: if you lose a streak in Spin Blox after twelve, something with huge wide eyes and giant grinning teeth comes to stay with you. The last guy who stayed up playing was Briggs. The next morning, Briggs was gone, and his wooden bed was smashed to splinters.",
+      "start": 10.4388,
+      "end": 35.7966
+    },
+    {
+      "id": "s03_gary_laughs",
+      "tag": "vo",
+      "text": "That evening, Baker Tom and Madam Pearl begged me to put my phone away and sleep early. I just laughed in their faces. A midnight monster with big eyes? Come on, that is just a silly rumor to make kids go to bed. So I snuck under my blanket, turned off the lights, and opened Spin Blox anyway.",
+      "start": 36.1414,
+      "end": 50.6328
+    },
+    {
+      "id": "s04_loss_one",
+      "tag": "vo",
+      "text": "My clock flipped to twelve sharp. One bad drop, and my board topped out. Loss number one. I rolled my eyes and tapped rematch. Outside my window, the streetlamp flickered, and two huge white eyes started smiling up at my glass.",
+      "start": 50.9776,
+      "end": 63.6491
+    },
+    {
+      "id": "s05_loss_two",
+      "tag": "vo",
+      "text": "Gray rows slammed up my screen again. Loss number two in a row. My hands started shaking. Tap, tap, tap went long black fingers on my windowpane, and then my bedroom door slowly creaked open behind me.",
+      "start": 63.994,
+      "end": 74.5974
+    },
+    {
+      "id": "s06_loss_three",
+      "tag": "vo",
+      "text": "One last piece jammed right at the top. Three losses in a row. My streak was sealed, and my bedside lamp died.",
+      "start": 74.9422,
+      "end": 81.3043
+    },
+    {
+      "id": "drop_reveal",
+      "tag": "silence",
+      "text": "",
+      "start": 81.6495,
+      "end": 82.1495
+    },
+    {
+      "id": "s07_monster_arrives",
+      "tag": "vo",
+      "text": "I dropped my phone and slowly turned around. Standing right beside my bed was a tall shadow with huge unblinking eyes and giant grinning teeth, leaning straight over my blanket.",
+      "start": 82.1491,
+      "end": 92.4397
+    },
+    {
+      "id": "s08_morning_destroyed_bed",
+      "tag": "vo",
+      "text": "The next sunny morning, the whole village came running to my room. My wooden bed was broken in half, my pillows were torn across the floor, and my phone still glowed three losses. And deep in the shadow underneath the broken frame, those big eyes were still smiling. So tonight... sleep early.",
+      "start": 92.7845,
+      "end": 109.5362
+    }
+  ],
+  "words": [
+    {
+      "text": "In",
+      "start": 0.0431,
+      "end": 0.1276,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "this",
+      "start": 0.1276,
+      "end": 0.2759,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "village",
+      "start": 0.2862,
+      "end": 0.825,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "daytime",
+      "start": 1.0466,
+      "end": 1.5534,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "is",
+      "start": 1.6491,
+      "end": 1.7121,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 1.7233,
+      "end": 1.7862,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "happiest",
+      "start": 1.7862,
+      "end": 2.3353,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "place",
+      "start": 2.3353,
+      "end": 2.7371,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "you",
+      "start": 2.7474,
+      "end": 2.8112,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "will",
+      "start": 2.8112,
+      "end": 2.906,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "ever",
+      "start": 2.9164,
+      "end": 3.075,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "see",
+      "start": 3.0853,
+      "end": 3.3922,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "Kids",
+      "start": 3.7405,
+      "end": 3.994,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "laugh",
+      "start": 4.0052,
+      "end": 4.375,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 4.3853,
+      "end": 4.4276,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 4.4379,
+      "end": 4.4802,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "sunny",
+      "start": 4.4802,
+      "end": 4.7655,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "square",
+      "start": 4.7655,
+      "end": 5.1776,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "neighbors",
+      "start": 5.5474,
+      "end": 5.8534,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "wave",
+      "start": 5.8534,
+      "end": 6.2026,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "from",
+      "start": 6.2129,
+      "end": 6.4345,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "every",
+      "start": 6.5612,
+      "end": 6.8043,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "porch",
+      "start": 6.8147,
+      "end": 7.2586,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 7.6078,
+      "end": 7.7345,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "everyone",
+      "start": 7.7448,
+      "end": 8.0612,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "plays",
+      "start": 8.0612,
+      "end": 8.3155,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "Spin",
+      "start": 8.3259,
+      "end": 8.6,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "Blox",
+      "start": 8.6,
+      "end": 8.9388,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "with",
+      "start": 8.9388,
+      "end": 9.0655,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "big",
+      "start": 9.0759,
+      "end": 9.2767,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "warm",
+      "start": 9.2871,
+      "end": 9.4664,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "smiles",
+      "start": 9.4664,
+      "end": 10.0164,
+      "seg": "s01_daytime_smiles",
+      "tag": "vo"
+    },
+    {
+      "text": "But",
+      "start": 10.4819,
+      "end": 10.5353,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 10.5466,
+      "end": 10.6,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "moment",
+      "start": 10.6,
+      "end": 10.8802,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 10.8802,
+      "end": 10.9448,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "sun",
+      "start": 10.956,
+      "end": 11.2681,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "drops",
+      "start": 11.2681,
+      "end": 11.6776,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "behind",
+      "start": 11.6776,
+      "end": 11.9793,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 11.9793,
+      "end": 12.0224,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "hills",
+      "start": 12.0224,
+      "end": 12.5612,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "every",
+      "start": 12.8095,
+      "end": 13.1112,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "single",
+      "start": 13.1216,
+      "end": 13.6172,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "smile",
+      "start": 13.6172,
+      "end": 14.0052,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "vanishes",
+      "start": 14.0164,
+      "end": 14.706,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "Shutters",
+      "start": 15.0509,
+      "end": 15.3845,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "slam",
+      "start": 15.3957,
+      "end": 15.794,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "shut",
+      "start": 15.794,
+      "end": 16.15,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "front",
+      "start": 16.4621,
+      "end": 16.7422,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "doors",
+      "start": 16.7534,
+      "end": 17.0552,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "lock",
+      "start": 17.0552,
+      "end": 17.3026,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "tight",
+      "start": 17.3138,
+      "end": 17.6155,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 18.0138,
+      "end": 18.0466,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 18.0466,
+      "end": 18.1,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "whole",
+      "start": 18.1,
+      "end": 18.3914,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "village",
+      "start": 18.3914,
+      "end": 18.7793,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "rushes",
+      "start": 18.7793,
+      "end": 19.1345,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "straight",
+      "start": 19.1457,
+      "end": 19.5121,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 19.5224,
+      "end": 19.6086,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "bed",
+      "start": 19.6198,
+      "end": 19.9216,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "early",
+      "start": 19.9319,
+      "end": 20.3095,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "Because",
+      "start": 20.6543,
+      "end": 20.8914,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "everyone",
+      "start": 20.8914,
+      "end": 21.3543,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "knows",
+      "start": 21.4086,
+      "end": 21.6888,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 21.6888,
+      "end": 21.7534,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "midnight",
+      "start": 21.7534,
+      "end": 22.2707,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "rule",
+      "start": 22.2707,
+      "end": 22.4966,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "if",
+      "start": 23.0034,
+      "end": 23.0681,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "you",
+      "start": 23.0784,
+      "end": 23.1759,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "lose",
+      "start": 23.1759,
+      "end": 23.3267,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 23.3267,
+      "end": 23.3802,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "streak",
+      "start": 23.3802,
+      "end": 23.6931,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 23.7034,
+      "end": 23.7793,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "Spin",
+      "start": 23.7793,
+      "end": 24.0379,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "Blox",
+      "start": 24.0379,
+      "end": 24.3931,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "after",
+      "start": 24.3931,
+      "end": 24.5552,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "twelve",
+      "start": 24.5552,
+      "end": 24.9103,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "something",
+      "start": 25.2448,
+      "end": 25.5353,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "with",
+      "start": 25.5353,
+      "end": 25.6543,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "huge",
+      "start": 25.6647,
+      "end": 26.1069,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "wide",
+      "start": 26.1172,
+      "end": 26.4621,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "eyes",
+      "start": 26.5379,
+      "end": 26.9474,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 26.9474,
+      "end": 27.044,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "giant",
+      "start": 27.0552,
+      "end": 27.4431,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "grinning",
+      "start": 27.4431,
+      "end": 27.7233,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "teeth",
+      "start": 27.7233,
+      "end": 28.0466,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "comes",
+      "start": 28.1974,
+      "end": 28.4129,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 28.4233,
+      "end": 28.4776,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "stay",
+      "start": 28.4776,
+      "end": 28.6931,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "with",
+      "start": 28.6931,
+      "end": 28.8328,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "you",
+      "start": 28.8328,
+      "end": 29.0164,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 29.3716,
+      "end": 29.4259,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "last",
+      "start": 29.4259,
+      "end": 29.6629,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "guy",
+      "start": 29.6629,
+      "end": 29.7707,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "who",
+      "start": 29.7707,
+      "end": 29.8672,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "stayed",
+      "start": 29.8784,
+      "end": 30.1259,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "up",
+      "start": 30.1259,
+      "end": 30.2336,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "playing",
+      "start": 30.2336,
+      "end": 30.4603,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 30.4603,
+      "end": 30.5784,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "Briggs",
+      "start": 30.5784,
+      "end": 31.1284,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 31.4733,
+      "end": 31.5164,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "next",
+      "start": 31.5164,
+      "end": 31.7207,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "morning",
+      "start": 31.7319,
+      "end": 32.1302,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "Briggs",
+      "start": 32.3672,
+      "end": 32.7448,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 32.7552,
+      "end": 32.8957,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "gone",
+      "start": 32.8957,
+      "end": 33.2405,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 33.6388,
+      "end": 33.7034,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "his",
+      "start": 33.7034,
+      "end": 33.8009,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "wooden",
+      "start": 33.8112,
+      "end": 34.0483,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "bed",
+      "start": 34.0483,
+      "end": 34.3612,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 34.3612,
+      "end": 34.5121,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "smashed",
+      "start": 34.5121,
+      "end": 35.0612,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 35.0612,
+      "end": 35.1155,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "splinters",
+      "start": 35.1259,
+      "end": 35.719,
+      "seg": "s02_sunset_rule",
+      "tag": "vo"
+    },
+    {
+      "text": "That",
+      "start": 36.1845,
+      "end": 36.3397,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "evening",
+      "start": 36.35,
+      "end": 36.7129,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Baker",
+      "start": 36.9198,
+      "end": 37.1784,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Tom",
+      "start": 37.1784,
+      "end": 37.4586,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 37.5828,
+      "end": 37.6448,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Madam",
+      "start": 37.6448,
+      "end": 37.925,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Pearl",
+      "start": 37.9353,
+      "end": 38.1526,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "begged",
+      "start": 38.1526,
+      "end": 38.35,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "me",
+      "start": 38.35,
+      "end": 38.4121,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 38.4121,
+      "end": 38.4638,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "put",
+      "start": 38.4741,
+      "end": 38.5879,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 38.5879,
+      "end": 38.6914,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "phone",
+      "start": 38.7017,
+      "end": 38.9095,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "away",
+      "start": 38.9095,
+      "end": 39.2716,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 39.469,
+      "end": 39.5621,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "sleep",
+      "start": 39.5621,
+      "end": 39.9043,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "early",
+      "start": 39.9147,
+      "end": 40.225,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "I",
+      "start": 40.5569,
+      "end": 40.5879,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "just",
+      "start": 40.5879,
+      "end": 40.7741,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "laughed",
+      "start": 40.7741,
+      "end": 41.1267,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 41.1267,
+      "end": 41.1681,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "their",
+      "start": 41.1681,
+      "end": 41.2612,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "faces",
+      "start": 41.2612,
+      "end": 41.8207,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "A",
+      "start": 42.1319,
+      "end": 42.1629,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "midnight",
+      "start": 42.1733,
+      "end": 42.4733,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "monster",
+      "start": 42.4733,
+      "end": 42.8155,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "with",
+      "start": 42.8155,
+      "end": 42.9293,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "big",
+      "start": 42.9293,
+      "end": 43.0948,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "eyes",
+      "start": 43.1052,
+      "end": 43.4991,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Come",
+      "start": 43.831,
+      "end": 43.9345,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "on",
+      "start": 43.9345,
+      "end": 44.1828,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "that",
+      "start": 44.5457,
+      "end": 44.6284,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "is",
+      "start": 44.6388,
+      "end": 44.7112,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "just",
+      "start": 44.7112,
+      "end": 44.8362,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 44.8362,
+      "end": 44.8776,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "silly",
+      "start": 44.8776,
+      "end": 45.25,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "rumor",
+      "start": 45.25,
+      "end": 45.5509,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 45.5509,
+      "end": 45.6233,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "make",
+      "start": 45.6233,
+      "end": 45.7991,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "kids",
+      "start": 45.7991,
+      "end": 45.9966,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "go",
+      "start": 45.9966,
+      "end": 46.1,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 46.1,
+      "end": 46.1517,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "bed",
+      "start": 46.1517,
+      "end": 46.4422,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "So",
+      "start": 46.7733,
+      "end": 46.8767,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "I",
+      "start": 46.8767,
+      "end": 46.9397,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "snuck",
+      "start": 46.9397,
+      "end": 47.1569,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "under",
+      "start": 47.1569,
+      "end": 47.2603,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 47.2603,
+      "end": 47.3638,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "blanket",
+      "start": 47.3638,
+      "end": 47.7888,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "turned",
+      "start": 47.9759,
+      "end": 48.1621,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "off",
+      "start": 48.1621,
+      "end": 48.2966,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 48.3069,
+      "end": 48.369,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "lights",
+      "start": 48.369,
+      "end": 48.8664,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 49.0216,
+      "end": 49.1983,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "opened",
+      "start": 49.2914,
+      "end": 49.55,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Spin",
+      "start": 49.5603,
+      "end": 49.8405,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "Blox",
+      "start": 49.8405,
+      "end": 50.131,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "anyway",
+      "start": 50.131,
+      "end": 50.5552,
+      "seg": "s03_gary_laughs",
+      "tag": "vo"
+    },
+    {
+      "text": "My",
+      "start": 51.0207,
+      "end": 51.1164,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "clock",
+      "start": 51.1267,
+      "end": 51.3586,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "flipped",
+      "start": 51.3586,
+      "end": 51.6974,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 51.8552,
+      "end": 51.919,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "twelve",
+      "start": 51.919,
+      "end": 52.1724,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "sharp",
+      "start": 52.1828,
+      "end": 52.5319,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "One",
+      "start": 52.8595,
+      "end": 53.0491,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "bad",
+      "start": 53.0491,
+      "end": 53.2603,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "drop",
+      "start": 53.2603,
+      "end": 53.556,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 53.7888,
+      "end": 53.8207,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 53.8207,
+      "end": 53.9474,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "board",
+      "start": 53.9578,
+      "end": 54.1905,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "topped",
+      "start": 54.2009,
+      "end": 54.444,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "out",
+      "start": 54.444,
+      "end": 54.6871,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "Loss",
+      "start": 55.0147,
+      "end": 55.2147,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "number",
+      "start": 55.2155,
+      "end": 55.3629,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "one",
+      "start": 55.3733,
+      "end": 55.606,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "I",
+      "start": 55.944,
+      "end": 55.9966,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "rolled",
+      "start": 55.9966,
+      "end": 56.1448,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 56.1448,
+      "end": 56.2931,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "eyes",
+      "start": 56.3034,
+      "end": 56.6517,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 56.6621,
+      "end": 56.7362,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "tapped",
+      "start": 56.7362,
+      "end": 57.0112,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "rematch",
+      "start": 57.0216,
+      "end": 57.5181,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "Outside",
+      "start": 57.856,
+      "end": 58.2259,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 58.2362,
+      "end": 58.3526,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "window",
+      "start": 58.3526,
+      "end": 58.7966,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 59.1138,
+      "end": 59.1983,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "streetlamp",
+      "start": 59.1983,
+      "end": 59.7052,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "flickered",
+      "start": 59.7052,
+      "end": 60.1491,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 60.4552,
+      "end": 60.5716,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "two",
+      "start": 60.5716,
+      "end": 60.8147,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "huge",
+      "start": 60.825,
+      "end": 61.3422,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "white",
+      "start": 61.3534,
+      "end": 61.6172,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "eyes",
+      "start": 61.7017,
+      "end": 62.0397,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "started",
+      "start": 62.05,
+      "end": 62.3991,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "smiling",
+      "start": 62.4095,
+      "end": 62.8216,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "up",
+      "start": 62.8216,
+      "end": 62.906,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "at",
+      "start": 62.906,
+      "end": 62.9379,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 62.9379,
+      "end": 63.0431,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "glass",
+      "start": 63.0431,
+      "end": 63.5716,
+      "seg": "s04_loss_one",
+      "tag": "vo"
+    },
+    {
+      "text": "Gray",
+      "start": 64.0371,
+      "end": 64.2362,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "rows",
+      "start": 64.2362,
+      "end": 64.4974,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "slammed",
+      "start": 64.5078,
+      "end": 64.9267,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "up",
+      "start": 64.9267,
+      "end": 64.9897,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 64.9897,
+      "end": 65.0836,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "screen",
+      "start": 65.0836,
+      "end": 65.3345,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "again",
+      "start": 65.3448,
+      "end": 65.6379,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "Loss",
+      "start": 65.9724,
+      "end": 66.1612,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "number",
+      "start": 66.1612,
+      "end": 66.3181,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "two",
+      "start": 66.3181,
+      "end": 66.506,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 66.506,
+      "end": 66.5793,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 66.5793,
+      "end": 66.6112,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "row",
+      "start": 66.6112,
+      "end": 66.8931,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "My",
+      "start": 67.2388,
+      "end": 67.3741,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "hands",
+      "start": 67.3741,
+      "end": 67.6362,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "started",
+      "start": 67.6362,
+      "end": 67.8767,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "shaking",
+      "start": 67.8871,
+      "end": 68.3164,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "Tap",
+      "start": 68.6612,
+      "end": 68.881,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "tap",
+      "start": 68.9233,
+      "end": 69.1845,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "tap",
+      "start": 69.3836,
+      "end": 69.6448,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "went",
+      "start": 69.6448,
+      "end": 69.8017,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "long",
+      "start": 69.8017,
+      "end": 70.1155,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "black",
+      "start": 70.1259,
+      "end": 70.3767,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "fingers",
+      "start": 70.3776,
+      "end": 70.7328,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "on",
+      "start": 70.7431,
+      "end": 70.806,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 70.806,
+      "end": 70.9,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "windowpane",
+      "start": 70.9,
+      "end": 71.4655,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 71.6957,
+      "end": 71.7371,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "then",
+      "start": 71.7371,
+      "end": 71.831,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 71.831,
+      "end": 71.9672,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "bedroom",
+      "start": 72.0405,
+      "end": 72.4698,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "door",
+      "start": 72.4802,
+      "end": 72.794,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "slowly",
+      "start": 72.9086,
+      "end": 73.3276,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "creaked",
+      "start": 73.3379,
+      "end": 73.6828,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "open",
+      "start": 73.8397,
+      "end": 74.0388,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "behind",
+      "start": 74.0388,
+      "end": 74.3319,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "me",
+      "start": 74.3422,
+      "end": 74.5198,
+      "seg": "s05_loss_two",
+      "tag": "vo"
+    },
+    {
+      "text": "One",
+      "start": 74.9853,
+      "end": 75.1879,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "last",
+      "start": 75.1879,
+      "end": 75.4336,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "piece",
+      "start": 75.4336,
+      "end": 75.6793,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "jammed",
+      "start": 75.6793,
+      "end": 76.106,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "right",
+      "start": 76.3405,
+      "end": 76.5543,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "at",
+      "start": 76.5543,
+      "end": 76.6069,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 76.6069,
+      "end": 76.6716,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "top",
+      "start": 76.6716,
+      "end": 76.9914,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "Three",
+      "start": 77.3862,
+      "end": 77.525,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "losses",
+      "start": 77.525,
+      "end": 77.8983,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 77.9086,
+      "end": 77.9621,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 77.9733,
+      "end": 78.0052,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "row",
+      "start": 78.0155,
+      "end": 78.3147,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "My",
+      "start": 78.6664,
+      "end": 78.7836,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "streak",
+      "start": 78.7836,
+      "end": 79.125,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 79.125,
+      "end": 79.2638,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "sealed",
+      "start": 79.275,
+      "end": 79.7224,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 79.9578,
+      "end": 80.0,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 80.0,
+      "end": 80.1069,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "bedside",
+      "start": 80.1603,
+      "end": 80.6612,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "lamp",
+      "start": 80.6724,
+      "end": 80.875,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "died",
+      "start": 80.875,
+      "end": 81.2267,
+      "seg": "s06_loss_three",
+      "tag": "vo"
+    },
+    {
+      "text": "I",
+      "start": 82.1922,
+      "end": 82.2259,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "dropped",
+      "start": 82.2267,
+      "end": 82.4957,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 82.4957,
+      "end": 82.619,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "phone",
+      "start": 82.619,
+      "end": 83.0121,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 83.1578,
+      "end": 83.2362,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "slowly",
+      "start": 83.2362,
+      "end": 83.6069,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "turned",
+      "start": 83.6069,
+      "end": 83.8086,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "around",
+      "start": 83.8086,
+      "end": 84.1793,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "Standing",
+      "start": 84.55,
+      "end": 84.9655,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "right",
+      "start": 84.9767,
+      "end": 85.1448,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "beside",
+      "start": 85.1448,
+      "end": 85.4819,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 85.4819,
+      "end": 85.6164,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "bed",
+      "start": 85.6164,
+      "end": 85.9414,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 85.9526,
+      "end": 86.0879,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "a",
+      "start": 86.0879,
+      "end": 86.144,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "tall",
+      "start": 86.144,
+      "end": 86.4802,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "shadow",
+      "start": 86.4802,
+      "end": 86.9629,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "with",
+      "start": 86.9629,
+      "end": 87.0983,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "huge",
+      "start": 87.0983,
+      "end": 87.6595,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "unblinking",
+      "start": 87.794,
+      "end": 88.4336,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "eyes",
+      "start": 88.5009,
+      "end": 88.9388,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 88.9388,
+      "end": 89.0509,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "giant",
+      "start": 89.0621,
+      "end": 89.5336,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "grinning",
+      "start": 89.5336,
+      "end": 89.8483,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "teeth",
+      "start": 89.8483,
+      "end": 90.2853,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "leaning",
+      "start": 90.7345,
+      "end": 91.0379,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "straight",
+      "start": 91.0379,
+      "end": 91.5207,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "over",
+      "start": 91.6216,
+      "end": 91.7672,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 91.7784,
+      "end": 91.9129,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "blanket",
+      "start": 91.925,
+      "end": 92.3621,
+      "seg": "s07_monster_arrives",
+      "tag": "vo"
+    },
+    {
+      "text": "The",
+      "start": 92.8276,
+      "end": 92.8724,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "next",
+      "start": 92.8724,
+      "end": 93.1388,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "sunny",
+      "start": 93.1388,
+      "end": 93.3836,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "morning",
+      "start": 93.3836,
+      "end": 93.8052,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 94.05,
+      "end": 94.1164,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "whole",
+      "start": 94.1164,
+      "end": 94.4052,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "village",
+      "start": 94.4052,
+      "end": 94.85,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "came",
+      "start": 94.85,
+      "end": 95.094,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "running",
+      "start": 95.1052,
+      "end": 95.3388,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "to",
+      "start": 95.3388,
+      "end": 95.4052,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 95.4052,
+      "end": 95.55,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "room",
+      "start": 95.5603,
+      "end": 95.8603,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "My",
+      "start": 96.2164,
+      "end": 96.3388,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "wooden",
+      "start": 96.3388,
+      "end": 96.5491,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "bed",
+      "start": 96.5603,
+      "end": 96.9052,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "was",
+      "start": 96.9603,
+      "end": 97.1164,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "broken",
+      "start": 97.1164,
+      "end": 97.4491,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 97.4491,
+      "end": 97.5155,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "half",
+      "start": 97.5164,
+      "end": 97.9603,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 98.1716,
+      "end": 98.3267,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "pillows",
+      "start": 98.3379,
+      "end": 98.6931,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "were",
+      "start": 98.6931,
+      "end": 98.7716,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "torn",
+      "start": 98.7716,
+      "end": 98.9716,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "across",
+      "start": 98.9716,
+      "end": 99.2603,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 99.2716,
+      "end": 99.3379,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "floor",
+      "start": 99.3379,
+      "end": 99.7379,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "and",
+      "start": 100.1267,
+      "end": 100.1707,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "my",
+      "start": 100.1707,
+      "end": 100.3267,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "phone",
+      "start": 100.3267,
+      "end": 100.6483,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "still",
+      "start": 100.6491,
+      "end": 100.9379,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "glowed",
+      "start": 100.9379,
+      "end": 101.3483,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "three",
+      "start": 101.3595,
+      "end": 101.6155,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "losses",
+      "start": 101.6267,
+      "end": 102.2259,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "And",
+      "start": 102.5819,
+      "end": 102.6931,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "deep",
+      "start": 102.8595,
+      "end": 103.0707,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "in",
+      "start": 103.0707,
+      "end": 103.1147,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 103.1259,
+      "end": 103.1819,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "shadow",
+      "start": 103.1819,
+      "end": 103.6707,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "underneath",
+      "start": 103.6819,
+      "end": 104.1259,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "the",
+      "start": 104.1259,
+      "end": 104.2147,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "broken",
+      "start": 104.2147,
+      "end": 104.5595,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "frame",
+      "start": 104.5698,
+      "end": 105.0147,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "those",
+      "start": 105.4034,
+      "end": 105.6586,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "big",
+      "start": 105.6586,
+      "end": 105.9147,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "eyes",
+      "start": 106.0147,
+      "end": 106.3362,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "were",
+      "start": 106.3362,
+      "end": 106.4362,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "still",
+      "start": 106.4474,
+      "end": 106.9147,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "smiling",
+      "start": 106.925,
+      "end": 107.5586,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "So",
+      "start": 107.925,
+      "end": 108.0586,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "tonight",
+      "start": 108.0698,
+      "end": 108.4698,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "sleep",
+      "start": 108.725,
+      "end": 109.0698,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    },
+    {
+      "text": "early",
+      "start": 109.125,
+      "end": 109.4586,
+      "seg": "s08_morning_destroyed_bed",
+      "tag": "vo"
+    }
+  ]
+}

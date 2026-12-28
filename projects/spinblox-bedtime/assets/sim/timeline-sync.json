@@ -1,0 +1,22 @@
+{
+  "duration": 109.881,
+  "t_daytime": 0.0,
+  "t_sunset": 10.4388,
+  "t_shutters": 15.0509,
+  "t_briggs_bed": 30.5784,
+  "t_gary_laughs": 36.1414,
+  "t_laugh_word": 40.7741,
+  "t_gary_bed": 46.9397,
+  "t_loss1": 50.9776,
+  "t_window_eyes": 57.856,
+  "t_loss2": 63.994,
+  "t_glass_tap": 68.6612,
+  "t_door_creak": 72.4802,
+  "t_loss3": 74.9422,
+  "t_lamp_dies": 80.6724,
+  "t_drop_start": 81.6495,
+  "t_drop_end": 82.1495,
+  "t_monster": 82.1491,
+  "t_morning": 92.7845,
+  "t_under_bed": 103.6819
+}
