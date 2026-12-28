@@ -529,18 +529,31 @@ function poseConsistentGrinner(g, t, mode = 'window_stare', opts = {}) {
       if (g.arms[s].elbow)    g.arms[s].elbow.rotation.set(-0.62 + Math.sin(t * 2.5 + sign) * 0.08, 0, 0);
       if (g.arms[s].wrist)    g.arms[s].wrist.rotation.set(0.32, 0, 0);
     }
-  } else if (mode === 'under_bed_peek') {
-    // Crouched low peeking straight out from the shadow underneath the broken wooden bed!
-    if (g.pelvis)     g.pelvis.position.set(0, 0.95, 0);
-    if (g.lowerSpine) g.lowerSpine.rotation.set(0.55, 0, 0);
-    if (g.upperSpine) g.upperSpine.rotation.set(0.55, 0, 0);
-    if (g.neck)       g.neck.rotation.set(-0.55, 0, 0);
-    if (g.head)       g.head.rotation.set(-0.52, Math.sin(t * 1.4) * 0.04, Math.sin(t * 1.8) * 0.06);
+  } else if (mode === 'door_peek') {
+    // Creepy hunched peek sideways around the creaking bedroom door edge (safely below 3.05m doorway header!)
+    if (g.pelvis)     g.pelvis.position.set(0, 1.48 + breath, 0);
+    if (g.lowerSpine) g.lowerSpine.rotation.set(0.28, 0, 0.08);
+    if (g.upperSpine) g.upperSpine.rotation.set(0.24, 0, 0.14);
+    if (g.neck)       g.neck.rotation.set(-0.28, 0, 0.12);
+    if (g.head)       g.head.rotation.set(-0.22, 0.10, 0.16);
     for (const [s, sign] of [['L', -1], ['R', 1]]) {
-      if (g.arms[s].shoulder) g.arms[s].shoulder.rotation.set(-1.25, sign * 0.35, sign * 0.45);
-      if (g.arms[s].elbow)    g.arms[s].elbow.rotation.set(-0.75, 0, 0);
-      if (g.legs[s].hip)      g.legs[s].hip.rotation.set(-1.45, 0, sign * 0.25);
-      if (g.legs[s].knee)     g.legs[s].knee.rotation.set(+1.95, 0, 0);
+      if (g.legs[s].hip)      g.legs[s].hip.rotation.set(-0.75, 0, sign * 0.08);
+      if (g.legs[s].knee)     g.legs[s].knee.rotation.set(+1.35, 0, 0);
+      if (g.arms[s].shoulder) g.arms[s].shoulder.rotation.set(-0.55, 0, sign * 0.18);
+      if (g.arms[s].elbow)    g.arms[s].elbow.rotation.set(-0.65, 0, 0);
+    }
+  } else if (mode === 'under_bed_peek') {
+    // Exact zero-guesswork low crouch inside the dark cavity directly underneath the broken bedframe!
+    if (g.pelvis)     g.pelvis.position.set(0, 0.50, 0);
+    if (g.lowerSpine) g.lowerSpine.rotation.set(0.0, 0, 0);
+    if (g.upperSpine) g.upperSpine.rotation.set(0.0, 0, 0);
+    if (g.neck)       g.neck.rotation.set(0.0, 0, 0);
+    if (g.head)       g.head.rotation.set(0.02, Math.sin(t * 1.4) * 0.04, Math.sin(t * 1.8) * 0.05);
+    for (const [s, sign] of [['L', -1], ['R', 1]]) {
+      if (g.arms[s].shoulder) g.arms[s].shoulder.rotation.set(-1.35, sign * 0.25, sign * 0.42);
+      if (g.arms[s].elbow)    g.arms[s].elbow.rotation.set(-0.65, 0, 0);
+      if (g.legs[s].hip)      g.legs[s].hip.rotation.set(-1.55, 0, sign * 0.25);
+      if (g.legs[s].knee)     g.legs[s].knee.rotation.set(+2.05, 0, 0);
     }
   } else {
     // window_stare: eerie still stance with long gently swaying arms
@@ -576,6 +589,7 @@ let LAMP_SHADE_MAT = null;
 let CLOCK_CTX = null, CLOCK_TEX = null;
 let FLOOR_STREAK_PHONE = null;
 let BEDROOM_OUTSIDE_LAMP_MAT = null;
+let UNDER_BED_SHADOW = null;
 
 function buildCottage(x, z, rotY, wallHex, roofHex, scale = 1.0) {
   const g = new THREE.Group(); g.name = 'Prop_Cottage';
@@ -826,6 +840,16 @@ function buildBedroomSet() {
   );
   clkFace.position.set(1.63, 1.25, -1.815); clkFace.rotation.y = -0.35; clkFace.name = 'Prop_DigitalClock'; b.add(clkFace);
 
+  // Pitch-black shadow recess tucked under the tilted broken bedframe so the monster's BIG EYES pop even in bright sunlight!
+  UNDER_BED_SHADOW = new THREE.Mesh(
+    new THREE.BoxGeometry(2.55, 1.05, 1.95),
+    new THREE.MeshBasicMaterial({ color: '#030408', side: THREE.BackSide }),
+  );
+  UNDER_BED_SHADOW.position.set(-0.55, 0.52, -0.95);
+  UNDER_BED_SHADOW.name = 'VFX_UnderBedShadow';
+  UNDER_BED_SHADOW.visible = false;
+  b.add(UNDER_BED_SHADOW);
+
   b.visible = false;
   scene.add(b);
 }
@@ -975,7 +999,8 @@ function hideAll() {
   for (const k of Object.keys(PHONES)) PHONES[k].visible = false;
   if (GRINNER) GRINNER.root.visible = false;
   if (BED_INTACT) BED_INTACT.visible = false;
-  if (BED_DESTROYED) BED_DESTROYED.visible = false;
+  if (BED_DESTROYED) { BED_DESTROYED.visible = false; BED_DESTROYED.rotation.set(0, 0, 0); }
+  if (UNDER_BED_SHADOW) UNDER_BED_SHADOW.visible = false;
   if (FLOOR_STREAK_PHONE) FLOOR_STREAK_PHONE.group.visible = false;
   SETS.village.visible = false;
   SETS.bedroom.visible = false;
@@ -1258,10 +1283,10 @@ function updateSceneAt(t) {
       const walkSpd = runHome > 0.02 ? 2.4 : 0.0;
       const walkArc = runHome * 8.5;
 
-      placeHuman('pearl', lerp(-2.2, -5.8, runHome), 0, lerp(1.2, -3.5, runHome), lerp(0.18, -2.5, runHome), 'smile', 'worried', fearMorph, t, {
+      placeHuman('pearl', lerp(-1.55, -5.2, runHome), 0, lerp(1.3, -3.5, runHome), lerp(0.14, -2.5, runHome), 'smile', 'worried', fearMorph, t, {
         speedMps: walkSpd, arcDist: walkArc, holdingPhone: false, lookBack: runHome * 0.45,
       }, { phaseOffset: 0.4 });
-      placeHuman('tom', lerp(1.8, 5.4, runHome), 0, lerp(1.2, -3.2, runHome), lerp(-0.18, 2.5, runHome), 'grin', 'shock', fearMorph, t, {
+      placeHuman('tom', lerp(1.55, 5.2, runHome), 0, lerp(1.3, -3.2, runHome), lerp(-0.14, 2.5, runHome), 'grin', 'shock', fearMorph, t, {
         speedMps: walkSpd, arcDist: walkArc, holdingPhone: false, lookBack: -runHome * 0.45,
       }, { phaseOffset: 1.2 });
 
@@ -1270,10 +1295,10 @@ function updateSceneAt(t) {
         const gu = smoothstep(0.60, 0.95, u);
         placeGrinner(0.0, 0, lerp(-14.5, -11.5, gu), 0, t, 'window_stare', { lean: 0.15 }, { widen: 0.35, intensity: 0.5 });
       }
-      setSmoothCamera([lerp(1.2, 0.0, easeIO(u)), lerp(2.55, 3.15, easeIO(u)), lerp(10.2, 11.4, easeIO(u))], [0.0, 1.85, lerp(1.4, -7.0, easeIO(u))], t, { fov: 50 });
+      setSmoothCamera([lerp(0.6, 0.0, easeIO(u)), lerp(2.45, 3.05, easeIO(u)), lerp(10.8, 11.8, easeIO(u))], [0.0, 1.75, lerp(1.2, -7.0, easeIO(u))], t, { fov: 52 });
       overlayJob = () => drawVignette(lerp(0.12, 0.54, u));
     } else {
-      // CHILLING PROOF: Smooth push into Briggs' sunlit next-morning room showing his SMASHED DESTROYED WOODEN BED!
+      // CHILLING PROOF: Smooth wide reveal into Briggs' sunlit next-morning room showing his ENTIRE SMASHED WOODEN BED!
       const u = clamp((t - tBriggs) / Math.max(0.1, s3.start - tBriggs));
       SETS.bedroom.visible = true;
       setBedroomLighting('morning', t);
@@ -1282,19 +1307,19 @@ function updateSceneAt(t) {
       BED_DESTROYED.rotation.set(0, 0.08, 0);
       drawDigitalClock('07:15', false);
 
-      // Smooth slow horrified pan across the cracked oak headboard, splinters, and torn pillows on the floor!
-      setSmoothCamera([lerp(2.1, -0.4, easeIO(u)), lerp(2.55, 1.85, easeIO(u)), lerp(4.3, 3.15, easeIO(u))], [-0.45, 0.95, -0.75], t, { fov: 50 });
-      overlayJob = () => drawVignette(0.32);
+      setSmoothCamera([lerp(2.15, 0.55, easeIO(u)), lerp(2.65, 2.10, easeIO(u)), lerp(5.15, 4.35, easeIO(u))], [-0.45, 0.90, -0.85], t, { fov: 52 });
+      overlayJob = () => drawVignette(0.28);
     }
 
   // --- ACT 3: GARY LAUGHS OFF THE RULE ("JUST A JOKE!") -> SNUCKS INTO COZY BEDROOM (`11:58 -> 11:59`) ---
   } else if (t < s4.start) {
     const tBed = SYNC.t_gary_bed;
     if (t < tBed) {
-      // Village porch at dusk: worried Baker Tom & Madam Pearl beg Gary; Gary's face morphs smoothly into cocky LAUGH -> SMUG!
+      // Village porch at dusk: warm porch lantern lights worried Tom & Pearl + Gary's cocky LAUGH -> SMUG morph!
       const u = clamp((t - s3.start) / Math.max(0.1, tBed - s3.start));
       SETS.village.visible = true;
-      setWorldTimeOfDay(0.76, 1.0, 0.0);
+      setWorldTimeOfDay(0.66, 1.0, 0.0);
+      bedroomLampLight.color.set('#ffd288'); bedroomLampLight.intensity = 3.8; bedroomLampLight.position.set(0.0, 3.1, 4.2);
 
       const gMorph = smoothstep(0.28, 0.55, u);
       const isSmug = u > 0.65;
@@ -1303,12 +1328,12 @@ function updateSceneAt(t) {
       const gU = isSmug ? smoothstep(0.65, 0.88, u) : gMorph;
 
       placeHuman('gary',  0.0, 0,  1.6,  0.05, gExprA, gExprB, gU, t, { holdingPhone: true, relief: 0.4 }, { phaseOffset: 0.2 });
-      placeHuman('tom',  -2.3, 0,  0.6,  0.65, 'worried', 'shock', smoothstep(0.2, 0.7, u), t, { holdingPhone: false, tremble: 0.35 }, { lookX: 0.55, phaseOffset: 1.0 });
-      placeHuman('pearl', 2.3, 0,  0.6, -0.65, 'worried', 'shock', smoothstep(0.2, 0.7, u), t, { holdingPhone: false, tremble: 0.35 }, { lookX: -0.55, phaseOffset: 1.8 });
+      placeHuman('tom',  -2.2, 0,  0.7,  0.58, 'worried', 'shock', smoothstep(0.2, 0.7, u), t, { holdingPhone: false, tremble: 0.35 }, { lookX: 0.55, phaseOffset: 1.0 });
+      placeHuman('pearl', 2.2, 0,  0.7, -0.58, 'worried', 'shock', smoothstep(0.2, 0.7, u), t, { holdingPhone: false, tremble: 0.35 }, { lookX: -0.55, phaseOffset: 1.8 });
 
-      // Smooth dolly-in focusing from trio -> Gary's cocky laughing face!
-      setSmoothCamera([lerp(-0.4, 0.15, easeIO(u)), lerp(2.15, 2.05, easeIO(u)), lerp(8.8, 6.2, easeIO(u))], [0.0, 1.75, 1.4], t, { fov: 48 });
-      overlayJob = () => drawVignette(0.42);
+      // Smooth full-headroom dolly-in focusing from worried trio -> Gary's cocky laughing face!
+      setSmoothCamera([lerp(-0.35, 0.10, easeIO(u)), lerp(2.15, 2.05, easeIO(u)), lerp(9.2, 7.2, easeIO(u))], [0.0, 1.75, 1.5], t, { fov: 50 });
+      overlayJob = () => drawVignette(0.36);
     } else {
       // Cozy Bedroom: Gary sneaks next to his intact wooden bed, opens Spin Blox, clock flips 11:58 -> 11:59!
       const u = clamp((t - tBed) / Math.max(0.1, s4.start - tBed));
@@ -1319,12 +1344,12 @@ function updateSceneAt(t) {
       BED_INTACT.rotation.set(0, 0, 0);
       drawDigitalClock(u < 0.55 ? '11:58' : '11:59', u >= 0.55);
 
-      // Gary standing right beside his cozy bed holding glowing phone with both hands (cocky smug grin!)
+      // Full head-to-sneakers framing of Gary beside his cozy bed + glowing 11:59 clock!
       placeHuman('gary', 0.45, 0, 0.45, -0.18, 'smug', 'grin', 0.35, t, { holdingPhone: true, relief: 0.3 }, { phaseOffset: 0.3 });
-      phoneGlowLight.intensity = 2.6; phoneGlowLight.color.set('#68e4ff'); phoneGlowLight.position.set(0.35, 1.85, 1.25);
+      phoneGlowLight.intensity = 2.8; phoneGlowLight.color.set('#68e4ff'); phoneGlowLight.position.set(0.35, 1.95, 1.45);
 
-      setSmoothCamera([lerp(1.4, 0.4, easeIO(u)), lerp(2.35, 1.95, easeIO(u)), lerp(5.4, 4.7, easeIO(u))], [0.35, 1.55, -0.5], t, { fov: 50 });
-      overlayJob = () => drawVignette(0.45);
+      setSmoothCamera([lerp(1.45, 0.45, easeIO(u)), lerp(2.35, 2.05, easeIO(u)), lerp(6.0, 5.55, easeIO(u))], [0.25, 1.65, -0.45], t, { fov: 52 });
+      overlayJob = () => drawVignette(0.42);
     }
 
   // --- ACT 4: `12:00` MIDNIGHT LOSING STREAK (LOSS 1 -> WINDOW EYES -> LOSS 2 -> TAP & DOOR CREAK -> LOSS 3 -> LAMP DIES!) ---
@@ -1357,14 +1382,14 @@ function updateSceneAt(t) {
         setSmoothCamera([1.35, 1.50, -0.25], [1.65, 1.25, -1.85], t, { fov: 42 });
         overlayJob = () => drawVignette(0.52);
       } else {
-        // Smooth chilling pan past Gary toward the bedroom window — OUTSIDE under flickering streetlamp stands the BIG-EYED GRINNER!
+        // 100% UNOBSTRUCTED chilling pan straight to the bedroom window — OUTSIDE under flickering streetlamp stands the BIG-EYED GRINNER!
         const u = clamp((t - (SYNC.t_window_eyes - 0.15)) / Math.max(0.1, s5.start - (SYNC.t_window_eyes - 0.15)));
-        placeHuman('gary', 0.55, 0, 0.65, -0.45, 'annoyed', 'shock', smoothstep(0.30, 0.85, u), t, { holdingPhone: true, lookBack: -0.65 });
-        // CONSISTENT v10 Grinner standing outside the window (`z = -5.4`), huge glowing eyes & grin peering cleanly through window!
-        placeGrinner(-1.25, 0.0, -5.25, 0.05, t, 'window_stare', { lean: 0.12 }, { widen: 0.45, intensity: 0.65 });
-        grinnerSpotLight.intensity = 4.6; grinnerSpotLight.position.set(-1.2, 2.7, -3.8);
-        setSmoothCamera([lerp(0.6, -0.65, easeIO(u)), lerp(2.05, 2.45, easeIO(u)), lerp(4.2, 1.15, easeIO(u))], [-1.25, 2.48, -5.25], t, { fov: 46, trauma: 0.12 });
-        overlayJob = () => drawVignette(0.60);
+        // Place Gary cleanly off to the right side of the room so he NEVER blocks the camera lens!
+        placeHuman('gary', 1.75, 0, 1.15, -0.65, 'annoyed', 'shock', smoothstep(0.30, 0.85, u), t, { holdingPhone: true, lookBack: -0.55 });
+        placeGrinner(-1.25, 0.0, -5.05, 0.05, t, 'window_stare', { lean: 0.12 }, { widen: 0.50, intensity: 0.70 });
+        grinnerSpotLight.intensity = 5.2; grinnerSpotLight.position.set(-1.15, 2.75, -3.65);
+        setSmoothCamera([lerp(-0.25, -0.55, easeIO(u)), lerp(2.25, 2.42, easeIO(u)), lerp(1.95, 0.85, easeIO(u))], [-1.25, 2.52, -5.05], t, { fov: 46, trauma: 0.10 });
+        overlayJob = () => drawVignette(0.56);
       }
     } else if (t < s6.start) {
       // LOSS #2 (`s05_loss_two`) -> Glass Tap -> Bedroom Door Slowly Creaks Open Behind Gary!
@@ -1372,7 +1397,6 @@ function updateSceneAt(t) {
       if (inLoss2Board) {
         const u = clamp((t - (s5.start + 0.15)) / Math.max(0.1, (SYNC.t_glass_tap - 0.15) - (s5.start + 0.15)));
         const sim = MATCHES.midnightLoss2, f = getSimFrame(sim, u * (sim.duration - 0.04));
-        // Gary's face morphs smoothly annoyed -> nervous -> panic as hands start trembling!
         placeHuman('gary', 0.35, 0, 0.45, -0.10, 'annoyed', 'panic', smoothstep(0.15, 0.85, u), t, {
           holdingPhone: true, dropAgo: f.p1.dropAgo, hitAgo: f.p1.hitAgo, tremble: lerp(0.25, 0.85, u),
         });
@@ -1383,25 +1407,24 @@ function updateSceneAt(t) {
           drawSplitBoards(f, { leftLabel: 'GARY', rightLabel: '???', streakText: u > 0.70 ? 'LOSS STREAK: 2' : 'LOSS STREAK: 1', streakColor: '#ff3850' });
         };
       } else if (t < SYNC.t_door_creak - 0.25) {
-        // TAP... TAP... TAP... long black fingers tapping the bedroom windowpane!
+        // 100% UNOBSTRUCTED TAP... TAP... TAP... right outside the bedroom windowpane!
         const u = clamp((t - (SYNC.t_glass_tap - 0.15)) / Math.max(0.1, (SYNC.t_door_creak - 0.25) - (SYNC.t_glass_tap - 0.15)));
-        placeHuman('gary', 0.65, 0, 0.85, -0.55, 'panic', 'horror', u, t, { holdingPhone: true, tremble: 0.9, lookBack: -0.75 });
-        placeGrinner(-1.20, 0.0, -4.45, 0.08, t, 'window_tap', { lean: 0.24, tapPhase: u }, { widen: 0.72, intensity: 0.85 });
-        grinnerSpotLight.intensity = 5.4; grinnerSpotLight.position.set(-1.1, 2.7, -3.5);
-        setSmoothCamera([-0.35, 2.38, 0.95], [-1.20, 2.55, -4.45], t, { fov: 46, trauma: 0.22 });
-        overlayJob = () => drawVignette(0.64);
+        placeHuman('gary', 1.85, 0, 1.35, -0.65, 'panic', 'horror', u, t, { holdingPhone: true, tremble: 0.9, lookBack: -0.65 });
+        placeGrinner(-1.20, 0.0, -4.45, 0.08, t, 'window_tap', { lean: 0.22, tapPhase: u }, { widen: 0.75, intensity: 0.90 });
+        grinnerSpotLight.intensity = 5.6; grinnerSpotLight.position.set(-1.1, 2.75, -3.5);
+        setSmoothCamera([-0.45, 2.40, 0.85], [-1.20, 2.55, -4.45], t, { fov: 46, trauma: 0.22 });
+        overlayJob = () => drawVignette(0.62);
       } else {
-        // Monster VANISHES from window -> smooth pan right to Bedroom Door SLOWLY CREAKING OPEN into pitch-black hallway!
+        // Monster VANISHES from window -> smooth pan right to Bedroom Door SLOWLY CREAKING OPEN — hunched creepy peek SAFELY BELOW 3.05m doorway header!
         const u = clamp((t - (SYNC.t_door_creak - 0.25)) / Math.max(0.1, s6.start - (SYNC.t_door_creak - 0.25)));
-        BEDROOM_DOOR_PIVOT.rotation.y = -easeOut(u) * 0.92;
-        placeHuman('gary', -0.25, 0, 0.85, 0.75, 'panic', 'horror', 0.65, t, { holdingPhone: true, tremble: 0.95, lookBack: 0.45 });
-        // Faint terrifying glint of BIG EYES peeking through the widening dark door crack!
-        if (u > 0.35) {
-          placeGrinner(4.05, 0.0, -1.25, -Math.PI * 0.52, t, 'window_stare', { lean: 0.18 }, { widen: 0.78, intensity: 0.9 });
-          grinnerSpotLight.intensity = 3.2 * smoothstep(0.35, 0.85, u); grinnerSpotLight.position.set(2.9, 2.5, -1.25);
+        BEDROOM_DOOR_PIVOT.rotation.y = -easeOut(u) * 0.98;
+        placeHuman('gary', -1.55, 0, 1.25, 0.75, 'panic', 'horror', 0.65, t, { holdingPhone: true, tremble: 0.95, lookBack: 0.45 });
+        if (u > 0.30) {
+          placeGrinner(3.85, 0.0, -1.18, -Math.PI * 0.52, t, 'door_peek', {}, { widen: 0.80, intensity: 0.92 });
+          grinnerSpotLight.intensity = 4.2 * smoothstep(0.30, 0.85, u); grinnerSpotLight.position.set(2.5, 2.3, -1.18);
         }
-        setSmoothCamera([lerp(-0.4, 0.35, easeIO(u)), 2.05, lerp(2.2, 1.55, easeIO(u))], [3.25, 2.05, -1.25], t, { fov: 50, trauma: 0.18 });
-        overlayJob = () => drawVignette(0.66);
+        setSmoothCamera([lerp(-0.25, 0.25, easeIO(u)), 2.00, lerp(2.1, 1.55, easeIO(u))], [3.35, 2.15, -1.18], t, { fov: 50, trauma: 0.16 });
+        overlayJob = () => drawVignette(0.64);
       }
     } else {
       // LOSS #3 (`s06_loss_three`): Streak sealed (`3 LOSSES IN A ROW`) -> Bedside Lamp Flickers & DIES!
@@ -1430,7 +1453,7 @@ function updateSceneAt(t) {
       }
     }
 
-  // --- EXACT 0.58s 0.000000 RMS DEAD SILENCE: SLOW TERRIFIED TURN TOWARD DARK CORNER ---
+  // --- EXACT 0.58s 0.000000 RMS DEAD SILENCE: CLEAR WELL-LIT SHOT OF GARY'S TERRIFIED FACE SLOWLY TURNING! ---
   } else if (t < drop.end) {
     const u = clamp((t - drop.start) / Math.max(0.05, drop.end - drop.start));
     SETS.bedroom.visible = true;
@@ -1439,14 +1462,14 @@ function updateSceneAt(t) {
     BEDROOM_DOOR_PIVOT.rotation.y = -1.25;
     drawDigitalClock('12:00', true);
 
-    placeHuman('gary', 0.25, 0, 0.65, lerp(0.0, 0.55, easeIO(u)), 'horror', 'horror', 1.0, t, {
-      holdingPhone: false, panicArms: 0.22, lookBack: lerp(0.0, 0.65, easeIO(u)), tremble: 1.0,
+    placeHuman('gary', 0.15, 0, 0.55, lerp(0.0, 0.45, easeIO(u)), 'horror', 'horror', 1.0, t, {
+      holdingPhone: false, panicArms: 0.25, lookBack: lerp(0.0, 0.55, easeIO(u)), tremble: 1.0,
     });
-    phoneGlowLight.intensity = 1.6; phoneGlowLight.color.set('#68c8ff'); phoneGlowLight.position.set(0.25, 0.8, 0.9);
-    setSmoothCamera([lerp(0.35, -0.35, easeIO(u)), 2.05, lerp(4.65, 3.85, easeIO(u))], [0.25, 1.95, 0.55], t, { fov: lerp(50, 44, easeIO(u)) });
-    overlayJob = () => drawVignette(0.76);
+    phoneGlowLight.intensity = 3.6; phoneGlowLight.color.set('#74caff'); phoneGlowLight.position.set(0.25, 2.25, 2.15);
+    setSmoothCamera([lerp(0.25, -0.15, easeIO(u)), 2.20, lerp(5.45, 4.85, easeIO(u))], [0.15, 1.95, 0.55], t, { fov: lerp(50, 46, easeIO(u)) });
+    overlayJob = () => drawVignette(0.72);
 
-  // --- ACT 5A: CONSISTENT BIG-EYED GRINNING MONSTER STANDING RIGHT BESIDE THE BED! ---
+  // --- ACT 5A: CONSISTENT BIG-EYED GRINNING MONSTER STANDING RIGHT BESIDE THE BED (100% UNOBSTRUCTED!) ---
   } else if (t < s8.start) {
     const u = clamp((t - s7.start) / Math.max(0.1, s8.start - s7.start));
     SETS.bedroom.visible = true;
@@ -1455,29 +1478,28 @@ function updateSceneAt(t) {
     BEDROOM_DOOR_PIVOT.rotation.y = -1.42;
     drawDigitalClock('12:00', true);
 
-    // Gary frozen in sheer horror beside bed while the CONSISTENT v10 Grinner leans straight over the bed!
-    placeHuman('gary', -1.25, 0, 0.95, 0.72, 'horror', 'horror', 1.0, t, {
-      holdingPhone: false, panicArms: 0.85, tremble: 1.0,
+    // Gary recoiling cleanly to the lower-left (never blocking the camera lens!) while the Grinner looms over the bed!
+    placeHuman('gary', -1.55, 0, 1.15, 0.65, 'horror', 'horror', 1.0, t, {
+      holdingPhone: false, panicArms: 0.35, tremble: 1.0,
     });
-    const mZ = lerp(-1.55, -0.25, easeOut(u));
-    const mX = lerp(1.35, 0.55, easeOut(u));
-    placeGrinner(mX, 0.0, mZ, lerp(-0.45, -0.12, easeOut(u)), t, 'bedside_loom', {
-      lean: lerp(0.18, 0.72, easeIO(u)),
-    }, { widen: lerp(0.55, 1.0, easeOut(u)), intensity: 1.0 });
+    const mZ = lerp(-1.55, -0.45, easeOut(u));
+    const mX = lerp(1.15, 0.45, easeOut(u));
+    placeGrinner(mX, 0.0, mZ, lerp(-0.32, -0.06, easeOut(u)), t, 'bedside_loom', {
+      lean: lerp(0.18, 0.65, easeIO(u)),
+    }, { widen: lerp(0.60, 1.0, easeOut(u)), intensity: 1.0 });
 
-    grinnerSpotLight.intensity = 6.8; grinnerSpotLight.color.set('#dfeeff');
-    grinnerSpotLight.position.set(0.35, 2.85, 2.85);
+    grinnerSpotLight.intensity = 7.2; grinnerSpotLight.color.set('#dfeeff');
+    grinnerSpotLight.position.set(0.40, 2.95, 2.85);
 
-    // Smooth dread push-in right onto those HUGE unblinking glowing eyes & giant sharp-toothed grin!
-    const camZ = lerp(4.75, 2.75, easeIO(u));
-    const camY = lerp(2.15, 2.55, easeIO(u));
-    setSmoothCamera([lerp(-0.45, 0.32, easeIO(u)), camY, camZ], [lerp(0.15, mX, easeIO(u)), lerp(2.25, 2.68, easeIO(u)), mZ], t, {
+    // Smooth dread push-in cleanly framing the HUGE unblinking eyes & giant sharp-toothed grin!
+    const camZ = lerp(4.85, 3.05, easeIO(u));
+    const camY = lerp(2.20, 2.58, easeIO(u));
+    setSmoothCamera([lerp(0.15, 0.40, easeIO(u)), camY, camZ], [mX, lerp(2.35, 2.65, easeIO(u)), mZ], t, {
       fov: lerp(52, 46, easeIO(u)),
-      trauma: lerp(0.28, 0.55, easeIO(u)),
+      trauma: lerp(0.24, 0.48, easeIO(u)),
     });
-    // Clean fade-to-dark only in the final 0.25s right as the wood-smash bed crunch hits!
     overlayJob = () => {
-      drawVignette(0.74);
+      drawVignette(0.72);
       if (u > 0.94) {
         ctx.fillStyle = `rgba(0,0,0,${clamp((u - 0.94) / 0.06).toFixed(2)})`;
         ctx.fillRect(0, 0, W, H);
@@ -1490,8 +1512,6 @@ function updateSceneAt(t) {
     SETS.bedroom.visible = true;
     setBedroomLighting('morning', t);
     BED_DESTROYED.visible = true;
-    BED_DESTROYED.position.set(-0.55, 0, -1.25);
-    BED_DESTROYED.rotation.set(0, 0.06, 0);
     BEDROOM_DOOR_PIVOT.rotation.y = -1.35;
     drawDigitalClock('07:30', false);
 
@@ -1502,27 +1522,30 @@ function updateSceneAt(t) {
     FLOOR_STREAK_PHONE.update(t);
 
     if (t < tUnder) {
-      // Bright peaceful sunny morning pan revealing Gary's smashed bed, torn pillows & glowing `LOSS STREAK: 3` phone!
+      // Bright sunny morning wide reveal of Gary's ENTIRE smashed bed, splinters, torn pillows & `LOSS STREAK: 3` phone!
       const u = clamp((t - s8.start) / Math.max(0.1, tUnder - s8.start));
-      // Worried Baker Tom & Madam Pearl peeking in from the open doorway in disbelief!
+      BED_DESTROYED.position.set(-0.55, 0, -1.25);
+      BED_DESTROYED.rotation.set(0, 0.06, 0);
       placeHuman('tom',   2.75, 0, -0.85, -1.35, 'shock', 'horror', 0.65, t, { holdingPhone: false, tremble: 0.45 }, { phaseOffset: 0.5 });
       placeHuman('pearl', 2.65, 0, -1.65, -1.15, 'shock', 'horror', 0.75, t, { holdingPhone: false, tremble: 0.55 }, { phaseOffset: 1.4 });
 
-      setSmoothCamera([lerp(-1.45, 0.85, easeIO(u)), lerp(2.55, 1.75, easeIO(u)), lerp(4.65, 3.65, easeIO(u))], [lerp(-0.45, 0.25, easeIO(u)), lerp(1.05, 0.55, easeIO(u)), lerp(-0.95, 0.25, easeIO(u))], t, { fov: 50 });
-      overlayJob = () => drawVignette(0.22);
+      setSmoothCamera([lerp(-0.95, 1.15, easeIO(u)), lerp(2.65, 2.10, easeIO(u)), lerp(5.25, 4.55, easeIO(u))], [lerp(-0.35, 0.15, easeIO(u)), lerp(0.95, 0.65, easeIO(u)), lerp(-0.85, 0.15, easeIO(u))], t, { fov: 52 });
+      overlayJob = () => drawVignette(0.20);
     } else {
-      // FINAL GOOSEBUMPS STINGER: Smooth low crane down to floor level peeking UNDER THE BROKEN BEDFRAME!
-      // Deep in the dark shadow under the smashed wooden slats, THOSE EXACT BIG EYES & GIANT GRINNING TEETH stare straight out!
+      // FINAL GOOSEBUMPS STINGER: Front of smashed bed tilted up creating a pitch-black shadow cave directly underneath!
+      // BOTH HUGE WIDE GLOWING EYES + ENTIRE GIANT GRINNING TEETH peer calmly out from underneath the broken wooden bedframe!
       const u = clamp((t - tUnder) / Math.max(0.1, DUR - tUnder));
-      // Subtle pitch-black shadow box tucked right underneath the broken bedframe so its glowing eyes pop unmistakably even in morning light!
-      placeGrinner(-0.55, -0.68, -0.95, 0.02, t, 'under_bed_peek', { lean: 0.1 }, { widen: lerp(0.65, 1.0, easeOut(u)), intensity: 1.0 });
-      grinnerSpotLight.intensity = 4.2; grinnerSpotLight.color.set('#dcecff');
-      grinnerSpotLight.position.set(-0.55, 0.55, 1.45);
+      BED_DESTROYED.position.set(-0.55, 0.52, -1.35);
+      BED_DESTROYED.rotation.set(-0.22, 0.04, 0.0);
+      UNDER_BED_SHADOW.visible = true;
+      // Head center sits cleanly at y = -1.72 + 2.20 = +0.48m (100% framed inside the dark cavity under the lifted mattress!)
+      placeGrinner(-0.55, -1.72, -0.35, 0.0, t, 'under_bed_peek', {}, { widen: lerp(0.65, 1.0, easeOut(u)), intensity: 1.0 });
+      grinnerSpotLight.intensity = 4.6; grinnerSpotLight.color.set('#dcecff');
+      grinnerSpotLight.position.set(-0.55, 0.55, 1.85);
 
-      // Smooth low crane settling at eye-level right outside the broken bedframe!
-      setSmoothCamera([lerp(0.45, -0.55, easeIO(clamp(u * 1.35))), lerp(1.45, 0.58, easeIO(clamp(u * 1.35))), lerp(3.45, 2.35, easeIO(u))], [-0.55, 0.52, -0.95], t, {
-        fov: lerp(48, 42, easeIO(u)),
-        trauma: u > 0.35 ? 0.14 : 0.0,
+      setSmoothCamera([lerp(0.25, -0.55, easeIO(clamp(u * 1.25))), lerp(1.15, 0.52, easeIO(clamp(u * 1.25))), lerp(3.85, 2.75, easeIO(u))], [-0.55, 0.48, -0.35], t, {
+        fov: lerp(48, 44, easeIO(u)),
+        trauma: u > 0.35 ? 0.12 : 0.0,
       });
       overlayJob = () => drawVignette(lerp(0.28, 0.68, easeIO(u)));
     }
@@ -1612,10 +1635,11 @@ window.renderDetailShot = (mode) => {
       setSmoothCamera([0.0, 2.0, 7.6], [0.0, 1.6, 1.4], 2.0, { fov: 48 });
     },
     v10_gary_laughs_rumor: () => {
-      SETS.village.visible = true; setWorldTimeOfDay(0.75, 1.0, 0.0);
+      SETS.village.visible = true; setWorldTimeOfDay(0.66, 1.0, 0.0);
+      bedroomLampLight.color.set('#ffd288'); bedroomLampLight.intensity = 3.8; bedroomLampLight.position.set(0.0, 3.1, 4.2);
       placeHuman('gary', 0.0, 0, 1.6, 0.0, 'laugh', 'laugh', 0, 2.2, { holdingPhone: true });
-      placeHuman('tom', -2.2, 0, 0.8, 0.6, 'worried', 'shock', 0.6, 2.2, { holdingPhone: false });
-      setSmoothCamera([0.1, 2.05, 6.2], [0.0, 1.75, 1.5], 2.2, { fov: 48 });
+      placeHuman('tom', -2.2, 0, 0.8, 0.55, 'worried', 'shock', 0.6, 2.2, { holdingPhone: false });
+      setSmoothCamera([0.1, 2.05, 7.2], [0.0, 1.75, 1.5], 2.2, { fov: 50 });
     },
     v10_grinner_closeup: () => {
       SETS.bedroom.visible = true; setBedroomLighting('lamp_dead', 2.0);
@@ -1632,31 +1656,32 @@ window.renderDetailShot = (mode) => {
     },
     v10_creaking_bedroom_door: () => {
       SETS.bedroom.visible = true; setBedroomLighting('midnight_tense', 2.0);
-      BEDROOM_DOOR_PIVOT.rotation.y = -0.92;
-      placeGrinner(4.05, 0.0, -1.25, -Math.PI * 0.52, 2.0, 'window_stare', { lean: 0.18 }, { widen: 0.78, intensity: 0.9 });
-      grinnerSpotLight.intensity = 3.5; grinnerSpotLight.position.set(2.8, 2.5, -1.25);
-      setSmoothCamera([0.35, 2.05, 1.55], [3.25, 2.05, -1.25], 2.0, { fov: 50 });
+      BEDROOM_DOOR_PIVOT.rotation.y = -0.98;
+      placeGrinner(3.85, 0.0, -1.18, -Math.PI * 0.52, 2.0, 'door_peek', {}, { widen: 0.80, intensity: 0.92 });
+      grinnerSpotLight.intensity = 4.2; grinnerSpotLight.position.set(2.5, 2.3, -1.18);
+      setSmoothCamera([0.25, 2.00, 1.55], [3.35, 2.15, -1.18], 2.0, { fov: 50 });
     },
     v10_bed_intact_cozy: () => {
       SETS.bedroom.visible = true; setBedroomLighting('cozy_bedtime', 2.0);
       BED_INTACT.visible = true; BED_INTACT.position.set(-0.65, 0, -1.25); drawDigitalClock('11:59', true);
       placeHuman('gary', 0.45, 0, 0.45, -0.18, 'smug', 'smug', 0, 2.0, { holdingPhone: true });
-      phoneGlowLight.intensity = 2.6; phoneGlowLight.position.set(0.35, 1.85, 1.25);
-      setSmoothCamera([0.6, 2.15, 4.95], [0.25, 1.55, -0.6], 2.0, { fov: 50 });
+      phoneGlowLight.intensity = 2.8; phoneGlowLight.position.set(0.35, 1.95, 1.45);
+      setSmoothCamera([0.45, 2.05, 5.55], [0.25, 1.65, -0.45], 2.0, { fov: 52 });
     },
     v10_bed_destroyed_morning: () => {
       SETS.bedroom.visible = true; setBedroomLighting('morning', 2.0);
       BED_DESTROYED.visible = true; BED_DESTROYED.position.set(-0.55, 0, -1.25); drawDigitalClock('07:30', false);
       FLOOR_STREAK_PHONE.group.visible = true; FLOOR_STREAK_PHONE.group.position.set(1.15, 0.05, 1.35);
       FLOOR_STREAK_PHONE.group.rotation.set(-Math.PI * 0.5, 0.0, -0.35); FLOOR_STREAK_PHONE.update(2.0);
-      setSmoothCamera([0.65, 2.05, 4.05], [-0.25, 0.85, -0.45], 2.0, { fov: 50 });
+      setSmoothCamera([1.15, 2.15, 4.75], [-0.15, 0.75, -0.35], 2.0, { fov: 52 });
     },
     v10_under_bed_eyes_finale: () => {
       SETS.bedroom.visible = true; setBedroomLighting('morning', 2.0);
-      BED_DESTROYED.visible = true; BED_DESTROYED.position.set(-0.55, 0, -1.25);
-      placeGrinner(-0.55, -0.68, -0.95, 0.02, 2.0, 'under_bed_peek', { lean: 0.1 }, { widen: 0.95, intensity: 1.0 });
-      grinnerSpotLight.intensity = 4.2; grinnerSpotLight.position.set(-0.55, 0.55, 1.45);
-      setSmoothCamera([-0.55, 0.58, 2.35], [-0.55, 0.52, -0.95], 2.0, { fov: 44 });
+      BED_DESTROYED.visible = true; BED_DESTROYED.position.set(-0.55, 0.52, -1.35); BED_DESTROYED.rotation.set(-0.22, 0.04, 0.0);
+      UNDER_BED_SHADOW.visible = true;
+      placeGrinner(-0.55, -1.72, -0.35, 0.0, 2.0, 'under_bed_peek', {}, { widen: 0.95, intensity: 1.0 });
+      grinnerSpotLight.intensity = 4.6; grinnerSpotLight.position.set(-0.55, 0.55, 1.85);
+      setSmoothCamera([-0.55, 0.52, 2.75], [-0.55, 0.48, -0.35], 2.0, { fov: 44 });
     },
   };
   if (map[mode]) map[mode]();
