@@ -334,20 +334,20 @@ function buildAtticWorkshopArchitecture() {
   // Warm baseboard trim
   addBox(13.4, 0.42, 0.22, 0.0, 0.21, -6.24, darkOak);
 
-  // Hanging Cozy Iron Workshop Chandelier (raised high & back so it frames ceiling cleanly — never a halo on Gary!)
-  addBox(0.08, 1.4, 0.08, 0, 7.85, -3.5, new THREE.MeshStandardMaterial({ color: '#2b2d38', metalness: 0.85, roughness: 0.35 }));
+  // Hanging Cozy Iron Workshop Chandelier (offset off-axis x=-2.7 so it NEVER sits like a halo above Gary!)
+  addBox(0.08, 1.4, 0.08, -2.7, 7.85, -3.2, new THREE.MeshStandardMaterial({ color: '#2b2d38', metalness: 0.85, roughness: 0.35 }));
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(1.15, 0.06, 12, 28),
     new THREE.MeshStandardMaterial({ color: '#323442', metalness: 0.85, roughness: 0.32 })
   );
   ring.rotation.x = Math.PI / 2;
-  ring.position.set(0, 7.15, -3.5);
+  ring.position.set(-2.7, 7.15, -3.2);
   grp.add(ring);
   const flameMat = new THREE.MeshBasicMaterial({ color: '#ffdf78' });
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
     const f = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.22, 8), flameMat);
-    f.position.set(Math.cos(a) * 1.15, 7.34, -3.5 + Math.sin(a) * 1.15);
+    f.position.set(-2.7 + Math.cos(a) * 1.15, 7.34, -3.2 + Math.sin(a) * 1.15);
     grp.add(f);
   }
 
