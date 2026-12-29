@@ -49,6 +49,7 @@ This playbook locks in our battle-tested end-to-end workflow (perfected through 
 2. **19-Pivot Articulated Characters & 12-Principles Acting (`articulated-12-principles-rigging`):**
    - Use our `v9` 19-pivot soft-joint cast (`gary_v9`, `briggs_v9`, `tom_v9`, `pearl_v9`, `corridor_smiler_v9`) + 3D `chef_cat_v1` (keep Chef Cat cute hero scale `~0.28–0.30` beside trophies/props).
    - Drive via **`/assets/engine/v12_acting_rig.js`** (100% stateless pure `f(t)` for 20-VM determinism): `anticipationSnapSettle`, `applyLocomotionCycle` + `solve2BoneIK`, `applySecondaryInertia` (ahoge/scarf/cape), `squashStretchVolume`, `enforceFloorGuard(stageY)`, and `auditRigGrounding()`.
+   - **Hidden Torso & Joint Cuts (`seamless-hidden-joints`):** Strictly **ZERO visible horizontal torso cuts** (`LowerTorso`/`UpperTorso` V-grooves), **ZERO rigid limb gaps or UV breaks**, and **ZERO exposed joint-ball spheres** — build new characters as continuous skinned meshes (`glTF skin`) or apply `applySeamlessJointHider(rig)` + `enforceHiddenJointLimits(rig, ctrl)` on legacy `v9` GLBs, and reject any Gate 2 frame showing a torso or joint cut!
    - **Strictly ZERO Oval Mouths (`animated_faces.js`):** Always use flat-top white D-grins, inked smile/smirk/frown strokes, clenched grit-teeth, and arched inverted-D anime screams — NEVER `ctx.ellipse` or symmetric almond mouths.
 3. **7 SwiftShader-Fast GLSL Shaders & IBL (`threejs-tsl-glsl-vfx`):**
    - Import from **`/assets/vfx/v12_shader_vfx.js`**:
