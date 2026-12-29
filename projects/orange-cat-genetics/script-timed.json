@@ -1,0 +1,54 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "pitch_factor": 0.965,
+  "segments": [
+    {
+      "id": "s00_hook",
+      "tempo": 1.04,
+      "pause_after": 0.24,
+      "text": "Look at five orange cats. Statistically, four of them are boys... and only ONE is a girl."
+    },
+    {
+      "id": "s01_dive",
+      "tempo": 1.04,
+      "pause_after": 0.22,
+      "text": "Almost eighty percent of orange cats are male. To see why, zoom straight into a single strand of orange fur."
+    },
+    {
+      "id": "s02_gene",
+      "tempo": 1.02,
+      "pause_after": 0.22,
+      "text": "Inside every cell sit the chromosomes that decide coat color. And the gene for orange fur ONLY lives on the X chromosome."
+    },
+    {
+      "id": "s03_male",
+      "tempo": 1.04,
+      "pause_after": 0.24,
+      "text": "Male cats are X Y, so they only get ONE X chromosome from their mom. Give a boy just one orange X, and his entire coat turns orange."
+    },
+    {
+      "id": "s04_female_calico",
+      "tempo": 1.03,
+      "pause_after": 0.14,
+      "text": "Female cats are X X, which means they have TWO locks to fill. Give a girl only one orange X, and her second X fights back, turning her into a patchwork calico instead."
+    },
+    {
+      "id": "drop_silence",
+      "silence": 0.60,
+      "text": ""
+    },
+    {
+      "id": "s05_double_lock",
+      "tempo": 1.02,
+      "pause_after": 0.24,
+      "text": "For a female cat to be truly orange, she has to beat the odds TWICE... inheriting an orange X from her mom, and a second orange X from her dad."
+    },
+    {
+      "id": "s06_stinger_loop",
+      "tempo": 1.02,
+      "pause_after": 0.55,
+      "text": "That means every rare orange girl has a secret hidden in her fur. Her dad was guaranteed to be orange too. And almost every calico you meet? A girl."
+    }
+  ]
+}

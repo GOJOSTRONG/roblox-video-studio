@@ -1,0 +1,18 @@
+{
+  "duration": 60.3761,
+  "t_hook": 0.0,
+  "t_hook_girl": 6.79,
+  "t_dive": 7.4883,
+  "t_dive_zoom": 10.8683,
+  "t_gene": 13.7857,
+  "t_gene_x": 19.0457,
+  "t_male": 21.4481,
+  "t_female_calico": 30.527,
+  "t_calico_morph": 40.027,
+  "t_drop_start": 41.1616,
+  "t_drop_end": 41.7616,
+  "t_double_lock": 41.7616,
+  "t_twice": 45.0416,
+  "t_stinger": 49.9279,
+  "t_calico_stinger": 58.0479
+}

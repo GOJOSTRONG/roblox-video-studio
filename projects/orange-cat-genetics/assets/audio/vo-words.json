@@ -1,0 +1,1132 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "pitch_factor": 0.965,
+  "duration": 60.3761,
+  "segments": [
+    {
+      "id": "s00_hook",
+      "start": 0.45,
+      "end": 7.2483,
+      "dur": 6.7983
+    },
+    {
+      "id": "s01_dive",
+      "start": 7.4883,
+      "end": 13.5657,
+      "dur": 6.0774
+    },
+    {
+      "id": "s02_gene",
+      "start": 13.7857,
+      "end": 21.2281,
+      "dur": 7.4423
+    },
+    {
+      "id": "s03_male",
+      "start": 21.4481,
+      "end": 30.287,
+      "dur": 8.8389
+    },
+    {
+      "id": "s04_female_calico",
+      "start": 30.527,
+      "end": 41.0216,
+      "dur": 10.4947
+    },
+    {
+      "id": "drop_silence",
+      "start": 41.1616,
+      "end": 41.7616,
+      "silence": true
+    },
+    {
+      "id": "s05_double_lock",
+      "start": 41.7616,
+      "end": 49.6879,
+      "dur": 7.9262
+    },
+    {
+      "id": "s06_stinger_loop",
+      "start": 49.9279,
+      "end": 59.8261,
+      "dur": 9.8982
+    }
+  ],
+  "words": [
+    {
+      "text": "Look",
+      "start": 0.45,
+      "end": 0.77,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "at",
+      "start": 0.77,
+      "end": 1.13,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "five",
+      "start": 1.13,
+      "end": 1.41,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "orange",
+      "start": 1.41,
+      "end": 1.77,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "cats.",
+      "start": 1.77,
+      "end": 2.59,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "Statistically,",
+      "start": 2.59,
+      "end": 3.75,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "four",
+      "start": 3.75,
+      "end": 3.99,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "of",
+      "start": 3.99,
+      "end": 4.19,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "them",
+      "start": 4.19,
+      "end": 4.43,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "are",
+      "start": 4.43,
+      "end": 4.61,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "boys...",
+      "start": 4.61,
+      "end": 5.81,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "and",
+      "start": 5.81,
+      "end": 5.99,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "only",
+      "start": 5.99,
+      "end": 6.21,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "ONE",
+      "start": 6.21,
+      "end": 6.39,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "is",
+      "start": 6.39,
+      "end": 6.61,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "a",
+      "start": 6.61,
+      "end": 6.79,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "girl.",
+      "start": 6.79,
+      "end": 7.2483,
+      "seg": "s00_hook"
+    },
+    {
+      "text": "Almost",
+      "start": 7.4883,
+      "end": 7.7883,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "eighty",
+      "start": 7.7883,
+      "end": 8.1683,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "percent",
+      "start": 8.1683,
+      "end": 8.5483,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "of",
+      "start": 8.5483,
+      "end": 8.7683,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "orange",
+      "start": 8.7683,
+      "end": 9.0683,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "cats",
+      "start": 9.0683,
+      "end": 9.3083,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "are",
+      "start": 9.3083,
+      "end": 9.4683,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "male.",
+      "start": 9.4683,
+      "end": 10.3483,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "To",
+      "start": 10.3483,
+      "end": 10.5283,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "see",
+      "start": 10.5283,
+      "end": 10.6683,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "why,",
+      "start": 10.6683,
+      "end": 10.8683,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "zoom",
+      "start": 10.8683,
+      "end": 11.2483,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "straight",
+      "start": 11.2483,
+      "end": 11.6883,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "into",
+      "start": 11.6883,
+      "end": 11.9083,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "a",
+      "start": 11.9083,
+      "end": 12.0283,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "single",
+      "start": 12.0283,
+      "end": 12.3283,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "strand",
+      "start": 12.3283,
+      "end": 12.6883,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "of",
+      "start": 12.6883,
+      "end": 12.8483,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "orange",
+      "start": 12.8483,
+      "end": 13.2083,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "fur.",
+      "start": 13.2083,
+      "end": 13.5657,
+      "seg": "s01_dive"
+    },
+    {
+      "text": "Inside",
+      "start": 13.7857,
+      "end": 14.1457,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "every",
+      "start": 14.1457,
+      "end": 14.4257,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "cell",
+      "start": 14.4257,
+      "end": 14.6457,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "sit",
+      "start": 14.6457,
+      "end": 14.8257,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "the",
+      "start": 14.8257,
+      "end": 15.0857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "chromosomes",
+      "start": 15.0857,
+      "end": 15.8057,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "that",
+      "start": 15.8057,
+      "end": 16.0657,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "decide",
+      "start": 16.0657,
+      "end": 16.4057,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "coat",
+      "start": 16.4057,
+      "end": 16.6857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "color.",
+      "start": 16.6857,
+      "end": 17.6057,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "And",
+      "start": 17.6057,
+      "end": 17.7857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "the",
+      "start": 17.7857,
+      "end": 17.9457,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "gene",
+      "start": 17.9457,
+      "end": 18.1857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "for",
+      "start": 18.1857,
+      "end": 18.4857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "orange",
+      "start": 18.4857,
+      "end": 18.8657,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "fur",
+      "start": 18.8657,
+      "end": 19.0457,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "ONLY",
+      "start": 19.0457,
+      "end": 19.5857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "lives",
+      "start": 19.5857,
+      "end": 19.8657,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "on",
+      "start": 19.8657,
+      "end": 20.0657,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "the",
+      "start": 20.0657,
+      "end": 20.2457,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "X",
+      "start": 20.2457,
+      "end": 20.3857,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "chromosome.",
+      "start": 20.3857,
+      "end": 21.2281,
+      "seg": "s02_gene"
+    },
+    {
+      "text": "Male",
+      "start": 21.4481,
+      "end": 21.7081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "cats",
+      "start": 21.7081,
+      "end": 21.9681,
+      "seg": "s03_male"
+    },
+    {
+      "text": "are",
+      "start": 21.9681,
+      "end": 22.1681,
+      "seg": "s03_male"
+    },
+    {
+      "text": "X",
+      "start": 22.1681,
+      "end": 22.4281,
+      "seg": "s03_male"
+    },
+    {
+      "text": "Y,",
+      "start": 22.4281,
+      "end": 22.6881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "so",
+      "start": 22.6881,
+      "end": 22.8881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "they",
+      "start": 22.8881,
+      "end": 23.3881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "only",
+      "start": 23.3881,
+      "end": 23.6281,
+      "seg": "s03_male"
+    },
+    {
+      "text": "get",
+      "start": 23.6281,
+      "end": 23.8081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "ONE",
+      "start": 23.8081,
+      "end": 24.0081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "X",
+      "start": 24.0081,
+      "end": 24.1481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "chromosome",
+      "start": 24.1481,
+      "end": 24.8081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "from",
+      "start": 24.8081,
+      "end": 25.0481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "their",
+      "start": 25.0481,
+      "end": 25.4081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "mom.",
+      "start": 25.4081,
+      "end": 25.7481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "Give",
+      "start": 25.7481,
+      "end": 26.4881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "a",
+      "start": 26.4881,
+      "end": 26.6481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "boy",
+      "start": 26.6481,
+      "end": 26.8281,
+      "seg": "s03_male"
+    },
+    {
+      "text": "just",
+      "start": 26.8281,
+      "end": 27.1081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "one",
+      "start": 27.1081,
+      "end": 27.2881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "orange",
+      "start": 27.2881,
+      "end": 27.7081,
+      "seg": "s03_male"
+    },
+    {
+      "text": "X,",
+      "start": 27.7081,
+      "end": 27.9481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "and",
+      "start": 27.9481,
+      "end": 28.1481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "his",
+      "start": 28.1481,
+      "end": 28.4881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "entire",
+      "start": 28.4881,
+      "end": 28.8881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "coat",
+      "start": 28.8881,
+      "end": 29.1481,
+      "seg": "s03_male"
+    },
+    {
+      "text": "turns",
+      "start": 29.1481,
+      "end": 29.5881,
+      "seg": "s03_male"
+    },
+    {
+      "text": "orange.",
+      "start": 29.5881,
+      "end": 30.287,
+      "seg": "s03_male"
+    },
+    {
+      "text": "Female",
+      "start": 30.527,
+      "end": 30.907,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "cats",
+      "start": 30.907,
+      "end": 31.187,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "are",
+      "start": 31.187,
+      "end": 31.427,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "X",
+      "start": 31.427,
+      "end": 31.607,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "X,",
+      "start": 31.607,
+      "end": 31.867,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "which",
+      "start": 31.867,
+      "end": 32.187,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "means",
+      "start": 32.187,
+      "end": 32.647,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "they",
+      "start": 32.647,
+      "end": 32.867,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "have",
+      "start": 32.867,
+      "end": 33.147,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "TWO",
+      "start": 33.147,
+      "end": 33.307,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "locks",
+      "start": 33.307,
+      "end": 33.587,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "to",
+      "start": 33.587,
+      "end": 33.827,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "fill.",
+      "start": 33.827,
+      "end": 34.747,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "Give",
+      "start": 34.747,
+      "end": 34.947,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "a",
+      "start": 34.947,
+      "end": 35.087,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "girl",
+      "start": 35.087,
+      "end": 35.307,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "only",
+      "start": 35.307,
+      "end": 35.507,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "one",
+      "start": 35.507,
+      "end": 35.667,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "orange",
+      "start": 35.667,
+      "end": 35.987,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "X,",
+      "start": 35.987,
+      "end": 36.187,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "and",
+      "start": 36.187,
+      "end": 36.387,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "her",
+      "start": 36.387,
+      "end": 36.807,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "second",
+      "start": 36.807,
+      "end": 37.127,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "X",
+      "start": 37.127,
+      "end": 37.287,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "fights",
+      "start": 37.287,
+      "end": 37.687,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "back,",
+      "start": 37.687,
+      "end": 38.007,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "turning",
+      "start": 38.007,
+      "end": 38.807,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "her",
+      "start": 38.807,
+      "end": 38.967,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "into",
+      "start": 38.967,
+      "end": 39.187,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "a",
+      "start": 39.187,
+      "end": 39.307,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "patchwork",
+      "start": 39.307,
+      "end": 40.027,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "calico",
+      "start": 40.027,
+      "end": 40.387,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "instead.",
+      "start": 40.387,
+      "end": 41.0216,
+      "seg": "s04_female_calico"
+    },
+    {
+      "text": "For",
+      "start": 41.7616,
+      "end": 41.9416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "a",
+      "start": 41.9416,
+      "end": 42.0816,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "female",
+      "start": 42.0816,
+      "end": 42.3816,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "cat",
+      "start": 42.3816,
+      "end": 42.5416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "to",
+      "start": 42.5416,
+      "end": 42.7416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "be",
+      "start": 42.7416,
+      "end": 42.9616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "truly",
+      "start": 42.9616,
+      "end": 43.2216,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "orange,",
+      "start": 43.2216,
+      "end": 43.5816,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "she",
+      "start": 43.5816,
+      "end": 44.0616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "has",
+      "start": 44.0616,
+      "end": 44.2016,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "to",
+      "start": 44.2016,
+      "end": 44.4016,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "beat",
+      "start": 44.4016,
+      "end": 44.6416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "the",
+      "start": 44.6416,
+      "end": 44.7816,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "odds",
+      "start": 44.7816,
+      "end": 45.0416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "TWICE...",
+      "start": 45.0416,
+      "end": 45.5016,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "inheriting",
+      "start": 45.5016,
+      "end": 46.3816,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "an",
+      "start": 46.3816,
+      "end": 46.5616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "orange",
+      "start": 46.5616,
+      "end": 46.9216,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "X",
+      "start": 46.9216,
+      "end": 47.0616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "from",
+      "start": 47.0616,
+      "end": 47.2616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "her",
+      "start": 47.2616,
+      "end": 47.4216,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "mom,",
+      "start": 47.4216,
+      "end": 47.7616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "and",
+      "start": 47.7616,
+      "end": 47.9216,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "a",
+      "start": 47.9216,
+      "end": 48.0416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "second",
+      "start": 48.0416,
+      "end": 48.4016,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "orange",
+      "start": 48.4016,
+      "end": 48.7016,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "X",
+      "start": 48.7016,
+      "end": 48.8416,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "from",
+      "start": 48.8416,
+      "end": 49.1016,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "her",
+      "start": 49.1016,
+      "end": 49.2616,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "dad.",
+      "start": 49.2616,
+      "end": 49.6879,
+      "seg": "s05_double_lock"
+    },
+    {
+      "text": "That",
+      "start": 49.9279,
+      "end": 50.1479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "means",
+      "start": 50.1479,
+      "end": 50.5479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "every",
+      "start": 50.5479,
+      "end": 50.8079,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "rare",
+      "start": 50.8079,
+      "end": 51.0279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "orange",
+      "start": 51.0279,
+      "end": 51.4079,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "girl",
+      "start": 51.4079,
+      "end": 51.6279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "has",
+      "start": 51.6279,
+      "end": 51.8479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "a",
+      "start": 51.8479,
+      "end": 51.9879,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "secret",
+      "start": 51.9879,
+      "end": 52.4079,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "hidden",
+      "start": 52.4079,
+      "end": 52.7879,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "in",
+      "start": 52.7879,
+      "end": 53.0079,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "her",
+      "start": 53.0079,
+      "end": 53.1679,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "fur.",
+      "start": 53.1679,
+      "end": 53.5279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "Her",
+      "start": 53.5279,
+      "end": 54.0479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "dad",
+      "start": 54.0479,
+      "end": 54.4679,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "was",
+      "start": 54.4679,
+      "end": 54.6479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "guaranteed",
+      "start": 54.6479,
+      "end": 55.3279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "to",
+      "start": 55.3279,
+      "end": 55.5279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "be",
+      "start": 55.5279,
+      "end": 55.7479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "orange",
+      "start": 55.7479,
+      "end": 56.0879,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "too.",
+      "start": 56.0879,
+      "end": 56.4079,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "And",
+      "start": 56.4079,
+      "end": 56.7679,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "almost",
+      "start": 56.7679,
+      "end": 57.7679,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "every",
+      "start": 57.7679,
+      "end": 58.0479,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "calico",
+      "start": 58.0479,
+      "end": 58.3679,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "you",
+      "start": 58.3679,
+      "end": 58.5279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "meet?",
+      "start": 58.5279,
+      "end": 58.8679,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "A",
+      "start": 58.8679,
+      "end": 59.2279,
+      "seg": "s06_stinger_loop"
+    },
+    {
+      "text": "girl.",
+      "start": 59.2279,
+      "end": 59.8261,
+      "seg": "s06_stinger_loop"
+    }
+  ]
+}
