@@ -1,0 +1,1762 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "pitch_factor": 0.965,
+  "duration": 108.9823,
+  "segments": [
+    {
+      "id": "s00_coldopen",
+      "start": 1.35,
+      "end": 2.1809,
+      "text": "Never drop the cup."
+    },
+    {
+      "id": "s01_world",
+      "start": 2.6309,
+      "end": 10.9527,
+      "text": "In this town, whoever holds the Golden Trophy writes the law. Not the mayor. Not the judge. Whoever physically holds the cup."
+    },
+    {
+      "id": "s02_tyranny",
+      "start": 11.2727,
+      "end": 22.8657,
+      "text": "And for one whole year, Briggs has never let it go. He taxed Baker Tom's warm pies, took Madam Pearl's front-row seats, and laughed at anyone brave enough to challenge him."
+    },
+    {
+      "id": "s03_rule42",
+      "start": 23.1457,
+      "end": 32.8363,
+      "text": "Right before today's finals, Briggs sets the cup down for two seconds and signs Rule Forty-Two. Every challenger has to play Spin Blox with one hand locked behind their back."
+    },
+    {
+      "id": "s04_gary_enter",
+      "start": 33.1363,
+      "end": 43.5391,
+      "text": "Everyone told Gary to turn around and go home. Gary just smirked and said, Fine by me. Just keep that trophy right where everyone can see it."
+    },
+    {
+      "id": "s05_match_rig",
+      "start": 43.8191,
+      "end": 54.2396,
+      "text": "The bell rings. Briggs gets a clean board while five gray junk rows slam straight up Gary's screen. Briggs laughs, balancing the trophy on his shoulder. You can't even clear a line!"
+    },
+    {
+      "id": "s06_comeback",
+      "start": 54.4796,
+      "end": 66.4338,
+      "text": "Then Gary locks in. One thumb. Three four-row clears in a row! Blue energy rips across the marble hall, and Briggs' blocks shoot straight toward the red top!"
+    },
+    {
+      "id": "s07_twist1",
+      "start": 66.6738,
+      "end": 80.9144,
+      "text": "One second from losing, Briggs panics. He drops the trophy onto the marble stand, smashes the red button, and yells Rule Forty-Three: if Briggs tops out, Briggs still wins! His board hits the ceiling... and the giant screen flashes his name."
+    },
+    {
+      "id": "drop_silence",
+      "start": 81.0544,
+      "end": 81.6744,
+      "silence": 0.62
+    },
+    {
+      "id": "s08_twist2",
+      "start": 81.6744,
+      "end": 89.841,
+      "text": "Briggs throws both arms up to soak in the spotlight. Gary doesn't even flinch. Read Rule Zero, Briggs. You aren't holding it."
+    },
+    {
+      "id": "s09_payoff",
+      "start": 90.161,
+      "end": 108.3323,
+      "text": "Briggs' rigged golden rule shatters into sparks! The stadium arch lights up with two brand-new laws: free warm pie for everyone... and Briggs does all the dishes! Turns out in this town, you don't beat the king. You just make him drop the cup."
+    }
+  ],
+  "words": [
+    {
+      "text": "Never",
+      "start": 1.35,
+      "end": 1.55,
+      "seg": "s00_coldopen"
+    },
+    {
+      "text": "drop",
+      "start": 1.55,
+      "end": 1.71,
+      "seg": "s00_coldopen"
+    },
+    {
+      "text": "the",
+      "start": 1.71,
+      "end": 1.91,
+      "seg": "s00_coldopen"
+    },
+    {
+      "text": "cup.",
+      "start": 1.91,
+      "end": 2.1809,
+      "seg": "s00_coldopen"
+    },
+    {
+      "text": "In",
+      "start": 2.6309,
+      "end": 2.7709,
+      "seg": "s01_world"
+    },
+    {
+      "text": "this",
+      "start": 2.7709,
+      "end": 3.0109,
+      "seg": "s01_world"
+    },
+    {
+      "text": "town,",
+      "start": 3.0109,
+      "end": 3.2909,
+      "seg": "s01_world"
+    },
+    {
+      "text": "whoever",
+      "start": 3.2909,
+      "end": 4.0109,
+      "seg": "s01_world"
+    },
+    {
+      "text": "holds",
+      "start": 4.0109,
+      "end": 4.3109,
+      "seg": "s01_world"
+    },
+    {
+      "text": "the",
+      "start": 4.3109,
+      "end": 4.5109,
+      "seg": "s01_world"
+    },
+    {
+      "text": "Golden",
+      "start": 4.5109,
+      "end": 4.8309,
+      "seg": "s01_world"
+    },
+    {
+      "text": "Trophy",
+      "start": 4.8309,
+      "end": 5.1909,
+      "seg": "s01_world"
+    },
+    {
+      "text": "writes",
+      "start": 5.1909,
+      "end": 5.4909,
+      "seg": "s01_world"
+    },
+    {
+      "text": "the",
+      "start": 5.4909,
+      "end": 5.6709,
+      "seg": "s01_world"
+    },
+    {
+      "text": "law.",
+      "start": 5.6709,
+      "end": 5.9709,
+      "seg": "s01_world"
+    },
+    {
+      "text": "Not",
+      "start": 5.9709,
+      "end": 6.6709,
+      "seg": "s01_world"
+    },
+    {
+      "text": "the",
+      "start": 6.6709,
+      "end": 6.9909,
+      "seg": "s01_world"
+    },
+    {
+      "text": "mayor.",
+      "start": 6.9909,
+      "end": 7.4109,
+      "seg": "s01_world"
+    },
+    {
+      "text": "Not",
+      "start": 7.4109,
+      "end": 7.8709,
+      "seg": "s01_world"
+    },
+    {
+      "text": "the",
+      "start": 7.8709,
+      "end": 8.0309,
+      "seg": "s01_world"
+    },
+    {
+      "text": "judge.",
+      "start": 8.0309,
+      "end": 8.5709,
+      "seg": "s01_world"
+    },
+    {
+      "text": "Whoever",
+      "start": 8.5709,
+      "end": 9.4109,
+      "seg": "s01_world"
+    },
+    {
+      "text": "physically",
+      "start": 9.4109,
+      "end": 10.0509,
+      "seg": "s01_world"
+    },
+    {
+      "text": "holds",
+      "start": 10.0509,
+      "end": 10.3309,
+      "seg": "s01_world"
+    },
+    {
+      "text": "the",
+      "start": 10.3309,
+      "end": 10.4909,
+      "seg": "s01_world"
+    },
+    {
+      "text": "cup.",
+      "start": 10.4909,
+      "end": 10.9527,
+      "seg": "s01_world"
+    },
+    {
+      "text": "And",
+      "start": 11.2727,
+      "end": 11.4927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "for",
+      "start": 11.4927,
+      "end": 11.7127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "one",
+      "start": 11.7127,
+      "end": 11.9127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "whole",
+      "start": 11.9127,
+      "end": 12.2527,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "year,",
+      "start": 12.2527,
+      "end": 12.6127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "Briggs",
+      "start": 12.6127,
+      "end": 12.9927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "has",
+      "start": 12.9927,
+      "end": 13.2127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "never",
+      "start": 13.2127,
+      "end": 13.7927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "let",
+      "start": 13.7927,
+      "end": 14.0127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "it",
+      "start": 14.0127,
+      "end": 14.1527,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "go.",
+      "start": 14.1527,
+      "end": 14.4327,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "He",
+      "start": 14.4327,
+      "end": 14.5927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "taxed",
+      "start": 14.5927,
+      "end": 14.9327,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "Baker",
+      "start": 14.9327,
+      "end": 15.7527,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "Tom's",
+      "start": 15.7527,
+      "end": 16.0727,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "warm",
+      "start": 16.0727,
+      "end": 16.4127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "pies,",
+      "start": 16.4127,
+      "end": 16.8127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "took",
+      "start": 16.8127,
+      "end": 17.0927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "Madam",
+      "start": 17.0927,
+      "end": 17.4527,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "Pearl's",
+      "start": 17.4527,
+      "end": 18.2327,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "front-row",
+      "start": 18.2327,
+      "end": 18.7927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "seats,",
+      "start": 18.7927,
+      "end": 19.1927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "and",
+      "start": 19.1927,
+      "end": 19.4327,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "laughed",
+      "start": 19.4327,
+      "end": 19.8727,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "at",
+      "start": 19.8727,
+      "end": 20.3927,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "anyone",
+      "start": 20.3927,
+      "end": 20.7727,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "brave",
+      "start": 20.7727,
+      "end": 21.3127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "enough",
+      "start": 21.3127,
+      "end": 21.7127,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "to",
+      "start": 21.7127,
+      "end": 21.8527,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "challenge",
+      "start": 21.8527,
+      "end": 22.4727,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "him.",
+      "start": 22.4727,
+      "end": 22.8657,
+      "seg": "s02_tyranny"
+    },
+    {
+      "text": "Right",
+      "start": 23.1457,
+      "end": 23.5057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "before",
+      "start": 23.5057,
+      "end": 23.8457,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "today's",
+      "start": 23.8457,
+      "end": 24.2057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "finals,",
+      "start": 24.2057,
+      "end": 24.6257,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Briggs",
+      "start": 24.6257,
+      "end": 24.9457,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "sets",
+      "start": 24.9457,
+      "end": 25.2057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "the",
+      "start": 25.2057,
+      "end": 25.4657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "cup",
+      "start": 25.4657,
+      "end": 25.6857,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "down",
+      "start": 25.6857,
+      "end": 25.9657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "for",
+      "start": 25.9657,
+      "end": 26.2457,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "two",
+      "start": 26.2457,
+      "end": 26.4257,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "seconds",
+      "start": 26.4257,
+      "end": 27.0657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "and",
+      "start": 27.0657,
+      "end": 27.2457,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "signs",
+      "start": 27.2457,
+      "end": 27.5257,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Rule",
+      "start": 27.5257,
+      "end": 27.7457,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Forty-Two.",
+      "start": 27.7457,
+      "end": 28.3657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Every",
+      "start": 28.3657,
+      "end": 28.9857,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "challenger",
+      "start": 28.9857,
+      "end": 29.5057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "has",
+      "start": 29.5057,
+      "end": 29.6857,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "to",
+      "start": 29.6857,
+      "end": 29.8057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "play",
+      "start": 29.8057,
+      "end": 30.0857,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Spin",
+      "start": 30.0857,
+      "end": 30.3857,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Blox",
+      "start": 30.3857,
+      "end": 30.6057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "with",
+      "start": 30.6057,
+      "end": 30.8657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "one",
+      "start": 30.8657,
+      "end": 31.0857,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "hand",
+      "start": 31.0857,
+      "end": 31.3257,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "locked",
+      "start": 31.3257,
+      "end": 31.6657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "behind",
+      "start": 31.6657,
+      "end": 32.1057,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "their",
+      "start": 32.1057,
+      "end": 32.3657,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "back.",
+      "start": 32.3657,
+      "end": 32.8363,
+      "seg": "s03_rule42"
+    },
+    {
+      "text": "Everyone",
+      "start": 33.1363,
+      "end": 33.6763,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "told",
+      "start": 33.6763,
+      "end": 33.9563,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "Gary",
+      "start": 33.9563,
+      "end": 34.2363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "to",
+      "start": 34.2363,
+      "end": 34.3763,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "turn",
+      "start": 34.3763,
+      "end": 34.7363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "around",
+      "start": 34.7363,
+      "end": 35.1163,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "and",
+      "start": 35.1163,
+      "end": 35.3363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "go",
+      "start": 35.3363,
+      "end": 35.5363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "home.",
+      "start": 35.5363,
+      "end": 35.9763,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "Gary",
+      "start": 35.9763,
+      "end": 36.2363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "just",
+      "start": 36.2363,
+      "end": 37.1363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "smirked",
+      "start": 37.1363,
+      "end": 37.5963,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "and",
+      "start": 37.5963,
+      "end": 37.7963,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "said,",
+      "start": 37.7963,
+      "end": 38.2963,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "Fine",
+      "start": 38.2963,
+      "end": 38.5763,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "by",
+      "start": 38.5763,
+      "end": 38.7163,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "me.",
+      "start": 38.7163,
+      "end": 39.4563,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "Just",
+      "start": 39.4563,
+      "end": 39.7163,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "keep",
+      "start": 39.7163,
+      "end": 40.3163,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "that",
+      "start": 40.3163,
+      "end": 40.7163,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "trophy",
+      "start": 40.7163,
+      "end": 41.2363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "right",
+      "start": 41.2363,
+      "end": 41.6363,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "where",
+      "start": 41.6363,
+      "end": 42.0163,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "everyone",
+      "start": 42.0163,
+      "end": 42.6763,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "can",
+      "start": 42.6763,
+      "end": 42.8763,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "see",
+      "start": 42.8763,
+      "end": 43.0963,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "it.",
+      "start": 43.0963,
+      "end": 43.5391,
+      "seg": "s04_gary_enter"
+    },
+    {
+      "text": "The",
+      "start": 43.8191,
+      "end": 44.0591,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "bell",
+      "start": 44.0591,
+      "end": 44.2791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "rings.",
+      "start": 44.2791,
+      "end": 44.6391,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "Briggs",
+      "start": 44.6391,
+      "end": 45.2191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "gets",
+      "start": 45.2191,
+      "end": 45.5791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "a",
+      "start": 45.5791,
+      "end": 45.6991,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "clean",
+      "start": 45.6991,
+      "end": 45.9591,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "board",
+      "start": 45.9591,
+      "end": 46.2191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "while",
+      "start": 46.2191,
+      "end": 46.6391,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "five",
+      "start": 46.6391,
+      "end": 46.8591,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "gray",
+      "start": 46.8591,
+      "end": 47.1191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "junk",
+      "start": 47.1191,
+      "end": 47.3391,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "rows",
+      "start": 47.3391,
+      "end": 47.5791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "slam",
+      "start": 47.5791,
+      "end": 47.7791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "straight",
+      "start": 47.7791,
+      "end": 48.1791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "up",
+      "start": 48.1791,
+      "end": 48.2991,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "Gary's",
+      "start": 48.2991,
+      "end": 48.5791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "screen.",
+      "start": 48.5791,
+      "end": 49.0391,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "Briggs",
+      "start": 49.0391,
+      "end": 49.9991,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "laughs,",
+      "start": 49.9991,
+      "end": 50.3591,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "balancing",
+      "start": 50.3591,
+      "end": 50.9191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "the",
+      "start": 50.9191,
+      "end": 51.0991,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "trophy",
+      "start": 51.0991,
+      "end": 51.4191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "on",
+      "start": 51.4191,
+      "end": 51.5791,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "his",
+      "start": 51.5791,
+      "end": 51.7591,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "shoulder.",
+      "start": 51.7591,
+      "end": 52.8191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "You",
+      "start": 52.8191,
+      "end": 53.0391,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "can't",
+      "start": 53.0391,
+      "end": 53.2591,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "even",
+      "start": 53.2591,
+      "end": 53.5191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "clear",
+      "start": 53.5191,
+      "end": 53.7991,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "a",
+      "start": 53.7991,
+      "end": 53.9191,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "line!",
+      "start": 53.9191,
+      "end": 54.2396,
+      "seg": "s05_match_rig"
+    },
+    {
+      "text": "Then",
+      "start": 54.4796,
+      "end": 54.8196,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "Gary",
+      "start": 54.8196,
+      "end": 55.1196,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "locks",
+      "start": 55.1196,
+      "end": 55.4596,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "in.",
+      "start": 55.4596,
+      "end": 55.7396,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "One",
+      "start": 55.7396,
+      "end": 55.9996,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "thumb.",
+      "start": 55.9996,
+      "end": 56.9196,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "Three",
+      "start": 56.9196,
+      "end": 57.9196,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "four-row",
+      "start": 57.9196,
+      "end": 58.6596,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "clears",
+      "start": 58.6596,
+      "end": 59.0596,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "in",
+      "start": 59.0596,
+      "end": 59.2396,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "a",
+      "start": 59.2396,
+      "end": 59.3996,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "row!",
+      "start": 59.3996,
+      "end": 59.7996,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "Blue",
+      "start": 59.7996,
+      "end": 60.0796,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "energy",
+      "start": 60.0796,
+      "end": 60.9796,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "rips",
+      "start": 60.9796,
+      "end": 61.2596,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "across",
+      "start": 61.2596,
+      "end": 61.6996,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "the",
+      "start": 61.6996,
+      "end": 61.9196,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "marble",
+      "start": 61.9196,
+      "end": 62.4396,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "hall,",
+      "start": 62.4396,
+      "end": 62.8196,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "and",
+      "start": 62.8196,
+      "end": 63.0396,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "Briggs'",
+      "start": 63.0396,
+      "end": 63.5596,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "blocks",
+      "start": 63.5596,
+      "end": 64.0396,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "shoot",
+      "start": 64.0396,
+      "end": 64.3996,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "straight",
+      "start": 64.3996,
+      "end": 64.9796,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "toward",
+      "start": 64.9796,
+      "end": 65.4396,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "the",
+      "start": 65.4396,
+      "end": 65.6596,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "red",
+      "start": 65.6596,
+      "end": 65.8996,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "top!",
+      "start": 65.8996,
+      "end": 66.4338,
+      "seg": "s06_comeback"
+    },
+    {
+      "text": "One",
+      "start": 66.6738,
+      "end": 66.8538,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "second",
+      "start": 66.8538,
+      "end": 67.1738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "from",
+      "start": 67.1738,
+      "end": 67.4138,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "losing,",
+      "start": 67.4138,
+      "end": 67.8338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "Briggs",
+      "start": 67.8338,
+      "end": 68.3138,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "panics.",
+      "start": 68.3138,
+      "end": 68.7938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "He",
+      "start": 68.7938,
+      "end": 68.9938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "drops",
+      "start": 68.9938,
+      "end": 69.6738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "the",
+      "start": 69.6738,
+      "end": 69.8538,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "trophy",
+      "start": 69.8538,
+      "end": 70.2538,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "onto",
+      "start": 70.2538,
+      "end": 70.5138,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "the",
+      "start": 70.5138,
+      "end": 70.6938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "marble",
+      "start": 70.6938,
+      "end": 70.9938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "stand,",
+      "start": 70.9938,
+      "end": 71.3338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "smashes",
+      "start": 71.3338,
+      "end": 71.9738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "the",
+      "start": 71.9738,
+      "end": 72.1538,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "red",
+      "start": 72.1538,
+      "end": 72.3338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "button,",
+      "start": 72.3338,
+      "end": 72.6938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "and",
+      "start": 72.6938,
+      "end": 72.8938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "yells",
+      "start": 72.8938,
+      "end": 73.1738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "Rule",
+      "start": 73.1738,
+      "end": 73.3938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "Forty-Three:",
+      "start": 73.3938,
+      "end": 73.9338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "if",
+      "start": 73.9338,
+      "end": 74.0938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "Briggs",
+      "start": 74.0938,
+      "end": 74.7938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "tops",
+      "start": 74.7938,
+      "end": 75.0338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "out,",
+      "start": 75.0338,
+      "end": 75.2938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "Briggs",
+      "start": 75.2938,
+      "end": 75.6338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "still",
+      "start": 75.6338,
+      "end": 75.9138,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "wins!",
+      "start": 75.9138,
+      "end": 76.2538,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "His",
+      "start": 76.2538,
+      "end": 76.4338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "board",
+      "start": 76.4338,
+      "end": 77.2138,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "hits",
+      "start": 77.2138,
+      "end": 77.4938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "the",
+      "start": 77.4938,
+      "end": 77.6738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "ceiling",
+      "start": 77.6738,
+      "end": 78.3738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "and",
+      "start": 78.3738,
+      "end": 78.5338,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "the",
+      "start": 78.5338,
+      "end": 79.2938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "giant",
+      "start": 79.2938,
+      "end": 79.5538,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "screen",
+      "start": 79.5538,
+      "end": 79.8738,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "flashes",
+      "start": 79.8738,
+      "end": 80.3138,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "his",
+      "start": 80.3138,
+      "end": 80.4938,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "name.",
+      "start": 80.4938,
+      "end": 80.9144,
+      "seg": "s07_twist1"
+    },
+    {
+      "text": "Briggs",
+      "start": 81.6744,
+      "end": 82.0744,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "throws",
+      "start": 82.0744,
+      "end": 82.4944,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "both",
+      "start": 82.4944,
+      "end": 82.7944,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "arms",
+      "start": 82.7944,
+      "end": 83.0944,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "up",
+      "start": 83.0944,
+      "end": 83.2344,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "to",
+      "start": 83.2344,
+      "end": 83.3744,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "soak",
+      "start": 83.3744,
+      "end": 83.6944,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "in",
+      "start": 83.6944,
+      "end": 83.8344,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "the",
+      "start": 83.8344,
+      "end": 84.0744,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "spotlight.",
+      "start": 84.0744,
+      "end": 84.7544,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "Gary",
+      "start": 84.7544,
+      "end": 85.6144,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "doesn't",
+      "start": 85.6144,
+      "end": 85.9944,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "even",
+      "start": 85.9944,
+      "end": 86.2544,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "flinch.",
+      "start": 86.2544,
+      "end": 86.7144,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "Read",
+      "start": 86.7144,
+      "end": 86.9744,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "Rule",
+      "start": 86.9744,
+      "end": 87.6744,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "Zero,",
+      "start": 87.6744,
+      "end": 87.9944,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "Briggs.",
+      "start": 87.9944,
+      "end": 88.4744,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "You",
+      "start": 88.4744,
+      "end": 88.6544,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "aren't",
+      "start": 88.6544,
+      "end": 89.1144,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "holding",
+      "start": 89.1144,
+      "end": 89.5144,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "it.",
+      "start": 89.5144,
+      "end": 89.841,
+      "seg": "s08_twist2"
+    },
+    {
+      "text": "Briggs'",
+      "start": 90.161,
+      "end": 90.581,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "rigged",
+      "start": 90.581,
+      "end": 90.961,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "golden",
+      "start": 90.961,
+      "end": 91.421,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "rule",
+      "start": 91.421,
+      "end": 91.701,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "shatters",
+      "start": 91.701,
+      "end": 92.181,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "into",
+      "start": 92.181,
+      "end": 92.441,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "sparks!",
+      "start": 92.441,
+      "end": 92.941,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "The",
+      "start": 92.941,
+      "end": 93.161,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "stadium",
+      "start": 93.161,
+      "end": 94.241,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "arch",
+      "start": 94.241,
+      "end": 94.541,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "lights",
+      "start": 94.541,
+      "end": 95.001,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "up",
+      "start": 95.001,
+      "end": 95.201,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "with",
+      "start": 95.201,
+      "end": 95.461,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "two",
+      "start": 95.461,
+      "end": 95.681,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "brand-new",
+      "start": 95.681,
+      "end": 96.461,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "laws:",
+      "start": 96.461,
+      "end": 96.721,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "free",
+      "start": 96.721,
+      "end": 97.001,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "warm",
+      "start": 97.001,
+      "end": 97.261,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "pie",
+      "start": 97.261,
+      "end": 97.481,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "for",
+      "start": 97.481,
+      "end": 98.161,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "everyone",
+      "start": 98.161,
+      "end": 98.841,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "and",
+      "start": 98.841,
+      "end": 99.061,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "Briggs",
+      "start": 99.061,
+      "end": 99.501,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "does",
+      "start": 99.501,
+      "end": 99.761,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "all",
+      "start": 99.761,
+      "end": 100.401,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "the",
+      "start": 100.401,
+      "end": 100.621,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "dishes!",
+      "start": 100.621,
+      "end": 101.401,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "Turns",
+      "start": 101.401,
+      "end": 101.781,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "out",
+      "start": 101.781,
+      "end": 102.201,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "in",
+      "start": 102.201,
+      "end": 102.341,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "this",
+      "start": 102.341,
+      "end": 102.621,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "town,",
+      "start": 102.621,
+      "end": 103.641,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "you",
+      "start": 103.641,
+      "end": 103.861,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "don't",
+      "start": 103.861,
+      "end": 104.121,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "beat",
+      "start": 104.121,
+      "end": 104.421,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "the",
+      "start": 104.421,
+      "end": 104.641,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "king.",
+      "start": 104.641,
+      "end": 105.561,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "You",
+      "start": 105.561,
+      "end": 105.941,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "just",
+      "start": 105.941,
+      "end": 106.221,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "make",
+      "start": 106.221,
+      "end": 106.881,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "him",
+      "start": 106.881,
+      "end": 107.201,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "drop",
+      "start": 107.201,
+      "end": 107.501,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "the",
+      "start": 107.501,
+      "end": 107.721,
+      "seg": "s09_payoff"
+    },
+    {
+      "text": "cup.",
+      "start": 107.721,
+      "end": 108.3323,
+      "seg": "s09_payoff"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "duration": 108.9823,
+  "t_coldopen": 0.0,
+  "t_world": 2.6309,
+  "t_tyranny": 11.2727,
+  "t_rule42": 23.1457,
+  "t_gary_enter": 33.1363,
+  "t_match_rig": 43.8191,
+  "t_comeback": 54.4796,
+  "t_twist1": 66.6738,
+  "t_drop_start": 81.0544,
+  "t_drop_end": 81.6744,
+  "t_twist2": 81.6744,
+  "t_twist2_reveal": 89.1144,
+  "t_payoff": 90.161,
+  "t_dishes": 100.621,
+  "t_outro": 101.401
+}

@@ -1,0 +1,72 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "pitch_factor": 0.965,
+  "segments": [
+    {
+      "id": "s00_coldopen",
+      "tempo": 1.00,
+      "pause_after": 0.45,
+      "text": "Never drop the cup."
+    },
+    {
+      "id": "s01_world",
+      "tempo": 0.96,
+      "pause_after": 0.32,
+      "text": "In this town, whoever holds the Golden Trophy writes the law. Not the mayor. Not the judge. Whoever physically holds the cup."
+    },
+    {
+      "id": "s02_tyranny",
+      "tempo": 1.02,
+      "pause_after": 0.28,
+      "text": "And for one whole year, Briggs has never let it go. He taxed Baker Tom's warm pies, took Madam Pearl's front-row seats, and laughed at anyone brave enough to challenge him."
+    },
+    {
+      "id": "s03_rule42",
+      "tempo": 1.01,
+      "pause_after": 0.30,
+      "text": "Right before today's finals, Briggs sets the cup down for two seconds and signs Rule Forty-Two. Every challenger has to play Spin Blox with one hand locked behind their back."
+    },
+    {
+      "id": "s04_gary_enter",
+      "tempo": 0.98,
+      "pause_after": 0.28,
+      "text": "Everyone told Gary to turn around and go home. Gary just smirked and said, Fine by me. Just keep that trophy right where everyone can see it."
+    },
+    {
+      "id": "s05_match_rig",
+      "tempo": 1.05,
+      "pause_after": 0.24,
+      "text": "The bell rings. Briggs gets a clean board while five gray junk rows slam straight up Gary's screen. Briggs laughs, balancing the trophy on his shoulder. You can't even clear a line!"
+    },
+    {
+      "id": "s06_comeback",
+      "tempo": 1.08,
+      "pause_after": 0.24,
+      "text": "Then Gary locks in. One thumb. Three four-row clears in a row! Blue energy rips across the marble hall, and Briggs' blocks shoot straight toward the red top!"
+    },
+    {
+      "id": "s07_twist1",
+      "tempo": 1.04,
+      "pause_after": 0.14,
+      "text": "One second from losing, Briggs panics. He drops the trophy onto the marble stand, smashes the red button, and yells Rule Forty-Three: if Briggs tops out, Briggs still wins! His board hits the ceiling... and the giant screen flashes his name."
+    },
+    {
+      "id": "drop_silence",
+      "silence": 0.62,
+      "text": ""
+    },
+    {
+      "id": "s08_twist2",
+      "tempo": 0.97,
+      "pause_after": 0.32,
+      "text": "Briggs throws both arms up to soak in the spotlight. Gary doesn't even flinch. Read Rule Zero, Briggs. You aren't holding it."
+    },
+    {
+      "id": "s09_payoff",
+      "tempo": 1.03,
+      "pause_after": 0.65,
+      "text": "Briggs' rigged golden rule shatters into sparks! The stadium arch lights up with two brand-new laws: free warm pie for everyone... and Briggs does all the dishes! Turns out in this town, you don't beat the king. You just make him drop the cup."
+    }
+  ]
+}
