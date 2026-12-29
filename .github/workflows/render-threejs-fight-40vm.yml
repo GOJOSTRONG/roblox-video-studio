@@ -146,10 +146,15 @@ jobs:
         run: |
           SLUG="${{ inputs.project_slug }}"
           mkdir -p out/export/shorts-9x16 out/qc
+          rm -f concat.txt
           for i in $(seq 0 39); do
-            echo "file '$PWD/work/shard-$i/shard-$i.mp4'" >> concat.txt
+            SHARD_FILE=$(find "$PWD/work/shard-$i" -name "shard-$i.mp4" | head -n 1)
+            test -s "$SHARD_FILE"
+            echo "file '$SHARD_FILE'" >> concat.txt
           done
-          AUDIO="$PWD/work/prep-$SLUG/projects/$SLUG/assets/audio/master-mix.wav"
+          AUDIO=$(find "$PWD/work/prep-$SLUG" -name "master-mix.wav" | head -n 1)
+          test -s "$AUDIO"
+          echo "Using prepared pure-SFX master: $AUDIO"
           MP4="out/export/shorts-9x16/$SLUG.mp4"
           ffmpeg -y -loglevel error \
             -f concat -safe 0 -i concat.txt \
@@ -159,7 +164,7 @@ jobs:
             -c:a aac -b:a 320k -ar 48000 \
             -shortest -movflags +faststart \
             "$MP4"
-          cp work/prep-$SLUG/projects/$SLUG/qc/* out/qc/ || true
+          find "$PWD/work/prep-$SLUG" \( -name "gate2-*.png" -o -name "ypp-audit-report.json" \) -exec cp {} out/qc/ \; || true
 
           echo "=== FFPROBE 40-VM ULTRA FINAL VERIFICATION ==="
           ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 "$MP4"
