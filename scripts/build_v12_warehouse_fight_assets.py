@@ -708,7 +708,7 @@ def main():
     for fn in builders:
         info = fn(args.out_dir, args.qc_dir, args.res, args.samples)
         report.append(info)
-        print(f"BAKED OK: {info['asset']} ({info['triangles']} tris, minY={info['min_y']:.4f}, size={info['size_kb']} KB)")
+        print(f"BAKED OK: {info.get('file')} ({info.get('triangles')} tris, minY={info.get('minY', 0):.4f}, size={info.get('bytes', 0) // 1024} KB)")
 
     rep_path = os.path.join(args.qc_dir, "bake-report.json")
     with open(rep_path, "w", encoding="utf-8") as f:
