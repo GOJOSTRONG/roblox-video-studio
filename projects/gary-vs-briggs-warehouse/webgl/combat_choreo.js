@@ -46,13 +46,21 @@ export const COMBAT_POSES = {
     hipL: [-0.46, 0.14, 0.10], kneeL: [0.68, 0, 0], ankleL: [-0.20, 0, 0],
     hipR: [0.22, -0.12, -0.10], kneeR: [0.42, 0, 0], ankleR: [-0.18, 0, 0],
   },
-  // 2. Iconic 3-point superhero landing crouch (0:03.6–0:06.5)
+  // 1b. Low-arms tense glare stance (for crisp unobstructed face close-ups!)
+  tenseGlareLow: {
+    pelvisY: -0.10, pelvisR: [0.06, -0.18, 0.0], lowerTorso: [0.06, 0.08, 0.0], upperTorso: [0.08, 0.14, 0.0],
+    head: [-0.08, 0.04, 0.0],
+    shL: [0.22, 0.0, 0.20], elL: [-0.42, 0, 0], shR: [0.22, 0.0, -0.20], elR: [-0.42, 0, 0],
+    hipL: [-0.28, 0.10, 0.10], kneeL: [0.44, 0, 0], ankleL: [-0.14, 0, 0],
+    hipR: [0.18, -0.10, -0.10], kneeR: [0.32, 0, 0], ankleR: [-0.12, 0, 0],
+  },
+  // 2. Iconic 3-point superhero landing crouch (head lifted sharply forward, grounded knees!)
   crouch3Point: {
-    pelvisY: -0.92, pelvisR: [0.58, 0.20, 0.04], lowerTorso: [0.36, -0.12, 0.0], upperTorso: [0.42, -0.18, 0.0],
-    head: [-0.72, 0.06, 0.0],
-    shL: [0.45, 0.15, 0.48], elL: [-0.65, 0, 0], shR: [-1.32, 0.12, -0.12], elR: [-0.18, 0, 0],
-    hipL: [-1.38, 0.28, 0.22], kneeL: [1.72, 0, 0], ankleL: [-0.34, 0, 0],
-    hipR: [-0.52, -0.18, -0.14], kneeR: [1.85, 0, 0], ankleR: [-0.45, 0, 0],
+    pelvisY: -0.78, pelvisR: [0.28, 0.16, 0.02], lowerTorso: [0.18, -0.08, 0.0], upperTorso: [0.22, -0.12, 0.0],
+    head: [-0.52, 0.04, 0.0],
+    shL: [0.42, 0.12, 0.44], elL: [-0.58, 0, 0], shR: [-1.18, 0.08, -0.10], elR: [-0.14, 0, 0],
+    hipL: [-1.22, 0.24, 0.20], kneeL: [1.58, 0, 0], ankleL: [-0.30, 0, 0],
+    hipR: [-0.44, -0.16, -0.14], kneeR: [1.68, 0, 0], ankleR: [-0.38, 0, 0],
   },
   // 3. Electric Violet leg-blast whip kick (0:00.0–0:00.8)
   violetKickCharge: {
@@ -242,6 +250,14 @@ export const COMBAT_POSES = {
     shL: [0.56, 0.24, 0.36], elL: [-1.45, 0, 0], shR: [-1.68, 0.38, -0.04], elR: [-0.06, 0, 0],
     hipL: [-0.78, 0.12, 0.12], kneeL: [0.96, 0, 0], ankleL: [-0.18, 0, 0],
     hipR: [0.62, -0.10, -0.12], kneeR: [0.28, 0, 0], ankleR: [0.24, 0, 0],
+  },
+  // 23b. Forced-Perspective Camera-Straight Right Fist Punch (Act 5 1:27.5–1:28.8!)
+  cameraFistCharge: {
+    pelvisY: -0.22, pelvisR: [0.16, 0.22, 0.0], lowerTorso: [0.10, 0.14, 0.0], upperTorso: [0.14, 0.22, 0.0],
+    head: [-0.14, -0.22, 0.0],
+    shL: [0.58, 0.24, 0.34], elL: [-1.52, 0, 0], shR: [-1.56, 0.14, -0.04], elR: [-0.04, 0, 0],
+    hipL: [-0.62, 0.10, 0.10], kneeL: [0.78, 0, 0], ankleL: [-0.16, 0, 0],
+    hipR: [0.54, -0.10, -0.10], kneeR: [0.34, 0, 0], ankleR: [0.20, 0, 0],
   },
   // 24. KO Oil-Drum Collapsed Slump (1:40.5–1:41.7)
   koOilDrumSlump: {

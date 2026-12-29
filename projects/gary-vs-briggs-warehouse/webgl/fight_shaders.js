@@ -342,9 +342,9 @@ export function createEmeraldBladeMaterial() {
         float arc = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.14, vUv.x);
         float blade = smoothstep(0.14, 0.72, vUv.y) * smoothstep(1.0, 0.86, vUv.y);
         float edgeHot = smoothstep(0.64, 0.90, vUv.y) * arc;
-        float a = clamp((blade * (0.65 + 0.35 * n) * arc + edgeHot * 0.8) * uOpacity, 0.0, 1.0);
-        if (a < 0.02) discard;
-        vec3 col = mix(vec3(0.08, 0.96, 0.60), vec3(0.88, 1.0, 0.95), clamp(edgeHot * 1.25, 0.0, 1.0)) * 2.3;
+        float a = clamp((blade * (0.58 + 0.32 * n) * arc + edgeHot * 0.72) * uOpacity, 0.0, 0.95);
+        if (a < 0.03) discard;
+        vec3 col = mix(vec3(0.04, 0.88, 0.54), vec3(0.84, 1.0, 0.94), clamp(edgeHot * 1.15, 0.0, 1.0)) * 1.65;
         gl_FragColor = vec4(col, a);
       }
     `,
@@ -401,10 +401,10 @@ export function createGoldenTornadoMaterial() {
       void main() {
         vUv = uv;
         vec3 p = position;
-        float twist = p.y * 0.48 - uTime * 7.5;
+        float twist = p.y * 0.56 - uTime * 8.5;
         float ca = cos(twist), sa = sin(twist);
         p.xz = mat2(ca, -sa, sa, ca) * p.xz;
-        float flare = 1.0 + pow(clamp(uv.y, 0.0, 1.0), 1.4) * 1.25;
+        float flare = 1.0 + pow(clamp(uv.y, 0.0, 1.0), 1.35) * 1.30;
         p.xz *= flare;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         vN = normalize(normalMatrix * normal);
@@ -419,15 +419,58 @@ export function createGoldenTornadoMaterial() {
       varying vec3 vN, vV;
       void main() {
         if (uOpacity < 0.01) discard;
-        float swirl = fbm3(vec2(vUv.x * 8.0 - uTime * 5.2, vUv.y * 4.5 - uTime * 2.4));
-        float band = smoothstep(0.0, 0.15, vUv.y) * smoothstep(1.0, 0.18, vUv.y);
-        float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.15);
-        float a = clamp((swirl * 0.85 + rim * 0.35) * band * uOpacity, 0.0, 0.88);
-        if (a < 0.02) discard;
-        vec3 dustDark = vec3(0.54, 0.36, 0.24);
-        vec3 dustGold = vec3(1.00, 0.82, 0.56);
-        vec3 col = mix(dustDark, dustGold, clamp(swirl * 0.9 + rim * 0.55, 0.0, 1.0));
+        float swirl = fbm3(vec2(vUv.x * 10.0 - uTime * 5.8, vUv.y * 5.5 - uTime * 2.8));
+        float ribs = 0.5 + 0.5 * sin(vUv.y * 28.0 - vUv.x * 12.0 - uTime * 14.0);
+        float band = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.15, vUv.y);
+        float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.25);
+        float a = clamp((swirl * 0.85 + ribs * 0.28 + rim * 0.30) * band * uOpacity, 0.0, 0.94);
+        if (a < 0.04) discard;
+        vec3 dustDark = vec3(0.24, 0.13, 0.06);
+        vec3 dustMid  = vec3(0.66, 0.42, 0.22);
+        vec3 dustGold = vec3(1.00, 0.78, 0.48);
+        vec3 col = mix(dustDark, dustMid, smoothstep(0.22, 0.62, swirl * 0.85 + ribs * 0.25));
+        col = mix(col, dustGold, smoothstep(0.58, 0.95, rim * 0.75 + swirl * 0.45));
         gl_FragColor = vec4(col, a);
+      }
+    `,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+}
+
+// 10b. Compact Fresnel Edge-Only Directional Jacket-Back Shock Cone (replaces giant white sphere!)
+export function createShockConeMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uTime:    { value: 0 },
+      uOpacity: { value: 0 },
+    },
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vN, vV;
+      void main() {
+        vUv = uv;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalize(normalMatrix * normal);
+        vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      ${NOISE_GLSL}
+      uniform float uTime, uOpacity;
+      varying vec2 vUv;
+      varying vec3 vN, vV;
+      void main() {
+        if (uOpacity < 0.01) discard;
+        float fres = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.85);
+        float streak = fbm3(vec2(vUv.x * 10.0, vUv.y * 6.0 - uTime * 16.0));
+        float tipFade = smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.12, vUv.y);
+        float a = clamp((fres * 0.92 + streak * 0.28) * tipFade * uOpacity, 0.0, 0.72);
+        if (a < 0.03) discard;
+        vec3 col = mix(vec3(1.0, 0.86, 0.62), vec3(1.0, 1.0, 1.0), fres);
+        gl_FragColor = vec4(col * 1.18, a);
       }
     `,
     transparent: true,
@@ -524,9 +567,15 @@ export const SakugaGradeImpactPostShader = {
       );
       col *= (1.0 - clamp((avgN - lC) * 2.2, 0.0, 1.0) * uAOStrength);
 
-      // Color-Script Grading: Golden Sunset vs Dark Teal-Black Emerald
-      vec3 sunsetGrade = col * vec3(1.10, 0.96, 0.84) + vec3(0.025, 0.008, -0.005);
-      vec3 emeraldGrade = col * vec3(0.76, 1.08, 1.04) + vec3(-0.01, 0.015, 0.02);
+      // Aspect-corrected radial coordinates so speed-lines & manga impact rays are circular (ZERO vertical jailbars!)
+      float aspect = uResolution.x / max(1.0, uResolution.y);
+      vec2 aDir = vec2(dir.x * aspect, dir.y);
+      float aDist = length(aDir);
+      float aAng = atan(aDir.y, aDir.x);
+
+      // Color-Script Grading: Rich Golden-Hour Amber Contrast vs Deep Dark Teal-Black Emerald
+      vec3 sunsetGrade = pow(max(col, vec3(0.0)), vec3(1.05)) * vec3(1.04, 0.92, 0.79);
+      vec3 emeraldGrade = pow(max(col, vec3(0.0)), vec3(1.12)) * vec3(0.68, 1.04, 1.00);
       col = mix(col, sunsetGrade, uSunsetWarm);
       col = mix(col, emeraldGrade, uEmeraldMode);
 
@@ -534,39 +583,40 @@ export const SakugaGradeImpactPostShader = {
       if (uSolarizeViolet > 0.02) {
         float gx = luma(texture2D(tDiffuse, vUv + vec2(2.0, 0.0) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(2.0, 0.0) * px).rgb);
         float gy = luma(texture2D(tDiffuse, vUv + vec2(0.0, 2.0) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(0.0, 2.0) * px).rgb);
-        float edge = smoothstep(0.05, 0.18, length(vec2(gx, gy)));
-        vec3 darkViolet = vec3(0.05, 0.01, 0.10);
-        vec3 neonViolet = vec3(0.86, 0.24, 1.00);
-        vec3 emeraldPop = vec3(0.32, 1.00, 0.65);
-        float greenMask = smoothstep(0.08, 0.28, col.g - max(col.r, col.b) * 0.82);
-        vec3 sol = mix(darkViolet, neonViolet, smoothstep(0.28, 0.78, lC) * 0.85 + edge * 0.95);
-        sol = mix(sol, emeraldPop * 1.45, greenMask);
+        float edge = smoothstep(0.06, 0.22, length(vec2(gx, gy)));
+        vec3 deepInk = vec3(0.02, 0.005, 0.06);
+        vec3 neonViolet = vec3(0.86, 0.22, 1.00);
+        vec3 emeraldPop = vec3(0.20, 1.00, 0.56);
+        float greenMask = smoothstep(0.10, 0.30, col.g - max(col.r, col.b) * 0.88);
+        float starRays = step(0.86, fract(sin(floor(aAng * 42.0) * 91.7) * 43758.5)) * smoothstep(0.08, 0.45, aDist);
+        vec3 sol = mix(deepInk, neonViolet, smoothstep(0.32, 0.85, lC) * 0.65 + edge * 0.90 + starRays * 0.22);
+        sol = mix(sol, emeraldPop * 1.35, greenMask);
         col = mix(col, sol, uSolarizeViolet);
       }
 
-      // Dynamic Anime Edge Speed-Lines on rapid rushes & punches
+      // Fine Tapered Anime Edge Speed-Lines (aspect-corrected, never chunky bars!)
       if (uSpeedLines > 0.02) {
-        float ang = atan(dir.y, dir.x);
-        float line = step(0.76, fract(sin(floor(ang * 44.0 + uTime * 18.0) * 91.7) * 43758.5));
-        float mask = smoothstep(0.26, 0.62, dist) * line * uSpeedLines;
-        vec3 streakCol = mix(vec3(1.0, 0.90, 0.72), vec3(0.50, 1.0, 0.84), uEmeraldMode);
-        col = mix(col, streakCol, clamp(mask * 0.58, 0.0, 0.65));
+        float fine = step(0.88, fract(sin(floor(aAng * 64.0 + uTime * 14.0) * 91.7) * 43758.5));
+        float mask = smoothstep(0.20, 0.52, aDist) * fine * uSpeedLines;
+        vec3 streakCol = mix(vec3(1.0, 0.88, 0.66), vec3(0.42, 1.0, 0.80), uEmeraldMode);
+        col = mix(col, streakCol, clamp(mask * 0.36, 0.0, 0.38));
       }
 
       // Cinematic Vignette
-      vec2 vd = dir * vec2(1.0, 1.10);
-      col *= (1.0 - smoothstep(0.36, 0.92, length(vd)) * uVignette);
+      vec2 vd = dir * vec2(1.0, 1.08);
+      col *= (1.0 - smoothstep(0.34, 0.92, length(vd)) * uVignette);
 
-      // 2-Frame High-Contrast B&W Manga Impact Flash (Super Cube / Elseworld signature!)
+      // Aspect-Corrected High-Contrast Manga Impact Flash (preserves Gary & Briggs silhouettes cleanly!)
       if (uImpactFlash > 0.5) {
-        float gx = luma(texture2D(tDiffuse, vUv + vec2(2.0, 0.0) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(2.0, 0.0) * px).rgb);
-        float gy = luma(texture2D(tDiffuse, vUv + vec2(0.0, 2.0) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(0.0, 2.0) * px).rgb);
-        float edge = smoothstep(0.05, 0.18, length(vec2(gx, gy)));
-        float bw = step(0.40, lC);
-        float ang = atan(dir.y, dir.x);
-        float rays = step(0.80, fract(sin(floor(ang * 36.0) * 91.7) * 43758.5)) * smoothstep(0.12, 0.44, dist);
-        float ink = max(bw * 0.88, max(edge, rays));
-        col = uImpactFlash > 1.5 ? vec3(1.0 - ink) : vec3(ink);
+        float gx = luma(texture2D(tDiffuse, vUv + vec2(2.5, 0.0) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(2.5, 0.0) * px).rgb);
+        float gy = luma(texture2D(tDiffuse, vUv + vec2(0.0, 2.5) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(0.0, 2.5) * px).rgb);
+        float edge = smoothstep(0.11, 0.28, length(vec2(gx, gy)));
+        // 3-stop manga charcoal/mid/white posterization (NEVER white-outs Gary!)
+        float tone = smoothstep(0.18, 0.72, lC);
+        float poster = tone < 0.32 ? 0.08 : (tone < 0.66 ? 0.42 : 0.92);
+        float rays = step(0.86, fract(sin(floor(aAng * 48.0) * 91.7) * 43758.5)) * smoothstep(0.12, 0.46, aDist);
+        float manga = clamp(poster * (1.0 - edge * 0.85) + rays * 0.55, 0.0, 1.0);
+        col = uImpactFlash > 1.5 ? vec3(1.0 - manga * 0.88) : vec3(manga);
       }
 
       col *= (1.0 - clamp(uFadeBlack, 0.0, 1.0));

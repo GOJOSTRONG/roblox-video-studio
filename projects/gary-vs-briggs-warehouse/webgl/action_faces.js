@@ -98,12 +98,24 @@ export function drawActionFace(ctx, charKey, exprA, exprB, blendU, t, opts = {})
     ctx.restore();
   }
 
-  // Dramatic scene lighting bounce on face (Act 4 Crimson Laser / Act 2 Violet Aura)
+  // Dramatic brow-shadow wash for Briggs' terrifying Neon Emerald Eye flare (1:02!)
+  if (P.emerald > 0.35) {
+    const sg = ctx.createLinearGradient(0, 110, 0, 340);
+    sg.addColorStop(0.0, `rgba(10,18,22,${0.76 * P.emerald})`);
+    sg.addColorStop(0.65, `rgba(10,22,26,${0.48 * P.emerald})`);
+    sg.addColorStop(1.0, 'rgba(10,18,22,0.0)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, 512, 512);
+  }
+
+  // Dramatic scene lighting bounce on face (Act 4 Crimson Laser — dramatic shadow + crisp red band!)
   if (crimsonTint > 0.02) {
-    const cg = ctx.createLinearGradient(0, 190, 0, 410);
-    cg.addColorStop(0, `rgba(255,34,68,${0.05 * crimsonTint})`);
-    cg.addColorStop(0.5, `rgba(255,38,76,${0.48 * crimsonTint})`);
-    cg.addColorStop(1, `rgba(180,14,42,${0.18 * crimsonTint})`);
+    ctx.fillStyle = `rgba(12,10,18,${0.58 * crimsonTint})`;
+    ctx.fillRect(0, 0, 512, 512);
+    const cg = ctx.createLinearGradient(0, 220, 0, 355);
+    cg.addColorStop(0.0, 'rgba(255,20,52,0.0)');
+    cg.addColorStop(0.45, `rgba(255,34,68,${0.46 * crimsonTint})`);
+    cg.addColorStop(1.0, 'rgba(160,10,32,0.0)');
     ctx.fillStyle = cg;
     ctx.fillRect(0, 0, 512, 512);
   }

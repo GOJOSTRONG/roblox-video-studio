@@ -63,6 +63,49 @@ FALLBACKS = {
 }
 
 
+def add_room_tone_wind(buf_l, buf_r, total_samples, t_start, t_end, gain=0.042):
+    """Continuous subtle golden-hour warehouse air-draft room tone (eliminates dead-air gaps before silence drop!)."""
+    dur = max(0.1, t_end - t_start)
+    cmd = [
+        "ffmpeg", "-v", "error", "-f", "lavfi",
+        "-i", f"anoisesrc=color=brown:sample_rate={SR}:duration={dur:.3f}:seed=42",
+        "-af", f"highpass=f=55,lowpass=f=480,afade=t=in:st=0:d=0.25,afade=t=out:st={max(0.05, dur - 0.25):.3f}:d=0.25",
+        "-ac", "2", "-ar", str(SR), "-f", "f32le", "pipe:1",
+    ]
+    raw = subprocess.check_output(cmd)
+    arr = array.array("f")
+    arr.frombytes(raw)
+    s0 = int(t_start * SR)
+    for i in range(len(arr) // 2):
+        idx = s0 + i
+        if 0 <= idx < total_samples:
+            buf_l[idx] += arr[i * 2] * gain
+            buf_r[idx] += arr[i * 2 + 1] * gain
+
+
+def decode_paint_splash_f32(max_dur=0.85):
+    """Synthesize a crisp wet liquid-bucket splash burst (filtered pink/white water splatter + droplet tail)."""
+    cmd = [
+        "ffmpeg", "-v", "error", "-f", "lavfi",
+        "-i", f"anoisesrc=color=pink:sample_rate={SR}:duration={max_dur:.3f}:seed=77",
+        "-af", (
+            "bandpass=f=1350:width_type=q:w=0.9,"
+            "aecho=0.8:0.65:22|48:0.42|0.25,"
+            f"afade=t=in:st=0:d=0.015,afade=t=out:st=0.14:d={max(0.1, max_dur - 0.14):.3f}:curve=exp"
+        ),
+        "-ac", "2", "-ar", str(SR), "-f", "f32le", "pipe:1",
+    ]
+    raw = subprocess.check_output(cmd)
+    arr = array.array("f")
+    arr.frombytes(raw)
+    peak = max((abs(x) for x in arr), default=0.0)
+    if peak > 1e-5:
+        s = 0.85 / peak
+        for i in range(len(arr)):
+            arr[i] *= s
+    return arr
+
+
 def decode_stereo_f32(path, pitch=1.0, max_dur=3.5):
     """Decode an audio clip to stereo float32 PCM at 48kHz with crisp pitch shift."""
     pitch = max(0.55, min(1.85, float(pitch)))
@@ -147,7 +190,11 @@ def main():
     buf_l = array.array("f", [0.0] * total_samples)
     buf_r = array.array("f", [0.0] * total_samples)
 
-    # 1. Subtle low-level driving cinematic combat tension beds (strictly SFX-forward!)
+    # 1. Subtle continuous warehouse sunset air-draft room tone (ZERO dead-air gaps outside 91.60-92.15s!)
+    add_room_tone_wind(buf_l, buf_r, total_samples, 0.0, 91.56, gain=0.045)
+    add_room_tone_wind(buf_l, buf_r, total_samples, 92.18, 101.35, gain=0.040)
+
+    # 1b. Subtle low-level driving cinematic combat tension beds (strictly SFX-forward!)
     war_drums = STUDIO_MAP["war_drums"]
     dark_drone = STUDIO_MAP["portal_drone"]
     # Act 1-3 tense distant percussion pulse
@@ -168,7 +215,10 @@ def main():
         t0 = float(cue["t"])
         ck = (key, pitch, max_dur)
         if ck not in cache:
-            cache[ck] = decode_stereo_f32(resolve_clip_path(key), pitch=pitch, max_dur=max_dur)
+            if key == "paint_splash":
+                cache[ck] = decode_paint_splash_f32(max_dur=max_dur)
+            else:
+                cache[ck] = decode_stereo_f32(resolve_clip_path(key), pitch=pitch, max_dur=max_dur)
         pcm = cache[ck]
         # Subtle alternating stereo pan (±16%) for dynamic spatial martial-arts energy
         pan = math.sin(idx * 1.73) * 0.16
@@ -211,7 +261,7 @@ def main():
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error", "-i", raw_wav,
-            "-af", "loudnorm=I=-14.0:TP=-1.2:LRA=8.0,alimiter=limit=0.87:level=disabled",
+            "-af", "loudnorm=I=-14.0:TP=-1.5:LRA=8.0,alimiter=limit=0.84:level=disabled",
             "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", norm_wav,
         ],
         check=True,
