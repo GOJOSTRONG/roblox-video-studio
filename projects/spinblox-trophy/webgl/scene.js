@@ -934,7 +934,8 @@ function updateSceneAt(t) {
     // CLUE #3: Briggs panics, SETS THE GOLDEN TROPHY DOWN ON THE MARBLE ALTAR, smashes button, throws BOTH arms wide!
     placeTrophy(ALTAR_X, ALTAR_TOP_Y, ALTAR_Z, 0.0, 0.48);
 
-    briggsRig.root.position.set(lerp(BRIGGS_POD_X, 1.35, smoothstep(0.1, 0.55, u)), STAGE_Y, lerp(-0.35, 0.45, smoothstep(0.1, 0.55, u)));
+    const walkToCenter = smoothstep(0.42, 0.65, u);
+    briggsRig.root.position.set(lerp(BRIGGS_POD_X, 1.35, walkToCenter), STAGE_Y, lerp(-0.35, 0.45, walkToCenter));
     briggsRig.root.rotation.set(0, -0.18, 0);
 
     if (!pressed) {
@@ -985,7 +986,7 @@ function updateSceneAt(t) {
       activeMatchTime = matchTimeline ? (matchTimeline.koTime || 16.0) + 0.4 : 16.0;
       camPos.set(0, STAGE_Y + 3.0, 6.75);
       camLook.set(0, STAGE_Y + 0.6, -0.4);
-      activeSubjectPos.set(BRIGGS_POD_X, STAGE_Y + 1.6, -0.35);
+      activeSubjectPos.set(0, STAGE_Y + 1.65, -0.35);
     } else {
       // Frame empty-handed gloating Briggs in foreground with Golden Trophy clearly unattended on altar behind him!
       const gu = (u - 0.44) / 0.56;
