@@ -253,11 +253,11 @@ export const COMBAT_POSES = {
   },
   // 23b. Forced-Perspective Camera-Straight Right Fist Punch (Act 5 1:27.5–1:28.8!)
   cameraFistCharge: {
-    pelvisY: -0.22, pelvisR: [0.16, 0.22, 0.0], lowerTorso: [0.10, 0.14, 0.0], upperTorso: [0.14, 0.22, 0.0],
-    head: [-0.14, -0.22, 0.0],
-    shL: [0.58, 0.24, 0.34], elL: [-1.52, 0, 0], shR: [-1.56, 0.14, -0.04], elR: [-0.04, 0, 0],
-    hipL: [-0.62, 0.10, 0.10], kneeL: [0.78, 0, 0], ankleL: [-0.16, 0, 0],
-    hipR: [0.54, -0.10, -0.10], kneeR: [0.34, 0, 0], ankleR: [0.20, 0, 0],
+    pelvisY: -0.18, pelvisR: [0.04, 0.14, 0.0], lowerTorso: [0.04, 0.08, 0.0], upperTorso: [0.06, 0.14, 0.0],
+    head: [-0.06, -0.14, 0.0],
+    shL: [0.58, 0.24, 0.34], elL: [-1.52, 0, 0], shR: [-1.86, -0.06, -0.05], elR: [-0.04, 0, 0],
+    hipL: [-0.56, 0.10, 0.10], kneeL: [0.70, 0, 0], ankleL: [-0.14, 0, 0],
+    hipR: [0.48, -0.10, -0.10], kneeR: [0.30, 0, 0], ankleR: [0.18, 0, 0],
   },
   // 24. KO Oil-Drum Collapsed Slump (1:40.5–1:41.7)
   koOilDrumSlump: {

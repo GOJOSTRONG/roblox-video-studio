@@ -273,16 +273,16 @@ export function createShockwaveRingMaterial(hexColor = 0xff5a2c) {
         if (d > 1.0) discard;
         float band = 0.0;
         if (uRings > 2.0) {
-          float r1 = smoothstep(0.24, 0.30, d) * smoothstep(0.38, 0.32, d);
-          float r2 = smoothstep(0.52, 0.59, d) * smoothstep(0.68, 0.61, d);
-          float r3 = smoothstep(0.80, 0.88, d) * smoothstep(1.00, 0.91, d);
+          float r1 = smoothstep(0.26, 0.30, d) * smoothstep(0.35, 0.31, d);
+          float r2 = smoothstep(0.55, 0.59, d) * smoothstep(0.64, 0.60, d);
+          float r3 = smoothstep(0.84, 0.89, d) * smoothstep(0.98, 0.92, d);
           band = max(r1, max(r2, r3));
         } else {
-          band = smoothstep(0.60, 0.84, d) * smoothstep(1.0, 0.88, d);
+          band = smoothstep(0.84, 0.92, d) * smoothstep(1.0, 0.95, d);
         }
-        float a = band * uOpacity;
+        float a = clamp(band * uOpacity * 0.72, 0.0, 0.72);
         if (a < 0.02) discard;
-        gl_FragColor = vec4(mix(uColor, vec3(1.0), band * 0.45) * 2.1, a);
+        gl_FragColor = vec4(mix(uColor, vec3(1.0), band * 0.35) * 1.45, a);
       }
     `,
     transparent: true,
@@ -606,17 +606,17 @@ export const SakugaGradeImpactPostShader = {
       vec2 vd = dir * vec2(1.0, 1.08);
       col *= (1.0 - smoothstep(0.34, 0.92, length(vd)) * uVignette);
 
-      // Aspect-Corrected High-Contrast Manga Impact Flash (preserves Gary & Briggs silhouettes cleanly!)
+      // Aspect-Corrected High-Contrast Stark Black-and-White Manga Ink Impact Flash!
       if (uImpactFlash > 0.5) {
         float gx = luma(texture2D(tDiffuse, vUv + vec2(2.5, 0.0) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(2.5, 0.0) * px).rgb);
         float gy = luma(texture2D(tDiffuse, vUv + vec2(0.0, 2.5) * px).rgb) - luma(texture2D(tDiffuse, vUv - vec2(0.0, 2.5) * px).rgb);
-        float edge = smoothstep(0.11, 0.28, length(vec2(gx, gy)));
-        // 3-stop manga charcoal/mid/white posterization (NEVER white-outs Gary!)
-        float tone = smoothstep(0.18, 0.72, lC);
-        float poster = tone < 0.32 ? 0.08 : (tone < 0.66 ? 0.42 : 0.92);
-        float rays = step(0.86, fract(sin(floor(aAng * 48.0) * 91.7) * 43758.5)) * smoothstep(0.12, 0.46, aDist);
-        float manga = clamp(poster * (1.0 - edge * 0.85) + rays * 0.55, 0.0, 1.0);
-        col = uImpactFlash > 1.5 ? vec3(1.0 - manga * 0.88) : vec3(manga);
+        float edge = smoothstep(0.09, 0.24, length(vec2(gx, gy)));
+        // Stark 3-stop pure-black ink / charcoal / blinding-white posterization!
+        float tone = smoothstep(0.22, 0.68, lC);
+        float poster = tone < 0.40 ? 0.02 : (tone < 0.68 ? 0.22 : 0.98);
+        float rays = step(0.84, fract(sin(floor(aAng * 52.0) * 91.7) * 43758.5)) * smoothstep(0.10, 0.44, aDist);
+        float manga = clamp(poster * (1.0 - edge * 0.96) + rays * 0.68, 0.0, 1.0);
+        col = uImpactFlash > 1.5 ? vec3(1.0 - manga * 0.94) : vec3(manga);
       }
 
       col *= (1.0 - clamp(uFadeBlack, 0.0, 1.0));

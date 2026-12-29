@@ -190,6 +190,9 @@ function makeContactShadowDisc() {
 
 const warehouseGroup = new THREE.Group();
 scene.add(warehouseGroup);
+const structuralPillars = [];
+const _sightRaycaster = new THREE.Raycaster();
+const _sightDirTmp = new THREE.Vector3();
 
 const floorMat = new THREE.MeshStandardMaterial({ map: makeConcreteFloorTex(), roughness: 0.84, metalness: 0.04 });
 const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(60, 44), floorMat);
@@ -870,13 +873,13 @@ function updateSceneAt(rawT) {
       shockRingMesh.visible = true; shockRingMesh.position.set(-1.55, 1.35, 0.1);
       shockRingMesh.lookAt(camera.position);
       const su = clamp((rawT - 0.46) / 0.48, 0, 1);
-      shockRingMesh.scale.setScalar(0.35 + su * 1.9);
+      shockRingMesh.scale.setScalar(0.35 + su * 1.45);
       shockRingMat.uniforms.uColor.value.setHex(0xff9c38);
-      shockRingMat.uniforms.uOpacity.value = 1.0 - su;
+      shockRingMat.uniforms.uOpacity.value = 0.85 * (1.0 - su);
       shockRingMat.uniforms.uRings.value = 1.0;
       placeBurstSwarm(brickSwarm, [-1.6, 1.0, 0], rawT - 0.46, 0.92, 22, 4.5, 3.2, 8, 0.85);
     }
-    setCamera([lerp(-2.2, 0.6, u), lerp(1.05, 2.25, u), lerp(4.8, 7.6, u)], [lerp(-1.2, 0.2, u), 1.45, 0], 54, -0.06 * (1 - u), hs.active ? 0.14 : 0, rawT);
+    setCamera([lerp(-2.0, 0.2, u), lerp(1.38, 2.15, u), lerp(7.4, 8.2, u)], [lerp(-1.95, 0.0, u), 1.48, 0], 54, -0.05 * (1 - u), hs.active ? 0.14 : 0, rawT);
 
   } else if (rawT < 3.60) {
     // Shot 02: Wide warehouse establishing -> Gary blasts left crashing back-first into brick wall!
@@ -929,9 +932,9 @@ function updateSceneAt(rawT) {
 
     attachVioletToBriggsArm = true;
     violetAuraMesh.visible = true;
-    violetAuraMesh.scale.set(0.72, 0.72, 0.72);
+    violetAuraMesh.scale.set(1.58, 0.96, 1.58);
     violetAuraMat.uniforms.uTime.value = rawT;
-    violetAuraMat.uniforms.uOpacity.value = smoothstep(0.08, 0.35, u) * 0.96;
+    violetAuraMat.uniforms.uOpacity.value = smoothstep(0.08, 0.35, u) * 0.98;
     violetAuraMat.uniforms.uMagMix.value = Math.sin(smoothstep(0.32, 0.95, u) * Math.PI);
     fxLightA.position.set(bPos[0] - 0.55, 2.05, 1.1);
     fxLightA.color.setHex(violetAuraMat.uniforms.uMagMix.value > 0.5 ? 0xff2c88 : 0xb838ff);
@@ -991,10 +994,10 @@ function updateSceneAt(rawT) {
     bExpr = 'smirk_cocky';
     bFaceOpts = { ...bFaceOpts, violetTint: 0.55 };
 
-    // Glowing violet aura tightly wrapped onto Briggs' slicing forearm!
+    // Glowing violet aura visibly wrapped OUTSIDE Briggs' slicing forearm!
     attachVioletToBriggsArm = true;
     violetAuraMesh.visible = true;
-    violetAuraMesh.scale.set(0.50, 0.55, 0.50);
+    violetAuraMesh.scale.set(1.42, 0.84, 1.42);
     violetAuraMat.uniforms.uTime.value = rawT;
     violetAuraMat.uniforms.uOpacity.value = 0.92;
     violetAuraMat.uniforms.uMagMix.value = smoothstep(17.2, 17.6, t);
@@ -1055,9 +1058,9 @@ function updateSceneAt(rawT) {
       bPos = [2.2, 0, 0]; bPoseA = 'lyingUpKick'; bPoseB = 'guardStance'; bU = smoothstep(0.45, 0.95, bu);
       shockWhiteMesh.visible = rawT < 21.45;
       shockWhiteMesh.position.set(1.1, 1.6, 0.2); shockWhiteMesh.lookAt(camera.position);
-      shockWhiteMesh.scale.setScalar(0.3 + clamp((rawT - 20.95) / 0.5, 0, 1) * 1.8);
-      shockWhiteMat.uniforms.uOpacity.value = 1.0 - clamp((rawT - 20.95) / 0.5, 0, 1);
-      setCamera([lerp(0.6, -2.5, bu), 1.75, 6.8], [lerp(0.8, -3.2, bu), 1.7, 0], 54, -0.07, hs.active ? 0.14 : 0, rawT);
+      shockWhiteMesh.scale.setScalar(0.32 + clamp((rawT - 20.95) / 0.5, 0, 1) * 1.45);
+      shockWhiteMat.uniforms.uOpacity.value = 0.82 * (1.0 - clamp((rawT - 20.95) / 0.5, 0, 1));
+      setCamera([lerp(0.85, -1.6, bu), 1.78, 8.6], [lerp(0.95, -2.0, bu), 1.62, 0], 54, -0.06, hs.active ? 0.14 : 0, rawT);
     } else {
       const su = clamp((t - 22.35) / 2.65, 0, 1);
       gPos = [lerp(-4.2, -5.8, easeOutCubic(Math.min(1, su * 2.2))), 0, 0];
@@ -1083,8 +1086,8 @@ function updateSceneAt(rawT) {
       bPoseA = 'violetForearmRaise'; bPoseB = 'cqcStrikeB'; bU = cu; bExpr = 'grit_teeth';
       violetAuraMesh.visible = true;
       attachVioletToBriggsArm = true;
-      violetAuraMesh.scale.setScalar(0.65);
-      violetAuraMat.uniforms.uTime.value = rawT; violetAuraMat.uniforms.uOpacity.value = 0.88;
+      violetAuraMesh.scale.set(1.45, 0.85, 1.45);
+      violetAuraMat.uniforms.uTime.value = rawT; violetAuraMat.uniforms.uOpacity.value = 0.90;
       violetAuraMat.uniforms.uMagMix.value = 0.2;
       fxLightA.position.set(bPos[0] - 0.5, 1.9, 1.2); fxLightA.color.setHex(0xb838ff); fxLightA.intensity = 4.2;
     } else if (t < 28.00) {
@@ -1186,8 +1189,8 @@ function updateSceneAt(rawT) {
       paintSplashMat.uniforms.uOpacity.value = 0.95;
       if (propBucket) { propBucket.position.set(2.55, 0.25, -0.45); propBucket.rotation.set(1.45, 0.5, 1.35); }
       if (propChair) {
-        const fly = smoothstep(0.18, 0.96, cu);
-        propChair.position.set(lerp(1.95, 0.25, fly), lerp(1.72, 1.55, fly) + Math.sin(fly * Math.PI) * 0.45, 0.25);
+        const fly = smoothstep(0.05, 0.88, cu);
+        propChair.position.set(lerp(1.95, 0.18, fly), lerp(1.68, 1.52, fly) + Math.sin(fly * Math.PI) * 0.58, 0.28);
         propChair.rotation.set(fly * 3.8, -0.45, fly * 4.5);
       }
       setCamera([0.55, 1.68, 8.8], [0.55, 1.48, 0], 54, 0, 0, rawT);
@@ -1317,17 +1320,17 @@ function updateSceneAt(rawT) {
     const u = clamp((t - 53.80) / 1.20, 0, 1);
     gPos = [-1.45, 0, 0.55]; gYaw = Math.PI * 0.32; gPoseA = 'guardStance'; gExpr = 'shock_wide';
     if (u < 0.55) {
-      // Planted inverted hand physically contacting step-ladder top cap (Y=2.17m at [0,0,-2.5] -> pelvis at Y=3.65m)!
-      bPos = [0.0, 3.58, -2.42]; bYaw = 0;
+      // Planted inverted palm physically pressed onto step-ladder top cap (Y=2.17m at [0,0,-2.5] -> pelvis at Y=3.14m)!
+      bPos = [0.0, 3.14, -2.42]; bYaw = 0;
       bPoseA = 'ceilingOneHandstand'; bOpts = { airborne: true }; briggsAirborne = true;
       bExpr = 'smirk_cocky';
     } else {
       const du = (u - 0.55) / 0.45;
-      bPos = [lerp(0.0, 0.25, du), lerp(3.58, 0.35, du * du), lerp(-2.42, 0.25, du)];
+      bPos = [lerp(0.0, 0.25, du), lerp(3.14, 0.35, du * du), lerp(-2.42, 0.25, du)];
       bPoseA = 'ceilingOneHandstand'; bPoseB = 'divingPunch'; bU = du;
       bOpts = { airborne: true }; briggsAirborne = true; bExpr = 'battle_scream';
     }
-    setCamera([-0.35, 1.95, 8.2], [-0.35, 2.35, -1.6], 54, 0.04, 0, rawT);
+    setCamera([-0.35, 1.92, 8.2], [-0.35, 2.22, -1.6], 54, 0.04, 0, rawT);
 
   } else if (rawT < 61.40) {
     // Shot 16: SIGNATURE SAKUGA #5 — 360-Orbit Wing Chun CQC Flurry (clean ±0.86m spacing, ZERO ladder occlusion!)
@@ -1410,19 +1413,19 @@ function updateSceneAt(rawT) {
   //                          EMERALD CRESCENT BLADES -> CUBE GAUNTLET -> SUNSET RETURN
   // =========================================================================
   } else if (rawT < 72.30) {
-    // Shot 19: Pitch-dark face lit ONLY by razor-bright 9cm Crimson Laser Wire slicing diagonally across Gary's wide eyes!
+    // Shot 19: Pitch-dark face lit ONLY by razor-thin Crimson Laser Wire slicing diagonally across Gary's wide eyes!
     gPos = [7.2, 0, 0]; gYaw = -Math.PI * 0.16;
     gPoseA = 'tenseGlareLow'; gExpr = 'shock_wide';
-    gFaceOpts = { ...gFaceOpts, crimsonTint: 1.0 };
+    gFaceOpts = { ...gFaceOpts, crimsonTint: 0.32 };
     bPos = [-3.2, 0, 0]; bYaw = Math.PI * 0.35;
     bPoseA = 'twoFingerSlice'; bExpr = 'smirk_cocky';
 
     crimsonWhipMat.uniforms.uTime.value = rawT; crimsonWhipMat.uniforms.uOpacity.value = 1.0;
-    fxLightCrimson.position.set(6.8, 2.22, 1.35); fxLightCrimson.intensity = 3.2;
+    fxLightCrimson.position.set(6.8, 2.02, 1.35); fxLightCrimson.intensity = 1.5;
 
     if (t < 70.75) {
-      // Crisp 9cm glowing crimson laser beam right in front of Gary's face!
-      placeBeamBetween(crimsonWhipMesh, [5.4, 2.02, 0.95], [9.0, 2.42, 0.95], 0.095);
+      // Razor-sharp 5.5cm glowing crimson laser wire slicing diagonally across Gary's nose/lower eyes!
+      placeBeamBetween(crimsonWhipMesh, [5.4, 2.26, 0.72], [9.0, 2.52, 0.72], 0.055);
       setCamera([6.65, 2.28, 2.55], [7.20, 2.26, 0.0], 42, -0.05, 0.012, rawT);
     } else {
       placeBeamBetween(crimsonWhipMesh, [-2.3, 1.98, 0.25], [4.6, 0.85, 0.0], 0.085);
@@ -1500,7 +1503,7 @@ function updateSceneAt(rawT) {
       eb.mat.uniforms.uTime.value = rawT; eb.mat.uniforms.uOpacity.value = 0.86;
     }
     fxLightB.position.set(gx, 2.2, 2.4); fxLightB.color.setHex(0x28ffa8); fxLightB.intensity = 4.2;
-    setCamera([gx - 1.2, 1.55, 6.4], [gx, 1.35, 0], 54, -0.05, 0.025, rawT);
+    setCamera([gx - 0.15, 1.52, 7.2], [gx, 1.35, 0], 54, -0.05, 0.025, rawT);
 
   } else if (rawT < 83.20) {
     // Shot 22: SUNSET RESTORATION — Framed cleanly showing Briggs + taut crimson wire + tumbling Oni Puppet!
@@ -1511,11 +1514,11 @@ function updateSceneAt(rawT) {
 
     if (propOni) {
       propOni.visible = true;
-      const arc = evalBounceArc(t, 81.50, 1.65, [-1.8, 0.8, 0], [-5.4, 0.2, 0], 2.0, 1, 0.45);
-      propOni.position.set(arc.x, arc.y, arc.z);
+      const arc = evalBounceArc(t, 81.50, 1.65, [-1.8, 0.95, 0], [-5.4, 0.55, 0], 2.1, 1, 0.48);
+      propOni.position.set(arc.x, arc.y + 0.25, arc.z);
       propOni.rotation.set(u * 12.0, Math.PI / 2, u * 9.5);
       crimsonWhipMat.uniforms.uTime.value = rawT; crimsonWhipMat.uniforms.uOpacity.value = 0.95;
-      placeBeamBetween(crimsonWhipMesh, [bPos[0] + 0.6, 1.9, 0], [arc.x, arc.y + 0.6, 0], 0.08);
+      placeBeamBetween(crimsonWhipMesh, [bPos[0] + 0.6, 1.9, 0], [arc.x, arc.y + 0.85, 0], 0.075);
     }
     placeBurstSwarm(brickSwarm, [-4.4, 0.5, 0], rawT - 81.5, 1.7, 22, 4.5, 2.2, 8.0, 0.85);
     setCamera([lerp(-3.5, -4.8, u), 1.85, 8.2], [lerp(-3.6, -5.0, u), 1.35, 0], 54, 0.04, 0, rawT);
@@ -1546,11 +1549,11 @@ function updateSceneAt(rawT) {
       gExpr = ru < 0.42 ? 'grit_teeth' : 'battle_scream';
       speedDomeMesh.visible = true; speedDomeMesh.position.set(1.8, 2.2, -2.6);
       speedDomeMat.uniforms.uTime.value = rawT; speedDomeMat.uniforms.uOpacity.value = 0.98;
-      setCamera([1.45, 2.26, lerp(2.65, 2.28, ru)], [1.80, 2.22, 0], 42, -0.05, 0.02, rawT);
+      setCamera([1.82, 2.24, lerp(2.70, 2.38, ru)], [1.80, 2.22, 0], 42, -0.04, 0.02, rawT);
     }
 
   } else if (rawT < 88.80) {
-    // Shot 24: Briggs Foreshortened Fist Punch STRAIGHT INTO 66-deg Camera Lens + Swinging Gold Medallion!
+    // Shot 24: Briggs Foreshortened Fist Punch STRAIGHT INTO 68-deg Camera Lens + Swinging Chest Medallion!
     const u = clamp((t - 86.20) / 2.60, 0, 1);
     gPos = [6.5, 0, -3.0];
     bPos = [-1.6, 0.25 * (1 - u), 0]; bYaw = 0.0;
@@ -1562,30 +1565,31 @@ function updateSceneAt(rawT) {
     speedDomeMat.uniforms.uTime.value = rawT; speedDomeMat.uniforms.uOpacity.value = 0.98;
 
     if (propMedallion) {
-      propMedallion.visible = true; propMedallion.scale.setScalar(0.95);
-      propMedallion.position.set(-1.45, 1.92 + Math.sin(u * Math.PI) * 0.25, 0.72);
-      propMedallion.rotation.set(0.35, 0.2, -0.4);
+      // Swinging cleanly off Briggs' chest below his chin (NEVER blocking his eyes or nose!)
+      propMedallion.visible = true; propMedallion.scale.setScalar(0.68);
+      propMedallion.position.set(-1.50, 1.56 + Math.sin(u * Math.PI) * 0.12, 0.56);
+      propMedallion.rotation.set(0.25, 0.15, -0.35);
     }
     if (u < 0.36) {
       setCamera([-1.55, 2.26, 2.45], [-1.6, 2.22, 0], 42, 0.05, 0.02, rawT);
     } else {
       const pu = (u - 0.36) / 0.64;
-      // Camera directly in front of Briggs' driving foreshortened right fist!
-      setCamera([-1.25, 1.95, lerp(2.85, 1.92, pu)], [-1.60, 1.98, 0], 66, -0.07, 0.035, rawT);
+      // Wide 68-deg lens aimed directly down Briggs' hurtling foreshortened right fist barrel!
+      setCamera([-1.78, 1.94, lerp(2.65, 1.72, pu)], [-1.60, 2.02, 0], 68, -0.06, 0.035, rawT);
     }
 
   } else if (rawT < 90.80) {
     // Shot 25: SIGNATURE SAKUGA #6 — Mutual Cross-Punch -> Compact Translucent Fresnel Jacket Back-Bulge Cone!
     if (t < 89.65) {
-      gPos = [-0.90 + vib, 0, 0]; gYaw = Math.PI / 2; gPoseA = 'dragonPunchImpact'; gExpr = 'battle_scream';
-      bPos = [0.90 - vib, 0, 0];  bYaw = -Math.PI / 2; bPoseA = 'dragonPunchImpact'; bExpr = 'battle_scream';
+      gPos = [-1.06 + vib, 0, 0]; gYaw = Math.PI / 2; gPoseA = 'dragonPunchImpact'; gExpr = 'battle_scream';
+      bPos = [1.06 - vib, 0, 0];  bYaw = -Math.PI / 2; bPoseA = 'dragonPunchImpact'; bExpr = 'battle_scream';
       shockWhiteMesh.visible = true; shockWhiteMesh.position.set(0, 1.65, 0.2);
       shockWhiteMesh.lookAt(camera.position);
       const su = clamp((rawT - 88.80) / 0.85, 0, 1);
-      shockWhiteMesh.scale.setScalar(0.55 + su * 2.0);
-      shockWhiteMat.uniforms.uOpacity.value = 1.0 - su * 0.6;
+      shockWhiteMesh.scale.setScalar(0.55 + su * 1.45);
+      shockWhiteMat.uniforms.uOpacity.value = 0.72 * (1.0 - su * 0.5);
       placeBurstSwarm(sparkSwarm, [0, 1.68, 0.2], rawT - 88.80, 0.85, 30, 4.0, 2.5, 12, 0.95);
-      setCamera([0.0, 1.65, 5.8], [0.0, 1.62, 0], 54, 0, hs.active ? 0.16 : 0.03, rawT);
+      setCamera([0.0, 1.65, 6.6], [0.0, 1.62, 0], 54, 0, hs.active ? 0.16 : 0.03, rawT);
     } else if (t < 90.30) {
       // Compact translucent Fresnel directional shock cone erupting cleanly from Gary's back (ZERO white beachball!)
       const bu = clamp((t - 89.65) / 0.65, 0, 1);
@@ -1636,10 +1640,10 @@ function updateSceneAt(rawT) {
       bPoseA = 'launchedAir'; bOpts = { airborne: true }; briggsAirborne = true;
       bExpr = 'shock_wide';
       shockWhiteMesh.visible = true; shockWhiteMesh.position.set(0.25, 1.72, 0.35);
-      shockWhiteMesh.lookAt(camera.position); shockWhiteMesh.scale.setScalar(0.45 + iu * 1.9);
-      shockWhiteMat.uniforms.uOpacity.value = 0.90 * (1.0 - iu * 0.5);
+      shockWhiteMesh.lookAt(camera.position); shockWhiteMesh.scale.setScalar(0.42 + iu * 1.38);
+      shockWhiteMat.uniforms.uOpacity.value = 0.72 * (1.0 - iu * 0.45);
       placeBurstSwarm(sparkSwarm, [0.25, 1.75, 0.25], rawT - 92.95, 0.65, 34, 4.2, 2.8, 14, 1.0);
-      setCamera([0.20, 1.88, 4.6], [0.25, 1.82, 0], 52, -0.07, hs.active ? 0.16 : 0.05, rawT);
+      setCamera([0.20, 1.88, 5.4], [0.25, 1.82, 0], 52, -0.06, hs.active ? 0.16 : 0.05, rawT);
     }
 
   } else if (rawT < 96.80) {
@@ -1677,7 +1681,7 @@ function updateSceneAt(rawT) {
       }
       placeBurstSwarm(sparkSwarm, [0.35, 2.15, 0.65], rawT - 95.35, 1.2, 24, 2.6, 2.0, 9, 0.72);
     }
-    setCamera([0.25, 1.78, 6.8], [0.25, 1.78, 0], 54, -0.04, 0, rawT);
+    setCamera([0.50, 1.85, 7.6], [0.42, 1.82, 0], 54, -0.04, 0, rawT);
 
   } else {
     // Shot 28: SUPERSONIC SHOCK-CONE LAUNCH -> FLOOR-SKIPPING BOUNCE -> 5-BARREL STEEL OIL-DRUM KO (ZERO LEG CLIP!)
@@ -1751,8 +1755,8 @@ function updateSceneAt(rawT) {
   }
   if (attachEmeraldEyesToBriggs && briggsRig.bones.head) {
     briggsRig.root.updateMatrixWorld(true);
-    _vWorldTmpA.set(-0.18, 0.24, 0.62); briggsRig.bones.head.localToWorld(_vWorldTmpA);
-    _vWorldTmpB.set(+0.18, 0.24, 0.62); briggsRig.bones.head.localToWorld(_vWorldTmpB);
+    _vWorldTmpA.set(-0.16, 0.56, 0.54); briggsRig.bones.head.localToWorld(_vWorldTmpA);
+    _vWorldTmpB.set(+0.16, 0.56, 0.54); briggsRig.bones.head.localToWorld(_vWorldTmpB);
     emeraldEyeFlareL.visible = emeraldEyeFlareR.visible = true;
     emeraldEyeFlareL.position.copy(_vWorldTmpA); emeraldEyeFlareL.lookAt(camera.position);
     emeraldEyeFlareR.position.copy(_vWorldTmpB); emeraldEyeFlareR.lookAt(camera.position);
@@ -1808,6 +1812,21 @@ function auditSightlineAndRigs(t) {
   if (distXZ < 0.88 && dy < 1.2) {
     issues.push(`GHOST_OVERLAP(gary+briggs:${distXZ.toFixed(2)}m)`);
   }
+  // Camera-to-target sightline raycast guard against ALL structural warehouse pillars!
+  if (structuralPillars.length > 0) {
+    _sightDirTmp.copy(lastCamTarget).sub(camera.position);
+    const camToTargetDist = _sightDirTmp.length();
+    if (camToTargetDist > 0.5) {
+      _sightDirTmp.divideScalar(camToTargetDist);
+      _sightRaycaster.set(camera.position, _sightDirTmp);
+      _sightRaycaster.near = 0.05;
+      _sightRaycaster.far = Math.max(0.1, camToTargetDist - 0.35);
+      const hits = _sightRaycaster.intersectObjects(structuralPillars, true);
+      if (hits.length > 0) {
+        issues.push(`CAMERA_OCCLUDED(pillar@${hits[0].distance.toFixed(2)}m)`);
+      }
+    }
+  }
   return { clear: issues.length === 0, reason: issues.join('; ') };
 }
 
@@ -1842,15 +1861,16 @@ async function init() {
       loadGlb('/assets/props/prop_oil_drum_dented_v12.glb'),
     ]);
 
-    // 1. Tile 12 structural concrete warehouse pillars along Z = -5.6 and Z = +6.8 (clear fight lane!)
+    // 1. Tile 12 structural concrete warehouse pillars along Z = -5.6 and Z = +12.2 (behind EVERY camera in all 28 shots!)
     propPillar = pillarGlb;
     const pillarXs = [-14, -8, -2, 4, 10, 14];
     for (const px of pillarXs) {
-      for (const pz of [-5.6, 6.8]) {
+      for (const pz of [-5.6, 12.2]) {
         const p = pillarGlb.clone(true);
         p.position.set(px, 0, pz);
         enableShadows(p, true, true);
         warehouseGroup.add(p);
+        structuralPillars.push(p);
       }
     }
     // Falling cracked concrete column for Act 3 wall-run (0:30.5–0:31.5)
@@ -1978,7 +1998,7 @@ async function init() {
         ['11 Low Sweep Launch',     28.18],
         ['12 Pillar Wall-Run',      31.05],
         ['13 Breakdance Chair Kick',35.22],
-        ['14 Paint Splash+Throw',   35.95],
+        ['14 Paint Splash+Throw',   36.35],
         ['15 Chair Punch Shatter',  37.30],
         ['16 Sand-Wave Blind Kick', 40.65],
         ['17 Briggs Dust-Squint',   42.50],
