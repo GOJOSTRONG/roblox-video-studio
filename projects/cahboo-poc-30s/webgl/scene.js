@@ -334,51 +334,51 @@ function buildAtticWorkshopArchitecture() {
   // Warm baseboard trim
   addBox(13.4, 0.42, 0.22, 0.0, 0.21, -6.24, darkOak);
 
-  // Hanging Cozy Iron Workshop Chandelier (subtle top-frame depth!)
-  const chain = addBox(0.08, 1.5, 0.08, 0, 6.75, -1.2, new THREE.MeshStandardMaterial({ color: '#2b2d38', metalness: 0.85, roughness: 0.35 }));
+  // Hanging Cozy Iron Workshop Chandelier (raised high & back so it frames ceiling cleanly — never a halo on Gary!)
+  addBox(0.08, 1.4, 0.08, 0, 7.85, -3.5, new THREE.MeshStandardMaterial({ color: '#2b2d38', metalness: 0.85, roughness: 0.35 }));
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(1.15, 0.06, 12, 28),
     new THREE.MeshStandardMaterial({ color: '#323442', metalness: 0.85, roughness: 0.32 })
   );
   ring.rotation.x = Math.PI / 2;
-  ring.position.set(0, 6.05, -1.2);
+  ring.position.set(0, 7.15, -3.5);
   grp.add(ring);
   const flameMat = new THREE.MeshBasicMaterial({ color: '#ffdf78' });
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
     const f = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.22, 8), flameMat);
-    f.position.set(Math.cos(a) * 1.15, 6.24, -1.2 + Math.sin(a) * 1.15);
+    f.position.set(Math.cos(a) * 1.15, 7.34, -3.5 + Math.sin(a) * 1.15);
     grp.add(f);
   }
 
   // 3. OUTSIDE SUNSET SKY BACKDROP + 3D MEDIEVAL MAGIC ACADEMY CASTLE VISTA!
   const skyPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(46, 32),
+    new THREE.PlaneGeometry(42, 26),
     new THREE.MeshBasicMaterial({ map: makeSunsetSkyTexture(), fog: false })
   );
-  skyPlane.position.set(0, 7.5, -36);
+  skyPlane.position.set(0, 6.2, -26);
   grp.add(skyPlane);
 
-  const castleStone = new THREE.MeshStandardMaterial({ color: '#6e5266', roughness: 0.82, fog: false });
-  const castleRoof = new THREE.MeshStandardMaterial({ color: '#283654', roughness: 0.65, fog: false });
+  const castleStone = new THREE.MeshStandardMaterial({ color: '#58405c', roughness: 0.84, fog: false });
+  const castleRoof = new THREE.MeshStandardMaterial({ color: '#1d2b4e', roughness: 0.65, fog: false });
   const winGlow = new THREE.MeshBasicMaterial({ color: '#ffe48a', fog: false });
 
   const addTower = (tx, tz, r, h, coneH) => {
     const t = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r, h, 16), castleStone);
-    t.position.set(tx, h * 0.5 - 3.5, tz);
+    t.position.set(tx, h * 0.5 - 2.2, tz);
     grp.add(t);
     const roof = new THREE.Mesh(new THREE.ConeGeometry(r * 1.24, coneH, 16), castleRoof);
-    roof.position.set(tx, h - 3.5 + coneH * 0.5, tz);
+    roof.position.set(tx, h - 2.2 + coneH * 0.5, tz);
     grp.add(roof);
-    const w = new THREE.Mesh(new THREE.BoxGeometry(r * 0.42, r * 0.68, 0.12), winGlow);
-    w.position.set(tx, h * 0.72 - 3.5, tz + r);
+    const w = new THREE.Mesh(new THREE.BoxGeometry(r * 0.36, r * 0.62, 0.14), winGlow);
+    w.position.set(tx, h * 0.72 - 2.2, tz + r);
     grp.add(w);
   };
-  // Framing castle towers visible right through the arched gothic attic window!
-  addTower(-4.8, -22, 1.35, 11.5, 4.2);
-  addTower(-1.4, -26, 1.80, 14.2, 5.5);
-  addTower( 1.9, -24, 1.45, 12.6, 4.8);
-  addTower( 5.2, -21, 1.25, 10.8, 3.8);
+  // Framing medieval magic academy castle towers cleanly visible right through the gothic window!
+  addTower(-3.2, -16, 1.05, 8.8, 3.2);
+  addTower(-0.9, -18, 1.32, 10.6, 4.1);
+  addTower( 1.2, -17, 1.15, 9.6, 3.6);
+  addTower( 3.5, -15, 0.95, 8.2, 3.0);
 
   scene.add(grp);
   return grp;
@@ -392,7 +392,7 @@ const hemiLight = new THREE.HemisphereLight('#ffd8a8', '#3c2c44', 0.85);
 scene.add(hemiLight);
 
 // Golden sunset key light pouring in through the arched gothic window!
-const sunKey = new THREE.DirectionalLight('#ffd28e', 2.25);
+const sunKey = new THREE.DirectionalLight('#ffd28e', 1.82);
 sunKey.position.set(1.8, 9.2, -10.5);
 sunKey.castShadow = true;
 sunKey.shadow.mapSize.set(FAST_SHADOW ? 1024 : 2048, FAST_SHADOW ? 1024 : 2048);
@@ -406,17 +406,17 @@ sunKey.shadow.bias = -0.0005;
 sunKey.shadow.normalBias = 0.04;
 scene.add(sunKey);
 
-// Front soft bounce fill so characters' expressive comic faces ALWAYS read bright & clear!
-const faceFill = new THREE.DirectionalLight('#fff2e2', 1.18);
+// Front soft bounce fill so characters' expressive comic faces ALWAYS read crisp with ZERO blowout!
+const faceFill = new THREE.DirectionalLight('#fff2e2', 0.92);
 faceFill.position.set(-2.2, 5.6, 8.8);
 scene.add(faceFill);
 
 // Cozy warm candle bounce lights + dynamic arcane cyan magic light!
-const candleL = new THREE.PointLight('#ffaa4c', 1.8, 12, 1.4);
+const candleL = new THREE.PointLight('#ffaa4c', 1.65, 12, 1.4);
 candleL.position.set(-4.2, 2.4, -1.6);
 scene.add(candleL);
 
-const candleR = new THREE.PointLight('#ffaa4c', 1.6, 12, 1.4);
+const candleR = new THREE.PointLight('#ffaa4c', 1.50, 12, 1.4);
 candleR.position.set(4.5, 2.3, 1.4);
 scene.add(candleR);
 
@@ -424,27 +424,27 @@ const magicLight = new THREE.PointLight('#5ee8ff', 0.0, 14, 1.2);
 magicLight.position.set(-0.5, 2.6, 0.2);
 scene.add(magicLight);
 
-// Warm Golden Volumetric Sunbeams streaming from the arched gothic window!
+// Subtle Golden Volumetric Sunbeams framing the gothic window without washing out faces or castle!
 const sunBeam1 = createVolumetricGodRay({
   color: '#ffd988',
-  radiusTop: 0.75,
-  radiusBottom: 2.85,
-  height: 11.5,
-  opacity: 0.20,
+  radiusTop: 0.65,
+  radiusBottom: 2.35,
+  height: 11.2,
+  opacity: 0.11,
 });
-sunBeam1.mesh.position.set(-0.3, 3.8, -2.5);
-sunBeam1.mesh.rotation.set(0.62, 0.0, 0.06);
+sunBeam1.mesh.position.set(-1.35, 3.8, -3.2);
+sunBeam1.mesh.rotation.set(0.60, 0.0, 0.10);
 scene.add(sunBeam1.mesh);
 
 const sunBeam2 = createVolumetricGodRay({
   color: '#ffe8aa',
-  radiusTop: 0.55,
-  radiusBottom: 2.15,
+  radiusTop: 0.50,
+  radiusBottom: 1.95,
   height: 10.5,
-  opacity: 0.14,
+  opacity: 0.08,
 });
-sunBeam2.mesh.position.set(0.9, 3.9, -2.9);
-sunBeam2.mesh.rotation.set(0.58, 0.0, -0.08);
+sunBeam2.mesh.position.set(1.45, 3.9, -3.4);
+sunBeam2.mesh.rotation.set(0.56, 0.0, -0.10);
 scene.add(sunBeam2.mesh);
 
 // ============================================================================
@@ -692,7 +692,7 @@ async function init() {
   const _camLook = new THREE.Vector3();
   const _vTmp = new THREE.Vector3();
   const _garyCenter = new THREE.Vector3();
-  const _clashOrigin = new THREE.Vector3(1.15, 3.10, 0.15);
+  const _clashOrigin = new THREE.Vector3(0.95, 2.75, -0.45);
 
   function evaluateScene(tRaw) {
     const t = clamp(tRaw, 0, dur);
@@ -758,8 +758,8 @@ async function init() {
     });
     faceGary.update(gFace, t, { viseme: visGary, lookX: t > T.t_gary_outro ? 0.0 : 0.15 });
 
-    // --- MIRA (Spacious Left Flank beside Alchemist Desk — ZERO overlap with Gary!) ---
-    let mX = -3.45, mZ = 0.55, mYaw = 0.46;
+    // --- MIRA (Wide Left Flank beside Alchemist Desk — ZERO stray arm overlap in Gary's shots!) ---
+    let mX = -3.95, mZ = 0.45, mYaw = 0.36;
     let mPoseA = 'idle', mPoseB = 'idle', mU = 1;
     let mFace = 'suspicious_squint';
     let mTremble = 0;
@@ -775,18 +775,23 @@ async function init() {
       mFace = 'crying_waterfall';
       mTremble = 0.95;
     } else if (t < T.t_eight_runes) {
-      mPoseA = 'cryingBreakdown'; mPoseB = 'gaspProtect';
+      mPoseA = 'cryingBreakdown'; mPoseB = 'idle';
       mU = popU(t, T.t_gary_calm + 0.6, 0.18);
       mFace = t < T.t_briggs_charge ? 'awkward_wavy' : 'shock_dot_eyes';
       mTremble = t >= T.t_briggs_charge ? 0.65 : 0;
     } else if (t < T.t_mira_joy) {
-      mPoseA = 'gaspProtect'; mPoseB = 'shockRecoil';
+      mPoseA = 'idle'; mPoseB = 'proudHips';
       mU = popU(t, T.t_eight_runes + 0.4, 0.16);
       mFace = 'proud_sparkle';
-    } else {
-      mX = -3.15; mZ = 0.65; mYaw = 0.18;
-      mPoseA = 'shockRecoil'; mPoseB = 'armsWideShowoff';
+    } else if (t < T.t_gary_outro - 0.10) {
+      mX = -3.75; mZ = 0.55; mYaw = 0.18;
+      mPoseA = 'proudHips'; mPoseB = 'armsWideShowoff';
       mU = popU(t, T.t_mira_joy, 0.16);
+      mFace = 'joy_closed_eyes';
+    } else {
+      mX = -3.95; mZ = 0.55; mYaw = 0.26;
+      mPoseA = 'armsWideShowoff'; mPoseB = 'proudHips';
+      mU = popU(t, T.t_gary_outro - 0.10, 0.18);
       mFace = 'joy_closed_eyes';
     }
 
@@ -799,8 +804,8 @@ async function init() {
     });
     faceMira.update(mFace, t, { viseme: visMira, lookX: t >= T.t_mira_joy ? 0.0 : 0.15 });
 
-    // --- BRIGGS (Spacious Right Flank beside Chalkboard & Bookshelf!) ---
-    let bX = 3.15, bZ = 0.25, bYaw = -0.42;
+    // --- BRIGGS (Wide Right Flank beside Chalkboard & Bookshelf -> lunges inward only for duel!) ---
+    let bX = 3.85, bZ = 0.25, bYaw = -0.34;
     let bPoseA = 'proudHips', bPoseB = 'proudHips', bU = 1;
     let bFace = 'smug_half_lid';
     let bTremble = 0;
@@ -811,7 +816,7 @@ async function init() {
       bPoseA = 'proudHips'; bPoseB = 'proudHips';
       bFace = 'smug_half_lid';
     } else if (t < T.t_briggs_charge) {
-      bYaw = -0.24;
+      bYaw = -0.22;
       const laughT = T.t_briggs_mock + 2.35;
       if (t < laughT) {
         bPoseA = 'proudHips'; bPoseB = 'pointMock';
@@ -824,7 +829,7 @@ async function init() {
       }
     } else if (t < T.t_drop_start) {
       const adv = smoothstep(T.t_briggs_charge, T.t_briggs_charge + 0.65, t);
-      bX = lerp(3.15, 2.55, adv);
+      bX = lerp(3.85, 2.75, adv);
       bZ = lerp(0.25, 0.15, adv);
       bYaw = -0.35;
       bPoseA = 'laughLeanBack'; bPoseB = 'swordRaiseCharge';
@@ -832,9 +837,9 @@ async function init() {
       bFace = 'battle_roar';
     } else if (t < T.t_clash + 1.32) {
       const lunge = smoothstep(T.t_drop_start, T.t_drop_end, t);
-      bX = lerp(2.55, 2.25, lunge);
+      bX = lerp(2.75, 2.25, lunge);
       bZ = 0.15;
-      bYaw = t < T.t_drop_end + 0.45 ? -1.18 : -0.22;
+      bYaw = t < T.t_drop_end + 0.45 ? -1.18 : -0.18;
       bPoseA = 'swordRaiseCharge'; bPoseB = 'swordSlashDown';
       bU = popU(t, T.t_drop_start + 0.08, 0.24);
       bFace = t < T.t_drop_end ? 'furious_grit' : 'shock_dot_eyes';
@@ -914,32 +919,32 @@ async function init() {
     if (t < T.t_briggs_mock) {
       // Shot 1: Wide-Medium Cozy Attic Workshop Establishing Push (Gary + Gothic Window + Castle + Chalkboard!)
       const u = smoothstep(0, T.t_briggs_mock, t);
-      _camPos.set(lerp(0.15, -0.25, u), lerp(3.75, 3.85, u), lerp(8.85, 7.25, u));
+      _camPos.set(lerp(0.10, -0.25, u), lerp(3.75, 3.85, u), lerp(8.85, 7.25, u));
       _camLook.set(lerp(-0.15, -0.35, u), lerp(3.65, 3.75, u), -0.45);
     } else if (t < T.t_mira_cry) {
-      // Shot 2: Briggs Smug Mocking Medium Shot (FULL FACE, talking mouth, cape, bookshelf & chalkboard behind!)
+      // Shot 2: Briggs Smug Mocking Medium Shot (FULL FACE, zero Gary twig intrusion, bookshelf behind!)
       const u = smoothstep(T.t_briggs_mock, T.t_mira_cry, t);
-      _camPos.set(lerp(2.15, 2.35, u), 4.45, lerp(6.85, 6.15, u));
+      _camPos.set(lerp(3.15, 3.35, u), 4.45, lerp(6.65, 6.05, u));
       _camLook.set(bX, 4.25, bZ);
     } else if (t < T.t_gary_calm) {
       // Shot 3: Mira Crying Waterfall Tears Medium Shot (FULL FACE, copper goggles, animated tears, potions behind!)
       const u = smoothstep(T.t_mira_cry, T.t_gary_calm, t);
-      _camPos.set(lerp(-2.55, -2.75, u), 3.45, lerp(6.45, 5.75, u));
+      _camPos.set(lerp(-3.15, -3.35, u), 3.45, lerp(6.45, 5.75, u));
       _camLook.set(mX, 3.30, mZ);
     } else if (t < T.t_briggs_charge) {
-      // Shot 4: Gary Confident Hero Medium Close-Up (FULL FACE, talking mouth, glowing sunset gothic window behind!)
+      // Shot 4: Gary Confident Hero Medium Close-Up (FULL FACE, ZERO neighbor arm overlap, gothic sunset window behind!)
       const u = smoothstep(T.t_gary_calm, T.t_briggs_charge, t);
-      _camPos.set(lerp(0.25, 0.15, u), 4.35, lerp(5.95, 5.25, u));
+      _camPos.set(lerp(0.05, -0.05, u), 4.35, lerp(5.95, 5.25, u));
       _camLook.set(gX, 4.20, gZ);
     } else if (t < T.t_eight_runes) {
       // Shot 5: Dramatic Low-Angle Hero Shot on Briggs Raising Gleaming Greatsword Overhead!
       const u = smoothstep(T.t_briggs_charge, T.t_eight_runes, t);
-      _camPos.set(lerp(1.45, 1.75, u), 3.25, lerp(7.35, 6.65, u));
+      _camPos.set(lerp(2.15, 2.35, u), 3.25, lerp(7.35, 6.65, u));
       _camLook.set(bX, 4.45, bZ);
     } else if (t < T.t_drop_start) {
       // Shot 6: Epic Full-Body Reveal of Gary Unleashing 8 Rotating Gold/Cyan Arcane Rune Circles + Energy Birds!
       const u = smoothstep(T.t_eight_runes, T.t_drop_start, t);
-      _camPos.set(lerp(-0.10, -0.25, u), lerp(3.85, 3.70, u), lerp(7.20, 9.45, u));
+      _camPos.set(lerp(-0.20, -0.35, u), lerp(3.85, 3.70, u), lerp(7.20, 9.45, u));
       _camLook.set(gX, 3.55, gZ);
     } else if (t < T.t_drop_end + 0.45) {
       // Shot 7: Dramatic 2-Shot Duel Angle (Gary + Giant Vertical Spinning Shield + Briggs Slashing!)
@@ -948,7 +953,7 @@ async function init() {
       _camLook.set(0.95, 3.35, 0.05);
     } else if (t < T.t_clash + 1.32) {
       // Shot 8: Clean Unobstructed Close-Up on Briggs' Trembling Dot-Eye Shock Face!
-      _camPos.set(1.55, 4.55, 5.75);
+      _camPos.set(1.95, 4.55, 5.55);
       _camLook.set(bX, 4.40, bZ);
     } else if (t < T.t_mira_joy) {
       // Shot 9: Briggs Blasted Flat onto Oak Floor in Front of Readable Chalkboard & Bookshelf!
@@ -956,12 +961,12 @@ async function init() {
       _camLook.set(3.25, 1.45, 0.70);
     } else if (t < T.t_gary_outro) {
       // Shot 10: Mira Joyful Pop Medium Shot (^ ^ eyes, copper goggles, glowing vials — ZERO arm block!)
-      _camPos.set(-2.35, 4.20, 6.25);
+      _camPos.set(-2.95, 4.20, 6.25);
       _camLook.set(mX, 4.00, mZ);
     } else {
-      // Shot 11: Heroic Finale Pull-Back on Gary + 8 Glowing Runes + Sunset Castle Window + Mira!
+      // Shot 11: Heroic Finale Pull-Back on Gary + 8 Glowing Runes + Sunset Castle Window!
       const u = smoothstep(T.t_gary_outro, dur, t);
-      _camPos.set(lerp(0.0, -0.15, u), lerp(4.25, 3.95, u), lerp(6.10, 8.65, u));
+      _camPos.set(lerp(-0.10, -0.20, u), lerp(4.25, 3.95, u), lerp(6.10, 8.65, u));
       _camLook.set(gX, lerp(4.15, 3.75, u), gZ);
     }
 
