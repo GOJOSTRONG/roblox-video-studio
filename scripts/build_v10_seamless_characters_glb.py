@@ -426,46 +426,47 @@ def build_sculpted_shoe_assembly(gb, name, ankle_node, side_name, style, mats):
         lace_geo = gb.add_mesh(f"{name}_LaceGeo_{side_name}", make_beveled_box(0.46, 0.038, 0.058, 0.014, 2), m_trim)
         for li, (ly, lz) in enumerate(((0.02, 0.45), (0.068, 0.37), (0.115, 0.29), (0.16, 0.22))):
             gb.add_node(f"{name}_Lace_{side_name}_{li}", parent=ankle_node, mesh_idx=lace_geo, translation=(0.0, ly, lz), rotation_euler=(-0.38, 0.0, 0.0))
-        stripe_geo = gb.add_mesh(f"{name}_StripeGeo_{side_name}", make_beveled_box(0.055, 0.09, 0.54, 0.015, 2), m_accent)
-        gb.add_node(f"{name}_StripeOut_{side_name}", parent=ankle_node, mesh_idx=stripe_geo, translation=(0.465, -0.035, 0.08), rotation_euler=(0.14, 0.0, 0.0))
-        gb.add_node(f"{name}_StripeIn_{side_name}", parent=ankle_node, mesh_idx=stripe_geo, translation=(-0.465, -0.035, 0.08), rotation_euler=(0.14, 0.0, 0.0))
-        tab_geo = gb.add_mesh(f"{name}_HeelTabGeo_{side_name}", make_beveled_box(0.17, 0.13, 0.07, 0.02, 2), m_accent)
-        gb.add_node(f"{name}_HeelTab_{side_name}", parent=ankle_node, mesh_idx=tab_geo, translation=(0.0, 0.24, -0.40), rotation_euler=(0.35, 0.0, 0.0))
+        # Side crimson racing stripe hugging sneaker flank flush (never sticking past heel!)
+        stripe_geo = gb.add_mesh(f"{name}_StripeGeo_{side_name}", make_beveled_box(0.045, 0.075, 0.38, 0.014, 2), m_accent)
+        gb.add_node(f"{name}_StripeOut_{side_name}", parent=ankle_node, mesh_idx=stripe_geo, translation=(0.435, -0.055, 0.14), rotation_euler=(0.06, 0.0, 0.0))
+        gb.add_node(f"{name}_StripeIn_{side_name}", parent=ankle_node, mesh_idx=stripe_geo, translation=(-0.435, -0.055, 0.14), rotation_euler=(0.06, 0.0, 0.0))
+        tab_geo = gb.add_mesh(f"{name}_HeelTabGeo_{side_name}", make_beveled_box(0.16, 0.11, 0.06, 0.02, 2), m_accent)
+        gb.add_node(f"{name}_HeelTab_{side_name}", parent=ankle_node, mesh_idx=tab_geo, translation=(0.0, 0.16, -0.39), rotation_euler=(0.25, 0.0, 0.0))
 
     elif style == "royal_boot":
         sole_md = make_contoured_shoe_sole(0.50, -0.45, 0.79, y_bot=-0.28, sole_h=0.115, toe_bump=0.03, heel_notch=True)
-        upper_md = make_sculpted_shoe_upper(0.47, -0.42, 0.74, y_base=-0.18, collar_h=0.39, toe_h=0.165, boot_tall=0.14)
+        upper_md = make_sculpted_shoe_upper(0.47, -0.42, 0.74, y_base=-0.18, collar_h=0.35, toe_h=0.165, boot_tall=0.04)
         gb.add_node(f"{name}_Sole_{side_name}", parent=ankle_node, mesh_idx=gb.add_mesh(f"{name}_SoleGeo_{side_name}", sole_md, m_sole))
         gb.add_node(f"{name}_Shoe_{side_name}", parent=ankle_node, mesh_idx=gb.add_mesh(f"{name}_ShoeGeo_{side_name}", upper_md, m_upper))
-        cuff = gb.add_mesh(f"{name}_BootCuffGeo_{side_name}", make_torus(0.41, 0.058, 22, 10), m_accent)
-        gb.add_node(f"{name}_BootCuff_{side_name}", parent=ankle_node, mesh_idx=cuff, translation=(0.0, 0.32, -0.02))
-        strap = gb.add_mesh(f"{name}_BootStrapGeo_{side_name}", make_beveled_box(0.86, 0.09, 0.12, 0.025, 2), m_trim)
-        gb.add_node(f"{name}_BootStrap_{side_name}", parent=ankle_node, mesh_idx=strap, translation=(0.0, 0.07, 0.24), rotation_euler=(-0.35, 0.0, 0.0))
-        bkl = gb.add_mesh(f"{name}_BootBklGeo_{side_name}", make_beveled_box(0.18, 0.13, 0.14, 0.025, 2), m_accent)
-        sx = -0.43 if side_name == "L" else 0.43
-        gb.add_node(f"{name}_BootBkl_{side_name}", parent=ankle_node, mesh_idx=bkl, translation=(sx, 0.07, 0.22))
+        cuff = gb.add_mesh(f"{name}_BootCuffGeo_{side_name}", make_torus(0.39, 0.048, 22, 10), m_accent)
+        gb.add_node(f"{name}_BootCuff_{side_name}", parent=ankle_node, mesh_idx=cuff, translation=(0.0, 0.14, -0.02))
+        strap = gb.add_mesh(f"{name}_BootStrapGeo_{side_name}", make_beveled_box(0.84, 0.085, 0.12, 0.025, 2), m_trim)
+        gb.add_node(f"{name}_BootStrap_{side_name}", parent=ankle_node, mesh_idx=strap, translation=(0.0, 0.04, 0.24), rotation_euler=(-0.32, 0.0, 0.0))
+        bkl = gb.add_mesh(f"{name}_BootBklGeo_{side_name}", make_beveled_box(0.16, 0.12, 0.13, 0.025, 2), m_accent)
+        sx = -0.42 if side_name == "L" else 0.42
+        gb.add_node(f"{name}_BootBkl_{side_name}", parent=ankle_node, mesh_idx=bkl, translation=(sx, 0.04, 0.22))
 
     elif style == "velvet_heel":
         sole_md = make_contoured_shoe_sole(0.46, -0.42, 0.73, y_bot=-0.28, sole_h=0.10, toe_bump=0.02, heel_notch=True)
-        upper_md = make_sculpted_shoe_upper(0.44, -0.39, 0.69, y_base=-0.19, collar_h=0.36, toe_h=0.15, boot_tall=0.06)
+        upper_md = make_sculpted_shoe_upper(0.44, -0.39, 0.69, y_base=-0.19, collar_h=0.34, toe_h=0.15, boot_tall=0.02)
         gb.add_node(f"{name}_Sole_{side_name}", parent=ankle_node, mesh_idx=gb.add_mesh(f"{name}_SoleGeo_{side_name}", sole_md, m_sole))
         gb.add_node(f"{name}_Shoe_{side_name}", parent=ankle_node, mesh_idx=gb.add_mesh(f"{name}_ShoeGeo_{side_name}", upper_md, m_upper))
-        strap = gb.add_mesh(f"{name}_HeelStrapGeo_{side_name}", make_torus(0.37, 0.048, 22, 10), m_accent)
-        gb.add_node(f"{name}_HeelStrap_{side_name}", parent=ankle_node, mesh_idx=strap, translation=(0.0, 0.16, 0.0))
-        clasp = gb.add_mesh(f"{name}_HeelPearlGeo_{side_name}", make_beveled_box(0.13, 0.13, 0.13, 0.058, 3), m_trim)
-        sx = -0.40 if side_name == "L" else 0.40
-        gb.add_node(f"{name}_HeelPearl_{side_name}", parent=ankle_node, mesh_idx=clasp, translation=(sx, 0.16, 0.04))
+        strap = gb.add_mesh(f"{name}_HeelStrapGeo_{side_name}", make_torus(0.36, 0.044, 22, 10), m_accent)
+        gb.add_node(f"{name}_HeelStrap_{side_name}", parent=ankle_node, mesh_idx=strap, translation=(0.0, 0.12, 0.0))
+        clasp = gb.add_mesh(f"{name}_HeelPearlGeo_{side_name}", make_beveled_box(0.12, 0.12, 0.12, 0.054, 3), m_trim)
+        sx = -0.39 if side_name == "L" else 0.39
+        gb.add_node(f"{name}_HeelPearl_{side_name}", parent=ankle_node, mesh_idx=clasp, translation=(sx, 0.12, 0.04))
 
     else:  # 'work_boot' (Tom)
         sole_md = make_contoured_shoe_sole(0.51, -0.46, 0.77, y_bot=-0.28, sole_h=0.125, toe_bump=0.04, heel_notch=True)
-        upper_md = make_sculpted_shoe_upper(0.485, -0.43, 0.73, y_base=-0.165, collar_h=0.39, toe_h=0.19, boot_tall=0.10)
+        upper_md = make_sculpted_shoe_upper(0.485, -0.43, 0.73, y_base=-0.165, collar_h=0.35, toe_h=0.19, boot_tall=0.04)
         gb.add_node(f"{name}_Sole_{side_name}", parent=ankle_node, mesh_idx=gb.add_mesh(f"{name}_SoleGeo_{side_name}", sole_md, m_sole))
         gb.add_node(f"{name}_Shoe_{side_name}", parent=ankle_node, mesh_idx=gb.add_mesh(f"{name}_ShoeGeo_{side_name}", upper_md, m_upper))
-        collar = gb.add_mesh(f"{name}_WorkCollarGeo_{side_name}", make_torus(0.41, 0.082, 22, 10), m_accent)
-        gb.add_node(f"{name}_WorkCollar_{side_name}", parent=ankle_node, mesh_idx=collar, translation=(0.0, 0.28, -0.02))
-        lace_geo = gb.add_mesh(f"{name}_WorkLaceGeo_{side_name}", make_beveled_box(0.44, 0.042, 0.058, 0.015, 2), m_trim)
-        for li, (ly, lz) in enumerate(((0.03, 0.43), (0.095, 0.33), (0.155, 0.24))):
-            gb.add_node(f"{name}_WorkLace_{side_name}_{li}", parent=ankle_node, mesh_idx=lace_geo, translation=(0.0, ly, lz), rotation_euler=(-0.38, 0.0, 0.0))
+        collar = gb.add_mesh(f"{name}_WorkCollarGeo_{side_name}", make_torus(0.39, 0.068, 22, 10), m_accent)
+        gb.add_node(f"{name}_WorkCollar_{side_name}", parent=ankle_node, mesh_idx=collar, translation=(0.0, 0.14, -0.02))
+        lace_geo = gb.add_mesh(f"{name}_WorkLaceGeo_{side_name}", make_beveled_box(0.42, 0.038, 0.055, 0.014, 2), m_trim)
+        for li, (ly, lz) in enumerate(((0.01, 0.44), (0.065, 0.35), (0.12, 0.27))):
+            gb.add_node(f"{name}_WorkLace_{side_name}_{li}", parent=ankle_node, mesh_idx=lace_geo, translation=(0.0, ly, lz), rotation_euler=(-0.36, 0.0, 0.0))
 
 
 # =============================================================================
@@ -721,7 +722,7 @@ def export_gary_v10():
 
     m_snk_up   = gb.add_material(f"{name}_SneakerWhite", (246, 247, 252), roughness=0.38)
     m_snk_sole = gb.add_material(f"{name}_SneakerCrimson", (214, 42, 54), roughness=0.52)
-    m_snk_lace = gb.add_material(f"{name}_SneakerLace", (255, 255, 255), roughness=0.58)
+    m_snk_lace = gb.add_material(f"{name}_SneakerLace", (214, 220, 232), roughness=0.58)
 
     hair_png = make_anime_hair_texture((184, 134, 58), (242, 200, 114), (255, 238, 178), (212, 162, 78), seed=10)
     m_hair_main = gb.add_material(f"{name}_HairMain", roughness=0.38, tex_idx=gb.add_image_texture(f"{name}_HairTex", hair_png, clamp_edge=True))
@@ -846,7 +847,7 @@ def export_briggs_v10():
     gb.add_node(f"{name}_CapeMesh", parent=cape_piv, mesh_idx=gb.add_mesh(f"{name}_CapeGeo", make_cape_sheet(1.96, 2.34, 2.65, depth_curve=0.30, thickness=0.10), m_cape))
 
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.77, 0.62, 0.74), m_liner), translation=(0.0, 0.90, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.82, 0.67, 0.80, face_clamp_z=0.14, temple_wrap=0.46), m_liner), translation=(0.0, 0.90, -0.07))
     part = (0.18, 1.46, 0.08)
     for lname, pts, tw, ws in [
         ("Crown_C0", [(0.08, 1.48, 0.14, 1.65), (0.04, 1.44, 0.36, 1.56), (-0.06, 1.24, 0.56, 1.28), (-0.12, 0.96, 0.68, 0.45)], 0.04, 1.45),
@@ -907,7 +908,7 @@ def export_pearl_v10():
     gb.add_node(f"{name}_WaistSash", parent=lt, mesh_idx=gb.add_mesh(f"{name}_SashGeo", make_beveled_box(1.94, 0.22, 1.08, 0.04, 2), m_rose), translation=(0.0, 0.88, 0.0))
 
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.79, 0.64, 0.76, face_clamp_z=0.16, temple_wrap=0.44), m_liner), translation=(0.0, 0.90, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.83, 0.68, 0.81, face_clamp_z=0.18, temple_wrap=0.46), m_liner), translation=(0.0, 0.90, -0.07))
     for lname, pts, tw, ws in [
         ("Bob_TopL", [(0.0, 1.46, 0.14, 1.72), (-0.42, 1.38, 0.22, 1.78), (-0.72, 1.12, 0.22, 1.56), (-0.78, 0.64, 0.16, 1.14), (-0.70, 0.18, 0.16, 0.20)], 0.16, 1.58),
         ("Bob_TopR", [(0.0, 1.46, 0.14, 1.72), (0.42, 1.38, 0.22, 1.78), (0.72, 1.12, 0.22, 1.56), (0.78, 0.64, 0.16, 1.14), (0.70, 0.18, 0.16, 0.20)], -0.16, 1.58),
@@ -964,7 +965,7 @@ def export_tom_v10():
     gb.add_node(f"{name}_ApronBib", parent=ut, mesh_idx=gb.add_mesh(f"{name}_Bib", make_beveled_box(1.34, 0.84, 0.10, 0.04, 2), m_apron), translation=(0.0, 0.42, 0.51))
 
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.79, 0.64, 0.76, face_clamp_z=0.14, temple_wrap=0.44), m_liner), translation=(0.0, 0.90, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.83, 0.68, 0.81, face_clamp_z=0.16, temple_wrap=0.46), m_liner), translation=(0.0, 0.90, -0.07))
     for lname, pts, tw, ws in [
         ("Crown_FL", [(-0.08, 1.44, 0.16, 1.72), (-0.46, 1.34, 0.36, 1.72), (-0.74, 1.06, 0.38, 1.42), (-0.76, 0.62, 0.34, 0.86), (-0.70, 0.30, 0.30, 0.14)], 0.18, 1.55),
         ("Crown_FR", [(0.08, 1.44, 0.16, 1.72), (0.46, 1.34, 0.36, 1.72), (0.74, 1.06, 0.38, 1.42), (0.76, 0.62, 0.34, 0.86), (0.70, 0.30, 0.30, 0.14)], -0.18, 1.55),
