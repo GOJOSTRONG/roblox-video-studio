@@ -60,7 +60,7 @@ renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = FAST_SHADOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.16;
+renderer.toneMappingExposure = 1.00;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
@@ -69,9 +69,9 @@ const fog = new THREE.FogExp2('#0e172c', 0.011);
 scene.fog = fog;
 
 // Studio PMREM IBL so Cycles-baked PBR gold/bronze/marble metals gleam realistically!
-setupStudioIBL(renderer, scene, { intensity: 0.92 });
+setupStudioIBL(renderer, scene, { intensity: 0.78 });
 
-const camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 140);
+const camera = new THREE.PerspectiveCamera(54, W / H, 0.1, 140);
 camera.position.set(0, 3.2, 8.8);
 
 // ==================== MATH HELPERS ====================
@@ -206,10 +206,10 @@ for (let i = 0; i < ringCount; i++) {
 scene.add(arenaWallGroup);
 
 // ==================== 3-POINT STADIUM LIGHTING ====================
-const hemiLight = new THREE.HemisphereLight('#d6e6ff', '#2a2234', 0.92);
+const hemiLight = new THREE.HemisphereLight('#cddfff', '#282034', 0.68);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight('#fff0d2', 1.85);
+const keyLight = new THREE.DirectionalLight('#ffecd0', 1.38);
 keyLight.position.set(7.5, 13.5, 9.5);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(FAST_SHADOW ? 1024 : 2048, FAST_SHADOW ? 1024 : 2048);
@@ -219,11 +219,11 @@ keyLight.shadow.camera.top = 11; keyLight.shadow.camera.bottom = -10;
 keyLight.shadow.bias = -0.0005;
 scene.add(keyLight);
 
-const rimCyanLight = new THREE.DirectionalLight('#54d4ff', 1.05);
+const rimCyanLight = new THREE.DirectionalLight('#54d4ff', 0.85);
 rimCyanLight.position.set(-9.0, 8.5, -8.0);
 scene.add(rimCyanLight);
 
-const trophySpot = new THREE.PointLight('#ffd466', 4.2, 16, 1.5);
+const trophySpot = new THREE.PointLight('#ffd466', 3.4, 15, 1.5);
 trophySpot.position.set(ALTAR_X, ALTAR_TOP_Y + 2.8, ALTAR_Z + 1.2);
 scene.add(trophySpot);
 
@@ -282,11 +282,11 @@ function updateArchScreen(mode, pulse = 0) {
   g.textAlign = 'center'; g.textBaseline = 'middle';
 
   g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 12;
-  g.font = '900 78px "Arial Black", Impact, sans-serif';
+  g.font = '900 58px "Arial Black", Impact, sans-serif';
   g.fillStyle = titleCol;
   g.fillText(title, 512, 118);
 
-  g.font = '800 38px "Arial Black", sans-serif';
+  g.font = '800 32px "Arial Black", sans-serif';
   g.fillStyle = subCol;
   g.fillText(sub, 512, 224);
   g.shadowBlur = 0;
@@ -321,10 +321,51 @@ altarPlaqueMesh.position.set(ALTAR_X, STAGE_Y + 0.76, ALTAR_Z + 0.695);
 altarPlaqueMesh.name = 'BrassHoldLawPlaque';
 scene.add(altarPlaqueMesh);
 
-// 3. Briggs' Floating Golden Rigged Rule #43 Hologram (Dissolves into Glowing Embers on Twist #2!)
-const holoDissolve = createDissolveMaterial({ baseColor: '#ff4e6a', edgeColor: '#ffca38', scale: 5.2 });
-const holoMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.15), holoDissolve.material);
-holoMesh.position.set(0, 3.35, -0.35);
+// 3. Briggs' Floating Golden-Crimson Rigged Rule #43 Hologram (Textured Dissolve into Glowing Embers!)
+const holoTex = makeCanvasTex(512, 192, (g, w, h) => {
+  g.fillStyle = '#320816'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#ffbe3d'; g.lineWidth = 10; g.strokeRect(8, 8, w - 16, h - 16);
+  g.fillStyle = '#ffd858'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '900 52px "Arial Black", Impact, sans-serif';
+  g.fillText('RULE #43', w / 2, 74);
+  g.fillStyle = '#ff88a0'; g.font = '800 28px "Arial Black", sans-serif';
+  g.fillText('BRIGGS ALWAYS WINS', w / 2, 138);
+}, 1, 1, true);
+const holoDissolveMat = new THREE.ShaderMaterial({
+  transparent: true,
+  side: THREE.DoubleSide,
+  uniforms: {
+    uProgress: { value: 0 },
+    uMap: { value: holoTex },
+    uEdgeColor: { value: new THREE.Color('#ffbe2e') },
+  },
+  vertexShader: `varying vec2 vUv; varying vec3 vPos; void main(){ vUv = uv; vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform float uProgress;
+    uniform sampler2D uMap;
+    uniform vec3 uEdgeColor;
+    varying vec2 vUv;
+    varying vec3 vPos;
+    float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+    float n3(vec3 x){
+      vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+      return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+                 mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);
+    }
+    void main() {
+      float n = n3(vPos * 3.8) * 0.65 + n3(vPos * 8.5) * 0.35;
+      if (n < uProgress) discard;
+      float edge = 1.0 - smoothstep(0.0, 0.14, n - uProgress);
+      vec4 tex = texture2D(uMap, vUv);
+      vec3 col = mix(tex.rgb, uEdgeColor * 2.2, edge);
+      float scan = 0.88 + 0.12 * sin(vUv.y * 90.0);
+      gl_FragColor = vec4(col * scan, 0.88);
+    }
+  `,
+});
+const holoDissolve = { setProgress: (u) => { holoDissolveMat.uniforms.uProgress.value = clamp(u, 0, 1); } };
+const holoMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 0.96), holoDissolveMat);
+holoMesh.position.set(0, 2.75, -0.35);
 holoMesh.visible = false;
 holoMesh.name = 'RiggedRuleHologram';
 scene.add(holoMesh);
@@ -564,11 +605,11 @@ function updateSceneAt(t) {
   pearlRig.root.position.set(+4.15, STAGE_Y, 1.85);
   pearlRig.root.rotation.set(0, -0.58, 0);
 
-  // Default Chef Cat perch on altar front-right crimson velvet cushion
+  // Default Chef Cat perch on altar front-right crimson velvet cushion (cute hero scale!)
   chefCat.visible = true;
   chefCat.position.set(CAT_PERCH_X, CAT_PERCH_Y, CAT_PERCH_Z);
   chefCat.rotation.set(0, -0.35 + Math.sin(t * 1.4) * 0.08, 0);
-  chefCat.scale.setScalar(0.56);
+  chefCat.scale.setScalar(0.28);
 
   // Default Trophy perched gleaming atop the marble velvet altar
   placeTrophy(ALTAR_X, ALTAR_TOP_Y, ALTAR_Z, Math.sin(t * 0.6) * 0.14, 0.48);
@@ -622,9 +663,10 @@ function updateSceneAt(t) {
       // Clip 4: "Never drop the cup." — Chef Cat's glinting eyes on velvet altar step!
       updateArchScreen('finals', 0);
       chefCat.position.set(CAT_PERCH_X, CAT_PERCH_Y, CAT_PERCH_Z);
-      chefCat.rotation.set(0, -0.12, 0);
-      camPos.set(CAT_PERCH_X + 0.32, CAT_PERCH_Y + 0.58, CAT_PERCH_Z + 1.45);
-      camLook.set(CAT_PERCH_X - 0.1, CAT_PERCH_Y + 0.34, CAT_PERCH_Z);
+      chefCat.rotation.set(0, -0.15, 0);
+      chefCat.scale.setScalar(0.28);
+      camPos.set(CAT_PERCH_X + 0.18, CAT_PERCH_Y + 0.52, CAT_PERCH_Z + 1.55);
+      camLook.set(CAT_PERCH_X - 0.12, CAT_PERCH_Y + 0.36, CAT_PERCH_Z);
       activeSubjectPos.set(CAT_PERCH_X, CAT_PERCH_Y + 0.34, CAT_PERCH_Z);
     }
   }
@@ -690,11 +732,11 @@ function updateSceneAt(t) {
       camLook.set(0.85, STAGE_Y + 1.45, 0.85);
       activeSubjectPos.set(1.15, STAGE_Y + 1.55, 0.95);
     } else {
-      // CLUE #1 (subtle organic push past altar): brass plaque "HOLD = LAW" + Chef Cat perched eyeing the Trophy!
+      // CLUE #1 (clean framing showing FULL "HOLD = LAW" brass plaque + cute Chef Cat eyeing Trophy!)
       const cu = (u - 0.62) / 0.38;
-      camPos.set(lerp(0.45, 0.25, cu), STAGE_Y + 1.05, ALTAR_Z + lerp(2.45, 1.88, cu));
-      camLook.set(lerp(0.25, 0.35, cu), STAGE_Y + 0.78, ALTAR_Z + 0.52);
-      activeSubjectPos.set(0.25, STAGE_Y + 0.78, ALTAR_Z + 0.55);
+      camPos.set(lerp(0.28, 0.22, cu), STAGE_Y + 0.96, ALTAR_Z + lerp(2.85, 2.45, cu));
+      camLook.set(0.28, STAGE_Y + 0.78, ALTAR_Z + 0.65);
+      activeSubjectPos.set(0.28, STAGE_Y + 0.78, ALTAR_Z + 0.65);
     }
   }
 
@@ -724,10 +766,10 @@ function updateSceneAt(t) {
     shockGold.update(t, slamT, 0.65);
 
     if (u < 0.48) {
-      // Framing Briggs beside altar + lectern + Golden Trophy
-      camPos.set(-0.25, STAGE_Y + 2.15, ALTAR_Z + 4.05);
-      camLook.set(-0.45, STAGE_Y + 1.55, ALTAR_Z + 0.2);
-      activeSubjectPos.set(-1.1, STAGE_Y + 1.55, ALTAR_Z + 0.65);
+      // Framing BOTH Briggs AND the Golden Trophy + HOLD = LAW plaque cleanly inside frame!
+      camPos.set(-0.55, STAGE_Y + 2.05, ALTAR_Z + 4.45);
+      camLook.set(-0.55, STAGE_Y + 1.48, ALTAR_Z + 0.25);
+      activeSubjectPos.set(-0.65, STAGE_Y + 1.50, ALTAR_Z + 0.45);
     } else {
       // Tilt up to show RULE #42 blazing across the Cycles-baked Art-Deco Arch!
       const tu = (u - 0.48) / 0.52;
@@ -801,9 +843,10 @@ function updateSceneAt(t) {
     const mf = sampleMatchFrame(activeMatchTime);
     const gHit = mf && mf.p1.hitAgo < 0.35 ? 1.0 - mf.p1.hitAgo / 0.35 : 0;
 
-    // Gary at Left Podium (right hand plays phone, LEFT hand locked behind back!)
-    garyRig.root.position.set(GARY_POD_X, STAGE_Y, -0.35);
-    garyRig.root.rotation.set(0, 0.14, 0);
+    // Gary at Left Duel Spot (X=-1.68 so BOTH Gary & Briggs sit framed directly above their own 60fps boards!)
+    const duelGX = -1.68, duelBX = +1.68;
+    garyRig.root.position.set(duelGX, STAGE_Y, -0.25);
+    garyRig.root.rotation.set(0, 0.18, 0);
     applyActingPreset(garyRig, 'breathingIdle', t, 0.8);
     if (garyRig.bones.shoulderR) garyRig.bones.shoulderR.rotation.set(-0.82, -0.18, 0.12);
     if (garyRig.bones.elbowR) garyRig.bones.elbowR.rotation.set(-1.15 + Math.sin(t * 16) * 0.06, 0, -0.12);
@@ -813,49 +856,50 @@ function updateSceneAt(t) {
     if (gHit > 0.1) applyActingPreset(garyRig, 'shockRecoil', t, gHit * 0.35);
     setFace('gary', gHit > 0.2 ? 'annoyed' : 'focused', 'focused', 0.2, t);
     garyPhone.visible = true;
-    garyPhone.position.set(GARY_POD_X + 0.16, STAGE_Y + 1.38, 0.22);
+    garyPhone.position.set(duelGX + 0.16, STAGE_Y + 1.38, 0.30);
     garyPhone.rotation.set(-0.48, 0.18, 0);
 
-    // Briggs at Right Podium laughing with Trophy balanced on his shoulder!
-    briggsRig.root.position.set(BRIGGS_POD_X, STAGE_Y, -0.35);
-    briggsRig.root.rotation.set(0, -0.14, 0);
+    // Briggs at Right Duel Spot laughing with Trophy balanced on his shoulder!
+    briggsRig.root.position.set(duelBX, STAGE_Y, -0.25);
+    briggsRig.root.rotation.set(0, -0.18, 0);
     applyActingPreset(briggsRig, 'laughDoubleOver', t, 0.42);
     if (briggsRig.bones.shoulderR) briggsRig.bones.shoulderR.rotation.set(-0.78, 0.12, -0.12);
     if (briggsRig.bones.elbowR) briggsRig.bones.elbowR.rotation.set(-1.05, 0, 0);
     setFace('briggs', 'laugh', 'smug', 0.3, t);
     briggsPhone.visible = true;
-    briggsPhone.position.set(BRIGGS_POD_X - 0.18, STAGE_Y + 1.36, 0.22);
+    briggsPhone.position.set(duelBX - 0.18, STAGE_Y + 1.36, 0.30);
     briggsPhone.rotation.set(-0.48, -0.18, 0);
-    placeTrophy(BRIGGS_POD_X + 0.56, STAGE_Y + 1.65 + Math.sin(t * 6) * 0.04, -0.25, -0.3, 0.38);
+    placeTrophy(duelBX + 0.56, STAGE_Y + 1.62 + Math.sin(t * 6) * 0.04, -0.20, -0.3, 0.36);
 
-    // CLUE #2 (u in 0.52..0.76): Quick low rear-side shot catches Gary's HIDDEN LEFT HAND flicking the golden tuna treat!
+    // CLUE #2 (u in 0.52..0.78): Crisp behind-the-back shot framing Gary's hidden left hand + Tuna Tin + arcing golden treat!
     if (u >= 0.52 && u <= 0.78) {
       activeShowBoard = false;
       const cu = (u - 0.52) / 0.26;
       tunaTinGroup.visible = true;
-      tunaTinGroup.position.set(GARY_POD_X - 0.22, STAGE_Y + 1.06, -0.78);
+      tunaTinGroup.scale.setScalar(1.35);
+      tunaTinGroup.position.set(duelGX - 0.18, STAGE_Y + 1.08, -0.68);
       tunaTinGroup.rotation.set(0.25, t * 1.2, 0.15);
 
-      // Parabolic flick of shiny golden tuna treat toward Chef Cat's altar step!
-      const flickU = smoothstep(0.18, 0.92, cu);
+      const flickU = smoothstep(0.15, 0.90, cu);
       tunaTreat.visible = true;
-      const tx = lerp(GARY_POD_X - 0.15, CAT_PERCH_X - 0.15, flickU);
-      const tz = lerp(-0.82, CAT_PERCH_Z + 0.1, flickU);
-      const ty = lerp(STAGE_Y + 1.12, CAT_PERCH_Y + 0.12, flickU) + Math.sin(flickU * Math.PI) * 0.85;
+      tunaTreat.scale.set(1.6, 0.95, 1.2);
+      const tx = lerp(duelGX - 0.12, CAT_PERCH_X - 0.15, flickU);
+      const tz = lerp(-0.72, CAT_PERCH_Z + 0.1, flickU);
+      const ty = lerp(STAGE_Y + 1.15, CAT_PERCH_Y + 0.22, flickU) + Math.sin(flickU * Math.PI) * 0.78;
       tunaTreat.position.set(tx, ty, tz);
-      // Chef Cat's ears perk & hops slightly toward the treat!
-      chefCat.position.y = CAT_PERCH_Y + Math.sin(clamp((cu - 0.45) / 0.55) * Math.PI) * 0.26;
+      chefCat.position.y = CAT_PERCH_Y + Math.sin(clamp((cu - 0.45) / 0.55) * Math.PI) * 0.22;
       chefCat.rotation.y = lerp(-0.35, -1.15, flickU);
 
-      camPos.set(lerp(GARY_POD_X - 1.35, -0.75, flickU), STAGE_Y + 1.38, lerp(-2.25, -2.55, flickU));
-      camLook.set(lerp(GARY_POD_X - 0.15, CAT_PERCH_X * 0.65, flickU), STAGE_Y + 1.05, lerp(-0.85, CAT_PERCH_Z, flickU));
-      activeSubjectPos.set(tx, ty, tz);
+      // Frame Gary's back + hidden left hand + Tuna Tin + golden treat arc cleanly!
+      camPos.set(duelGX - 1.35, STAGE_Y + 1.55, -2.55);
+      camLook.set(lerp(duelGX + 0.15, CAT_PERCH_X * 0.4, flickU), STAGE_Y + 1.12, -0.68);
+      activeSubjectPos.set(duelGX - 0.18, STAGE_Y + 1.12, -0.68);
     } else {
-      // Wide Duel Framing: Characters cleanly framed in UPPER HALF above 60 FPS dual boards!
+      // Wide Duel Framing: BOTH Gary (left) and Briggs (right) clearly framed ABOVE their 60 FPS dual boards!
       activeShowBoard = true;
-      camPos.set(0, STAGE_Y + 3.05, 6.95);
-      camLook.set(0, STAGE_Y + 0.55, -0.45);
-      activeSubjectPos.set(0, STAGE_Y + 1.65, -0.35);
+      camPos.set(0, STAGE_Y + 2.85, 7.65);
+      camLook.set(0, STAGE_Y + 0.42, -0.35);
+      activeSubjectPos.set(0, STAGE_Y + 1.65, -0.25);
     }
   }
 
@@ -866,6 +910,7 @@ function updateSceneAt(t) {
     const u = (t - S.t_comeback) / Math.max(0.1, S.t_twist1 - S.t_comeback);
     updateArchScreen('rule42', 0);
     activeShowBoard = true;
+    const duelGX = -1.68, duelBX = +1.68;
 
     const simKo = matchTimeline ? (matchTimeline.koTime || 16.0) : 16.0;
     const matchEndT = S.t_twist1 + 3.2;
@@ -874,8 +919,7 @@ function updateSceneAt(t) {
     const gClr = mf && mf.p1.clrAgo < 0.55 ? 1.0 - mf.p1.clrAgo / 0.55 : 0;
     const bHit = mf && mf.p2.hitAgo < 0.45 ? 1.0 - mf.p2.hitAgo / 0.45 : 0;
 
-    // Gary locked-in heroic posture (one hand still cleanly behind back!)
-    garyRig.root.position.set(GARY_POD_X, STAGE_Y, -0.35);
+    garyRig.root.position.set(duelGX, STAGE_Y, -0.25);
     garyRig.root.rotation.set(0, 0.22, 0);
     applyActingPreset(garyRig, 'breathingIdle', t, 0.6);
     if (garyRig.bones.shoulderR) garyRig.bones.shoulderR.rotation.set(-0.92 - gClr * 0.22, -0.18, 0.10);
@@ -885,41 +929,39 @@ function updateSceneAt(t) {
     applySecondaryInertia(garyRig, t, (tau) => Math.sin(tau * 12) * 0.48);
     setFace('gary', 'focused', 'grin', gClr * 0.8, t);
     garyPhone.visible = true;
-    garyPhone.position.set(GARY_POD_X + 0.16, STAGE_Y + 1.42, 0.24);
+    garyPhone.position.set(duelGX + 0.16, STAGE_Y + 1.42, 0.30);
     garyPhone.rotation.set(-0.45, 0.22, 0);
 
-    // Briggs getting blasted backward by cyan energy waves!
-    briggsRig.root.position.set(BRIGGS_POD_X, STAGE_Y, -0.35);
+    briggsRig.root.position.set(duelBX, STAGE_Y, -0.25);
     briggsRig.root.rotation.set(0, -0.22, 0);
     applyActingPreset(briggsRig, 'shockRecoil', t, 0.35 + bHit * 0.55 + u * 0.35);
     applySecondaryInertia(briggsRig, t, (tau) => Math.sin(tau * 14) * 0.65);
     setFace('briggs', 'annoyed', 'panic', smoothstep(0.15, 0.72, u), t);
     briggsPhone.visible = true;
-    briggsPhone.position.set(BRIGGS_POD_X - 0.16, STAGE_Y + 1.38, 0.22);
+    briggsPhone.position.set(duelBX - 0.16, STAGE_Y + 1.38, 0.30);
     briggsPhone.rotation.set(-0.45, -0.22, 0);
-    placeTrophy(BRIGGS_POD_X + 0.52, STAGE_Y + 1.58 + Math.sin(t * 14) * 0.06, -0.25, -0.3, 0.38);
+    placeTrophy(duelBX + 0.52, STAGE_Y + 1.56 + Math.sin(t * 14) * 0.06, -0.20, -0.3, 0.36);
 
     // v12 Dual-Phase Cyan Anime Energy Ribbons + Radial Shockwaves + Rising Embers!
     cyanRibbon1.mesh.visible = true;
-    cyanRibbon1.mesh.position.set(lerp(GARY_POD_X, BRIGGS_POD_X, frac(t * 1.4)), STAGE_Y + 1.55, -0.2);
+    cyanRibbon1.mesh.position.set(lerp(duelGX, duelBX, frac(t * 1.4)), STAGE_Y + 1.55, -0.15);
     cyanRibbon1.mesh.rotation.z = 0.22;
     cyanRibbon1.update(t * 1.6);
 
     cyanRibbon2.mesh.visible = true;
-    cyanRibbon2.mesh.position.set(GARY_POD_X, STAGE_Y + 1.15, -0.35);
+    cyanRibbon2.mesh.position.set(duelGX, STAGE_Y + 1.15, -0.25);
     cyanRibbon2.update(t * 2.1);
 
     emberSwarm.mesh.visible = true;
     emberSwarm.update(t);
 
-    shockCyan.mesh.position.set(BRIGGS_POD_X, STAGE_Y + 0.22, -0.35);
+    shockCyan.mesh.position.set(duelBX, STAGE_Y + 0.22, -0.25);
     shockCyan.update(t, S.t_comeback + Math.floor((t - S.t_comeback) / 2.2) * 2.2 + 0.4, 0.58);
 
-    // Slight dynamic camera shake on big clears while keeping dual boards unobstructed!
-    const shk = (gClr + bHit) * 0.06;
-    camPos.set(Math.sin(t * 36) * shk, STAGE_Y + 3.0 + Math.cos(t * 42) * shk, 6.85 - u * 0.35);
-    camLook.set(0, STAGE_Y + 0.55, -0.45);
-    activeSubjectPos.set(0, STAGE_Y + 1.65, -0.35);
+    const shk = (gClr + bHit) * 0.05;
+    camPos.set(Math.sin(t * 36) * shk, STAGE_Y + 2.85 + Math.cos(t * 42) * shk, 7.60 - u * 0.25);
+    camLook.set(0, STAGE_Y + 0.42, -0.35);
+    activeSubjectPos.set(0, STAGE_Y + 1.65, -0.25);
   }
 
   // =========================================================================
@@ -931,11 +973,10 @@ function updateSceneAt(t) {
     const pressed = t >= btnT;
     updateArchScreen(pressed ? 'rule43' : 'rule42', pressed ? clamp(1 - (t - btnT) * 2.0) : 0);
 
-    // CLUE #3: Briggs panics, SETS THE GOLDEN TROPHY DOWN ON THE MARBLE ALTAR, smashes button, throws BOTH arms wide!
-    placeTrophy(ALTAR_X, ALTAR_TOP_Y, ALTAR_Z, 0.0, 0.48);
+    placeTrophy(ALTAR_X + 0.14, ALTAR_TOP_Y, ALTAR_Z - 0.04, 0.0, 0.46);
 
     const walkToCenter = smoothstep(0.42, 0.65, u);
-    briggsRig.root.position.set(lerp(BRIGGS_POD_X, 1.35, walkToCenter), STAGE_Y, lerp(-0.35, 0.45, walkToCenter));
+    briggsRig.root.position.set(lerp(1.68, 1.32, walkToCenter), STAGE_Y, lerp(-0.25, 0.45, walkToCenter));
     briggsRig.root.rotation.set(0, -0.18, 0);
 
     if (!pressed) {
@@ -943,7 +984,6 @@ function updateSceneAt(t) {
       if (briggsRig.bones.shoulderR) briggsRig.bones.shoulderR.rotation.set(-1.35, 0, -0.2);
       setFace('briggs', 'panic', 'annoyed', 0.4, t);
     } else {
-      // Smug gloating bow with BOTH ARMS WIDE OPEN — completely empty-handed!
       const gW = anticipationSnapSettle(clamp((t - btnT) / 0.55));
       applyActingPreset(briggsRig, 'victoryFistPump', t, gW * 0.85);
       if (briggsRig.bones.shoulderL) briggsRig.bones.shoulderL.rotation.set(-2.25 * gW, 0, 0.48 * gW);
@@ -951,47 +991,44 @@ function updateSceneAt(t) {
       setFace('briggs', 'laugh', 'smug', 0.35, t);
     }
 
-    // Rigged golden-crimson hologram banner pops up floating over stage!
+    // Textured RULE #43 Hologram cleanly positioned BELOW the Stadium Arch!
     if (pressed) {
       holoMesh.visible = true;
       holoDissolve.setProgress(0.0);
-      holoMesh.position.set(0, 3.35 + Math.sin(t * 4) * 0.05, -0.6);
+      holoMesh.position.set(0, 2.82 + Math.sin(t * 4) * 0.04, -0.65);
       shockRed.mesh.position.set(briggsRig.root.position.x, STAGE_Y + 0.2, briggsRig.root.position.z);
       shockRed.update(t, btnT, 0.65);
     }
 
-    // Meanwhile in background behind Briggs' shoulder, Chef Cat hops smoothly onto the altar edge!
+    // Cute Chef Cat hops onto the LEFT edge of the velvet altar right beside the Golden Trophy!
     const hopU = smoothstep(0.55, 0.96, u);
     chefCat.position.set(
-      lerp(CAT_PERCH_X, ALTAR_X + 0.16, hopU),
-      lerp(CAT_PERCH_Y, ALTAR_TOP_Y + 0.05, hopU) + Math.sin(hopU * Math.PI) * 0.72,
-      lerp(CAT_PERCH_Z, ALTAR_Z + 0.42, hopU)
+      lerp(CAT_PERCH_X, ALTAR_X - 0.38, hopU),
+      lerp(CAT_PERCH_Y, ALTAR_TOP_Y + 0.02, hopU) + Math.sin(hopU * Math.PI) * 0.68,
+      lerp(CAT_PERCH_Z, ALTAR_Z + 0.24, hopU)
     );
-    chefCat.rotation.set(0, lerp(-0.35, 0.0, hopU), 0);
+    chefCat.rotation.set(0, lerp(-0.35, 0.28, hopU), 0);
+    chefCat.scale.setScalar(0.28);
 
-    // Tom & Pearl horrified at the unfair Rule #43!
     applyActingPreset(tomRig, 'shockRecoil', t, pressed ? 0.75 : 0.25);
     applyActingPreset(pearlRig, 'shockRecoil', t, pressed ? 0.70 : 0.25);
     setFace('tom', 'shock', 'shock', 0, t);
     setFace('pearl', 'shock', 'shock', 0, t);
 
-    // Gary completely calm!
-    garyRig.root.position.set(-1.95, STAGE_Y, 0.25);
+    garyRig.root.position.set(-1.68, STAGE_Y, -0.10);
     applyActingPreset(garyRig, 'breathingIdle', t, 1.0);
     setFace('gary', 'smug', 'smug', 0, t);
 
     if (u < 0.44) {
-      // Show Briggs topping out + slamming the glowing red button on his podium!
       activeShowBoard = true;
       activeMatchTime = matchTimeline ? (matchTimeline.koTime || 16.0) + 0.4 : 16.0;
-      camPos.set(0, STAGE_Y + 3.0, 6.75);
-      camLook.set(0, STAGE_Y + 0.6, -0.4);
-      activeSubjectPos.set(0, STAGE_Y + 1.65, -0.35);
+      camPos.set(0, STAGE_Y + 2.85, 7.60);
+      camLook.set(0, STAGE_Y + 0.42, -0.35);
+      activeSubjectPos.set(0, STAGE_Y + 1.65, -0.25);
     } else {
-      // Frame empty-handed gloating Briggs in foreground with Golden Trophy clearly unattended on altar behind him!
       const gu = (u - 0.44) / 0.56;
-      camPos.set(lerp(0.85, 0.55, gu), STAGE_Y + 2.15, lerp(4.65, 3.85, gu));
-      camLook.set(0.65, STAGE_Y + 1.65, -0.45);
+      camPos.set(lerp(0.85, 0.55, gu), STAGE_Y + 2.15, lerp(4.75, 4.15, gu));
+      camLook.set(0.55, STAGE_Y + 1.65, -0.45);
       activeSubjectPos.set(briggsRig.root.position.x, STAGE_Y + 1.65, briggsRig.root.position.z);
     }
   }
@@ -1028,12 +1065,12 @@ function updateSceneAt(t) {
     briggsRig.root.position.set(1.55, STAGE_Y, 0.45);
     briggsRig.root.rotation.set(0, -0.35, 0);
 
-    // Chef Cat sits VICTORIOUSLY on the marble altar hugging BOTH golden Trophy handles!
-    placeTrophy(ALTAR_X, ALTAR_TOP_Y, ALTAR_Z, 0.0, 0.50);
-    chefCat.position.set(ALTAR_X, ALTAR_TOP_Y + 0.04, ALTAR_Z + 0.38);
-    chefCat.rotation.set(0, 0.0, 0);
-    chefCat.scale.setScalar(0.62);
-    squashStretchVolume(chefCat, Math.sin(t * 8) * 0.04, 0.62);
+    // Chef Cat sits VICTORIOUSLY beside the Golden Trophy gripping its left handle — BOTH 100% unobstructed!
+    placeTrophy(ALTAR_X + 0.22, ALTAR_TOP_Y, ALTAR_Z - 0.04, -0.15, 0.46);
+    chefCat.position.set(ALTAR_X - 0.34, ALTAR_TOP_Y + 0.02, ALTAR_Z + 0.18);
+    chefCat.rotation.set(0, 0.28, 0);
+    chefCat.scale.setScalar(0.30);
+    squashStretchVolume(chefCat, Math.sin(t * 8) * 0.03, 0.30);
 
     if (t < tCbEnd) {
       // RAPID 3-CUT VISUAL CALLBACK FLASH (zero text overlays — pure visual memory snap!)
@@ -1089,9 +1126,9 @@ function updateSceneAt(t) {
       applyActingPreset(briggsRig, 'shockRecoil', t, anticipationSnapSettle(clamp(ru * 1.6)));
       setFace('briggs', 'horror', 'horror', 0, t);
 
-      camPos.set(lerp(0.55, 0.0, easeOut(ru)), ALTAR_TOP_Y + 0.88, ALTAR_Z + lerp(3.35, 2.38, easeOut(ru)));
-      camLook.set(ALTAR_X, ALTAR_TOP_Y + 0.52, ALTAR_Z + 0.18);
-      activeSubjectPos.set(ALTAR_X, ALTAR_TOP_Y + 0.52, ALTAR_Z + 0.18);
+      camPos.set(lerp(0.55, -0.05, easeOut(ru)), ALTAR_TOP_Y + 0.82, ALTAR_Z + lerp(3.15, 2.25, easeOut(ru)));
+      camLook.set(ALTAR_X - 0.04, ALTAR_TOP_Y + 0.54, ALTAR_Z + 0.04);
+      activeSubjectPos.set(ALTAR_X - 0.04, ALTAR_TOP_Y + 0.54, ALTAR_Z + 0.04);
     }
   }
 
@@ -1103,11 +1140,11 @@ function updateSceneAt(t) {
     updateArchScreen('catlaws', Math.sin(t * 5) * 0.12);
     skyDome.material.uniforms.uGoldBoost.value = 0.85;
 
-    // 1. Briggs' rigged golden hologram literally burns & dissolves into embers!
-    const dissU = smoothstep(0.0, 0.28, u);
+    // 1. Briggs' rigged golden RULE #43 hologram visibly burns & dissolves into embers BELOW the Stadium Arch!
+    const dissU = smoothstep(0.0, 0.30, u);
     holoMesh.visible = dissU < 0.99;
-    holoDissolve.setProgress(dissU);
-    holoMesh.position.set(0, 3.45 + dissU * 0.35, -0.6);
+    holoDissolve.setProgress(0.22 + dissU * 0.85);
+    holoMesh.position.set(0, 2.75 + dissU * 0.25, -0.65);
 
     emberSwarm.mesh.visible = u < 0.45;
     emberSwarm.update(t);
@@ -1156,32 +1193,32 @@ function updateSceneAt(t) {
     setFace('tom', 'laugh', 'grin', 0.4, t);
     setFace('pearl', 'grin', 'laugh', 0.4, t);
 
-    // Chef Cat perched proudly on the altar tapping his tiny golden gavel on the Trophy rim!
-    placeTrophy(ALTAR_X, ALTAR_TOP_Y, ALTAR_Z, 0.0, 0.50);
-    chefCat.position.set(ALTAR_X, ALTAR_TOP_Y + 0.04, ALTAR_Z + 0.42);
-    chefCat.rotation.set(0, Math.sin(t * 2.5) * 0.12, 0);
-    chefCat.scale.setScalar(0.64);
+    // Chef Cat perched proudly beside the Golden Trophy tapping his tiny golden gavel — BOTH 100% clear!
+    placeTrophy(ALTAR_X + 0.22, ALTAR_TOP_Y, ALTAR_Z - 0.04, -0.15, 0.46);
+    chefCat.position.set(ALTAR_X - 0.34, ALTAR_TOP_Y + 0.02, ALTAR_Z + 0.18);
+    chefCat.rotation.set(0, 0.28 + Math.sin(t * 2.5) * 0.10, 0);
+    chefCat.scale.setScalar(0.30);
     catGavel.visible = true;
-    catGavel.position.set(ALTAR_X + 0.36, ALTAR_TOP_Y + 0.46, ALTAR_Z + 0.48);
+    catGavel.position.set(ALTAR_X - 0.14, ALTAR_TOP_Y + 0.42, ALTAR_Z + 0.30);
     catGavel.rotation.set(0, 0, -0.35 + Math.abs(Math.sin(t * 7.5)) * 0.85);
 
     if (u < 0.32) {
       // Wide majestic shot showing dissolving Rule #43 hologram + glowing NEW LAWS on Arch!
-      camPos.set(0, 3.35, 7.65);
-      camLook.set(0, 3.15, -2.4);
-      activeSubjectPos.set(0, 3.35, -0.6);
+      camPos.set(0, 3.45, 7.85);
+      camLook.set(0, 3.05, -2.4);
+      activeSubjectPos.set(0, 3.05, -0.6);
     } else if (u < 0.68) {
       // Comedy spotlight on horrified soapy-apron Briggs + cheering Gary & Chef Cat!
       const bu = (u - 0.32) / 0.36;
-      camPos.set(lerp(0.95, 1.35, bu), STAGE_Y + 1.85, lerp(4.85, 3.55, bu));
+      camPos.set(lerp(0.95, 1.35, bu), STAGE_Y + 1.85, lerp(4.85, 3.65, bu));
       camLook.set(lerp(0.85, 1.75, bu), STAGE_Y + 1.35, 0.55);
       activeSubjectPos.set(1.95, STAGE_Y + 1.45, 0.65);
     } else {
       // Seamless Rewatch Stinger: Heroic close-up of Chef Cat gripping Golden Trophy & banging tiny gavel!
       const su = (u - 0.68) / 0.32;
-      camPos.set(lerp(0.35, 0.0, su), ALTAR_TOP_Y + 0.82, ALTAR_Z + lerp(2.65, 2.08, su));
-      camLook.set(ALTAR_X, ALTAR_TOP_Y + 0.52, ALTAR_Z + 0.22);
-      activeSubjectPos.set(ALTAR_X, ALTAR_TOP_Y + 0.52, ALTAR_Z + 0.22);
+      camPos.set(lerp(0.25, -0.04, su), ALTAR_TOP_Y + 0.78, ALTAR_Z + lerp(2.55, 2.05, su));
+      camLook.set(ALTAR_X - 0.02, ALTAR_TOP_Y + 0.52, ALTAR_Z + 0.05);
+      activeSubjectPos.set(ALTAR_X - 0.02, ALTAR_TOP_Y + 0.52, ALTAR_Z + 0.05);
     }
   }
 
@@ -1459,11 +1496,11 @@ async function init() {
     attachLiveFace(tomRig, 'tom');
     attachLiveFace(pearlRig, 'pearl');
 
-    applyAnimeRimLight(garyScn, { color: '#58e2ff', intensity: 0.58, power: 2.6 });
-    applyAnimeRimLight(briggsScn, { color: '#ffd468', intensity: 0.54, power: 2.6 });
-    applyAnimeRimLight(tomScn, { color: '#ffcf88', intensity: 0.42, power: 2.8 });
-    applyAnimeRimLight(pearlScn, { color: '#9cf4e8', intensity: 0.42, power: 2.8 });
-    applyAnimeRimLight(chefCat, { color: '#ffe072', intensity: 0.56, power: 2.5 });
+    applyAnimeRimLight(garyScn, { color: '#58e2ff', intensity: 0.32, power: 2.9 });
+    applyAnimeRimLight(briggsScn, { color: '#ffd468', intensity: 0.38, power: 2.8 });
+    applyAnimeRimLight(tomScn, { color: '#ffcf88', intensity: 0.34, power: 2.9 });
+    applyAnimeRimLight(pearlScn, { color: '#9cf4e8', intensity: 0.34, power: 2.9 });
+    applyAnimeRimLight(chefCat, { color: '#ffe072', intensity: 0.34, power: 2.8 });
 
     scene.add(dishApronGroup);
 
