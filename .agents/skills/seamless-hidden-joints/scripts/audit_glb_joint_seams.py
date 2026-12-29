@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Automated GLB Torso-Split & Joint-Cut Seam Auditor (Zero Dependencies)
-====================================================================
-Inspects any glTF 2.0 (.glb) character asset and flags structural causes of
-visible torso cuts and limb joint cuts:
-  1. TORSO_CUT_RIGID_SPLIT : Separate LowerTorso & UpperTorso meshes without a shared glTF skin
-  2. LIMB_CUT_RIGID_SPLIT  : Separate UpperArm/Forearm or Thigh/Shin meshes without a shared glTF skin
-  3. EXPOSED_JOINT_BALL    : Rigid spherical joint plug meshes (ShCap/ElCap/HipCap/KnCap/SpineJoint)
+Automated GLB Torso-Split & Joint-Cut Seam Auditor (Crisp Blocky Standard)
+==========================================================================
+Inspects any glTF 2.0 (.glb) character asset and flags:
+  1. TORSO_CUT_RIGID_SPLIT : Separate LowerTorsoMesh & UpperTorsoMesh stacked boxes
+  2. EXPOSED_JOINT_BALL    : Legacy bulging joint-ball meshes (ShCap/ElCap/KnCap/SpineJoint)
+  3. RUBBERY_SKINNED_MESH  : Unintended glTF SkinnedMesh deformation on blocky Roblox cast
+  4. MISSING_HIDDEN_HINGE  : Articulated elbow/knee rig lacking recessed HiddenHinge bridges
 
 Usage:
-  python3 audit_glb_joint_seams.py assets/characters/gary_v9.glb
-  python3 audit_glb_joint_seams.py assets/characters/*.glb --strict
+  python3 audit_glb_joint_seams.py assets/characters/*_v10.glb --strict
 """
 import argparse
 import json
@@ -38,77 +37,69 @@ def audit_glb(path):
     gltf = load_glb_json(path)
     nodes = gltf.get("nodes", [])
     skins = gltf.get("skins", [])
-    meshes = gltf.get("meshes", [])
-
     mesh_nodes = [n for n in nodes if "mesh" in n]
-    skinned_nodes = [n for n in mesh_nodes if "skin" in n]
     names = [n.get("name", "") for n in mesh_nodes]
+    all_names = [n.get("name", "") for n in nodes]
 
     findings = []
 
+    if skins:
+        findings.append((
+            "RUBBERY_SKINNED_MESH",
+            f"GLB contains {len(skins)} glTF skin(s) — violates crisp blocky Roblox standard (use 1-piece TorsoSolid + rigid flush-mating blocky limbs with HiddenHinge bridges instead!).",
+        ))
+
     has_lower_torso = any(re.search(r"LowerTorso(Mesh|Geo)?$", nm, re.I) for nm in names)
     has_upper_torso = any(re.search(r"UpperTorso(Mesh|Geo)?$", nm, re.I) for nm in names)
-    torso_skinned = any(
-        "skin" in n and re.search(r"(Torso|Body|Shirt|Jacket|Cardigan|Tunic)", n.get("name", ""), re.I)
-        for n in mesh_nodes
-    )
+    has_solid_torso = any(re.search(r"TorsoSolid$", nm, re.I) for nm in names)
 
-    if has_lower_torso and has_upper_torso and not torso_skinned:
+    if has_lower_torso and has_upper_torso and not has_solid_torso:
         findings.append((
             "TORSO_CUT_RIGID_SPLIT",
-            "Separate rigid LowerTorsoMesh & UpperTorsoMesh without a continuous glTF skin — causes visible horizontal torso cut & UV break! Upgrade to continuous skinned torso OR apply hide_runtime_seams.js (unifyTorsoShell: true).",
+            "Separate rigid LowerTorsoMesh & UpperTorsoMesh stacked boxes — causes visible horizontal torso cut & UV break! Replace with 1-piece TorsoSolid (v10) or apply hide_runtime_seams.js.",
         ))
 
-    limb_pairs = [
-        ("Arm_L", r"UpperArm_L", r"Forearm_L"),
-        ("Arm_R", r"UpperArm_R", r"Forearm_R"),
-        ("Leg_L", r"Thigh_L", r"Shin_L"),
-        ("Leg_R", r"Thigh_R", r"Shin_R"),
+    legacy_balls = [
+        nm for nm in names
+        if re.search(r"(ShCap|ElCap|WrCap|HipCap|KnCap|AnkCap|SpineJoint|ShSph|ElSph|KnSph)", nm, re.I)
     ]
-    rigid_limb_cuts = []
-    for label, pat_a, pat_b in limb_pairs:
-        na = [n for n in mesh_nodes if re.search(pat_a, n.get("name", ""), re.I)]
-        nb = [n for n in mesh_nodes if re.search(pat_b, n.get("name", ""), re.I)]
-        if na and nb and not ("skin" in na[0] or "skin" in nb[0]):
-            rigid_limb_cuts.append(label)
-    if rigid_limb_cuts:
-        findings.append((
-            "LIMB_CUT_RIGID_SPLIT",
-            f"Unskinned rigid two-piece limbs ({', '.join(rigid_limb_cuts)}) — causes visible elbow/knee ring cuts! Upgrade to continuous skinned sleeves/trousers OR apply hide_runtime_seams.js.",
-        ))
-
-    joint_caps = [
-        n.get("name", "")
-        for n in mesh_nodes
-        if re.search(r"(ShCap|ElCap|WrCap|HipCap|KnCap|AnkCap|SpineJoint|ShSph|ElSph|KnSph)", n.get("name", ""), re.I)
-    ]
-    if joint_caps:
+    if legacy_balls:
         findings.append((
             "EXPOSED_JOINT_BALL",
-            f"{len(joint_caps)} rigid joint-ball/bridge meshes ({', '.join(joint_caps[:4])}...) — risks stretched UV balls & black self-shadow seams unless castShadow=false & recessed or replaced by continuous skinning.",
+            f"{len(legacy_balls)} exposed ball-joint meshes ({', '.join(legacy_balls[:4])}...) — replace with recessed axis-aligned HiddenHinge cylinders (castShadow=false)!",
+        ))
+
+    has_elbows = any(re.search(r"_Elbow_[LR]$", nm, re.I) for nm in all_names)
+    hidden_hinges = [nm for nm in names if re.search(r"HiddenHinge", nm, re.I)]
+    if has_elbows and not hidden_hinges:
+        findings.append((
+            "MISSING_HIDDEN_HINGE",
+            "Articulated elbow/knee rig has no recessed HiddenHinge cylinders to close outer bends cleanly.",
         ))
 
     return {
         "file": os.path.basename(path),
-        "meshes": len(meshes),
         "mesh_nodes": len(mesh_nodes),
-        "skins": len(skins),
-        "skinned_mesh_nodes": len(skinned_nodes),
+        "solid_torso": has_solid_torso,
+        "hidden_hinges": len(hidden_hinges),
         "findings": findings,
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Audit glTF 2.0 character GLBs for torso & joint cuts.")
+    ap = argparse.ArgumentParser(description="Audit crisp blocky glTF 2.0 character GLBs for torso & joint cuts.")
     ap.add_argument("files", nargs="+", help="One or more .glb character files")
-    ap.add_argument("--strict", action="store_true", help="Exit 1 if any unskinned torso/joint cut is found")
+    ap.add_argument("--strict", action="store_true", help="Exit 1 if any torso/joint cut or SkinnedMesh issue is found")
     args = ap.parse_args()
 
     any_issues = False
     for p in args.files:
         res = audit_glb(p)
-        status = "SEAMLESS_SKINNED_OK" if not res["findings"] else f"SEAM_RISK ({len(res['findings'])} flags)"
-        print(f"[{status}] {res['file']} | skins={res['skins']} | skinned_nodes={res['skinned_mesh_nodes']}/{res['mesh_nodes']}")
+        status = "BLOCKY_SEAMLESS_OK" if not res["findings"] else f"SEAM_RISK ({len(res['findings'])} flags)"
+        print(
+            f"[{status}] {res['file']} | solid_torso={res['solid_torso']} | "
+            f"hidden_hinges={res['hidden_hinges']} | mesh_nodes={res['mesh_nodes']}"
+        )
         for code, msg in res["findings"]:
             any_issues = True
             print(f"  - {code}: {msg}")

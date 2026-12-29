@@ -202,6 +202,7 @@ export function bindV9ArticulatedRig(root, opts = {}) {
     ankleR:      bySuffix(/_Ankle_R$/i),
     soleL:       bySuffix(/_Sole_L$/i),
     soleR:       bySuffix(/_Sole_R$/i),
+    torsoSolid:  bySuffix(/_TorsoSolid$/i),
     // Secondary inertial pivots
     ahoge:       bySuffix(/AhogePivot$/i),
     scarfTail:   bySuffix(/ScarfTailPivot$/i),
@@ -209,6 +210,14 @@ export function bindV9ArticulatedRig(root, opts = {}) {
     lowerJaw:    bySuffix(/LowerJaw$/i),
     tendrils:    allMatching(/Tendril_\d+$/i),
   };
+
+  // Automatically hide shadow-acne rings on recessed HiddenHinge joint bridges!
+  root.traverse((o) => {
+    if (o.isMesh && /HiddenHinge/i.test(o.name || '')) {
+      o.castShadow = false;
+    }
+  });
+  const hasSolidTorso = Boolean(bones.torsoSolid);
 
   // Capture clean bind-pose positions/rotations for stateless resetPose()
   const bindPose = new Map();
@@ -259,6 +268,17 @@ export function bindV9ArticulatedRig(root, opts = {}) {
     },
 
     enforceFloorGuard(floorY = 0.0) {
+      // On 1-piece solid blocky v10 torsos, fold any upperTorso bend cleanly onto lowerTorso
+      // so chest/shoulders/accessories stay 100% flush with zero waist cut or shear!
+      if (hasSolidTorso && bones.lowerTorso && bones.upperTorso) {
+        const ut = bones.upperTorso.rotation;
+        if (Math.abs(ut.x) > 1e-5 || Math.abs(ut.y) > 1e-5 || Math.abs(ut.z) > 1e-5) {
+          bones.lowerTorso.rotation.x += ut.x;
+          bones.lowerTorso.rotation.y += ut.y;
+          bones.lowerTorso.rotation.z += ut.z;
+          ut.set(0, 0, 0);
+        }
+      }
       root.updateMatrixWorld(true);
       let minY = Infinity;
       const soles = [bones.soleL, bones.soleR].filter(Boolean);

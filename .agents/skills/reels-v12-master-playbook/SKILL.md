@@ -49,7 +49,7 @@ This playbook locks in our battle-tested end-to-end workflow (perfected through 
 2. **19-Pivot Articulated Characters & 12-Principles Acting (`articulated-12-principles-rigging`):**
    - Use our `v9` 19-pivot soft-joint cast (`gary_v9`, `briggs_v9`, `tom_v9`, `pearl_v9`, `corridor_smiler_v9`) + 3D `chef_cat_v1` (keep Chef Cat cute hero scale `~0.28–0.30` beside trophies/props).
    - Drive via **`/assets/engine/v12_acting_rig.js`** (100% stateless pure `f(t)` for 20-VM determinism): `anticipationSnapSettle`, `applyLocomotionCycle` + `solve2BoneIK`, `applySecondaryInertia` (ahoge/scarf/cape), `squashStretchVolume`, `enforceFloorGuard(stageY)`, and `auditRigGrounding()`.
-   - **Hidden Torso & Joint Cuts (`seamless-hidden-joints`):** Strictly **ZERO visible horizontal torso cuts** (`LowerTorso`/`UpperTorso` V-grooves), **ZERO rigid limb gaps or UV breaks**, and **ZERO exposed joint-ball spheres** — build new characters as continuous skinned meshes (`glTF skin`) or apply `applySeamlessJointHider(rig)` + `enforceHiddenJointLimits(rig, ctrl)` on legacy `v9` GLBs, and reject any Gate 2 frame showing a torso or joint cut!
+   - **Hidden Torso & Joint Cuts (`seamless-hidden-joints`):** Strictly **NO rubbery `SkinnedMesh`**, **ZERO visible horizontal torso cuts**, and **ZERO exposed joint balls** — use our crisp blocky `v10` cast (`gary_v10`, `briggs_v10`, `pearl_v10`, `tom_v10`: 1-piece solid blocky torso + flush-mating rigid limbs + recessed `HiddenHinge` + sculpted 3D shoes + reshaped layered hair) or `applySeamlessJointHider` on legacy `v9` GLBs, and reject any Gate 2 frame showing a torso or joint cut!
    - **Strictly ZERO Oval Mouths (`animated_faces.js`):** Always use flat-top white D-grins, inked smile/smirk/frown strokes, clenched grit-teeth, and arched inverted-D anime screams — NEVER `ctx.ellipse` or symmetric almond mouths.
 3. **7 SwiftShader-Fast GLSL Shaders & IBL (`threejs-tsl-glsl-vfx`):**
    - Import from **`/assets/vfx/v12_shader_vfx.js`**:
@@ -99,7 +99,7 @@ This playbook locks in our battle-tested end-to-end workflow (perfected through 
 - **Zero `.srt` uploaded** anywhere.
 - **Short witty title + high-search hashtags** + **1 crisp trivia comment** per platform.
 - **NEVER use MCP upload tools for `> 300 MB` MP4s** (3-minute MCP timeout risks duplicates). Always run **sequential CLI uploads** via `run_command` (`NotificationTimeoutSeconds: 1200`):
-  1. **YouTube Shorts (`@purrfectsquad`):** `yt-upload --file "<full_master.mp4>" --privacy public --category 20 --made-for-kids false` -> post 1 trivia comment via YouTube Data API v3 `commentThreads.insert`.
+  1. **YouTube Shorts (`@purrfectsquad`):** `yt-upload --file "<full_master.mp4>" --privacy public --category 20 --made-for-kids false` (explicitly sets YouTube Altered/AI Content **`containsSyntheticMedia: false` = NO** by default!) -> post 1 trivia comment via YouTube Data API v3 `commentThreads.insert`.
   2. **Facebook Page (`Purrfect Squad`, `1472873362576405`):** `fb-upload --file "<full_master.mp4>" --privacy published --comment "<trivia>"`.
   3. **Instagram Reels (`@purrfect.squadx`):** Meta rejects `> 25 Mbps` or `> 300 MB` (`error 2207076`) — first encode a sharp IG-spec HD copy in scratch (`-preset veryfast -profile:v high -level 4.2 -crf 17 -maxrate 14M -bufsize 21M -c:a aac -b:a 192k -movflags +faststart`, `~70–125 MB`), upload via `ig-upload --file "<ig_copy.mp4>" --share-to-feed true --comment "<trivia>"`, and delete the scratch copy right after!
 - Log all 3 live URLs and comment IDs into `walkthrough.md`.
