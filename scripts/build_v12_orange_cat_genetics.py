@@ -433,7 +433,7 @@ def build_hair_follicle_tunnel(bake_res, bake_samples, out_dir, qc_dir):
         ]
         parts.append(create_lathe_mesh(
             f"Keratin_Shingle_{i}", ring_prof, segments=28, mat=m_keratin,
-            loc=(0, y_pos, 2.05), rot=(math.radians(90), 0, i * 0.35), cap_ends=False,
+            loc=(0, y_pos, 2.05), rot=(math.radians(90), i * 0.35, 0), cap_ends=False,
         ))
         # Subtle glowing inner pigment rib ring every 2nd shingle for crisp speed-motion parallax!
         if i % 2 == 1:

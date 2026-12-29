@@ -3,14 +3,10 @@
 Master 3-Bus Zack D. Films Trivia Audio Builder (Episode 9: orange-cat-genetics)
 ================================================================================
   - Voiceover: Pre-generated lowered-pitch (-3.5%) Gemini 3.8 Flash TTS (`vo-gemini.mp3`)
-    (Zero API key needed in CI; regenerates export/subtitles/orange-cat-genetics.srt!)
-  - Lyria BGM:
-      * Hook -> Macro Dive -> Male XY -> Female XX Calico:
-          `the_unplayed_lobby.mp3` (clean curious scientific groove, voice-forward 0.14 pre-duck)
-      * EXACT 0.60s 0.000000 RMS DEAD SILENCE (`drop_silence`)
-      * Double-Lock Reveal -> Guaranteed Orange Dad Loop:
-          Bright euphoric drop into `last_life_victory.mp3` (uplifting science-reveal swell!)
-  - Real Studio Foley + Synced Zack-Style SFX -> -14 LUFS / -1.5 dBTP stereo master!
+  - Word-locked millisecond timestamps exported into `timeline-sync.json` so every
+    chromosome drop, morph wave, MOM/DAD collar, and SFX hits on exact spoken syllables!
+  - Lyria BGM: `the_unplayed_lobby.mp3` -> exact 0.60s 0.000000 RMS silence -> `last_life_victory.mp3`
+  - Real Studio Foley + Word-Synced Zack SFX -> -14 LUFS / -1.5 dBTP stereo master!
 """
 import array
 import json
@@ -91,52 +87,69 @@ def main():
     words = wd.get("words", [])
     print(f"  [voice] Engine={wd.get('engine')} | Pitch={wd.get('pitch_factor')}x | Duration={dur:.2f}s | Words={len(words)}", flush=True)
 
-    def find_word_t(sub, seg_id, fallback):
+    def find_word_t(sub, seg_id, fallback, occurrence=1):
+        hits = 0
         for w in words:
             if w.get("seg") != seg_id:
                 continue
             wt = w.get("text", "").lower().strip(".,!?—-\"'")
-            if sub in wt:
-                return float(w["start"])
+            if wt == sub or (len(sub) >= 4 and sub in wt):
+                hits += 1
+                if hits == occurrence:
+                    return float(w["start"])
         return fallback
 
-    t_hook           = 0.0
-    t_hook_girl      = find_word_t("girl", "s00_hook", sm["s00_hook"]["end"] - 0.65)
-    t_dive           = sm["s01_dive"]["start"]
-    t_dive_zoom      = find_word_t("zoom", "s01_dive", t_dive + 1.8)
-    t_gene           = sm["s02_gene"]["start"]
-    t_gene_x         = find_word_t("only", "s02_gene", t_gene + 3.0)
-    t_male           = sm["s03_male"]["start"]
-    t_female_calico  = sm["s04_female_calico"]["start"]
-    t_calico_morph   = find_word_t("calico", "s04_female_calico", sm["s04_female_calico"]["end"] - 1.4)
-    t_drop0          = sm["drop_silence"]["start"]
-    t_drop1          = sm["drop_silence"]["end"]
-    t_double_lock    = sm["s05_double_lock"]["start"]
-    t_twice          = find_word_t("twice", "s05_double_lock", t_double_lock + 2.4)
-    t_stinger        = sm["s06_stinger_loop"]["start"]
-    t_calico_stinger = find_word_t("calico", "s06_stinger_loop", dur - 2.2)
+    t_hook            = 0.0
+    t_hook_four       = find_word_t("four", "s00_hook", 3.75)
+    t_hook_girl       = find_word_t("girl", "s00_hook", 6.79)
+    t_dive            = sm["s01_dive"]["start"]
+    t_dive_zoom       = find_word_t("zoom", "s01_dive", 10.87)
+    t_gene            = sm["s02_gene"]["start"]
+    t_gene_x          = find_word_t("only", "s02_gene", 19.05)
+    t_male            = sm["s03_male"]["start"]
+    t_male_orange_x   = find_word_t("orange", "s03_male", 27.29, occurrence=1)
+    t_female_calico   = sm["s04_female_calico"]["start"]
+    t_female_one_x    = find_word_t("orange", "s04_female_calico", 35.67, occurrence=1)
+    t_female_second_x = find_word_t("second", "s04_female_calico", 36.81, occurrence=1)
+    t_calico_morph    = find_word_t("calico", "s04_female_calico", 40.03)
+    t_drop0           = sm["drop_silence"]["start"]
+    t_drop1           = sm["drop_silence"]["end"]
+    t_double_lock     = sm["s05_double_lock"]["start"]
+    t_twice           = find_word_t("twice", "s05_double_lock", 45.04)
+    t_double_mom      = find_word_t("mom", "s05_double_lock", 47.42)
+    t_double_dad      = find_word_t("dad", "s05_double_lock", 49.26)
+    t_stinger         = sm["s06_stinger_loop"]["start"]
+    t_stinger_dad     = find_word_t("dad", "s06_stinger_loop", 54.05)
+    t_calico_stinger  = find_word_t("calico", "s06_stinger_loop", 58.05)
 
     sync = {
         "duration": round(dur, 4),
         "t_hook": round(t_hook, 4),
+        "t_hook_four": round(t_hook_four, 4),
         "t_hook_girl": round(t_hook_girl, 4),
         "t_dive": round(t_dive, 4),
         "t_dive_zoom": round(t_dive_zoom, 4),
         "t_gene": round(t_gene, 4),
         "t_gene_x": round(t_gene_x, 4),
         "t_male": round(t_male, 4),
+        "t_male_orange_x": round(t_male_orange_x, 4),
         "t_female_calico": round(t_female_calico, 4),
+        "t_female_one_x": round(t_female_one_x, 4),
+        "t_female_second_x": round(t_female_second_x, 4),
         "t_calico_morph": round(t_calico_morph, 4),
         "t_drop_start": round(t_drop0, 4),
         "t_drop_end": round(t_drop1, 4),
         "t_double_lock": round(t_double_lock, 4),
         "t_twice": round(t_twice, 4),
+        "t_double_mom": round(t_double_mom, 4),
+        "t_double_dad": round(t_double_dad, 4),
         "t_stinger": round(t_stinger, 4),
+        "t_stinger_dad": round(t_stinger_dad, 4),
         "t_calico_stinger": round(t_calico_stinger, 4),
     }
     json.dump(sync, open(SYNC_JSON, "w", encoding="utf-8"), indent=2)
 
-    print("[2/3] Mixing Lyria Curious Score -> 0.60s Dead Silence -> Uplifting Reveal + Zack SFX...", flush=True)
+    print("[2/3] Mixing Lyria Score -> 0.60s Dead Silence -> Uplifting Reveal + Word-Locked Zack SFX...", flush=True)
     sys.path.insert(0, os.path.join(STUDIO_DIR, "scripts"))
     from studio_audio_pack import build_lyria_multimood_bgm, build_real_foley_layer  # noqa: E402
 
@@ -150,7 +163,7 @@ def main():
         },
         {
             "file": "last_life_victory.mp3",
-            "start": t_double_lock + 0.16, "end": dur, "offset": 12.0,
+            "start": t_twice - 0.06, "end": dur, "offset": 12.0,
             "vol": 0.78, "fade_in": 0.18, "fade_out": 0.55,
         },
     ]
@@ -161,8 +174,8 @@ def main():
         {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_gene_x, "dur": 1.10, "vol": 0.28, "fade_out": 0.35},
         {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": t_male - 0.08, "dur": 0.55, "vol": 0.34},
         {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": t_female_calico - 0.08, "dur": 0.55, "vol": 0.36},
-        {"file": "dragon-studio-hard-heavy-impact-515256.mp3", "t": t_double_lock + 0.44, "dur": 1.10, "vol": 0.34, "fade_out": 0.45},
-        {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_double_lock + 0.52, "dur": 1.45, "vol": 0.34, "fade_out": 0.45},
+        {"file": "dragon-studio-hard-heavy-impact-515256.mp3", "t": t_twice + 0.26, "dur": 1.10, "vol": 0.34, "fade_out": 0.45},
+        {"file": "humordome-fairy-sparkle-451415.mp3", "t": t_twice + 0.34, "dur": 1.45, "vol": 0.34, "fade_out": 0.45},
         {"file": "dragon-studio-whoosh-effect-382717.mp3", "t": t_stinger + 0.06, "dur": 0.70, "vol": 0.36},
     ]
     build_real_foley_layer(foley_events, dur, SFX_MASTER)

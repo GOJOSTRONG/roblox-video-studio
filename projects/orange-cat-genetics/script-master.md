@@ -1,7 +1,7 @@
 # Episode 9 Master Script — "Why Almost Every Orange Cat Is a Boy"
 
 - **Project:** `projects/orange-cat-genetics`
-- **Format:** Native `1080×1920` (9:16), TRUE 60 FPS, `~55s` (`v12` Cycles PBR + Zack D. Films Camera & Transition Grammar)
+- **Format:** Native `1080×1920` (9:16), TRUE 60 FPS, `~60s` (`v12` Cycles PBR + Zack D. Films Camera & Transition Grammar)
 - **Visual Identity:** Purrfect Harvest 3D Voxel Cats (`Marmalade Chonk`, `Lucky Calico`, `Snowball`) rendered in bright tactile Zack D. Films daylight-studio diorama + microscopic hair-follicle tunnel + luminous 3D cellular chromosome chamber!
 - **Voiceover:** `models/gemini-3.8-flash-tts` (`Charon`, `-3.5%` / `0.965×` lowered cinematic narrator pitch)
 - **Twist Architecture:** Counterintuitive Genetics "Two-Lock Vault" Reveal + Guaranteed Orange Dad & Calico Stinger

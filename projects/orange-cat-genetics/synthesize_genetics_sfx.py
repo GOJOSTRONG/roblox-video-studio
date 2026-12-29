@@ -1,21 +1,13 @@
 #!/usr/bin/env python3
 """
-Zack D. Films-Style Tactile 3D Explainer SFX Synthesizer (Episode 9: orange-cat-genetics)
-=========================================================================================
-Deterministic pure-Python 48 kHz stereo SFX stem aligned to exact visual beats:
-  - Soft studio pop chimes as the 4 male cats & 1 rare female highlight in the lineup
-  - Speed-ramp macro microscope dive swoosh into the hair-follicle tunnel
-  - Subtle crystal bio-shimmer when floating X & Y chromosomes reveal
-  - Crisp tactile mechanical snap-click + warm pigment sweep when Male X^O locks in
-  - Dramatic opposing dual-clash crackle when Orange X + Black X form Lucky Calico
-  - Exact silence before the Double-Lock!
-  - Twin satisfying vault-key CLACK-CLACK + radiant harmonic chord for Rare Orange Girl
-  - Clean reverse macro zoom swoosh back to the 5-cat studio loop!
+Word-Locked Zack D. Films Tactile 3D Explainer SFX Synthesizer (Episode 9)
+==========================================================================
+Every chime, whoosh, mechanical lock-click, and triumph chord aligns to exact
+`vo-words.json` timestamps exported in `timeline-sync.json`!
 """
 import array
 import json
 import math
-import os
 import sys
 import wave
 
@@ -88,16 +80,17 @@ def main():
     total = int(math.ceil((dur + 0.2) * SR))
     buf = [0.0] * (total * 2)
 
-    # 1. Hook: 4 crisp studio count pops + warm golden ding on the 1 rare girl!
-    t_hook = sync["t_hook"]
+    # 1. Hook: 4 crisp studio count pops synced to "four of them are boys" + golden ding on "girl"
+    t_four = sync["t_hook_four"]
     for i, f in enumerate((523.25, 587.33, 659.25, 783.99)):
-        add_tone(buf, t_hook + 0.85 + i * 0.24, 0.16, f, f * 1.02, 0.18, pan=-0.45 + i * 0.3)
-    add_tone(buf, sync["t_hook_girl"], 0.48, 1046.5, 1046.5, 0.30, pan=0.0, wave_type="harm")
-    add_tone(buf, sync["t_hook_girl"] + 0.04, 0.52, 1318.5, 1318.5, 0.20, pan=0.15)
+        add_tone(buf, t_four - 0.30 + i * 0.34, 0.16, f, f * 1.02, 0.20, pan=-0.45 + i * 0.3)
+    add_tone(buf, sync["t_hook_girl"] - 0.45, 0.48, 1046.5, 1046.5, 0.30, pan=0.0, wave_type="harm")
+    add_tone(buf, sync["t_hook_girl"] - 0.40, 0.52, 1318.5, 1318.5, 0.20, pan=0.15)
 
-    # 2. Macro Dive into Fur -> Hair Follicle Tunnel Whoosh!
-    add_whoosh(buf, sync["t_dive"] + 1.55, 0.85, 0.48, pan0=-0.4, pan1=0.4, rise=True)
-    add_tone(buf, sync["t_dive"] + 1.60, 0.90, 140.0, 460.0, 0.22, wave_type="sine", attack=0.12)
+    # 2. Macro Dive into Fur -> Hair Follicle Tunnel Whoosh synced to "zoom"!
+    t_zoom = sync["t_dive_zoom"]
+    add_whoosh(buf, t_zoom - 0.06, 0.92, 0.48, pan0=-0.4, pan1=0.4, rise=True)
+    add_tone(buf, t_zoom, 0.95, 140.0, 460.0, 0.22, wave_type="sine", attack=0.12)
 
     # 3. Cellular Chromosome Chamber Shimmer Reveal
     t_gene = sync["t_gene"]
@@ -105,36 +98,37 @@ def main():
         add_tone(buf, t_gene + 0.12 + idx * 0.11, 0.65, f, f * 1.01, 0.14, pan=-0.3 + idx * 0.2)
     add_tone(buf, sync["t_gene_x"], 0.55, 880.0, 932.3, 0.24, wave_type="harm")
 
-    # 4. Male Cat Cutaway: Whip-pan -> Single Orange X Lock -> Warm Orange Coat Wave!
-    add_whoosh(buf, sync["t_male"] - 0.10, 0.32, 0.42, pan0=-0.8, pan1=0.8)
-    t_m_lock = sync["t_male"] + 3.45
-    add_lock_click(buf, t_m_lock, amp=0.52, pan=-0.15)
-    add_whoosh(buf, t_m_lock + 0.10, 0.62, 0.30, pan0=-0.3, pan1=0.3)
-    add_tone(buf, t_m_lock + 0.08, 0.72, 330.0, 660.0, 0.24, wave_type="harm")
+    # 4. Male Cat Cutaway: Whip-pan -> Orange X Lock synced to "one orange X"!
+    add_whoosh(buf, sync["t_male"] - 0.12, 0.32, 0.42, pan0=-0.8, pan1=0.8)
+    t_m_lock = sync["t_male_orange_x"]
+    add_lock_click(buf, t_m_lock, amp=0.54, pan=-0.15)
+    add_whoosh(buf, t_m_lock + 0.08, 0.62, 0.30, pan0=-0.3, pan1=0.3)
+    add_tone(buf, t_m_lock + 0.06, 0.72, 330.0, 660.0, 0.24, wave_type="harm")
 
-    # 5. Female Cat Calico Cutaway: Spin Match-Cut -> Orange X + Black X Clash!
+    # 5. Female Cat Calico Cutaway: Orange X synced to "one orange X" + Black X synced to "second X"!
     add_whoosh(buf, sync["t_female_calico"] - 0.12, 0.36, 0.46, pan0=0.8, pan1=-0.8)
-    t_c_lock1 = sync["t_female_calico"] + 3.55
-    t_c_lock2 = sync["t_female_calico"] + 4.35
-    add_lock_click(buf, t_c_lock1, amp=0.48, pan=-0.35)
-    add_lock_click(buf, t_c_lock2, amp=0.54, pan=+0.35)
-    # Opposing mosaic burst chord
-    add_tone(buf, t_c_lock2 + 0.06, 0.58, 220.0, 165.0, 0.28, pan=-0.25, wave_type="tri")
-    add_tone(buf, t_c_lock2 + 0.08, 0.55, 415.3, 392.0, 0.24, pan=+0.25, wave_type="harm")
+    t_c1 = sync["t_female_one_x"]
+    t_c2 = sync["t_female_second_x"]
+    add_lock_click(buf, t_c1, amp=0.48, pan=+0.35)
+    add_lock_click(buf, t_c2, amp=0.56, pan=-0.35)
+    add_tone(buf, t_c2 + 0.08, 0.58, 220.0, 165.0, 0.28, pan=-0.25, wave_type="tri")
+    add_tone(buf, t_c2 + 0.10, 0.55, 415.3, 392.0, 0.24, pan=+0.25, wave_type="harm")
 
-    # 6. Double-Lock Reveal (Right AFTER the 0.60s exact silence drop!)
-    t_dl = sync["t_double_lock"]
-    add_lock_click(buf, t_dl + 0.18, amp=0.58, pan=-0.32)
-    add_lock_click(buf, t_dl + 0.46, amp=0.64, pan=+0.32)
-    # Radiant golden triumph chord + low sub boom!
-    add_tone(buf, t_dl + 0.48, 0.75, 118.0, 46.0, 0.46, wave_type="sine", attack=0.004)
+    # 6. Double-Lock Reveal synced to "TWICE", "mom", and "dad"!
+    t_tw = sync["t_twice"]
+    add_lock_click(buf, t_tw, amp=0.58, pan=-0.32)
+    add_lock_click(buf, t_tw + 0.28, amp=0.64, pan=+0.32)
+    add_tone(buf, t_tw + 0.30, 0.75, 118.0, 46.0, 0.46, wave_type="sine", attack=0.004)
     for idx, f in enumerate((523.25, 659.25, 783.99, 1046.5, 1318.5)):
-        add_tone(buf, t_dl + 0.50 + idx * 0.04, 1.15, f, f, 0.16, pan=-0.4 + idx * 0.2, wave_type="harm")
+        add_tone(buf, t_tw + 0.32 + idx * 0.04, 1.15, f, f, 0.16, pan=-0.4 + idx * 0.2, wave_type="harm")
+    add_tone(buf, sync["t_double_mom"] - 0.10, 0.22, 880.0, 1046.5, 0.20, pan=-0.35)
+    add_tone(buf, sync["t_double_dad"] - 0.10, 0.22, 783.99, 1174.66, 0.20, pan=+0.35)
 
-    # 7. Reverse Macro Pull-Out Loop Swoosh!
-    add_whoosh(buf, sync["t_stinger"] + 0.08, 0.78, 0.45, pan0=0.4, pan1=-0.4, rise=False)
-    add_tone(buf, sync["t_stinger"] + 0.12, 0.72, 520.0, 165.0, 0.18, wave_type="sine", attack=0.05)
-    add_tone(buf, sync["t_calico_stinger"], 0.48, 987.77, 1174.66, 0.24, wave_type="harm")
+    # 7. Reverse Macro Pull-Out Loop Swoosh + Dad Guarantee + Calico Stinger!
+    add_whoosh(buf, sync["t_stinger"] + 0.06, 0.78, 0.45, pan0=0.4, pan1=-0.4, rise=False)
+    add_tone(buf, sync["t_stinger"] + 0.10, 0.72, 520.0, 165.0, 0.18, wave_type="sine", attack=0.05)
+    add_tone(buf, sync["t_stinger_dad"], 0.42, 659.25, 987.77, 0.20, pan=0.25, wave_type="harm")
+    add_tone(buf, sync["t_calico_stinger"] - 0.20, 0.48, 987.77, 1174.66, 0.24, wave_type="harm")
 
     # Hard zero exact dead silence window!
     d0 = int(max(0, (sync["t_drop_start"] - 0.015) * SR))
@@ -146,7 +140,7 @@ def main():
     with wave.open(out_wav, "wb") as wf:
         wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
         wf.writeframes(pcm.tobytes())
-    print(f"[SFX] Synthesized Zack-style genetics SFX stem -> {out_wav} ({dur:.2f}s)", flush=True)
+    print(f"[SFX] Synthesized word-locked Zack genetics SFX stem -> {out_wav} ({dur:.2f}s)", flush=True)
 
 
 if __name__ == "__main__":
