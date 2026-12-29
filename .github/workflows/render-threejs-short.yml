@@ -90,7 +90,7 @@ jobs:
     needs: prepare
     if: ${{ inputs.mode == 'both' || inputs.mode == 'video' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 65
     strategy:
       fail-fast: true
       matrix:
