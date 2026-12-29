@@ -320,7 +320,7 @@ function makeStatPillar(labelPct, colorHex, maxH, baseLift = 0.0) {
 }
 const statBar80 = makeStatPillar('80%', '#2a9dff', 2.25, 0.95);
 statBar80.position.set(-0.74, 0, -2.35);
-const statBar20 = makeStatPillar('20%', '#ff9e18', 0.65, 0.95);
+const statBar20 = makeStatPillar('20%', '#df7c08', 0.65, 0.95);
 statBar20.position.set(+0.74, 0, -2.35);
 worldA.add(statBar80, statBar20);
 
@@ -1048,7 +1048,9 @@ function updateSceneAt(t) {
     const u = (t - S.t_gene) / Math.max(0.1, S.t_male - S.t_gene);
     const focusU = smoothstep(S.t_gene_x - 0.35, S.t_gene_x + 0.55, t);
 
-    geneHaloRing.visible = badgeGeneX.visible = badgeGeneY.visible = true;
+    geneHaloRing.visible = true;
+    badgeGeneX.visible = focusU < 0.45;
+    badgeGeneY.visible = focusU < 0.45;
     heroXOrange.visible = true;
     heroXOrange.position.set(ST_GENE_X - 0.48, 1.38 + Math.sin(t * 2.2) * 0.07, LAB_Z);
     heroXOrange.rotation.set(0.06 * Math.sin(t * 1.4), t * 0.62, 0);
