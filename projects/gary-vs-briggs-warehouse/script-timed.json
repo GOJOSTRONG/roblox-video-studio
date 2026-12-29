@@ -1,0 +1,50 @@
+{
+  "project": "gary-vs-briggs-warehouse",
+  "mode": "no_tts_sfx_only",
+  "duration": 101.70,
+  "segments": [
+    {
+      "id": "act1_opening",
+      "start": 0.00,
+      "end": 11.50,
+      "pause": 0.0,
+      "text": "Inside the sunlit concrete warehouse, Briggs opens with an electric violet kick blast that sends Gary crashing backward through a brick wall into a three-point landing among scattered green bottles, before Briggs steps between the pillars igniting his crackling violet forearm aura."
+    },
+    {
+      "id": "act2_bottle_blitz",
+      "start": 11.50,
+      "end": 25.00,
+      "pause": 0.0,
+      "text": "Gary snatches a green bottle off the dusty concrete floor and whips it full speed toward Briggs, who calmly slices the bottle mid-air with two glowing violet fingers in solarized slow motion, then counters Gary's diving leap punch with a lying ground up-kick that flips Gary into a dusty concrete skid."
+    },
+    {
+      "id": "act3_warehouse_brawl",
+      "start": 25.00,
+      "end": 68.50,
+      "pause": 0.0,
+      "text": "Both fighters clash beside wooden pallets, shattering concrete columns, and flying rubble; Briggs lands a breakdance crescent kick sending Gary into a wooden chair and splashing white paint bucket, punches straight through the hurled chair, gets blinded by Gary's sand mound kick, hurls a metal folding table past the aluminum step-ladder, springs off a ceiling girder with one hand into rapid Wing Chun parries, flashes glowing emerald eyes, and launches Gary through the far concrete wall."
+    },
+    {
+      "id": "act4_emerald_blackout",
+      "start": 68.50,
+      "end": 83.20,
+      "pause": 0.0,
+      "text": "A glowing crimson laser tether slices through the dark warehouse between Briggs' fingertips and his horned shadow-cat oni puppet, plunging the arena into dark teal shadows as giant neon emerald crescent blades shatter floating concrete cubes until Gary dives, rolls, vaults, and kicks the crimson tether to restore the blazing golden sunset."
+    },
+    {
+      "id": "act5_pre_ko_silence",
+      "start": 91.60,
+      "end": 92.15,
+      "pause": 0.55,
+      "silence": 0.55,
+      "text": ""
+    },
+    {
+      "id": "act5_finale_ko",
+      "start": 83.20,
+      "end": 101.70,
+      "pause": 0.0,
+      "text": "Briggs emerges inside a colossal golden dust tornado for a simultaneous mutual cross-punch shockwave, followed by a dead-silent vacuum before Gary drives a point-blank dragon punch that snaps and shatters Briggs' gold medallion in slow motion and rockets Briggs skipping across the floor into five crashing steel oil drums."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Combat Foley & SFX Attribution (`projects/gary-vs-briggs-warehouse`)
+- Studio Foley Pack: `assets/audio-packs/foley-sfx/*.mp3` (Pixabay / Freesound CC0 studio collection)
+- `glass_shatter.mp3` (1.40s): **File:Glass breaking (Gravity Sound).wav** — Gravity Sound (CC BY 4.0) — https://upload.wikimedia.org/wikipedia/commons/a/af/Glass_breaking_%28Gravity_Sound%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+- `glass_clink.mp3` (3.50s): **File:Ticking glass.ogg** — Marble Toast (CC0) — https://upload.wikimedia.org/wikipedia/commons/2/27/Ticking_glass.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+- `paint_splash.mp3` (3.50s): **File:Barbican Conservatory Sonic Release – Part E – ambience with pond fountain (prominent).wav** — AcousticSurveyArtLab (CC BY-SA 4.0) — https://upload.wikimedia.org/wikipedia/commons/6/6b/Barbican_Conservatory_Sonic_Release_%E2%80%93_Part_E_%E2%80%93_ambience_with_pond_fountain_%28prominent%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+- `barrel_crash.mp3` (3.50s): **File:Metal Clanging Noises.ogg** — Camshaft64 (CC BY-SA 4.0) — https://upload.wikimedia.org/wikipedia/commons/5/58/Metal_Clanging_Noises.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
