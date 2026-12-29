@@ -233,7 +233,7 @@ def make_flush_blocky_segment(sx, sy, sz, bevel_side=0.10, bevel_top=0.10, bevel
             # Therefore outward CCW is a -> b -> c, a -> c -> d!
             indices.extend([a, b, c, a, c, d])
 
-    # Top flat cap (+Y)
+    # Top flat cap (+Y): ring_2d winds CW from +Y, so outward (+Y) CCW is top_c -> si+1 -> si!
     top_c = len(positions)
     positions.append((0.0, +hy, 0.0))
     normals.append((0.0, 1.0, 0.0))
@@ -245,9 +245,9 @@ def make_flush_blocky_segment(sx, sy, sz, bevel_side=0.10, bevel_top=0.10, bevel
         normals.append((0.0, 1.0, 0.0))
         uvs.append((0.5 + px / max(0.01, sx), 0.5 + pz / max(0.01, sz)))
     for si in range(n_ring - 1):
-        indices.extend([top_c, top_start + si, top_start + si + 1])
+        indices.extend([top_c, top_start + si + 1, top_start + si])
 
-    # Bottom flat cap (-Y)
+    # Bottom flat cap (-Y): outward (-Y) CCW is bot_c -> si -> si+1!
     bot_c = len(positions)
     positions.append((0.0, -hy, 0.0))
     normals.append((0.0, -1.0, 0.0))
@@ -259,7 +259,7 @@ def make_flush_blocky_segment(sx, sy, sz, bevel_side=0.10, bevel_top=0.10, bevel
         normals.append((0.0, -1.0, 0.0))
         uvs.append((0.5 + px / max(0.01, sx), 0.5 + pz / max(0.01, sz)))
     for si in range(n_ring - 1):
-        indices.extend([bot_c, bot_start + si + 1, bot_start + si])
+        indices.extend([bot_c, bot_start + si, bot_start + si + 1])
 
     md = MeshData(positions, normals, uvs, indices)
     md.recompute_smooth_normals()
@@ -322,26 +322,29 @@ def make_contoured_shoe_sole(w_half=0.50, z_heel=-0.46, z_toe=0.78, y_bot=-0.28,
             positions.append((x, y, z))
             uvs.append((si / float(segs), v_uv))
 
+    # Rings ascend y_bot -> y_top while ang=(cos,sin) runs CW around +Y => outward CCW is (a, d, c), (a, c, b)!
     for ri in range(len(ring_levels) - 1):
         for si in range(segs):
             a = ri * stride + si
             b = a + 1
             c = a + stride + 1
             d = a + stride
-            indices.extend([a, b, c, a, c, d])
+            indices.extend([a, d, c, a, c, b])
 
+    # Flat bottom cap (-Y outward: bot_c -> si -> si+1)
     bot_c = len(positions)
     positions.append((0.0, y_bot, (z_toe + z_heel) * 0.3))
     uvs.append((0.5, 0.5))
     for si in range(segs):
-        indices.extend([bot_c, si + 1, si])
+        indices.extend([bot_c, si, si + 1])
 
+    # Top cap (+Y outward: top_c -> si+1 -> si)
     top_c = len(positions)
     positions.append((0.0, y_bot + sole_h, (z_toe + z_heel) * 0.3))
     uvs.append((0.5, 0.5))
     top_ring = (len(ring_levels) - 1) * stride
     for si in range(segs):
-        indices.extend([top_c, top_ring + si, top_ring + si + 1])
+        indices.extend([top_c, top_ring + si + 1, top_ring + si])
 
     md = MeshData(positions, [(0, 1, 0)] * len(positions), uvs, indices)
     md.recompute_smooth_normals()
@@ -375,26 +378,29 @@ def make_sculpted_shoe_upper(w_half=0.475, z_heel=-0.43, z_toe=0.73, y_base=-0.1
             positions.append((x, y + arch_dome, z))
             uvs.append((si / float(segs), v_uv))
 
+    # Rings ascend y_base -> collar while ang=(cos,sin) runs CW around +Y => outward CCW is (a, d, c), (a, c, b)!
     for ri in range(len(levels) - 1):
         for si in range(segs):
             a = ri * stride + si
             b = a + 1
             c = a + stride + 1
             d = a + stride
-            indices.extend([a, b, c, a, c, d])
+            indices.extend([a, d, c, a, c, b])
 
+    # Top collar inner cap (+Y outward: top_c -> si+1 -> si)
     top_c = len(positions)
     positions.append((0.0, y_base + h_col - 0.06, 0.02))
     uvs.append((0.5, 0.5))
     top_ring = (len(levels) - 1) * stride
     for si in range(segs):
-        indices.extend([top_c, top_ring + si, top_ring + si + 1])
+        indices.extend([top_c, top_ring + si + 1, top_ring + si])
 
+    # Bottom cap (-Y outward: bot_c -> si -> si+1)
     bot_c = len(positions)
     positions.append((0.0, y_base, 0.10))
     uvs.append((0.5, 0.5))
     for si in range(segs):
-        indices.extend([bot_c, si + 1, si])
+        indices.extend([bot_c, si, si + 1])
 
     md = MeshData(positions, [(0, 1, 0)] * len(positions), uvs, indices)
     md.recompute_smooth_normals()
@@ -466,8 +472,8 @@ def build_sculpted_shoe_assembly(gb, name, ankle_node, side_name, style, mats):
 # 4. RESHAPED CLEANER LAYERED ANIME HAIR (ZERO RAW EGG SCALP / SPIKES!)
 # =============================================================================
 
-def make_recessed_hair_liner(rx=0.73, ry=0.58, rz=0.70, face_clamp_z=0.06, face_clamp_y=0.34, temple_wrap=0.34):
-    """Tight dark-root inner skull liner tucked STRICTLY UNDERNEATH the sculpted outer hair canopy."""
+def make_recessed_hair_liner(rx=0.77, ry=0.61, rz=0.74, face_clamp_z=0.06, face_clamp_y=0.34, temple_wrap=0.38):
+    """Tight dark-root inner skull liner hugging outside HeadMesh corners while staying under outer ribbons."""
     verts, faces = make_icosphere(subdivisions=3)
     molded, uvs = [], []
     for vx, vy, vz in verts:
@@ -665,9 +671,9 @@ def build_base_v10_blocky_humanoid(
 
     # --- RIGID BLOCKY LEGS (FLUSH ZERO-BEVEL KNEE MATE + RECESSED HIDDEN HINGES + SCULPTED 3D SHOES!) ---
     # Thigh: top=+0.12 (tucked under solid torso hem!), bottom=-0.88 (flush!) -> height=1.00, center=-0.38
-    # Shin:  top=+0.01 (flush overlap!), bottom=-0.82 (crisp pant cuff over shoe collar!) -> height=0.83, center=-0.405
-    th_geo  = gb.add_mesh(f"{name}_ThBlockGeo",  make_flush_blocky_segment(0.88, 1.00, 0.88, bevel_side=0.10, bevel_top=0.08, bevel_bot=0.0, v_uv_top=0.0, v_uv_bot=0.55), pants_mat)
-    shn_geo = gb.add_mesh(f"{name}_ShnBlockGeo", make_flush_blocky_segment(0.88, 0.83, 0.88, bevel_side=0.10, bevel_top=0.0, bevel_bot=0.06, v_uv_top=0.55, v_uv_bot=1.0), pants_mat)
+    # Shin:  top=+0.01 (flush overlap!), bottom=-0.68 (meets top of sculpted 3D shoe collar cleanly so laces/tongues shine!) -> height=0.69, center=-0.335
+    th_geo  = gb.add_mesh(f"{name}_ThBlockGeo",  make_flush_blocky_segment(0.88, 1.00, 0.88, bevel_side=0.10, bevel_top=0.08, bevel_bot=0.0, v_uv_top=0.0, v_uv_bot=0.58), pants_mat)
+    shn_geo = gb.add_mesh(f"{name}_ShnBlockGeo", make_flush_blocky_segment(0.88, 0.69, 0.88, bevel_side=0.10, bevel_top=0.0, bevel_bot=0.06, v_uv_top=0.58, v_uv_bot=1.0), pants_mat)
     kn_hinge = gb.add_mesh(f"{name}_HiddenHinge_KneeGeo", make_hidden_hinge_bridge(0.422, 0.80), pants_mat)
 
     legs = {}
@@ -677,7 +683,7 @@ def build_base_v10_blocky_humanoid(
 
         kn = gb.add_node(f"{name}_Knee_{sname}", parent=hip, translation=(0.0, -0.88, 0.0))
         gb.add_node(f"{name}_HiddenHinge_Kn_{sname}", parent=kn, mesh_idx=kn_hinge, translation=(0.0, 0.0, 0.0))
-        gb.add_node(f"{name}_Shin_{sname}", parent=kn, mesh_idx=shn_geo, translation=(0.0, -0.405, 0.0))
+        gb.add_node(f"{name}_Shin_{sname}", parent=kn, mesh_idx=shn_geo, translation=(0.0, -0.335, 0.0))
 
         ank = gb.add_node(f"{name}_Ankle_{sname}", parent=kn, translation=(0.0, -0.84, 0.0))
         build_sculpted_shoe_assembly(gb, name, ank, sname, shoe_style, shoe_mats)
@@ -840,9 +846,10 @@ def export_briggs_v10():
     gb.add_node(f"{name}_CapeMesh", parent=cape_piv, mesh_idx=gb.add_mesh(f"{name}_CapeGeo", make_cape_sheet(1.96, 2.34, 2.65, depth_curve=0.30, thickness=0.10), m_cape))
 
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.73, 0.58, 0.70), m_liner), translation=(0.0, 0.90, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.77, 0.62, 0.74), m_liner), translation=(0.0, 0.90, -0.07))
     part = (0.18, 1.46, 0.08)
     for lname, pts, tw, ws in [
+        ("Crown_C0", [(0.08, 1.48, 0.14, 1.65), (0.04, 1.44, 0.36, 1.56), (-0.06, 1.24, 0.56, 1.28), (-0.12, 0.96, 0.68, 0.45)], 0.04, 1.45),
         ("Crown_L1", [(*part, 1.72), (-0.22, 1.47, 0.24, 1.84), (-0.62, 1.28, 0.30, 1.58), (-0.78, 0.88, 0.28, 0.90), (-0.74, 0.48, 0.22, 0.14)], 0.16, 1.55),
         ("Crown_L2", [(*part, 1.72), (-0.26, 1.46, -0.08, 1.90), (-0.68, 1.22, -0.18, 1.66), (-0.82, 0.78, -0.26, 0.98), (-0.76, 0.34, -0.24, 0.14)], 0.14, 1.58),
         ("Crown_R1", [(*part, 1.66), (0.48, 1.42, 0.20, 1.78), (0.72, 1.20, 0.28, 1.52), (0.80, 0.82, 0.24, 0.88), (0.74, 0.44, 0.18, 0.14)], -0.16, 1.50),
@@ -871,7 +878,7 @@ def export_pearl_v10():
     name = "Pearl_v10"
     gb = GLBBuilder(name)
 
-    torso_tex_png = make_two_tone_torso_texture((36, 134, 138), (24, 92, 98), (222, 86, 140), split_v=0.52)
+    torso_tex_png = make_two_tone_torso_texture((36, 134, 138), (24, 92, 98), (24, 92, 98), split_v=0.56)
     m_torso = gb.add_material(f"{name}_Ensemble", roughness=0.50, tex_idx=gb.add_image_texture(f"{name}_TorsoTex", torso_tex_png, clamp_edge=True))
     m_coat  = gb.add_material(f"{name}_Coat", (36, 134, 138), roughness=0.50)
     m_skirt = gb.add_material(f"{name}_Skirt", (24, 92, 98), roughness=0.54)
@@ -894,16 +901,20 @@ def export_pearl_v10():
         shoe_mats={"upper": m_heel_up, "sole": m_heel_sole, "accent": m_rosegold, "trim": m_pearl},
         tall=0.98, shoulder_w=0.94,
     )
-    ut, head = rig["upper_torso"], rig["head"]
+    ut, lt, head = rig["upper_torso"], rig["lower_torso"], rig["head"]
     gb.add_node(f"{name}_Necklace", parent=ut, mesh_idx=gb.add_mesh(f"{name}_Nkl", make_torus(0.54, 0.08, 24, 12), m_pearl), translation=(0.0, 1.02, 0.04))
+    # Crisp 3D rose sash waist belt (zero bevel UV bleed!)
+    gb.add_node(f"{name}_WaistSash", parent=lt, mesh_idx=gb.add_mesh(f"{name}_SashGeo", make_beveled_box(1.94, 0.22, 1.08, 0.04, 2), m_rose), translation=(0.0, 0.88, 0.0))
 
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.73, 0.58, 0.70), m_liner), translation=(0.0, 0.90, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.79, 0.64, 0.76, face_clamp_z=0.16, temple_wrap=0.44), m_liner), translation=(0.0, 0.90, -0.07))
     for lname, pts, tw, ws in [
-        ("Bob_L1", [(0.0, 1.44, 0.16, 1.56), (-0.42, 1.24, 0.56, 1.46), (-0.68, 0.86, 0.58, 1.12), (-0.74, 0.36, 0.44, 0.22)], 0.14, 1.38),
-        ("Bob_R1", [(0.0, 1.44, 0.16, 1.56), (0.42, 1.24, 0.56, 1.46), (0.68, 0.86, 0.58, 1.12), (0.74, 0.36, 0.44, 0.22)], -0.14, 1.38),
-        ("Bob_SideL", [(-0.24, 1.40, -0.02, 1.62), (-0.68, 1.12, 0.02, 1.52), (-0.78, 0.64, -0.04, 1.18), (-0.70, 0.18, 0.02, 0.22)], 0.16, 1.45),
-        ("Bob_SideR", [(0.24, 1.40, -0.02, 1.62), (0.68, 1.12, 0.02, 1.52), (0.78, 0.64, -0.04, 1.18), (0.70, 0.18, 0.02, 0.22)], -0.16, 1.45),
+        ("Bob_TopL", [(0.0, 1.46, 0.14, 1.72), (-0.42, 1.38, 0.22, 1.78), (-0.72, 1.12, 0.22, 1.56), (-0.78, 0.64, 0.16, 1.14), (-0.70, 0.18, 0.16, 0.20)], 0.16, 1.58),
+        ("Bob_TopR", [(0.0, 1.46, 0.14, 1.72), (0.42, 1.38, 0.22, 1.78), (0.72, 1.12, 0.22, 1.56), (0.78, 0.64, 0.16, 1.14), (0.70, 0.18, 0.16, 0.20)], -0.16, 1.58),
+        ("Bob_L1", [(0.0, 1.44, 0.16, 1.62), (-0.42, 1.24, 0.56, 1.50), (-0.68, 0.86, 0.58, 1.16), (-0.74, 0.36, 0.44, 0.22)], 0.14, 1.44),
+        ("Bob_R1", [(0.0, 1.44, 0.16, 1.62), (0.42, 1.24, 0.56, 1.50), (0.68, 0.86, 0.58, 1.16), (0.74, 0.36, 0.44, 0.22)], -0.14, 1.44),
+        ("Bob_SideL", [(-0.24, 1.40, -0.14, 1.68), (-0.68, 1.12, -0.14, 1.58), (-0.78, 0.64, -0.20, 1.22), (-0.70, 0.18, -0.16, 0.22)], 0.16, 1.52),
+        ("Bob_SideR", [(0.24, 1.40, -0.14, 1.68), (0.68, 1.12, -0.14, 1.58), (0.78, 0.64, -0.20, 1.22), (0.70, 0.18, -0.16, 0.22)], -0.16, 1.52),
     ]:
         add_ribbon(gb, f"{name}_{lname}", _hshift(pts), m_hair, hair, twist_rad=tw, width_scale=ws, thick_scale=0.88)
     for i in range(9):
@@ -953,13 +964,17 @@ def export_tom_v10():
     gb.add_node(f"{name}_ApronBib", parent=ut, mesh_idx=gb.add_mesh(f"{name}_Bib", make_beveled_box(1.34, 0.84, 0.10, 0.04, 2), m_apron), translation=(0.0, 0.42, 0.51))
 
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.73, 0.58, 0.70), m_liner), translation=(0.0, 0.90, -0.07))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_Cap", make_recessed_hair_liner(0.79, 0.64, 0.76, face_clamp_z=0.14, temple_wrap=0.44), m_liner), translation=(0.0, 0.90, -0.07))
     for lname, pts, tw, ws in [
-        ("Crown_L", [(-0.08, 1.44, 0.06, 1.72), (-0.44, 1.38, 0.14, 1.78), (-0.74, 1.14, 0.12, 1.54), (-0.78, 0.74, 0.08, 0.92), (-0.72, 0.36, 0.06, 0.16)], 0.14, 1.55),
-        ("Crown_R", [(0.08, 1.44, 0.06, 1.72), (0.44, 1.38, 0.14, 1.78), (0.74, 1.14, 0.12, 1.54), (0.78, 0.74, 0.08, 0.92), (0.72, 0.36, 0.06, 0.16)], -0.14, 1.55),
-        ("Bang_L1", [(-0.18, 1.44, 0.18, 1.42), (-0.42, 1.24, 0.58, 1.34), (-0.48, 0.96, 0.72, 0.88), (-0.40, 0.76, 0.71, 0.12)], 0.12, 1.30),
-        ("Bang_C",  [(0.0, 1.44, 0.18, 1.38), (0.04, 1.25, 0.61, 1.30), (0.06, 0.98, 0.73, 0.84), (0.02, 0.78, 0.72, 0.10)], 0.0, 1.24),
-        ("Bang_R1", [(0.18, 1.44, 0.18, 1.42), (0.42, 1.24, 0.58, 1.34), (0.48, 0.96, 0.72, 0.88), (0.40, 0.76, 0.71, 0.12)], -0.12, 1.30),
+        ("Crown_FL", [(-0.08, 1.44, 0.16, 1.72), (-0.46, 1.34, 0.36, 1.72), (-0.74, 1.06, 0.38, 1.42), (-0.76, 0.62, 0.34, 0.86), (-0.70, 0.30, 0.30, 0.14)], 0.18, 1.55),
+        ("Crown_FR", [(0.08, 1.44, 0.16, 1.72), (0.46, 1.34, 0.36, 1.72), (0.74, 1.06, 0.38, 1.42), (0.76, 0.62, 0.34, 0.86), (0.70, 0.30, 0.30, 0.14)], -0.18, 1.55),
+        ("Crown_L", [(-0.08, 1.44, -0.06, 1.78), (-0.48, 1.36, -0.04, 1.82), (-0.78, 1.08, -0.08, 1.58), (-0.80, 0.66, -0.12, 0.96), (-0.72, 0.28, -0.12, 0.16)], 0.14, 1.62),
+        ("Crown_R", [(0.08, 1.44, -0.06, 1.78), (0.48, 1.36, -0.04, 1.82), (0.78, 1.08, -0.08, 1.58), (0.80, 0.66, -0.12, 0.96), (0.72, 0.28, -0.12, 0.16)], -0.14, 1.62),
+        ("Bang_L2", [(-0.26, 1.42, 0.20, 1.42), (-0.58, 1.20, 0.50, 1.34), (-0.68, 0.88, 0.62, 0.88), (-0.64, 0.56, 0.62, 0.12)], 0.18, 1.28),
+        ("Bang_L1", [(-0.18, 1.44, 0.18, 1.44), (-0.40, 1.24, 0.58, 1.36), (-0.46, 0.96, 0.72, 0.88), (-0.38, 0.76, 0.71, 0.12)], 0.12, 1.32),
+        ("Bang_C",  [(0.0, 1.44, 0.18, 1.40), (0.04, 1.25, 0.61, 1.32), (0.06, 0.98, 0.73, 0.84), (0.02, 0.78, 0.72, 0.10)], 0.0, 1.26),
+        ("Bang_R1", [(0.18, 1.44, 0.18, 1.44), (0.40, 1.24, 0.58, 1.36), (0.46, 0.96, 0.72, 0.88), (0.38, 0.76, 0.71, 0.12)], -0.12, 1.32),
+        ("Bang_R2", [(0.26, 1.42, 0.20, 1.42), (0.58, 1.20, 0.50, 1.34), (0.68, 0.88, 0.62, 0.88), (0.64, 0.56, 0.62, 0.12)], -0.18, 1.28),
     ]:
         add_ribbon(gb, f"{name}_{lname}", _hshift(pts), m_hair, hair, twist_rad=tw, width_scale=ws, thick_scale=0.88)
     for i in range(9):
