@@ -1259,29 +1259,32 @@ function drawDualMatchOverlay(ctx, t) {
   const mf = sampleMatchFrame(activeMatchTime);
   if (!mf) return;
 
-  const boardW = 460, boardH = 820;
-  const topY = 910;
-  const leftX = 48, rightX = W - 48 - boardW;
+  const cellSize = 34;
+  const cardW = 436;
+  const topY = 955;
+  const leftX = 64, rightX = W - 64 - cardW;
 
-  drawBlockSpinBoard(ctx, mf.p1, leftX, topY, boardW, boardH, {
+  drawBlockSpinBoard(ctx, mf.p1, activeMatchTime, {
+    x: leftX, y: topY, cellSize,
     label: 'GARY',
     accent: '#48e6ff',
-    simTime: activeMatchTime,
+    showNext: true, showGarbage: true,
   });
-  drawBlockSpinBoard(ctx, mf.p2, rightX, topY, boardW, boardH, {
+  drawBlockSpinBoard(ctx, mf.p2, activeMatchTime, {
+    x: rightX, y: topY, cellSize,
     label: 'BRIGGS',
     accent: '#ff4e74',
-    simTime: activeMatchTime,
+    showNext: true, showGarbage: true,
   });
 
   // Glowing cyan/crimson attack bolts flying between boards!
   if (mf.bolts && mf.bolts.length) {
     for (const b of mf.bolts) {
       const u = clamp((activeMatchTime - b.t0) / Math.max(0.05, b.dur));
-      const x0 = b.from === 1 ? leftX + boardW : rightX;
-      const x1 = b.from === 1 ? rightX : leftX + boardW;
+      const x0 = b.from === 1 ? leftX + cardW - 70 : rightX + 20;
+      const x1 = b.from === 1 ? rightX + 20 : leftX + cardW - 70;
       const bx = lerp(x0, x1, u);
-      const by = topY + 260 - Math.sin(u * Math.PI) * 110;
+      const by = topY + 280 - Math.sin(u * Math.PI) * 110;
       ctx.save();
       const gr = ctx.createRadialGradient(bx, by, 4, bx, by, 42);
       gr.addColorStop(0, '#ffffff');
