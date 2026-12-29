@@ -392,8 +392,8 @@ def export_mira_r6pro():
     vest_sh = gb.add_mesh(f"{name}_VestShG", make_beveled_box(0.62, 0.14, 1.12, 0.04, 2), m_vest)
     gb.add_node(f"{name}_VestSh_L", parent=ut, mesh_idx=vest_sh, translation=(-0.62, 1.06, 0.0))
     gb.add_node(f"{name}_VestSh_R", parent=ut, mesh_idx=vest_sh, translation=( 0.62, 1.06, 0.0))
-    # Cross-chest leather satchel strap
-    gb.add_node(f"{name}_SatchelStrap", parent=ut, mesh_idx=gb.add_mesh(f"{name}_StrapG", make_beveled_box(0.20, 2.04, 1.16, 0.03, 2), m_vest_dk), translation=(0.0, 0.14, 0.02), rotation_euler=(0.0, 0.0, 0.52))
+    # Cross-chest leather satchel strap (clean outer clearance over leather vest -> zero z-fighting!)
+    gb.add_node(f"{name}_SatchelStrap", parent=ut, mesh_idx=gb.add_mesh(f"{name}_StrapG", make_beveled_box(0.20, 2.04, 1.28, 0.03, 2), m_vest_dk), translation=(0.0, 0.14, 0.02), rotation_euler=(0.0, 0.0, 0.52))
     # Brass vest buttons
     b_geo = gb.add_mesh(f"{name}_BrassBtnG", make_cylinder(0.06, 0.06, 0.06, 12, 0.014), m_copper)
     for bi, by in enumerate((0.68, 0.34, 0.00)):

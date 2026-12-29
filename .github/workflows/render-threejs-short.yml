@@ -72,10 +72,10 @@ jobs:
         working-directory: projects/${{ inputs.project_slug }}/webgl
         run: node render.mjs --gate2 --glscale=${{ inputs.glscale }} --fastshadow
 
-      - name: Gate 2B — Render 15 FPS 540p Audio-Muxed Motion Preview MP4
+      - name: Gate 2B — Render 12 FPS 540p Audio-Muxed Motion Preview MP4
         if: ${{ inputs.mode == 'motion_preview' }}
         working-directory: projects/${{ inputs.project_slug }}/webgl
-        run: node render.mjs --motion-preview --fps=15 --glscale=0.5 --fastshadow
+        run: node render.mjs --motion-preview --fps=12 --glscale=0.5 --fastshadow
 
       - name: Upload prepared audio, textures, Gate 2A sheets & Gate 2B Motion Preview
         uses: actions/upload-artifact@v4

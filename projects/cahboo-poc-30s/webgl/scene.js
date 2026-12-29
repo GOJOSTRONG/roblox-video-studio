@@ -311,10 +311,10 @@ function buildAtticWorkshopArchitecture() {
   addBox(3.4, 1.55, 0.45, 0.0, 0.77, -6.5, plasterMat);
   addBox(3.6, 3.0, 0.45,  0.0, 7.1, -6.5, plasterMat);
 
-  // Side & Front Attic Walls (keeps 360-deg reverse angles richly enclosed!)
-  addBox(0.45, 8.6, 15.0, -6.8, 4.3, 0.8, plasterMat);
-  addBox(0.45, 8.6, 15.0,  6.8, 4.3, 0.8, plasterMat);
-  addBox(14.0, 8.6, 0.45,  0.0, 4.3, 8.2, plasterMat);
+  // Side & Front Attic Walls (keeps 360-deg reverse angles richly enclosed, front wall at z=+11.2 for wide shots!)
+  addBox(0.45, 8.6, 18.0, -6.8, 4.3, 2.3, plasterMat);
+  addBox(0.45, 8.6, 18.0,  6.8, 4.3, 2.3, plasterMat);
+  addBox(14.0, 8.6, 0.45,  0.0, 4.3, 11.2, plasterMat);
 
   // Chunky Tudor Timber Wall Posts, Wainscoting & Sloped Attic Roof Rafters!
   for (const wx of [-6.4, -2.0, 2.0, 6.4]) {
@@ -510,15 +510,15 @@ function drawCaptions2D(ctx, t, chunks) {
     if (t < c0 || t > c1) continue;
 
     ctx.save();
-    ctx.font = '900 74px "Lilita One", "Impact", "Arial Black", sans-serif';
+    ctx.font = '900 66px "Lilita One", "Impact", "Arial Black", sans-serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
 
-    const gap = 24;
+    const gap = 36;
     const widths = ch.map((w) => ctx.measureText((w.text || '').toUpperCase()).width);
     const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, ch.length - 1);
     let x = (W - totalW) * 0.5;
-    const y = H * 0.785;
+    const y = H * 0.79;
 
     for (let j = 0; j < ch.length; j++) {
       const w = ch[j];
@@ -603,12 +603,12 @@ async function init() {
 
   // Place Readable Chalkboard Easel (Mid-Right, angled cleanly toward center/camera!)
   const easelObj = placeProp(gEasel.scene, [3.85, 0.0, -3.55], -0.52, 1.05);
-  // Mount crisp swappable CanvasTexture chalkboard diagram flush onto easel slate!
+  // Mount crisp swappable CanvasTexture chalkboard diagram cleanly IN FRONT of the centered slate!
   const slatePlane = new THREE.Mesh(
     new THREE.PlaneGeometry(1.74, 1.24),
     new THREE.MeshStandardMaterial({ map: makeChalkboardDiagramTexture(), roughness: 0.85 })
   );
-  slatePlane.position.set(0.0, 1.93, 0.24);
+  slatePlane.position.set(0.0, 1.94, 0.565);
   slatePlane.rotation.x = -0.11;
   easelObj.add(slatePlane);
 
@@ -630,12 +630,12 @@ async function init() {
   // Lock Broken Wooden Stick into Gary's Right HandSocket_R!
   const twigProp = gTwig.scene;
   twigProp.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
-  attachPropToHand(twigProp, gary.hsR, [0.02, -0.35, 0.14], [1.22, 0.0, 0.12], 0.92);
+  attachPropToHand(twigProp, gary.hsR, [0.06, -0.32, 0.14], [1.18, 0.0, -0.18], 0.92);
 
-  // Lock Royal Knight Greatsword into Briggs' Right HandSocket_R!
+  // Lock Royal Knight Greatsword into Briggs' Right HandSocket_R (blade angles cleanly forward-upward!)
   const swordProp = gSword.scene;
   swordProp.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
-  attachPropToHand(swordProp, briggs.hsR, [0.04, -0.26, 0.14], [1.38, 0.0, -0.10], 0.95);
+  attachPropToHand(swordProp, briggs.hsR, [0.04, -0.18, 0.18], [1.42, 0.0, 0.12], 0.96);
 
   // ============================================================================
   // 7. ARCANE RUNE CIRCLE VFX STACK (8 ORBITING RINGS + GIANT VERTICAL SHIELD!)
@@ -692,7 +692,7 @@ async function init() {
   const _camLook = new THREE.Vector3();
   const _vTmp = new THREE.Vector3();
   const _garyCenter = new THREE.Vector3();
-  const _clashOrigin = new THREE.Vector3(0.75, 2.45, 0.12);
+  const _clashOrigin = new THREE.Vector3(1.15, 3.10, 0.15);
 
   function evaluateScene(tRaw) {
     const t = clamp(tRaw, 0, dur);
@@ -710,9 +710,9 @@ async function init() {
     candleL.intensity = 1.75 + Math.sin(t * 11.3) * 0.22;
     candleR.intensity = 1.55 + Math.cos(t * 9.7) * 0.20;
 
-    // 2. Character Positioning, Snappy R6 Cartoon Poses & Comic Faces!
-    // --- GARY ---
-    let gX = -1.05, gZ = -0.35, gYaw = 0.44;
+    // 2. Spacious 3-Character Blocking (ZERO arm overlap, full head-to-toe & background depth!)
+    // --- GARY (Center Hero Stage on Chalk Circle in front of Gothic Sunset Window!) ---
+    let gX = -0.35, gZ = -0.45, gYaw = 0.28;
     let gPoseA = 'holdTwigHumble', gPoseB = 'holdTwigHumble', gU = 1;
     let gFace = 'awkward_wavy';
     let gWind = 0;
@@ -722,27 +722,27 @@ async function init() {
       gFace = t < T.t_briggs_mock ? 'awkward_wavy' : (t < T.t_mira_cry ? 'deadpan_bored' : 'panic_sweat');
     } else if (t < T.t_eight_runes) {
       const stepU = smoothstep(T.t_gary_calm, T.t_gary_calm + 0.55, t);
-      gX = lerp(-1.05, -0.68, stepU);
-      gZ = lerp(-0.35, -0.15, stepU);
-      gYaw = lerp(0.44, 0.72, stepU);
+      gX = lerp(-0.35, -0.15, stepU);
+      gZ = lerp(-0.45, -0.25, stepU);
+      gYaw = lerp(0.28, 0.36, stepU);
       gPoseA = 'holdTwigHumble';
       gPoseB = t < T.t_briggs_charge ? 'proudHips' : 'talkExplain';
       gU = popU(t, T.t_gary_calm, 0.18);
       gFace = t < T.t_briggs_charge ? 'smug_half_lid' : 'determined_glare';
     } else if (t < T.t_drop_start) {
-      gX = -0.68; gZ = -0.15; gYaw = 0.78;
+      gX = -0.15; gZ = -0.25; gYaw = 0.32;
       gPoseA = 'talkExplain'; gPoseB = 'spellCastRaise';
       gU = popU(t, T.t_eight_runes + 0.12, 0.18);
       gFace = 'determined_glare';
       gWind = 0.85;
     } else if (t < T.t_mira_joy) {
-      gX = -0.68; gZ = -0.15; gYaw = 0.84;
+      gX = -0.45; gZ = -0.15; gYaw = 0.92;
       gPoseA = 'spellCastRaise'; gPoseB = 'shieldPushHero';
       gU = popU(t, T.t_drop_start, 0.14);
       gFace = t < T.t_drop_end ? 'determined_glare' : 'proud_sparkle';
       gWind = 1.0;
     } else {
-      gX = -0.55; gZ = -0.10; gYaw = 0.18;
+      gX = -0.15; gZ = -0.20; gYaw = 0.08;
       gPoseA = 'shieldPushHero'; gPoseB = 'heroVictorySmug';
       gU = popU(t, T.t_gary_outro - 0.15, 0.20);
       gFace = t < T.t_gary_outro ? 'happy_smile' : 'smug_half_lid';
@@ -756,10 +756,10 @@ async function init() {
       windBoost: gWind,
       phase: 0.4,
     });
-    faceGary.update(gFace, t, { viseme: visGary, lookX: t > T.t_gary_outro ? 0.0 : 0.22 });
+    faceGary.update(gFace, t, { viseme: visGary, lookX: t > T.t_gary_outro ? 0.0 : 0.15 });
 
-    // --- MIRA ---
-    let mX = -3.00, mZ = 0.90, mYaw = 0.86;
+    // --- MIRA (Spacious Left Flank beside Alchemist Desk — ZERO overlap with Gary!) ---
+    let mX = -3.45, mZ = 0.55, mYaw = 0.46;
     let mPoseA = 'idle', mPoseB = 'idle', mU = 1;
     let mFace = 'suspicious_squint';
     let mTremble = 0;
@@ -769,6 +769,7 @@ async function init() {
       mU = t < T.t_briggs_mock ? 0 : popU(t, T.t_briggs_mock + 0.3, 0.18);
       mFace = t < T.t_briggs_mock ? 'happy_smile' : 'panic_sweat';
     } else if (t < T.t_gary_calm + 0.6) {
+      mYaw = 0.22;
       mPoseA = 'gaspProtect'; mPoseB = 'cryingBreakdown';
       mU = popU(t, T.t_mira_cry, 0.16);
       mFace = 'crying_waterfall';
@@ -783,7 +784,7 @@ async function init() {
       mU = popU(t, T.t_eight_runes + 0.4, 0.16);
       mFace = 'proud_sparkle';
     } else {
-      mX = -2.45; mZ = 0.85; mYaw = 0.35;
+      mX = -3.15; mZ = 0.65; mYaw = 0.18;
       mPoseA = 'shockRecoil'; mPoseB = 'armsWideShowoff';
       mU = popU(t, T.t_mira_joy, 0.16);
       mFace = 'joy_closed_eyes';
@@ -796,10 +797,10 @@ async function init() {
       trembleAmp: mTremble,
       phase: 1.7,
     });
-    faceMira.update(mFace, t, { viseme: visMira, lookX: t >= T.t_mira_joy ? 0.0 : 0.25 });
+    faceMira.update(mFace, t, { viseme: visMira, lookX: t >= T.t_mira_joy ? 0.0 : 0.15 });
 
-    // --- BRIGGS ---
-    let bX = 1.95, bZ = 0.25, bYaw = -0.82;
+    // --- BRIGGS (Spacious Right Flank beside Chalkboard & Bookshelf!) ---
+    let bX = 3.15, bZ = 0.25, bYaw = -0.42;
     let bPoseA = 'proudHips', bPoseB = 'proudHips', bU = 1;
     let bFace = 'smug_half_lid';
     let bTremble = 0;
@@ -810,6 +811,7 @@ async function init() {
       bPoseA = 'proudHips'; bPoseB = 'proudHips';
       bFace = 'smug_half_lid';
     } else if (t < T.t_briggs_charge) {
+      bYaw = -0.24;
       const laughT = T.t_briggs_mock + 2.35;
       if (t < laughT) {
         bPoseA = 'proudHips'; bPoseB = 'pointMock';
@@ -822,28 +824,26 @@ async function init() {
       }
     } else if (t < T.t_drop_start) {
       const adv = smoothstep(T.t_briggs_charge, T.t_briggs_charge + 0.65, t);
-      bX = lerp(1.95, 1.65, adv);
+      bX = lerp(3.15, 2.55, adv);
       bZ = lerp(0.25, 0.15, adv);
-      bYaw = -1.25;
+      bYaw = -0.35;
       bPoseA = 'laughLeanBack'; bPoseB = 'swordRaiseCharge';
       bU = popU(t, T.t_briggs_charge, 0.16);
       bFace = 'battle_roar';
     } else if (t < T.t_clash + 1.32) {
-      // Leaps forward & slams greatsword right into Gary's giant rune shield -> LOCKED SHOCK!
       const lunge = smoothstep(T.t_drop_start, T.t_drop_end, t);
-      bX = lerp(1.65, 1.48, lunge);
+      bX = lerp(2.55, 2.25, lunge);
       bZ = 0.15;
-      bYaw = -1.35;
+      bYaw = t < T.t_drop_end + 0.45 ? -1.18 : -0.22;
       bPoseA = 'swordRaiseCharge'; bPoseB = 'swordSlashDown';
       bU = popU(t, T.t_drop_start + 0.08, 0.24);
       bFace = t < T.t_drop_end ? 'furious_grit' : 'shock_dot_eyes';
       bTremble = t >= T.t_drop_end ? 1.0 : 0.25;
     } else {
-      // Blasted backward into hilarious R6 floor sprawl!
       const knock = smoothstep(T.t_clash + 1.32, T.t_clash + 1.72, t);
-      bX = lerp(1.48, 3.25, knock);
+      bX = lerp(2.25, 3.65, knock);
       bZ = lerp(0.15, 0.95, knock);
-      bYaw = -1.15;
+      bYaw = -0.78;
       bPoseA = 'swordSlashDown'; bPoseB = 'floorSprawlDefeat';
       bU = popU(t, T.t_clash + 1.32, 0.26);
       bFace = 'dizzy_spiral';
@@ -861,7 +861,7 @@ async function init() {
       windBoost: t >= T.t_drop_end && !bSprawl ? 1.0 : 0.15,
       phase: 2.9,
     });
-    faceBriggs.update(bFace, t, { viseme: visBriggs, lookX: -0.18 });
+    faceBriggs.update(bFace, t, { viseme: visBriggs, lookX: t >= T.t_drop_end + 0.45 ? 0.0 : -0.14 });
 
     // 3. Arcane Magic Rune Circles, Giant Shield, Mana Stars, Energy Birds, Smoke & Shatter!
     _garyCenter.set(gX, 0.0, gZ);
@@ -870,7 +870,7 @@ async function init() {
     const magicPower = Math.max(calmSpark, runeAct);
 
     magicLight.intensity = magicPower * 3.8 + (t >= T.t_drop_end && t < T.t_drop_end + 0.5 ? 5.0 : 0);
-    magicLight.position.set(gX + 0.4, 2.7, gZ + 0.3);
+    magicLight.position.set(gX + 0.4, 3.2, gZ + 0.4);
 
     floorRune.group.position.set(gX, 0.04, gZ);
     floorRune.update(t, runeAct * 0.95, 0.25 + 0.75 * snapBack(runeAct, 1.35), 1.0);
@@ -881,88 +881,88 @@ async function init() {
       const riU = clamp((t - (T.t_eight_runes + 0.12 + delay)) / 0.24, 0, 1);
       const pop = snapBack(riU, 1.55);
       const ang = (i / 8) * Math.PI * 2 + t * 0.38;
-      const rad = 2.45 + (i % 2) * 0.42;
-      const rx = gX + Math.cos(ang) * rad * 0.85;
-      const ry = 2.65 + Math.sin(ang) * rad * 0.78;
-      const rz = gZ - 0.85 - Math.abs(Math.cos(ang)) * 0.45;
-      orbitRunes[i].group.position.set(rx, Math.max(0.85, ry), rz);
+      const rad = 2.85 + (i % 2) * 0.48;
+      const rx = gX + Math.cos(ang) * rad * 0.92;
+      const ry = 3.55 + Math.sin(ang) * rad * 0.80;
+      const rz = gZ - 1.10 - Math.abs(Math.cos(ang)) * 0.45;
+      orbitRunes[i].group.position.set(rx, Math.max(1.05, ry), rz);
       orbitRunes[i].group.lookAt(camera.position.x, ry, camera.position.z);
-      orbitRunes[i].update(t + i * 0.4, riU > 0.01 ? 0.94 : 0, pop, i % 2 === 0 ? 1.1 : -1.25);
+      orbitRunes[i].update(t + i * 0.4, riU > 0.01 ? 0.95 : 0, pop, i % 2 === 0 ? 1.1 : -1.25);
     }
 
-    // Giant Vertical Arcane Barrier stopping Briggs' Greatsword!
+    // Giant Vertical Arcane Barrier positioned cleanly at x=+1.10 between Gary (-0.45) & Briggs (+2.25)!
     const shieldIn = clamp((t - (T.t_drop_start - 0.06)) / 0.16, 0, 1);
     const shieldOut = 1.0 - smoothstep(T.t_clash + 1.55, T.t_clash + 2.1, t);
     const shieldVis = shieldIn * shieldOut;
-    giantShield.group.position.set(0.68, 2.55, 0.12);
+    giantShield.group.position.set(1.10, 3.05, 0.10);
+    giantShield.group.rotation.y = Math.PI * 0.46;
     giantShield.update(t, shieldVis * 0.98, 0.15 + 0.85 * snapBack(shieldIn, 1.45), 1.4);
 
     sparkles.update(t, _garyCenter, camera, magicPower);
     energyBirds.update(t, _garyCenter, runeAct);
 
-    // Clash smoke + crystal shatter burst right at exact drop_end!
     const clashAge = t - T.t_drop_end;
     clashSmoke.update(clashAge, _clashOrigin, camera, 1.45);
     clashShatter.update(clashAge, _clashOrigin, 0.95);
 
-    // 4. Snappy 11-Shot Vertical 9:16 Camera Choreography (54 deg FOV, zero empty walls!)
+    // 4. CahBoo 11-Shot Vertical 9:16 Camera Choreography (PROPER HEAD-HEIGHT Y=3.6..4.5 & WIDE DEPTH!)
     let shakeAmp = 0;
     if (t >= T.t_drop_end && t < T.t_drop_end + 0.36) {
-      shakeAmp = (1.0 - (t - T.t_drop_end) / 0.36) * 0.22;
+      shakeAmp = (1.0 - (t - T.t_drop_end) / 0.36) * 0.24;
     }
 
     if (t < T.t_briggs_mock) {
-      // Shot 1: Warm Cozy Attic Workshop establishing push onto Gary + Window + Chalkboard!
+      // Shot 1: Wide-Medium Cozy Attic Workshop Establishing Push (Gary + Gothic Window + Castle + Chalkboard!)
       const u = smoothstep(0, T.t_briggs_mock, t);
-      _camPos.set(lerp(0.25, -0.35, u), lerp(2.95, 2.85, u), lerp(6.85, 5.45, u));
-      _camLook.set(lerp(-0.45, -0.85, u), 2.55, -0.45);
+      _camPos.set(lerp(0.15, -0.25, u), lerp(3.75, 3.85, u), lerp(8.85, 7.25, u));
+      _camLook.set(lerp(-0.15, -0.35, u), lerp(3.65, 3.75, u), -0.45);
     } else if (t < T.t_mira_cry) {
-      // Shot 2: Briggs smug mocking medium close-up!
+      // Shot 2: Briggs Smug Mocking Medium Shot (FULL FACE, talking mouth, cape, bookshelf & chalkboard behind!)
       const u = smoothstep(T.t_briggs_mock, T.t_mira_cry, t);
-      _camPos.set(lerp(0.30, 0.65, u), 3.15, lerp(4.20, 3.65, u));
-      _camLook.set(bX, 3.05, bZ);
+      _camPos.set(lerp(2.15, 2.35, u), 4.45, lerp(6.85, 6.15, u));
+      _camLook.set(bX, 4.25, bZ);
     } else if (t < T.t_gary_calm) {
-      // Shot 3: Mira crying waterfall tears comic close-up!
+      // Shot 3: Mira Crying Waterfall Tears Medium Shot (FULL FACE, copper goggles, animated tears, potions behind!)
       const u = smoothstep(T.t_mira_cry, T.t_gary_calm, t);
-      _camPos.set(lerp(-1.15, -1.35, u), 2.55, lerp(4.15, 3.65, u));
-      _camLook.set(mX, 2.30, mZ);
+      _camPos.set(lerp(-2.55, -2.75, u), 3.45, lerp(6.45, 5.75, u));
+      _camLook.set(mX, 3.30, mZ);
     } else if (t < T.t_briggs_charge) {
-      // Shot 4: Gary confident close-up w/ glowing sunset gothic window behind him!
+      // Shot 4: Gary Confident Hero Medium Close-Up (FULL FACE, talking mouth, glowing sunset gothic window behind!)
       const u = smoothstep(T.t_gary_calm, T.t_briggs_charge, t);
-      _camPos.set(lerp(-0.15, -0.25, u), 3.05, lerp(3.75, 3.15, u));
-      _camLook.set(gX, 2.95, gZ);
+      _camPos.set(lerp(0.25, 0.15, u), 4.35, lerp(5.95, 5.25, u));
+      _camLook.set(gX, 4.20, gZ);
     } else if (t < T.t_eight_runes) {
-      // Shot 5: Dramatic low-angle Dutch shot on Briggs drawing his greatsword!
+      // Shot 5: Dramatic Low-Angle Hero Shot on Briggs Raising Gleaming Greatsword Overhead!
       const u = smoothstep(T.t_briggs_charge, T.t_eight_runes, t);
-      _camPos.set(lerp(0.25, 0.55, u), 2.25, lerp(4.35, 3.75, u));
-      _camLook.set(bX, 3.10, bZ);
+      _camPos.set(lerp(1.45, 1.75, u), 3.25, lerp(7.35, 6.65, u));
+      _camLook.set(bX, 4.45, bZ);
     } else if (t < T.t_drop_start) {
-      // Shot 6: Grand reveal of Gary unleashing 8 rotating arcane rune circles!
+      // Shot 6: Epic Full-Body Reveal of Gary Unleashing 8 Rotating Gold/Cyan Arcane Rune Circles + Energy Birds!
       const u = smoothstep(T.t_eight_runes, T.t_drop_start, t);
-      _camPos.set(lerp(-0.25, -0.55, u), lerp(2.85, 2.65, u), lerp(5.45, 6.95, u));
-      _camLook.set(gX, 2.75, gZ);
+      _camPos.set(lerp(-0.10, -0.25, u), lerp(3.85, 3.70, u), lerp(7.20, 9.45, u));
+      _camLook.set(gX, 3.55, gZ);
     } else if (t < T.t_drop_end + 0.45) {
-      // Shot 7: Side-angle clash framing Briggs' sword hitting Gary's giant spinning shield!
+      // Shot 7: Dramatic 2-Shot Duel Angle (Gary + Giant Vertical Spinning Shield + Briggs Slashing!)
       const u = smoothstep(T.t_drop_start, T.t_drop_end + 0.45, t);
-      _camPos.set(lerp(0.65, 0.45, u), 2.65, lerp(5.85, 5.15, u));
-      _camLook.set(0.45, 2.55, 0.05);
+      _camPos.set(lerp(0.95, 0.85, u), 3.55, lerp(8.35, 7.65, u));
+      _camLook.set(0.95, 3.35, 0.05);
     } else if (t < T.t_clash + 1.32) {
-      // Shot 8: Smash cut right onto Briggs' trembling dot-eye shock face!
-      _camPos.set(0.35, 3.12, 3.25);
-      _camLook.set(bX, 3.05, bZ);
+      // Shot 8: Clean Unobstructed Close-Up on Briggs' Trembling Dot-Eye Shock Face!
+      _camPos.set(1.55, 4.55, 5.75);
+      _camLook.set(bX, 4.40, bZ);
     } else if (t < T.t_mira_joy) {
-      // Shot 9: Briggs blasted onto the wooden floor in hilarious sprawl!
-      _camPos.set(1.25, 3.20, 5.45);
-      _camLook.set(2.55, 1.35, 0.65);
+      // Shot 9: Briggs Blasted Flat onto Oak Floor in Front of Readable Chalkboard & Bookshelf!
+      _camPos.set(1.75, 3.65, 7.15);
+      _camLook.set(3.25, 1.45, 0.70);
     } else if (t < T.t_gary_outro) {
-      // Shot 10: Mira joyful pop close-up (^ ^ eyes)!
-      _camPos.set(-1.35, 2.95, 4.35);
-      _camLook.set(mX, 2.80, mZ);
+      // Shot 10: Mira Joyful Pop Medium Shot (^ ^ eyes, copper goggles, glowing vials — ZERO arm block!)
+      _camPos.set(-2.35, 4.20, 6.25);
+      _camLook.set(mX, 4.00, mZ);
     } else {
-      // Shot 11: Heroic finale pull-back on Gary + 8 glowing runes + sunset castle window!
+      // Shot 11: Heroic Finale Pull-Back on Gary + 8 Glowing Runes + Sunset Castle Window + Mira!
       const u = smoothstep(T.t_gary_outro, dur, t);
-      _camPos.set(lerp(-0.20, -0.35, u), lerp(2.95, 2.85, u), lerp(4.10, 6.25, u));
-      _camLook.set(gX, 2.85, gZ);
+      _camPos.set(lerp(0.0, -0.15, u), lerp(4.25, 3.95, u), lerp(6.10, 8.65, u));
+      _camLook.set(gX, lerp(4.15, 3.75, u), gZ);
     }
 
     if (shakeAmp > 0.001) {
@@ -1034,8 +1034,8 @@ async function init() {
 
   window.auditCameraSightline = (t) => {
     evaluateScene(t);
-    // Verify camera stays cleanly inside attic room bounds and characters stay grounded!
-    const inBounds = Math.abs(camera.position.x) < 6.2 && camera.position.z > -5.8 && camera.position.z < 7.6;
+    // Verify camera stays cleanly inside attic room bounds (expanded back wall to z=+11 for epic wide shots!)
+    const inBounds = Math.abs(camera.position.x) < 6.4 && camera.position.z > -5.8 && camera.position.z < 10.6;
     const gGrounded = gary.root.position.y >= -0.02 && gary.root.position.y < 0.25;
     const mGrounded = mira.root.position.y >= -0.02 && mira.root.position.y < 0.25;
     const clear = inBounds && gGrounded && mGrounded;
