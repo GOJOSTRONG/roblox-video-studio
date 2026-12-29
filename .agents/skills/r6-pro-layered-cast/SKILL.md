@@ -21,11 +21,10 @@ This skill implements the proven character architecture of viral Roblox 3D story
    - `Pelvis` (`Y = 2.00`) -> `Torso` (`TorsoSolid`: `2.00*sw × 2.02 × 1.04` crisp beveled block, `0` horizontal waist splits!).
    - `Arm_L` / `Arm_R` (`0.84 × 1.90 × 0.84` crisp 1-piece straight blocky arms, `0` elbow cuts!) + `HandSocket_L/R` at bottom grip (`0, -1.56, +0.20`) so props (staffs, swords, scrolls, potions, books) lock rigidly to hands.
    - `Leg_L` / `Leg_R` (`0.90 × 1.62 × 0.90` crisp 1-piece straight blocky legs, `0` knee cuts!) ending cleanly atop **sculpted blocky-stylized 3D sneakers/boots** (`Sole_L/R` at exact `minY == 0.0000`).
-2. **Rich 3D Layered Clothing & Gear Mounted Flush on R6 Blocks:**
-   - Never rely on thin flat decals alone — layer chunky 3D silhouette pieces onto `Torso`, `Arm_L/R`, and `Head`:
-     - **Torso Layers:** Layered coat lapels/vests, 3D waist belts + metallic buckles + glowing potion vials, shoulder pauldrons, sculpted chest armor plates, flowing back capes (`CapePivot`), backpacks/scroll quivers.
-     - **Arm Layers:** Chunky sleeve cuffs, wristbands/scarves, steampunk gauntlets, vambraces.
-     - **Head Layers:** Box-contoured inner dark-root skull liner (sealing 100% of beveled `HeadMesh` corners from EVERY overhead/3/4 angle!) + 26–36 smooth **12-point cambered crescent hair ribbons** with procedural `512×512` angel-ring strand texture + 3D goggles, hats, or crowns!
+2. **Rich 3D Layered Clothing & Painted Cloth/Armor Textures (ZERO Flat Plastic Swatches!):**
+   - Never rely on thin flat decals OR untextured solid-RGB blocks — combine chunky 3D silhouette pieces (`Vest`, `RobeCoat`, `BeltWithVials`, `ShoulderPauldrons`, `ChestPlate`, `Cape`, `Gauntlets`) WITH **`512×512` painted fabric, stitched-leather, embroidered-trim, and weathered-armor albedo textures** (cloth folds, seam AO darkening, gold embroidery, fine metal edge scratches) so characters read like handcrafted fantasy art instead of smooth plastic toys!
+   - **Arm Layers:** Chunky sleeve cuffs, wristbands/scarves, steampunk gauntlets, vambraces with metallic edge wear.
+   - **Head Layers:** Box-contoured superquadric dark-root skull liner (sealing 100% of beveled `HeadMesh` corners from EVERY overhead/3/4 angle!) + 26–36 smooth **12-point cambered crescent hair ribbons** with procedural `512×512` angel-ring strand texture + 3D goggles, hats, or crowns!
 3. **100% Compatibility with `v12_acting_rig.js` & `r6_cartoon_acting.js`:**
    - Keep standard suffixes (`_Pelvis`, `_LowerTorso`, `_UpperTorso`, `_TorsoSolid`, `_Neck`, `_Head`, `_HeadMesh`, `_Shoulder_L/R`, `_HandSocket_L/R`, `_Hip_L/R`, `_Ankle_L/R`, `_Sole_L/R`, `_CapePivot`, `_AhogePivot`, `_ScarfTailPivot`) so both `r6_cartoon_acting.js` and `v12_acting_rig.js` bind effortlessly!
 4. **Strict Automated Seam & Grounding Check:**

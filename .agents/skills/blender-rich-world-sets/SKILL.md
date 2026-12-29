@@ -29,7 +29,8 @@ Every camera angle MUST show three distinct visual depth layers:
 
 ---
 
-## 3. Warm Lighting & Mandatory Cycles Set QA
+## 3. Moody Chiaroscuro Lighting, Wide-Shot Scale & Mandatory Cycles Set QA
 
 - Bake real Cycles **Albedo + packed ORM (`AO/Roughness/Metallic`) + Tangent Normal** (`1024×1024`) on every architectural hero module via `bake-blender-pbr.yml` and inspect all 4-panel Cycles turnaround sheets via `read_file` before placing sets in a scene.
-- Pair warm golden directional window sunbeams (`createVolumetricGodRay`) + warm candle point fills + cool sky hemisphere fill + balanced ACES exposure (`0.98–1.05`) + restrained `RoomEnvironment` IBL (`0.42–0.58`) so wood, stone, brass, and glass potions glow richly without plastic blowout.
+- **Anti-Flatness Contrast Law (CahBoo Chiaroscuro Standard):** NEVER wash out interior rooms with high `HemisphereLight` (`> 0.45`) or bright `faceFill` (`> 0.50`)! Keep attic/interior ambient fill **low and moody** (`HemisphereLight 0.28–0.38`, `RoomEnvironment IBL 0.26–0.36`, `faceFill 0.38–0.48`) with rich dark-walnut walls so **bright sunlit windows (with crisp glowing sky + castle vista), warm orange candle pools, and glowing magic runes POP with dramatic cinema contrast!**
+- **Wide-to-Close Shot Rhythm:** Never lock an entire Short into tight waist-up medium shots. Include at least **3 true wide establishing/climax shots (`d = 10–13m`)** showing full-body characters dwarfed by rich architectural scale, sky vistas, and giant 3D magic barriers.

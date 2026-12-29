@@ -37,7 +37,7 @@ import os
 import struct
 import sys
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
@@ -112,27 +112,134 @@ def make_box_contoured_hair_liner(hx=0.725, hy_top=0.69, hy_bot=0.38, hz=0.685,
     return md
 
 
-def make_striped_fabric_texture(base_rgb, accent_rgb, trim_rgb, size=512):
-    """Subtle woven cloth texture with side accent seams for crisp R6 garments."""
+def _mix_c(a, b, t):
+    t = clamp(t, 0.0, 1.0)
+    return (
+        int(clamp(a[0] + (b[0] - a[0]) * t, 0, 255)),
+        int(clamp(a[1] + (b[1] - a[1]) * t, 0, 255)),
+        int(clamp(a[2] + (b[2] - a[2]) * t, 0, 255)),
+    )
+
+
+def make_painted_cloth_texture(base_rgb, fold_rgb, trim_rgb=None, seed=7, size=512, embroidered=False):
+    """Hand-painted fantasy cloth texture: woven linen, soft vertical cloth folds, waist/hem AO, optional gold trim!"""
     im = Image.new("RGB", (size, size), base_rgb)
     px = im.load()
     for y in range(size):
         v = y / float(size - 1)
-        hem_shade = 0.88 if v > 0.90 else (0.94 if v < 0.08 else 1.0)
+        # Soft vertical AO (darker under collar, around waist belt v~0.76, and hem!)
+        ao = 1.0
+        if v < 0.10:
+            ao *= 0.80 + 2.0 * v
+        if 0.68 < v < 0.86:
+            ao *= 0.86 + 0.14 * abs(v - 0.77) / 0.09
+        if v > 0.90:
+            ao *= 0.82
         for x in range(size):
             u = x / float(size - 1)
-            weave = 1.0 + (math.sin(x * 0.65) * math.sin(y * 0.65)) * 0.028
-            c = base_rgb
-            if 0.87 < v < 0.91:
+            # Painted organic fabric drape folds
+            fold = (
+                math.sin(u * math.tau * 4.0 + v * 1.8 + seed) * 0.45
+                + math.sin(u * math.tau * 9.0 - v * 2.4 + seed * 1.7) * 0.30
+                + math.sin(v * math.tau * 3.0 + math.sin(u * math.tau * 2.0) * 1.4) * 0.25
+            )
+            fold_t = clamp(0.5 - fold * 0.42, 0.0, 1.0)
+            weave = 1.0 + (math.sin(x * 0.85) * math.sin(y * 0.85)) * 0.032 + (math.sin((x + y) * 0.42) * 0.018)
+            c = _mix_c(base_rgb, fold_rgb, fold_t * 0.55)
+            # Embroidered gold hem border + diamond pattern near bottom!
+            if trim_rgb and (0.875 < v < 0.915 or 0.935 < v < 0.955):
                 c = trim_rgb
-            elif abs(u - 0.50) < 0.025 and v > 0.14:
-                c = accent_rgb
-            m = hem_shade * weave
+            elif embroidered and trim_rgb and 0.835 < v < 0.870:
+                diag = abs(((u * 16.0) % 1.0) - 0.5) + abs(((v - 0.835) / 0.035) - 0.5)
+                if diag < 0.36:
+                    c = trim_rgb
+            m = ao * weave
             px[x, y] = (
                 int(clamp(c[0] * m, 0, 255)),
                 int(clamp(c[1] * m, 0, 255)),
                 int(clamp(c[2] * m, 0, 255)),
             )
+    im = im.filter(ImageFilter.GaussianBlur(radius=0.35))
+    buf = io.BytesIO()
+    im.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def make_stitched_leather_texture(base_rgb=(116, 68, 38), dark_rgb=(64, 34, 18), stitch_rgb=(218, 178, 118), seed=21, size=512):
+    """Weathered fantasy leather texture: mottled hide grain, worn lighter edges, dark crevice AO & saddle stitching!"""
+    im = Image.new("RGB", (size, size), base_rgb)
+    px = im.load()
+    hi_rgb = (min(255, base_rgb[0] + 34), min(255, base_rgb[1] + 24), min(255, base_rgb[2] + 18))
+    for y in range(size):
+        v = y / float(size - 1)
+        edge_v = min(v, 1.0 - v)
+        for x in range(size):
+            u = x / float(size - 1)
+            edge_u = min(u, 1.0 - u)
+            edge_d = min(edge_u, edge_v)
+            # Mottled organic leather grain patina
+            n1 = math.sin(u * 29.0 + math.sin(v * 17.0 + seed) * 1.6) * math.cos(v * 23.0 + seed)
+            n2 = math.sin(u * 71.0 + v * 53.0) * 0.45
+            patina = clamp(0.5 + n1 * 0.32 + n2 * 0.20, 0.0, 1.0)
+            c = _mix_c(dark_rgb, base_rgb, 0.48 + patina * 0.52)
+            # Subtle lighter worn leather highlight near panel bevels!
+            if 0.025 < edge_d < 0.085:
+                c = _mix_c(c, hi_rgb, 0.35)
+            elif edge_d <= 0.025:
+                c = _mix_c(c, dark_rgb, 0.55)
+            px[x, y] = c
+
+    draw = ImageDraw.Draw(im)
+    # Crisp hand-stitched saddle seams inset around panel edges!
+    m = 22
+    for i in range(m, size - m, 18):
+        draw.line([(i, m), (i + 9, m)], fill=stitch_rgb, width=3)
+        draw.line([(i, size - m), (i + 9, size - m)], fill=stitch_rgb, width=3)
+        draw.line([(m, i), (m, i + 9)], fill=stitch_rgb, width=3)
+        draw.line([(size - m, i), (size - m, i + 9)], fill=stitch_rgb, width=3)
+    # Subtle scuff scratches across leather
+    for k in range(18):
+        sx = int(((k * 137 + seed * 31) % (size - 80)) + 40)
+        sy = int(((k * 211 + seed * 19) % (size - 80)) + 40)
+        draw.line([(sx, sy), (sx + 26, sy + ((k % 3) - 1) * 14)], fill=hi_rgb, width=2)
+
+    buf = io.BytesIO()
+    im.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def make_weathered_armor_texture(base_rgb=(46, 46, 66), edge_rgb=(132, 138, 168), gold_rgb=(242, 194, 58), seed=33, size=512):
+    """Weathered obsidian-steel knight armor texture: brushed grain, worn metallic bevels, battle scratches & gold filigree!"""
+    im = Image.new("RGB", (size, size), base_rgb)
+    px = im.load()
+    dark_rgb = (max(0, base_rgb[0] - 22), max(0, base_rgb[1] - 22), max(0, base_rgb[2] - 24))
+    for y in range(size):
+        v = y / float(size - 1)
+        edge_v = min(v, 1.0 - v)
+        for x in range(size):
+            u = x / float(size - 1)
+            edge_u = min(u, 1.0 - u)
+            edge_d = min(edge_u, edge_v)
+            brush = math.sin(y * 0.9 + math.sin(x * 0.08 + seed) * 2.0) * 0.5 + 0.5
+            mottle = math.sin(u * 19.0 + seed) * math.cos(v * 15.0 + seed) * 0.5 + 0.5
+            c = _mix_c(dark_rgb, base_rgb, 0.45 + brush * 0.30 + mottle * 0.25)
+            # Subtle metallic wear shine along beveled perimeter!
+            if 0.020 < edge_d < 0.065:
+                c = _mix_c(c, edge_rgb, 0.48)
+            elif edge_d <= 0.020:
+                c = _mix_c(c, dark_rgb, 0.60)
+            px[x, y] = c
+
+    draw = ImageDraw.Draw(im)
+    # Recessed gold filigree trim line
+    draw.rectangle([24, 24, size - 24, size - 24], outline=gold_rgb, width=4)
+    # Fine metallic battle scratches
+    for k in range(24):
+        sx = int(((k * 173 + seed * 29) % (size - 90)) + 45)
+        sy = int(((k * 97 + seed * 43) % (size - 90)) + 45)
+        ln = 18 + (k % 4) * 10
+        draw.line([(sx, sy), (sx + ln, sy + int(ln * 0.55))], fill=edge_rgb, width=2)
+
     buf = io.BytesIO()
     im.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
@@ -243,15 +350,21 @@ def export_gary_r6pro():
     name = "Gary_R6Pro"
     gb = GLBBuilder(name)
 
-    robe_png = make_striped_fabric_texture((42, 62, 114), (24, 38, 76), (226, 178, 64))
-    m_robe   = gb.add_material(f"{name}_MageRobe", roughness=0.66, tex_idx=gb.add_image_texture(f"{name}_RobeTex", robe_png))
-    m_sleeve = gb.add_material(f"{name}_MageSleeve", (46, 68, 122), roughness=0.66)
-    m_pants  = gb.add_material(f"{name}_Pants", (38, 44, 62), roughness=0.76)
-    m_white  = gb.add_material(f"{name}_ShirtWhite", (248, 246, 242), roughness=0.52)
-    m_scarf  = gb.add_material(f"{name}_RedScarf", (214, 42, 54), roughness=0.60)
-    m_leather = gb.add_material(f"{name}_Leather", (86, 52, 32), roughness=0.52)
-    m_gold   = gb.add_material(f"{name}_GoldTrim", (244, 194, 54), roughness=0.24, metallic=0.86)
-    m_cyan   = gb.add_material(f"{name}_ManaGem", (72, 224, 255), roughness=0.18, emissive255=(38, 184, 242))
+    robe_png = make_painted_cloth_texture((38, 56, 106), (18, 28, 58), (232, 184, 62), seed=12, embroidered=True)
+    slv_png  = make_painted_cloth_texture((44, 64, 118), (22, 34, 68), (226, 178, 60), seed=15)
+    pnt_png  = make_painted_cloth_texture((34, 40, 56), (16, 20, 32), seed=18)
+    shrt_png = make_painted_cloth_texture((242, 238, 228), (208, 198, 182), seed=19)
+    lth_png  = make_stitched_leather_texture((92, 54, 32), (48, 26, 14), (218, 176, 108), seed=22)
+    scrf_png = make_painted_cloth_texture((208, 36, 48), (132, 18, 28), (242, 194, 68), seed=25)
+
+    m_robe    = gb.add_material(f"{name}_MageRobe", roughness=0.72, tex_idx=gb.add_image_texture(f"{name}_RobeTex", robe_png))
+    m_sleeve  = gb.add_material(f"{name}_MageSleeve", roughness=0.72, tex_idx=gb.add_image_texture(f"{name}_SlvTex", slv_png))
+    m_pants   = gb.add_material(f"{name}_Pants", roughness=0.80, tex_idx=gb.add_image_texture(f"{name}_PntTex", pnt_png))
+    m_white   = gb.add_material(f"{name}_ShirtWhite", roughness=0.68, tex_idx=gb.add_image_texture(f"{name}_ShrtTex", shrt_png))
+    m_scarf   = gb.add_material(f"{name}_RedScarf", roughness=0.72, tex_idx=gb.add_image_texture(f"{name}_ScrfTex", scrf_png))
+    m_leather = gb.add_material(f"{name}_Leather", roughness=0.58, tex_idx=gb.add_image_texture(f"{name}_LthTex", lth_png))
+    m_gold    = gb.add_material(f"{name}_GoldTrim", (244, 194, 54), roughness=0.26, metallic=0.86)
+    m_cyan    = gb.add_material(f"{name}_ManaGem", (72, 224, 255), roughness=0.18, emissive255=(38, 184, 242))
 
     m_snk_up   = gb.add_material(f"{name}_SneakerWhite", (246, 247, 252), roughness=0.38)
     m_snk_sole = gb.add_material(f"{name}_SneakerCrimson", (214, 42, 54), roughness=0.52)
@@ -352,17 +465,22 @@ def export_mira_r6pro():
     name = "Mira_R6Pro"
     gb = GLBBuilder(name)
 
-    m_blouse  = gb.add_material(f"{name}_CreamBlouse", (244, 232, 212), roughness=0.62)
-    m_vest    = gb.add_material(f"{name}_LeatherVest", (112, 66, 38), roughness=0.52)
-    m_vest_dk = gb.add_material(f"{name}_LeatherDark", (74, 42, 24), roughness=0.56)
-    m_pants   = gb.add_material(f"{name}_SagePants", (54, 72, 64), roughness=0.72)
+    bls_png  = make_painted_cloth_texture((242, 228, 206), (204, 184, 156), seed=41)
+    vst_png  = make_stitched_leather_texture((118, 68, 38), (62, 32, 18), (228, 186, 122), seed=42)
+    vdk_png  = make_stitched_leather_texture((78, 44, 24), (42, 22, 12), (196, 154, 96), seed=43)
+    sag_png  = make_painted_cloth_texture((54, 74, 64), (28, 42, 36), seed=44)
+
+    m_blouse  = gb.add_material(f"{name}_CreamBlouse", roughness=0.72, tex_idx=gb.add_image_texture(f"{name}_BlsTex", bls_png))
+    m_vest    = gb.add_material(f"{name}_LeatherVest", roughness=0.58, tex_idx=gb.add_image_texture(f"{name}_VstTex", vst_png))
+    m_vest_dk = gb.add_material(f"{name}_LeatherDark", roughness=0.62, tex_idx=gb.add_image_texture(f"{name}_VdkTex", vdk_png))
+    m_pants   = gb.add_material(f"{name}_SagePants", roughness=0.78, tex_idx=gb.add_image_texture(f"{name}_SagTex", sag_png))
     m_copper  = gb.add_material(f"{name}_Copper", (214, 138, 68), roughness=0.26, metallic=0.84)
     m_lens    = gb.add_material(f"{name}_GoggleLens", (114, 232, 255), roughness=0.14, metallic=0.20, emissive255=(30, 124, 158))
     m_vial_c  = gb.add_material(f"{name}_VialCyan", (64, 224, 255), roughness=0.16, emissive255=(36, 166, 224))
     m_vial_g  = gb.add_material(f"{name}_VialEmerald", (68, 236, 136), roughness=0.16, emissive255=(30, 158, 72))
     m_vial_a  = gb.add_material(f"{name}_VialAmber", (255, 192, 54), roughness=0.16, emissive255=(188, 118, 20))
     m_cork    = gb.add_material(f"{name}_Cork", (176, 132, 84), roughness=0.78)
-    m_glove   = gb.add_material(f"{name}_AlchGlove", (92, 56, 36), roughness=0.54)
+    m_glove   = gb.add_material(f"{name}_AlchGlove", roughness=0.60, tex_idx=gb.add_image_texture(f"{name}_GlvTex", vdk_png))
 
     m_boot_up   = gb.add_material(f"{name}_BootBrown", (98, 58, 36), roughness=0.46)
     m_boot_sole = gb.add_material(f"{name}_BootSole", (38, 24, 18), roughness=0.68)
@@ -472,13 +590,18 @@ def export_briggs_r6pro():
     name = "Briggs_R6Pro"
     gb = GLBBuilder(name)
 
-    m_tunic   = gb.add_material(f"{name}_Tunic", (92, 40, 158), roughness=0.46)
-    m_armor   = gb.add_material(f"{name}_ObsidianArmor", (42, 42, 58), roughness=0.28, metallic=0.68)
-    m_cape    = gb.add_material(f"{name}_RoyalCape", (148, 22, 46), roughness=0.56)
-    m_pants   = gb.add_material(f"{name}_Pants", (30, 28, 44), roughness=0.64)
-    m_gold    = gb.add_material(f"{name}_Gold", (252, 204, 46), roughness=0.20, metallic=0.90)
+    tun_png  = make_painted_cloth_texture((86, 36, 148), (44, 16, 82), (242, 194, 58), seed=61, embroidered=True)
+    arm_png  = make_weathered_armor_texture((44, 44, 62), (138, 146, 178), (244, 196, 56), seed=62)
+    cap_png  = make_painted_cloth_texture((148, 22, 44), (82, 10, 22), (236, 188, 56), seed=63, embroidered=True)
+    bpnt_png = make_painted_cloth_texture((32, 30, 48), (16, 14, 26), seed=64)
+
+    m_tunic   = gb.add_material(f"{name}_Tunic", roughness=0.64, tex_idx=gb.add_image_texture(f"{name}_TunTex", tun_png))
+    m_armor   = gb.add_material(f"{name}_ObsidianArmor", roughness=0.32, metallic=0.72, tex_idx=gb.add_image_texture(f"{name}_ArmTex", arm_png))
+    m_cape    = gb.add_material(f"{name}_RoyalCape", roughness=0.68, tex_idx=gb.add_image_texture(f"{name}_CapTex", cap_png))
+    m_pants   = gb.add_material(f"{name}_Pants", roughness=0.74, tex_idx=gb.add_image_texture(f"{name}_BPntTex", bpnt_png))
+    m_gold    = gb.add_material(f"{name}_Gold", (252, 204, 46), roughness=0.22, metallic=0.90)
     m_gem     = gb.add_material(f"{name}_CrimsonGem", (255, 64, 96), roughness=0.14, emissive255=(210, 26, 56))
-    m_gaunt   = gb.add_material(f"{name}_Gauntlet", (36, 36, 52), roughness=0.26, metallic=0.72)
+    m_gaunt   = gb.add_material(f"{name}_Gauntlet", roughness=0.30, metallic=0.76, tex_idx=gb.add_image_texture(f"{name}_GntTex", arm_png))
 
     m_boot_up   = gb.add_material(f"{name}_BootObsidian", (24, 22, 34), roughness=0.28, metallic=0.18)
     m_boot_sole = gb.add_material(f"{name}_BootGoldSole", (236, 188, 46), roughness=0.32, metallic=0.72)

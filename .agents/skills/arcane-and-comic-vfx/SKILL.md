@@ -17,9 +17,9 @@ Replaces muddy additive bloom spheres with **razor-crisp stylized graphic magic 
 
 ## 1. Core Visual Effects Catalog (`assets/vfx/arcane_comic_vfx.js`)
 
-1. **`createArcaneRuneCircle(opts)`:** Generates crisp high-res `1024×1024` geometric magic-circle `CanvasTexture`s (gold outer spiked ring + runic inscriptions + cyan concentric geometric star polygons), assembled into a **multi-plane counter-rotating 3D arcane stack** usable as floor summoning rings, floating casting discs, or giant vertical defensive barriers!
+1. **`createArcaneRuneCircle(opts)` & `createNestedArcaneBarrier(opts)`:** Generates crisp high-res `1024×1024` geometric magic-circle `CanvasTexture`s (gold outer spiked ring + runic inscriptions + cyan concentric geometric star polygons). For climax shields, NEVER use a single flat plane — use **`createNestedArcaneBarrier()`** (a true **5-ring counter-rotating 3D conical magic tunnel** receding in perspective with bright core rim + floor light spill, matching `CahBoo`'s colossal barrier depth!).
 2. **`createManaSparkleField(count)` & `createEnergyBirds(count)`:** Crisp 4-point glowing star sprites & fluttering golden/cyan light-birds orbiting the character during magic exposition.
-3. **`createBillowingSmokeCloud(count)`:** Soft radial-gradient alpha smoke puffs expanding & dissipating organically (smoke bombs, blast dust — never solid hard white discs!).
+3. **`createBillowingSmokeCloud(count)` & `createDustSkidTrail(count)`:** Soft radial-gradient alpha smoke puffs & elongated floor dust-skid plumes trailing behind knockback slides & floor sprawls (never solid hard white discs!).
 4. **`createShatterBurst(count)` & `createShockRingStack()`:** Flying glowing splinters/shards + expanding crisp translucent shockwave rings on spell bursts & weapon breaks.
 5. **`drawComicOverlay2D(ctx, W, H, t, cues)`:**
    - **Floating Cartoon Thought Bubbles:** Crisp puffy white cloud + trailing dots anchored above a character's head containing a **custom mini vector illustration** (e.g., exploding broken twig, workshop boom, money bag, glowing wand!).

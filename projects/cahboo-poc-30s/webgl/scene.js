@@ -38,9 +38,11 @@ import {
 } from '/assets/engine/comic_faces_lipsync.js';
 import {
   createArcaneRuneCircle,
+  createNestedArcaneBarrier,
   createManaSparkleField,
   createEnergyBirds,
   createBillowingSmokeCloud,
+  createDustSkidTrail,
   createShatterBurst,
   drawComicOverlay2D,
 } from '/assets/vfx/arcane_comic_vfx.js';
@@ -79,17 +81,17 @@ renderer.toneMappingExposure = 1.02;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#221626');
-scene.fog = new THREE.FogExp2('#2e1f2d', 0.015);
+scene.background = new THREE.Color('#16101c');
+scene.fog = new THREE.FogExp2('#1d1424', 0.014);
 
 const camera = new THREE.PerspectiveCamera(54, W / H, 0.12, 180);
 
-// Studio IBL + Restrained Bloom (keeps crisp rune circles & comic faces razor-sharp!)
-setupStudioIBL(renderer, scene, { intensity: 0.52 });
+// Moody CahBoo Chiaroscuro IBL (restrained 0.30 so deep warm wood shadows & glowing magic POP!)
+setupStudioIBL(renderer, scene, { intensity: 0.30 });
 const composer = new EffectComposer(renderer);
 composer.setSize(glW, glH);
 composer.addPass(new RenderPass(scene, camera));
-const bloomPass = new UnrealBloomPass(new THREE.Vector2(glW, glH), 0.28, 0.35, 0.96);
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(glW, glH), 0.32, 0.38, 0.94);
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
@@ -101,18 +103,17 @@ function makeOakFloorTexture() {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 1024;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#5c3c24';
+  ctx.fillStyle = '#3a2415';
   ctx.fillRect(0, 0, 1024, 1024);
 
-  // Warm alternating oak timber planks
+  // Rich dark walnut-oak attic timber planks (high chiaroscuro contrast under bright magic & window!)
   const rows = 16;
   const rh = 1024 / rows;
   for (let r = 0; r < rows; r++) {
     const shade = ((r * 37) % 19) - 9;
-    ctx.fillStyle = `rgb(${94 + shade}, ${62 + Math.round(shade * 0.7)}, ${38 + Math.round(shade * 0.5)})`;
+    ctx.fillStyle = `rgb(${68 + shade}, ${44 + Math.round(shade * 0.7)}, ${27 + Math.round(shade * 0.5)})`;
     ctx.fillRect(0, r * rh + 2, 1024, rh - 4);
-    // Plank grain lines
-    ctx.strokeStyle = 'rgba(42, 22, 10, 0.22)';
+    ctx.strokeStyle = 'rgba(24, 12, 6, 0.34)';
     ctx.lineWidth = 2;
     for (let g = 0; g < 4; g++) {
       const gy = r * rh + 10 + g * (rh * 0.22);
@@ -121,9 +122,8 @@ function makeOakFloorTexture() {
       ctx.bezierCurveTo(320, gy + ((r + g) % 3) * 3, 700, gy - 3, 1024, gy);
       ctx.stroke();
     }
-    // Staggered vertical plank butt joints
     const off = (r % 2) * 180 + ((r * 73) % 140);
-    ctx.fillStyle = '#2d1a0d';
+    ctx.fillStyle = '#1c0f08';
     for (let x = off; x < 1024; x += 340) {
       ctx.fillRect(x, r * rh, 4, rh);
     }
@@ -133,16 +133,15 @@ function makeOakFloorTexture() {
   // Painted white-gold attic chalk summoning circle on the center planks!
   ctx.save();
   ctx.translate(512, 512);
-  ctx.strokeStyle = 'rgba(248, 232, 192, 0.52)';
-  ctx.lineWidth = 7;
+  ctx.strokeStyle = 'rgba(255, 236, 190, 0.62)';
+  ctx.lineWidth = 8;
   ctx.setLineDash([18, 8]);
   ctx.beginPath(); ctx.arc(0, 0, 290, 0, Math.PI * 2); ctx.stroke();
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 5;
   ctx.setLineDash([10, 6]);
   ctx.beginPath(); ctx.arc(0, 0, 236, 0, Math.PI * 2); ctx.stroke();
   ctx.setLineDash([]);
-  // Inner hand-drawn chalk star
-  ctx.strokeStyle = 'rgba(255, 226, 150, 0.44)';
+  ctx.strokeStyle = 'rgba(255, 224, 140, 0.50)';
   ctx.lineWidth = 5;
   for (let rot of [0, Math.PI]) {
     ctx.save();
@@ -170,18 +169,18 @@ function makePlasterWallTexture() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
+  // Rich moody warm-umber attic plaster so bright backlit window & glowing runes POP dramatically!
   const g = ctx.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0, '#c8ae88');
-  g.addColorStop(0.55, '#b69772');
-  g.addColorStop(1, '#7c5d40');
+  g.addColorStop(0, '#6e523c');
+  g.addColorStop(0.55, '#59402e');
+  g.addColorStop(1, '#362419');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 512);
-  // Subtle warm plaster trowel texture
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 480; i++) {
     const x = ((i * 197) % 512);
     const y = ((i * 313) % 512);
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,244,220,0.06)' : 'rgba(65,42,24,0.07)';
-    ctx.fillRect(x, y, 28, 12);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,232,196,0.05)' : 'rgba(24,14,8,0.12)';
+    ctx.fillRect(x, y, 32, 14);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -252,23 +251,29 @@ function makeSunsetSkyTexture() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
+  // Luminous CahBoo sunlit azure-to-golden sky blazing through the gothic attic window!
   const g = ctx.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0.0, '#24234a');
-  g.addColorStop(0.28, '#5c3c6e');
-  g.addColorStop(0.54, '#cc6a5c');
-  g.addColorStop(0.76, '#ffae5c');
-  g.addColorStop(0.92, '#ffe494');
-  g.addColorStop(1.0, '#fff2bc');
+  g.addColorStop(0.0, '#2c6ec4');
+  g.addColorStop(0.32, '#62b2f2');
+  g.addColorStop(0.62, '#a8e2ff');
+  g.addColorStop(0.84, '#ffe6a2');
+  g.addColorStop(1.0, '#fff7cf');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 512);
 
-  // Soft warm sunset glow sun orb
-  const sg = ctx.createRadialGradient(256, 368, 10, 256, 368, 130);
-  sg.addColorStop(0, 'rgba(255, 252, 224, 0.96)');
-  sg.addColorStop(0.35, 'rgba(255, 212, 118, 0.55)');
-  sg.addColorStop(1, 'rgba(255, 160, 80, 0)');
+  // Soft puffy sunlit clouds visible through the arched gothic panes!
+  ctx.fillStyle = 'rgba(255, 252, 244, 0.78)';
+  for (const [cx, cy, r] of [[120, 290, 48], [168, 280, 62], [220, 295, 44], [340, 240, 52], [392, 232, 64], [435, 248, 42]]) {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Radiant golden sun glow behind castle spires
+  const sg = ctx.createRadialGradient(256, 378, 14, 256, 378, 150);
+  sg.addColorStop(0, 'rgba(255, 255, 236, 0.98)');
+  sg.addColorStop(0.38, 'rgba(255, 224, 134, 0.58)');
+  sg.addColorStop(1, 'rgba(255, 196, 110, 0)');
   ctx.fillStyle = sg;
-  ctx.beginPath(); ctx.arc(256, 368, 130, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(256, 378, 150, 0, Math.PI * 2); ctx.fill();
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -385,14 +390,15 @@ function buildAtticWorkshopArchitecture() {
 }
 
 // ============================================================================
-// 3. WARM GOLDEN WINDOW LIGHTING + VOLUMETRIC GOD RAYS
+// 3. MOODY CAHBOO CHIAROSCURO LIGHTING + BLAZING WINDOW SUNBEAMS + CANDLE POOLS
 // ============================================================================
 
-const hemiLight = new THREE.HemisphereLight('#ffd8a8', '#3c2c44', 0.85);
+// Low moody interior ambient (0.34) so deep cozy walnut shadows contrast against bright window & magic!
+const hemiLight = new THREE.HemisphereLight('#ffdcb0', '#20162b', 0.34);
 scene.add(hemiLight);
 
-// Golden sunset key light pouring in through the arched gothic window!
-const sunKey = new THREE.DirectionalLight('#ffd28e', 1.82);
+// Strong sunlit golden directional key pouring cleanly through the gothic window!
+const sunKey = new THREE.DirectionalLight('#ffd388', 2.45);
 sunKey.position.set(1.8, 9.2, -10.5);
 sunKey.castShadow = true;
 sunKey.shadow.mapSize.set(FAST_SHADOW ? 1024 : 2048, FAST_SHADOW ? 1024 : 2048);
@@ -406,44 +412,48 @@ sunKey.shadow.bias = -0.0005;
 sunKey.shadow.normalBias = 0.04;
 scene.add(sunKey);
 
-// Front soft bounce fill so characters' expressive comic faces ALWAYS read crisp with ZERO blowout!
-const faceFill = new THREE.DirectionalLight('#fff2e2', 0.92);
-faceFill.position.set(-2.2, 5.6, 8.8);
+// Restrained soft warm front bounce fill (0.46) — faces stay clear without washing out wood shadows!
+const faceFill = new THREE.DirectionalLight('#ffe8cc', 0.46);
+faceFill.position.set(-2.0, 5.4, 9.2);
 scene.add(faceFill);
 
-// Cozy warm candle bounce lights + dynamic arcane cyan magic light!
-const candleL = new THREE.PointLight('#ffaa4c', 1.65, 12, 1.4);
-candleL.position.set(-4.2, 2.4, -1.6);
+// Cozy rich orange candle pools sculpting warm attic highlights!
+const candleL = new THREE.PointLight('#ff9c3b', 3.4, 13, 1.35);
+candleL.position.set(-4.1, 2.5, -1.5);
 scene.add(candleL);
 
-const candleR = new THREE.PointLight('#ffaa4c', 1.50, 12, 1.4);
-candleR.position.set(4.5, 2.3, 1.4);
+const candleR = new THREE.PointLight('#ff9c3b', 3.0, 13, 1.35);
+candleR.position.set(4.4, 2.4, 1.5);
 scene.add(candleR);
 
-const magicLight = new THREE.PointLight('#5ee8ff', 0.0, 14, 1.2);
-magicLight.position.set(-0.5, 2.6, 0.2);
+const candleFront = new THREE.PointLight('#ffbe78', 1.8, 12, 1.5);
+candleFront.position.set(0.2, 2.2, 3.6);
+scene.add(candleFront);
+
+const magicLight = new THREE.PointLight('#5ee8ff', 0.0, 16, 1.15);
+magicLight.position.set(-0.2, 2.8, 0.2);
 scene.add(magicLight);
 
-// Subtle Golden Volumetric Sunbeams framing the gothic window without washing out faces or castle!
+// Crisp Golden Window God-Rays carving through the dark cozy attic shadows!
 const sunBeam1 = createVolumetricGodRay({
-  color: '#ffd988',
-  radiusTop: 0.65,
-  radiusBottom: 2.35,
-  height: 11.2,
-  opacity: 0.11,
+  color: '#ffe092',
+  radiusTop: 0.72,
+  radiusBottom: 2.55,
+  height: 11.4,
+  opacity: 0.16,
 });
-sunBeam1.mesh.position.set(-1.35, 3.8, -3.2);
+sunBeam1.mesh.position.set(-1.15, 3.9, -3.1);
 sunBeam1.mesh.rotation.set(0.60, 0.0, 0.10);
 scene.add(sunBeam1.mesh);
 
 const sunBeam2 = createVolumetricGodRay({
-  color: '#ffe8aa',
-  radiusTop: 0.50,
-  radiusBottom: 1.95,
-  height: 10.5,
-  opacity: 0.08,
+  color: '#fff0be',
+  radiusTop: 0.56,
+  radiusBottom: 2.05,
+  height: 10.6,
+  opacity: 0.12,
 });
-sunBeam2.mesh.position.set(1.45, 3.9, -3.4);
+sunBeam2.mesh.position.set(1.25, 3.95, -3.3);
 sunBeam2.mesh.rotation.set(0.56, 0.0, -0.10);
 scene.add(sunBeam2.mesh);
 
@@ -659,22 +669,25 @@ async function init() {
     orbitRunes.push(r);
   }
 
-  // Giant Vertical Defensive Arcane Shield blocking Briggs' Greatsword!
-  const giantShield = createArcaneRuneCircle({ radius: 2.55, primary: '#ffe066', secondary: '#60ecff', vertical: true });
-  giantShield.group.position.set(0.65, 2.55, 0.08);
+  // Colossal 5-Layer 3D Nested Conical Arcane Tunnel Shield stopping Briggs' Greatsword!
+  const giantShield = createNestedArcaneBarrier({ radius: 3.15, primary: '#ffe066', secondary: '#5cecff' });
+  giantShield.group.position.set(1.05, 3.15, 0.12);
   giantShield.group.rotation.y = Math.PI * 0.44;
   scene.add(giantShield.group);
 
-  const sparkles = createManaSparkleField(48, { color: '#78eeff', minR: 0.7, maxR: 3.8, minY: 0.2, maxY: 5.2 });
+  const sparkles = createManaSparkleField(54, { color: '#78eeff', minR: 0.7, maxR: 4.1, minY: 0.2, maxY: 5.6 });
   scene.add(sparkles.mesh);
 
-  const energyBirds = createEnergyBirds(6);
+  const energyBirds = createEnergyBirds(7);
   scene.add(energyBirds.group);
 
   const clashSmoke = createBillowingSmokeCloud(24);
   scene.add(clashSmoke.mesh);
 
-  const clashShatter = createShatterBurst(28, 0x7ceeff);
+  const dustSkid = createDustSkidTrail(22);
+  scene.add(dustSkid.mesh);
+
+  const clashShatter = createShatterBurst(30, 0x7ceeff);
   scene.add(clashShatter.mesh);
 
   // Timeline anchors from timeline-sync.json
@@ -693,6 +706,8 @@ async function init() {
   const _vTmp = new THREE.Vector3();
   const _garyCenter = new THREE.Vector3();
   const _clashOrigin = new THREE.Vector3(0.95, 2.75, -0.45);
+  const _skidStart = new THREE.Vector3(2.25, 0.0, 0.15);
+  const _skidEnd = new THREE.Vector3(3.85, 0.0, 0.95);
 
   function evaluateScene(tRaw) {
     const t = clamp(tRaw, 0, dur);
@@ -706,9 +721,9 @@ async function init() {
     const visMira = evalLipSyncViseme(t, words, 'mira');
     const visBriggs = evalLipSyncViseme(t, words, 'briggs');
 
-    // Flickering warm candle bounce lights
-    candleL.intensity = 1.75 + Math.sin(t * 11.3) * 0.22;
-    candleR.intensity = 1.55 + Math.cos(t * 9.7) * 0.20;
+    // Flickering rich cozy candle bounce lights
+    candleL.intensity = 3.3 + Math.sin(t * 11.3) * 0.35;
+    candleR.intensity = 2.9 + Math.cos(t * 9.7) * 0.30;
 
     // 2. Spacious 3-Character Blocking (ZERO arm overlap, full head-to-toe & background depth!)
     // --- GARY (Center Hero Stage on Chalk Circle in front of Gothic Sunset Window!) ---
@@ -909,65 +924,66 @@ async function init() {
     const clashAge = t - T.t_drop_end;
     clashSmoke.update(clashAge, _clashOrigin, camera, 1.45);
     clashShatter.update(clashAge, _clashOrigin, 0.95);
+    dustSkid.update(t - (T.t_clash + 1.32), _skidStart, _skidEnd, camera, 1.85);
 
-    // 4. CahBoo 11-Shot Vertical 9:16 Camera Choreography (PROPER HEAD-HEIGHT Y=3.6..4.5 & WIDE DEPTH!)
+    // 4. CahBoo 11-Shot Wide-to-Close Epic Camera Rhythm (Wide Scale + Crisp Close-Ups!)
     let shakeAmp = 0;
     if (t >= T.t_drop_end && t < T.t_drop_end + 0.36) {
       shakeAmp = (1.0 - (t - T.t_drop_end) / 0.36) * 0.24;
     }
 
     if (t < T.t_briggs_mock) {
-      // Shot 1: Wide-Medium Cozy Attic Workshop Establishing Push (Gary + Gothic Window + Castle + Chalkboard!)
+      // Shot 1: EPIC WIDE Cozy Attic Workshop Establishing Push (Full Window + Castle + Chalkboard + Rafters!)
       const u = smoothstep(0, T.t_briggs_mock, t);
-      _camPos.set(lerp(0.10, -0.25, u), lerp(3.75, 3.85, u), lerp(8.85, 7.25, u));
-      _camLook.set(lerp(-0.15, -0.35, u), lerp(3.65, 3.75, u), -0.45);
+      _camPos.set(lerp(0.15, -0.25, u), lerp(3.70, 3.85, u), lerp(10.55, 7.65, u));
+      _camLook.set(lerp(-0.10, -0.35, u), lerp(3.75, 3.80, u), -0.45);
     } else if (t < T.t_mira_cry) {
-      // Shot 2: Briggs Smug Mocking Medium Shot (FULL FACE, zero Gary twig intrusion, bookshelf behind!)
+      // Shot 2: Briggs Smug Mocking Medium Shot (FULL FACE, clean painted armor & bookshelf behind!)
       const u = smoothstep(T.t_briggs_mock, T.t_mira_cry, t);
-      _camPos.set(lerp(3.15, 3.35, u), 4.45, lerp(6.65, 6.05, u));
+      _camPos.set(lerp(3.15, 3.35, u), 4.45, lerp(6.75, 6.10, u));
       _camLook.set(bX, 4.25, bZ);
     } else if (t < T.t_gary_calm) {
-      // Shot 3: Mira Crying Waterfall Tears Medium Shot (FULL FACE, copper goggles, animated tears, potions behind!)
+      // Shot 3: Mira Crying Waterfall Tears Medium Shot (FULL FACE, copper goggles, stitched vest, potions!)
       const u = smoothstep(T.t_mira_cry, T.t_gary_calm, t);
-      _camPos.set(lerp(-3.15, -3.35, u), 3.45, lerp(6.45, 5.75, u));
+      _camPos.set(lerp(-3.15, -3.35, u), 3.45, lerp(6.55, 5.85, u));
       _camLook.set(mX, 3.30, mZ);
     } else if (t < T.t_briggs_charge) {
-      // Shot 4: Gary Confident Hero Medium Close-Up (FULL FACE, ZERO neighbor arm overlap, gothic sunset window behind!)
+      // Shot 4: Gary Confident Hero Medium Close-Up (clean lifted-corner talking lips + blazing castle window!)
       const u = smoothstep(T.t_gary_calm, T.t_briggs_charge, t);
-      _camPos.set(lerp(0.05, -0.05, u), 4.35, lerp(5.95, 5.25, u));
+      _camPos.set(lerp(0.05, -0.05, u), 4.35, lerp(6.05, 5.35, u));
       _camLook.set(gX, 4.20, gZ);
     } else if (t < T.t_eight_runes) {
       // Shot 5: Dramatic Low-Angle Hero Shot on Briggs Raising Gleaming Greatsword Overhead!
       const u = smoothstep(T.t_briggs_charge, T.t_eight_runes, t);
-      _camPos.set(lerp(2.15, 2.35, u), 3.25, lerp(7.35, 6.65, u));
+      _camPos.set(lerp(2.15, 2.35, u), 3.25, lerp(7.55, 6.75, u));
       _camLook.set(bX, 4.45, bZ);
     } else if (t < T.t_drop_start) {
-      // Shot 6: Epic Full-Body Reveal of Gary Unleashing 8 Rotating Gold/Cyan Arcane Rune Circles + Energy Birds!
+      // Shot 6: EPIC WIDE LOW-ANGLE Reveal of Gary Dwarfed by 8 Blazing Rotating Arcane Rings + Energy Birds!
       const u = smoothstep(T.t_eight_runes, T.t_drop_start, t);
-      _camPos.set(lerp(-0.20, -0.35, u), lerp(3.85, 3.70, u), lerp(7.20, 9.45, u));
-      _camLook.set(gX, 3.55, gZ);
+      _camPos.set(lerp(-0.15, -0.35, u), lerp(3.45, 3.10, u), lerp(8.15, 10.65, u));
+      _camLook.set(gX, 3.65, gZ);
     } else if (t < T.t_drop_end + 0.45) {
-      // Shot 7: Dramatic 2-Shot Duel Angle (Gary + Giant Vertical Spinning Shield + Briggs Slashing!)
+      // Shot 7: EPIC WIDE 3/4 DUEL SHOT showcasing Colossal 5-Layer 3D Nested Arcane Tunnel Shield!
       const u = smoothstep(T.t_drop_start, T.t_drop_end + 0.45, t);
-      _camPos.set(lerp(0.95, 0.85, u), 3.55, lerp(8.35, 7.65, u));
-      _camLook.set(0.95, 3.35, 0.05);
+      _camPos.set(lerp(1.25, 1.05, u), 3.35, lerp(10.15, 9.15, u));
+      _camLook.set(0.95, 3.30, 0.05);
     } else if (t < T.t_clash + 1.32) {
       // Shot 8: Clean Unobstructed Close-Up on Briggs' Trembling Dot-Eye Shock Face!
       _camPos.set(1.95, 4.55, 5.55);
       _camLook.set(bX, 4.40, bZ);
     } else if (t < T.t_mira_joy) {
-      // Shot 9: Briggs Blasted Flat onto Oak Floor in Front of Readable Chalkboard & Bookshelf!
-      _camPos.set(1.75, 3.65, 7.15);
-      _camLook.set(3.25, 1.45, 0.70);
+      // Shot 9: Wider Knockback Floor Sprawl capturing Billowing Dust-Skid Trail + Readable Chalkboard!
+      _camPos.set(1.55, 3.75, 8.25);
+      _camLook.set(3.25, 1.65, 0.65);
     } else if (t < T.t_gary_outro) {
-      // Shot 10: Mira Joyful Pop Medium Shot (^ ^ eyes, copper goggles, glowing vials — ZERO arm block!)
+      // Shot 10: Mira Joyful Pop Medium Shot (^ ^ eyes, clean smile lip, copper goggles!)
       _camPos.set(-2.95, 4.20, 6.25);
       _camLook.set(mX, 4.00, mZ);
     } else {
-      // Shot 11: Heroic Finale Pull-Back on Gary + 8 Glowing Runes + Sunset Castle Window!
+      // Shot 11: Epic Heroic Finale Pull-Back showcasing Moody Attic + 8 Blazing Runes + Sunlit Castle Window!
       const u = smoothstep(T.t_gary_outro, dur, t);
-      _camPos.set(lerp(-0.10, -0.20, u), lerp(4.25, 3.95, u), lerp(6.10, 8.65, u));
-      _camLook.set(gX, lerp(4.15, 3.75, u), gZ);
+      _camPos.set(lerp(-0.10, -0.25, u), lerp(4.20, 3.75, u), lerp(6.25, 9.85, u));
+      _camLook.set(gX, lerp(4.15, 3.70, u), gZ);
     }
 
     if (shakeAmp > 0.001) {
@@ -1039,8 +1055,8 @@ async function init() {
 
   window.auditCameraSightline = (t) => {
     evaluateScene(t);
-    // Verify camera stays cleanly inside attic room bounds (expanded back wall to z=+11 for epic wide shots!)
-    const inBounds = Math.abs(camera.position.x) < 6.4 && camera.position.z > -5.8 && camera.position.z < 10.6;
+    // Verify camera stays cleanly inside attic room bounds (expanded back wall to z=+11.2 for epic wide shots!)
+    const inBounds = Math.abs(camera.position.x) < 6.4 && camera.position.z > -5.8 && camera.position.z < 11.0;
     const gGrounded = gary.root.position.y >= -0.02 && gary.root.position.y < 0.25;
     const mGrounded = mira.root.position.y >= -0.02 && mira.root.position.y < 0.25;
     const clear = inBounds && gGrounded && mGrounded;

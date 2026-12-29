@@ -229,6 +229,147 @@ export function createArcaneRuneCircle(opts = {}) {
   };
 }
 
+/**
+ * Colossal 5-Layer 3D Nested Conical Arcane Barrier Tunnel (CahBoo Climax Standard!):
+ * 5 counter-rotating gold/cyan rune circles stacked cleanly along local +Z depth with
+ * receding radii + a glowing concentric aura shell so side & 3/4 wide shots show true
+ * monumental 3D magic depth instead of a single flat 2D disc!
+ */
+export function createNestedArcaneBarrier(opts = {}) {
+  const maxRadius = opts.radius ?? 3.25;
+  const primary = opts.primary ?? '#ffde66';
+  const secondary = opts.secondary ?? '#5cecff';
+
+  const texOuter = makeArcaneRuneTexture(primary, secondary, 'outer');
+  const texInner = makeArcaneRuneTexture(primary, secondary, 'inner');
+  const group = new THREE.Group();
+
+  // 5 staggered 3D depth rings forming a glowing arcane dome/tunnel facing +Z!
+  const specs = [
+    { z: -0.95, r: maxRadius * 0.56, tex: texInner, spd:  1.45, op: 0.85 },
+    { z: -0.45, r: maxRadius * 0.78, tex: texOuter, spd: -1.10, op: 0.90 },
+    { z:  0.00, r: maxRadius * 1.00, tex: texOuter, spd:  0.75, op: 0.98 },
+    { z:  0.42, r: maxRadius * 0.82, tex: texInner, spd: -1.35, op: 0.92 },
+    { z:  0.80, r: maxRadius * 0.48, tex: texInner, spd:  1.85, op: 0.96 },
+  ];
+
+  const layers = specs.map((sp) => {
+    const geo = new THREE.PlaneGeometry(sp.r * 2, sp.r * 2);
+    const mat = new THREE.MeshBasicMaterial({
+      map: sp.tex,
+      transparent: true,
+      opacity: sp.op,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.z = sp.z;
+    group.add(mesh);
+    return { mesh, geo, mat, spd: sp.spd, baseOp: sp.op };
+  });
+
+  // Subtle translucent energy dome rim connecting the 5 rings in 3D space
+  const domeGeo = new THREE.SphereGeometry(maxRadius * 0.88, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.48);
+  domeGeo.rotateX(Math.PI * 0.5);
+  const domeMat = new THREE.MeshBasicMaterial({
+    color: '#68eeff',
+    transparent: true,
+    opacity: 0.14,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const domeMesh = new THREE.Mesh(domeGeo, domeMat);
+  domeMesh.position.z = -0.35;
+  group.add(domeMesh);
+
+  return {
+    group,
+    update(t, opacity = 1.0, scaleMult = 1.0, speed = 1.0) {
+      const vis = opacity > 0.01 && scaleMult > 0.01;
+      group.visible = vis;
+      if (!vis) return;
+      group.scale.setScalar(scaleMult);
+      const pulse = 0.90 + 0.10 * Math.sin(t * 8.5);
+      for (const l of layers) {
+        l.mesh.rotation.z = t * l.spd * speed;
+        l.mat.opacity = clamp(opacity * l.baseOp * pulse, 0, 1);
+      }
+      domeMat.opacity = clamp(opacity * 0.16 * pulse, 0, 0.25);
+    },
+    dispose() {
+      for (const l of layers) { l.geo.dispose(); l.mat.dispose(); }
+      domeGeo.dispose(); domeMat.dispose();
+      texOuter.dispose(); texInner.dispose();
+    },
+  };
+}
+
+/** Floor-hugging billowing dust skid trail left behind during dramatic knockback slides! */
+export function createDustSkidTrail(count = 20) {
+  const tex = makeSoftSmokeTexture();
+  const geo = new THREE.PlaneGeometry(1.35, 1.35);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    color: '#dfd2be',
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+  });
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.frustumCulled = false;
+
+  const puffs = [];
+  for (let i = 0; i < count; i++) {
+    puffs.push({
+      frac: i / Math.max(1, count - 1),
+      lat: (hash1(i * 7.1) - 0.5) * 1.15,
+      lift: 0.25 + hash1(i * 11.3) * 0.95,
+      sc: 0.65 + hash1(i * 13.7) * 1.15,
+      rot: hash1(i * 17.9) * Math.PI * 2,
+    });
+  }
+  const dummy = new THREE.Object3D();
+
+  return {
+    mesh,
+    update(age, startPos, endPos, camera, duration = 1.65) {
+      if (age < 0 || age > duration) {
+        mesh.visible = false;
+        return;
+      }
+      mesh.visible = true;
+      const u = clamp(age / duration, 0, 1);
+      mat.opacity = clamp((1 - u) * 0.80, 0, 0.80);
+      for (let i = 0; i < count; i++) {
+        const p = puffs[i];
+        const travel = clamp(age / 0.42, 0, 1);
+        if (p.frac > travel) {
+          dummy.scale.setScalar(0.0001);
+        } else {
+          const localAge = clamp((age - p.frac * 0.35) / duration, 0, 1);
+          const x = startPos.x + (endPos.x - startPos.x) * p.frac;
+          const z = startPos.z + (endPos.z - startPos.z) * p.frac + p.lat;
+          const y = 0.25 + p.lift * localAge;
+          dummy.position.set(x, y, z);
+          if (camera) dummy.quaternion.copy(camera.quaternion);
+          dummy.rotateZ(p.rot + localAge * 1.2);
+          dummy.scale.setScalar(p.sc * (0.45 + 1.05 * localAge));
+        }
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    },
+    dispose() {
+      geo.dispose();
+      mat.dispose();
+      tex.dispose();
+    },
+  };
+}
+
 // ============================================================================
 // 2. CRISP 4-POINT MANA SPARKLE STARS & FLUTTERING ENERGY BIRDS
 // ============================================================================

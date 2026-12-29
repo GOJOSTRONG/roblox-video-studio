@@ -671,15 +671,8 @@ export function drawComicFace(ctx, charKey, expr, t, opts = {}) {
   drawAnimeEye(ctx, 174, 252, st, eyeMode, t, -1, lookX, lookY, isBlinking);
   drawAnimeEye(ctx, 338, 252, st, eyeMode, t, 1, lookX, lookY, isBlinking);
 
-  // 5. Expressive brows & subtle tiny anime nose tick
+  // 5. Expressive bold brows (clean classic Roblox-anime face — zero stray nose slash!)
   drawEyebrows(ctx, expr, st, t);
-  ctx.strokeStyle = 'rgba(120, 74, 48, 0.45)';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(254, 292);
-  ctx.lineTo(260, 304);
-  ctx.stroke();
 
   // 6. Stylized Talking / Expression Mouth!
   drawStylizedMouth(ctx, expr, viseme, t);
