@@ -47,5 +47,10 @@ Load the relevant skill from `.agents/skills/` before running creative or engine
 - `whisper-transcription` — Whisper word-level transcription & rough-cut timing
 - `edge-tts-voiceover` — Edge TTS neural voiceover & subtitle generation
 - `video-cloud-workspace` — Optional `video-cloud` SSH/sync runbook
+- **v12 Flagship Reels / Shorts Suite (4):**
+  - `reels-v12-master-playbook` — Complete end-to-end Purrfect Squad 9:16 Reels/Shorts creation, QA, 20-VM 60 FPS render, delivery, and 3-platform publishing playbook (default standard for all new episodes!)
+  - `blender-headless-pbr-baker` — Headless Blender 5.3.1 Cycles `1024×1024` Albedo + packed ORM + Normal PBR baking on GitHub Actions (`bake-blender-pbr.yml` + `scripts/blender_pbr_baker.py`)
+  - `articulated-12-principles-rigging` — 19-pivot `v9`/`v12` soft-joint rigging, 2-bone IK, anticipation/overshoot/settle springs, secondary inertia & floor grounding (`assets/engine/v12_acting_rig.js`)
+  - `threejs-tsl-glsl-vfx` — `RoomEnvironment` IBL, Fresnel anime rim glow, rain glass, volumetric god-rays, shockwaves, dual-phase energy ribbons, dissolve shaders & single-draw-call `InstancedMesh` particles (`assets/vfx/v12_shader_vfx.js`)
 - **Upgraded 3D Character, Face, Acting, Lighting & Voice Suite (5):** `roblox-character-rig-sculptor`, `modular-2d-face-lipsync`, `cartoon-acting-motion-principles`, `stylized-lighting-compositor`, `expressive-voice-director`
 - **Blender 5.x 3D Production Suite (11):** `blender-director`, `blender-modeler`, `rigging`, `animation`, `materials`, `uv-workflow`, `voxel-style`, `blender-lpm-skill`, `blender-roblox-pipeline`, `asset-optimization`, `export-pipeline`
