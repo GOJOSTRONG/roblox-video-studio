@@ -1,0 +1,1102 @@
+// ============================================================================
+// CahBoo-Style 30s 9:16 Proof-of-Concept — "They Laughed At My Broken Stick"
+// ============================================================================
+// Showcases ALL 5 upgraded CahBoo-v13 studio skills in one 33.7s vertical Short:
+//   1. `r6-pro-layered-cast`: Pure 6-part classic blocky R6 layered-gear cast
+//      (`gary_r6pro`, `mira_r6pro`, `briggs_r6pro` — ZERO SkinnedMesh, ZERO cuts!)
+//   2. `cahboo-cartoon-acting-and-faces`: Snappy 0.14s easeOutBack pose pops,
+//      syllable talk-bounce, tremble, floor sprawl + 18 comic faces, word-synced
+//      talking lip-sync visemes, animated waterfall tears, dot-eye shock!
+//   3. `blender-rich-world-sets`: Blender 5.3.1 Cycles-baked Cozy Attic Magic
+//      Workshop (gothic window + 3D sunset castle skyline + volumetric god-rays
+//      + packed bookshelves + alchemist desk + barrel candles + readable chalkboard)
+//   4. `arcane-and-comic-vfx`: 8 counter-rotating 1024x1024 gold/cyan arcane rune
+//      circles + giant vertical magic shield + 4-point mana stars + fluttering
+//      energy birds + soft smoke cloud + thought bubble + anime speed-lines!
+//   5. `multi-voice-comedy-audio`: 4-voice Gemini 3.8 Flash TTS + real CC0 SFX +
+//      3-mood Lyria BGM + exact 0.55s 0.000000 RMS pre-impact silence drop!
+// ============================================================================
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+import { setupStudioIBL, applyAnimeRimLight, createVolumetricGodRay } from '/assets/vfx/v12_shader_vfx.js';
+import {
+  bindR6ProRig,
+  applyR6CartoonPose,
+  evalSpeechActivity,
+  attachPropToHand,
+  snapBack,
+} from '/assets/engine/r6_cartoon_acting.js';
+import {
+  attachComicFaceController,
+  evalLipSyncViseme,
+} from '/assets/engine/comic_faces_lipsync.js';
+import {
+  createArcaneRuneCircle,
+  createManaSparkleField,
+  createEnergyBirds,
+  createBillowingSmokeCloud,
+  createShatterBurst,
+  drawComicOverlay2D,
+} from '/assets/vfx/arcane_comic_vfx.js';
+
+const W = 1080;
+const H = 1920;
+const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => {
+  const u = clamp((x - e0) / Math.max(1e-6, e1 - e0), 0, 1);
+  return u * u * (3 - 2 * u);
+};
+
+const params = new URLSearchParams(window.location.search);
+const GL_SCALE = clamp(parseFloat(params.get('glscale') || '1.0'), 0.4, 1.0);
+const FAST_SHADOW = params.get('fastshadow') === '1';
+
+const outCanvas = document.getElementById('out');
+const outCtx = outCanvas.getContext('2d');
+
+const glW = Math.round(W * GL_SCALE);
+const glH = Math.round(H * GL_SCALE);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setSize(glW, glH, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#221626');
+scene.fog = new THREE.FogExp2('#2e1f2d', 0.015);
+
+const camera = new THREE.PerspectiveCamera(54, W / H, 0.12, 180);
+
+// Studio IBL + Restrained Bloom (keeps crisp rune circles & comic faces razor-sharp!)
+setupStudioIBL(renderer, scene, { intensity: 0.52 });
+const composer = new EffectComposer(renderer);
+composer.setSize(glW, glH);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(glW, glH), 0.28, 0.35, 0.96);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+// ============================================================================
+// 1. PROCEDURAL ARCHITECTURAL TEXTURES (OAK FLOOR + CHALK CIRCLE + CHALKBOARD)
+// ============================================================================
+
+function makeOakFloorTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 1024;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#5c3c24';
+  ctx.fillRect(0, 0, 1024, 1024);
+
+  // Warm alternating oak timber planks
+  const rows = 16;
+  const rh = 1024 / rows;
+  for (let r = 0; r < rows; r++) {
+    const shade = ((r * 37) % 19) - 9;
+    ctx.fillStyle = `rgb(${94 + shade}, ${62 + Math.round(shade * 0.7)}, ${38 + Math.round(shade * 0.5)})`;
+    ctx.fillRect(0, r * rh + 2, 1024, rh - 4);
+    // Plank grain lines
+    ctx.strokeStyle = 'rgba(42, 22, 10, 0.22)';
+    ctx.lineWidth = 2;
+    for (let g = 0; g < 4; g++) {
+      const gy = r * rh + 10 + g * (rh * 0.22);
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.bezierCurveTo(320, gy + ((r + g) % 3) * 3, 700, gy - 3, 1024, gy);
+      ctx.stroke();
+    }
+    // Staggered vertical plank butt joints
+    const off = (r % 2) * 180 + ((r * 73) % 140);
+    ctx.fillStyle = '#2d1a0d';
+    for (let x = off; x < 1024; x += 340) {
+      ctx.fillRect(x, r * rh, 4, rh);
+    }
+    ctx.fillRect(0, r * rh, 1024, 3);
+  }
+
+  // Painted white-gold attic chalk summoning circle on the center planks!
+  ctx.save();
+  ctx.translate(512, 512);
+  ctx.strokeStyle = 'rgba(248, 232, 192, 0.52)';
+  ctx.lineWidth = 7;
+  ctx.setLineDash([18, 8]);
+  ctx.beginPath(); ctx.arc(0, 0, 290, 0, Math.PI * 2); ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.setLineDash([10, 6]);
+  ctx.beginPath(); ctx.arc(0, 0, 236, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  // Inner hand-drawn chalk star
+  ctx.strokeStyle = 'rgba(255, 226, 150, 0.44)';
+  ctx.lineWidth = 5;
+  for (let rot of [0, Math.PI]) {
+    ctx.save();
+    ctx.rotate(rot);
+    ctx.beginPath();
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
+      const px = Math.cos(a) * 232;
+      const py = Math.sin(a) * 232;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function makePlasterWallTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, '#c8ae88');
+  g.addColorStop(0.55, '#b69772');
+  g.addColorStop(1, '#7c5d40');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  // Subtle warm plaster trowel texture
+  for (let i = 0; i < 420; i++) {
+    const x = ((i * 197) % 512);
+    const y = ((i * 313) % 512);
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,244,220,0.06)' : 'rgba(65,42,24,0.07)';
+    ctx.fillRect(x, y, 28, 12);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 1);
+  return tex;
+}
+
+function makeChalkboardDiagramTexture() {
+  // Readable world-native diegetic diagram (CahBoo signature visual storytelling!)
+  const c = document.createElement('canvas');
+  c.width = 768; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#20382e';
+  ctx.fillRect(0, 0, 768, 512);
+  // Soft chalk dust haze
+  const g = ctx.createRadialGradient(384, 256, 40, 384, 256, 420);
+  g.addColorStop(0, 'rgba(235, 250, 240, 0.12)');
+  g.addColorStop(1, 'rgba(10, 24, 18, 0.25)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 768, 512);
+
+  // Title header chalk
+  ctx.fillStyle = '#fff5d6';
+  ctx.font = 'bold 54px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('1 STICK -> 8 RUNES', 384, 92);
+
+  // Underline
+  ctx.strokeStyle = '#ffd966';
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(110, 114); ctx.lineTo(658, 114); ctx.stroke();
+
+  // Left: tiny crooked stick chalk drawing
+  ctx.strokeStyle = '#e8c28e';
+  ctx.lineWidth = 12;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(155, 395); ctx.lineTo(220, 200); ctx.stroke();
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(195, 275); ctx.lineTo(250, 232); ctx.stroke();
+
+  // Center chalk arrow
+  ctx.strokeStyle = '#7ceeff';
+  ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(290, 305); ctx.lineTo(420, 305); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(392, 276); ctx.lineTo(424, 305); ctx.lineTo(392, 334); ctx.stroke();
+
+  // Right: glowing chalk 8-point magic circle diagram!
+  ctx.save();
+  ctx.translate(570, 305);
+  ctx.strokeStyle = '#ffd966';
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#7ceeff';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(-72, -72, 144, 144);
+  ctx.rotate(Math.PI / 4);
+  ctx.strokeRect(-72, -72, 144, 144);
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSunsetSkyTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0.0, '#24234a');
+  g.addColorStop(0.28, '#5c3c6e');
+  g.addColorStop(0.54, '#cc6a5c');
+  g.addColorStop(0.76, '#ffae5c');
+  g.addColorStop(0.92, '#ffe494');
+  g.addColorStop(1.0, '#fff2bc');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Soft warm sunset glow sun orb
+  const sg = ctx.createRadialGradient(256, 368, 10, 256, 368, 130);
+  sg.addColorStop(0, 'rgba(255, 252, 224, 0.96)');
+  sg.addColorStop(0.35, 'rgba(255, 212, 118, 0.55)');
+  sg.addColorStop(1, 'rgba(255, 160, 80, 0)');
+  ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.arc(256, 368, 130, 0, Math.PI * 2); ctx.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// ============================================================================
+// 2. BUILD COZY ATTIC MAGIC WORKSHOP + SUNSET CASTLE SKYLINE (3 DEPTH LAYERS!)
+// ============================================================================
+
+function buildAtticWorkshopArchitecture() {
+  const grp = new THREE.Group();
+  const oakMat = new THREE.MeshStandardMaterial({ color: '#5a3a22', roughness: 0.64 });
+  const darkOak = new THREE.MeshStandardMaterial({ color: '#3b2414', roughness: 0.68 });
+  const plasterMat = new THREE.MeshStandardMaterial({ map: makePlasterWallTexture(), roughness: 0.86 });
+
+  // 1. Warm Oak Plank Floor w/ Painted Chalk Summoning Circle (Y = 0.0000!)
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(16, 16),
+    new THREE.MeshStandardMaterial({ map: makeOakFloorTexture(), roughness: 0.54, metalness: 0.04 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  grp.add(floor);
+
+  // 2. Back Wall WITH Real Open Gothic Window Cutout (x in [-1.6, +1.6], y in [1.5, 5.6] stays OPEN!)
+  const addBox = (w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.rotation.set(rx, ry, rz);
+    m.receiveShadow = true;
+    m.castShadow = true;
+    grp.add(m);
+    return m;
+  };
+
+  // Back wall left, right, lower sill apron, upper header (leaves gothic window bay wide open!)
+  addBox(5.4, 8.6, 0.45, -4.3, 4.3, -6.5, plasterMat);
+  addBox(5.4, 8.6, 0.45,  4.3, 4.3, -6.5, plasterMat);
+  addBox(3.4, 1.55, 0.45, 0.0, 0.77, -6.5, plasterMat);
+  addBox(3.6, 3.0, 0.45,  0.0, 7.1, -6.5, plasterMat);
+
+  // Side & Front Attic Walls (keeps 360-deg reverse angles richly enclosed!)
+  addBox(0.45, 8.6, 15.0, -6.8, 4.3, 0.8, plasterMat);
+  addBox(0.45, 8.6, 15.0,  6.8, 4.3, 0.8, plasterMat);
+  addBox(14.0, 8.6, 0.45,  0.0, 4.3, 8.2, plasterMat);
+
+  // Chunky Tudor Timber Wall Posts, Wainscoting & Sloped Attic Roof Rafters!
+  for (const wx of [-6.4, -2.0, 2.0, 6.4]) {
+    addBox(0.38, 8.5, 0.38, wx, 4.25, -6.22, darkOak);
+  }
+  for (const wz of [-4.2, -1.2, 1.8, 4.8]) {
+    addBox(0.36, 8.5, 0.36, -6.52, 4.25, wz, darkOak);
+    addBox(0.36, 8.5, 0.36,  6.52, 4.25, wz, darkOak);
+    // Overhead heavy timber crossbeam + sloped attic rafters framing top of 9:16 screen!
+    addBox(13.4, 0.34, 0.34, 0.0, 7.45, wz, darkOak);
+    addBox(7.8, 0.32, 0.32, -3.5, 8.45, wz, oakMat, 0, 0, 0.32);
+    addBox(7.8, 0.32, 0.32,  3.5, 8.45, wz, oakMat, 0, 0, -0.32);
+  }
+  // Sloped timber attic ceiling planks
+  addBox(8.6, 0.25, 16.0, -3.8, 8.8, 0.5, darkOak, 0, 0, 0.32);
+  addBox(8.6, 0.25, 16.0,  3.8, 8.8, 0.5, darkOak, 0, 0, -0.32);
+  // Warm baseboard trim
+  addBox(13.4, 0.42, 0.22, 0.0, 0.21, -6.24, darkOak);
+
+  // Hanging Cozy Iron Workshop Chandelier (subtle top-frame depth!)
+  const chain = addBox(0.08, 1.5, 0.08, 0, 6.75, -1.2, new THREE.MeshStandardMaterial({ color: '#2b2d38', metalness: 0.85, roughness: 0.35 }));
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.15, 0.06, 12, 28),
+    new THREE.MeshStandardMaterial({ color: '#323442', metalness: 0.85, roughness: 0.32 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  ring.position.set(0, 6.05, -1.2);
+  grp.add(ring);
+  const flameMat = new THREE.MeshBasicMaterial({ color: '#ffdf78' });
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const f = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.22, 8), flameMat);
+    f.position.set(Math.cos(a) * 1.15, 6.24, -1.2 + Math.sin(a) * 1.15);
+    grp.add(f);
+  }
+
+  // 3. OUTSIDE SUNSET SKY BACKDROP + 3D MEDIEVAL MAGIC ACADEMY CASTLE VISTA!
+  const skyPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(46, 32),
+    new THREE.MeshBasicMaterial({ map: makeSunsetSkyTexture(), fog: false })
+  );
+  skyPlane.position.set(0, 7.5, -36);
+  grp.add(skyPlane);
+
+  const castleStone = new THREE.MeshStandardMaterial({ color: '#6e5266', roughness: 0.82, fog: false });
+  const castleRoof = new THREE.MeshStandardMaterial({ color: '#283654', roughness: 0.65, fog: false });
+  const winGlow = new THREE.MeshBasicMaterial({ color: '#ffe48a', fog: false });
+
+  const addTower = (tx, tz, r, h, coneH) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r, h, 16), castleStone);
+    t.position.set(tx, h * 0.5 - 3.5, tz);
+    grp.add(t);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(r * 1.24, coneH, 16), castleRoof);
+    roof.position.set(tx, h - 3.5 + coneH * 0.5, tz);
+    grp.add(roof);
+    const w = new THREE.Mesh(new THREE.BoxGeometry(r * 0.42, r * 0.68, 0.12), winGlow);
+    w.position.set(tx, h * 0.72 - 3.5, tz + r);
+    grp.add(w);
+  };
+  // Framing castle towers visible right through the arched gothic attic window!
+  addTower(-4.8, -22, 1.35, 11.5, 4.2);
+  addTower(-1.4, -26, 1.80, 14.2, 5.5);
+  addTower( 1.9, -24, 1.45, 12.6, 4.8);
+  addTower( 5.2, -21, 1.25, 10.8, 3.8);
+
+  scene.add(grp);
+  return grp;
+}
+
+// ============================================================================
+// 3. WARM GOLDEN WINDOW LIGHTING + VOLUMETRIC GOD RAYS
+// ============================================================================
+
+const hemiLight = new THREE.HemisphereLight('#ffd8a8', '#3c2c44', 0.85);
+scene.add(hemiLight);
+
+// Golden sunset key light pouring in through the arched gothic window!
+const sunKey = new THREE.DirectionalLight('#ffd28e', 2.25);
+sunKey.position.set(1.8, 9.2, -10.5);
+sunKey.castShadow = true;
+sunKey.shadow.mapSize.set(FAST_SHADOW ? 1024 : 2048, FAST_SHADOW ? 1024 : 2048);
+sunKey.shadow.camera.near = 1.0;
+sunKey.shadow.camera.far = 30.0;
+sunKey.shadow.camera.left = -9.5;
+sunKey.shadow.camera.right = 9.5;
+sunKey.shadow.camera.top = 9.5;
+sunKey.shadow.camera.bottom = -9.5;
+sunKey.shadow.bias = -0.0005;
+sunKey.shadow.normalBias = 0.04;
+scene.add(sunKey);
+
+// Front soft bounce fill so characters' expressive comic faces ALWAYS read bright & clear!
+const faceFill = new THREE.DirectionalLight('#fff2e2', 1.18);
+faceFill.position.set(-2.2, 5.6, 8.8);
+scene.add(faceFill);
+
+// Cozy warm candle bounce lights + dynamic arcane cyan magic light!
+const candleL = new THREE.PointLight('#ffaa4c', 1.8, 12, 1.4);
+candleL.position.set(-4.2, 2.4, -1.6);
+scene.add(candleL);
+
+const candleR = new THREE.PointLight('#ffaa4c', 1.6, 12, 1.4);
+candleR.position.set(4.5, 2.3, 1.4);
+scene.add(candleR);
+
+const magicLight = new THREE.PointLight('#5ee8ff', 0.0, 14, 1.2);
+magicLight.position.set(-0.5, 2.6, 0.2);
+scene.add(magicLight);
+
+// Warm Golden Volumetric Sunbeams streaming from the arched gothic window!
+const sunBeam1 = createVolumetricGodRay({
+  color: '#ffd988',
+  radiusTop: 0.75,
+  radiusBottom: 2.85,
+  height: 11.5,
+  opacity: 0.20,
+});
+sunBeam1.mesh.position.set(-0.3, 3.8, -2.5);
+sunBeam1.mesh.rotation.set(0.62, 0.0, 0.06);
+scene.add(sunBeam1.mesh);
+
+const sunBeam2 = createVolumetricGodRay({
+  color: '#ffe8aa',
+  radiusTop: 0.55,
+  radiusBottom: 2.15,
+  height: 10.5,
+  opacity: 0.14,
+});
+sunBeam2.mesh.position.set(0.9, 3.9, -2.9);
+sunBeam2.mesh.rotation.set(0.58, 0.0, -0.08);
+scene.add(sunBeam2.mesh);
+
+// ============================================================================
+// 4. LOAD ALL BLENDER CYCLES-BAKED WORKSHOP PROPS & R6-PRO CAST
+// ============================================================================
+
+const loader = new GLTFLoader();
+const loadGLB = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+
+function placeProp(glbScene, pos, rotY = 0, scale = 1.0) {
+  const obj = glbScene.clone(true);
+  obj.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+      if (o.material && o.material.isMeshStandardMaterial) {
+        o.material.aoMapIntensity = 0.85;
+      }
+    }
+  });
+  obj.position.set(pos[0], pos[1], pos[2]);
+  obj.rotation.y = rotY;
+  obj.scale.setScalar(scale);
+  scene.add(obj);
+  return obj;
+}
+
+// ============================================================================
+// 5. SUBTITLE CHUNKING & CLEAN CAHBOO CAPTION DRAWER (ZERO BOXES / ZERO META!)
+// ============================================================================
+
+const SPEAKER_ACCENT = {
+  narrator: '#ffe159',
+  gary:     '#66eaff',
+  mira:     '#ff85b3',
+  briggs:   '#c985ff',
+};
+
+function buildCaptionChunks(words) {
+  const chunks = [];
+  let cur = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const prev = cur[cur.length - 1];
+    const speakerFlip = prev && prev.speaker !== w.speaker;
+    const punctBreak = prev && /[.!?]$/.test(prev.text || '');
+    if (cur.length >= 3 || speakerFlip || punctBreak) {
+      if (cur.length) chunks.push(cur);
+      cur = [w];
+    } else {
+      cur.push(w);
+    }
+  }
+  if (cur.length) chunks.push(cur);
+  return chunks;
+}
+
+function drawCaptions2D(ctx, t, chunks) {
+  for (let i = 0; i < chunks.length; i++) {
+    const ch = chunks[i];
+    const c0 = ch[0].start - 0.04;
+    const c1 = ch[ch.length - 1].end + 0.14;
+    if (t < c0 || t > c1) continue;
+
+    ctx.save();
+    ctx.font = '900 74px "Lilita One", "Impact", "Arial Black", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    const gap = 24;
+    const widths = ch.map((w) => ctx.measureText((w.text || '').toUpperCase()).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, ch.length - 1);
+    let x = (W - totalW) * 0.5;
+    const y = H * 0.785;
+
+    for (let j = 0; j < ch.length; j++) {
+      const w = ch[j];
+      const txt = (w.text || '').toUpperCase();
+      const active = t >= w.start - 0.03 && t <= w.end + 0.05;
+      const sc = active ? 1.12 : 1.0;
+      const accent = SPEAKER_ACCENT[w.speaker] || '#ffe159';
+
+      ctx.save();
+      ctx.translate(x + widths[j] * 0.5, y);
+      ctx.scale(sc, sc);
+      ctx.textAlign = 'center';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 18;
+      ctx.strokeStyle = '#120e1a';
+      ctx.strokeText(txt, 0, 0);
+      ctx.fillStyle = active ? accent : '#ffffff';
+      ctx.fillText(txt, 0, 0);
+      ctx.restore();
+
+      x += widths[j] + gap;
+    }
+    ctx.restore();
+    return;
+  }
+}
+
+// ============================================================================
+// 6. MAIN INITIALIZATION & DETERMINISTIC f(t) STORY CHOREOGRAPHY
+// ============================================================================
+
+async function init() {
+  // Load Lilita One webfont for ultra-clean Roblox/CahBoo display captions
+  try {
+    const f = new FontFace('Lilita One', 'url(/assets/fonts/LilitaOne-Regular.ttf)');
+    await f.load();
+    document.fonts.add(f);
+  } catch (e) {
+    console.warn('Lilita One font fallback:', e.message);
+  }
+
+  const [wordsData, sync] = await Promise.all([
+    fetch('/projects/cahboo-poc-30s/assets/audio/vo-words.json').then((r) => r.json()),
+    fetch('/projects/cahboo-poc-30s/assets/sim/timeline-sync.json').then((r) => r.json()),
+  ]);
+  const words = wordsData.words || [];
+  const captionChunks = buildCaptionChunks(words);
+
+  buildAtticWorkshopArchitecture();
+
+  // Load all 7 Blender 5.3.1 Cycles-baked PBR props + 3 Pure Classic Blocky R6-Pro characters!
+  const [
+    gShelf, gWin, gDesk, gEasel, gTwig, gSword, gBarrel,
+    gGary, gMira, gBriggs,
+  ] = await Promise.all([
+    loadGLB('/assets/props/env_attic_bookshelf_v13.glb'),
+    loadGLB('/assets/props/env_gothic_window_frame_v13.glb'),
+    loadGLB('/assets/props/prop_alchemist_desk_v13.glb'),
+    loadGLB('/assets/props/prop_chalkboard_easel_v13.glb'),
+    loadGLB('/assets/props/prop_broken_twig_v13.glb'),
+    loadGLB('/assets/props/prop_knight_greatsword_v13.glb'),
+    loadGLB('/assets/props/prop_workshop_barrel_candles_v13.glb'),
+    loadGLB('/assets/characters/gary_r6pro.glb'),
+    loadGLB('/assets/characters/mira_r6pro.glb'),
+    loadGLB('/assets/characters/briggs_r6pro.glb'),
+  ]);
+
+  // Place Arched Gothic Attic Window Frame centered on Back Wall opening!
+  placeProp(gWin.scene, [0.0, 1.38, -6.28], 0.0, 1.0);
+
+  // Place 4 Packed Attic Bookshelves (zero bare wall from ANY camera angle!)
+  placeProp(gShelf.scene, [-4.35, 0.0, -5.82], 0.0, 1.05);
+  placeProp(gShelf.scene, [ 4.35, 0.0, -5.82], 0.0, 1.05);
+  placeProp(gShelf.scene, [-6.10, 0.0, -1.60], Math.PI * 0.5, 1.02);
+  placeProp(gShelf.scene, [ 6.10, 0.0, -1.40], -Math.PI * 0.5, 1.02);
+
+  // Place Alchemist Desk w/ Glowing Potions (Mid-Left) & Barrel Candles!
+  placeProp(gDesk.scene, [-4.35, 0.0, -2.55], 0.48, 1.05);
+  placeProp(gBarrel.scene, [-4.85, 0.0, 2.25], 0.4, 1.0);
+  placeProp(gBarrel.scene, [ 4.85, 0.0, 2.05], -0.6, 1.0);
+  placeProp(gBarrel.scene, [-2.30, 0.0, -5.35], 0.2, 0.92);
+
+  // Place Readable Chalkboard Easel (Mid-Right, angled cleanly toward center/camera!)
+  const easelObj = placeProp(gEasel.scene, [3.85, 0.0, -3.55], -0.52, 1.05);
+  // Mount crisp swappable CanvasTexture chalkboard diagram flush onto easel slate!
+  const slatePlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.74, 1.24),
+    new THREE.MeshStandardMaterial({ map: makeChalkboardDiagramTexture(), roughness: 0.85 })
+  );
+  slatePlane.position.set(0.0, 1.93, 0.24);
+  slatePlane.rotation.x = -0.11;
+  easelObj.add(slatePlane);
+
+  // Bind all 3 Pure Classic Blocky R6-Pro Layered-Gear Characters!
+  const gary = bindR6ProRig(gGary.scene, 'Gary');
+  const mira = bindR6ProRig(gMira.scene, 'Mira');
+  const briggs = bindR6ProRig(gBriggs.scene, 'Briggs');
+  scene.add(gary.root, mira.root, briggs.root);
+
+  // Subtle warm anime Fresnel rim light separating silhouettes cleanly from background!
+  applyAnimeRimLight(gary.root, { color: '#9eeaff', intensity: 0.42, power: 2.8 });
+  applyAnimeRimLight(mira.root, { color: '#ffe4a8', intensity: 0.36, power: 2.8 });
+  applyAnimeRimLight(briggs.root, { color: '#d898ff', intensity: 0.44, power: 2.6 });
+
+  const faceGary = attachComicFaceController(gary, 'gary', 0.2);
+  const faceMira = attachComicFaceController(mira, 'mira', 1.5);
+  const faceBriggs = attachComicFaceController(briggs, 'briggs', 2.4);
+
+  // Lock Broken Wooden Stick into Gary's Right HandSocket_R!
+  const twigProp = gTwig.scene;
+  twigProp.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+  attachPropToHand(twigProp, gary.hsR, [0.02, -0.35, 0.14], [1.22, 0.0, 0.12], 0.92);
+
+  // Lock Royal Knight Greatsword into Briggs' Right HandSocket_R!
+  const swordProp = gSword.scene;
+  swordProp.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+  attachPropToHand(swordProp, briggs.hsR, [0.04, -0.26, 0.14], [1.38, 0.0, -0.10], 0.95);
+
+  // ============================================================================
+  // 7. ARCANE RUNE CIRCLE VFX STACK (8 ORBITING RINGS + GIANT VERTICAL SHIELD!)
+  // ============================================================================
+
+  // Giant floor arcane summoning circle beneath Gary
+  const floorRune = createArcaneRuneCircle({ radius: 3.1, primary: '#ffdc64', secondary: '#5ce8ff', vertical: false });
+  floorRune.group.position.set(-0.65, 0.04, -0.15);
+  scene.add(floorRune.group);
+
+  // 8 Floating Orbiting Gold & Cyan Arcane Rune Circles around Gary!
+  const orbitRunes = [];
+  for (let i = 0; i < 8; i++) {
+    const r = createArcaneRuneCircle({
+      radius: 0.95 + (i % 2) * 0.24,
+      primary: i % 2 === 0 ? '#ffe066' : '#74eeff',
+      secondary: i % 2 === 0 ? '#66e8ff' : '#ffd858',
+      vertical: true,
+    });
+    scene.add(r.group);
+    orbitRunes.push(r);
+  }
+
+  // Giant Vertical Defensive Arcane Shield blocking Briggs' Greatsword!
+  const giantShield = createArcaneRuneCircle({ radius: 2.55, primary: '#ffe066', secondary: '#60ecff', vertical: true });
+  giantShield.group.position.set(0.65, 2.55, 0.08);
+  giantShield.group.rotation.y = Math.PI * 0.44;
+  scene.add(giantShield.group);
+
+  const sparkles = createManaSparkleField(48, { color: '#78eeff', minR: 0.7, maxR: 3.8, minY: 0.2, maxY: 5.2 });
+  scene.add(sparkles.mesh);
+
+  const energyBirds = createEnergyBirds(6);
+  scene.add(energyBirds.group);
+
+  const clashSmoke = createBillowingSmokeCloud(24);
+  scene.add(clashSmoke.mesh);
+
+  const clashShatter = createShatterBurst(28, 0x7ceeff);
+  scene.add(clashShatter.mesh);
+
+  // Timeline anchors from timeline-sync.json
+  const T = sync;
+  const dur = T.duration;
+
+  // Helper: quick snappy pose transition progress inside [tStart, tStart + snapDur]
+  const popU = (t, tStart, snapDur = 0.16) => clamp((t - tStart) / snapDur, 0, 1);
+
+  // ============================================================================
+  // 8. PURE DETERMINISTIC FRAME EVALUATOR f(t)
+  // ============================================================================
+
+  const _camPos = new THREE.Vector3();
+  const _camLook = new THREE.Vector3();
+  const _vTmp = new THREE.Vector3();
+  const _garyCenter = new THREE.Vector3();
+  const _clashOrigin = new THREE.Vector3(0.75, 2.45, 0.12);
+
+  function evaluateScene(tRaw) {
+    const t = clamp(tRaw, 0, dur);
+
+    // 1. Speech activity & talking mouth visemes directly from vo-words.json!
+    const spGary = evalSpeechActivity(t, words, 'gary');
+    const spMira = evalSpeechActivity(t, words, 'mira');
+    const spBriggs = evalSpeechActivity(t, words, 'briggs');
+
+    const visGary = evalLipSyncViseme(t, words, 'gary');
+    const visMira = evalLipSyncViseme(t, words, 'mira');
+    const visBriggs = evalLipSyncViseme(t, words, 'briggs');
+
+    // Flickering warm candle bounce lights
+    candleL.intensity = 1.75 + Math.sin(t * 11.3) * 0.22;
+    candleR.intensity = 1.55 + Math.cos(t * 9.7) * 0.20;
+
+    // 2. Character Positioning, Snappy R6 Cartoon Poses & Comic Faces!
+    // --- GARY ---
+    let gX = -1.05, gZ = -0.35, gYaw = 0.44;
+    let gPoseA = 'holdTwigHumble', gPoseB = 'holdTwigHumble', gU = 1;
+    let gFace = 'awkward_wavy';
+    let gWind = 0;
+
+    if (t < T.t_gary_calm) {
+      gPoseA = 'holdTwigHumble'; gPoseB = 'holdTwigHumble'; gU = 1;
+      gFace = t < T.t_briggs_mock ? 'awkward_wavy' : (t < T.t_mira_cry ? 'deadpan_bored' : 'panic_sweat');
+    } else if (t < T.t_eight_runes) {
+      const stepU = smoothstep(T.t_gary_calm, T.t_gary_calm + 0.55, t);
+      gX = lerp(-1.05, -0.68, stepU);
+      gZ = lerp(-0.35, -0.15, stepU);
+      gYaw = lerp(0.44, 0.72, stepU);
+      gPoseA = 'holdTwigHumble';
+      gPoseB = t < T.t_briggs_charge ? 'proudHips' : 'talkExplain';
+      gU = popU(t, T.t_gary_calm, 0.18);
+      gFace = t < T.t_briggs_charge ? 'smug_half_lid' : 'determined_glare';
+    } else if (t < T.t_drop_start) {
+      gX = -0.68; gZ = -0.15; gYaw = 0.78;
+      gPoseA = 'talkExplain'; gPoseB = 'spellCastRaise';
+      gU = popU(t, T.t_eight_runes + 0.12, 0.18);
+      gFace = 'determined_glare';
+      gWind = 0.85;
+    } else if (t < T.t_mira_joy) {
+      gX = -0.68; gZ = -0.15; gYaw = 0.84;
+      gPoseA = 'spellCastRaise'; gPoseB = 'shieldPushHero';
+      gU = popU(t, T.t_drop_start, 0.14);
+      gFace = t < T.t_drop_end ? 'determined_glare' : 'proud_sparkle';
+      gWind = 1.0;
+    } else {
+      gX = -0.55; gZ = -0.10; gYaw = 0.18;
+      gPoseA = 'shieldPushHero'; gPoseB = 'heroVictorySmug';
+      gU = popU(t, T.t_gary_outro - 0.15, 0.20);
+      gFace = t < T.t_gary_outro ? 'happy_smile' : 'smug_half_lid';
+      gWind = 0.55;
+    }
+
+    gary.root.position.set(gX, 0, gZ);
+    gary.root.rotation.set(0, gYaw, 0);
+    applyR6CartoonPose(gary, gPoseA, gPoseB, gU, t, {
+      talkEnergy: spGary.energy,
+      windBoost: gWind,
+      phase: 0.4,
+    });
+    faceGary.update(gFace, t, { viseme: visGary, lookX: t > T.t_gary_outro ? 0.0 : 0.22 });
+
+    // --- MIRA ---
+    let mX = -3.00, mZ = 0.90, mYaw = 0.86;
+    let mPoseA = 'idle', mPoseB = 'idle', mU = 1;
+    let mFace = 'suspicious_squint';
+    let mTremble = 0;
+
+    if (t < T.t_mira_cry) {
+      mPoseA = 'idle'; mPoseB = 'gaspProtect';
+      mU = t < T.t_briggs_mock ? 0 : popU(t, T.t_briggs_mock + 0.3, 0.18);
+      mFace = t < T.t_briggs_mock ? 'happy_smile' : 'panic_sweat';
+    } else if (t < T.t_gary_calm + 0.6) {
+      mPoseA = 'gaspProtect'; mPoseB = 'cryingBreakdown';
+      mU = popU(t, T.t_mira_cry, 0.16);
+      mFace = 'crying_waterfall';
+      mTremble = 0.95;
+    } else if (t < T.t_eight_runes) {
+      mPoseA = 'cryingBreakdown'; mPoseB = 'gaspProtect';
+      mU = popU(t, T.t_gary_calm + 0.6, 0.18);
+      mFace = t < T.t_briggs_charge ? 'awkward_wavy' : 'shock_dot_eyes';
+      mTremble = t >= T.t_briggs_charge ? 0.65 : 0;
+    } else if (t < T.t_mira_joy) {
+      mPoseA = 'gaspProtect'; mPoseB = 'shockRecoil';
+      mU = popU(t, T.t_eight_runes + 0.4, 0.16);
+      mFace = 'proud_sparkle';
+    } else {
+      mX = -2.45; mZ = 0.85; mYaw = 0.35;
+      mPoseA = 'shockRecoil'; mPoseB = 'armsWideShowoff';
+      mU = popU(t, T.t_mira_joy, 0.16);
+      mFace = 'joy_closed_eyes';
+    }
+
+    mira.root.position.set(mX, 0, mZ);
+    mira.root.rotation.set(0, mYaw, 0);
+    applyR6CartoonPose(mira, mPoseA, mPoseB, mU, t, {
+      talkEnergy: spMira.energy,
+      trembleAmp: mTremble,
+      phase: 1.7,
+    });
+    faceMira.update(mFace, t, { viseme: visMira, lookX: t >= T.t_mira_joy ? 0.0 : 0.25 });
+
+    // --- BRIGGS ---
+    let bX = 1.95, bZ = 0.25, bYaw = -0.82;
+    let bPoseA = 'proudHips', bPoseB = 'proudHips', bU = 1;
+    let bFace = 'smug_half_lid';
+    let bTremble = 0;
+    let bSprawl = false;
+    let showSword = t >= T.t_briggs_charge - 0.06;
+
+    if (t < T.t_briggs_mock) {
+      bPoseA = 'proudHips'; bPoseB = 'proudHips';
+      bFace = 'smug_half_lid';
+    } else if (t < T.t_briggs_charge) {
+      const laughT = T.t_briggs_mock + 2.35;
+      if (t < laughT) {
+        bPoseA = 'proudHips'; bPoseB = 'pointMock';
+        bU = popU(t, T.t_briggs_mock, 0.15);
+        bFace = 'smug_half_lid';
+      } else {
+        bPoseA = 'pointMock'; bPoseB = 'laughLeanBack';
+        bU = popU(t, laughT, 0.16);
+        bFace = 'evil_grin';
+      }
+    } else if (t < T.t_drop_start) {
+      const adv = smoothstep(T.t_briggs_charge, T.t_briggs_charge + 0.65, t);
+      bX = lerp(1.95, 1.65, adv);
+      bZ = lerp(0.25, 0.15, adv);
+      bYaw = -1.25;
+      bPoseA = 'laughLeanBack'; bPoseB = 'swordRaiseCharge';
+      bU = popU(t, T.t_briggs_charge, 0.16);
+      bFace = 'battle_roar';
+    } else if (t < T.t_clash + 1.32) {
+      // Leaps forward & slams greatsword right into Gary's giant rune shield -> LOCKED SHOCK!
+      const lunge = smoothstep(T.t_drop_start, T.t_drop_end, t);
+      bX = lerp(1.65, 1.48, lunge);
+      bZ = 0.15;
+      bYaw = -1.35;
+      bPoseA = 'swordRaiseCharge'; bPoseB = 'swordSlashDown';
+      bU = popU(t, T.t_drop_start + 0.08, 0.24);
+      bFace = t < T.t_drop_end ? 'furious_grit' : 'shock_dot_eyes';
+      bTremble = t >= T.t_drop_end ? 1.0 : 0.25;
+    } else {
+      // Blasted backward into hilarious R6 floor sprawl!
+      const knock = smoothstep(T.t_clash + 1.32, T.t_clash + 1.72, t);
+      bX = lerp(1.48, 3.25, knock);
+      bZ = lerp(0.15, 0.95, knock);
+      bYaw = -1.15;
+      bPoseA = 'swordSlashDown'; bPoseB = 'floorSprawlDefeat';
+      bU = popU(t, T.t_clash + 1.32, 0.26);
+      bFace = 'dizzy_spiral';
+      bSprawl = true;
+      showSword = false;
+    }
+
+    swordProp.visible = showSword;
+    briggs.root.position.set(bX, 0, bZ);
+    briggs.root.rotation.set(0, bYaw, 0);
+    applyR6CartoonPose(briggs, bPoseA, bPoseB, bU, t, {
+      talkEnergy: spBriggs.energy,
+      trembleAmp: bTremble,
+      allowFloorSprawl: bSprawl,
+      windBoost: t >= T.t_drop_end && !bSprawl ? 1.0 : 0.15,
+      phase: 2.9,
+    });
+    faceBriggs.update(bFace, t, { viseme: visBriggs, lookX: -0.18 });
+
+    // 3. Arcane Magic Rune Circles, Giant Shield, Mana Stars, Energy Birds, Smoke & Shatter!
+    _garyCenter.set(gX, 0.0, gZ);
+    const runeAct = smoothstep(T.t_eight_runes + 0.05, T.t_eight_runes + 0.65, t);
+    const calmSpark = smoothstep(T.t_gary_calm + 0.5, T.t_gary_calm + 1.2, t) * 0.45;
+    const magicPower = Math.max(calmSpark, runeAct);
+
+    magicLight.intensity = magicPower * 3.8 + (t >= T.t_drop_end && t < T.t_drop_end + 0.5 ? 5.0 : 0);
+    magicLight.position.set(gX + 0.4, 2.7, gZ + 0.3);
+
+    floorRune.group.position.set(gX, 0.04, gZ);
+    floorRune.update(t, runeAct * 0.95, 0.25 + 0.75 * snapBack(runeAct, 1.35), 1.0);
+
+    // 8 Counter-Rotating Floating Arcane Rune Circles blooming in a grand halo behind/around Gary!
+    for (let i = 0; i < 8; i++) {
+      const delay = i * 0.075;
+      const riU = clamp((t - (T.t_eight_runes + 0.12 + delay)) / 0.24, 0, 1);
+      const pop = snapBack(riU, 1.55);
+      const ang = (i / 8) * Math.PI * 2 + t * 0.38;
+      const rad = 2.45 + (i % 2) * 0.42;
+      const rx = gX + Math.cos(ang) * rad * 0.85;
+      const ry = 2.65 + Math.sin(ang) * rad * 0.78;
+      const rz = gZ - 0.85 - Math.abs(Math.cos(ang)) * 0.45;
+      orbitRunes[i].group.position.set(rx, Math.max(0.85, ry), rz);
+      orbitRunes[i].group.lookAt(camera.position.x, ry, camera.position.z);
+      orbitRunes[i].update(t + i * 0.4, riU > 0.01 ? 0.94 : 0, pop, i % 2 === 0 ? 1.1 : -1.25);
+    }
+
+    // Giant Vertical Arcane Barrier stopping Briggs' Greatsword!
+    const shieldIn = clamp((t - (T.t_drop_start - 0.06)) / 0.16, 0, 1);
+    const shieldOut = 1.0 - smoothstep(T.t_clash + 1.55, T.t_clash + 2.1, t);
+    const shieldVis = shieldIn * shieldOut;
+    giantShield.group.position.set(0.68, 2.55, 0.12);
+    giantShield.update(t, shieldVis * 0.98, 0.15 + 0.85 * snapBack(shieldIn, 1.45), 1.4);
+
+    sparkles.update(t, _garyCenter, camera, magicPower);
+    energyBirds.update(t, _garyCenter, runeAct);
+
+    // Clash smoke + crystal shatter burst right at exact drop_end!
+    const clashAge = t - T.t_drop_end;
+    clashSmoke.update(clashAge, _clashOrigin, camera, 1.45);
+    clashShatter.update(clashAge, _clashOrigin, 0.95);
+
+    // 4. Snappy 11-Shot Vertical 9:16 Camera Choreography (54 deg FOV, zero empty walls!)
+    let shakeAmp = 0;
+    if (t >= T.t_drop_end && t < T.t_drop_end + 0.36) {
+      shakeAmp = (1.0 - (t - T.t_drop_end) / 0.36) * 0.22;
+    }
+
+    if (t < T.t_briggs_mock) {
+      // Shot 1: Warm Cozy Attic Workshop establishing push onto Gary + Window + Chalkboard!
+      const u = smoothstep(0, T.t_briggs_mock, t);
+      _camPos.set(lerp(0.25, -0.35, u), lerp(2.95, 2.85, u), lerp(6.85, 5.45, u));
+      _camLook.set(lerp(-0.45, -0.85, u), 2.55, -0.45);
+    } else if (t < T.t_mira_cry) {
+      // Shot 2: Briggs smug mocking medium close-up!
+      const u = smoothstep(T.t_briggs_mock, T.t_mira_cry, t);
+      _camPos.set(lerp(0.30, 0.65, u), 3.15, lerp(4.20, 3.65, u));
+      _camLook.set(bX, 3.05, bZ);
+    } else if (t < T.t_gary_calm) {
+      // Shot 3: Mira crying waterfall tears comic close-up!
+      const u = smoothstep(T.t_mira_cry, T.t_gary_calm, t);
+      _camPos.set(lerp(-1.15, -1.35, u), 2.55, lerp(4.15, 3.65, u));
+      _camLook.set(mX, 2.30, mZ);
+    } else if (t < T.t_briggs_charge) {
+      // Shot 4: Gary confident close-up w/ glowing sunset gothic window behind him!
+      const u = smoothstep(T.t_gary_calm, T.t_briggs_charge, t);
+      _camPos.set(lerp(-0.15, -0.25, u), 3.05, lerp(3.75, 3.15, u));
+      _camLook.set(gX, 2.95, gZ);
+    } else if (t < T.t_eight_runes) {
+      // Shot 5: Dramatic low-angle Dutch shot on Briggs drawing his greatsword!
+      const u = smoothstep(T.t_briggs_charge, T.t_eight_runes, t);
+      _camPos.set(lerp(0.25, 0.55, u), 2.25, lerp(4.35, 3.75, u));
+      _camLook.set(bX, 3.10, bZ);
+    } else if (t < T.t_drop_start) {
+      // Shot 6: Grand reveal of Gary unleashing 8 rotating arcane rune circles!
+      const u = smoothstep(T.t_eight_runes, T.t_drop_start, t);
+      _camPos.set(lerp(-0.25, -0.55, u), lerp(2.85, 2.65, u), lerp(5.45, 6.95, u));
+      _camLook.set(gX, 2.75, gZ);
+    } else if (t < T.t_drop_end + 0.45) {
+      // Shot 7: Side-angle clash framing Briggs' sword hitting Gary's giant spinning shield!
+      const u = smoothstep(T.t_drop_start, T.t_drop_end + 0.45, t);
+      _camPos.set(lerp(0.65, 0.45, u), 2.65, lerp(5.85, 5.15, u));
+      _camLook.set(0.45, 2.55, 0.05);
+    } else if (t < T.t_clash + 1.32) {
+      // Shot 8: Smash cut right onto Briggs' trembling dot-eye shock face!
+      _camPos.set(0.35, 3.12, 3.25);
+      _camLook.set(bX, 3.05, bZ);
+    } else if (t < T.t_mira_joy) {
+      // Shot 9: Briggs blasted onto the wooden floor in hilarious sprawl!
+      _camPos.set(1.25, 3.20, 5.45);
+      _camLook.set(2.55, 1.35, 0.65);
+    } else if (t < T.t_gary_outro) {
+      // Shot 10: Mira joyful pop close-up (^ ^ eyes)!
+      _camPos.set(-1.35, 2.95, 4.35);
+      _camLook.set(mX, 2.80, mZ);
+    } else {
+      // Shot 11: Heroic finale pull-back on Gary + 8 glowing runes + sunset castle window!
+      const u = smoothstep(T.t_gary_outro, dur, t);
+      _camPos.set(lerp(-0.20, -0.35, u), lerp(2.95, 2.85, u), lerp(4.10, 6.25, u));
+      _camLook.set(gX, 2.85, gZ);
+    }
+
+    if (shakeAmp > 0.001) {
+      _camPos.x += Math.sin(t * 74) * shakeAmp;
+      _camPos.y += Math.cos(t * 63) * shakeAmp;
+    }
+
+    camera.position.copy(_camPos);
+    camera.lookAt(_camLook);
+    camera.updateMatrixWorld(true);
+
+    // 5. Build 2D Comic Overlay Cues (Thought Bubble, Speed-Lines, Impact Starburst!)
+    const comicCues = {};
+
+    // Floating Cartoon Thought Bubble above Gary showing snapped broken stick!
+    if (t >= 1.55 && t <= T.t_briggs_mock - 0.10) {
+      const tbIn = snapBack(clamp((t - 1.55) / 0.22, 0, 1), 1.65);
+      const tbOut = 1.0 - smoothstep(T.t_briggs_mock - 0.35, T.t_briggs_mock - 0.10, t);
+      comicCues.thoughtBubble = {
+        x: 0.72,
+        y: 0.23,
+        scale: tbIn * tbOut * 1.15,
+        tailDir: -1,
+        icon: 'broken_twig_fail',
+      };
+    }
+
+    // Anime Radial Speed-Lines during Briggs' sword charge & 8-rune explosion!
+    if (t >= T.t_briggs_charge + 0.3 && t < T.t_eight_runes) {
+      comicCues.speedLines = 0.42;
+      comicCues.speedColor = 'rgba(255, 224, 180, 0.75)';
+    } else if (t >= T.t_eight_runes + 0.5 && t < T.t_drop_start) {
+      comicCues.speedLines = 0.52;
+      comicCues.speedColor = 'rgba(130, 238, 255, 0.78)';
+    }
+
+    // Graphic 4-frame White/Gold Comic Impact Starburst on exact sword-vs-shield clang!
+    if (t >= T.t_drop_end && t < T.t_drop_end + 0.16) {
+      comicCues.impactFlash = 1.0 - (t - T.t_drop_end) / 0.16;
+      comicCues.impactX = 0.54;
+      comicCues.impactY = 0.46;
+    }
+
+    return comicCues;
+  }
+
+  function renderFrameToOutCanvas(t) {
+    const comicCues = evaluateScene(t);
+    composer.render();
+    outCtx.clearRect(0, 0, W, H);
+    outCtx.drawImage(renderer.domElement, 0, 0, W, H);
+    drawComicOverlay2D(outCtx, W, H, t, comicCues);
+    drawCaptions2D(outCtx, t, captionChunks);
+  }
+
+  // ============================================================================
+  // 9. WINDOW HOOKS FOR GATE 2A, GATE 2B MOTION PREVIEW & 20-VM MASTER RENDER
+  // ============================================================================
+
+  window.renderFrameJpg = (t, q = 0.90) => {
+    renderFrameToOutCanvas(t);
+    return outCanvas.toDataURL('image/jpeg', q).split(',')[1];
+  };
+
+  window.renderFramePng = (t) => {
+    renderFrameToOutCanvas(t);
+    return outCanvas.toDataURL('image/png').split(',')[1];
+  };
+
+  window.auditCameraSightline = (t) => {
+    evaluateScene(t);
+    // Verify camera stays cleanly inside attic room bounds and characters stay grounded!
+    const inBounds = Math.abs(camera.position.x) < 6.2 && camera.position.z > -5.8 && camera.position.z < 7.6;
+    const gGrounded = gary.root.position.y >= -0.02 && gary.root.position.y < 0.25;
+    const mGrounded = mira.root.position.y >= -0.02 && mira.root.position.y < 0.25;
+    const clear = inBounds && gGrounded && mGrounded;
+    return {
+      clear,
+      reason: clear ? 'OK' : `inBounds=${inBounds} gY=${gary.root.position.y.toFixed(2)} mY=${mira.root.position.y.toFixed(2)}`,
+    };
+  };
+
+  window.auditCameraSweep = (n = 120) => {
+    let clear = 0;
+    const issues = [];
+    for (let i = 0; i < n; i++) {
+      const ts = (i / Math.max(1, n - 1)) * dur;
+      const res = window.auditCameraSightline(ts);
+      if (res.clear) clear++;
+      else issues.push(`@${ts.toFixed(2)}s: ${res.reason}`);
+    }
+    return { total: n, clear, issues };
+  };
+
+  window.getGate2Picks = () => ({
+    act1: [
+      ['01_workshop_hook', 0.85],
+      ['02_thought_bubble', 2.40],
+      ['03_hook_end', T.t_briggs_mock - 0.35],
+      ['04_briggs_point', T.t_briggs_mock + 0.75],
+      ['05_briggs_lip', T.t_briggs_mock + 1.80],
+      ['06_briggs_laugh', T.t_briggs_mock + 3.10],
+      ['07_mira_drop', T.t_mira_cry + 0.45],
+      ['08_mira_tears', T.t_mira_cry + 1.65],
+      ['09_mira_firewood', T.t_mira_cry + 2.75],
+    ],
+    act2: [
+      ['10_gary_calm', T.t_gary_calm + 0.70],
+      ['11_gary_smug', T.t_gary_calm + 2.10],
+      ['12_gary_watch', T.t_gary_calm + 3.60],
+      ['13_briggs_sword', T.t_briggs_charge + 0.75],
+      ['14_briggs_roar', T.t_briggs_charge + 2.15],
+      ['15_runes_bloom', T.t_eight_runes + 0.75],
+      ['16_eight_runes', T.t_eight_runes + 2.10],
+      ['17_runes_birds', T.t_eight_runes + 3.60],
+      ['18_silence_clash', T.t_drop_start + 0.35],
+    ],
+    act3: [
+      ['19_impact_flash', T.t_drop_end + 0.04],
+      ['20_shield_clang', T.t_drop_end + 0.28],
+      ['21_briggs_doteye', T.t_clash + 0.72],
+      ['22_briggs_shock2', T.t_clash + 1.15],
+      ['23_briggs_sprawl', T.t_clash + 1.75],
+      ['24_mira_joy_arc', T.t_mira_joy + 0.65],
+      ['25_mira_stick', T.t_mira_joy + 1.85],
+      ['26_gary_outro1', T.t_gary_outro + 0.55],
+      ['27_gary_finale', dur - 0.35],
+    ],
+  });
+
+  window.SCENE_READY = true;
+}
+
+init().catch((err) => {
+  console.error(err);
+  window.SCENE_ERROR = String(err && err.stack ? err.stack : err);
+});

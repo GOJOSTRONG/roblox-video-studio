@@ -8,12 +8,13 @@ on:
         required: true
         default: "the-empty-bus-stop"
       mode:
-        description: "Render mode: both (Gate 2 + 20-VM Parallel MP4), gate2 (QA sheets only), or video (MP4 only)"
+        description: "Render mode: both (Gate 2 + 20-VM MP4), gate2 (QA sheets), motion_preview (Gate 2 + 15 FPS 540p audio-muxed motion preview), or video (20-VM MP4)"
         required: true
         type: choice
         options:
           - both
           - gate2
+          - motion_preview
           - video
         default: "both"
       fps:
@@ -66,12 +67,17 @@ jobs:
           fi
           python3 "projects/${{ inputs.project_slug }}/build_audio.py"
 
-      - name: Gate 2 — Render 9-Shot Visual QA Contact Sheet
-        if: ${{ inputs.mode == 'both' || inputs.mode == 'gate2' }}
+      - name: Gate 2A — Render Visual QA Contact Sheets
+        if: ${{ inputs.mode == 'both' || inputs.mode == 'gate2' || inputs.mode == 'motion_preview' }}
         working-directory: projects/${{ inputs.project_slug }}/webgl
         run: node render.mjs --gate2 --glscale=${{ inputs.glscale }} --fastshadow
 
-      - name: Upload prepared audio, textures & Gate 2 QA bundle
+      - name: Gate 2B — Render 15 FPS 540p Audio-Muxed Motion Preview MP4
+        if: ${{ inputs.mode == 'motion_preview' }}
+        working-directory: projects/${{ inputs.project_slug }}/webgl
+        run: node render.mjs --motion-preview --fps=15 --glscale=0.5 --fastshadow
+
+      - name: Upload prepared audio, textures, Gate 2A sheets & Gate 2B Motion Preview
         uses: actions/upload-artifact@v4
         with:
           name: prep-${{ inputs.project_slug }}
@@ -82,6 +88,7 @@ jobs:
             projects/${{ inputs.project_slug }}/assets/sim/timeline-sync.json
             projects/${{ inputs.project_slug }}/assets/textures/
             projects/${{ inputs.project_slug }}/qc/gate2-*.png
+            projects/${{ inputs.project_slug }}/qc/motion-preview.mp4
             projects/${{ inputs.project_slug }}/qc/textures-qa-sheet.png
             projects/${{ inputs.project_slug }}/qc/ypp-audit-report.json
             export/subtitles/${{ inputs.project_slug }}.srt
@@ -153,9 +160,10 @@ jobs:
           SLUG="${{ inputs.project_slug }}"
           mkdir -p out/export/shorts-9x16 out/export/subtitles out/qc
           for i in $(seq 0 19); do
-            echo "file '$PWD/work/shard-$i/shard-$i.mp4'" >> concat.txt
+            SHARD_FILE=$(find "$PWD/work/shard-$i" -name "shard-$i.mp4" | head -n 1)
+            echo "file '$SHARD_FILE'" >> concat.txt
           done
-          AUDIO="$PWD/work/prep-$SLUG/projects/$SLUG/assets/audio/master-mix.wav"
+          AUDIO=$(find "$PWD/work/prep-$SLUG" -name "master-mix.wav" | head -n 1)
           MP4="out/export/shorts-9x16/$SLUG.mp4"
           ffmpeg -y -loglevel error \
             -f concat -safe 0 -i concat.txt \
@@ -165,8 +173,9 @@ jobs:
             -c:a aac -b:a 320k -ar 48000 \
             -shortest -movflags +faststart \
             "$MP4"
-          cp work/prep-$SLUG/export/subtitles/$SLUG.srt out/export/subtitles/
-          cp work/prep-$SLUG/projects/$SLUG/qc/* out/qc/ || true
+          SRT_FILE=$(find "$PWD/work/prep-$SLUG" -name "$SLUG.srt" | head -n 1)
+          if [ -n "$SRT_FILE" ]; then cp "$SRT_FILE" out/export/subtitles/; fi
+          find "$PWD/work/prep-$SLUG" \( -name "gate2-*.png" -o -name "ypp-audit-report.json" \) -exec cp {} out/qc/ \; || true
 
           echo "=== FFPROBE FINAL VERIFICATION ==="
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate -of default=noprint_wrappers=1 "$MP4"

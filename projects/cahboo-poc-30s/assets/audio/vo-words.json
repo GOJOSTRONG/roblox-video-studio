@@ -1,0 +1,788 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "cast": {
+    "narrator": {
+      "voice": "Charon",
+      "pitch": 0.97,
+      "tempo": 1.14
+    },
+    "briggs": {
+      "voice": "Fenrir",
+      "pitch": 0.945,
+      "tempo": 1.12
+    },
+    "mira": {
+      "voice": "Aoede",
+      "pitch": 1.045,
+      "tempo": 1.14
+    },
+    "gary": {
+      "voice": "Puck",
+      "pitch": 1.02,
+      "tempo": 1.12
+    }
+  },
+  "duration": 33.7688,
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 0.35,
+      "end": 4.0896,
+      "text": "Every mage in town laughed when Gary showed up with a broken stick."
+    },
+    {
+      "id": "s02_briggs_mock",
+      "speaker": "briggs",
+      "voice": "Fenrir",
+      "start": 4.2896,
+      "end": 9.0865,
+      "text": "Wait, seriously? That crooked twig is your wand? Pathetic!"
+    },
+    {
+      "id": "s03_mira_cry",
+      "speaker": "mira",
+      "voice": "Aoede",
+      "start": 9.2665,
+      "end": 12.6765,
+      "text": "Gary, we're doomed! He's an armored knight and you brought firewood!"
+    },
+    {
+      "id": "s04_gary_calm",
+      "speaker": "gary",
+      "voice": "Puck",
+      "start": 12.8765,
+      "end": 17.1527,
+      "text": "Relax, Mira. Real mages don't buy fancy staffs. Watch closely."
+    },
+    {
+      "id": "s05_briggs_charge",
+      "speaker": "briggs",
+      "voice": "Fenrir",
+      "start": 17.3327,
+      "end": 20.7287,
+      "text": "Enough talk! One swing and that twig is splinters!"
+    },
+    {
+      "id": "s06_eight_runes",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 20.9087,
+      "end": 25.4927,
+      "text": "His broken stick didn't cast one spell. It unlocked eight arcane rings at once!"
+    },
+    {
+      "id": "drop_silence",
+      "start": 25.5727,
+      "end": 26.1227,
+      "silence": true
+    },
+    {
+      "id": "s07_clash_shock",
+      "speaker": "briggs",
+      "voice": "Fenrir",
+      "start": 26.1227,
+      "end": 28.1975,
+      "text": "Wait, what?! Why won't my blade move?!"
+    },
+    {
+      "id": "s08_mira_joy",
+      "speaker": "mira",
+      "voice": "Aoede",
+      "start": 28.5475,
+      "end": 31.1302,
+      "text": "Whoa! Never insulting a stick again!"
+    },
+    {
+      "id": "s09_gary_outro",
+      "speaker": "gary",
+      "voice": "Puck",
+      "start": 31.3102,
+      "end": 32.9188,
+      "text": "Still think my magic is weak?"
+    }
+  ],
+  "words": [
+    {
+      "word": "Every",
+      "text": "Every",
+      "start": 0.35,
+      "end": 0.63,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "mage",
+      "text": "mage",
+      "start": 0.63,
+      "end": 0.85,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 0.85,
+      "end": 1.05,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "town",
+      "text": "town",
+      "start": 1.05,
+      "end": 1.27,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "laughed",
+      "text": "laughed",
+      "start": 1.27,
+      "end": 1.65,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "when",
+      "text": "when",
+      "start": 1.65,
+      "end": 1.87,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Gary",
+      "text": "Gary",
+      "start": 1.87,
+      "end": 2.25,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "showed",
+      "text": "showed",
+      "start": 2.25,
+      "end": 2.59,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 2.59,
+      "end": 2.79,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "with",
+      "text": "with",
+      "start": 2.79,
+      "end": 3.01,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 3.01,
+      "end": 3.21,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "broken",
+      "text": "broken",
+      "start": 3.21,
+      "end": 3.61,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "stick.",
+      "text": "stick.",
+      "start": 3.61,
+      "end": 4.0896,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Wait,",
+      "text": "Wait,",
+      "start": 4.2896,
+      "end": 4.8496,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "seriously?",
+      "text": "seriously?",
+      "start": 4.8496,
+      "end": 5.8696,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "That",
+      "text": "That",
+      "start": 5.8696,
+      "end": 6.2096,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "crooked",
+      "text": "crooked",
+      "start": 6.2096,
+      "end": 6.7496,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "twig",
+      "text": "twig",
+      "start": 6.7496,
+      "end": 6.9896,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "is",
+      "text": "is",
+      "start": 6.9896,
+      "end": 7.1896,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "your",
+      "text": "your",
+      "start": 7.1896,
+      "end": 7.4296,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "wand?",
+      "text": "wand?",
+      "start": 7.4296,
+      "end": 7.7896,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "Pathetic!",
+      "text": "Pathetic!",
+      "start": 7.7896,
+      "end": 9.0865,
+      "seg": "s02_briggs_mock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "Gary,",
+      "text": "Gary,",
+      "start": 9.2665,
+      "end": 9.5065,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "we're",
+      "text": "we're",
+      "start": 9.5065,
+      "end": 9.9465,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "doomed!",
+      "text": "doomed!",
+      "start": 9.9465,
+      "end": 10.2865,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "He's",
+      "text": "He's",
+      "start": 10.2865,
+      "end": 10.4265,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "an",
+      "text": "an",
+      "start": 10.4265,
+      "end": 10.7865,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "armored",
+      "text": "armored",
+      "start": 10.7865,
+      "end": 11.1065,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "knight",
+      "text": "knight",
+      "start": 11.1065,
+      "end": 11.3865,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 11.3865,
+      "end": 11.5665,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "you",
+      "text": "you",
+      "start": 11.5665,
+      "end": 11.7065,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "brought",
+      "text": "brought",
+      "start": 11.7065,
+      "end": 12.2065,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "firewood!",
+      "text": "firewood!",
+      "start": 12.2065,
+      "end": 12.6765,
+      "seg": "s03_mira_cry",
+      "speaker": "mira"
+    },
+    {
+      "word": "Relax,",
+      "text": "Relax,",
+      "start": 12.8765,
+      "end": 13.2565,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "Mira.",
+      "text": "Mira.",
+      "start": 13.2565,
+      "end": 13.6565,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "Real",
+      "text": "Real",
+      "start": 13.6565,
+      "end": 14.3165,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "mages",
+      "text": "mages",
+      "start": 14.3165,
+      "end": 14.6365,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "don't",
+      "text": "don't",
+      "start": 14.6365,
+      "end": 14.8965,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "buy",
+      "text": "buy",
+      "start": 14.8965,
+      "end": 15.0965,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "fancy",
+      "text": "fancy",
+      "start": 15.0965,
+      "end": 15.4565,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "staffs.",
+      "text": "staffs.",
+      "start": 15.4565,
+      "end": 15.9965,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "Watch",
+      "text": "Watch",
+      "start": 15.9965,
+      "end": 16.5365,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "closely.",
+      "text": "closely.",
+      "start": 16.5365,
+      "end": 17.1527,
+      "seg": "s04_gary_calm",
+      "speaker": "gary"
+    },
+    {
+      "word": "Enough",
+      "text": "Enough",
+      "start": 17.3327,
+      "end": 17.7327,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "talk!",
+      "text": "talk!",
+      "start": 17.7327,
+      "end": 18.5727,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "One",
+      "text": "One",
+      "start": 18.5727,
+      "end": 18.7527,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "swing",
+      "text": "swing",
+      "start": 18.7527,
+      "end": 19.0527,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 19.0527,
+      "end": 19.2327,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "that",
+      "text": "that",
+      "start": 19.2327,
+      "end": 19.4727,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "twig",
+      "text": "twig",
+      "start": 19.4727,
+      "end": 19.7727,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "is",
+      "text": "is",
+      "start": 19.7727,
+      "end": 19.9727,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "splinters!",
+      "text": "splinters!",
+      "start": 19.9727,
+      "end": 20.7287,
+      "seg": "s05_briggs_charge",
+      "speaker": "briggs"
+    },
+    {
+      "word": "His",
+      "text": "His",
+      "start": 20.9087,
+      "end": 21.1087,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "broken",
+      "text": "broken",
+      "start": 21.1087,
+      "end": 21.5087,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "stick",
+      "text": "stick",
+      "start": 21.5087,
+      "end": 21.8487,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "didn't",
+      "text": "didn't",
+      "start": 21.8487,
+      "end": 22.1287,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "cast",
+      "text": "cast",
+      "start": 22.1287,
+      "end": 22.3687,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 22.3687,
+      "end": 22.5487,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "spell.",
+      "text": "spell.",
+      "start": 22.5487,
+      "end": 22.9887,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "It",
+      "text": "It",
+      "start": 22.9887,
+      "end": 23.3287,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "unlocked",
+      "text": "unlocked",
+      "start": 23.3287,
+      "end": 23.9287,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "eight",
+      "text": "eight",
+      "start": 23.9287,
+      "end": 24.3087,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "arcane",
+      "text": "arcane",
+      "start": 24.3087,
+      "end": 24.6687,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "rings",
+      "text": "rings",
+      "start": 24.6687,
+      "end": 24.9688,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 24.9688,
+      "end": 25.1687,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "once!",
+      "text": "once!",
+      "start": 25.1687,
+      "end": 25.4927,
+      "seg": "s06_eight_runes",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Wait,",
+      "text": "Wait,",
+      "start": 26.1227,
+      "end": 26.5027,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "what?!",
+      "text": "what?!",
+      "start": 26.5027,
+      "end": 26.9427,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "Why",
+      "text": "Why",
+      "start": 26.9427,
+      "end": 27.1627,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "won't",
+      "text": "won't",
+      "start": 27.1627,
+      "end": 27.3627,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 27.3627,
+      "end": 27.5627,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "blade",
+      "text": "blade",
+      "start": 27.5627,
+      "end": 27.8227,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "move?!",
+      "text": "move?!",
+      "start": 27.8227,
+      "end": 28.1975,
+      "seg": "s07_clash_shock",
+      "speaker": "briggs"
+    },
+    {
+      "word": "Whoa!",
+      "text": "Whoa!",
+      "start": 28.5475,
+      "end": 28.9275,
+      "seg": "s08_mira_joy",
+      "speaker": "mira"
+    },
+    {
+      "word": "Never",
+      "text": "Never",
+      "start": 28.9275,
+      "end": 29.4875,
+      "seg": "s08_mira_joy",
+      "speaker": "mira"
+    },
+    {
+      "word": "insulting",
+      "text": "insulting",
+      "start": 29.4875,
+      "end": 30.0475,
+      "seg": "s08_mira_joy",
+      "speaker": "mira"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 30.0475,
+      "end": 30.2075,
+      "seg": "s08_mira_joy",
+      "speaker": "mira"
+    },
+    {
+      "word": "stick",
+      "text": "stick",
+      "start": 30.2075,
+      "end": 30.5275,
+      "seg": "s08_mira_joy",
+      "speaker": "mira"
+    },
+    {
+      "word": "again!",
+      "text": "again!",
+      "start": 30.5275,
+      "end": 31.1302,
+      "seg": "s08_mira_joy",
+      "speaker": "mira"
+    },
+    {
+      "word": "Still",
+      "text": "Still",
+      "start": 31.3102,
+      "end": 31.5902,
+      "seg": "s09_gary_outro",
+      "speaker": "gary"
+    },
+    {
+      "word": "think",
+      "text": "think",
+      "start": 31.5902,
+      "end": 31.9302,
+      "seg": "s09_gary_outro",
+      "speaker": "gary"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 31.9302,
+      "end": 32.0902,
+      "seg": "s09_gary_outro",
+      "speaker": "gary"
+    },
+    {
+      "word": "magic",
+      "text": "magic",
+      "start": 32.0902,
+      "end": 32.3302,
+      "seg": "s09_gary_outro",
+      "speaker": "gary"
+    },
+    {
+      "word": "is",
+      "text": "is",
+      "start": 32.3302,
+      "end": 32.5102,
+      "seg": "s09_gary_outro",
+      "speaker": "gary"
+    },
+    {
+      "word": "weak?",
+      "text": "weak?",
+      "start": 32.5102,
+      "end": 32.9188,
+      "seg": "s09_gary_outro",
+      "speaker": "gary"
+    }
+  ]
+}

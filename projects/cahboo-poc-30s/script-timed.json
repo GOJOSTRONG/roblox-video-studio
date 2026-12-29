@@ -1,0 +1,73 @@
+{
+  "slug": "cahboo-poc-30s",
+  "title": "They Laughed At My Broken Stick",
+  "engine": "gemini-3.8-flash-tts",
+  "lead_in": 0.35,
+  "tail_pad": 0.85,
+  "cast": {
+    "narrator": { "voice": "Charon", "pitch": 0.970, "tempo": 1.14 },
+    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.12 },
+    "mira":     { "voice": "Aoede",  "pitch": 1.045, "tempo": 1.14 },
+    "gary":     { "voice": "Puck",   "pitch": 1.020, "tempo": 1.12 }
+  },
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "narrator",
+      "text": "Every mage in town laughed when Gary showed up with a broken stick.",
+      "pause_after": 0.20
+    },
+    {
+      "id": "s02_briggs_mock",
+      "speaker": "briggs",
+      "text": "Wait, seriously? That crooked twig is your wand? Pathetic!",
+      "pause_after": 0.18
+    },
+    {
+      "id": "s03_mira_cry",
+      "speaker": "mira",
+      "text": "Gary, we're doomed! He's an armored knight and you brought firewood!",
+      "pause_after": 0.20
+    },
+    {
+      "id": "s04_gary_calm",
+      "speaker": "gary",
+      "text": "Relax, Mira. Real mages don't buy fancy staffs. Watch closely.",
+      "pause_after": 0.18
+    },
+    {
+      "id": "s05_briggs_charge",
+      "speaker": "briggs",
+      "text": "Enough talk! One swing and that twig is splinters!",
+      "pause_after": 0.18
+    },
+    {
+      "id": "s06_eight_runes",
+      "speaker": "narrator",
+      "text": "His broken stick didn't cast one spell. It unlocked eight arcane rings at once!",
+      "pause_after": 0.08
+    },
+    {
+      "id": "drop_silence",
+      "silence": 0.55
+    },
+    {
+      "id": "s07_clash_shock",
+      "speaker": "briggs",
+      "text": "Wait, what?! Why won't my blade move?!",
+      "pause_after": 0.35
+    },
+    {
+      "id": "s08_mira_joy",
+      "speaker": "mira",
+      "text": "Whoa! Never insulting a stick again!",
+      "pause_after": 0.18
+    },
+    {
+      "id": "s09_gary_outro",
+      "speaker": "gary",
+      "text": "Still think my magic is weak?",
+      "pause_after": 0.0
+    }
+  ]
+}

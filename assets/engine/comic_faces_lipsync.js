@@ -1,0 +1,705 @@
+// ============================================================================
+// CahBoo-Grade 18-Expression Roblox-Anime Face & Word-Synced Lip-Sync Engine
+// ============================================================================
+// 100% pure deterministic f(t) Canvas2D renderer (`512x512`, `flipY = false`).
+//   - 18 expressive comic faces (dot-eye shock, animated waterfall tears,
+//     > < strain, ^ ^ joy, smug half-lid, furious grit, sparkle pride, etc.)
+//   - Automatic syllable-synced talking mouth visemes driven by vo-words.json
+//     (`closed`, `small_o`, `mid_e`, `wide_a_tongue`, `grit_f`, `wavy_whine`)
+//     — strictly ZERO ugly static plain black oval stickers!
+//   - Natural periodic blinking + animated flowing blue tear waterfalls +
+//     sliding forehead sweatdrops + pulsing anime anger cross-vein!
+// ============================================================================
+
+import * as THREE from 'three';
+
+const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
+
+const INK = '#14111d';
+const WHITE = '#fdfeff';
+const MOUTH_DK = '#3d1522';
+const TONGUE = '#f06378';
+const SWEAT = '#6ed8ff';
+const TEAR_A = 'rgba(98, 214, 255, 0.92)';
+const TEAR_B = 'rgba(218, 248, 255, 0.95)';
+
+export const COMIC_FACE_STYLES = {
+  gary: {
+    skin: '#f6cca8',
+    irisTop: '#164c9e',
+    irisMid: '#2d96f6',
+    irisBot: '#82e4ff',
+    browCol: '#8b5e22',
+    lashes: false,
+    blush: 'rgba(248, 128, 142, 0.38)',
+  },
+  mira: {
+    skin: '#f8d4b8',
+    irisTop: '#146b54',
+    irisMid: '#2ec48c',
+    irisBot: '#98ffd4',
+    browCol: '#70301a',
+    lashes: true,
+    blush: 'rgba(252, 132, 158, 0.42)',
+  },
+  briggs: {
+    skin: '#f0c4a0',
+    irisTop: '#4e1692',
+    irisMid: '#9a46f0',
+    irisBot: '#e0a2ff',
+    browCol: '#241c38',
+    lashes: false,
+    blush: 'rgba(240, 120, 134, 0.28)',
+  },
+};
+
+/**
+ * Evaluate stylized talking mouth viseme for `speakerId` at time `t`.
+ * Returns: 'closed' | 'small_o' | 'mid_e' | 'wide_a_tongue' | 'grit_f'
+ */
+export function evalLipSyncViseme(t, words, speakerId) {
+  if (!Array.isArray(words) || words.length === 0) return 'closed';
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (speakerId && w.speaker && w.speaker !== speakerId) continue;
+    if (t >= w.start - 0.015 && t <= w.end + 0.02) {
+      const dur = Math.max(0.06, w.end - w.start);
+      const u = clamp((t - w.start) / dur, 0, 1);
+      if (u < 0.06 || u > 0.94) return 'closed';
+      const txt = (w.word || '').toLowerCase().replace(/[^a-z]/g, '');
+      const segs = Math.max(1, Math.min(3, Math.round(txt.length / 3.2)));
+      const idx = Math.min(segs - 1, Math.floor(u * segs));
+      const subU = (u * segs) - idx;
+      if (subU > 0.86) return 'closed';
+      // Pick vowel/consonant-informed anime viseme
+      const ch = txt[Math.min(txt.length - 1, Math.floor((idx / segs) * txt.length))] || 'a';
+      if ('ouqw'.includes(ch)) return 'small_o';
+      if ('a'.includes(ch) || txt.includes('ha') || txt.includes('no') || txt.includes('wa')) return 'wide_a_tongue';
+      if ('fvsz'.includes(ch)) return 'grit_f';
+      return 'mid_e';
+    }
+  }
+  return 'closed';
+}
+
+function drawFourStar(ctx, cx, cy, rOut, rIn, col, rot = 0) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const r = i % 2 === 0 ? rOut : rIn;
+    const px = Math.cos(a) * r;
+    const py = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fillStyle = col;
+  ctx.fill();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSweatdrop(ctx, x, y, sc = 1.0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sc, sc);
+  ctx.beginPath();
+  ctx.moveTo(0, -32);
+  ctx.bezierCurveTo(20, -4, 22, 22, 0, 26);
+  ctx.bezierCurveTo(-22, 22, -20, -4, 0, -32);
+  ctx.closePath();
+  ctx.fillStyle = SWEAT;
+  ctx.fill();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.fillStyle = WHITE;
+  ctx.beginPath();
+  ctx.arc(-5, 4, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawAngerVein(ctx, x, y, pulse = 1.0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(pulse, pulse);
+  ctx.strokeStyle = '#d9263a';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  const corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  for (const [sx, sy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(sx * 24, sy * 6);
+    ctx.quadraticCurveTo(sx * 6, sy * 6, sx * 6, sy * 24);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawWaterfallTears(ctx, cx, eyeY, t, side) {
+  ctx.save();
+  // Streaming ribbon pouring down from under eye to cheek bottom!
+  const sway = Math.sin(t * 18.0 + side * 1.4) * 5;
+  const g = ctx.createLinearGradient(cx, eyeY + 18, cx, 495);
+  g.addColorStop(0, TEAR_B);
+  g.addColorStop(0.25, TEAR_A);
+  g.addColorStop(1, 'rgba(84, 198, 255, 0.72)');
+
+  ctx.beginPath();
+  ctx.moveTo(cx - 28, eyeY + 20);
+  ctx.bezierCurveTo(cx - 34 + sway, eyeY + 90, cx - 38 - sway, 410, cx - 30 + sway, 496);
+  ctx.lineTo(cx + 30 + sway, 496);
+  ctx.bezierCurveTo(cx + 38 - sway, 410, cx + 34 + sway, eyeY + 90, cx + 28, eyeY + 20);
+  ctx.closePath();
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  // Animated falling white water highlight streaks
+  ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  for (let k = 0; k < 4; k++) {
+    const prog = ((t * 2.8 + k * 0.25 + (side > 0 ? 0.12 : 0)) % 1.0);
+    const sy0 = eyeY + 26 + prog * 200;
+    const ox = (k % 2 === 0 ? -10 : 12);
+    ctx.beginPath();
+    ctx.moveTo(cx + ox, sy0);
+    ctx.lineTo(cx + ox + sway * 0.3, sy0 + 28);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blink = false) {
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  if (blink || mode === 'sad_closed') {
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-42, 4);
+    ctx.quadraticCurveTo(0, mode === 'sad_closed' ? 18 : 10, 42, 4);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (mode === 'joy_arc') {
+    // Crisp ^ ^ cartoon joy eyes!
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-42, 16);
+    ctx.quadraticCurveTo(0, -34, 42, 16);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (mode === 'strain_x') {
+    // Bold > < comic wince / crying squeeze!
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const dir = side < 0 ? 1 : -1;
+    ctx.beginPath();
+    ctx.moveTo(-dir * 34, -26);
+    ctx.lineTo(dir * 26, 0);
+    ctx.lineTo(-dir * 34, 26);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (mode === 'dizzy') {
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    const spin = t * 8.0 * side;
+    for (let a = 0; a < Math.PI * 5.2; a += 0.22) {
+      const r = a * 2.8;
+      const px = Math.cos(a + spin) * r;
+      const py = Math.sin(a + spin) * r;
+      if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (mode === 'dot_shock') {
+    // CahBoo signature wide white cartoon sclera + tiny trembling dot pupil!
+    const jx = Math.sin(t * 58 + side) * 2.5;
+    const jy = Math.cos(t * 49 + side) * 2.5;
+    ctx.fillStyle = WHITE;
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9;
+    ctx.stroke();
+
+    ctx.fillStyle = INK;
+    ctx.beginPath();
+    ctx.arc(jx + lookX * 8, jy + lookY * 6, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = WHITE;
+    ctx.beginPath();
+    ctx.arc(jx - 3.5 + lookX * 8, jy - 3.5 + lookY * 6, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  // Standard rich multi-tone illustrated Roblox-anime eye!
+  const rW = mode === 'wide' ? 48 : 44;
+  const rH = mode === 'half_lid' || mode === 'squint' ? 32 : (mode === 'wide' ? 52 : 48);
+
+  // Sclera clip path
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rW, rH, 0, 0, Math.PI * 2);
+  ctx.fillStyle = WHITE;
+  ctx.fill();
+  ctx.clip();
+
+  // Multi-tone iris gradient
+  const ix = lookX * 12;
+  const iy = lookY * 8 + (mode === 'half_lid' ? 4 : 2);
+  const irW = mode === 'glare' ? 28 : 32;
+  const irH = mode === 'glare' ? 32 : 36;
+  const ig = ctx.createLinearGradient(ix, iy - irH, ix, iy + irH);
+  ig.addColorStop(0, st.irisTop);
+  ig.addColorStop(0.55, st.irisMid);
+  ig.addColorStop(1, st.irisBot);
+  ctx.fillStyle = ig;
+  ctx.beginPath();
+  ctx.ellipse(ix, iy, irW, irH, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Deep pupil
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.ellipse(ix, iy - 1, irW * 0.44, irH * 0.44, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp glossy anime catchlights (top-left big + lower-right glint)
+  ctx.fillStyle = WHITE;
+  ctx.beginPath();
+  ctx.arc(ix - 11, iy - 14, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(ix + 11, iy + 12, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (mode === 'sparkle') {
+    drawFourStar(ctx, ix, iy + 2, 18, 6, '#fff380', t * 3.5);
+  }
+
+  // Smug / Deadpan / Glare upper eyelid mask (skin color!)
+  if (mode === 'half_lid' || mode === 'deadpan' || mode === 'glare' || mode === 'squint') {
+    ctx.fillStyle = st.skin;
+    ctx.beginPath();
+    ctx.moveTo(-60, -60);
+    ctx.lineTo(60, -60);
+    if (mode === 'glare') {
+      ctx.lineTo(60, side < 0 ? -4 : -22);
+      ctx.lineTo(-60, side < 0 ? -22 : -4);
+    } else if (mode === 'deadpan') {
+      ctx.lineTo(60, -10);
+      ctx.lineTo(-60, -10);
+    } else {
+      ctx.lineTo(60, -8);
+      ctx.lineTo(-60, -8);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Bold upper & lower lash outline
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = st.lashes ? 11 : 9;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rW, rH, 0, Math.PI * 1.05, Math.PI * 1.95);
+  ctx.stroke();
+
+  if (st.lashes) {
+    // Winged outer lash flick for Mira!
+    const sx = side < 0 ? -1 : 1;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(sx * (rW - 2), -10);
+    ctx.lineTo(sx * (rW + 15), -22);
+    ctx.stroke();
+  }
+
+  // Sharp eyelid crease for smug / deadpan / glare
+  if (mode === 'half_lid' || mode === 'deadpan' || mode === 'glare' || mode === 'squint') {
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    if (mode === 'glare') {
+      ctx.moveTo(-rW, side < 0 ? -22 : -4);
+      ctx.lineTo(rW, side < 0 ? -4 : -22);
+    } else {
+      ctx.moveTo(-rW, -9);
+      ctx.lineTo(rW, -9);
+    }
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function drawStylizedMouth(ctx, expr, viseme, t) {
+  // Mouth centered around (256, 360) — strictly ZERO ugly plain black ovals!
+  ctx.save();
+  ctx.translate(256, 360);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Override with dynamic talking viseme when actively speaking!
+  const activeMode = viseme !== 'closed' ? `talk_${viseme}` : expr;
+
+  if (activeMode === 'talk_wide_a_tongue' || activeMode === 'battle_roar' || activeMode === 'crying_waterfall' || activeMode === 'shock_dot_eyes') {
+    // Big expressive stylized D-shape anime mouth with upper white teeth bar & pink tongue!
+    const openH = activeMode === 'shock_dot_eyes' ? 54 : 62;
+    const halfW = activeMode === 'shock_dot_eyes' ? 40 : 58;
+    ctx.beginPath();
+    ctx.moveTo(-halfW, -14);
+    ctx.quadraticCurveTo(0, -24, halfW, -14);
+    ctx.bezierCurveTo(halfW + 4, openH * 0.65, halfW * 0.45, openH, 0, openH);
+    ctx.bezierCurveTo(-halfW * 0.45, openH, -halfW - 4, openH * 0.65, -halfW, -14);
+    ctx.closePath();
+    ctx.fillStyle = MOUTH_DK;
+    ctx.fill();
+
+    ctx.save();
+    ctx.clip();
+    // Upper teeth band
+    ctx.fillStyle = WHITE;
+    ctx.fillRect(-halfW, -24, halfW * 2, 22);
+    // Pink tongue arc
+    ctx.fillStyle = TONGUE;
+    ctx.beginPath();
+    ctx.arc(0, openH + 6, halfW * 0.68, Math.PI, 0);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (activeMode === 'talk_mid_e' || activeMode === 'evil_grin' || activeMode === 'proud_sparkle' || activeMode === 'joy_closed_eyes') {
+    // Bright anime D-grin / speech mouth (flat crisp top + white teeth + warm inner mouth!)
+    const halfW = 54;
+    const openH = activeMode === 'talk_mid_e' ? 38 : 42;
+    ctx.beginPath();
+    ctx.moveTo(-halfW, -8);
+    ctx.quadraticCurveTo(0, -14, halfW, -8);
+    ctx.quadraticCurveTo(halfW * 0.65, openH, 0, openH);
+    ctx.quadraticCurveTo(-halfW * 0.65, openH, -halfW, -8);
+    ctx.closePath();
+    ctx.fillStyle = MOUTH_DK;
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = WHITE;
+    ctx.fillRect(-halfW, -16, halfW * 2, 18);
+    ctx.fillStyle = TONGUE;
+    ctx.beginPath();
+    ctx.arc(0, openH + 10, halfW * 0.56, Math.PI, 0);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (activeMode === 'talk_small_o') {
+    // Stylized rounded-diamond anime "o" syllable mouth (with teeth & tongue — NEVER a flat black oval!)
+    ctx.beginPath();
+    ctx.moveTo(-24, -10);
+    ctx.quadraticCurveTo(0, -22, 24, -10);
+    ctx.quadraticCurveTo(30, 12, 0, 32);
+    ctx.quadraticCurveTo(-30, 12, -24, -10);
+    ctx.closePath();
+    ctx.fillStyle = MOUTH_DK;
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = WHITE;
+    ctx.fillRect(-26, -22, 52, 15);
+    ctx.fillStyle = TONGUE;
+    ctx.beginPath();
+    ctx.arc(0, 34, 20, Math.PI, 0);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 7;
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (activeMode === 'talk_grit_f' || activeMode === 'furious_grit' || activeMode === 'strain_x_eyes' || activeMode === 'panic_sweat') {
+    // Stylized clenched white tooth bar with comic bite line!
+    ctx.beginPath();
+    ctx.moveTo(-50, -10);
+    ctx.quadraticCurveTo(0, -16, 50, -10);
+    ctx.quadraticCurveTo(54, 16, 44, 24);
+    ctx.quadraticCurveTo(0, 28, -44, 24);
+    ctx.quadraticCurveTo(-54, 16, -50, -10);
+    ctx.closePath();
+    ctx.fillStyle = WHITE;
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    // Center bite seam + vertical tooth ticks
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-44, 7);
+    ctx.lineTo(44, 7);
+    for (const tx of [-22, 0, 22]) {
+      ctx.moveTo(tx, -12);
+      ctx.lineTo(tx, 24);
+    }
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (activeMode === 'awkward_wavy' || activeMode === 'dizzy_spiral') {
+    // Wavy "~" cartoon mouth!
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(-44, 6);
+    ctx.quadraticCurveTo(-22, -12, 0, 6);
+    ctx.quadraticCurveTo(22, 24, 44, 4);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (activeMode === 'smug_half_lid' || activeMode === 'determined_glare' || activeMode === 'suspicious_squint') {
+    // Confident asymmetric smirk!
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(-40, 10);
+    ctx.quadraticCurveTo(8, 16, 46, -12);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (activeMode === 'deadpan_bored' || activeMode === 'sad_closed') {
+    // Flat / gentle frown line
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(-36, activeMode === 'sad_closed' ? 14 : 6);
+    ctx.quadraticCurveTo(0, activeMode === 'sad_closed' ? -4 : 6, 36, activeMode === 'sad_closed' ? 14 : 6);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  // Default warm confident anime smile ('happy_smile', 'shy_blush', etc.)
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(-44, -2);
+  ctx.quadraticCurveTo(0, 30, 44, -2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawEyebrows(ctx, expr, st, t) {
+  ctx.save();
+  ctx.strokeStyle = st.browCol || INK;
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+
+  const drawPair = (yOut, yIn, curve = 0) => {
+    // Left brow
+    ctx.beginPath();
+    ctx.moveTo(126, yOut);
+    ctx.quadraticCurveTo(176, (yOut + yIn) * 0.5 + curve, 224, yIn);
+    ctx.stroke();
+    // Right brow
+    ctx.beginPath();
+    ctx.moveTo(386, yOut);
+    ctx.quadraticCurveTo(336, (yOut + yIn) * 0.5 + curve, 288, yIn);
+    ctx.stroke();
+  };
+
+  switch (expr) {
+    case 'furious_grit':
+    case 'battle_roar':
+    case 'determined_glare':
+      drawPair(166, 204, -4);
+      break;
+    case 'smug_half_lid':
+    case 'evil_grin':
+      // Asymmetric cocky brow raise!
+      ctx.beginPath();
+      ctx.moveTo(126, 178); ctx.quadraticCurveTo(176, 168, 222, 192);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(386, 164); ctx.quadraticCurveTo(336, 152, 290, 176);
+      ctx.stroke();
+      break;
+    case 'shock_dot_eyes':
+    case 'panic_sweat':
+      drawPair(158, 148, -14);
+      break;
+    case 'crying_waterfall':
+    case 'sad_closed':
+    case 'awkward_wavy':
+      drawPair(194, 162, -6);
+      break;
+    case 'deadpan_bored':
+    case 'suspicious_squint':
+      drawPair(182, 186, 0);
+      break;
+    default:
+      drawPair(180, 176, -12);
+      break;
+  }
+  ctx.restore();
+}
+
+/**
+ * Draw full 512x512 expressive CahBoo Roblox-anime face onto `ctx`.
+ */
+export function drawComicFace(ctx, charKey, expr, t, opts = {}) {
+  const st = COMIC_FACE_STYLES[charKey] || COMIC_FACE_STYLES.gary;
+  const lookX = opts.lookX ?? 0;
+  const lookY = opts.lookY ?? 0;
+  const viseme = opts.viseme || 'closed';
+  const blinkPhase = opts.blinkPhase ?? 0;
+
+  // 1. Clean skin fill (keeps beveled sides & corners pure skin!)
+  ctx.fillStyle = st.skin;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Warm subtle cheek depth radial gradient
+  const fg = ctx.createRadialGradient(256, 270, 50, 256, 270, 250);
+  fg.addColorStop(0, 'rgba(255, 250, 240, 0.14)');
+  fg.addColorStop(1, 'rgba(180, 110, 80, 0.08)');
+  ctx.fillStyle = fg;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // 2. Soft anime blush ovals
+  const blushAlpha = (expr === 'shy_blush' || expr === 'joy_closed_eyes' || expr === 'crying_waterfall' || expr === 'proud_sparkle') ? 1.0 : 0.55;
+  ctx.save();
+  ctx.globalAlpha = blushAlpha;
+  ctx.fillStyle = st.blush;
+  ctx.beginPath(); ctx.ellipse(142, 314, 34, 18, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(370, 314, 34, 18, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // 3. Animated waterfall tears behind eyes if crying!
+  if (expr === 'crying_waterfall') {
+    drawWaterfallTears(ctx, 174, 248, t, -1);
+    drawWaterfallTears(ctx, 338, 248, t, 1);
+  }
+
+  // 4. Deterministic natural periodic blink (disabled on shock/crying/joy/strain/roar)
+  const noBlink = ['shock_dot_eyes', 'panic_sweat', 'crying_waterfall', 'joy_closed_eyes', 'strain_x_eyes', 'dizzy_spiral', 'battle_roar'].includes(expr);
+  const blinkCycle = (t + blinkPhase) % 3.4;
+  const isBlinking = !noBlink && blinkCycle > 3.24 && blinkCycle < 3.36;
+
+  // Map expression -> eye drawing mode
+  let eyeMode = 'normal';
+  if (expr === 'shock_dot_eyes' || expr === 'panic_sweat') eyeMode = 'dot_shock';
+  else if (expr === 'crying_waterfall' || expr === 'strain_x_eyes') eyeMode = 'strain_x';
+  else if (expr === 'joy_closed_eyes') eyeMode = 'joy_arc';
+  else if (expr === 'proud_sparkle') eyeMode = 'sparkle';
+  else if (expr === 'smug_half_lid' || expr === 'evil_grin') eyeMode = 'half_lid';
+  else if (expr === 'deadpan_bored') eyeMode = 'deadpan';
+  else if (expr === 'suspicious_squint') eyeMode = 'squint';
+  else if (expr === 'furious_grit' || expr === 'battle_roar' || expr === 'determined_glare') eyeMode = 'glare';
+  else if (expr === 'dizzy_spiral') eyeMode = 'dizzy';
+  else if (expr === 'sad_closed') eyeMode = 'sad_closed';
+
+  drawAnimeEye(ctx, 174, 252, st, eyeMode, t, -1, lookX, lookY, isBlinking);
+  drawAnimeEye(ctx, 338, 252, st, eyeMode, t, 1, lookX, lookY, isBlinking);
+
+  // 5. Expressive brows & subtle tiny anime nose tick
+  drawEyebrows(ctx, expr, st, t);
+  ctx.strokeStyle = 'rgba(120, 74, 48, 0.45)';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(254, 292);
+  ctx.lineTo(260, 304);
+  ctx.stroke();
+
+  // 6. Stylized Talking / Expression Mouth!
+  drawStylizedMouth(ctx, expr, viseme, t);
+
+  // 7. Animated Sweatdrops & Anger Vein accents
+  if (expr === 'panic_sweat' || expr === 'awkward_wavy' || expr === 'shock_dot_eyes') {
+    const dropSlide = ((t * 1.4) % 1.0) * 18;
+    drawSweatdrop(ctx, 412, 168 + dropSlide, 0.92);
+  }
+  if (expr === 'furious_grit' || expr === 'battle_roar') {
+    const pulse = 1.0 + Math.sin(t * 22.0) * 0.14;
+    drawAngerVein(ctx, 408, 164, pulse);
+  }
+}
+
+/**
+ * Bind a live 512x512 CanvasTexture directly onto a character's `*_HeadMesh`!
+ */
+export function attachComicFaceController(rig, charKey, blinkPhase = 0) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.flipY = false;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+
+  if (rig.headMesh && rig.headMesh.material) {
+    const mat = rig.headMesh.material.clone();
+    mat.map = tex;
+    mat.roughness = 0.44;
+    mat.metalness = 0.0;
+    mat.needsUpdate = true;
+    rig.headMesh.material = mat;
+  }
+
+  return {
+    canvas,
+    tex,
+    update(expr, t, opts = {}) {
+      drawComicFace(ctx, charKey, expr, t, { ...opts, blinkPhase });
+      tex.needsUpdate = true;
+    },
+    dispose() {
+      tex.dispose();
+    },
+  };
+}
