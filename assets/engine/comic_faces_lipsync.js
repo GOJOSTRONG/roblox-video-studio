@@ -363,37 +363,49 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
 }
 
 function drawStylizedMouth(ctx, expr, viseme, t) {
-  // Mouth centered around (256, 360) — strictly ZERO ugly plain black ovals!
+  // Mouth centered around (256, 360) — strictly ZERO ugly plain black ovals AND
+  // ZERO accidental drooping "sad curves" on happy/confident/normal talking lips!
   ctx.save();
   ctx.translate(256, 360);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  // Override with dynamic talking viseme when actively speaking!
+  const isSadMood = ['crying_waterfall', 'sad_closed', 'panic_sweat', 'shock_dot_eyes', 'strain_x_eyes'].includes(expr);
   const activeMode = viseme !== 'closed' ? `talk_${viseme}` : expr;
 
   if (activeMode === 'talk_wide_a_tongue' || activeMode === 'battle_roar' || activeMode === 'crying_waterfall' || activeMode === 'shock_dot_eyes') {
-    // Big expressive stylized D-shape anime mouth with upper white teeth bar & pink tongue!
-    const openH = activeMode === 'shock_dot_eyes' ? 54 : 62;
-    const halfW = activeMode === 'shock_dot_eyes' ? 40 : 58;
+    const halfW = (expr === 'shock_dot_eyes' || activeMode === 'shock_dot_eyes') ? 38 : 54;
+    const openH = (expr === 'shock_dot_eyes' || activeMode === 'shock_dot_eyes') ? 48 : 54;
+
     ctx.beginPath();
-    ctx.moveTo(-halfW, -14);
-    ctx.quadraticCurveTo(0, -24, halfW, -14);
-    ctx.bezierCurveTo(halfW + 4, openH * 0.65, halfW * 0.45, openH, 0, openH);
-    ctx.bezierCurveTo(-halfW * 0.45, openH, -halfW - 4, openH * 0.65, -halfW, -14);
+    if (isSadMood) {
+      // Intentional comic crying/shock arch ONLY when expression is actually sad/crying/shocked
+      ctx.moveTo(-halfW, 4);
+      ctx.quadraticCurveTo(0, -24, halfW, 4);
+      ctx.bezierCurveTo(halfW * 0.85, openH, halfW * 0.35, openH * 0.82, 0, openH * 0.78);
+      ctx.bezierCurveTo(-halfW * 0.35, openH * 0.82, -halfW * 0.85, openH, -halfW, 4);
+    } else {
+      // Clean confident/cheerful anime open D-mouth: corners LIFTED UP (zero sad droop!)
+      ctx.moveTo(-halfW, -16);
+      ctx.quadraticCurveTo(0, -4, halfW, -16);
+      ctx.bezierCurveTo(halfW * 0.94, openH * 0.72, halfW * 0.46, openH, 0, openH);
+      ctx.bezierCurveTo(-halfW * 0.46, openH, -halfW * 0.94, openH * 0.72, -halfW, -16);
+    }
     ctx.closePath();
     ctx.fillStyle = MOUTH_DK;
     ctx.fill();
 
     ctx.save();
     ctx.clip();
-    // Upper teeth band
-    ctx.fillStyle = WHITE;
-    ctx.fillRect(-halfW, -24, halfW * 2, 22);
-    // Pink tongue arc
+    // Thin crisp upper white teeth strip hugging top lip cleanly (never hides interior!)
+    if (!isSadMood) {
+      ctx.fillStyle = WHITE;
+      ctx.fillRect(-halfW, -20, halfW * 2, 16);
+    }
+    // Soft low pink tongue fill hugging lower mouth cleanly (no floating frown arch!)
     ctx.fillStyle = TONGUE;
     ctx.beginPath();
-    ctx.arc(0, openH + 6, halfW * 0.68, Math.PI, 0);
+    ctx.ellipse(0, openH - 2, halfW * 0.62, openH * 0.34, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
@@ -405,26 +417,36 @@ function drawStylizedMouth(ctx, expr, viseme, t) {
   }
 
   if (activeMode === 'talk_mid_e' || activeMode === 'evil_grin' || activeMode === 'proud_sparkle' || activeMode === 'joy_closed_eyes') {
-    // Bright anime D-grin / speech mouth (flat crisp top + white teeth + warm inner mouth!)
-    const halfW = 54;
-    const openH = activeMode === 'talk_mid_e' ? 38 : 42;
+    // Clean cheerful/confident anime talking D-smile: corners LIFTED UP cleanly!
+    const halfW = 50;
+    const openH = activeMode === 'talk_mid_e' ? 34 : 38;
     ctx.beginPath();
-    ctx.moveTo(-halfW, -8);
-    ctx.quadraticCurveTo(0, -14, halfW, -8);
-    ctx.quadraticCurveTo(halfW * 0.65, openH, 0, openH);
-    ctx.quadraticCurveTo(-halfW * 0.65, openH, -halfW, -8);
+    if (isSadMood) {
+      ctx.moveTo(-halfW * 0.85, 4);
+      ctx.quadraticCurveTo(0, -18, halfW * 0.85, 4);
+      ctx.quadraticCurveTo(0, openH * 0.85, -halfW * 0.85, 4);
+    } else {
+      ctx.moveTo(-halfW, -14);
+      ctx.quadraticCurveTo(0, -4, halfW, -14);
+      ctx.bezierCurveTo(halfW * 0.86, openH * 0.76, halfW * 0.42, openH, 0, openH);
+      ctx.bezierCurveTo(-halfW * 0.42, openH, -halfW * 0.86, openH * 0.76, -halfW, -14);
+    }
     ctx.closePath();
     ctx.fillStyle = MOUTH_DK;
     ctx.fill();
+
     ctx.save();
     ctx.clip();
-    ctx.fillStyle = WHITE;
-    ctx.fillRect(-halfW, -16, halfW * 2, 18);
+    if (!isSadMood) {
+      ctx.fillStyle = WHITE;
+      ctx.fillRect(-halfW, -18, halfW * 2, 13);
+    }
     ctx.fillStyle = TONGUE;
     ctx.beginPath();
-    ctx.arc(0, openH + 10, halfW * 0.56, Math.PI, 0);
+    ctx.ellipse(0, openH - 2, halfW * 0.56, openH * 0.36, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+
     ctx.strokeStyle = INK;
     ctx.lineWidth = 8;
     ctx.stroke();
@@ -433,53 +455,57 @@ function drawStylizedMouth(ctx, expr, viseme, t) {
   }
 
   if (activeMode === 'talk_small_o') {
-    // Stylized rounded-diamond anime "o" syllable mouth (with teeth & tongue — NEVER a flat black oval!)
+    // Clean smooth rounded anime "o" talking lip (balanced soft rounded contour — ZERO sad droop!)
+    const rw = 24;
+    const rh = 20;
     ctx.beginPath();
-    ctx.moveTo(-24, -10);
-    ctx.quadraticCurveTo(0, -22, 24, -10);
-    ctx.quadraticCurveTo(30, 12, 0, 32);
-    ctx.quadraticCurveTo(-30, 12, -24, -10);
+    ctx.moveTo(-rw, -8);
+    ctx.quadraticCurveTo(0, -10, rw, -8);
+    ctx.bezierCurveTo(rw + 4, rh * 0.75, rw * 0.55, rh + 6, 0, rh + 6);
+    ctx.bezierCurveTo(-rw * 0.55, rh + 6, -rw - 4, rh * 0.75, -rw, -8);
     ctx.closePath();
     ctx.fillStyle = MOUTH_DK;
     ctx.fill();
+
     ctx.save();
     ctx.clip();
     ctx.fillStyle = WHITE;
-    ctx.fillRect(-26, -22, 52, 15);
+    ctx.fillRect(-rw - 4, -14, (rw + 4) * 2, 9);
     ctx.fillStyle = TONGUE;
     ctx.beginPath();
-    ctx.arc(0, 34, 20, Math.PI, 0);
+    ctx.ellipse(0, rh + 2, rw * 0.62, 10, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 7.5;
     ctx.stroke();
     ctx.restore();
     return;
   }
 
   if (activeMode === 'talk_grit_f' || activeMode === 'furious_grit' || activeMode === 'strain_x_eyes' || activeMode === 'panic_sweat') {
-    // Stylized clenched white tooth bar with comic bite line!
+    // Clean clenched anime teeth bar (corners level/lifted unless sad/panic!)
+    const topMidY = isSadMood ? -14 : -6;
     ctx.beginPath();
-    ctx.moveTo(-50, -10);
-    ctx.quadraticCurveTo(0, -16, 50, -10);
-    ctx.quadraticCurveTo(54, 16, 44, 24);
-    ctx.quadraticCurveTo(0, 28, -44, 24);
-    ctx.quadraticCurveTo(-54, 16, -50, -10);
+    ctx.moveTo(-48, -12);
+    ctx.quadraticCurveTo(0, topMidY, 48, -12);
+    ctx.quadraticCurveTo(52, 14, 42, 22);
+    ctx.quadraticCurveTo(0, 26, -42, 22);
+    ctx.quadraticCurveTo(-52, 14, -48, -12);
     ctx.closePath();
     ctx.fillStyle = WHITE;
     ctx.fill();
     ctx.strokeStyle = INK;
     ctx.lineWidth = 8;
     ctx.stroke();
-    // Center bite seam + vertical tooth ticks
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(-44, 7);
-    ctx.lineTo(44, 7);
-    for (const tx of [-22, 0, 22]) {
-      ctx.moveTo(tx, -12);
-      ctx.lineTo(tx, 24);
+    ctx.moveTo(-42, 6);
+    ctx.lineTo(42, 6);
+    for (const tx of [-20, 0, 20]) {
+      ctx.moveTo(tx, -10);
+      ctx.lineTo(tx, 22);
     }
     ctx.stroke();
     ctx.restore();
