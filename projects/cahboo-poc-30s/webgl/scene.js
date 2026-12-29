@@ -310,11 +310,13 @@ function buildAtticWorkshopArchitecture() {
     return m;
   };
 
-  // Back wall left, right, lower sill apron, upper header (leaves gothic window bay wide open!)
+  // Back wall left, right, lower sill apron, upper header + airtight attic ridge gable (sky ONLY shows through gothic window!)
   addBox(5.4, 8.6, 0.45, -4.3, 4.3, -6.5, plasterMat);
   addBox(5.4, 8.6, 0.45,  4.3, 4.3, -6.5, plasterMat);
   addBox(3.4, 1.55, 0.45, 0.0, 0.77, -6.5, plasterMat);
   addBox(3.6, 3.0, 0.45,  0.0, 7.1, -6.5, plasterMat);
+  addBox(14.2, 4.2, 0.48, 0.0, 9.8, -6.5, darkOak);
+  addBox(14.2, 1.2, 18.0, 0.0, 10.1, 1.5, darkOak);
 
   // Side & Front Attic Walls (keeps 360-deg reverse angles richly enclosed, front wall at z=+11.2 for wide shots!)
   addBox(0.45, 8.6, 18.0, -6.8, 4.3, 2.3, plasterMat);
@@ -669,9 +671,9 @@ async function init() {
     orbitRunes.push(r);
   }
 
-  // Colossal 5-Layer 3D Nested Conical Arcane Tunnel Shield stopping Briggs' Greatsword!
-  const giantShield = createNestedArcaneBarrier({ radius: 3.15, primary: '#ffe066', secondary: '#5cecff' });
-  giantShield.group.position.set(1.05, 3.15, 0.12);
+  // Colossal 5-Layer 3D Nested Conical Arcane Tunnel Shield stopping Briggs' Greatsword (clear of Briggs' face!)
+  const giantShield = createNestedArcaneBarrier({ radius: 2.65, primary: '#ffe066', secondary: '#5cecff' });
+  giantShield.group.position.set(0.88, 3.05, 0.10);
   giantShield.group.rotation.y = Math.PI * 0.44;
   scene.add(giantShield.group);
 
@@ -910,11 +912,11 @@ async function init() {
       orbitRunes[i].update(t + i * 0.4, riU > 0.01 ? 0.95 : 0, pop, i % 2 === 0 ? 1.1 : -1.25);
     }
 
-    // Giant Vertical Arcane Barrier positioned cleanly at x=+1.10 between Gary (-0.45) & Briggs (+2.25)!
+    // Giant 5-Layer 3D Nested Arcane Barrier positioned cleanly at x=+0.88 between Gary (-0.45) & Briggs (+2.25)!
     const shieldIn = clamp((t - (T.t_drop_start - 0.06)) / 0.16, 0, 1);
     const shieldOut = 1.0 - smoothstep(T.t_clash + 1.55, T.t_clash + 2.1, t);
     const shieldVis = shieldIn * shieldOut;
-    giantShield.group.position.set(1.10, 3.05, 0.10);
+    giantShield.group.position.set(0.88, 3.05, 0.10);
     giantShield.group.rotation.y = Math.PI * 0.46;
     giantShield.update(t, shieldVis * 0.98, 0.15 + 0.85 * snapBack(shieldIn, 1.45), 1.4);
 

@@ -269,19 +269,19 @@ export function createNestedArcaneBarrier(opts = {}) {
     return { mesh, geo, mat, spd: sp.spd, baseOp: sp.op };
   });
 
-  // Subtle translucent energy dome rim connecting the 5 rings in 3D space
-  const domeGeo = new THREE.SphereGeometry(maxRadius * 0.88, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.48);
+  // Subtle shallow energy dome rim connecting the 5 rings (kept tight so it never slices neighboring faces!)
+  const domeGeo = new THREE.SphereGeometry(maxRadius * 0.62, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.30);
   domeGeo.rotateX(Math.PI * 0.5);
   const domeMat = new THREE.MeshBasicMaterial({
     color: '#68eeff',
     transparent: true,
-    opacity: 0.14,
+    opacity: 0.12,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
   const domeMesh = new THREE.Mesh(domeGeo, domeMat);
-  domeMesh.position.z = -0.35;
+  domeMesh.position.z = -0.55;
   group.add(domeMesh);
 
   return {
