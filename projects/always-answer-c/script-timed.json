@@ -15,8 +15,9 @@
     {
       "id": "s01_hook",
       "speaker": "narrator",
+      "tempo": 1.52,
       "text": "Ten out of ten — every single answer Letter C! The whole class lost their minds, until growing up showed us what we really lost.",
-      "pause_after": 0.24
+      "pause_after": 0.20
     },
     {
       "id": "s02_setup",

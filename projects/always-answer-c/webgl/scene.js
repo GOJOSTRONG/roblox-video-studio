@@ -1,0 +1,1681 @@
+// ============================================================================
+// Purrfect Squad — "We Always Answered Letter C… Until Growing Up Hit" (v14)
+// ============================================================================
+// ZERO MAGIC! Pure nostalgic childhood classroom comedy -> growing-up twist:
+//   - Best Friend: Mermer (`mermer_school_r6pro.glb`) + Gary, Briggs, Ms. Clara
+//   - 7 Cycles-Baked Blender 5.3.1 School Hero Props (`minY == 0.0000`)
+//   - ZERO FLOATING PROPS & ZERO COLLISIONS:
+//       * FloorY = 0.000 | ChairSeatTopY = 1.040 | DeskUndersideY = 2.080 | DeskTopY = 2.240
+//       * Automated 240-frame Box3 Grounding & Collision Auditor in Gate 2A!
+//   - SNAPPY MILLISECOND ACTION (NO SLOW-MO!):
+//       * 60-140ms snapBack pops + stylized anime smear-arc trails for fast skips
+//       * Hyper-detailed live pixel-by-pixel graphite writing synced to pencil tip
+//       * True ballistic gravity on snapped pencil halves & pink eraser crumbs!
+// ============================================================================
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+import { setupStudioIBL, applyAnimeRimLight, createVolumetricGodRay } from '/assets/vfx/v12_shader_vfx.js';
+import {
+  bindR6ProRig,
+  applyR6CartoonPose,
+  evalSpeechActivity,
+  attachPropToHand,
+  snapBack,
+} from '/assets/engine/r6_cartoon_acting.js';
+import {
+  attachComicFaceController,
+  evalLipSyncViseme,
+} from '/assets/engine/comic_faces_lipsync.js';
+import {
+  drawComicOverlay2D,
+} from '/assets/vfx/arcane_comic_vfx.js';
+
+const W = 1080;
+const H = 1920;
+const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => {
+  const u = clamp((x - e0) / Math.max(1e-6, e1 - e0), 0, 1);
+  return u * u * (3 - 2 * u);
+};
+const hash1 = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+};
+
+// EXACT PHYSICAL CONTACT CONSTANTS (matched to Blender 5.3.1 baked props & R6-Pro rig!)
+const FLOOR_Y = 0.0;
+const CHAIR_SEAT_Y = 1.040;
+const DESK_UNDERSIDE_Y = 2.080;
+const DESK_TOP_Y = 2.240;
+const PAPER_Y = 2.246;
+const DESK_Z_OFFSET = 1.42; // Desk center = studentZ + 1.42 -> 0.12m chest clearance!
+
+const params = new URLSearchParams(window.location.search);
+const GL_SCALE = clamp(parseFloat(params.get('glscale') || '1.0'), 0.4, 1.0);
+const FAST_SHADOW = params.get('fastshadow') === '1';
+
+const outCanvas = document.getElementById('out');
+const outCtx = outCanvas.getContext('2d');
+const glW = Math.round(W * GL_SCALE);
+const glH = Math.round(H * GL_SCALE);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: false,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance',
+});
+renderer.setSize(glW, glH, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.04;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#242b38');
+scene.fog = new THREE.FogExp2('#242b38', 0.011);
+
+const camera = new THREE.PerspectiveCamera(54, W / H, 0.12, 180);
+
+setupStudioIBL(renderer, scene, { intensity: 0.34 });
+const composer = new EffectComposer(renderer);
+composer.setSize(glW, glH);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(glW, glH), 0.18, 0.32, 0.96);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+// ============================================================================
+// 1. PROCEDURAL CLASSROOM TEXTURES (FLOOR, WALLS, LIVE CHALKBOARD & LIVE QUIZ!)
+// ============================================================================
+
+function makeClassroomFloorTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 1024;
+  const ctx = c.getContext('2d');
+  // Warm polished maple schoolhouse parquet planks
+  ctx.fillStyle = '#8b643c';
+  ctx.fillRect(0, 0, 1024, 1024);
+  const rows = 20;
+  const rh = 1024 / rows;
+  for (let r = 0; r < rows; r++) {
+    const sh = ((r * 37) % 15) - 7;
+    ctx.fillStyle = `rgb(${134 + sh}, ${96 + Math.round(sh * 0.7)}, ${60 + Math.round(sh * 0.5)})`;
+    ctx.fillRect(0, r * rh + 2, 1024, rh - 3);
+    ctx.fillStyle = 'rgba(42, 24, 12, 0.25)';
+    ctx.fillRect(0, r * rh, 1024, 2);
+    const off = (r % 2) * 160 + ((r * 59) % 110);
+    for (let x = off; x < 1024; x += 280) ctx.fillRect(x, r * rh, 3, rh);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  return tex;
+}
+
+function makeClassroomWallTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  // Upper warm cream school plaster + lower sage-oak wainscoting rail!
+  const g = ctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0.0, '#d8cfb8');
+  g.addColorStop(0.64, '#c7bca2');
+  g.addColorStop(0.65, '#6e4e34');
+  g.addColorStop(0.69, '#563c26');
+  g.addColorStop(1.0, '#442e1d');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  // Subtle vertical wainscoting slats
+  ctx.strokeStyle = 'rgba(28, 16, 8, 0.24)';
+  ctx.lineWidth = 3;
+  for (let x = 0; x < 512; x += 32) {
+    ctx.beginPath(); ctx.moveTo(x, 345); ctx.lineTo(x, 512); ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  return tex;
+}
+
+function makeSchoolSkyTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0.0, '#3a82d8');
+  g.addColorStop(0.45, '#7ec4f8');
+  g.addColorStop(0.80, '#d8f0ff');
+  g.addColorStop(1.0, '#ffeab0');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+  for (const [cx, cy, r] of [[110, 210, 44], [156, 202, 58], [206, 214, 42], [350, 175, 48], [398, 168, 56]]) {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  }
+  // Schoolyard treetops along bottom edge
+  ctx.fillStyle = '#3c7a42';
+  for (let x = 20; x < 520; x += 72) {
+    ctx.beginPath(); ctx.arc(x, 470, 58, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeChalkboardSlide(header, lines, accent = '#ffe478') {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#1b3a2e';
+  ctx.fillRect(0, 0, 1024, 512);
+  const g = ctx.createRadialGradient(512, 256, 40, 512, 256, 560);
+  g.addColorStop(0, 'rgba(230, 252, 240, 0.10)');
+  g.addColorStop(1, 'rgba(8, 22, 16, 0.28)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  // Wooden chalk tray shadow & crisp header
+  ctx.fillStyle = accent;
+  ctx.font = 'bold 62px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(header, 512, 92);
+
+  ctx.strokeStyle = 'rgba(255, 248, 215, 0.65)';
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(90, 118); ctx.lineTo(934, 118); ctx.stroke();
+
+  ctx.fillStyle = '#f5f8ee';
+  ctx.font = 'bold 44px sans-serif';
+  ctx.textAlign = 'left';
+  for (let i = 0; i < lines.length; i++) {
+    ctx.fillText(lines[i], 110, 195 + i * 74);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Live Pixel-By-Pixel Quiz Sheet Renderer (traces real graphite C's, pink smudges & honest essay lines!)
+function createLiveQuizSheet() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 640;
+  const ctx = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+
+  let lastKey = '';
+  function draw(state) {
+    // Quantize progress to 0.04 steps so Canvas2D only repaints when ink visibly advances!
+    const qProg = Math.round((state.progress || 0) * 25) / 25;
+    const key = `${state.mode}|${qProg}|${state.stamp ? 1 : 0}|${state.smudge ? 1 : 0}`;
+    if (key === lastKey) return;
+    lastKey = key;
+
+    // Cream ruled notebook paper
+    ctx.fillStyle = '#faf6ea';
+    ctx.fillRect(0, 0, 512, 640);
+    ctx.strokeStyle = '#c4d8ec';
+    ctx.lineWidth = 2;
+    for (let y = 110; y < 610; y += 44) {
+      ctx.beginPath(); ctx.moveTo(24, y); ctx.lineTo(488, y); ctx.stroke();
+    }
+    ctx.strokeStyle = '#e89aa6';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(74, 20); ctx.lineTo(74, 620); ctx.stroke();
+
+    if (state.mode === 'essay') {
+      ctx.fillStyle = '#1b2232';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('FINAL EXAM — ESSAY', 274, 62);
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillStyle = '#5a222a';
+      ctx.fillText('NO MULTIPLE CHOICE. SHOW YOUR WORK.', 274, 96);
+
+      // Live honest handwritten answer lines drawn pixel-by-pixel in finale!
+      if (qProg > 0.01) {
+        const lines = [
+          '1. Step one: solve for x first...',
+          '2. Because real knowledge stays...',
+          '3. No shortcuts, honest work!',
+        ];
+        ctx.fillStyle = '#263042';
+        ctx.font = 'italic bold 26px sans-serif';
+        ctx.textAlign = 'left';
+        const totalChars = lines.join('').length;
+        let remain = Math.floor(qProg * totalChars);
+        for (let i = 0; i < lines.length && remain > 0; i++) {
+          const slice = lines[i].slice(0, remain);
+          ctx.fillText(slice, 92, 186 + i * 88);
+          remain -= lines[i].length;
+        }
+      }
+    } else {
+      ctx.fillStyle = '#1d2436';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.mode === 'tf' ? 'POP QUIZ (T / F)' : 'CLASS POP QUIZ', 272, 64);
+
+      const rows = 5;
+      ctx.font = 'bold 30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let r = 0; r < rows; r++) {
+        const ry = 152 + r * 86;
+        ctx.fillStyle = '#242b3c';
+        ctx.fillText(`${r + 1}.`, 48, ry);
+        const opts = state.mode === 'tf' ? ['T', 'F'] : ['A', 'B', 'C', 'D'];
+        for (let j = 0; j < opts.length; j++) {
+          const ox = 142 + j * 94;
+          ctx.strokeStyle = '#384258';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(ox, ry, 24, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#2a3244';
+          ctx.fillText(opts[j], ox, ry + 2);
+        }
+
+        // Live animated graphite circles drawn right under the moving #2 pencil tip!
+        const rowProg = clamp(qProg * rows - r, 0, 1);
+        if (rowProg > 0.02) {
+          const cx = state.mode === 'tf' ? 330 : 330; // Column C!
+          if (state.mode === 'tf') {
+            // Mermer's hilarious hand-drawn "(C)" next to T/F!
+            ctx.strokeStyle = '#2e3444';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(cx, ry, 25, 0, rowProg * Math.PI * 2); ctx.stroke();
+            if (rowProg > 0.5) {
+              ctx.fillStyle = '#242a38';
+              ctx.fillText('C', cx, ry + 2);
+            }
+          } else if (state.smudge && (r === 1 || r === 3)) {
+            // CLUE 2 & FLASHBACK: Pink eraser smudge over C + freshly written B/A!
+            ctx.fillStyle = 'rgba(246, 152, 174, 0.42)';
+            ctx.beginPath(); ctx.ellipse(cx, ry, 34, 22, -0.15, 0, Math.PI * 2); ctx.fill();
+            // Tiny pink eraser crumb dots right on paper
+            ctx.fillStyle = '#f28ca6';
+            ctx.fillRect(cx + 22, ry - 14, 7, 5);
+            ctx.fillRect(cx - 28, ry + 12, 6, 4);
+            // Newly fixed correct letter!
+            const fixX = r === 1 ? 142 : 236; // A or B!
+            ctx.strokeStyle = '#1d2230';
+            ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.arc(fixX, ry, 25, 0, Math.PI * 2); ctx.stroke();
+          } else {
+            // Crisp dark graphite circle around C!
+            ctx.strokeStyle = '#1e222e';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.arc(cx, ry, 26, -Math.PI * 0.5, -Math.PI * 0.5 + rowProg * Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Giant Red Teacher "10 / 10" Stamp!
+      if (state.stamp) {
+        ctx.save();
+        ctx.translate(362, 114);
+        ctx.rotate(-0.18);
+        ctx.strokeStyle = '#dc1f32';
+        ctx.lineWidth = 7;
+        ctx.strokeRect(-102, -40, 204, 80);
+        ctx.fillStyle = '#dc1f32';
+        ctx.font = 'bold 54px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('10 / 10', 0, 2);
+        ctx.restore();
+      }
+    }
+    tex.needsUpdate = true;
+  }
+
+  draw({ mode: 'quiz', progress: 1, stamp: true, smudge: false });
+  return { tex, draw };
+}
+
+// ============================================================================
+// 2. SUNLIT CLASSROOM -> COOL DUSK EXAM HALL ARCHITECTURE (ZERO MAGIC!)
+// ============================================================================
+
+function buildClassroomArchitecture() {
+  const grp = new THREE.Group();
+  const wallMat = new THREE.MeshStandardMaterial({ map: makeClassroomWallTexture(), roughness: 0.84 });
+  const trimWood = new THREE.MeshStandardMaterial({ color: '#4c3220', roughness: 0.62 });
+  const ceilingMat = new THREE.MeshStandardMaterial({ color: '#e6e0d2', roughness: 0.88 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: '#d8a846', metalness: 0.85, roughness: 0.28 });
+
+  // 1. Polished Maple Classroom Floor (EXACT FloorY = 0.0000!)
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(18, 18),
+    new THREE.MeshStandardMaterial({ map: makeClassroomFloorTexture(), roughness: 0.48, metalness: 0.04 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  grp.add(floor);
+
+  const addBox = (w, h, d, x, y, z, mat) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.receiveShadow = true;
+    m.castShadow = false;
+    grp.add(m);
+    return m;
+  };
+
+  // Back Chalkboard Wall (Z = -6.50, inner face at Z = -6.28), Ceiling & Front Wall (Z = +11.6)
+  addBox(16.0, 9.2, 0.44, 0.0, 4.6, -6.50, wallMat);
+  addBox(16.0, 9.2, 0.44, 0.0, 4.6,  11.60, wallMat);
+  addBox(16.0, 0.5, 18.6, 0.0, 9.2,  2.55, ceilingMat);
+
+  // Left Wall with TWO Tall Sunlit Schoolyard Window Cutouts (open Z in [-4.5..-1.0] & [+0.4..+3.9], Y in [2.2..7.0]!)
+  addBox(0.44, 9.2, 2.2, -7.2, 4.6, -5.6, wallMat);
+  addBox(0.44, 9.2, 1.4, -7.2, 4.6, -0.3, wallMat);
+  addBox(0.44, 9.2, 7.8, -7.2, 4.6,  7.8, wallMat);
+  addBox(0.44, 2.2, 9.0, -7.2, 1.1, -0.3, wallMat);
+  addBox(0.44, 2.4, 9.0, -7.2, 8.2, -0.3, wallMat);
+  // Crisp white classroom window mullions framing the daylight!
+  const mullMat = new THREE.MeshStandardMaterial({ color: '#ece7da', roughness: 0.55 });
+  for (const wz of [-2.75, 2.15]) {
+    addBox(0.18, 4.9, 0.14, -7.02, 4.6, wz, mullMat);
+    addBox(0.18, 0.14, 3.6, -7.02, 4.6, wz, mullMat);
+    addBox(0.32, 0.18, 3.7, -7.00, 2.2, wz, trimWood);
+  }
+  // Right Solid Classroom Wall (bulletin board + shelves)
+  addBox(0.44, 9.2, 18.6, 7.2, 4.6, 2.55, wallMat);
+
+  // Outside Sky + Schoolyard Trees Plane right outside left windows (morphs golden -> cool dusk -> sunrise!)
+  const skyMat = new THREE.MeshBasicMaterial({ map: makeSchoolSkyTexture(), color: '#ffffff', fog: false });
+  const skyPlane = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), skyMat);
+  skyPlane.position.set(-14.5, 4.8, 0.0);
+  skyPlane.rotation.y = Math.PI * 0.5;
+  grp.add(skyPlane);
+
+  // GIANT FRONT CLASSROOM CHALKBOARD mounted flush on BackWallZ = -6.26!
+  addBox(8.8, 3.6, 0.16, 0.5, 4.55, -6.26, trimWood);
+  addBox(9.0, 0.18, 0.34, 0.5, 2.74, -6.16, trimWood); // Chalk tray ledge!
+
+  // CLASSIC ROUND WALL CLOCK mounted flush on BackWallZ = -6.24 (above left side of chalkboard!)
+  const clockGrp = new THREE.Group();
+  clockGrp.position.set(-4.85, 6.45, -6.24);
+  const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.08, 12, 32), trimWood);
+  const clockFace = new THREE.Mesh(
+    new THREE.CircleGeometry(0.68, 32),
+    new THREE.MeshStandardMaterial({ color: '#faf6eb', roughness: 0.55 })
+  );
+  clockFace.position.z = 0.01;
+  // 12 crisp hour tick marks
+  const tickMat = new THREE.MeshBasicMaterial({ color: '#1a1e28' });
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const tk = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.02), tickMat);
+    tk.position.set(Math.sin(a) * 0.56, Math.cos(a) * 0.56, 0.025);
+    tk.rotation.z = -a;
+    clockGrp.add(tk);
+  }
+  const hourPivot = new THREE.Group();
+  hourPivot.position.z = 0.04;
+  const hHand = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.36, 0.02), tickMat);
+  hHand.position.y = 0.16;
+  hourPivot.add(hHand);
+
+  const minPivot = new THREE.Group();
+  minPivot.position.z = 0.06;
+  const mHand = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.52, 0.02), new THREE.MeshBasicMaterial({ color: '#d42636' }));
+  mHand.position.y = 0.24;
+  minPivot.add(mHand);
+
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 14), brassMat);
+  pin.rotation.x = Math.PI * 0.5;
+  pin.position.z = 0.07;
+
+  clockGrp.add(clockRim, clockFace, hourPivot, minPivot, pin);
+  grp.add(clockGrp);
+
+  scene.add(grp);
+  return { grp, skyMat, hourPivot, minPivot };
+}
+
+// ============================================================================
+// 3. CLASSROOM LIGHTING (WARM SUNLIT AFTERNOON -> COOL DUSK -> GOLDEN SUNRISE!)
+// ============================================================================
+
+const hemiLight = new THREE.HemisphereLight('#fff2d6', '#3a3444', 0.42);
+scene.add(hemiLight);
+
+const windowKey = new THREE.DirectionalLight('#ffe4b0', 2.25);
+windowKey.position.set(-10.5, 9.2, 1.5);
+windowKey.castShadow = true;
+windowKey.shadow.mapSize.set(FAST_SHADOW ? 1024 : 2048, FAST_SHADOW ? 1024 : 2048);
+windowKey.shadow.camera.near = 1.0;
+windowKey.shadow.camera.far = 32.0;
+windowKey.shadow.camera.left = -10.5;
+windowKey.shadow.camera.right = 10.5;
+windowKey.shadow.camera.top = 10.5;
+windowKey.shadow.camera.bottom = -10.5;
+windowKey.shadow.bias = -0.0005;
+windowKey.shadow.normalBias = 0.04;
+scene.add(windowKey);
+
+const faceFill = new THREE.DirectionalLight('#fff0dc', 0.52);
+faceFill.position.set(2.0, 5.8, 9.5);
+scene.add(faceFill);
+
+const overheadLamp = new THREE.PointLight('#ffebd0', 1.6, 18, 1.35);
+overheadLamp.position.set(0.0, 8.2, 0.5);
+scene.add(overheadLamp);
+
+// Soft golden classroom sunbeams streaming diagonally from left windows!
+const sunBeam1 = createVolumetricGodRay({ color: '#ffe8a8', radiusTop: 0.9, radiusBottom: 2.8, height: 11.5, opacity: 0.12 });
+sunBeam1.mesh.position.set(-3.2, 4.2, -1.8);
+sunBeam1.mesh.rotation.set(0.10, 0.0, -0.58);
+scene.add(sunBeam1.mesh);
+
+const sunBeam2 = createVolumetricGodRay({ color: '#fff2c4', radiusTop: 0.85, radiusBottom: 2.6, height: 11.5, opacity: 0.11 });
+sunBeam2.mesh.position.set(-3.0, 4.2, 2.2);
+sunBeam2.mesh.rotation.set(0.08, 0.0, -0.58);
+scene.add(sunBeam2.mesh);
+
+// ============================================================================
+// 4. BALLISTIC PHYSICS HELPERS & CLEAN CAPTIONS
+// ============================================================================
+
+const loader = new GLTFLoader();
+const loadGLB = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+
+function cloneProp(glbScene, castSh = true) {
+  const obj = glbScene.clone(true);
+  obj.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = castSh;
+      o.receiveShadow = true;
+      if (o.material && o.material.isMeshStandardMaterial) o.material.aoMapIntensity = 0.85;
+    }
+  });
+  return obj;
+}
+
+// Ballistic Pink Eraser Shavings (`InstancedMesh`) launching cleanly & settling flush at Y = PAPER_Y!
+function createPinkEraserCrumbs(count = 28) {
+  const geo = new THREE.BoxGeometry(0.045, 0.022, 0.035);
+  const mat = new THREE.MeshStandardMaterial({ color: '#f68ca8', roughness: 0.72 });
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.frustumCulled = false;
+  const seeds = [];
+  for (let i = 0; i < count; i++) {
+    const a = hash1(i * 5.3) * Math.PI * 2;
+    const sp = 0.35 + hash1(i * 7.9) * 0.95;
+    seeds.push({
+      vx: Math.cos(a) * sp,
+      vy: 0.55 + hash1(i * 11.1) * 0.85,
+      vz: Math.sin(a) * sp,
+      delay: hash1(i * 13.7) * 0.65,
+      rot: hash1(i * 17.3) * Math.PI * 2,
+      sc: 0.7 + hash1(i * 19.1) * 0.8,
+    });
+  }
+  const dummy = new THREE.Object3D();
+  return {
+    mesh,
+    update(age, origin) {
+      if (age < 0) { mesh.visible = false; return; }
+      mesh.visible = true;
+      for (let i = 0; i < count; i++) {
+        const s = seeds[i];
+        const dt = age - s.delay;
+        if (dt < 0) {
+          dummy.scale.setScalar(0.0001);
+        } else {
+          // Real ballistic gravity clamped strictly at PAPER_Y (never sinks through desk!)
+          const tFlight = Math.min(dt, (s.vy + Math.sqrt(s.vy * s.vy)) / 9.81);
+          const yRaw = PAPER_Y + 0.02 + s.vy * dt - 4.905 * dt * dt;
+          const settled = yRaw <= PAPER_Y + 0.012;
+          const tMove = settled ? tFlight : dt;
+          dummy.position.set(
+            origin.x + s.vx * tMove * 0.62,
+            Math.max(PAPER_Y + 0.012, yRaw),
+            origin.z + s.vz * tMove * 0.62
+          );
+          dummy.rotation.set(settled ? 0 : dt * 9, s.rot + tMove * 4, settled ? 0 : dt * 7);
+          dummy.scale.setScalar(s.sc);
+        }
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    },
+  };
+}
+
+// Ballistic 2-Half Snapped Yellow Pencil obeying real gravity & settling flat at DeskTopY = 2.240!
+function createBallisticSnappedPencil() {
+  const grp = new THREE.Group();
+  const yMat = new THREE.MeshStandardMaterial({ color: '#f4be22', roughness: 0.30 });
+  const wMat = new THREE.MeshStandardMaterial({ color: '#dab080', roughness: 0.60 });
+  const pMat = new THREE.MeshStandardMaterial({ color: '#f2829a', roughness: 0.68 });
+  const halfL = new THREE.Group();
+  const sL = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.46, 6), yMat);
+  sL.rotation.z = Math.PI * 0.5;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.044, 0.14, 12), wMat);
+  tip.rotation.z = Math.PI * 0.5;
+  tip.position.x = -0.30;
+  halfL.add(sL, tip);
+
+  const halfR = new THREE.Group();
+  const sR = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.46, 6), yMat);
+  sR.rotation.z = Math.PI * 0.5;
+  const er = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.10, 14), pMat);
+  er.rotation.z = Math.PI * 0.5;
+  er.position.x = 0.28;
+  halfR.add(sR, er);
+
+  grp.add(halfL, halfR);
+  scene.add(grp);
+
+  function evalHalf(h, age, ox, oy, oz, vx, vy, vz, spinZ) {
+    // True ballistic fall + 1 damped bounce onto exact DESK_TOP_Y + 0.045!
+    const restY = DESK_TOP_Y + 0.045;
+    const tHit = (vy + Math.sqrt(vy * vy + 2 * 9.81 * Math.max(0.01, oy - restY))) / 9.81;
+    if (age < tHit) {
+      h.position.set(ox + vx * age, oy + vy * age - 4.905 * age * age, oz + vz * age);
+      h.rotation.set(0, age * 2.4, spinZ * age);
+    } else {
+      const bAge = age - tHit;
+      const vImpact = 9.81 * tHit - vy;
+      const vBounce = vImpact * 0.26;
+      const tBounce = (2 * vBounce) / 9.81;
+      const y = bAge < tBounce ? restY + vBounce * bAge - 4.905 * bAge * bAge : restY;
+      const tSlide = Math.min(bAge, 0.35);
+      h.position.set(ox + vx * (tHit + tSlide * 0.35), Math.max(restY, y), oz + vz * (tHit + tSlide * 0.35));
+      h.rotation.set(0, tHit * 2.4 + tSlide * 0.6, bAge < tBounce ? spinZ * tHit * 0.3 : 0);
+    }
+  }
+
+  return {
+    grp, halfL, halfR,
+    update(age, origin) {
+      if (age < 0 || age > 4.0) { grp.visible = false; return; }
+      grp.visible = true;
+      evalHalf(halfL, age, origin.x - 0.14, origin.y, origin.z, -0.78, 0.95, 0.18,  8.5);
+      evalHalf(halfR, age, origin.x + 0.14, origin.y, origin.z,  0.78, 1.05, 0.12, -9.2);
+    },
+  };
+}
+
+// Hinged Opening Hardcover Textbook for Finale (spine locked solidly at DeskTopY = 2.240!)
+function createHingedTextbook() {
+  const grp = new THREE.Group();
+  const covMat = new THREE.MeshStandardMaterial({ color: '#244b94', roughness: 0.62 });
+  const pgMat = new THREE.MeshStandardMaterial({ color: '#f4ecd8', roughness: 0.78 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: '#eec442', metalness: 0.84, roughness: 0.26 });
+
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.035, 1.08), covMat);
+  bot.position.set(0.43, 0.018, 0);
+  const pages = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.12, 1.02), pgMat);
+  pages.position.set(0.43, 0.095, 0);
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.19, 1.08), covMat);
+  spine.position.set(0.0, 0.095, 0);
+
+  const topPivot = new THREE.Group();
+  topPivot.position.set(0.0, 0.17, 0.0);
+  const topCov = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.035, 1.08), covMat);
+  topCov.position.set(0.43, 0.0, 0.0);
+  const emb = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.012, 0.22), goldMat);
+  emb.position.set(0.43, 0.022, -0.18);
+  topPivot.add(topCov, emb);
+
+  grp.add(bot, pages, spine, topPivot);
+  grp.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return { grp, topPivot };
+}
+
+const SPEAKER_ACCENT = {
+  narrator: '#ffe159',
+  gary:     '#66eaff',
+  mermer:   '#ff9e42',
+  briggs:   '#d48aff',
+  clara:    '#78f2a8',
+};
+
+function buildCaptionChunks(words) {
+  const chunks = [];
+  let cur = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const prev = cur[cur.length - 1];
+    const speakerFlip = prev && prev.speaker !== w.speaker;
+    const punctBreak = prev && /[.!?]$/.test(prev.text || '');
+    const curChars = cur.reduce((acc, x) => acc + (x.text || '').length, 0);
+    const tooLong = cur.length >= 2 && (curChars + (w.text || '').length > 18 || (w.text || '').length >= 9);
+    if (cur.length >= 3 || tooLong || speakerFlip || punctBreak) {
+      if (cur.length) chunks.push(cur);
+      cur = [w];
+    } else {
+      cur.push(w);
+    }
+  }
+  if (cur.length) chunks.push(cur);
+  return chunks;
+}
+
+function drawCaptions2D(ctx, t, chunks) {
+  for (let i = 0; i < chunks.length; i++) {
+    const ch = chunks[i];
+    const c0 = ch[0].start - 0.04;
+    const c1 = ch[ch.length - 1].end + 0.14;
+    if (t < c0 || t > c1) continue;
+
+    ctx.save();
+    ctx.font = '900 62px "Lilita One", "Impact", "Arial Black", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    const gap = 44;
+    const widths = ch.map((w) => ctx.measureText((w.text || '').toUpperCase()).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, ch.length - 1);
+    const fitScale = totalW > W * 0.88 ? (W * 0.88) / totalW : 1.0;
+
+    ctx.translate(W * 0.5, H * 0.79);
+    ctx.scale(fitScale, fitScale);
+    let x = -totalW * 0.5;
+
+    for (let j = 0; j < ch.length; j++) {
+      const w = ch[j];
+      const txt = (w.text || '').toUpperCase();
+      const active = t >= w.start - 0.03 && t <= w.end + 0.05;
+      const sc = active ? 1.08 : 1.0;
+      const accent = SPEAKER_ACCENT[w.speaker] || '#ffe159';
+
+      ctx.save();
+      ctx.translate(x + widths[j] * 0.5, 0);
+      ctx.scale(sc, sc);
+      ctx.textAlign = 'center';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 17;
+      ctx.strokeStyle = '#100c18';
+      ctx.strokeText(txt, 0, 0);
+      ctx.fillStyle = active ? accent : '#ffffff';
+      ctx.fillText(txt, 0, 0);
+      ctx.restore();
+
+      x += widths[j] + gap;
+    }
+    ctx.restore();
+    return;
+  }
+}
+
+// ============================================================================
+// 5. MAIN INIT & MILLISECOND-LOCKED ZERO-COLLISION CLASSROOM CHOREOGRAPHY
+// ============================================================================
+
+async function init() {
+  try {
+    const f = new FontFace('Lilita One', 'url(/assets/fonts/LilitaOne-Regular.ttf)');
+    await f.load();
+    document.fonts.add(f);
+  } catch (e) {
+    console.warn('Lilita One fallback:', e.message);
+  }
+
+  const [wordsData, sync] = await Promise.all([
+    fetch('/projects/always-answer-c/assets/audio/vo-words.json').then((r) => r.json()),
+    fetch('/projects/always-answer-c/assets/sim/timeline-sync.json').then((r) => r.json()),
+  ]);
+  const words = wordsData.words || [];
+  const captionChunks = buildCaptionChunks(words);
+
+  const arch = buildClassroomArchitecture();
+
+  // Load 7 Cycles-Baked School Props + 4 School-Uniform Pure Blocky R6-Pro Cast!
+  const [
+    gDesk, gChair, gEraser, gPencil, gBook, gBag, gPodium,
+    gGary, gMermer, gBriggs, gClara,
+  ] = await Promise.all([
+    loadGLB('/assets/props/prop_school_desk_v14.glb'),
+    loadGLB('/assets/props/prop_school_chair_v14.glb'),
+    loadGLB('/assets/props/prop_pink_eraser_v14.glb'),
+    loadGLB('/assets/props/prop_yellow_pencil_v14.glb'),
+    loadGLB('/assets/props/prop_school_textbook_v14.glb'),
+    loadGLB('/assets/props/prop_school_backpack_v14.glb'),
+    loadGLB('/assets/props/prop_teacher_podium_globe_v14.glb'),
+    loadGLB('/assets/characters/gary_school_r6pro.glb'),
+    loadGLB('/assets/characters/mermer_school_r6pro.glb'),
+    loadGLB('/assets/characters/briggs_school_r6pro.glb'),
+    loadGLB('/assets/characters/clara_school_r6pro.glb'),
+  ]);
+
+  // Live-Swapping Giant Classroom Chalkboard (flush on BackWallZ = -6.17!)
+  const chalkSlides = {
+    pop:     makeChalkboardSlide('POP QUIZ — 4TH GRADE', ['1. 7 × 8 = ?   A) 54  B) 58  C) 56  D) 62', '2. Capital of France?   A) Rome  B) Berlin  C) Paris', '3. Water boils at?      A) 80°   B) 90°     C) 100°']),
+    swap:    makeChalkboardSlide('EXCHANGE PAPERS!', ['SWAP WITH YOUR SEATMATE TO GRADE', 'ANSWER KEY:  1. C   2. A   3. D   4. B   5. C', 'CHECK EVERY LETTER CAREFULLY!'], '#78f2a8'),
+    scores:  makeChalkboardSlide('TOP QUIZ SCORES', ['GARY:    10 / 10   (PERFECT!)', 'MERMER:  10 / 10   (PERFECT!)', 'BRIGGS:   9 / 10']),
+    montage: makeChalkboardSlide('MATH • SCIENCE • HISTORY', ['WEEK 1 MATH:     10 / 10', 'WEEK 2 SCIENCE:  10 / 10', 'WEEK 3 HISTORY:  10 / 10']),
+    final:   makeChalkboardSlide('FINAL WRITTEN EXAM', ['NO SEATMATE.  NO SWAPPING PAPERS.', 'ZERO MULTIPLE-CHOICE BUBBLES.', 'EXPLAIN YOUR OWN WORK IN WRITING.'], '#ff9e8a'),
+    reveal:  makeChalkboardSlide('ANSWER KEY (BOARD)', ['1. C     2. A     3. D     4. B     5. A', '6. D     7. A     8. C     9. B    10. D', 'EXCHANGE PAPERS WITH YOUR SEATMATE!'], '#ffe478'),
+  };
+  const chalkMat = new THREE.MeshStandardMaterial({ map: chalkSlides.pop, roughness: 0.86 });
+  const chalkMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 3.2), chalkMat);
+  chalkMesh.position.set(0.5, 4.55, -6.17);
+  scene.add(chalkMesh);
+
+  // Teacher Podium + Globe + Red Apple grounded at FloorY = 0.0000!
+  const podium = cloneProp(gPodium.scene, true);
+  podium.position.set(-3.35, FLOOR_Y, -5.05);
+  scene.add(podium);
+
+  // ============================================================================
+  // EXACT SEATED STUDENT DESK/CHAIR RIGS (ZERO OVERLAP, ZERO FLOAT!)
+  // ============================================================================
+  // Helper builds a matched Desk + Chair + Floor Backpack unit whose coordinates are guaranteed collision-free!
+  function spawnDeskStation(sx, sz, withBag = true, bagSide = -1) {
+    const grp = new THREE.Group();
+    const chair = cloneProp(gChair.scene, true);
+    chair.position.set(sx, FLOOR_Y, sz);
+    const desk = cloneProp(gDesk.scene, true);
+    desk.position.set(sx, FLOOR_Y, sz + DESK_Z_OFFSET);
+    grp.add(chair, desk);
+    let bag = null;
+    if (withBag) {
+      bag = cloneProp(gBag.scene, true);
+      // Placed 0.56m outside desk leg (desk outer edge = ±1.55; bag half-width = 0.49 -> center at ±2.10 => ZERO clip!)
+      bag.position.set(sx + bagSide * 2.08, FLOOR_Y, sz + DESK_Z_OFFSET);
+      bag.rotation.y = bagSide * 0.25;
+      grp.add(bag);
+    }
+    scene.add(grp);
+    return { grp, chair, desk, bag, baseX: sx, baseZ: sz };
+  }
+
+  // Spacious 2-Row Classroom Layout (minimum 1.00m side aisles & 0.23m front-back clearance!)
+  const stGary   = spawnDeskStation(-2.05,  0.60, true, -1); // Desk X: [-3.60..-0.50], Bag X: -4.13
+  const stMermer = spawnDeskStation( 2.05,  0.60, true,  1); // Desk X: [+0.50..+3.60], Bag X: +4.13
+  const stBriggs = spawnDeskStation(-4.55, -2.55, false);    // Desk X: [-6.10..-3.00], Z: [-1.91..-0.35]
+  const stMateC  = spawnDeskStation( 0.00, -2.55, false);    // Desk X: [-1.55..+1.55]
+  const stMateR  = spawnDeskStation( 4.55, -2.55, false);    // Desk X: [+3.00..+6.10]
+
+  // Bind 4 Hero School-Uniform R6-Pro Characters + 2 Shocked Classmates (reusing Gary/Mermer school rigs w/ distinct tint!)
+  const gary   = bindR6ProRig(gGary.scene, 'Gary');
+  const mermer = bindR6ProRig(gMermer.scene, 'Mermer');
+  const briggs = bindR6ProRig(gBriggs.scene, 'Briggs');
+  const clara  = bindR6ProRig(gClara.scene, 'Clara');
+  const mateC  = bindR6ProRig(gMermer.scene.clone(true), 'ClassmateC');
+  const mateR  = bindR6ProRig(gGary.scene.clone(true), 'ClassmateR');
+  scene.add(gary.root, mermer.root, briggs.root, clara.root, mateC.root, mateR.root);
+
+  applyAnimeRimLight(gary.root,   { color: '#ffeec4', intensity: 0.32, power: 2.8 });
+  applyAnimeRimLight(mermer.root, { color: '#ffd8b0', intensity: 0.32, power: 2.8 });
+  applyAnimeRimLight(briggs.root, { color: '#dcd2ff', intensity: 0.34, power: 2.8 });
+  applyAnimeRimLight(clara.root,  { color: '#d8ffe4', intensity: 0.32, power: 2.8 });
+
+  const faceGary   = attachComicFaceController(gary,   'gary',   0.2);
+  const faceMermer = attachComicFaceController(mermer, 'mermer', 1.1);
+  const faceBriggs = attachComicFaceController(briggs, 'briggs', 2.0);
+  const faceClara  = attachComicFaceController(clara,  'clara',  0.7);
+  const faceMateC  = attachComicFaceController(mateC,  'mermer', 2.5);
+  const faceMateR  = attachComicFaceController(mateR,  'gary',   3.1);
+
+  // ============================================================================
+  // DESKTOP & HAND-HELD PHYSICAL PROPS (ALL LOCKED TO DeskTopY=2.240 OR HandSocket!)
+  // ============================================================================
+
+  // Live Swappable Quiz Paper Planes resting flat at PAPER_Y = 2.246!
+  const paperGeo = new THREE.PlaneGeometry(1.06, 1.32);
+  paperGeo.rotateX(-Math.PI * 0.5);
+
+  const liveGaryPaper = createLiveQuizSheet();
+  const garyPaperMesh = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: liveGaryPaper.tex, roughness: 0.88 }));
+  garyPaperMesh.receiveShadow = true;
+  scene.add(garyPaperMesh);
+
+  const liveMermerPaper = createLiveQuizSheet();
+  const mermerPaperMesh = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: liveMermerPaper.tex, roughness: 0.88 }));
+  mermerPaperMesh.receiveShadow = true;
+  scene.add(mermerPaperMesh);
+
+  const liveBriggsPaper = createLiveQuizSheet();
+  const briggsPaperMesh = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: liveBriggsPaper.tex, roughness: 0.88 }));
+  briggsPaperMesh.position.set(-4.55, PAPER_Y, -2.55 + DESK_Z_OFFSET);
+  briggsPaperMesh.receiveShadow = true;
+  scene.add(briggsPaperMesh);
+
+  // Waved 10/10 Quiz Sheet rigidly parented to Gary's & Mermer's HandSocket_R ONLY while waving!
+  const wavePaperGeo = new THREE.PlaneGeometry(0.95, 1.18);
+  const garyWavePaper = new THREE.Mesh(wavePaperGeo, new THREE.MeshStandardMaterial({ map: liveGaryPaper.tex, side: THREE.DoubleSide, roughness: 0.85 }));
+  attachPropToHand(garyWavePaper, gary.hsR, [0.0, -0.58, 0.16], [0.0, 0.0, 0.12], 1.0);
+  garyWavePaper.visible = false;
+
+  const mermerWavePaper = new THREE.Mesh(wavePaperGeo, new THREE.MeshStandardMaterial({ map: liveMermerPaper.tex, side: THREE.DoubleSide, roughness: 0.85 }));
+  attachPropToHand(mermerWavePaper, mermer.hsR, [0.0, -0.58, 0.16], [0.0, 0.0, -0.12], 1.0);
+  mermerWavePaper.visible = false;
+
+  // Yellow #2 Pencils: hand-held in HandSocket_R + dedicated close-up live writing pencil!
+  const garyHandPencil = cloneProp(gPencil.scene, true);
+  attachPropToHand(garyHandPencil, gary.hsR, [0.02, -0.36, 0.24], [2.45, 0.0, 0.18], 0.92);
+
+  const mermerHandPencil = cloneProp(gPencil.scene, true);
+  attachPropToHand(mermerHandPencil, mermer.hsR, [0.02, -0.36, 0.24], [2.45, 0.0, -0.18], 0.92);
+
+  const briggsHandPencil = cloneProp(gPencil.scene, true);
+  attachPropToHand(briggsHandPencil, briggs.hsR, [0.0, -0.22, 0.24], [1.55, 0.0, 1.55], 0.95);
+
+  // Red Teacher Grading Pen (for 0.0-1.2s Cold Open 10/10 slam right onto PAPER_Y!)
+  const redPen = new THREE.Group();
+  const rpBody = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.95, 16), new THREE.MeshStandardMaterial({ color: '#d82032', roughness: 0.30 }));
+  rpBody.position.y = 0.62;
+  const rpTip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.16, 16), new THREE.MeshStandardMaterial({ color: '#8e1220', roughness: 0.35 }));
+  rpTip.rotation.x = Math.PI;
+  rpTip.position.y = 0.08;
+  redPen.add(rpBody, rpTip);
+  redPen.visible = false;
+  scene.add(redPen);
+
+  // Close-up Live Writing Pencil (tip touches EXACT PAPER_Y = 2.246 tracing C's & honest words!)
+  const closePencil = cloneProp(gPencil.scene, true);
+  closePencil.visible = false;
+  scene.add(closePencil);
+
+  // Chunky Pink Block Erasers (resting solidly on DeskTopY = 2.240 OR scrubbing in flashback!)
+  const garyEraserDesk = cloneProp(gEraser.scene, true);
+  const mermerEraserDesk = cloneProp(gEraser.scene, true);
+  scene.add(garyEraserDesk, mermerEraserDesk);
+
+  // Hardcover School Textbooks:
+  //   - Propped upright shield textbooks standing solidly on DeskTopY = 2.240 during Clue 1 & Twist Flashback!
+  const shieldBookGary = cloneProp(gBook.scene, true);
+  const shieldBookMermer = cloneProp(gBook.scene, true);
+  scene.add(shieldBookGary, shieldBookMermer);
+
+  //   - Hinged Opening Textbook resting flat on Gary's desk (Y = 2.240) -> opens smoothly in Finale!
+  const finaleBook = createHingedTextbook();
+  scene.add(finaleBook.grp);
+
+  // Ballistic Physics VFX: Snapped Pencil Halves & Pink Eraser Shavings!
+  const snappedPencil = createBallisticSnappedPencil();
+  const pinkCrumbsGary = createPinkEraserCrumbs(28);
+  const pinkCrumbsMermer = createPinkEraserCrumbs(24);
+  scene.add(pinkCrumbsGary.mesh, pinkCrumbsMermer.mesh);
+
+  const T = sync;
+  const dur = T.duration;
+  // SNAPPY MILLISECOND POP (NO SLOW-MO! 80-130ms snaps!)
+  const popFast = (t, tStart, snapDur = 0.11) => clamp((t - tStart) / snapDur, 0, 1);
+
+  const _camPos = new THREE.Vector3();
+  const _camLook = new THREE.Vector3();
+  const _crumbOrgG = new THREE.Vector3();
+  const _crumbOrgM = new THREE.Vector3();
+  const _snapOrg   = new THREE.Vector3();
+
+  // Lighting palette helpers (Golden Afternoon -> Cool Slate Dusk -> Warm Hopeful Sunrise!)
+  const _cAfternoonBg = new THREE.Color('#283444');
+  const _cDuskBg      = new THREE.Color('#141c2e');
+  const _cSunriseBg   = new THREE.Color('#2f2a38');
+  const _cSkyDay      = new THREE.Color('#ffffff');
+  const _cSkyDusk     = new THREE.Color('#3b5688');
+  const _cSkySunrise  = new THREE.Color('#ffd096');
+  const _cKeyDay      = new THREE.Color('#ffe4b0');
+  const _cKeyDusk     = new THREE.Color('#7ca8e8');
+  const _cKeySunrise  = new THREE.Color('#ffc97a');
+
+  // ============================================================================
+  // 6. PURE DETERMINISTIC FRAME EVALUATOR f(t)
+  // ============================================================================
+
+  function evaluateScene(tRaw) {
+    const t = clamp(tRaw, 0, dur);
+
+    // 1. Speech & STRICT Zero-Oval Talking Lip-Sync Visemes
+    const spGary   = evalSpeechActivity(t, words, 'gary');
+    const spMermer = evalSpeechActivity(t, words, 'mermer');
+    const spBriggs = evalSpeechActivity(t, words, 'briggs');
+    const spClara  = evalSpeechActivity(t, words, 'clara');
+
+    const visGary   = evalLipSyncViseme(t, words, 'gary');
+    const visMermer = evalLipSyncViseme(t, words, 'mermer');
+    const visBriggs = evalLipSyncViseme(t, words, 'briggs');
+    const visClara  = evalLipSyncViseme(t, words, 'clara');
+
+    // 2. Story Phase Flags (Cold Open Cut 4, Adult Dusk Exam Hall, Warm Behind-Textbook Flashback, Sunrise Finale!)
+    const hookDur = Math.max(4.8, T.t_setup - 0.15);
+    const inHookDusk = t >= hookDur * 0.76 && t < T.t_setup;
+    const inFlashback = t >= T.t_twist && t < T.t_lesson;
+    const adultBlend = inHookDusk
+      ? 1.0
+      : (inFlashback ? 0.0 : smoothstep(T.t_timeskip + 1.5, T.t_timeskip + 6.5, t));
+    const sunriseBlend = smoothstep(T.t_outro - 0.5, dur - 0.8, t);
+
+    // Morph classroom sky, fog & sunlight cleanly (Sunlit Childhood -> Cool Dusk Exam -> Warm Sunrise!)
+    if (sunriseBlend > 0.01) {
+      scene.background.lerpColors(_cDuskBg, _cSunriseBg, sunriseBlend);
+      arch.skyMat.color.lerpColors(_cSkyDusk, _cSkySunrise, sunriseBlend);
+      windowKey.color.lerpColors(_cKeyDusk, _cKeySunrise, sunriseBlend);
+      windowKey.intensity = lerp(1.25, 2.35, sunriseBlend);
+      hemiLight.intensity = lerp(0.28, 0.44, sunriseBlend);
+      sunBeam1.mesh.visible = true; sunBeam2.mesh.visible = true;
+    } else {
+      scene.background.lerpColors(_cAfternoonBg, _cDuskBg, adultBlend);
+      arch.skyMat.color.lerpColors(_cSkyDay, _cSkyDusk, adultBlend);
+      windowKey.color.lerpColors(_cKeyDay, _cKeyDusk, adultBlend);
+      windowKey.intensity = lerp(2.25, 1.15, adultBlend);
+      hemiLight.intensity = lerp(0.42, 0.26, adultBlend);
+      sunBeam1.mesh.visible = adultBlend < 0.75;
+      sunBeam2.mesh.visible = adultBlend < 0.75;
+    }
+    scene.fog.color.copy(scene.background);
+
+    // 3. Animated Classroom Wall Clock Hands (calm in childhood -> accelerates furiously during time-skip!)
+    let clockMinAngle = -t * 0.06;
+    if (t >= T.t_timeskip && t < T.t_final_rules) {
+      const u = clamp((t - T.t_timeskip) / Math.max(1.0, T.t_final_rules - T.t_timeskip), 0, 1);
+      clockMinAngle = -u * u * 38.0;
+    } else if (t >= T.t_final_rules && !inFlashback) {
+      clockMinAngle = -38.0 - (t - T.t_final_rules) * 0.05;
+    }
+    arch.minPivot.rotation.z = clockMinAngle;
+    arch.hourPivot.rotation.z = clockMinAngle / 12.0 - 0.8;
+
+    // 4. Live-Swapping Giant Front Chalkboard!
+    let nextChalk = chalkSlides.pop;
+    if (inFlashback) nextChalk = chalkSlides.reveal;
+    else if (adultBlend > 0.5) nextChalk = chalkSlides.final;
+    else if (t >= T.t_montage && t < T.t_timeskip) nextChalk = chalkSlides.montage;
+    else if (t >= T.t_shock && t < T.t_montage) nextChalk = chalkSlides.scores;
+    else if (t >= T.t_clara_swap && t < T.t_shock) nextChalk = chalkSlides.swap;
+    if (chalkMat.map !== nextChalk) {
+      chalkMat.map = nextChalk;
+      chalkMat.needsUpdate = true;
+    }
+
+    // 5. Dynamic Desk Positions (Childhood seatmates Gary -2.05 / Mermer +2.05 -> Adult Exam Gary centered alone at X=0.0!)
+    const garyX = lerp(-2.05, 0.0, adultBlend);
+    const garyZ = 0.60;
+    stGary.grp.position.set(garyX - stGary.baseX, 0, 0);
+
+    // Mermer & Mermer's desk hide cleanly during Adult Exam Hall (leaving Gary sitting truly alone!)
+    const showMermer = adultBlend < 0.5;
+    stMermer.grp.visible = showMermer;
+    mermer.root.visible = showMermer;
+    const mermerX = 2.05;
+    const mermerZ = 0.60;
+
+    // Front classmates hide in Adult Exam Hall (keeping Briggs calmly writing far back-left!)
+    stMateC.grp.visible = showMermer;
+    mateC.root.visible = showMermer;
+    stMateR.grp.visible = showMermer;
+    mateR.root.visible = showMermer;
+
+    // 6. CHARACTER ACTING (ALL SEATED AT ChairSeatTopY=1.040, SNAPPY 80-130ms POPS!)
+    // --- GARY ---
+    let gPoseA = 'sitWritingQuiz', gPoseB = 'sitWritingQuiz', gU = 1;
+    let gFace = 'happy_smile', gScrib = 0, gWave = false, gHoldPen = true;
+
+    if (t < T.t_setup) {
+      if (inHookDusk) {
+        gPoseA = 'sitFrozenBlank'; gPoseB = 'sitFrozenBlank'; gFace = 'sad_closed';
+      } else {
+        gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitSmugLeanBack'; gFace = 'smug_half_lid'; gHoldPen = false;
+      }
+    } else if (t < T.t_speedrun) {
+      gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitWritingQuiz'; gU = popFast(t, T.t_setup + 5.0); gFace = 'happy_smile';
+    } else if (t < T.t_clara_swap) {
+      const doneT = T.t_speedrun + 5.4;
+      if (t < doneT) {
+        gPoseA = 'sitWritingQuiz'; gPoseB = 'sitWritingQuiz'; gFace = 'smug_half_lid'; gScrib = 0.14;
+      } else {
+        gPoseA = 'sitWritingQuiz'; gPoseB = 'sitSmugLeanBack'; gU = popFast(t, doneT); gFace = 'proud_sparkle'; gHoldPen = false;
+      }
+    } else if (t < T.t_shock) {
+      // CLUE 1: Sneaky sideways slide right toward Mermer!
+      gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitSwapSlideRight'; gU = popFast(t, T.t_clara_swap + 2.2, 0.12);
+      gFace = 'suspicious_squint'; gHoldPen = false;
+    } else if (t < T.t_montage) {
+      gPoseA = 'sitSwapSlideRight'; gPoseB = 'sitWaveQuizProud'; gU = popFast(t, T.t_shock + 3.4, 0.12);
+      gFace = 'proud_sparkle'; gWave = t >= T.t_shock + 3.5; gHoldPen = false;
+    } else if (t < T.t_briggs_cry) {
+      gPoseA = 'sitWaveQuizProud'; gPoseB = 'sitSmugLeanBack'; gU = popFast(t, T.t_montage + 1.0);
+      gFace = 'smug_half_lid'; gWave = t < T.t_montage + 4.5; gHoldPen = false;
+    } else if (t < T.t_timeskip) {
+      gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitSmugLeanBack'; gFace = 'joy_closed_eyes'; gHoldPen = false;
+    } else if (t < T.t_twist) {
+      gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitFrozenBlank'; gU = popFast(t, T.t_final_rules);
+      gFace = t < T.t_drop_start ? 'panic_sweat' : (t < T.t_drop_start + 0.35 ? 'sad_closed' : 'shock_dot_eyes');
+      gScrib = t >= T.t_blank_panic + 2.0 && t < T.t_blank_panic + 4.5 ? 0.03 : 0;
+    } else if (inFlashback) {
+      // TWIST FLASHBACK: Frantic pink eraser scrubbing behind propped textbook!
+      gPoseA = 'sitSwapSlideRight'; gPoseB = 'sitEraseFrenzy'; gU = popFast(t, T.t_twist + 0.2, 0.10);
+      gFace = 'evil_grin'; gScrib = 0.20; gHoldPen = false;
+    } else if (t < T.t_outro) {
+      // Growing-up lesson: calm reflective gaze -> sets pink eraser down on desk!
+      gPoseA = 'sitFrozenBlank'; gPoseB = 'sitFrozenBlank'; gFace = t < T.t_lesson + 6.0 ? 'sad_closed' : 'determined_glare';
+    } else {
+      // Uplifting Finale: Opens real textbook & writes honest answer from scratch!
+      gPoseA = 'sitFrozenBlank'; gPoseB = 'sitWritingQuiz'; gU = popFast(t, T.t_outro + 0.4, 0.16);
+      gFace = t < dur - 2.4 ? 'happy_smile' : 'proud_sparkle'; gScrib = 0.06;
+    }
+
+    gary.root.position.set(garyX, 0, garyZ);
+    gary.root.rotation.set(0, 0, 0);
+    applyR6CartoonPose(gary, gPoseA, gPoseB, gU, t, {
+      talkEnergy: spGary.energy,
+      scribbleAmp: gScrib,
+      scribbleFreq: inFlashback ? 38.0 : 24.0,
+      trembleAmp: inFlashback ? 0.35 : 0.0,
+      enforceFloor: false,
+      phase: 0.3,
+    });
+    faceGary.update(gFace, t, { viseme: visGary, lookX: inFlashback ? 0.20 : 0.0 });
+    garyWavePaper.visible = gWave;
+    garyHandPencil.visible = gHoldPen && !gWave;
+
+    // --- MERMER (BEST FRIEND!) ---
+    let mPoseA = 'sitSmugLeanBack', mPoseB = 'sitSmugLeanBack', mU = 1;
+    let mFace = 'happy_smile', mScrib = 0, mWave = false, mHoldPen = false;
+    if (showMermer) {
+      if (t < T.t_speedrun) {
+        mPoseA = 'sitSmugLeanBack'; mPoseB = 'sitSmugLeanBack'; mFace = 'smug_half_lid';
+      } else if (t < T.t_clara_swap) {
+        mPoseA = 'sitWritingQuiz'; mPoseB = 'sitSmugLeanBack'; mU = t < T.t_speedrun + 5.2 ? 0 : popFast(t, T.t_speedrun + 5.2);
+        mFace = 'happy_smile'; mScrib = t < T.t_speedrun + 5.2 ? 0.15 : 0; mHoldPen = t < T.t_speedrun + 5.2;
+      } else if (t < T.t_shock) {
+        mPoseA = 'sitSmugLeanBack'; mPoseB = 'sitSwapSlideLeft'; mU = popFast(t, T.t_clara_swap + 2.2, 0.12);
+        mFace = 'evil_grin';
+      } else if (t < T.t_montage) {
+        mPoseA = 'sitSwapSlideLeft'; mPoseB = 'sitWaveQuizProud'; mU = popFast(t, T.t_shock + 3.4, 0.12);
+        mFace = 'joy_closed_eyes'; mWave = t >= T.t_shock + 3.5;
+      } else if (t < T.t_mermer_joke) {
+        mPoseA = 'sitWaveQuizProud'; mPoseB = 'sitSmugLeanBack'; mU = popFast(t, T.t_montage + 5.0);
+        mFace = 'proud_sparkle'; mWave = t < T.t_montage + 5.0;
+      } else if (t < T.t_timeskip) {
+        mPoseA = 'sitSmugLeanBack'; mPoseB = 'sitSmugLeanBack'; mFace = 'smug_half_lid';
+      } else if (inFlashback) {
+        mPoseA = 'sitSwapSlideLeft'; mPoseB = 'sitEraseFrenzy'; mU = popFast(t, T.t_twist + 0.2, 0.10);
+        mFace = t >= T.t_mermer_whisper ? 'panic_sweat' : 'evil_grin'; mScrib = 0.22;
+      }
+      mermer.root.position.set(mermerX, 0, mermerZ);
+      mermer.root.rotation.set(0, 0, 0);
+      applyR6CartoonPose(mermer, mPoseA, mPoseB, mU, t, {
+        talkEnergy: spMermer.energy,
+        scribbleAmp: mScrib,
+        scribbleFreq: 40.0,
+        trembleAmp: inFlashback ? 0.42 : 0.0,
+        enforceFloor: false,
+        phase: 1.4,
+      });
+      faceMermer.update(mFace, t, { viseme: visMermer, lookX: inFlashback ? -0.22 : 0.0 });
+      mermerWavePaper.visible = mWave;
+      mermerHandPencil.visible = mHoldPen && !mWave;
+    }
+
+    // --- BRIGGS (HONOR-ROLL RIVAL!) ---
+    let bPoseA = 'sitWritingQuiz', bPoseB = 'sitWritingQuiz', bU = 1;
+    let bFace = 'panic_sweat', bTremb = 0, bScrib = 0, bShowPencil = true;
+    const hookSnap = t >= 1.35 && t < 2.6;
+    const act2Snap = t >= T.t_briggs_cry + 0.30 && t < T.t_briggs_cry + 2.8;
+
+    if (hookSnap) {
+      bPoseA = 'sitPencilSnap'; bPoseB = 'sitPencilSnap'; bFace = 'furious_grit'; bTremb = 0.85; bShowPencil = t < 1.48;
+    } else if (t < T.t_shock) {
+      bPoseA = 'sitWritingQuiz'; bPoseB = 'sitWritingQuiz'; bFace = 'panic_sweat'; bScrib = 0.12;
+    } else if (t < T.t_montage) {
+      bPoseA = 'sitWritingQuiz'; bPoseB = 'sitShockFreeze'; bU = popFast(t, T.t_shock + 3.6, 0.10);
+      bFace = 'shock_dot_eyes'; bTremb = 0.70; bShowPencil = false;
+    } else if (t < T.t_briggs_cry) {
+      bPoseA = 'sitShockFreeze'; bPoseB = 'sitWritingQuiz'; bU = popFast(t, T.t_montage); bFace = 'strain_x_eyes'; bScrib = 0.14;
+    } else if (act2Snap) {
+      bPoseA = 'sitWritingQuiz'; bPoseB = 'sitPencilSnap'; bU = popFast(t, T.t_briggs_cry, 0.10);
+      bFace = 'furious_grit'; bTremb = 0.90; bShowPencil = t < T.t_briggs_cry + 0.42;
+    } else if (t < T.t_timeskip) {
+      bPoseA = 'sitPencilSnap'; bPoseB = 'sitCryingSlump'; bU = popFast(t, T.t_briggs_cry + 2.8, 0.14);
+      bFace = t >= T.t_briggs_cry + 6.0 && t < T.t_mermer_joke ? 'suspicious_squint' : 'crying_waterfall';
+      bTremb = t >= T.t_coasting ? 0.85 : 0.45; bShowPencil = false;
+    } else {
+      // Adult Exam Hall: Briggs who actually studied writes smoothly and calmly!
+      bPoseA = 'sitWritingQuiz'; bPoseB = 'sitWritingQuiz'; bFace = 'happy_smile'; bScrib = 0.08; bShowPencil = true;
+    }
+
+    briggs.root.position.set(-4.55, 0, -2.55);
+    briggs.root.rotation.set(0, 0, 0);
+    applyR6CartoonPose(briggs, bPoseA, bPoseB, bU, t, {
+      talkEnergy: spBriggs.energy,
+      scribbleAmp: bScrib,
+      trembleAmp: bTremb,
+      enforceFloor: false,
+      phase: 2.3,
+    });
+    faceBriggs.update(bFace, t, { viseme: visBriggs, lookX: 0.0 });
+    briggsHandPencil.visible = bShowPencil;
+
+    // Ballistic snapped yellow pencil halves obeying real gravity & resting flat on Briggs' desk!
+    _snapOrg.set(-4.55, 2.96, -2.55 + 1.05);
+    const snapAge = hookSnap ? (t - 1.48) : (t >= T.t_briggs_cry + 0.42 && t < T.t_briggs_cry + 4.2 ? (t - (T.t_briggs_cry + 0.42)) : -1);
+    snappedPencil.update(snapAge, _snapOrg);
+
+    // --- SHOCKED CLASSMATES (Synchronized shock recoil on 10/10!) ---
+    const classShock = (t >= 1.2 && t < 2.6) || (t >= T.t_shock + 3.6 && t < T.t_montage) || (t >= T.t_montage + 2.0 && t < T.t_briggs_cry);
+    if (showMermer) {
+      for (const [rigM, faceM, mx, ph] of [[mateC, faceMateC, 0.0, 0.8], [mateR, faceMateR, 4.55, 1.9]]) {
+        rigM.root.position.set(mx, 0, -2.55);
+        rigM.root.rotation.set(0, classShock ? 0.12 : 0.0, 0);
+        applyR6CartoonPose(rigM, classShock ? 'sitShockFreeze' : 'sitWritingQuiz', classShock ? 'sitShockFreeze' : 'sitWritingQuiz', 1, t, {
+          enforceFloor: false, phase: ph, scribbleAmp: classShock ? 0 : 0.06,
+        });
+        faceM.update(classShock ? 'shock_dot_eyes' : 'happy_smile', t, { viseme: 'closed' });
+      }
+    }
+
+    // --- MS. CLARA (STANDING TEACHER GROUNDED AT FloorY = 0.0000!) ---
+    clara.root.position.set(-0.95, FLOOR_Y, -5.15);
+    clara.root.rotation.set(0, 0.10, 0);
+    applyR6CartoonPose(clara, 'standTeacherGrade', 'standTeacherGrade', 1, t, {
+      talkEnergy: spClara.energy, phase: 0.9,
+    });
+    faceClara.update(adultBlend > 0.5 ? 'determined_glare' : 'happy_smile', t, { viseme: visClara });
+
+    // ============================================================================
+    // 7. EXACT ZERO-FLOAT DESKTOP PROPS, LIVE WRITING & FLASHBACK ERASER PHYSICS
+    // ============================================================================
+
+    // Paper slide progress during Clue 1 ("Exchange papers!")
+    const swapSlideU = (t >= T.t_clara_swap + 2.3 && t < T.t_shock)
+      ? smoothstep(T.t_clara_swap + 2.3, T.t_clara_swap + 2.9, t)
+      : 0;
+    const gPaperX = lerp(garyX, garyX + 1.15, swapSlideU);
+    const mPaperX = lerp(mermerX, mermerX - 1.15, swapSlideU);
+
+    garyPaperMesh.position.set(gPaperX, PAPER_Y, garyZ + DESK_Z_OFFSET);
+    garyPaperMesh.visible = !gWave;
+    mermerPaperMesh.position.set(mPaperX, PAPER_Y, mermerZ + DESK_Z_OFFSET);
+    mermerPaperMesh.visible = showMermer && !mWave;
+
+    // Live Canvas2D quiz sheet state (traces live graphite C's, pink smudges & honest adult writing!)
+    if (t < 1.25) {
+      liveGaryPaper.draw({ mode: 'quiz', progress: 1.0, stamp: t >= 0.35, smudge: false });
+    } else if (inHookDusk) {
+      liveGaryPaper.draw({ mode: 'essay', progress: 0.0, stamp: false, smudge: false });
+    } else if (t >= T.t_speedrun && t < T.t_clara_swap) {
+      const wU = clamp((t - (T.t_speedrun + 1.6)) / 3.6, 0, 1);
+      liveGaryPaper.draw({ mode: 'quiz', progress: wU, stamp: false, smudge: false });
+      liveMermerPaper.draw({ mode: 'quiz', progress: clamp(wU * 1.1, 0, 1), stamp: false, smudge: false });
+    } else if (t >= T.t_montage + 7.5 && t < T.t_briggs_cry) {
+      liveMermerPaper.draw({ mode: 'tf', progress: 1.0, stamp: true, smudge: false });
+      liveGaryPaper.draw({ mode: 'quiz', progress: 1.0, stamp: true, smudge: true });
+    } else if (t >= T.t_shock && t < T.t_timeskip) {
+      liveGaryPaper.draw({ mode: 'quiz', progress: 1.0, stamp: true, smudge: t >= T.t_briggs_cry + 4.0 });
+      liveMermerPaper.draw({ mode: 'quiz', progress: 1.0, stamp: true, smudge: false });
+    } else if (inFlashback) {
+      const eU = clamp((t - (T.t_twist + 2.0)) / 3.5, 0, 1);
+      liveGaryPaper.draw({ mode: 'quiz', progress: 1.0, stamp: false, smudge: eU > 0.25 });
+      liveMermerPaper.draw({ mode: 'quiz', progress: 1.0, stamp: false, smudge: eU > 0.20 });
+    } else if (t >= T.t_outro) {
+      const hU = clamp((t - (T.t_outro + 0.5)) / Math.max(1.0, dur - (T.t_outro + 1.2)), 0, 1);
+      liveGaryPaper.draw({ mode: 'essay', progress: hU, stamp: false, smudge: false });
+    } else if (adultBlend > 0.5) {
+      liveGaryPaper.draw({ mode: 'essay', progress: 0.0, stamp: false, smudge: false });
+    } else {
+      liveGaryPaper.draw({ mode: 'quiz', progress: 0.0, stamp: false, smudge: false });
+    }
+    liveBriggsPaper.draw({ mode: 'quiz', progress: 1.0, stamp: false, smudge: false });
+
+    // Cold Open Red Teacher Pen slamming 10/10 squarely onto PAPER_Y = 2.246!
+    if (t < 1.20) {
+      redPen.visible = true;
+      const slamU = snapBack(clamp(t / 0.35, 0, 1), 1.45);
+      redPen.position.set(garyX + 0.28, lerp(2.88, PAPER_Y, slamU), garyZ + DESK_Z_OFFSET - 0.32);
+      redPen.rotation.set(0.28, 0.0, -0.25);
+    } else {
+      redPen.visible = false;
+    }
+
+    // Close-Up Detailed Writing Pencil touching EXACT PAPER_Y = 2.246 during live C writing & honest finale writing!
+    const liveWriteC = t >= T.t_speedrun + 1.6 && t < T.t_speedrun + 5.2;
+    const liveWriteHonest = t >= T.t_outro + 0.5;
+    if (liveWriteC) {
+      closePencil.visible = true;
+      const wU = clamp((t - (T.t_speedrun + 1.6)) / 3.6, 0, 1);
+      const row = Math.min(4, Math.floor(wU * 5));
+      const ang = (wU * 5 - row) * Math.PI * 2;
+      closePencil.position.set(
+        garyX + 0.14 + Math.cos(ang) * 0.055,
+        PAPER_Y,
+        garyZ + DESK_Z_OFFSET - 0.42 + row * 0.19 + Math.sin(ang) * 0.055
+      );
+      closePencil.rotation.set(0.32, 0.0, -0.22);
+    } else if (liveWriteHonest) {
+      closePencil.visible = true;
+      const hU = clamp((t - (T.t_outro + 0.5)) / Math.max(1.0, dur - (T.t_outro + 1.2)), 0, 1);
+      const lineIdx = Math.min(2, Math.floor(hU * 3));
+      const lx = ((hU * 3) - lineIdx) * 0.72 - 0.34;
+      closePencil.position.set(
+        garyX + lx,
+        PAPER_Y,
+        garyZ + DESK_Z_OFFSET - 0.28 + lineIdx * 0.22 + Math.sin(t * 28) * 0.015
+      );
+      closePencil.rotation.set(0.30, 0.0, -0.24);
+    } else {
+      closePencil.visible = false;
+    }
+
+    // Chunky Pink Block Erasers (rest solidly on DeskTopY = 2.240; scrub on PAPER_Y in flashback!)
+    const scrubActive = inFlashback && t >= T.t_twist + 1.6;
+    if (scrubActive) {
+      garyEraserDesk.position.set(garyX + 0.12 + Math.sin(t * 36) * 0.12, PAPER_Y, garyZ + DESK_Z_OFFSET - 0.12 + Math.cos(t * 32) * 0.08);
+      garyEraserDesk.rotation.set(0.0, 0.35 + Math.sin(t * 24) * 0.2, 0.0);
+      mermerEraserDesk.position.set(mermerX + 0.12 + Math.cos(t * 38) * 0.12, PAPER_Y, mermerZ + DESK_Z_OFFSET - 0.12 + Math.sin(t * 30) * 0.08);
+      mermerEraserDesk.rotation.set(0.0, -0.35, 0.0);
+    } else {
+      // Resting squarely flat on DeskTopY = 2.240 (right side of desk, ZERO float!)
+      garyEraserDesk.position.set(garyX + 0.92, DESK_TOP_Y, garyZ + DESK_Z_OFFSET + 0.32);
+      garyEraserDesk.rotation.set(0, 0.22, 0);
+      mermerEraserDesk.position.set(mermerX - 0.92, DESK_TOP_Y, mermerZ + DESK_Z_OFFSET + 0.32);
+      mermerEraserDesk.rotation.set(0, -0.28, 0);
+    }
+    mermerEraserDesk.visible = showMermer;
+
+    // Ballistic Pink Eraser Crumbs scattering & clamping solidly onto PAPER_Y!
+    _crumbOrgG.set(garyX + 0.12, PAPER_Y, garyZ + DESK_Z_OFFSET - 0.12);
+    _crumbOrgM.set(mermerX + 0.12, PAPER_Y, mermerZ + DESK_Z_OFFSET - 0.12);
+    const crumbAge = scrubActive ? (t - (T.t_twist + 1.8)) : -1;
+    pinkCrumbsGary.update(crumbAge, _crumbOrgG);
+    pinkCrumbsMermer.update(crumbAge, _crumbOrgM);
+
+    // Propped Hardcover Textbook Shield standing upright solidly on DeskTopY = 2.240 during Clue 1 & Twist Flashback!
+    const propShieldUp = (t >= T.t_clara_swap + 3.4 && t < T.t_shock) || inFlashback;
+    shieldBookGary.visible = propShieldUp;
+    shieldBookMermer.visible = propShieldUp && showMermer;
+    if (propShieldUp) {
+      // Stand upright (rotate X +90° -> local Z ±0.54 becomes Y ±0.54, base flush at exact DESK_TOP_Y = 2.240!)
+      shieldBookGary.position.set(garyX + 0.12, DESK_TOP_Y + 0.54, garyZ + DESK_Z_OFFSET - 0.62);
+      shieldBookGary.rotation.set(Math.PI * 0.5, 0.0, 0.0);
+      shieldBookMermer.position.set(mermerX - 0.12, DESK_TOP_Y + 0.54, mermerZ + DESK_Z_OFFSET - 0.62);
+      shieldBookMermer.rotation.set(Math.PI * 0.5, 0.0, 0.0);
+    }
+
+    // Hinged Textbook resting flat on Gary's DeskTopY = 2.240 -> slides & opens in Finale!
+    finaleBook.grp.visible = !propShieldUp && t >= T.t_setup;
+    const openU = smoothstep(T.t_lesson + 6.5, T.t_outro + 0.4, t);
+    finaleBook.grp.position.set(lerp(garyX - 1.18, garyX - 1.12, openU), DESK_TOP_Y, garyZ + DESK_Z_OFFSET - 0.05);
+    finaleBook.topPivot.rotation.z = lerp(0.0, Math.PI * 0.88, openU);
+
+    // ============================================================================
+    // 8. SNAPPY CINEMATIC CAMERA CHOREOGRAPHY (54° FOV, 5-SECOND 4-CUT COLD OPEN!)
+    // ============================================================================
+
+    let shakeAmp = 0;
+    if ((t >= 0.35 && t < 0.52) || (t >= T.t_drop_end && t < T.t_drop_end + 0.28) || (t >= T.t_briggs_cry + 0.42 && t < T.t_briggs_cry + 0.65)) {
+      shakeAmp = 0.14;
+    }
+
+    if (t < T.t_setup) {
+      // === 5-SECOND 4-CUT COLD OPEN HOOK ===
+      const hu = t / hookDur;
+      if (hu < 0.25) {
+        // Cut 1: Tight Overhead 10/10 Red Stamp Slam onto All-C Paper!
+        _camPos.set(garyX + 0.10, 4.15, garyZ + DESK_Z_OFFSET + 0.95);
+        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+      } else if (hu < 0.50) {
+        // Cut 2: Shocked Classmates + Briggs Snapping Pencil!
+        _camPos.set(-3.35, 3.85, 2.45);
+        _camLook.set(-4.55, 3.45, -2.25);
+      } else if (hu < 0.76) {
+        // Cut 3: Gary & Mermer Back-Row Smug Two-Shot!
+        _camPos.set(0.0, 3.95, 7.65);
+        _camLook.set(0.0, 3.45, 0.80);
+      } else {
+        // Cut 4: Cool Dusk Exam Hall Flash-Forward!
+        _camPos.set(0.45, 3.75, 5.45);
+        _camLook.set(0.0, 2.85, 1.45);
+      }
+    } else if (t < T.t_speedrun) {
+      // Shot 5: Wide Sunlit 4th-Grade Classroom Establish -> Briggs Sweating!
+      const u = smoothstep(T.t_setup, T.t_speedrun, t);
+      if (u < 0.52) {
+        _camPos.set(lerp(0.35, -0.25, u / 0.52), 4.15, lerp(10.85, 8.65, u / 0.52));
+        _camLook.set(0.0, 3.45, -0.65);
+      } else {
+        _camPos.set(-3.65, 3.95, 2.15);
+        _camLook.set(-4.55, 3.55, -2.35);
+      }
+    } else if (t < T.t_clara_swap) {
+      // Shot 6: Gary & Mermer "Always Pick C!" -> Tight Live Graphite Writing Close-Up!
+      const u = smoothstep(T.t_speedrun, T.t_clara_swap, t);
+      if (u < 0.25) {
+        _camPos.set(-1.35, 4.05, 6.25);
+        _camLook.set(garyX, 3.75, garyZ);
+      } else if (u < 0.68) {
+        // LIVE PIXEL-BY-PIXEL GRAPHITE C WRITING ON DESK PAPER!
+        _camPos.set(garyX + 0.35, 3.95, garyZ + DESK_Z_OFFSET + 1.05);
+        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+      } else {
+        _camPos.set(0.0, 3.95, 7.85);
+        _camLook.set(0.0, 3.55, 0.75);
+      }
+    } else if (t < T.t_shock) {
+      // Shot 7: Ms. Clara "Exchange papers!" -> CLUE 1 Sideways Paper Slide + Propped Textbook!
+      const u = smoothstep(T.t_clara_swap, T.t_shock, t);
+      if (u < 0.48) {
+        _camPos.set(-0.35, 4.35, 0.55);
+        _camLook.set(-0.95, 4.15, -5.15);
+      } else {
+        _camPos.set(0.0, 3.65, 6.65);
+        _camLook.set(0.0, 2.95, 1.85);
+      }
+    } else if (t < T.t_montage) {
+      // Shot 8: Wide Shocked Classroom -> Gary & Mermer Proudly Waving 10/10!
+      const u = smoothstep(T.t_shock, T.t_montage, t);
+      if (u < 0.52) {
+        _camPos.set(0.25, 4.10, 4.45);
+        _camLook.set(0.0, 3.45, -2.45);
+      } else {
+        _camPos.set(0.0, 4.05, 8.25);
+        _camLook.set(0.0, 3.65, 0.70);
+      }
+    } else if (t < T.t_briggs_cry) {
+      // Shot 9: 3-Beat Quiz Streak Montage (Math -> Science -> Mermer's Hand-Drawn "(C)" on T/F!)
+      const u = smoothstep(T.t_montage, T.t_briggs_cry, t);
+      if (u < 0.52) {
+        _camPos.set(lerp(-1.25, 1.25, u / 0.52), 4.05, 8.65);
+        _camLook.set(0.0, 3.65, -0.50);
+      } else {
+        _camPos.set(mermerX - 0.55, 3.95, 6.25);
+        _camLook.set(mermerX, 3.65, mermerZ);
+      }
+    } else if (t < T.t_mermer_joke) {
+      // Shot 10: Briggs Snapping Pencil & Waterfall Tears -> CLUE 2 Pink Eraser Dust Close-Up!
+      const u = smoothstep(T.t_briggs_cry, T.t_mermer_joke, t);
+      if (u < 0.65) {
+        _camPos.set(-3.45, 3.95, 2.25);
+        _camLook.set(-4.55, 3.55, -2.35);
+      } else {
+        _camPos.set(garyX + 0.15, 3.85, garyZ + DESK_Z_OFFSET + 0.95);
+        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+      }
+    } else if (t < T.t_coasting) {
+      // Shot 11: Mermer Smug Back-Row Comedy Defense ("Pure back-row genius dust!")
+      _camPos.set(mermerX - 0.45, 3.95, 6.15);
+      _camLook.set(mermerX, 3.70, mermerZ);
+    } else if (t < T.t_timeskip) {
+      // Shot 12: Warm Golden Nostalgic Wide Shot of Gary & Mermer Laughing Through Elementary School!
+      const u = smoothstep(T.t_coasting, T.t_timeskip, t);
+      _camPos.set(lerp(-0.45, 0.45, u), 4.10, lerp(7.85, 9.85, u));
+      _camLook.set(0.0, 3.45, 0.50);
+    } else if (t < T.t_final_rules) {
+      // Shot 13: Spinning Classroom Wall Clock Time-Skip -> Pulling Back as Desks Separate Into Cool Dusk!
+      const u = smoothstep(T.t_timeskip, T.t_final_rules, t);
+      if (u < 0.45) {
+        _camPos.set(-4.45, 6.35, -1.85);
+        _camLook.set(-4.85, 6.45, -6.24);
+      } else {
+        const u2 = (u - 0.45) / 0.55;
+        _camPos.set(0.0, 4.15, lerp(9.85, 7.65, u2));
+        _camLook.set(0.0, 3.45, 0.25);
+      }
+    } else if (t < T.t_blank_panic) {
+      // Shot 14: Ms. Clara / Proctor Announcing Final Written Exam Rules ("No swapping papers!")
+      _camPos.set(-0.35, 4.35, 0.65);
+      _camLook.set(-0.95, 4.15, -5.15);
+    } else if (t < T.t_drop_start) {
+      // Shot 15: Older Gary Sitting Alone in Cool Dusk -> Blank Essay Paper -> Briggs Writing Calmly!
+      const u = smoothstep(T.t_blank_panic, T.t_drop_start, t);
+      if (u < 0.45) {
+        _camPos.set(0.35, 3.85, 5.25);
+        _camLook.set(0.0, 3.15, 1.35);
+      } else if (u < 0.72) {
+        _camPos.set(-3.55, 3.95, 2.25);
+        _camLook.set(-4.55, 3.55, -2.35);
+      } else {
+        _camPos.set(0.20, 3.75, 4.95);
+        _camLook.set(0.0, 3.55, 0.75);
+      }
+    } else if (t < T.t_drop_end) {
+      // Shot 16: EXACT 0.65s DEAD SILENCE DROP — Tight Slow-Zoom onto Gary's Blank Stare!
+      const u = smoothstep(T.t_drop_start, T.t_drop_end, t);
+      _camPos.set(0.0, 3.80, lerp(5.15, 4.45, u));
+      _camLook.set(0.0, 3.75, 0.60);
+    } else if (t < T.t_mermer_whisper) {
+      // Shot 17: THE TWIST FLASHBACK REVEAL — Behind the Propped Textbooks Seeing Pink Erasers & Flying Crumbs!
+      const u = smoothstep(T.t_twist, T.t_mermer_whisper, t);
+      if (u < 0.45) {
+        _camPos.set(0.0, 3.95, 6.45);
+        _camLook.set(0.0, 2.85, 1.85);
+      } else {
+        // Tight close-up on Gary's desk showing pink eraser scrubbing away C + pink crumbs!
+        _camPos.set(garyX + 0.30, 3.75, garyZ + DESK_Z_OFFSET + 1.05);
+        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+      }
+    } else if (t < T.t_lesson) {
+      // Shot 18: Mermer Frantically Whispering Behind Textbook ("Psst! Number four is B!")
+      _camPos.set(mermerX - 0.55, 3.75, 5.65);
+      _camLook.set(mermerX, 3.45, mermerZ + 0.35);
+    } else if (t < T.t_outro) {
+      // Shot 19: Growing-Up Lesson Learned ("Can't cheat in real life unless it's illegal...")
+      const u = smoothstep(T.t_lesson, T.t_outro, t);
+      _camPos.set(lerp(0.65, 0.25, u), 3.85, lerp(5.65, 5.05, u));
+      _camLook.set(0.0, 3.50, 0.85);
+    } else {
+      // Shot 20: Uplifting Sunrise Finale — Opened Textbook Flat on Desk + Honest Live Writing + Warm Pull-Back!
+      const u = smoothstep(T.t_outro, dur, t);
+      if (u < 0.42) {
+        _camPos.set(0.35, 3.85, garyZ + DESK_Z_OFFSET + 1.15);
+        _camLook.set(-0.15, PAPER_Y + 0.05, garyZ + DESK_Z_OFFSET);
+      } else {
+        const u2 = (u - 0.42) / 0.58;
+        _camPos.set(lerp(0.35, 0.0, u2), lerp(3.85, 4.15, u2), lerp(5.85, 9.65, u2));
+        _camLook.set(0.0, 3.45, 0.65);
+      }
+    }
+
+    if (shakeAmp > 0.001) {
+      _camPos.x += Math.sin(t * 78) * shakeAmp;
+      _camPos.y += Math.cos(t * 67) * shakeAmp;
+    }
+
+    camera.position.copy(_camPos);
+    camera.lookAt(_camLook);
+    camera.updateMatrixWorld(true);
+
+    // ============================================================================
+    // 9. 2D COMIC THOUGHT BUBBLES + STYLIZED MOTION-ARC SMEAR STREAKS (NO SLOW-MO!)
+    // ============================================================================
+    const comicCues = {};
+
+    // Thought Bubble 1: Classic A B [C!] D bubble during Gary's 5-second speedrun!
+    if (t >= T.t_speedrun + 0.4 && t <= T.t_speedrun + 4.8) {
+      const tbIn = snapBack(clamp((t - (T.t_speedrun + 0.4)) / 0.16, 0, 1), 1.6);
+      const tbOut = 1.0 - smoothstep(T.t_speedrun + 4.5, T.t_speedrun + 4.8, t);
+      comicCues.thoughtBubble = { x: 0.76, y: 0.19, scale: tbIn * tbOut * 1.12, tailDir: -1, icon: 'bubble_all_c' };
+    }
+    // Thought Bubble 2: Hilarious T / F / (C)! bubble for Mermer's True/False stunt!
+    if (t >= T.t_montage + 7.4 && t <= T.t_briggs_cry - 0.2) {
+      const tbIn = snapBack(clamp((t - (T.t_montage + 7.4)) / 0.16, 0, 1), 1.6);
+      const tbOut = 1.0 - smoothstep(T.t_briggs_cry - 0.5, T.t_briggs_cry - 0.2, t);
+      comicCues.thoughtBubble = { x: 0.28, y: 0.20, scale: tbIn * tbOut * 1.12, tailDir: 1, icon: 'bubble_true_false_c' };
+    }
+
+    // Stylized Motion-Arc Smear Streaks (skip fast travel WITH ART!)
+    if (t >= 0.24 && t < 0.44) {
+      comicCues.smearArc = { x: 0.56, y: 0.45, radius: 190, rot: -0.4, color: '#ff6670', alpha: 0.85 };
+    } else if (t >= T.t_clara_swap + 2.35 && t < T.t_clara_swap + 2.75) {
+      comicCues.smearArc = { x: 0.50, y: 0.56, radius: 220, rot: 0.0, a0: -0.55, a1: 0.55, color: '#fff4d6', alpha: 0.78 };
+    } else if (scrubActive && Math.floor(t * 14) % 2 === 0) {
+      comicCues.smearArc = { x: 0.52, y: 0.54, radius: 160, rot: (t * 6) % 3, a0: -0.6, a1: 0.45, color: '#ff9eb8', alpha: 0.62 };
+    }
+
+    // Comic Action Speed-Lines & 4-Frame Graphic Impact Starbursts!
+    if ((t >= 0.35 && t < 0.50) || (t >= 1.48 && t < 1.64) || (t >= T.t_briggs_cry + 0.42 && t < T.t_briggs_cry + 0.58) || (t >= T.t_drop_end && t < T.t_drop_end + 0.16)) {
+      comicCues.impactFlash = 0.85;
+      comicCues.impactX = 0.52;
+      comicCues.impactY = 0.44;
+    }
+    if ((t >= T.t_shock + 3.6 && t < T.t_shock + 5.2) || (t >= T.t_drop_end + 0.16 && t < T.t_drop_end + 1.45)) {
+      comicCues.speedLines = 0.42;
+      comicCues.speedColor = 'rgba(255, 244, 210, 0.72)';
+    }
+
+    return comicCues;
+  }
+
+  function renderFrameToOutCanvas(t) {
+    const comicCues = evaluateScene(t);
+    composer.render();
+    outCtx.clearRect(0, 0, W, H);
+    outCtx.drawImage(renderer.domElement, 0, 0, W, H);
+    drawComicOverlay2D(outCtx, W, H, t, comicCues);
+    drawCaptions2D(outCtx, t, captionChunks);
+  }
+
+  // ============================================================================
+  // 10. AUTOMATED 240-FRAME ZERO-FLOAT & ZERO-COLLISION BOX3 AUDITOR!
+  // ============================================================================
+
+  const _b1 = new THREE.Box3();
+  const _b2 = new THREE.Box3();
+  const _bi = new THREE.Box3();
+  const _sz = new THREE.Vector3();
+
+  function overlapDepth(objA, objB) {
+    if (!objA.visible || !objB.visible) return 0;
+    _b1.setFromObject(objA);
+    _b2.setFromObject(objB);
+    if (!_b1.intersectsBox(_b2)) return 0;
+    _bi.copy(_b1).intersect(_b2);
+    _bi.getSize(_sz);
+    return Math.min(_sz.x, _sz.y, _sz.z);
+  }
+
+  window.auditCameraSightline = (t) => {
+    evaluateScene(t);
+    scene.updateMatrixWorld(true);
+    const issues = [];
+
+    // 1. Camera inside classroom bounds
+    if (Math.abs(camera.position.x) >= 6.9 || camera.position.z <= -6.0 || camera.position.z >= 11.4) {
+      issues.push(`camOutOfBounds(${camera.position.x.toFixed(1)},${camera.position.z.toFixed(1)})`);
+    }
+    // 2. Floor grounding check (Ms. Clara, Desks, Backpacks, Podium)
+    for (const [nm, obj] of [['Clara', clara.root], ['Podium', podium], ['GaryDesk', stGary.desk], ['GaryBag', stGary.bag]]) {
+      if (!obj || !obj.visible) continue;
+      _b1.setFromObject(obj);
+      if (Math.abs(_b1.min.y - FLOOR_Y) > 0.03) {
+        issues.push(`${nm}_floorFloat(minY=${_b1.min.y.toFixed(3)})`);
+      }
+    }
+    // 3. Desktop grounding check (ZERO hovering quiz sheets, erasers, textbooks!)
+    for (const [nm, obj] of [
+      ['GaryPaper', garyPaperMesh],
+      ['GaryEraser', garyEraserDesk],
+      ['FinaleBook', finaleBook.grp],
+      ['ShieldBookG', shieldBookGary],
+    ]) {
+      if (!obj || !obj.visible) continue;
+      _b1.setFromObject(obj);
+      if (_b1.min.y < DESK_TOP_Y - 0.025 || _b1.min.y > DESK_TOP_Y + 0.035) {
+        issues.push(`${nm}_deskFloat(minY=${_b1.min.y.toFixed(3)} vs ${DESK_TOP_Y})`);
+      }
+    }
+    // 4. Zero solid desk-vs-desk & backpack-vs-desk collisions!
+    const pairs = [
+      ['GaryDesk-MermerDesk', stGary.desk, stMermer.desk],
+      ['GaryDesk-BriggsDesk', stGary.desk, stBriggs.desk],
+      ['GaryBag-GaryDesk', stGary.bag, stGary.desk],
+      ['MermerBag-MermerDesk', stMermer.bag, stMermer.desk],
+    ];
+    for (const [pName, a, b] of pairs) {
+      if (!a || !b) continue;
+      const d = overlapDepth(a, b);
+      if (d > 0.03) issues.push(`COLLISION_${pName}(${d.toFixed(3)}m)`);
+    }
+
+    return { clear: issues.length === 0, reason: issues.length ? issues.join('; ') : 'OK' };
+  };
+
+  window.auditCameraSweep = (n = 240) => {
+    let clear = 0;
+    const issues = [];
+    for (let i = 0; i < n; i++) {
+      const ts = (i / Math.max(1, n - 1)) * dur;
+      const res = window.auditCameraSightline(ts);
+      if (res.clear) clear++;
+      else issues.push(`@${ts.toFixed(2)}s: ${res.reason}`);
+    }
+    return { total: n, clear, issues };
+  };
+
+  window.renderFrameJpg = (t, q = 0.90) => {
+    renderFrameToOutCanvas(t);
+    return outCanvas.toDataURL('image/jpeg', q).split(',')[1];
+  };
+
+  window.renderFramePng = (t) => {
+    renderFrameToOutCanvas(t);
+    return outCanvas.toDataURL('image/png').split(',')[1];
+  };
+
+  window.getGate2Picks = () => ({
+    act1: [
+      ['01_hook_stamp_10_10', 0.40],
+      ['02_hook_briggs_snap', 1.65],
+      ['03_hook_gary_mermer', 3.10],
+      ['04_hook_dusk_flash', T.t_setup - 0.55],
+      ['05_class_wide_setup', T.t_setup + 1.8],
+      ['06_gary_speedrun_talk', T.t_speedrun + 0.9],
+      ['07_live_c_writing', T.t_speedrun + 3.8],
+      ['08_clara_swap_rule', T.t_clara_swap + 1.4],
+      ['09_clue1_paper_slide', T.t_clara_swap + 3.8],
+    ],
+    act2: [
+      ['10_class_shock_eyes', T.t_shock + 4.4],
+      ['11_gary_mermer_wave', T.t_shock + 8.5],
+      ['12_montage_wide', T.t_montage + 3.5],
+      ['13_mermer_tf_bubble', T.t_montage + 9.2],
+      ['14_briggs_pencil_snap', T.t_briggs_cry + 0.55],
+      ['15_briggs_tears_desk', T.t_briggs_cry + 3.8],
+      ['16_clue2_pink_dust', T.t_briggs_cry + 8.8],
+      ['17_mermer_genius_dust', T.t_mermer_joke + 2.4],
+      ['18_coasting_wide', T.t_coasting + 4.5],
+    ],
+    act3: [
+      ['19_clock_spin_skip', T.t_timeskip + 2.2],
+      ['20_desks_separate', T.t_timeskip + 6.5],
+      ['21_clara_final_rules', T.t_final_rules + 3.5],
+      ['22_gary_alone_dusk', T.t_blank_panic + 2.5],
+      ['23_briggs_calm_write', T.t_blank_panic + 7.5],
+      ['24_gary_blank_panic', T.t_blank_panic + 11.2],
+      ['25_silence_drop_stare', T.t_drop_start + 0.32],
+      ['26_twist_starburst', T.t_drop_end + 0.06],
+      ['27_flashback_textbook', T.t_twist + 3.2],
+    ],
+    act4: [
+      ['28_flashback_pink_scrub', T.t_twist + 7.5],
+      ['29_flashback_crumbs', T.t_twist + 10.5],
+      ['30_mermer_psst_whisper', T.t_mermer_whisper + 2.2],
+      ['31_lesson_dusk_face', T.t_lesson + 3.5],
+      ['32_lesson_cant_cheat', T.t_lesson + 8.0],
+      ['33_book_opens_flat', T.t_outro + 0.8],
+      ['34_live_honest_write', T.t_outro + 2.2],
+      ['35_sunrise_smile', dur - 2.2],
+      ['36_sunrise_finale', dur - 0.55],
+    ],
+  });
+
+  window.SCENE_READY = true;
+}
+
+init().catch((err) => {
+  console.error(err);
+  window.SCENE_ERROR = String(err && err.stack ? err.stack : err);
+});

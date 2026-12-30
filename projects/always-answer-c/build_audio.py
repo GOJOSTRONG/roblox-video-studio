@@ -106,17 +106,23 @@ def main():
     sys.path.insert(0, os.path.join(STUDIO_DIR, "scripts"))
     from studio_audio_pack import build_lyria_multimood_bgm, build_real_foley_layer
 
+    t_mont = sync["t_montage"]
     t_skip = sync["t_timeskip"]
     t_drop0 = sync["t_drop_start"]
     t_drop1 = sync["t_drop_end"]
     t_lesson = sync["t_lesson"]
 
-    print("[2/4] Crossfading 4-Chapter Lyria BGM (Nostalgic School -> Dusk Exam -> 0.65s Silence -> Reveal & Resolution)...", flush=True)
+    print("[2/4] Crossfading 5-Chapter Lyria BGM (Nostalgic School -> Montage -> Dusk Exam -> 0.65s Silence -> Reveal & Resolution)...", flush=True)
     bgm_cues = [
         {
             "file": "cold_tea_and_open_windows.mp3",
-            "start": 0.0, "end": t_skip + 0.40, "offset": 1.5,
-            "vol": 0.62, "fade_in": 0.25, "fade_out": 0.90,
+            "start": 0.0, "end": t_mont + 0.50, "offset": 1.5,
+            "vol": 0.62, "fade_in": 0.20, "fade_out": 0.85,
+        },
+        {
+            "file": "cold_tea_and_open_windows.mp3",
+            "start": t_mont - 0.35, "end": t_skip + 0.40, "offset": 18.0,
+            "vol": 0.66, "fade_in": 0.70, "fade_out": 0.90,
         },
         {
             "file": "the_unplayed_lobby.mp3",
