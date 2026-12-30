@@ -1,0 +1,109 @@
+{
+  "slug": "cat-superpowers-trivia",
+  "title": "Cats Are Secretly Superhuman",
+  "engine": "gemini-3.8-flash-tts",
+  "lead_in": 0.40,
+  "tail_pad": 1.25,
+  "cast": {
+    "narrator": { "voice": "Charon", "pitch": 0.968, "tempo": 1.04 },
+    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.03 },
+    "mira":     { "voice": "Aoede",  "pitch": 1.040, "tempo": 1.05 },
+    "gary":     { "voice": "Puck",   "pitch": 1.015, "tempo": 1.04 }
+  },
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "narrator",
+      "text": "Sir Briggs laughed and called cats the laziest pets alive. He had no idea he was standing three feet from nature's deadliest superpower.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s02_briggs_scoff",
+      "speaker": "briggs",
+      "text": "Sixteen hours of naps! No sword, no armor! What can a tiny furball possibly do besides knock my royal goblet off the table?",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s03_gary_clue1",
+      "speaker": "gary",
+      "text": "Careful, Briggs. Look at Marmalade's eyes. He just gave you a slow blink. Before this lesson ends, you are going to obey him.",
+      "pause_after": 0.30
+    },
+    {
+      "id": "s04_fact1_liquid",
+      "speaker": "narrator",
+      "text": "Superpower one. Cats do not have attached collarbones. Their shoulders float freely inside muscle, and their whiskers measure gap width to the exact millimeter, turning them into living liquid.",
+      "pause_after": 0.25
+    },
+    {
+      "id": "s05_briggs_stuck",
+      "speaker": "briggs",
+      "text": "Ha! Any armored knight can squeeze through a tiny wooden gate— whoa! Wait, my shoulder plates are jammed! Somebody pull me out!",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s06_fact2_ears",
+      "speaker": "mira",
+      "text": "Superpower two! Humans only get six ear muscles, while a cat packs thirty-two in every single ear! They rotate each ear one hundred eighty degrees independently like twin ultrasonic radar dishes!",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s07_fact3_gravity",
+      "speaker": "gary",
+      "text": "Superpower three. Drop a cat upside-down and fifty-three ultra-flexible spine bones counter-rotate the front and back halves mid-air in point-three seconds, landing softly on all four paws.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s08_fact4_purr",
+      "speaker": "mira",
+      "text": "And here is the wildest secret, Briggs. Cats don't just purr when happy. Their purr vibrates between twenty-five and one hundred fifty hertz, the exact medical frequency proven to heal bones and muscles while they nap!",
+      "pause_after": 0.30
+    },
+    {
+      "id": "s09_fact5_night",
+      "speaker": "narrator",
+      "text": "Combine a nose print as unique as a human fingerprint, spring-loaded claws hidden inside velvet silent paws, and biological mirror eyes that see clearly in one-sixth the light we need.",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s10_briggs_challenge",
+      "speaker": "briggs",
+      "text": "Fine! So they are tiny furry ninja healers! Then explain why these unstoppable geniuses still live in our castles begging for dinner!",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s11_gary_trigger",
+      "speaker": "gary",
+      "text": "Because adult cats almost never meow at other cats, Briggs. Watch closely.",
+      "pause_after": 0.14
+    },
+    {
+      "id": "drop_silence",
+      "silence": 0.60
+    },
+    {
+      "id": "s12_twist_reveal",
+      "speaker": "narrator",
+      "text": "Cats invented meowing strictly for humans, hiding a sharp frequency inside their purr that mimics a crying human baby. Scientists proved we never tamed cats. They domesticated themselves by training us!",
+      "pause_after": 0.30
+    },
+    {
+      "id": "s13_briggs_melt",
+      "speaker": "briggs",
+      "text": "Oh no... my royal knight willpower is completely melting! Who is a majestic fuzzy emperor?! Here, take my entire golden salmon feast!",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s14a_mira_laugh",
+      "speaker": "mira",
+      "text": "Ha! Bow down to the real boss of the castle!",
+      "pause_after": 0.20
+    },
+    {
+      "id": "s14b_gary_outro",
+      "speaker": "gary",
+      "text": "Still think cats are lazy, or did they just beat humanity at life?",
+      "pause_after": 0.0
+    }
+  ]
+}
