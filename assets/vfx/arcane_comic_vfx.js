@@ -781,36 +781,34 @@ function drawMiniIllustration(ctx, kind, cx, cy, t) {
     ctx.lineTo(74, 22); ctx.closePath();
     ctx.fill(); ctx.stroke();
   } else if (kind === 'bubble_all_c') {
-    // Classic childhood quiz sheet thought bubble: A B [C!] D with bold red circle!
-    ctx.font = 'bold 34px sans-serif';
+    // Authentic numbered handwritten quiz thought bubble: 1.C  2.C  3.C!
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const letters = ['A', 'B', 'C', 'D'];
-    for (let i = 0; i < 4; i++) {
-      const lx = -54 + i * 36;
-      ctx.fillStyle = i === 2 ? '#e52538' : '#3a4052';
-      ctx.fillText(letters[i], lx, 2);
-      if (i === 2) {
-        ctx.strokeStyle = '#e52538';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.arc(lx, 1, 21 + Math.sin(t * 14) * 1.5, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+    const items = ['1.C', '2.C', '3.C'];
+    for (let i = 0; i < 3; i++) {
+      const lx = -58 + i * 58;
+      const pulse = 1.0 + 0.08 * Math.sin(t * 14 - i * 1.1);
+      ctx.save();
+      ctx.translate(lx, 2);
+      ctx.scale(pulse, pulse);
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillStyle = '#252c3e';
+      ctx.fillText(`${i + 1}.`, -13, 0);
+      ctx.font = '900 34px sans-serif';
+      ctx.fillStyle = '#e52538';
+      ctx.fillText('C', 11, 0);
+      ctx.restore();
     }
   } else if (kind === 'bubble_true_false_c') {
-    // Hilarious cartoon thought bubble: TRUE / FALSE with Mermer's crooked hand-drawn "(C)"!
+    // Hilarious cartoon thought bubble: T / F -> 1.C!
     ctx.font = 'bold 26px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#3a4052';
-    ctx.fillText('T   F', -34, -4);
-    ctx.strokeStyle = '#e52538';
-    ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(46, -2, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillText('T/F →', -32, 0);
     ctx.fillStyle = '#e52538';
-    ctx.font = 'bold 32px sans-serif';
-    ctx.fillText('C!', 46, 0);
+    ctx.font = '900 36px sans-serif';
+    ctx.fillText('1. C!', 40, 0);
   }
   ctx.restore();
 }

@@ -5,84 +5,84 @@
   "lead_in": 0.25,
   "tail_pad": 1.10,
   "cast": {
-    "narrator": { "voice": "Charon", "pitch": 0.968, "tempo": 1.16 },
-    "gary":     { "voice": "Puck",   "pitch": 1.015, "tempo": 1.15 },
-    "mermer":   { "voice": "Orus",   "pitch": 1.060, "tempo": 1.17 },
-    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.15 },
-    "clara":    { "voice": "Aoede",  "pitch": 1.020, "tempo": 1.14 }
+    "narrator": { "voice": "Charon", "pitch": 0.968, "tempo": 1.18 },
+    "gary":     { "voice": "Puck",   "pitch": 1.015, "tempo": 1.16 },
+    "mermer":   { "voice": "Orus",   "pitch": 1.060, "tempo": 1.18 },
+    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.16 },
+    "clara":    { "voice": "Aoede",  "pitch": 1.020, "tempo": 1.16 }
   },
   "segments": [
     {
       "id": "s01_hook",
       "speaker": "narrator",
-      "tempo": 1.52,
-      "text": "Ten out of ten — every single answer Letter C! The whole class lost their minds, until growing up showed us what we really lost.",
-      "pause_after": 0.20
+      "tempo": 1.56,
+      "text": "Fail one more pop quiz, and I was grounded all summer. So I wrote one C, two C, three C — every answer C — and somehow got ten out of ten!",
+      "pause_after": 0.18
     },
     {
       "id": "s02_setup",
       "speaker": "narrator",
-      "text": "Back in fourth grade, whenever Ms. Clara announced a surprise pop quiz, honor student Briggs would sweat bullets over four pages of math while me and my best friend Mermer barely touched our textbooks.",
-      "pause_after": 0.24
+      "text": "Back in fourth grade, Ms. Clara dropped a surprise pass-or-fail quiz. Honor student Briggs sweated bullets over four pages, while me and my best friend Mermer didn't even open our books — and my whole summer break hung by a thread.",
+      "pause_after": 0.22
     },
     {
       "id": "s03_speedrun",
       "speaker": "gary",
-      "text": "Rule one of fourth grade, Mermer: when you didn't study, always pick C! C, C, C, C, C — boom, finished in five seconds flat!",
-      "pause_after": 0.24
+      "text": "Relax, Mermer — rule one of fourth grade: always write C! One, C... two, C... three, C... four, C... five, C! Boom — done in five seconds flat!",
+      "pause_after": 0.22
     },
     {
       "id": "s04_clara_swap",
       "speaker": "clara",
-      "text": "Alright class, pencils down! Now exchange quiz papers with your seatmate so we can grade the answers together!",
-      "pause_after": 0.26
+      "text": "Alright class, pencils down! Exchange papers with your seatmate to check — and keep your eyes on your own desk, because I am watching every single row!",
+      "pause_after": 0.24
     },
     {
       "id": "s05_shock",
       "speaker": "narrator",
-      "text": "Two minutes later, Ms. Clara started reading the top scores out loud. Gary, ten out of ten! Mermer, ten out of ten! Every single classmate whipped around staring at us like we were hidden geniuses.",
-      "pause_after": 0.26
+      "text": "Ms. Clara locked eyes straight onto our row. My heart stopped — I thought we were busted for sure. Then she read the top scores: Gary, ten out of ten! Mermer, ten out of ten! The whole class lost their minds — until Briggs spotted something strange sitting on my paper.",
+      "pause_after": 0.24
     },
     {
       "id": "s06_montage",
       "speaker": "narrator",
-      "text": "And it didn't stop there. Math quiz — ten out of ten. Science quiz — ten out of ten! History quiz — ten out of ten! Mermer even drew his own little letter C circle on a True or False question and somehow still aced it.",
-      "pause_after": 0.26
+      "text": "Week after week, our streak got crazier. Math: ten out of ten! Science: ten out of ten! History: ten out of ten! Mermer even wrote one C, two C on a True-or-False quiz — and STILL stole Briggs' number-one spot!",
+      "pause_after": 0.22
     },
     {
       "id": "s07_briggs_cry",
       "speaker": "briggs",
       "text": "No way! I studied until two in the morning and only got nine out of ten! How are you two guessing C and beating me?! Wait a second — why is your test covered in pink eraser dust?!",
-      "pause_after": 0.20
+      "pause_after": 0.18
     },
     {
       "id": "s08_mermer_joke",
       "speaker": "mermer",
       "text": "Relax, Briggs! That's just pure back-row genius dust! Maybe stop memorizing textbooks and trust the legendary Letter C!",
-      "pause_after": 0.24
+      "pause_after": 0.22
     },
     {
       "id": "s09_coasting",
       "speaker": "narrator",
-      "text": "Our classmates cheered, Briggs collapsed onto his desk in tears, and Mermer and I laughed all the way through elementary school thinking we had beaten the entire system without learning a single lesson.",
-      "pause_after": 0.28
+      "text": "The whole room burst out laughing while Briggs collapsed onto his desk in tears. We actually thought we had hacked school forever — until the one exam where letter C couldn't save me.",
+      "pause_after": 0.26
     },
     {
       "id": "s10_timeskip",
       "speaker": "narrator",
       "text": "Then the classroom clock kept spinning faster. Fourth grade became middle school, high school, and suddenly, growing up walked right through the door.",
-      "pause_after": 0.26
+      "pause_after": 0.24
     },
     {
       "id": "s11_final_rules",
       "speaker": "clara",
       "text": "Desks spaced far apart, everyone. Today there are no seatmates, no swapping papers, and zero multiple-choice letters. Pass every exam straight to my desk.",
-      "pause_after": 0.26
+      "pause_after": 0.24
     },
     {
       "id": "s12_blank_panic",
       "speaker": "narrator",
-      "text": "I stared down at the empty essay lines. My hand actually twitched to circle Letter C, except there was no C. Around me, Briggs and everyone who actually studied wrote smoothly without hesitating. My mind was completely blank.",
+      "text": "I stared down at the empty essay lines, my pencil trembling. I glanced right for Mermer — his desk wasn't even there. Around me, Briggs wrote without hesitating. I looked up at Ms. Clara praying for one last swap — she stared straight back and shook her head. My mind went completely blank.",
       "pause_after": 0.16
     },
     {
@@ -92,20 +92,20 @@
     {
       "id": "s13_twist",
       "speaker": "narrator",
-      "text": "Our classmates always thought Letter C was unstoppable luck. The truth? Whenever the teacher said exchange papers, Mermer and I propped up a giant textbook, scrubbed away each other's C's with pink erasers, and secretly changed every wrong letter to match the board!",
-      "pause_after": 0.22
+      "text": "Everyone thought letter C was unstoppable luck. The truth? Whenever Ms. Clara turned toward the chalkboard to write the answer key, Mermer and I propped up our textbooks, scrubbed away each other's C's with pink erasers, and changed every wrong letter before she turned back!",
+      "pause_after": 0.20
     },
     {
       "id": "s14_mermer_whisper",
       "speaker": "mermer",
-      "text": "Psst! Number four is B and number seven is A! Scrub that C faster before Ms. Clara turns around!",
-      "pause_after": 0.26
+      "text": "Psst! Freeze — Ms. Clara's looking! Duck behind the book! Okay, she turned back — number two is A and number four is B! Scrub that C faster!",
+      "pause_after": 0.24
     },
     {
       "id": "s15_lesson",
       "speaker": "narrator",
       "text": "Pulling off fake ten-out-of-tens felt hilarious when we were kids. Until growing up taught me the most brutal rule of all: you cannot cheat your way through real life — unless it's illegal, and trust me, real life does not hand out pink erasers.",
-      "pause_after": 0.28
+      "pause_after": 0.26
     },
     {
       "id": "s16_outro",

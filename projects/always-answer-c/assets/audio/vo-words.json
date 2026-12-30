@@ -4,4028 +4,4524 @@
     "narrator": {
       "voice": "Charon",
       "pitch": 0.968,
-      "tempo": 1.16
+      "tempo": 1.18
     },
     "gary": {
       "voice": "Puck",
       "pitch": 1.015,
-      "tempo": 1.15
+      "tempo": 1.16
     },
     "mermer": {
       "voice": "Orus",
       "pitch": 1.06,
-      "tempo": 1.17
+      "tempo": 1.18
     },
     "briggs": {
       "voice": "Fenrir",
       "pitch": 0.945,
-      "tempo": 1.15
+      "tempo": 1.16
     },
     "clara": {
       "voice": "Aoede",
       "pitch": 1.02,
-      "tempo": 1.14
+      "tempo": 1.16
     }
   },
-  "duration": 165.3884,
+  "duration": 170.2593,
   "segments": [
     {
       "id": "s01_hook",
       "speaker": "narrator",
       "voice": "Charon",
       "start": 0.25,
-      "end": 7.7189,
-      "text": "Ten out of ten \u2014 every single answer Letter C! The whole class lost their minds, until growing up showed us what we really lost."
+      "end": 6.6646,
+      "text": "Fail one more pop quiz, and I was grounded all summer. So I wrote one C, two C, three C \u2014 every answer C \u2014 and somehow got ten out of ten!"
     },
     {
       "id": "s02_setup",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 7.9189,
-      "end": 19.0134,
-      "text": "Back in fourth grade, whenever Ms. Clara announced a surprise pop quiz, honor student Briggs would sweat bullets over four pages of math while me and my best friend Mermer barely touched our textbooks."
+      "start": 6.8446,
+      "end": 17.9446,
+      "text": "Back in fourth grade, Ms. Clara dropped a surprise pass-or-fail quiz. Honor student Briggs sweated bullets over four pages, while me and my best friend Mermer didn't even open our books \u2014 and my whole summer break hung by a thread."
     },
     {
       "id": "s03_speedrun",
       "speaker": "gary",
       "voice": "Puck",
-      "start": 19.2534,
-      "end": 28.6834,
-      "text": "Rule one of fourth grade, Mermer: when you didn't study, always pick C! C, C, C, C, C \u2014 boom, finished in five seconds flat!"
+      "start": 18.1646,
+      "end": 28.3428,
+      "text": "Relax, Mermer \u2014 rule one of fourth grade: always write C! One, C... two, C... three, C... four, C... five, C! Boom \u2014 done in five seconds flat!"
     },
     {
       "id": "s04_clara_swap",
       "speaker": "clara",
       "voice": "Aoede",
-      "start": 28.9234,
-      "end": 34.0791,
-      "text": "Alright class, pencils down! Now exchange quiz papers with your seatmate so we can grade the answers together!"
+      "start": 28.5628,
+      "end": 35.9379,
+      "text": "Alright class, pencils down! Exchange papers with your seatmate to check \u2014 and keep your eyes on your own desk, because I am watching every single row!"
     },
     {
       "id": "s05_shock",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 34.3391,
-      "end": 47.1096,
-      "text": "Two minutes later, Ms. Clara started reading the top scores out loud. Gary, ten out of ten! Mermer, ten out of ten! Every single classmate whipped around staring at us like we were hidden geniuses."
+      "start": 36.1779,
+      "end": 52.0111,
+      "text": "Ms. Clara locked eyes straight onto our row. My heart stopped \u2014 I thought we were busted for sure. Then she read the top scores: Gary, ten out of ten! Mermer, ten out of ten! The whole class lost their minds \u2014 until Briggs spotted something strange sitting on my paper."
     },
     {
       "id": "s06_montage",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 47.3696,
-      "end": 61.0762,
-      "text": "And it didn't stop there. Math quiz \u2014 ten out of ten. Science quiz \u2014 ten out of ten! History quiz \u2014 ten out of ten! Mermer even drew his own little letter C circle on a True or False question and somehow still aced it."
+      "start": 52.2511,
+      "end": 63.7675,
+      "text": "Week after week, our streak got crazier. Math: ten out of ten! Science: ten out of ten! History: ten out of ten! Mermer even wrote one C, two C on a True-or-False quiz \u2014 and STILL stole Briggs' number-one spot!"
     },
     {
       "id": "s07_briggs_cry",
       "speaker": "briggs",
       "voice": "Fenrir",
-      "start": 61.3362,
-      "end": 72.9485,
+      "start": 63.9875,
+      "end": 75.5099,
       "text": "No way! I studied until two in the morning and only got nine out of ten! How are you two guessing C and beating me?! Wait a second \u2014 why is your test covered in pink eraser dust?!"
     },
     {
       "id": "s08_mermer_joke",
       "speaker": "mermer",
       "voice": "Orus",
-      "start": 73.1485,
-      "end": 81.9077,
+      "start": 75.6899,
+      "end": 84.3895,
       "text": "Relax, Briggs! That's just pure back-row genius dust! Maybe stop memorizing textbooks and trust the legendary Letter C!"
     },
     {
       "id": "s09_coasting",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 82.1477,
-      "end": 92.3759,
-      "text": "Our classmates cheered, Briggs collapsed onto his desk in tears, and Mermer and I laughed all the way through elementary school thinking we had beaten the entire system without learning a single lesson."
+      "start": 84.6095,
+      "end": 93.4739,
+      "text": "The whole room burst out laughing while Briggs collapsed onto his desk in tears. We actually thought we had hacked school forever \u2014 until the one exam where letter C couldn't save me."
     },
     {
       "id": "s10_timeskip",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 92.6559,
-      "end": 101.6143,
+      "start": 93.7339,
+      "end": 102.5414,
       "text": "Then the classroom clock kept spinning faster. Fourth grade became middle school, high school, and suddenly, growing up walked right through the door."
     },
     {
       "id": "s11_final_rules",
       "speaker": "clara",
       "voice": "Aoede",
-      "start": 101.8743,
-      "end": 111.1981,
+      "start": 102.7814,
+      "end": 111.94,
       "text": "Desks spaced far apart, everyone. Today there are no seatmates, no swapping papers, and zero multiple-choice letters. Pass every exam straight to my desk."
     },
     {
       "id": "s12_blank_panic",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 111.4581,
-      "end": 125.2118,
-      "text": "I stared down at the empty essay lines. My hand actually twitched to circle Letter C, except there was no C. Around me, Briggs and everyone who actually studied wrote smoothly without hesitating. My mind was completely blank."
+      "start": 112.18,
+      "end": 128.6051,
+      "text": "I stared down at the empty essay lines, my pencil trembling. I glanced right for Mermer \u2014 his desk wasn't even there. Around me, Briggs wrote without hesitating. I looked up at Ms. Clara praying for one last swap \u2014 she stared straight back and shook her head. My mind went completely blank."
     },
     {
       "id": "drop_silence",
-      "start": 125.3718,
-      "end": 126.0218,
+      "start": 128.7651,
+      "end": 129.4151,
       "silence": true
     },
     {
       "id": "s13_twist",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 126.0218,
-      "end": 139.568,
-      "text": "Our classmates always thought Letter C was unstoppable luck. The truth? Whenever the teacher said exchange papers, Mermer and I propped up a giant textbook, scrubbed away each other's C's with pink erasers, and secretly changed every wrong letter to match the board!"
+      "start": 129.4151,
+      "end": 141.4867,
+      "text": "Everyone thought letter C was unstoppable luck. The truth? Whenever Ms. Clara turned toward the chalkboard to write the answer key, Mermer and I propped up our textbooks, scrubbed away each other's C's with pink erasers, and changed every wrong letter before she turned back!"
     },
     {
       "id": "s14_mermer_whisper",
       "speaker": "mermer",
       "voice": "Orus",
-      "start": 139.788,
-      "end": 145.3573,
-      "text": "Psst! Number four is B and number seven is A! Scrub that C faster before Ms. Clara turns around!"
+      "start": 141.6867,
+      "end": 150.5422,
+      "text": "Psst! Freeze \u2014 Ms. Clara's looking! Duck behind the book! Okay, she turned back \u2014 number two is A and number four is B! Scrub that C faster!"
     },
     {
       "id": "s15_lesson",
       "speaker": "narrator",
       "voice": "Charon",
-      "start": 145.6173,
-      "end": 157.7492,
+      "start": 150.7822,
+      "end": 162.7043,
       "text": "Pulling off fake ten-out-of-tens felt hilarious when we were kids. Until growing up taught me the most brutal rule of all: you cannot cheat your way through real life \u2014 unless it's illegal, and trust me, real life does not hand out pink erasers."
     },
     {
       "id": "s16_outro",
       "speaker": "gary",
       "voice": "Puck",
-      "start": 158.0292,
-      "end": 164.2884,
+      "start": 162.9643,
+      "end": 169.1593,
       "text": "Changing the letter got us through childhood quizzes. Actually learning is the only way through life. Better late than never."
     }
   ],
   "words": [
     {
-      "word": "Ten",
-      "text": "Ten",
+      "word": "Fail",
+      "text": "Fail",
       "start": 0.25,
-      "end": 0.43,
+      "end": 0.49,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "out",
-      "text": "out",
-      "start": 0.43,
-      "end": 0.59,
+      "word": "one",
+      "text": "one",
+      "start": 0.49,
+      "end": 0.61,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "of",
-      "text": "of",
-      "start": 0.59,
-      "end": 0.79,
+      "word": "more",
+      "text": "more",
+      "start": 0.61,
+      "end": 0.77,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "ten",
-      "text": "ten",
-      "start": 0.79,
-      "end": 0.99,
+      "word": "pop",
+      "text": "pop",
+      "start": 0.77,
+      "end": 0.93,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "quiz,",
+      "text": "quiz,",
+      "start": 0.93,
+      "end": 1.19,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 1.19,
+      "end": 1.31,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 1.31,
+      "end": 1.41,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 1.41,
+      "end": 1.57,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "grounded",
+      "text": "grounded",
+      "start": 1.57,
+      "end": 2.01,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "all",
+      "text": "all",
+      "start": 2.01,
+      "end": 2.13,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "summer.",
+      "text": "summer.",
+      "start": 2.13,
+      "end": 2.71,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "So",
+      "text": "So",
+      "start": 2.71,
+      "end": 2.87,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 2.87,
+      "end": 2.97,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "wrote",
+      "text": "wrote",
+      "start": 2.97,
+      "end": 3.23,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 3.23,
+      "end": 3.35,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "C,",
+      "text": "C,",
+      "start": 3.35,
+      "end": 3.57,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "two",
+      "text": "two",
+      "start": 3.57,
+      "end": 3.69,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "C,",
+      "text": "C,",
+      "start": 3.69,
+      "end": 3.83,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "three",
+      "text": "three",
+      "start": 3.83,
+      "end": 4.03,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "C",
+      "text": "C",
+      "start": 4.03,
+      "end": 4.21,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
       "word": "\u2014",
       "text": "\u2014",
-      "start": 0.99,
-      "end": 1.17,
+      "start": 4.21,
+      "end": 4.35,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
       "word": "every",
       "text": "every",
-      "start": 1.17,
-      "end": 1.67,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "single",
-      "text": "single",
-      "start": 1.67,
-      "end": 1.99,
+      "start": 4.35,
+      "end": 4.65,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
       "word": "answer",
       "text": "answer",
-      "start": 1.99,
-      "end": 2.31,
+      "start": 4.65,
+      "end": 4.89,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "Letter",
-      "text": "Letter",
-      "start": 2.31,
-      "end": 2.83,
+      "word": "C",
+      "text": "C",
+      "start": 4.89,
+      "end": 4.99,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "C!",
-      "text": "C!",
-      "start": 2.83,
-      "end": 3.05,
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 4.99,
+      "end": 5.13,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "The",
-      "text": "The",
-      "start": 3.05,
-      "end": 3.19,
+      "word": "and",
+      "text": "and",
+      "start": 5.13,
+      "end": 5.49,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "whole",
-      "text": "whole",
-      "start": 3.19,
-      "end": 3.77,
+      "word": "somehow",
+      "text": "somehow",
+      "start": 5.49,
+      "end": 5.77,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "class",
-      "text": "class",
-      "start": 3.77,
-      "end": 4.03,
+      "word": "got",
+      "text": "got",
+      "start": 5.77,
+      "end": 5.89,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "lost",
-      "text": "lost",
-      "start": 4.03,
-      "end": 4.25,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "their",
-      "text": "their",
-      "start": 4.25,
-      "end": 4.51,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "minds,",
-      "text": "minds,",
-      "start": 4.51,
-      "end": 4.83,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "until",
-      "text": "until",
-      "start": 4.83,
-      "end": 5.07,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "growing",
-      "text": "growing",
-      "start": 5.07,
-      "end": 5.85,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "up",
-      "text": "up",
-      "start": 5.85,
+      "word": "ten",
+      "text": "ten",
+      "start": 5.89,
       "end": 6.03,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "showed",
-      "text": "showed",
+      "word": "out",
+      "text": "out",
       "start": 6.03,
-      "end": 6.33,
+      "end": 6.25,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "us",
-      "text": "us",
-      "start": 6.33,
-      "end": 6.55,
+      "word": "of",
+      "text": "of",
+      "start": 6.25,
+      "end": 6.39,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
-      "word": "what",
-      "text": "what",
-      "start": 6.55,
-      "end": 6.77,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "we",
-      "text": "we",
-      "start": 6.77,
-      "end": 6.97,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "really",
-      "text": "really",
-      "start": 6.97,
-      "end": 7.27,
-      "seg": "s01_hook",
-      "speaker": "narrator"
-    },
-    {
-      "word": "lost.",
-      "text": "lost.",
-      "start": 7.27,
-      "end": 7.7189,
+      "word": "ten!",
+      "text": "ten!",
+      "start": 6.39,
+      "end": 6.6646,
       "seg": "s01_hook",
       "speaker": "narrator"
     },
     {
       "word": "Back",
       "text": "Back",
-      "start": 7.9189,
-      "end": 8.1789,
+      "start": 6.8446,
+      "end": 7.0446,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "in",
       "text": "in",
-      "start": 8.1789,
-      "end": 8.4789,
+      "start": 7.0446,
+      "end": 7.2646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "fourth",
       "text": "fourth",
-      "start": 8.4789,
-      "end": 8.7989,
+      "start": 7.2646,
+      "end": 7.5846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "grade,",
       "text": "grade,",
-      "start": 8.7989,
-      "end": 9.3189,
-      "seg": "s02_setup",
-      "speaker": "narrator"
-    },
-    {
-      "word": "whenever",
-      "text": "whenever",
-      "start": 9.3189,
-      "end": 9.7589,
+      "start": 7.5846,
+      "end": 7.9246,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "Ms.",
       "text": "Ms.",
-      "start": 9.7589,
-      "end": 10.0589,
+      "start": 7.9246,
+      "end": 8.2046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "Clara",
       "text": "Clara",
-      "start": 10.0589,
-      "end": 10.2789,
+      "start": 8.2046,
+      "end": 8.4046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "announced",
-      "text": "announced",
-      "start": 10.2789,
-      "end": 10.7789,
+      "word": "dropped",
+      "text": "dropped",
+      "start": 8.4046,
+      "end": 8.7446,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "a",
       "text": "a",
-      "start": 10.7789,
-      "end": 10.8789,
+      "start": 8.7446,
+      "end": 8.8846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "surprise",
       "text": "surprise",
-      "start": 10.8789,
-      "end": 11.4189,
+      "start": 8.8846,
+      "end": 9.2646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "pop",
-      "text": "pop",
-      "start": 11.4189,
-      "end": 11.5589,
+      "word": "pass-or-fail",
+      "text": "pass-or-fail",
+      "start": 9.2646,
+      "end": 9.7246,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "quiz,",
-      "text": "quiz,",
-      "start": 11.5589,
-      "end": 12.0789,
+      "word": "quiz.",
+      "text": "quiz.",
+      "start": 9.7246,
+      "end": 10.0446,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "honor",
-      "text": "honor",
-      "start": 12.0789,
-      "end": 12.3189,
+      "word": "Honor",
+      "text": "Honor",
+      "start": 10.0446,
+      "end": 10.2846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "student",
       "text": "student",
-      "start": 12.3189,
-      "end": 12.6989,
+      "start": 10.2846,
+      "end": 10.9646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "Briggs",
       "text": "Briggs",
-      "start": 12.6989,
-      "end": 12.9789,
+      "start": 10.9646,
+      "end": 11.2446,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "would",
-      "text": "would",
-      "start": 12.9789,
-      "end": 13.2589,
-      "seg": "s02_setup",
-      "speaker": "narrator"
-    },
-    {
-      "word": "sweat",
-      "text": "sweat",
-      "start": 13.2589,
-      "end": 13.4989,
+      "word": "sweated",
+      "text": "sweated",
+      "start": 11.2446,
+      "end": 11.5646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "bullets",
       "text": "bullets",
-      "start": 13.4989,
-      "end": 14.0389,
+      "start": 11.5646,
+      "end": 11.9046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "over",
       "text": "over",
-      "start": 14.0389,
-      "end": 14.3189,
+      "start": 11.9046,
+      "end": 12.1246,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "four",
       "text": "four",
-      "start": 14.3189,
-      "end": 14.5189,
+      "start": 12.1246,
+      "end": 12.3846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "pages",
-      "text": "pages",
-      "start": 14.5189,
-      "end": 14.9389,
-      "seg": "s02_setup",
-      "speaker": "narrator"
-    },
-    {
-      "word": "of",
-      "text": "of",
-      "start": 14.9389,
-      "end": 15.1389,
-      "seg": "s02_setup",
-      "speaker": "narrator"
-    },
-    {
-      "word": "math",
-      "text": "math",
-      "start": 15.1389,
-      "end": 15.3389,
+      "word": "pages,",
+      "text": "pages,",
+      "start": 12.3846,
+      "end": 12.6646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "while",
       "text": "while",
-      "start": 15.3389,
-      "end": 15.5789,
+      "start": 12.6646,
+      "end": 12.8846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "me",
       "text": "me",
-      "start": 15.5789,
-      "end": 15.7589,
+      "start": 12.8846,
+      "end": 13.3046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 15.7589,
-      "end": 16.2789,
+      "start": 13.3046,
+      "end": 13.4446,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "my",
       "text": "my",
-      "start": 16.2789,
-      "end": 16.4389,
+      "start": 13.4446,
+      "end": 13.5846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "best",
       "text": "best",
-      "start": 16.4389,
-      "end": 16.6389,
+      "start": 13.5846,
+      "end": 13.7646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "friend",
       "text": "friend",
-      "start": 16.6389,
-      "end": 16.9589,
+      "start": 13.7646,
+      "end": 14.0446,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "Mermer",
       "text": "Mermer",
-      "start": 16.9589,
-      "end": 17.2389,
+      "start": 14.0446,
+      "end": 14.3046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "barely",
-      "text": "barely",
-      "start": 17.2389,
-      "end": 17.7189,
+      "word": "didn't",
+      "text": "didn't",
+      "start": 14.3046,
+      "end": 14.6846,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "touched",
-      "text": "touched",
-      "start": 17.7189,
-      "end": 18.0989,
+      "word": "even",
+      "text": "even",
+      "start": 14.6846,
+      "end": 14.8646,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "open",
+      "text": "open",
+      "start": 14.8646,
+      "end": 15.0646,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
       "word": "our",
       "text": "our",
-      "start": 18.0989,
-      "end": 18.2389,
+      "start": 15.0646,
+      "end": 15.2046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "textbooks.",
-      "text": "textbooks.",
-      "start": 18.2389,
-      "end": 19.0134,
+      "word": "books",
+      "text": "books",
+      "start": 15.2046,
+      "end": 15.4046,
       "seg": "s02_setup",
       "speaker": "narrator"
     },
     {
-      "word": "Rule",
-      "text": "Rule",
-      "start": 19.2534,
-      "end": 19.5134,
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 15.4046,
+      "end": 15.6046,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 15.6046,
+      "end": 16.0846,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 16.0846,
+      "end": 16.2246,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "whole",
+      "text": "whole",
+      "start": 16.2246,
+      "end": 16.4846,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "summer",
+      "text": "summer",
+      "start": 16.4846,
+      "end": 16.7446,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "break",
+      "text": "break",
+      "start": 16.7446,
+      "end": 16.9646,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hung",
+      "text": "hung",
+      "start": 16.9646,
+      "end": 17.1646,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "by",
+      "text": "by",
+      "start": 17.1646,
+      "end": 17.3046,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 17.3046,
+      "end": 17.4046,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "thread.",
+      "text": "thread.",
+      "start": 17.4046,
+      "end": 17.9446,
+      "seg": "s02_setup",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Relax,",
+      "text": "Relax,",
+      "start": 18.1646,
+      "end": 18.5846,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "Mermer",
+      "text": "Mermer",
+      "start": 18.5846,
+      "end": 18.9246,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 18.9246,
+      "end": 19.0846,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "rule",
+      "text": "rule",
+      "start": 19.0846,
+      "end": 19.4446,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "one",
       "text": "one",
-      "start": 19.5134,
-      "end": 19.6934,
+      "start": 19.4446,
+      "end": 19.7246,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 19.6934,
-      "end": 19.8934,
+      "start": 19.7246,
+      "end": 19.9046,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "fourth",
       "text": "fourth",
-      "start": 19.8934,
-      "end": 20.2734,
+      "start": 19.9046,
+      "end": 20.2446,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "grade,",
-      "text": "grade,",
-      "start": 20.2734,
-      "end": 20.7334,
-      "seg": "s03_speedrun",
-      "speaker": "gary"
-    },
-    {
-      "word": "Mermer:",
-      "text": "Mermer:",
-      "start": 20.7334,
-      "end": 21.5134,
-      "seg": "s03_speedrun",
-      "speaker": "gary"
-    },
-    {
-      "word": "when",
-      "text": "when",
-      "start": 21.5134,
-      "end": 22.1334,
-      "seg": "s03_speedrun",
-      "speaker": "gary"
-    },
-    {
-      "word": "you",
-      "text": "you",
-      "start": 22.1334,
-      "end": 22.3334,
-      "seg": "s03_speedrun",
-      "speaker": "gary"
-    },
-    {
-      "word": "didn't",
-      "text": "didn't",
-      "start": 22.3334,
-      "end": 22.6534,
-      "seg": "s03_speedrun",
-      "speaker": "gary"
-    },
-    {
-      "word": "study,",
-      "text": "study,",
-      "start": 22.6534,
-      "end": 23.3734,
+      "word": "grade:",
+      "text": "grade:",
+      "start": 20.2446,
+      "end": 20.6046,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "always",
       "text": "always",
-      "start": 23.3734,
-      "end": 23.7934,
+      "start": 20.6046,
+      "end": 21.2446,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "pick",
-      "text": "pick",
-      "start": 23.7934,
-      "end": 24.0534,
+      "word": "write",
+      "text": "write",
+      "start": 21.2446,
+      "end": 21.5246,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "C!",
       "text": "C!",
-      "start": 24.0534,
-      "end": 24.3134,
+      "start": 21.5246,
+      "end": 21.8046,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "C,",
-      "text": "C,",
-      "start": 24.3134,
-      "end": 24.7934,
+      "word": "One,",
+      "text": "One,",
+      "start": 21.8046,
+      "end": 22.0246,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "C,",
-      "text": "C,",
-      "start": 24.7934,
-      "end": 24.9934,
+      "word": "C...",
+      "text": "C...",
+      "start": 22.0246,
+      "end": 22.2446,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "C,",
-      "text": "C,",
-      "start": 24.9934,
-      "end": 25.1934,
+      "word": "two,",
+      "text": "two,",
+      "start": 22.2446,
+      "end": 22.8246,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "C,",
-      "text": "C,",
-      "start": 25.1934,
-      "end": 25.3734,
+      "word": "C...",
+      "text": "C...",
+      "start": 22.8246,
+      "end": 23.2446,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "C",
-      "text": "C",
-      "start": 25.3734,
-      "end": 25.5134,
+      "word": "three,",
+      "text": "three,",
+      "start": 23.2446,
+      "end": 23.8246,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "C...",
+      "text": "C...",
+      "start": 23.8246,
+      "end": 24.1846,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "four,",
+      "text": "four,",
+      "start": 24.1846,
+      "end": 24.6246,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "C...",
+      "text": "C...",
+      "start": 24.6246,
+      "end": 24.9646,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "five,",
+      "text": "five,",
+      "start": 24.9646,
+      "end": 25.4046,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "C!",
+      "text": "C!",
+      "start": 25.4046,
+      "end": 25.8246,
+      "seg": "s03_speedrun",
+      "speaker": "gary"
+    },
+    {
+      "word": "Boom",
+      "text": "Boom",
+      "start": 25.8246,
+      "end": 26.1046,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "\u2014",
       "text": "\u2014",
-      "start": 25.5134,
-      "end": 25.7134,
+      "start": 26.1046,
+      "end": 26.4246,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
-      "word": "boom,",
-      "text": "boom,",
-      "start": 25.7134,
-      "end": 25.9934,
-      "seg": "s03_speedrun",
-      "speaker": "gary"
-    },
-    {
-      "word": "finished",
-      "text": "finished",
-      "start": 25.9934,
-      "end": 27.0934,
+      "word": "done",
+      "text": "done",
+      "start": 26.4246,
+      "end": 26.8046,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "in",
       "text": "in",
-      "start": 27.0934,
-      "end": 27.3134,
+      "start": 26.8046,
+      "end": 27.3046,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "five",
       "text": "five",
-      "start": 27.3134,
-      "end": 27.6934,
+      "start": 27.3046,
+      "end": 27.5846,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "seconds",
       "text": "seconds",
-      "start": 27.6934,
-      "end": 28.2334,
+      "start": 27.5846,
+      "end": 27.9646,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "flat!",
       "text": "flat!",
-      "start": 28.2334,
-      "end": 28.6834,
+      "start": 27.9646,
+      "end": 28.3428,
       "seg": "s03_speedrun",
       "speaker": "gary"
     },
     {
       "word": "Alright",
       "text": "Alright",
-      "start": 28.9234,
-      "end": 29.2834,
+      "start": 28.5628,
+      "end": 28.8828,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "class,",
       "text": "class,",
-      "start": 29.2834,
-      "end": 29.5434,
+      "start": 28.8828,
+      "end": 29.1428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "pencils",
       "text": "pencils",
-      "start": 29.5434,
-      "end": 29.9034,
+      "start": 29.1428,
+      "end": 29.5228,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "down!",
       "text": "down!",
-      "start": 29.9034,
-      "end": 30.1834,
+      "start": 29.5228,
+      "end": 29.7828,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "Now",
-      "text": "Now",
-      "start": 30.1834,
-      "end": 30.3234,
-      "seg": "s04_clara_swap",
-      "speaker": "clara"
-    },
-    {
-      "word": "exchange",
-      "text": "exchange",
-      "start": 30.3234,
-      "end": 31.0634,
-      "seg": "s04_clara_swap",
-      "speaker": "clara"
-    },
-    {
-      "word": "quiz",
-      "text": "quiz",
-      "start": 31.0634,
-      "end": 31.2634,
+      "word": "Exchange",
+      "text": "Exchange",
+      "start": 29.7828,
+      "end": 30.4628,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "papers",
       "text": "papers",
-      "start": 31.2634,
-      "end": 31.5634,
+      "start": 30.4628,
+      "end": 30.7428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "with",
       "text": "with",
-      "start": 31.5634,
-      "end": 31.7834,
+      "start": 30.7428,
+      "end": 30.9428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "your",
       "text": "your",
-      "start": 31.7834,
-      "end": 31.9834,
+      "start": 30.9428,
+      "end": 31.1428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
       "word": "seatmate",
       "text": "seatmate",
-      "start": 31.9834,
-      "end": 32.3634,
+      "start": 31.1428,
+      "end": 31.4828,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "so",
-      "text": "so",
-      "start": 32.3634,
-      "end": 32.5234,
+      "word": "to",
+      "text": "to",
+      "start": 31.4828,
+      "end": 31.6428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "we",
-      "text": "we",
-      "start": 32.5234,
-      "end": 32.7034,
+      "word": "check",
+      "text": "check",
+      "start": 31.6428,
+      "end": 31.9428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "can",
-      "text": "can",
-      "start": 32.7034,
-      "end": 32.8434,
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 31.9428,
+      "end": 32.0828,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "grade",
-      "text": "grade",
-      "start": 32.8434,
-      "end": 33.0834,
+      "word": "and",
+      "text": "and",
+      "start": 32.0828,
+      "end": 32.7428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "the",
-      "text": "the",
-      "start": 33.0834,
-      "end": 33.2234,
+      "word": "keep",
+      "text": "keep",
+      "start": 32.7428,
+      "end": 32.9228,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "answers",
-      "text": "answers",
-      "start": 33.2234,
-      "end": 33.5434,
+      "word": "your",
+      "text": "your",
+      "start": 32.9228,
+      "end": 33.1628,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "together!",
-      "text": "together!",
-      "start": 33.5434,
-      "end": 34.0791,
+      "word": "eyes",
+      "text": "eyes",
+      "start": 33.1628,
+      "end": 33.3428,
       "seg": "s04_clara_swap",
       "speaker": "clara"
     },
     {
-      "word": "Two",
-      "text": "Two",
-      "start": 34.3391,
-      "end": 34.5391,
-      "seg": "s05_shock",
-      "speaker": "narrator"
+      "word": "on",
+      "text": "on",
+      "start": 33.3428,
+      "end": 33.4828,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
     },
     {
-      "word": "minutes",
-      "text": "minutes",
-      "start": 34.5391,
-      "end": 34.9191,
-      "seg": "s05_shock",
-      "speaker": "narrator"
+      "word": "your",
+      "text": "your",
+      "start": 33.4828,
+      "end": 33.6428,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
     },
     {
-      "word": "later,",
-      "text": "later,",
-      "start": 34.9191,
-      "end": 35.2391,
-      "seg": "s05_shock",
-      "speaker": "narrator"
+      "word": "own",
+      "text": "own",
+      "start": 33.6428,
+      "end": 33.8028,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "desk,",
+      "text": "desk,",
+      "start": 33.8028,
+      "end": 34.0028,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "because",
+      "text": "because",
+      "start": 34.0028,
+      "end": 34.4628,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 34.4628,
+      "end": 34.5628,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "am",
+      "text": "am",
+      "start": 34.5628,
+      "end": 34.7028,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "watching",
+      "text": "watching",
+      "start": 34.7028,
+      "end": 35.0628,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "every",
+      "text": "every",
+      "start": 35.0628,
+      "end": 35.4228,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "single",
+      "text": "single",
+      "start": 35.4228,
+      "end": 35.6828,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
+    },
+    {
+      "word": "row!",
+      "text": "row!",
+      "start": 35.6828,
+      "end": 35.9379,
+      "seg": "s04_clara_swap",
+      "speaker": "clara"
     },
     {
       "word": "Ms.",
       "text": "Ms.",
-      "start": 35.2391,
-      "end": 35.7191,
+      "start": 36.1779,
+      "end": 36.4579,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "Clara",
       "text": "Clara",
-      "start": 35.7191,
-      "end": 36.0191,
+      "start": 36.4579,
+      "end": 36.6779,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "started",
-      "text": "started",
-      "start": 36.0191,
-      "end": 36.3991,
+      "word": "locked",
+      "text": "locked",
+      "start": 36.6779,
+      "end": 36.9779,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "reading",
-      "text": "reading",
-      "start": 36.3991,
-      "end": 36.7791,
+      "word": "eyes",
+      "text": "eyes",
+      "start": 36.9779,
+      "end": 37.1979,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "straight",
+      "text": "straight",
+      "start": 37.1979,
+      "end": 37.5379,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "onto",
+      "text": "onto",
+      "start": 37.5379,
+      "end": 37.7579,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "our",
+      "text": "our",
+      "start": 37.7579,
+      "end": 37.9379,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "row.",
+      "text": "row.",
+      "start": 37.9379,
+      "end": 38.1579,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "My",
+      "text": "My",
+      "start": 38.1579,
+      "end": 38.2979,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "heart",
+      "text": "heart",
+      "start": 38.2979,
+      "end": 38.9379,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "stopped",
+      "text": "stopped",
+      "start": 38.9379,
+      "end": 39.2779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 39.2779,
+      "end": 39.4179,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 39.4179,
+      "end": 39.8579,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "thought",
+      "text": "thought",
+      "start": 39.8579,
+      "end": 40.1979,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "we",
+      "text": "we",
+      "start": 40.1979,
+      "end": 40.3779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "were",
+      "text": "were",
+      "start": 40.3779,
+      "end": 40.6779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "busted",
+      "text": "busted",
+      "start": 40.6779,
+      "end": 40.9779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "for",
+      "text": "for",
+      "start": 40.9779,
+      "end": 41.1179,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sure.",
+      "text": "sure.",
+      "start": 41.1179,
+      "end": 41.8979,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Then",
+      "text": "Then",
+      "start": 41.8979,
+      "end": 42.0579,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "she",
+      "text": "she",
+      "start": 42.0579,
+      "end": 42.1979,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "read",
+      "text": "read",
+      "start": 42.1979,
+      "end": 42.3779,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 36.7791,
-      "end": 36.9991,
+      "start": 42.3779,
+      "end": 42.4979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "top",
       "text": "top",
-      "start": 36.9991,
-      "end": 37.1791,
+      "start": 42.4979,
+      "end": 42.6979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "scores",
-      "text": "scores",
-      "start": 37.1791,
-      "end": 37.5591,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "out",
-      "text": "out",
-      "start": 37.5591,
-      "end": 37.7191,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "loud.",
-      "text": "loud.",
-      "start": 37.7191,
-      "end": 38.0591,
+      "word": "scores:",
+      "text": "scores:",
+      "start": 42.6979,
+      "end": 43.4979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "Gary,",
       "text": "Gary,",
-      "start": 38.0591,
-      "end": 38.8191,
+      "start": 43.4979,
+      "end": 44.0179,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "ten",
       "text": "ten",
-      "start": 38.8191,
-      "end": 38.9791,
+      "start": 44.0179,
+      "end": 44.1579,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "out",
       "text": "out",
-      "start": 38.9791,
-      "end": 39.2591,
+      "start": 44.1579,
+      "end": 44.2979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 39.2591,
-      "end": 39.4391,
+      "start": 44.2979,
+      "end": 44.4979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "ten!",
       "text": "ten!",
-      "start": 39.4391,
-      "end": 39.7991,
+      "start": 44.4979,
+      "end": 45.2179,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "Mermer,",
       "text": "Mermer,",
-      "start": 39.7991,
-      "end": 40.6591,
+      "start": 45.2179,
+      "end": 45.8979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "ten",
       "text": "ten",
-      "start": 40.6591,
-      "end": 40.8191,
+      "start": 45.8979,
+      "end": 46.0179,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "out",
       "text": "out",
-      "start": 40.8191,
-      "end": 41.1791,
+      "start": 46.0179,
+      "end": 46.1979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 41.1791,
-      "end": 41.3791,
+      "start": 46.1979,
+      "end": 46.3579,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
       "word": "ten!",
       "text": "ten!",
-      "start": 41.3791,
-      "end": 41.7191,
+      "start": 46.3579,
+      "end": 47.0379,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "Every",
-      "text": "Every",
-      "start": 41.7191,
-      "end": 42.7191,
+      "word": "The",
+      "text": "The",
+      "start": 47.0379,
+      "end": 47.1779,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "single",
-      "text": "single",
-      "start": 42.7191,
-      "end": 43.0391,
+      "word": "whole",
+      "text": "whole",
+      "start": 47.1779,
+      "end": 47.3979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "classmate",
-      "text": "classmate",
-      "start": 43.0391,
-      "end": 43.5591,
+      "word": "class",
+      "text": "class",
+      "start": 47.3979,
+      "end": 47.6179,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "whipped",
-      "text": "whipped",
-      "start": 43.5591,
-      "end": 44.0391,
+      "word": "lost",
+      "text": "lost",
+      "start": 47.6179,
+      "end": 47.7979,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "around",
-      "text": "around",
-      "start": 44.0391,
-      "end": 44.4391,
+      "word": "their",
+      "text": "their",
+      "start": 47.7979,
+      "end": 48.0179,
       "seg": "s05_shock",
       "speaker": "narrator"
     },
     {
-      "word": "staring",
-      "text": "staring",
-      "start": 44.4391,
-      "end": 45.0391,
+      "word": "minds",
+      "text": "minds",
+      "start": 48.0179,
+      "end": 49.0779,
       "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "at",
-      "text": "at",
-      "start": 45.0391,
-      "end": 45.2391,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "us",
-      "text": "us",
-      "start": 45.2391,
-      "end": 45.4191,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "like",
-      "text": "like",
-      "start": 45.4191,
-      "end": 45.6391,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "we",
-      "text": "we",
-      "start": 45.6391,
-      "end": 45.8591,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "were",
-      "text": "were",
-      "start": 45.8591,
-      "end": 46.1391,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "hidden",
-      "text": "hidden",
-      "start": 46.1391,
-      "end": 46.4991,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "geniuses.",
-      "text": "geniuses.",
-      "start": 46.4991,
-      "end": 47.1096,
-      "seg": "s05_shock",
-      "speaker": "narrator"
-    },
-    {
-      "word": "And",
-      "text": "And",
-      "start": 47.3696,
-      "end": 47.5696,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "it",
-      "text": "it",
-      "start": 47.5696,
-      "end": 47.8296,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "didn't",
-      "text": "didn't",
-      "start": 47.8296,
-      "end": 48.0896,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "stop",
-      "text": "stop",
-      "start": 48.0896,
-      "end": 48.3696,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "there.",
-      "text": "there.",
-      "start": 48.3696,
-      "end": 49.1696,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "Math",
-      "text": "Math",
-      "start": 49.1696,
-      "end": 49.4296,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "quiz",
-      "text": "quiz",
-      "start": 49.4296,
-      "end": 49.6496,
-      "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "\u2014",
       "text": "\u2014",
-      "start": 49.6496,
-      "end": 50.0096,
+      "start": 49.0779,
+      "end": 49.2179,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "until",
+      "text": "until",
+      "start": 49.2179,
+      "end": 49.4779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Briggs",
+      "text": "Briggs",
+      "start": 49.4779,
+      "end": 49.7379,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "spotted",
+      "text": "spotted",
+      "start": 49.7379,
+      "end": 50.0779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "something",
+      "text": "something",
+      "start": 50.0779,
+      "end": 50.5179,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "strange",
+      "text": "strange",
+      "start": 50.5179,
+      "end": 50.8579,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sitting",
+      "text": "sitting",
+      "start": 50.8579,
+      "end": 51.2179,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "on",
+      "text": "on",
+      "start": 51.2179,
+      "end": 51.3779,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 51.3779,
+      "end": 51.5179,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "paper.",
+      "text": "paper.",
+      "start": 51.5179,
+      "end": 52.0111,
+      "seg": "s05_shock",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Week",
+      "text": "Week",
+      "start": 52.2511,
+      "end": 52.5111,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "after",
+      "text": "after",
+      "start": 52.5111,
+      "end": 52.8311,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "week,",
+      "text": "week,",
+      "start": 52.8311,
+      "end": 53.1511,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "our",
+      "text": "our",
+      "start": 53.1511,
+      "end": 53.3111,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "streak",
+      "text": "streak",
+      "start": 53.3111,
+      "end": 53.7911,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "got",
+      "text": "got",
+      "start": 53.7911,
+      "end": 53.9511,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "crazier.",
+      "text": "crazier.",
+      "start": 53.9511,
+      "end": 54.6111,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Math:",
+      "text": "Math:",
+      "start": 54.6111,
+      "end": 54.8511,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "ten",
       "text": "ten",
-      "start": 50.0096,
-      "end": 50.1696,
+      "start": 54.8511,
+      "end": 55.1711,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "out",
       "text": "out",
-      "start": 50.1696,
-      "end": 50.3496,
+      "start": 55.1711,
+      "end": 55.3111,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 50.3496,
-      "end": 50.5296,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "ten.",
-      "text": "ten.",
-      "start": 50.5296,
-      "end": 51.1496,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "Science",
-      "text": "Science",
-      "start": 51.1496,
-      "end": 51.5296,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "quiz",
-      "text": "quiz",
-      "start": 51.5296,
-      "end": 51.9296,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "\u2014",
-      "text": "\u2014",
-      "start": 51.9296,
-      "end": 52.1096,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "ten",
-      "text": "ten",
-      "start": 52.1096,
-      "end": 52.2896,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "out",
-      "text": "out",
-      "start": 52.2896,
-      "end": 52.5496,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "of",
-      "text": "of",
-      "start": 52.5496,
-      "end": 52.7096,
+      "start": 55.3111,
+      "end": 55.4911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "ten!",
       "text": "ten!",
-      "start": 52.7096,
-      "end": 53.3896,
+      "start": 55.4911,
+      "end": 55.9511,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "History",
-      "text": "History",
-      "start": 53.3896,
-      "end": 53.7696,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "quiz",
-      "text": "quiz",
-      "start": 53.7696,
-      "end": 54.1496,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "\u2014",
-      "text": "\u2014",
-      "start": 54.1496,
-      "end": 54.4096,
+      "word": "Science:",
+      "text": "Science:",
+      "start": 55.9511,
+      "end": 56.3311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "ten",
       "text": "ten",
-      "start": 54.4096,
-      "end": 54.6096,
+      "start": 56.3311,
+      "end": 56.6111,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "out",
       "text": "out",
-      "start": 54.6096,
-      "end": 54.8496,
+      "start": 56.6111,
+      "end": 56.7511,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 54.8496,
-      "end": 55.0896,
+      "start": 56.7511,
+      "end": 56.9311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "ten!",
       "text": "ten!",
-      "start": 55.0896,
-      "end": 55.8296,
+      "start": 56.9311,
+      "end": 57.4711,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "History:",
+      "text": "History:",
+      "start": 57.4711,
+      "end": 57.9311,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "ten",
+      "text": "ten",
+      "start": 57.9311,
+      "end": 58.0711,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "out",
+      "text": "out",
+      "start": 58.0711,
+      "end": 58.2511,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "of",
+      "text": "of",
+      "start": 58.2511,
+      "end": 58.4111,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "ten!",
+      "text": "ten!",
+      "start": 58.4111,
+      "end": 59.0311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "Mermer",
       "text": "Mermer",
-      "start": 55.8296,
-      "end": 56.1496,
+      "start": 59.0311,
+      "end": 59.3311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "even",
       "text": "even",
-      "start": 56.1496,
-      "end": 56.3496,
+      "start": 59.3311,
+      "end": 59.5111,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "drew",
-      "text": "drew",
-      "start": 56.3496,
-      "end": 56.5696,
+      "word": "wrote",
+      "text": "wrote",
+      "start": 59.5111,
+      "end": 59.7911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "his",
-      "text": "his",
-      "start": 56.5696,
-      "end": 56.7096,
+      "word": "one",
+      "text": "one",
+      "start": 59.7911,
+      "end": 59.9311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "own",
-      "text": "own",
-      "start": 56.7096,
-      "end": 56.9096,
+      "word": "C,",
+      "text": "C,",
+      "start": 59.9311,
+      "end": 60.0911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "little",
-      "text": "little",
-      "start": 56.9096,
-      "end": 57.2096,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "letter",
-      "text": "letter",
-      "start": 57.2096,
-      "end": 57.5296,
+      "word": "two",
+      "text": "two",
+      "start": 60.0911,
+      "end": 60.3111,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "C",
       "text": "C",
-      "start": 57.5296,
-      "end": 57.6496,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "circle",
-      "text": "circle",
-      "start": 57.6496,
-      "end": 57.9696,
+      "start": 60.3111,
+      "end": 60.4311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "on",
       "text": "on",
-      "start": 57.9696,
-      "end": 58.1496,
+      "start": 60.4311,
+      "end": 60.5911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "a",
       "text": "a",
-      "start": 58.1496,
-      "end": 58.3096,
+      "start": 60.5911,
+      "end": 60.7111,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "True",
-      "text": "True",
-      "start": 58.3096,
-      "end": 58.5096,
+      "word": "True-or-False",
+      "text": "True-or-False",
+      "start": 60.7111,
+      "end": 61.2711,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "or",
-      "text": "or",
-      "start": 58.5096,
-      "end": 58.7496,
+      "word": "quiz",
+      "text": "quiz",
+      "start": 61.2711,
+      "end": 61.4911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "False",
-      "text": "False",
-      "start": 58.7496,
-      "end": 59.0096,
-      "seg": "s06_montage",
-      "speaker": "narrator"
-    },
-    {
-      "word": "question",
-      "text": "question",
-      "start": 59.0096,
-      "end": 59.5296,
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 61.4911,
+      "end": 61.7311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 59.5296,
-      "end": 59.6896,
+      "start": 61.7311,
+      "end": 61.8911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "somehow",
-      "text": "somehow",
-      "start": 59.6896,
-      "end": 60.0496,
+      "word": "STILL",
+      "text": "STILL",
+      "start": 61.8911,
+      "end": 62.1911,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "still",
-      "text": "still",
-      "start": 60.0496,
-      "end": 60.3296,
+      "word": "stole",
+      "text": "stole",
+      "start": 62.1911,
+      "end": 62.4311,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "aced",
-      "text": "aced",
-      "start": 60.3296,
-      "end": 60.6696,
+      "word": "Briggs'",
+      "text": "Briggs'",
+      "start": 62.4311,
+      "end": 62.7111,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
-      "word": "it.",
-      "text": "it.",
-      "start": 60.6696,
-      "end": 61.0762,
+      "word": "number-one",
+      "text": "number-one",
+      "start": 62.7111,
+      "end": 63.1511,
+      "seg": "s06_montage",
+      "speaker": "narrator"
+    },
+    {
+      "word": "spot!",
+      "text": "spot!",
+      "start": 63.1511,
+      "end": 63.7675,
       "seg": "s06_montage",
       "speaker": "narrator"
     },
     {
       "word": "No",
       "text": "No",
-      "start": 61.3362,
-      "end": 61.5562,
+      "start": 63.9875,
+      "end": 64.2075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "way!",
       "text": "way!",
-      "start": 61.5562,
-      "end": 61.8362,
+      "start": 64.2075,
+      "end": 64.4875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "I",
       "text": "I",
-      "start": 61.8362,
-      "end": 61.9762,
+      "start": 64.4875,
+      "end": 64.6275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "studied",
       "text": "studied",
-      "start": 61.9762,
-      "end": 62.5162,
+      "start": 64.6275,
+      "end": 65.1675,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "until",
       "text": "until",
-      "start": 62.5162,
-      "end": 62.8162,
+      "start": 65.1675,
+      "end": 65.4675,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "two",
       "text": "two",
-      "start": 62.8162,
-      "end": 62.9762,
+      "start": 65.4675,
+      "end": 65.6275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "in",
       "text": "in",
-      "start": 62.9762,
-      "end": 63.2562,
+      "start": 65.6275,
+      "end": 65.9075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 63.2562,
-      "end": 63.4362,
+      "start": 65.9075,
+      "end": 66.0675,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "morning",
       "text": "morning",
-      "start": 63.4362,
-      "end": 63.8362,
+      "start": 66.0675,
+      "end": 66.4675,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 63.8362,
-      "end": 63.9962,
+      "start": 66.4675,
+      "end": 66.6275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "only",
       "text": "only",
-      "start": 63.9962,
-      "end": 64.2362,
+      "start": 66.6275,
+      "end": 66.8475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "got",
       "text": "got",
-      "start": 64.2362,
-      "end": 64.4162,
+      "start": 66.8475,
+      "end": 67.0475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "nine",
       "text": "nine",
-      "start": 64.4162,
-      "end": 64.6562,
+      "start": 67.0475,
+      "end": 67.2875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "out",
       "text": "out",
-      "start": 64.6562,
-      "end": 64.8362,
+      "start": 67.2875,
+      "end": 67.4475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 64.8362,
-      "end": 65.0362,
+      "start": 67.4475,
+      "end": 67.6475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "ten!",
       "text": "ten!",
-      "start": 65.0362,
-      "end": 65.4762,
+      "start": 67.6475,
+      "end": 68.0075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "How",
       "text": "How",
-      "start": 65.4762,
-      "end": 65.6562,
+      "start": 68.0075,
+      "end": 68.2275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "are",
       "text": "are",
-      "start": 65.6562,
-      "end": 66.2762,
+      "start": 68.2275,
+      "end": 68.8475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "you",
       "text": "you",
-      "start": 66.2762,
-      "end": 66.4362,
+      "start": 68.8475,
+      "end": 69.0275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "two",
       "text": "two",
-      "start": 66.4362,
-      "end": 66.6162,
+      "start": 69.0275,
+      "end": 69.1875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "guessing",
       "text": "guessing",
-      "start": 66.6162,
-      "end": 67.1162,
+      "start": 69.1875,
+      "end": 69.6875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "C",
       "text": "C",
-      "start": 67.1162,
-      "end": 67.2562,
+      "start": 69.6875,
+      "end": 69.8275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 67.2562,
-      "end": 67.4162,
+      "start": 69.8275,
+      "end": 70.0075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "beating",
       "text": "beating",
-      "start": 67.4162,
-      "end": 67.8162,
+      "start": 70.0075,
+      "end": 70.3875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "me?!",
       "text": "me?!",
-      "start": 67.8162,
-      "end": 68.1762,
+      "start": 70.3875,
+      "end": 70.7275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "Wait",
       "text": "Wait",
-      "start": 68.1762,
-      "end": 68.4162,
+      "start": 70.7275,
+      "end": 70.9475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "a",
       "text": "a",
-      "start": 68.4162,
-      "end": 68.5562,
+      "start": 70.9475,
+      "end": 71.0875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "second",
       "text": "second",
-      "start": 68.5562,
-      "end": 69.4762,
+      "start": 71.0875,
+      "end": 72.0075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "\u2014",
       "text": "\u2014",
-      "start": 69.4762,
-      "end": 69.6562,
+      "start": 72.0075,
+      "end": 72.2075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "why",
       "text": "why",
-      "start": 69.6562,
-      "end": 70.1762,
+      "start": 72.2075,
+      "end": 72.4275,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "is",
       "text": "is",
-      "start": 70.1762,
-      "end": 70.3762,
+      "start": 72.4275,
+      "end": 72.9075,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "your",
       "text": "your",
-      "start": 70.3762,
-      "end": 70.5962,
+      "start": 72.9075,
+      "end": 73.1475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "test",
       "text": "test",
-      "start": 70.5962,
-      "end": 70.9362,
+      "start": 73.1475,
+      "end": 73.4875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "covered",
       "text": "covered",
-      "start": 70.9362,
-      "end": 71.4962,
+      "start": 73.4875,
+      "end": 74.0475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "in",
       "text": "in",
-      "start": 71.4962,
-      "end": 71.7962,
+      "start": 74.0475,
+      "end": 74.4475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "pink",
       "text": "pink",
-      "start": 71.7962,
-      "end": 72.1762,
+      "start": 74.4475,
+      "end": 74.7475,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "eraser",
       "text": "eraser",
-      "start": 72.1762,
-      "end": 72.5162,
+      "start": 74.7475,
+      "end": 75.0875,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "dust?!",
       "text": "dust?!",
-      "start": 72.5162,
-      "end": 72.9485,
+      "start": 75.0875,
+      "end": 75.5099,
       "seg": "s07_briggs_cry",
       "speaker": "briggs"
     },
     {
       "word": "Relax,",
       "text": "Relax,",
-      "start": 73.1485,
-      "end": 73.6085,
+      "start": 75.6899,
+      "end": 76.1499,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "Briggs!",
       "text": "Briggs!",
-      "start": 73.6085,
-      "end": 74.2285,
+      "start": 76.1499,
+      "end": 76.7299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "That's",
       "text": "That's",
-      "start": 74.2285,
-      "end": 74.5885,
+      "start": 76.7299,
+      "end": 77.0899,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "just",
       "text": "just",
-      "start": 74.5885,
-      "end": 75.0885,
+      "start": 77.0899,
+      "end": 77.6299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "pure",
       "text": "pure",
-      "start": 75.0885,
-      "end": 75.4285,
+      "start": 77.6299,
+      "end": 77.9899,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "back-row",
       "text": "back-row",
-      "start": 75.4285,
-      "end": 75.9485,
+      "start": 77.9899,
+      "end": 78.5299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "genius",
       "text": "genius",
-      "start": 75.9485,
-      "end": 76.4085,
+      "start": 78.5299,
+      "end": 78.9699,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "dust!",
       "text": "dust!",
-      "start": 76.4085,
-      "end": 76.8085,
+      "start": 78.9699,
+      "end": 79.3699,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "Maybe",
       "text": "Maybe",
-      "start": 76.8085,
-      "end": 77.1885,
+      "start": 79.3699,
+      "end": 79.7299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "stop",
       "text": "stop",
-      "start": 77.1885,
-      "end": 77.8885,
+      "start": 79.7299,
+      "end": 80.4299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "memorizing",
       "text": "memorizing",
-      "start": 77.8885,
-      "end": 78.6685,
+      "start": 80.4299,
+      "end": 81.1499,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "textbooks",
       "text": "textbooks",
-      "start": 78.6685,
-      "end": 79.4285,
+      "start": 81.1499,
+      "end": 81.9099,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 79.4285,
-      "end": 79.8685,
+      "start": 81.9099,
+      "end": 82.3299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "trust",
       "text": "trust",
-      "start": 79.8685,
-      "end": 80.2485,
+      "start": 82.3299,
+      "end": 82.7099,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 80.2485,
-      "end": 80.4485,
+      "start": 82.7099,
+      "end": 82.9299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "legendary",
       "text": "legendary",
-      "start": 80.4485,
-      "end": 81.0685,
+      "start": 82.9299,
+      "end": 83.5299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "Letter",
       "text": "Letter",
-      "start": 81.0685,
-      "end": 81.4685,
+      "start": 83.5299,
+      "end": 83.9299,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
       "word": "C!",
       "text": "C!",
-      "start": 81.4685,
-      "end": 81.9077,
+      "start": 83.9299,
+      "end": 84.3895,
       "seg": "s08_mermer_joke",
       "speaker": "mermer"
     },
     {
-      "word": "Our",
-      "text": "Our",
-      "start": 82.1477,
-      "end": 82.3477,
+      "word": "The",
+      "text": "The",
+      "start": 84.6095,
+      "end": 84.7495,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "classmates",
-      "text": "classmates",
-      "start": 82.3477,
-      "end": 82.8477,
+      "word": "whole",
+      "text": "whole",
+      "start": 84.7495,
+      "end": 84.9495,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "cheered,",
-      "text": "cheered,",
-      "start": 82.8477,
-      "end": 83.2677,
+      "word": "room",
+      "text": "room",
+      "start": 84.9495,
+      "end": 85.1295,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "burst",
+      "text": "burst",
+      "start": 85.1295,
+      "end": 85.3895,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "out",
+      "text": "out",
+      "start": 85.3895,
+      "end": 85.5295,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "laughing",
+      "text": "laughing",
+      "start": 85.5295,
+      "end": 85.8895,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "while",
+      "text": "while",
+      "start": 85.8895,
+      "end": 86.1695,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "Briggs",
       "text": "Briggs",
-      "start": 83.2677,
-      "end": 83.8677,
+      "start": 86.1695,
+      "end": 86.4495,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "collapsed",
       "text": "collapsed",
-      "start": 83.8677,
-      "end": 84.3477,
+      "start": 86.4495,
+      "end": 86.8895,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "onto",
       "text": "onto",
-      "start": 84.3477,
-      "end": 84.5477,
+      "start": 86.8895,
+      "end": 87.1095,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "his",
       "text": "his",
-      "start": 84.5477,
-      "end": 84.7277,
+      "start": 87.1095,
+      "end": 87.2295,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "desk",
       "text": "desk",
-      "start": 84.7277,
-      "end": 84.9277,
+      "start": 87.2295,
+      "end": 87.4095,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "in",
       "text": "in",
-      "start": 84.9277,
-      "end": 85.1277,
+      "start": 87.4095,
+      "end": 87.5495,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "tears,",
-      "text": "tears,",
-      "start": 85.1277,
-      "end": 85.4677,
+      "word": "tears.",
+      "text": "tears.",
+      "start": 87.5495,
+      "end": 87.8695,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "and",
-      "text": "and",
-      "start": 85.4677,
-      "end": 85.6277,
+      "word": "We",
+      "text": "We",
+      "start": 87.8695,
+      "end": 88.0495,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "Mermer",
-      "text": "Mermer",
-      "start": 85.6277,
-      "end": 86.2877,
+      "word": "actually",
+      "text": "actually",
+      "start": 88.0495,
+      "end": 88.9895,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "and",
-      "text": "and",
-      "start": 86.2877,
-      "end": 86.4277,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "I",
-      "text": "I",
-      "start": 86.4277,
-      "end": 86.5477,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "laughed",
-      "text": "laughed",
-      "start": 86.5477,
-      "end": 86.8877,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "all",
-      "text": "all",
-      "start": 86.8877,
-      "end": 87.0877,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "the",
-      "text": "the",
-      "start": 87.0877,
-      "end": 87.2277,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "way",
-      "text": "way",
-      "start": 87.2277,
-      "end": 87.4877,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "through",
-      "text": "through",
-      "start": 87.4877,
-      "end": 87.8277,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "elementary",
-      "text": "elementary",
-      "start": 87.8277,
-      "end": 88.3277,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "school",
-      "text": "school",
-      "start": 88.3277,
-      "end": 88.6677,
-      "seg": "s09_coasting",
-      "speaker": "narrator"
-    },
-    {
-      "word": "thinking",
-      "text": "thinking",
-      "start": 88.6677,
-      "end": 89.3477,
+      "word": "thought",
+      "text": "thought",
+      "start": 88.9895,
+      "end": 89.3095,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "we",
       "text": "we",
-      "start": 89.3477,
-      "end": 89.5077,
+      "start": 89.3095,
+      "end": 89.4495,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "had",
       "text": "had",
-      "start": 89.5077,
-      "end": 89.6677,
+      "start": 89.4495,
+      "end": 89.6895,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "beaten",
-      "text": "beaten",
-      "start": 89.6677,
-      "end": 89.9677,
+      "word": "hacked",
+      "text": "hacked",
+      "start": 89.6895,
+      "end": 89.9695,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "school",
+      "text": "school",
+      "start": 89.9695,
+      "end": 90.2295,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "forever",
+      "text": "forever",
+      "start": 90.2295,
+      "end": 91.1895,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 91.1895,
+      "end": 91.3495,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "until",
+      "text": "until",
+      "start": 91.3495,
+      "end": 91.5695,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 89.9677,
-      "end": 90.1277,
+      "start": 91.5695,
+      "end": 91.6895,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "entire",
-      "text": "entire",
-      "start": 90.1277,
-      "end": 90.4277,
+      "word": "one",
+      "text": "one",
+      "start": 91.6895,
+      "end": 91.8295,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "system",
-      "text": "system",
-      "start": 90.4277,
-      "end": 90.7077,
+      "word": "exam",
+      "text": "exam",
+      "start": 91.8295,
+      "end": 91.9895,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "without",
-      "text": "without",
-      "start": 90.7077,
-      "end": 91.1077,
+      "word": "where",
+      "text": "where",
+      "start": 91.9895,
+      "end": 92.2095,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "learning",
-      "text": "learning",
-      "start": 91.1077,
-      "end": 91.5077,
+      "word": "letter",
+      "text": "letter",
+      "start": 92.2095,
+      "end": 92.4695,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "a",
-      "text": "a",
-      "start": 91.5077,
-      "end": 91.6277,
+      "word": "C",
+      "text": "C",
+      "start": 92.4695,
+      "end": 92.5695,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "single",
-      "text": "single",
-      "start": 91.6277,
-      "end": 91.9077,
+      "word": "couldn't",
+      "text": "couldn't",
+      "start": 92.5695,
+      "end": 92.8895,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
-      "word": "lesson.",
-      "text": "lesson.",
-      "start": 91.9077,
-      "end": 92.3759,
+      "word": "save",
+      "text": "save",
+      "start": 92.8895,
+      "end": 93.0695,
+      "seg": "s09_coasting",
+      "speaker": "narrator"
+    },
+    {
+      "word": "me.",
+      "text": "me.",
+      "start": 93.0695,
+      "end": 93.4739,
       "seg": "s09_coasting",
       "speaker": "narrator"
     },
     {
       "word": "Then",
       "text": "Then",
-      "start": 92.6559,
-      "end": 92.8959,
+      "start": 93.7339,
+      "end": 93.9739,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 92.8959,
-      "end": 93.0559,
+      "start": 93.9739,
+      "end": 94.1139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "classroom",
       "text": "classroom",
-      "start": 93.0559,
-      "end": 93.5759,
+      "start": 94.1139,
+      "end": 94.6139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "clock",
       "text": "clock",
-      "start": 93.5759,
-      "end": 93.8359,
+      "start": 94.6139,
+      "end": 94.8739,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "kept",
       "text": "kept",
-      "start": 93.8359,
-      "end": 94.0759,
+      "start": 94.8739,
+      "end": 95.1139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "spinning",
       "text": "spinning",
-      "start": 94.0759,
-      "end": 94.6559,
+      "start": 95.1139,
+      "end": 95.6939,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "faster.",
       "text": "faster.",
-      "start": 94.6559,
-      "end": 95.2159,
+      "start": 95.6939,
+      "end": 96.2339,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "Fourth",
       "text": "Fourth",
-      "start": 95.2159,
-      "end": 96.0359,
+      "start": 96.2339,
+      "end": 97.0539,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "grade",
       "text": "grade",
-      "start": 96.0359,
-      "end": 96.3359,
+      "start": 97.0539,
+      "end": 97.3339,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "became",
       "text": "became",
-      "start": 96.3359,
-      "end": 96.6759,
+      "start": 97.3339,
+      "end": 97.6539,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "middle",
       "text": "middle",
-      "start": 96.6759,
-      "end": 96.9759,
+      "start": 97.6539,
+      "end": 97.9539,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "school,",
       "text": "school,",
-      "start": 96.9759,
-      "end": 97.3359,
+      "start": 97.9539,
+      "end": 98.3139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "high",
       "text": "high",
-      "start": 97.3359,
-      "end": 97.7159,
+      "start": 98.3139,
+      "end": 98.6939,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "school,",
       "text": "school,",
-      "start": 97.7159,
-      "end": 98.0759,
+      "start": 98.6939,
+      "end": 99.0539,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 98.0759,
-      "end": 98.2759,
+      "start": 99.0539,
+      "end": 99.1939,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "suddenly,",
       "text": "suddenly,",
-      "start": 98.2759,
-      "end": 99.0759,
+      "start": 99.1939,
+      "end": 100.0139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "growing",
       "text": "growing",
-      "start": 99.0759,
-      "end": 99.6159,
+      "start": 100.0139,
+      "end": 100.5539,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "up",
       "text": "up",
-      "start": 99.6159,
-      "end": 99.7959,
+      "start": 100.5539,
+      "end": 100.7339,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "walked",
       "text": "walked",
-      "start": 99.7959,
-      "end": 100.0759,
+      "start": 100.7339,
+      "end": 101.0139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "right",
       "text": "right",
-      "start": 100.0759,
-      "end": 100.5959,
+      "start": 101.0139,
+      "end": 101.5139,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "through",
       "text": "through",
-      "start": 100.5959,
-      "end": 101.0559,
+      "start": 101.5139,
+      "end": 101.8539,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 101.0559,
-      "end": 101.1959,
+      "start": 101.8539,
+      "end": 102.1339,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "door.",
       "text": "door.",
-      "start": 101.1959,
-      "end": 101.6143,
+      "start": 102.1339,
+      "end": 102.5414,
       "seg": "s10_timeskip",
       "speaker": "narrator"
     },
     {
       "word": "Desks",
       "text": "Desks",
-      "start": 101.8743,
-      "end": 102.1543,
+      "start": 102.7814,
+      "end": 103.0614,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "spaced",
       "text": "spaced",
-      "start": 102.1543,
-      "end": 102.5743,
+      "start": 103.0614,
+      "end": 103.4414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "far",
       "text": "far",
-      "start": 102.5743,
-      "end": 102.7743,
+      "start": 103.4414,
+      "end": 103.6014,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "apart,",
       "text": "apart,",
-      "start": 102.7743,
-      "end": 103.1343,
+      "start": 103.6014,
+      "end": 104.0014,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "everyone.",
       "text": "everyone.",
-      "start": 103.1343,
-      "end": 103.6943,
+      "start": 104.0014,
+      "end": 104.5414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "Today",
       "text": "Today",
-      "start": 103.6943,
-      "end": 104.2543,
+      "start": 104.5414,
+      "end": 105.1214,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "there",
       "text": "there",
-      "start": 104.2543,
-      "end": 104.5343,
+      "start": 105.1214,
+      "end": 105.3814,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "are",
       "text": "are",
-      "start": 104.5343,
-      "end": 104.7143,
+      "start": 105.3814,
+      "end": 105.5414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "no",
       "text": "no",
-      "start": 104.7143,
-      "end": 104.8943,
+      "start": 105.5414,
+      "end": 105.7414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "seatmates,",
       "text": "seatmates,",
-      "start": 104.8943,
-      "end": 105.4743,
+      "start": 105.7414,
+      "end": 106.3014,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "no",
       "text": "no",
-      "start": 105.4743,
-      "end": 105.9743,
+      "start": 106.3014,
+      "end": 106.7814,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "swapping",
       "text": "swapping",
-      "start": 105.9743,
-      "end": 106.4543,
+      "start": 106.7814,
+      "end": 107.2614,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "papers,",
       "text": "papers,",
-      "start": 106.4543,
-      "end": 106.8543,
+      "start": 107.2614,
+      "end": 107.6414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 106.8543,
-      "end": 107.3543,
+      "start": 107.6414,
+      "end": 108.1414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "zero",
       "text": "zero",
-      "start": 107.3543,
-      "end": 107.5743,
+      "start": 108.1414,
+      "end": 108.3614,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "multiple-choice",
       "text": "multiple-choice",
-      "start": 107.5743,
-      "end": 108.4343,
+      "start": 108.3614,
+      "end": 109.2014,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "letters.",
       "text": "letters.",
-      "start": 108.4343,
-      "end": 108.9343,
+      "start": 109.2014,
+      "end": 109.6814,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "Pass",
       "text": "Pass",
-      "start": 108.9343,
-      "end": 109.4143,
+      "start": 109.6814,
+      "end": 110.1414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "every",
       "text": "every",
-      "start": 109.4143,
-      "end": 109.7543,
+      "start": 110.1414,
+      "end": 110.5214,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "exam",
       "text": "exam",
-      "start": 109.7543,
-      "end": 109.9743,
+      "start": 110.5214,
+      "end": 110.7214,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "straight",
       "text": "straight",
-      "start": 109.9743,
-      "end": 110.4343,
+      "start": 110.7214,
+      "end": 111.1614,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "to",
       "text": "to",
-      "start": 110.4343,
-      "end": 110.6143,
+      "start": 111.1614,
+      "end": 111.3414,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "my",
       "text": "my",
-      "start": 110.6143,
-      "end": 110.8143,
+      "start": 111.3414,
+      "end": 111.5814,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "desk.",
       "text": "desk.",
-      "start": 110.8143,
-      "end": 111.1981,
+      "start": 111.5814,
+      "end": 111.94,
       "seg": "s11_final_rules",
       "speaker": "clara"
     },
     {
       "word": "I",
       "text": "I",
-      "start": 111.4581,
-      "end": 111.6381,
+      "start": 112.18,
+      "end": 112.28,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "stared",
       "text": "stared",
-      "start": 111.6381,
-      "end": 111.9581,
+      "start": 112.28,
+      "end": 112.56,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "down",
       "text": "down",
-      "start": 111.9581,
-      "end": 112.1781,
+      "start": 112.56,
+      "end": 112.74,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "at",
       "text": "at",
-      "start": 112.1781,
-      "end": 112.3581,
+      "start": 112.74,
+      "end": 112.88,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 112.3581,
-      "end": 112.5381,
+      "start": 112.88,
+      "end": 113.02,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "empty",
       "text": "empty",
-      "start": 112.5381,
-      "end": 112.8781,
+      "start": 113.02,
+      "end": 113.26,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "essay",
       "text": "essay",
-      "start": 112.8781,
-      "end": 113.1181,
+      "start": 113.26,
+      "end": 113.46,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "lines.",
-      "text": "lines.",
-      "start": 113.1181,
-      "end": 113.4781,
+      "word": "lines,",
+      "text": "lines,",
+      "start": 113.46,
+      "end": 113.7,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "My",
-      "text": "My",
-      "start": 113.4781,
-      "end": 114.1181,
+      "word": "my",
+      "text": "my",
+      "start": 113.7,
+      "end": 113.9,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "hand",
-      "text": "hand",
-      "start": 114.1181,
-      "end": 114.3181,
+      "word": "pencil",
+      "text": "pencil",
+      "start": 113.9,
+      "end": 114.4,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "actually",
-      "text": "actually",
-      "start": 114.3181,
-      "end": 114.7581,
+      "word": "trembling.",
+      "text": "trembling.",
+      "start": 114.4,
+      "end": 114.9,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "twitched",
-      "text": "twitched",
-      "start": 114.7581,
-      "end": 115.2581,
+      "word": "I",
+      "text": "I",
+      "start": 114.9,
+      "end": 115.06,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "to",
-      "text": "to",
-      "start": 115.2581,
-      "end": 115.5181,
+      "word": "glanced",
+      "text": "glanced",
+      "start": 115.06,
+      "end": 115.96,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "circle",
-      "text": "circle",
-      "start": 115.5181,
-      "end": 115.8781,
+      "word": "right",
+      "text": "right",
+      "start": 115.96,
+      "end": 116.16,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "Letter",
-      "text": "Letter",
-      "start": 115.8781,
-      "end": 116.1781,
+      "word": "for",
+      "text": "for",
+      "start": 116.16,
+      "end": 116.34,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "C,",
-      "text": "C,",
-      "start": 116.1781,
-      "end": 116.3581,
+      "word": "Mermer",
+      "text": "Mermer",
+      "start": 116.34,
+      "end": 116.58,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "except",
-      "text": "except",
-      "start": 116.3581,
-      "end": 117.0781,
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 116.58,
+      "end": 117.32,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "there",
-      "text": "there",
-      "start": 117.0781,
-      "end": 117.3781,
+      "word": "his",
+      "text": "his",
+      "start": 117.32,
+      "end": 117.48,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "was",
-      "text": "was",
-      "start": 117.3781,
-      "end": 117.5381,
+      "word": "desk",
+      "text": "desk",
+      "start": 117.48,
+      "end": 117.66,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "no",
-      "text": "no",
-      "start": 117.5381,
-      "end": 117.7181,
+      "word": "wasn't",
+      "text": "wasn't",
+      "start": 117.66,
+      "end": 117.86,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "C.",
-      "text": "C.",
-      "start": 117.7181,
-      "end": 118.0181,
+      "word": "even",
+      "text": "even",
+      "start": 117.86,
+      "end": 118.02,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "there.",
+      "text": "there.",
+      "start": 118.02,
+      "end": 118.46,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "Around",
       "text": "Around",
-      "start": 118.0181,
-      "end": 118.8581,
+      "start": 118.46,
+      "end": 119.46,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "me,",
       "text": "me,",
-      "start": 118.8581,
-      "end": 119.0781,
+      "start": 119.46,
+      "end": 119.64,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "Briggs",
       "text": "Briggs",
-      "start": 119.0781,
-      "end": 119.4981,
-      "seg": "s12_blank_panic",
-      "speaker": "narrator"
-    },
-    {
-      "word": "and",
-      "text": "and",
-      "start": 119.4981,
-      "end": 119.6581,
-      "seg": "s12_blank_panic",
-      "speaker": "narrator"
-    },
-    {
-      "word": "everyone",
-      "text": "everyone",
-      "start": 119.6581,
-      "end": 120.0781,
-      "seg": "s12_blank_panic",
-      "speaker": "narrator"
-    },
-    {
-      "word": "who",
-      "text": "who",
-      "start": 120.0781,
-      "end": 120.2381,
-      "seg": "s12_blank_panic",
-      "speaker": "narrator"
-    },
-    {
-      "word": "actually",
-      "text": "actually",
-      "start": 120.2381,
-      "end": 120.6581,
-      "seg": "s12_blank_panic",
-      "speaker": "narrator"
-    },
-    {
-      "word": "studied",
-      "text": "studied",
-      "start": 120.6581,
-      "end": 121.0381,
+      "start": 119.64,
+      "end": 120.14,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "wrote",
       "text": "wrote",
-      "start": 121.0381,
-      "end": 121.5781,
-      "seg": "s12_blank_panic",
-      "speaker": "narrator"
-    },
-    {
-      "word": "smoothly",
-      "text": "smoothly",
-      "start": 121.5781,
-      "end": 121.9981,
+      "start": 120.14,
+      "end": 120.36,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "without",
       "text": "without",
-      "start": 121.9981,
-      "end": 122.3781,
+      "start": 120.36,
+      "end": 120.64,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "hesitating.",
       "text": "hesitating.",
-      "start": 122.3781,
-      "end": 123.5581,
+      "start": 120.64,
+      "end": 121.14,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 121.14,
+      "end": 121.24,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "looked",
+      "text": "looked",
+      "start": 121.24,
+      "end": 122.18,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 122.18,
+      "end": 122.36,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 122.36,
+      "end": 122.54,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Ms.",
+      "text": "Ms.",
+      "start": 122.54,
+      "end": 122.8,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Clara",
+      "text": "Clara",
+      "start": 122.8,
+      "end": 123.0,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "praying",
+      "text": "praying",
+      "start": 123.0,
+      "end": 123.44,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "for",
+      "text": "for",
+      "start": 123.44,
+      "end": 123.56,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 123.56,
+      "end": 123.68,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "last",
+      "text": "last",
+      "start": 123.68,
+      "end": 123.84,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "swap",
+      "text": "swap",
+      "start": 123.84,
+      "end": 124.04,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 124.04,
+      "end": 124.6,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "she",
+      "text": "she",
+      "start": 124.6,
+      "end": 124.94,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "stared",
+      "text": "stared",
+      "start": 124.94,
+      "end": 125.18,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "straight",
+      "text": "straight",
+      "start": 125.18,
+      "end": 125.56,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "back",
+      "text": "back",
+      "start": 125.56,
+      "end": 125.74,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 125.74,
+      "end": 125.86,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "shook",
+      "text": "shook",
+      "start": 125.86,
+      "end": 126.06,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "her",
+      "text": "her",
+      "start": 126.06,
+      "end": 126.18,
+      "seg": "s12_blank_panic",
+      "speaker": "narrator"
+    },
+    {
+      "word": "head.",
+      "text": "head.",
+      "start": 126.18,
+      "end": 127.26,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "My",
       "text": "My",
-      "start": 123.5581,
-      "end": 123.7381,
+      "start": 127.26,
+      "end": 127.4,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "mind",
       "text": "mind",
-      "start": 123.7381,
-      "end": 123.9381,
+      "start": 127.4,
+      "end": 127.56,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "was",
-      "text": "was",
-      "start": 123.9381,
-      "end": 124.0781,
+      "word": "went",
+      "text": "went",
+      "start": 127.56,
+      "end": 127.72,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "completely",
       "text": "completely",
-      "start": 124.0781,
-      "end": 124.6781,
+      "start": 127.72,
+      "end": 128.22,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
       "word": "blank.",
       "text": "blank.",
-      "start": 124.6781,
-      "end": 125.2118,
+      "start": 128.22,
+      "end": 128.6051,
       "seg": "s12_blank_panic",
       "speaker": "narrator"
     },
     {
-      "word": "Our",
-      "text": "Our",
-      "start": 126.0218,
-      "end": 126.2418,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "classmates",
-      "text": "classmates",
-      "start": 126.2418,
-      "end": 126.7218,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "always",
-      "text": "always",
-      "start": 126.7218,
-      "end": 127.1018,
+      "word": "Everyone",
+      "text": "Everyone",
+      "start": 129.4151,
+      "end": 129.7551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "thought",
       "text": "thought",
-      "start": 127.1018,
-      "end": 127.4618,
+      "start": 129.7551,
+      "end": 130.0551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
-      "word": "Letter",
-      "text": "Letter",
-      "start": 127.4618,
-      "end": 127.7618,
+      "word": "letter",
+      "text": "letter",
+      "start": 130.0551,
+      "end": 130.2951,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "C",
       "text": "C",
-      "start": 127.7618,
-      "end": 127.8618,
+      "start": 130.2951,
+      "end": 130.3751,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "was",
       "text": "was",
-      "start": 127.8618,
-      "end": 128.0218,
+      "start": 130.3751,
+      "end": 130.4951,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "unstoppable",
       "text": "unstoppable",
-      "start": 128.0218,
-      "end": 128.6018,
+      "start": 130.4951,
+      "end": 131.0551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "luck.",
       "text": "luck.",
-      "start": 128.6018,
-      "end": 128.9418,
+      "start": 131.0551,
+      "end": 131.2951,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "The",
       "text": "The",
-      "start": 128.9418,
-      "end": 129.1218,
+      "start": 131.2951,
+      "end": 131.4151,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "truth?",
       "text": "truth?",
-      "start": 129.1218,
-      "end": 129.8218,
+      "start": 131.4151,
+      "end": 132.1551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "Whenever",
       "text": "Whenever",
-      "start": 129.8218,
-      "end": 130.5018,
+      "start": 132.1551,
+      "end": 132.9551,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Ms.",
+      "text": "Ms.",
+      "start": 132.9551,
+      "end": 133.1751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Clara",
+      "text": "Clara",
+      "start": 133.1751,
+      "end": 133.4151,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "turned",
+      "text": "turned",
+      "start": 133.4151,
+      "end": 133.6751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "toward",
+      "text": "toward",
+      "start": 133.6751,
+      "end": 133.9151,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 130.5018,
-      "end": 130.6618,
+      "start": 133.9151,
+      "end": 134.0551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
-      "word": "teacher",
-      "text": "teacher",
-      "start": 130.6618,
-      "end": 131.0218,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "said",
-      "text": "said",
-      "start": 131.0218,
-      "end": 131.2818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "exchange",
-      "text": "exchange",
-      "start": 131.2818,
-      "end": 131.6818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "papers,",
-      "text": "papers,",
-      "start": 131.6818,
-      "end": 132.0618,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "Mermer",
-      "text": "Mermer",
-      "start": 132.0618,
-      "end": 132.6018,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "and",
-      "text": "and",
-      "start": 132.6018,
-      "end": 132.7418,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "I",
-      "text": "I",
-      "start": 132.7418,
-      "end": 132.8618,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "propped",
-      "text": "propped",
-      "start": 132.8618,
-      "end": 133.3018,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "up",
-      "text": "up",
-      "start": 133.3018,
-      "end": 133.4818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "a",
-      "text": "a",
-      "start": 133.4818,
-      "end": 133.6418,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "giant",
-      "text": "giant",
-      "start": 133.6418,
-      "end": 133.9018,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "textbook,",
-      "text": "textbook,",
-      "start": 133.9018,
-      "end": 134.5818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "scrubbed",
-      "text": "scrubbed",
-      "start": 134.5818,
-      "end": 135.0018,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "away",
-      "text": "away",
-      "start": 135.0018,
-      "end": 135.1818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "each",
-      "text": "each",
-      "start": 135.1818,
-      "end": 135.3818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "other's",
-      "text": "other's",
-      "start": 135.3818,
-      "end": 135.6618,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "C's",
-      "text": "C's",
-      "start": 135.6618,
-      "end": 135.8218,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "with",
-      "text": "with",
-      "start": 135.8218,
-      "end": 136.0818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "pink",
-      "text": "pink",
-      "start": 136.0818,
-      "end": 136.2618,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "erasers,",
-      "text": "erasers,",
-      "start": 136.2618,
-      "end": 136.6418,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "and",
-      "text": "and",
-      "start": 136.6418,
-      "end": 136.9418,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "secretly",
-      "text": "secretly",
-      "start": 136.9418,
-      "end": 137.3418,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "changed",
-      "text": "changed",
-      "start": 137.3418,
-      "end": 137.7018,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "every",
-      "text": "every",
-      "start": 137.7018,
-      "end": 137.9818,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "wrong",
-      "text": "wrong",
-      "start": 137.9818,
-      "end": 138.2218,
-      "seg": "s13_twist",
-      "speaker": "narrator"
-    },
-    {
-      "word": "letter",
-      "text": "letter",
-      "start": 138.2218,
-      "end": 138.5018,
+      "word": "chalkboard",
+      "text": "chalkboard",
+      "start": 134.0551,
+      "end": 134.5551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "to",
       "text": "to",
-      "start": 138.5018,
-      "end": 138.6618,
+      "start": 134.5551,
+      "end": 134.6951,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
-      "word": "match",
-      "text": "match",
-      "start": 138.6618,
-      "end": 138.9418,
+      "word": "write",
+      "text": "write",
+      "start": 134.6951,
+      "end": 134.9351,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 138.9418,
-      "end": 139.1018,
+      "start": 134.9351,
+      "end": 135.0551,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
-      "word": "board!",
-      "text": "board!",
-      "start": 139.1018,
-      "end": 139.568,
+      "word": "answer",
+      "text": "answer",
+      "start": 135.0551,
+      "end": 135.2951,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "key,",
+      "text": "key,",
+      "start": 135.2951,
+      "end": 135.7551,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Mermer",
+      "text": "Mermer",
+      "start": 135.7551,
+      "end": 135.9951,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 135.9951,
+      "end": 136.1751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 136.1751,
+      "end": 136.3151,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "propped",
+      "text": "propped",
+      "start": 136.3151,
+      "end": 136.6751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 136.6751,
+      "end": 136.8151,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "our",
+      "text": "our",
+      "start": 136.8151,
+      "end": 136.9751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "textbooks,",
+      "text": "textbooks,",
+      "start": 136.9751,
+      "end": 137.5951,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "scrubbed",
+      "text": "scrubbed",
+      "start": 137.5951,
+      "end": 137.9351,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "away",
+      "text": "away",
+      "start": 137.9351,
+      "end": 138.0951,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "each",
+      "text": "each",
+      "start": 138.0951,
+      "end": 138.2551,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "other's",
+      "text": "other's",
+      "start": 138.2551,
+      "end": 138.4951,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "C's",
+      "text": "C's",
+      "start": 138.4951,
+      "end": 138.6351,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "with",
+      "text": "with",
+      "start": 138.6351,
+      "end": 138.8151,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "pink",
+      "text": "pink",
+      "start": 138.8151,
+      "end": 138.9751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "erasers,",
+      "text": "erasers,",
+      "start": 138.9751,
+      "end": 139.4951,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 139.4951,
+      "end": 139.6151,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "changed",
+      "text": "changed",
+      "start": 139.6151,
+      "end": 139.9351,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "every",
+      "text": "every",
+      "start": 139.9351,
+      "end": 140.1351,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "wrong",
+      "text": "wrong",
+      "start": 140.1351,
+      "end": 140.3351,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "letter",
+      "text": "letter",
+      "start": 140.3351,
+      "end": 140.5751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "before",
+      "text": "before",
+      "start": 140.5751,
+      "end": 140.8551,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "she",
+      "text": "she",
+      "start": 140.8551,
+      "end": 140.9751,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "turned",
+      "text": "turned",
+      "start": 140.9751,
+      "end": 141.2151,
+      "seg": "s13_twist",
+      "speaker": "narrator"
+    },
+    {
+      "word": "back!",
+      "text": "back!",
+      "start": 141.2151,
+      "end": 141.4867,
       "seg": "s13_twist",
       "speaker": "narrator"
     },
     {
       "word": "Psst!",
       "text": "Psst!",
-      "start": 139.788,
-      "end": 140.348,
+      "start": 141.6867,
+      "end": 142.3267,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
-      "word": "Number",
-      "text": "Number",
-      "start": 140.348,
-      "end": 140.688,
+      "word": "Freeze",
+      "text": "Freeze",
+      "start": 142.3267,
+      "end": 142.5667,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
-      "word": "four",
-      "text": "four",
-      "start": 140.688,
-      "end": 140.888,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "is",
-      "text": "is",
-      "start": 140.888,
-      "end": 141.128,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "B",
-      "text": "B",
-      "start": 141.128,
-      "end": 141.228,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "and",
-      "text": "and",
-      "start": 141.228,
-      "end": 141.648,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "number",
-      "text": "number",
-      "start": 141.648,
-      "end": 141.928,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "seven",
-      "text": "seven",
-      "start": 141.928,
-      "end": 142.168,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "is",
-      "text": "is",
-      "start": 142.168,
-      "end": 142.328,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "A!",
-      "text": "A!",
-      "start": 142.328,
-      "end": 142.568,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "Scrub",
-      "text": "Scrub",
-      "start": 142.568,
-      "end": 143.168,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "that",
-      "text": "that",
-      "start": 143.168,
-      "end": 143.368,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "C",
-      "text": "C",
-      "start": 143.368,
-      "end": 143.468,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "faster",
-      "text": "faster",
-      "start": 143.468,
-      "end": 143.748,
-      "seg": "s14_mermer_whisper",
-      "speaker": "mermer"
-    },
-    {
-      "word": "before",
-      "text": "before",
-      "start": 143.748,
-      "end": 144.048,
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 142.5667,
+      "end": 143.0067,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
       "word": "Ms.",
       "text": "Ms.",
-      "start": 144.048,
-      "end": 144.348,
+      "start": 143.0067,
+      "end": 143.2267,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
-      "word": "Clara",
-      "text": "Clara",
-      "start": 144.348,
-      "end": 144.608,
+      "word": "Clara's",
+      "text": "Clara's",
+      "start": 143.2267,
+      "end": 143.4667,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
-      "word": "turns",
-      "text": "turns",
-      "start": 144.608,
-      "end": 144.848,
+      "word": "looking!",
+      "text": "looking!",
+      "start": 143.4667,
+      "end": 144.2867,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
-      "word": "around!",
-      "text": "around!",
-      "start": 144.848,
-      "end": 145.3573,
+      "word": "Duck",
+      "text": "Duck",
+      "start": 144.2867,
+      "end": 144.4467,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "behind",
+      "text": "behind",
+      "start": 144.4467,
+      "end": 145.5067,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 145.5067,
+      "end": 145.6067,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "book!",
+      "text": "book!",
+      "start": 145.6067,
+      "end": 145.9867,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "Okay,",
+      "text": "Okay,",
+      "start": 145.9867,
+      "end": 146.1667,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "she",
+      "text": "she",
+      "start": 146.1667,
+      "end": 146.3067,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "turned",
+      "text": "turned",
+      "start": 146.3067,
+      "end": 147.1267,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "back",
+      "text": "back",
+      "start": 147.1267,
+      "end": 147.3867,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 147.3867,
+      "end": 147.5067,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "number",
+      "text": "number",
+      "start": 147.5067,
+      "end": 147.9667,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "two",
+      "text": "two",
+      "start": 147.9667,
+      "end": 148.0867,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "is",
+      "text": "is",
+      "start": 148.0867,
+      "end": 148.2267,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "A",
+      "text": "A",
+      "start": 148.2267,
+      "end": 148.3267,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 148.3267,
+      "end": 148.4467,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "number",
+      "text": "number",
+      "start": 148.4467,
+      "end": 148.7067,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "four",
+      "text": "four",
+      "start": 148.7067,
+      "end": 149.0867,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "is",
+      "text": "is",
+      "start": 149.0867,
+      "end": 149.5267,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "B!",
+      "text": "B!",
+      "start": 149.5267,
+      "end": 149.7267,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "Scrub",
+      "text": "Scrub",
+      "start": 149.7267,
+      "end": 149.9267,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "that",
+      "text": "that",
+      "start": 149.9267,
+      "end": 150.0667,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "C",
+      "text": "C",
+      "start": 150.0667,
+      "end": 150.1667,
+      "seg": "s14_mermer_whisper",
+      "speaker": "mermer"
+    },
+    {
+      "word": "faster!",
+      "text": "faster!",
+      "start": 150.1667,
+      "end": 150.5422,
       "seg": "s14_mermer_whisper",
       "speaker": "mermer"
     },
     {
       "word": "Pulling",
       "text": "Pulling",
-      "start": 145.6173,
-      "end": 145.9973,
+      "start": 150.7822,
+      "end": 151.1422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "off",
       "text": "off",
-      "start": 145.9973,
-      "end": 146.1373,
+      "start": 151.1422,
+      "end": 151.2822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "fake",
       "text": "fake",
-      "start": 146.1373,
-      "end": 146.3773,
+      "start": 151.2822,
+      "end": 151.5422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "ten-out-of-tens",
       "text": "ten-out-of-tens",
-      "start": 146.3773,
-      "end": 146.9973,
+      "start": 151.5422,
+      "end": 152.1422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "felt",
       "text": "felt",
-      "start": 146.9973,
-      "end": 147.1773,
+      "start": 152.1422,
+      "end": 152.3222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "hilarious",
       "text": "hilarious",
-      "start": 147.1773,
-      "end": 147.6173,
+      "start": 152.3222,
+      "end": 152.7622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "when",
       "text": "when",
-      "start": 147.6173,
-      "end": 147.8173,
+      "start": 152.7622,
+      "end": 152.9422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "we",
       "text": "we",
-      "start": 147.8173,
-      "end": 147.9773,
+      "start": 152.9422,
+      "end": 153.1222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "were",
       "text": "were",
-      "start": 147.9773,
-      "end": 148.1973,
+      "start": 153.1222,
+      "end": 153.3422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "kids.",
       "text": "kids.",
-      "start": 148.1973,
-      "end": 148.4973,
+      "start": 153.3422,
+      "end": 153.6222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "Until",
       "text": "Until",
-      "start": 148.4973,
-      "end": 149.0373,
+      "start": 153.6222,
+      "end": 154.1622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "growing",
       "text": "growing",
-      "start": 149.0373,
-      "end": 149.3773,
+      "start": 154.1622,
+      "end": 154.5022,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "up",
       "text": "up",
-      "start": 149.3773,
-      "end": 149.5373,
+      "start": 154.5022,
+      "end": 154.6622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "taught",
       "text": "taught",
-      "start": 149.5373,
-      "end": 149.8573,
+      "start": 154.6622,
+      "end": 154.9622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "me",
       "text": "me",
-      "start": 149.8573,
-      "end": 150.0173,
+      "start": 154.9622,
+      "end": 155.1222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 150.0173,
-      "end": 150.1573,
+      "start": 155.1222,
+      "end": 155.2622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "most",
       "text": "most",
-      "start": 150.1573,
-      "end": 150.3573,
+      "start": 155.2622,
+      "end": 155.4822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "brutal",
       "text": "brutal",
-      "start": 150.3573,
-      "end": 150.6573,
+      "start": 155.4822,
+      "end": 155.7622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "rule",
       "text": "rule",
-      "start": 150.6573,
-      "end": 150.8573,
+      "start": 155.7622,
+      "end": 155.9422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "of",
       "text": "of",
-      "start": 150.8573,
-      "end": 151.0173,
+      "start": 155.9422,
+      "end": 156.1222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "all:",
       "text": "all:",
-      "start": 151.0173,
-      "end": 151.2573,
+      "start": 156.1222,
+      "end": 156.6422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "you",
       "text": "you",
-      "start": 151.2573,
-      "end": 151.7173,
+      "start": 156.6422,
+      "end": 156.8022,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "cannot",
       "text": "cannot",
-      "start": 151.7173,
-      "end": 151.9973,
+      "start": 156.8022,
+      "end": 157.0822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "cheat",
       "text": "cheat",
-      "start": 151.9973,
-      "end": 152.2973,
+      "start": 157.0822,
+      "end": 157.3422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "your",
       "text": "your",
-      "start": 152.2973,
-      "end": 152.4773,
+      "start": 157.3422,
+      "end": 157.5422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "way",
       "text": "way",
-      "start": 152.4773,
-      "end": 152.6373,
+      "start": 157.5422,
+      "end": 157.6822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "through",
       "text": "through",
-      "start": 152.6373,
-      "end": 153.0173,
+      "start": 157.6822,
+      "end": 158.0422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "real",
       "text": "real",
-      "start": 153.0173,
-      "end": 153.1973,
+      "start": 158.0422,
+      "end": 158.2422,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "life",
       "text": "life",
-      "start": 153.1973,
-      "end": 153.8173,
+      "start": 158.2422,
+      "end": 158.8222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "\u2014",
       "text": "\u2014",
-      "start": 153.8173,
-      "end": 153.9773,
+      "start": 158.8222,
+      "end": 158.9822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "unless",
       "text": "unless",
-      "start": 153.9773,
-      "end": 154.2773,
+      "start": 158.9822,
+      "end": 159.2622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "it's",
       "text": "it's",
-      "start": 154.2773,
-      "end": 154.4173,
+      "start": 159.2622,
+      "end": 159.4022,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "illegal,",
       "text": "illegal,",
-      "start": 154.4173,
-      "end": 154.8373,
+      "start": 159.4022,
+      "end": 159.7822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "and",
       "text": "and",
-      "start": 154.8373,
-      "end": 154.9773,
+      "start": 159.7822,
+      "end": 159.9622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "trust",
       "text": "trust",
-      "start": 154.9773,
-      "end": 155.3373,
+      "start": 159.9622,
+      "end": 160.3222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "me,",
       "text": "me,",
-      "start": 155.3373,
-      "end": 155.5573,
+      "start": 160.3222,
+      "end": 160.5222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "real",
       "text": "real",
-      "start": 155.5573,
-      "end": 156.0573,
+      "start": 160.5222,
+      "end": 161.0222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "life",
       "text": "life",
-      "start": 156.0573,
-      "end": 156.2573,
+      "start": 161.0222,
+      "end": 161.2022,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "does",
       "text": "does",
-      "start": 156.2573,
-      "end": 156.4973,
+      "start": 161.2022,
+      "end": 161.4622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "not",
       "text": "not",
-      "start": 156.4973,
-      "end": 156.6373,
+      "start": 161.4622,
+      "end": 161.6022,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "hand",
       "text": "hand",
-      "start": 156.6373,
-      "end": 156.8373,
+      "start": 161.6022,
+      "end": 161.7822,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "out",
       "text": "out",
-      "start": 156.8373,
-      "end": 156.9973,
+      "start": 161.7822,
+      "end": 161.9222,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "pink",
       "text": "pink",
-      "start": 156.9973,
-      "end": 157.2173,
+      "start": 161.9222,
+      "end": 162.1622,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "erasers.",
       "text": "erasers.",
-      "start": 157.2173,
-      "end": 157.7492,
+      "start": 162.1622,
+      "end": 162.7043,
       "seg": "s15_lesson",
       "speaker": "narrator"
     },
     {
       "word": "Changing",
       "text": "Changing",
-      "start": 158.0292,
-      "end": 158.4292,
+      "start": 162.9643,
+      "end": 163.3643,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 158.4292,
-      "end": 158.5692,
+      "start": 163.3643,
+      "end": 163.4843,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "letter",
       "text": "letter",
-      "start": 158.5692,
-      "end": 158.8292,
+      "start": 163.4843,
+      "end": 163.7443,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "got",
       "text": "got",
-      "start": 158.8292,
-      "end": 159.0292,
+      "start": 163.7443,
+      "end": 163.9443,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "us",
       "text": "us",
-      "start": 159.0292,
-      "end": 159.1692,
+      "start": 163.9443,
+      "end": 164.0843,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "through",
       "text": "through",
-      "start": 159.1692,
-      "end": 159.5092,
+      "start": 164.0843,
+      "end": 164.4243,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "childhood",
       "text": "childhood",
-      "start": 159.5092,
-      "end": 159.9092,
+      "start": 164.4243,
+      "end": 164.8043,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "quizzes.",
       "text": "quizzes.",
-      "start": 159.9092,
-      "end": 160.3092,
+      "start": 164.8043,
+      "end": 165.2243,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "Actually",
       "text": "Actually",
-      "start": 160.3092,
-      "end": 161.1292,
+      "start": 165.2243,
+      "end": 166.0643,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "learning",
       "text": "learning",
-      "start": 161.1292,
-      "end": 161.4692,
+      "start": 166.0643,
+      "end": 166.4043,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "is",
       "text": "is",
-      "start": 161.4692,
-      "end": 161.6092,
+      "start": 166.4043,
+      "end": 166.5443,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "the",
       "text": "the",
-      "start": 161.6092,
-      "end": 161.8092,
+      "start": 166.5443,
+      "end": 166.7243,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "only",
       "text": "only",
-      "start": 161.8092,
-      "end": 161.9692,
+      "start": 166.7243,
+      "end": 166.9043,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "way",
       "text": "way",
-      "start": 161.9692,
-      "end": 162.1292,
+      "start": 166.9043,
+      "end": 167.0843,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "through",
       "text": "through",
-      "start": 162.1292,
-      "end": 162.4292,
+      "start": 167.0843,
+      "end": 167.3643,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "life.",
       "text": "life.",
-      "start": 162.4292,
-      "end": 162.6892,
+      "start": 167.3643,
+      "end": 167.6243,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "Better",
       "text": "Better",
-      "start": 162.6892,
-      "end": 163.4892,
+      "start": 167.6243,
+      "end": 168.4043,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "late",
       "text": "late",
-      "start": 163.4892,
-      "end": 163.6692,
+      "start": 168.4043,
+      "end": 168.5643,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "than",
       "text": "than",
-      "start": 163.6692,
-      "end": 163.8692,
+      "start": 168.5643,
+      "end": 168.7643,
       "seg": "s16_outro",
       "speaker": "gary"
     },
     {
       "word": "never.",
       "text": "never.",
-      "start": 163.8692,
-      "end": 164.2884,
+      "start": 168.7643,
+      "end": 169.1593,
       "seg": "s16_outro",
       "speaker": "gary"
     }
