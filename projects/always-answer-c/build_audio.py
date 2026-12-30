@@ -96,10 +96,15 @@ def main():
     with open(SYNC_JSON, "w", encoding="utf-8") as f:
         json.dump(sync, f, indent=2)
 
-    print(f"[1/4] Conditioning 5-voice Gemini 3.8 Flash TTS ({dur:.2f}s)...", flush=True)
+    VO_PITCH = 1.10  # Bright, lively storytelling voice pitch (+10% / ~+1.65 semitones, duration-locked!)
+    print(f"[1/4] Conditioning & pitch-lifting ({VO_PITCH:.2f}x) 5-voice Gemini 3.8 Flash TTS ({dur:.2f}s)...", flush=True)
     subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", VO_MP3,
-        "-af", "highpass=f=65,acompressor=threshold=-17dB:ratio=2.2:attack=10:release=120:makeup=2dB,aresample=48000",
+        "-af", (
+            f"aresample=48000,asetrate={int(round(48000 * VO_PITCH))},aresample=48000,"
+            f"atempo={1.0 / VO_PITCH:.6f},"
+            "highpass=f=75,acompressor=threshold=-17dB:ratio=2.2:attack=10:release=120:makeup=2dB"
+        ),
         "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", VO_SIG,
     ], check=True)
 
