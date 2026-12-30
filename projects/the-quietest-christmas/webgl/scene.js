@@ -792,35 +792,35 @@ async function init() {
   roomModern.add(diningTable);
 
   const tomChair = chairBase.clone();
-  tomChair.position.set(-3.30, 0.0, 2.60);
+  tomChair.position.set(-3.30, 0.0, 2.92);
   tomChair.rotation.y = Math.PI;
   roomModern.add(tomChair);
 
   // Dad Tom's Open Laptop resting EXACTLY on TABLE_TOP_Y = 2.240 (screen facing +Z toward Tom!)
   const tomLaptop = laptopBase.clone();
-  tomLaptop.position.set(-3.30, TABLE_TOP_Y, 1.38);
+  tomLaptop.position.set(-3.30, TABLE_TOP_Y, 1.62);
   roomModern.add(tomLaptop);
   const laptopScreen = new THREE.Mesh(
     new THREE.PlaneGeometry(0.95, 0.59),
     new THREE.MeshBasicMaterial({ map: makeLaptopScreenTexture() })
   );
   // Align screen directly onto tilted laptop bezel (Blender Y=0.442->Z=-0.442, Z=0.38->Y=0.38)
-  laptopScreen.position.set(-3.30, TABLE_TOP_Y + 0.38, 1.38 - 0.422);
+  laptopScreen.position.set(-3.30, TABLE_TOP_Y + 0.38, 1.62 - 0.422);
   laptopScreen.rotation.x = 0.30;
   roomModern.add(laptopScreen);
-  laptopGlowLight.position.set(-3.30, TABLE_TOP_Y + 0.65, 1.75);
+  laptopGlowLight.position.set(-3.30, TABLE_TOP_Y + 0.65, 2.02);
 
   // Cold Coffee Mug beside Laptop + Takeout Dinner Container w/ Animated 3D Mashed-Potato House!
   const coffeeMug = new THREE.Mesh(
     new THREE.CylinderGeometry(0.11, 0.10, 0.24, 18),
     new THREE.MeshStandardMaterial({ color: '#dce4ef', roughness: 0.30 })
   );
-  coffeeMug.position.set(-2.22, TABLE_TOP_Y + 0.12, 1.52);
+  coffeeMug.position.set(-2.22, TABLE_TOP_Y + 0.12, 1.72);
   roomModern.add(coffeeMug);
 
   // Dinner Mashed-Potato House Insert Group (visible during s11_dinner_lie!)
   const dinnerGroup = new THREE.Group();
-  dinnerGroup.position.set(-4.35, TABLE_TOP_Y, 1.55);
+  dinnerGroup.position.set(-4.35, TABLE_TOP_Y, 1.85);
   roomModern.add(dinnerGroup);
   const takeoutTray = new THREE.Mesh(
     new THREE.BoxGeometry(0.96, 0.10, 0.72),
@@ -850,9 +850,9 @@ async function init() {
   dinnerFork.position.set(0.0, 0.38, 0.08);
   dinnerGroup.add(dinnerFork);
 
-  // CLUE 1 & HERO PROP: Unopened Silver Tablet Gift Box w/ Cellophane Sheen + Printed Receipt!
+  // CLUE 1 & HERO PROP: Unopened Silver Tablet Gift Box w/ Cellophane Sheen + Printed Receipt! (Flush on FLOOR_Y=0.0!)
   const tabletBoxFloor = tabletGiftBase.clone();
-  tabletBoxFloor.position.set(2.05, 0.092, -3.05);
+  tabletBoxFloor.position.set(2.00, FLOOR_Y, -2.95);
   tabletBoxFloor.rotation.y = -0.35;
   roomModern.add(tabletBoxFloor);
   // Crisp printed delivery receipt resting visibly right on box corner
@@ -894,9 +894,9 @@ async function init() {
   keepsakeBulbs.position.set(-0.08, 0.06, 0.02);
   keepsakeBox.add(keepsakeBulbs);
 
-  // CLUE 1 & CLUE 3: Single Store-Bought Cookie on Paper Napkin + Folded Note Behind Tree Skirt!
+  // CLUE 1 & CLUE 3: Single Store-Bought Cookie on Paper Napkin + Folded Note Tucked on Inner Tree Skirt!
   const cookieGroup = new THREE.Group();
-  cookieGroup.position.set(2.38, 0.095, -4.85);
+  cookieGroup.position.set(2.45, 0.086, -4.85);
   roomModern.add(cookieGroup);
   const napkin = new THREE.Mesh(
     new THREE.BoxGeometry(0.46, 0.012, 0.46),
@@ -939,16 +939,16 @@ async function init() {
   noteTop.position.set(0, 0.26, 0);
   noteTopHinge.add(noteTop);
 
-  // Floor-tucked folded note resting beside the cookie behind the tree skirt!
+  // Floor-tucked folded note resting squarely on inner tree skirt beside the cookie!
   const floorFoldedNote = new THREE.Mesh(
     new THREE.BoxGeometry(0.42, 0.016, 0.30),
     new THREE.MeshStandardMaterial({ map: noteTex, roughness: 0.86 })
   );
-  floorFoldedNote.position.set(2.05, 0.104, -4.88);
+  floorFoldedNote.position.set(2.20, 0.094, -4.60);
   floorFoldedNote.rotation.y = 0.25;
   roomModern.add(floorFoldedNote);
 
-  // Mom Mira's Smartphone w/ Live Diegetic Screen!
+  // Mom Mira's Smartphone w/ Live Diegetic Screen facing Mira + sleek camera lenses on rear!
   const livePhone = createLivePhoneScreen();
   const phoneGroup = new THREE.Group();
   const phoneBody = new THREE.Mesh(
@@ -959,8 +959,14 @@ async function init() {
     new THREE.PlaneGeometry(0.21, 0.40),
     new THREE.MeshBasicMaterial({ map: livePhone.tex })
   );
-  phoneDisp.position.z = 0.018;
-  phoneGroup.add(phoneBody, phoneDisp);
+  phoneDisp.position.z = -0.018;
+  phoneDisp.rotation.y = Math.PI; // Faces Mom Mira's eyes!
+  const camIsland = new THREE.Mesh(
+    new THREE.BoxGeometry(0.085, 0.095, 0.012),
+    new THREE.MeshStandardMaterial({ color: '#323846', roughness: 0.20, metalness: 0.85 })
+  );
+  camIsland.position.set(-0.045, 0.13, 0.018);
+  phoneGroup.add(phoneBody, phoneDisp, camIsland);
 
   // ============================================================================
   // 6. SET 2 — GRANDMA PEARL'S GOLDEN CHRISTMAS KITCHEN FLASHBACK (`roomGrandma`)
@@ -1103,9 +1109,18 @@ async function init() {
   // (Zero emissive glow — dark glass bulbs + visible loose 2-prong wall plug resting on quilt!)
   const bedDarkBulbs = vintageBulbsBase.clone();
   bedDarkBulbs.scale.setScalar(0.88);
-  bedDarkBulbs.position.set(0.08, BED_MATTRESS_Y + 0.34, -2.05);
-  bedDarkBulbs.rotation.set(0.32, 0.40, 0.12);
+  bedDarkBulbs.position.set(0.28, BED_MATTRESS_Y + 0.48, -2.18);
+  bedDarkBulbs.rotation.set(0.28, 0.55, 0.18);
   roomBedroom.add(bedDarkBulbs);
+
+  // Soft tucked navy-blanket drape over sleeping Gary's lower legs (natural tucked-in silhouette!)
+  const tuckBlanket = new THREE.Mesh(
+    new THREE.BoxGeometry(1.95, 0.36, 1.72),
+    new THREE.MeshStandardMaterial({ color: '#26395e', roughness: 0.90 })
+  );
+  tuckBlanket.position.set(0.0, BED_MATTRESS_Y + 0.28, -1.10);
+  tuckBlanket.receiveShadow = true;
+  roomBedroom.add(tuckBlanket);
 
   // Hinged Wooden Bedroom Door (swings gently open as Dad Tom peeks inside!)
   const doorPivot = new THREE.Group();
@@ -1309,13 +1324,13 @@ async function init() {
       faceTom.update('heartbroken_realize', t, { lookX: -0.15, lookY: 0.28 });
 
       // Marmalade curled peacefully on navy quilt at foot of Young Gary's bed!
-      marmaladeRoot.position.set(0.68, BED_MATTRESS_Y + 0.17, -0.35);
+      marmaladeRoot.position.set(0.74, BED_MATTRESS_Y + 0.17, -0.05);
       marmaladeRoot.rotation.set(0, -0.85, 0);
 
-      // Young Gary curled peacefully asleep on his side under moonlight hugging Grandma's DARK UNPLUGGED bulbs!
-      gary.root.position.set(0.05, BED_MATTRESS_Y + 0.32, -2.65);
-      // Lay gently sideways on mattress with head resting on pillow (Z = -3.26) facing camera-left (+X/+Z)!
-      gary.root.rotation.set(Math.PI * 0.48, 0.12, -0.38);
+      // Young Gary curled peacefully asleep under moonlight hugging Grandma's DARK UNPLUGGED bulbs!
+      // Exact XYZ rotation: Ry(+0.58) rolls face gently toward camera (+X), Rx(-PI/2) lays head on pillow (Z=-3.22)!
+      gary.root.position.set(-0.04, BED_MATTRESS_Y + 0.36, -0.52);
+      gary.root.rotation.set(-Math.PI * 0.5, 0.58, 0.0);
       applyNaturalDramaPose(gary, 'childSleepCurled', 'childSleepCurled', 1, t, {
         baseScale: GARY_CHILD_SCALE, breathRate: 1.15, enforceFloor: false, phase: 0.0,
       });
@@ -1339,23 +1354,24 @@ async function init() {
         });
         faceTom.update('tired_distracted', t, { lookY: 0.45 });
       } else if (tomRead) {
-        tom.root.position.set(1.45, FLOOR_Y, -3.20);
-        tom.root.rotation.set(0, 2.95, 0);
+        // Dad Tom turns toward room (+Z) with blinking white tree shimmering behind him!
+        tom.root.position.set(1.65, FLOOR_Y, -2.85);
+        tom.root.rotation.set(0, 0.0, 0);
         const tremor = t >= T.t_drop_end ? 0.012 : 0.0;
         applyNaturalDramaPose(tom, 'standReadNoteFrozen', 'standReadNoteFrozen', 1, t, {
           baseScale: 1.0, tremorAmp: tremor, breathRate: 1.3, lockFeetToFloor: true,
         });
-        faceTom.update(t >= T.t_drop_end ? 'heartbroken_realize' : 'tired_distracted', t, { lookY: 0.35 });
+        faceTom.update(t >= T.t_drop_end ? 'heartbroken_realize' : 'tired_distracted', t, { lookY: 0.32 });
 
-        // Show HERO 3D UNFOLDING GREEN-CRAYON NOTE cleanly right in front of Dad Tom's hands!
+        // Show HERO 3D UNFOLDING GREEN-CRAYON NOTE facing +Z (100% right-side-up & unmirrored for camera!)
         noteGroup.visible = true;
         const unfoldU = smoothstep(T.t_drop_start + 0.06, T.t_drop_end - 0.08, t);
         noteTopHinge.rotation.x = lerp(Math.PI * 0.94, 0.04, dramaticEase(unfoldU));
-        noteGroup.position.set(1.45, 3.05, -4.18);
-        noteGroup.rotation.set(-0.22, 0.0, 0.0);
+        noteGroup.position.set(1.65, 3.05, -1.85);
+        noteGroup.rotation.set(-0.14, 0.0, 0.0);
       } else {
-        // Seated at Dining Table typing urgent holiday emails!
-        tom.root.position.set(-3.30, FLOOR_Y, 2.60);
+        // Seated at Dining Table typing urgent holiday emails (exact 0.17m chest clearance at Z=2.92!)
+        tom.root.position.set(-3.30, FLOOR_Y, 2.92);
         tom.root.rotation.set(0, Math.PI, 0);
         const rubEyes = t >= T.t_night_find + 2.6 && t < T.t_night_find + 5.8;
         const typing = !rubEyes && !(t >= T.t_night_find + 4.8);
@@ -1376,8 +1392,8 @@ async function init() {
         faceTom.update('tired_distracted', t, { viseme: visTom, lookY: 0.45 });
       }
 
-      // --- MOM MIRA ON CHARCOAL SOFA (Scrolling / Taking Photo / Sleeping at 9PM!) ---
-      mira.root.position.set(4.55, FLOOR_Y, 1.55);
+      // --- MOM MIRA ON CHARCOAL SOFA (Seated cleanly forward of plush backrest at X=4.32!) ---
+      mira.root.position.set(4.32, FLOOR_Y, 1.55);
       mira.root.rotation.set(0, -Math.PI * 0.5, 0);
       const miraPhoto = (inHook && t >= 1.35 && t < 2.25) || (t >= T.t_mira_photo + 1.4 && t < T.t_flash_drop + 3.1);
       const miraAsleep = t >= T.t_night_find;
@@ -1509,9 +1525,9 @@ async function init() {
         puzzleBox.position.set(-2.12, lerp(2.12, 1.38, lowU), 2.34);
         puzzleBox.rotation.set(0, -0.15, 0);
       } else {
-        // Dinner Mashed-Potato House Squish Insert (`s11_dinner_lie`)!
+        // Dinner Mashed-Potato House Squish Insert (`s11_dinner_lie`, clean 0.19m table clearance!)
         tabletBoxFloor.visible = true;
-        gary.root.position.set(-4.35, FLOOR_Y, 2.48);
+        gary.root.position.set(-4.35, FLOOR_Y, 2.82);
         gary.root.rotation.set(0, Math.PI, 0);
         applyNaturalDramaPose(gary, 'childSmileDrop', 'childSmileDrop', 1, t, {
           baseScale: GARY_CHILD_SCALE, lockFeetToFloor: true,
@@ -1587,19 +1603,19 @@ async function init() {
         _camLook.set(1.65, 2.45, -1.55);
       }
     } else if (t < T.t_tom_pass) {
-      // 3-click flash burst -> Mira's heart-chiming phone -> Gary's heartbreaking smile drop!
+      // 3-click flash burst -> over-shoulder glimpse of Mira's glowing phone hearts -> Gary's smile drop!
       const u = smoothstep(T.t_flash_drop, T.t_tom_pass, t);
-      if (u < 0.50) {
+      if (u < 0.52) {
         _camPos.set(3.05, 2.62, -0.65);
         _camLook.set(1.60, 2.50, -1.55);
       } else {
-        _camPos.set(2.35, 2.85, 1.85);
-        _camLook.set(4.25, 2.55, 1.55);
+        _camPos.set(4.85, 3.32, 2.48);
+        _camLook.set(3.65, 2.38, 1.48);
       }
     } else if (t < T.t_gary_ok) {
       // Dad Tom behind glowing blue laptop ("The Wi-Fi password is on the fridge")
-      _camPos.set(-2.35, 3.35, 0.15);
-      _camLook.set(-3.30, 3.10, 2.55);
+      _camPos.set(-2.35, 3.35, 0.35);
+      _camLook.set(-3.30, 3.10, 2.85);
     } else if (t < T.t_window_snow) {
       // Quiet close-up of tiny Gary softly answering "Okay, Dad" + Clue 1 background glance toward tree skirt!
       _camPos.set(2.85, 2.45, -0.60);
@@ -1621,55 +1637,55 @@ async function init() {
       // Gary shyly offering puzzle at Dad Tom's elbow -> Dad typing "Give me five minutes"
       const u = smoothstep(T.t_gary_ask, T.t_dinner_lie, t);
       if (u < 0.42) {
-        _camPos.set(-0.25, 2.45, 0.45);
-        _camLook.set(-2.35, 2.45, 2.40);
+        _camPos.set(-0.25, 2.45, 0.55);
+        _camLook.set(-2.35, 2.45, 2.65);
       } else {
-        _camPos.set(-1.35, 3.20, 0.05);
-        _camLook.set(-3.15, 2.95, 2.55);
+        _camPos.set(-1.35, 3.20, 0.15);
+        _camLook.set(-3.15, 2.95, 2.85);
       }
     } else if (t < T.t_night_find) {
-      // Dusk Dinner Beat: Macro insert of Gary flattening his mashed-potato house -> Mom glancing up briefly
+      // Dusk Dinner Beat: Macro insert of Gary flattening his mashed-potato house -> quiet nod
       const u = smoothstep(T.t_dinner_lie, T.t_night_find, t);
       if (u < 0.65) {
         const u1 = u / 0.65;
-        _camPos.set(lerp(-3.55, -3.85, u1), lerp(3.25, 2.95, u1), lerp(0.65, 0.92, u1));
-        _camLook.set(-4.35, TABLE_TOP_Y + 0.14, 1.55);
+        _camPos.set(lerp(-3.55, -3.85, u1), lerp(3.25, 2.95, u1), lerp(0.95, 1.22, u1));
+        _camLook.set(-4.35, TABLE_TOP_Y + 0.14, 1.85);
       } else {
-        _camPos.set(-1.85, 3.10, 0.35);
-        _camLook.set(-4.30, 2.45, 2.45);
+        _camPos.set(-1.85, 3.10, 0.55);
+        _camLook.set(-4.30, 2.45, 2.75);
       }
     } else if (t < T.t_drop_start) {
       // 9:00 PM Exhaustion: Sleeping Mom Mira w/ lit phone -> Tired Dad Tom kneeling & finding Clue 3 note!
       const u = smoothstep(T.t_night_find, T.t_drop_start, t);
       if (u < 0.34) {
         _camPos.set(1.55, 2.95, 2.45);
-        _camLook.set(4.45, 2.55, 1.55);
+        _camLook.set(4.32, 2.55, 1.55);
       } else if (u < 0.62) {
-        _camPos.set(-2.15, 3.25, 0.10);
-        _camLook.set(-3.30, 3.05, 2.55);
+        _camPos.set(-2.15, 3.25, 0.35);
+        _camLook.set(-3.30, 3.05, 2.85);
       } else {
         const u3 = (u - 0.62) / 0.38;
         _camPos.set(lerp(0.25, 0.95, u3), lerp(2.15, 1.55, u3), lerp(-2.15, -3.05, u3));
-        _camLook.set(2.10, 0.32, -4.82);
+        _camLook.set(2.25, 0.28, -4.65);
       }
     } else if (t < T.t_drop_end) {
-      // EXACT 0.78s DEAD SILENCE VACUUM: Tight intimate push onto Dad Tom's unfolding school paper!
+      // EXACT 0.78s DEAD SILENCE VACUUM: Intimate right-side-up push onto Dad Tom unfolding the note!
       const u = smoothstep(T.t_drop_start, T.t_drop_end, t);
-      _camPos.set(1.45, 3.05, lerp(-5.58, -5.25, u));
-      _camLook.set(1.45, 3.05, -4.18);
+      _camPos.set(1.65, 3.05, lerp(-0.55, -0.82, u));
+      _camLook.set(1.65, 3.05, -1.85);
     } else if (t < T.t_bedroom_reveal) {
-      // LETTER DETONATION: Full-frame readable green-crayon note -> Dad Tom's shattered glistening eyes!
+      // LETTER DETONATION: Crystal-clear full-frame green-crayon note -> Dad Tom's shattered glistening eyes!
       const u = smoothstep(T.t_letter_read, T.t_bedroom_reveal, t);
-      if (u < 0.54) {
-        // Crystal-clear full-frame read of Young Gary's crooked green-crayon wish!
-        const u1 = u / 0.54;
-        _camPos.set(1.45, lerp(3.16, 2.94, u1), -5.18);
-        _camLook.set(1.45, lerp(3.14, 2.92, u1), -4.18);
+      if (u < 0.56) {
+        // 100% right-side-up, unmirrored full-frame read of Gary's green crayon note!
+        const u1 = u / 0.56;
+        _camPos.set(1.65, lerp(3.16, 2.94, u1), -0.86);
+        _camLook.set(1.65, lerp(3.14, 2.92, u1), -1.85);
       } else {
-        // Cut straight onto Dad Tom's heartbroken glistening face in blinking cold tree-light!
-        const u2 = (u - 0.54) / 0.46;
-        _camPos.set(lerp(1.45, 1.38, u2), 3.68, lerp(-4.95, -4.55, u2));
-        _camLook.set(1.45, 3.62, -3.20);
+        // Cut straight onto Dad Tom's heartbroken glistening face with blinking white tree behind him!
+        const u2 = (u - 0.56) / 0.44;
+        _camPos.set(lerp(1.65, 1.58, u2), 3.68, lerp(-0.95, -1.35, u2));
+        _camLook.set(1.65, 3.62, -2.85);
       }
     } else if (t < T.t_bedroom_reveal + 2.80) {
       // Wide lonely silhouette of Dad Tom frozen beside the mechanical blinking white tree
