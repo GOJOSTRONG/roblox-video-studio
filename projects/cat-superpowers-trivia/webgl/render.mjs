@@ -156,9 +156,9 @@ async function main() {
   const isPreview = args.includes('--motion-preview');
   const fastShadow = args.includes('--fastshadow');
   const fpsArg = args.find((a) => a.startsWith('--fps='));
-  // For >100s full motion preview, default to 6 FPS (or cap <= 8 FPS) so 1 VM finishes cleanly in ~2-3 min!
-  let fps = fpsArg ? Number(fpsArg.split('=')[1]) : (isPreview ? 6 : 60);
-  if (isPreview && fps > 8) fps = 6;
+  // For >100s full motion preview, default to 4 FPS (536 frames -> ~9 min total on 2 workers!)
+  let fps = fpsArg ? Number(fpsArg.split('=')[1]) : (isPreview ? 4 : 60);
+  if (isPreview && fps > 5) fps = 4;
   const glArg = args.find((a) => a.startsWith('--glscale='));
   const glscale = glArg ? glArg.split('=')[1] : (isPreview ? '0.5' : '1.0');
   const shardArg = args.find((a) => a.startsWith('--shard='));

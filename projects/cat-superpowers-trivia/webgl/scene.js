@@ -360,7 +360,7 @@ function buildStarlightObservatory() {
     m.position.set(x, y, z);
     m.rotation.set(rx, ry, rz);
     m.receiveShadow = true;
-    m.castShadow = true;
+    m.castShadow = false;
     grp.add(m);
     return m;
   };
@@ -513,11 +513,11 @@ scene.add(moonBeam2.mesh);
 const loader = new GLTFLoader();
 const loadGLB = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
 
-function placeProp(glbScene, pos, rotY = 0, scale = 1.0) {
+function placeProp(glbScene, pos, rotY = 0, scale = 1.0, castSh = true) {
   const obj = glbScene.clone(true);
   obj.traverse((o) => {
     if (o.isMesh) {
-      o.castShadow = true;
+      o.castShadow = castSh;
       o.receiveShadow = true;
       if (o.material && o.material.isMeshStandardMaterial) {
         o.material.aoMapIntensity = 0.85;
@@ -650,12 +650,12 @@ async function init() {
     loadGLB('/assets/characters/briggs_r6pro.glb'),
   ]);
 
-  // Observatory Architecture Modules (zero bare walls!)
-  placeProp(gWin.scene, [0.0, 1.38, -6.28], 0.0, 1.0);
-  placeProp(gShelf.scene, [-4.45, 0.0, -5.82], 0.0, 1.05);
-  placeProp(gShelf.scene, [ 4.45, 0.0, -5.82], 0.0, 1.05);
-  placeProp(gShelf.scene, [-6.15, 0.0, -1.60], Math.PI * 0.5, 1.02);
-  placeProp(gShelf.scene, [ 6.15, 0.0, -1.40], -Math.PI * 0.5, 1.02);
+  // Observatory Architecture Modules (zero bare walls; static wall-flush units skip redundant shadow cast!)
+  placeProp(gWin.scene, [0.0, 1.38, -6.28], 0.0, 1.0, false);
+  placeProp(gShelf.scene, [-4.45, 0.0, -5.82], 0.0, 1.05, false);
+  placeProp(gShelf.scene, [ 4.45, 0.0, -5.82], 0.0, 1.05, false);
+  placeProp(gShelf.scene, [-6.15, 0.0, -1.60], Math.PI * 0.5, 1.02, false);
+  placeProp(gShelf.scene, [ 6.15, 0.0, -1.40], -Math.PI * 0.5, 1.02, false);
 
   placeProp(gDesk.scene, [-4.55, 0.0, -2.55], 0.48, 1.05);
   placeProp(gBarrel.scene, [-5.05, 0.0, 2.35], 0.4, 1.0);
