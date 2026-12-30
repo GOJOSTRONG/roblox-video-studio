@@ -393,9 +393,9 @@ function buildStarlightObservatory() {
   addBox(8.7, 0.25, 16.5,  3.85, 8.8, 0.5, darkWood, 0, 0, -0.32);
   addBox(13.6, 0.42, 0.22, 0.0, 0.21, -6.24, darkWood);
 
-  // Royal Hanging Brass Astrolabe Orrery (offset off-axis x=-2.85 so it NEVER crowns Gary's head!)
+  // Royal Hanging Brass Astrolabe Orrery (high center above moon window — NEVER halos any character!)
   const astroGrp = new THREE.Group();
-  astroGrp.position.set(-2.85, 7.15, -3.0);
+  astroGrp.position.set(0.0, 7.65, -4.6);
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.5, 10), brassMat);
   rod.position.y = 0.75;
   astroGrp.add(rod);
@@ -546,7 +546,9 @@ function buildCaptionChunks(words) {
     const prev = cur[cur.length - 1];
     const speakerFlip = prev && prev.speaker !== w.speaker;
     const punctBreak = prev && /[.!?]$/.test(prev.text || '');
-    if (cur.length >= 3 || speakerFlip || punctBreak) {
+    const curChars = cur.reduce((acc, x) => acc + (x.text || '').length, 0);
+    const tooLong = cur.length >= 2 && (curChars + (w.text || '').length > 18 || (w.text || '').length >= 9);
+    if (cur.length >= 3 || tooLong || speakerFlip || punctBreak) {
       if (cur.length) chunks.push(cur);
       cur = [w];
     } else {
@@ -569,10 +571,10 @@ function drawCaptions2D(ctx, t, chunks) {
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
 
-    const gap = 30;
+    const gap = 44;
     const widths = ch.map((w) => ctx.measureText((w.text || '').toUpperCase()).width);
     const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, ch.length - 1);
-    const fitScale = totalW > W * 0.90 ? (W * 0.90) / totalW : 1.0;
+    const fitScale = totalW > W * 0.88 ? (W * 0.88) / totalW : 1.0;
 
     ctx.translate(W * 0.5, H * 0.79);
     ctx.scale(fitScale, fitScale);
@@ -582,7 +584,7 @@ function drawCaptions2D(ctx, t, chunks) {
       const w = ch[j];
       const txt = (w.text || '').toUpperCase();
       const active = t >= w.start - 0.03 && t <= w.end + 0.05;
-      const sc = active ? 1.11 : 1.0;
+      const sc = active ? 1.08 : 1.0;
       const accent = SPEAKER_ACCENT[w.speaker] || '#ffe159';
 
       ctx.save();
@@ -662,8 +664,8 @@ async function init() {
   placeProp(gBarrel.scene, [ 5.05, 0.0, 2.15], -0.6, 1.0);
   placeProp(gBarrel.scene, [-2.35, 0.0, -5.35], 0.2, 0.92);
 
-  // Live-Swapping Diegetic Cat-Science Chalkboard Easel (Mid-Right, clearly readable!)
-  const easelObj = placeProp(gEasel.scene, [3.95, 0.0, -3.55], -0.50, 1.05);
+  // Live-Swapping Diegetic Cat-Science Chalkboard Easel (angled cleanly toward center & wide shots!)
+  const easelObj = placeProp(gEasel.scene, [3.25, 0.0, -4.15], -0.44, 1.08);
   const chalkSlides = {
     intro:  makeChalkboardSlide('CAT SUPERPOWERS', 'LAZY PET OR GENIUS?', 'intro'),
     liquid: makeChalkboardSlide('NO COLLARBONE', 'LIQUID BODY + WHISKERS', 'liquid'),
@@ -684,22 +686,22 @@ async function init() {
   // 2. Narrow Wooden Whisker Gate (staged on mid-right for liquid-cat & Briggs-jammed gag!)
   const whiskerGate = placeProp(gGate.scene, [2.05, 0.0, -0.65], -0.22, 1.22);
 
-  // 3. Giant Retractable Cat Claw Museum Sculpture (grounded cleanly at Y=0.0000 on mid-left!)
-  const clawSculpture = placeProp(gClaw.scene, [-2.55, 0.0, -1.75], 0.45, 1.55);
+  // 3. Giant Retractable Cat Claw Museum Sculpture (open foreground mid-left, 100% unobstructed!)
+  const clawSculpture = placeProp(gClaw.scene, [-2.55, 0.0, 2.25], 0.65, 1.55);
 
   // 4. Three Cycles-Baked PBR Cats!
   const marmalade = placeProp(gCatMarm.scene, [0.0, 1.28, -0.55], 0.08, 0.74);
-  const calico = placeProp(gCatCalico.scene, [-4.35, 0.0, -0.15], 0.72, 0.66);
-  const snowball = placeProp(gCatSnow.scene, [4.25, 0.0, -1.45], -0.68, 0.66);
+  const calico = placeProp(gCatCalico.scene, [-4.35, 0.0, -0.85], 0.72, 0.66);
+  const snowball = placeProp(gCatSnow.scene, [4.35, 0.0, -1.65], -0.68, 0.66);
   applyAnimeRimLight(marmalade, { color: '#ffd98a', intensity: 0.45, power: 2.5 });
 
-  // Glowing golden-emerald tapetum night-vision eye glints attached cleanly to Marmalade!
-  const eyeGlintGeo = new THREE.SphereGeometry(0.075, 12, 10);
+  // Glowing emerald-gold tapetum night-vision pupil catchlights aligned precisely onto Marmalade's eye sockets!
+  const eyeGlintGeo = new THREE.BoxGeometry(0.11, 0.14, 0.04);
   const eyeGlintMat = new THREE.MeshBasicMaterial({ color: '#78ff9e', transparent: true, opacity: 0.0 });
   const eyeGlintL = new THREE.Mesh(eyeGlintGeo, eyeGlintMat);
   const eyeGlintR = new THREE.Mesh(eyeGlintGeo, eyeGlintMat);
-  eyeGlintL.position.set(-0.22, 1.48, 0.62);
-  eyeGlintR.position.set( 0.22, 1.48, 0.62);
+  eyeGlintL.position.set(-0.20, 1.01, 0.695);
+  eyeGlintR.position.set( 0.20, 1.01, 0.695);
   marmalade.add(eyeGlintL, eyeGlintR);
 
   // 5. Bind all 3 Painted-Texture Pure Blocky R6-Pro Characters!
@@ -716,10 +718,9 @@ async function init() {
   const faceMira = attachComicFaceController(mira, 'mira', 1.4);
   const faceBriggs = attachComicFaceController(briggs, 'briggs', 2.6);
 
-  // Attach Royal Golden Salmon Feast Platter cleanly to Briggs' HandSocket_R (shown during s13-s14!)
-  const fishPlatter = gFish.scene;
-  fishPlatter.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  attachPropToHand(fishPlatter, briggs.hsR, [-0.15, -0.45, 0.55], [0.22, 0.0, 0.0], 0.72);
+  // Royal Golden Salmon Feast Platter staged cleanly in front of kneeling Briggs & Marmalade (100% readable!)
+  const fishPlatter = placeProp(gFish.scene, [1.35, 1.78, 0.95], -0.35, 0.96, true);
+  fishPlatter.rotation.x = 0.22;
   fishPlatter.visible = false;
 
   // ============================================================================
@@ -899,49 +900,72 @@ async function init() {
     calico.rotation.y = 0.72 + Math.sin(t * 1.1) * 0.08;
     snowball.rotation.y = -0.68 + Math.cos(t * 1.3) * 0.08;
 
-    // 3. GARY (Center-Left Cat-Science Guide — spacious X=-2.25 so ZERO overlap!)
-    let gX = -2.25, gZ = 0.35, gYaw = 0.34;
+    // 3. GARY (Spacious Center-Left Guide — tucks to idle & steps aside on solo Marmalade/Mira/Claw shots!)
+    let gX = -2.65, gZ = -0.15, gYaw = 0.30;
     let gPoseA = 'idle', gPoseB = 'idle', gU = 1;
     let gFace = 'happy_smile';
     let gWind = 0;
 
-    if (t < T.t_gary_clue1) {
+    // Detect when camera focuses solo on Marmalade, Mira, or Claw Sculpture so Gary NEVER intrudes with extended arms!
+    const marmSolo =
+      (t >= T.t_gary_clue1 + (T.t_fact1_liquid - T.t_gary_clue1) * 0.56 && t < T.t_briggs_stuck) ||
+      (t >= T.t_fact2_ears + (T.t_fact3_gravity - T.t_fact2_ears) * 0.40 && t < T.t_fact3_gravity) ||
+      (t >= T.t_fact3_gravity + (T.t_fact4_purr - T.t_fact3_gravity) * 0.24 && t < T.t_fact4_purr) ||
+      (t >= T.t_fact5_night && t < T.t_briggs_challenge) ||
+      (t >= T.t_drop_start && t < T.t_drop_end);
+
+    if (marmSolo) {
+      // Keep Gary cleanly tucked back on far-left in calm idle (ZERO stray sleeves over Marmalade or Claw!)
+      gX = -3.85; gZ = -1.65; gYaw = 0.38;
+      gPoseA = 'idle'; gPoseB = 'idle'; gU = 1;
+      gFace = 'happy_smile';
+    } else if (t < T.t_gary_clue1) {
       gPoseA = 'idle'; gPoseB = 'proudHips';
       gU = t < T.t_briggs_scoff ? 0 : popU(t, T.t_briggs_scoff, 0.18);
       gFace = t < T.t_briggs_scoff ? 'happy_smile' : 'smug_half_lid';
     } else if (t < T.t_fact1_liquid) {
+      gX = -2.25; gZ = 0.25; gYaw = 0.22;
       gPoseA = 'proudHips'; gPoseB = 'talkExplain';
       gU = popU(t, T.t_gary_clue1, 0.16);
       gFace = 'smug_half_lid';
     } else if (t < T.t_fact3_gravity) {
-      gPoseA = 'talkExplain'; gPoseB = 'proudHips';
+      gX = -2.95; gZ = -0.35; gYaw = 0.30;
+      gPoseA = 'idle'; gPoseB = 'proudHips';
       gU = popU(t, T.t_briggs_stuck, 0.18);
       gFace = t >= T.t_briggs_stuck && t < T.t_fact2_ears ? 'happy_smile' : 'proud_sparkle';
     } else if (t < T.t_fact4_purr) {
-      gPoseA = 'proudHips'; gPoseB = 'spellCastRaise';
-      gU = popU(t, T.t_fact3_gravity + 0.3, 0.18);
+      gX = -2.25; gZ = 0.25; gYaw = 0.20;
+      gPoseA = 'proudHips'; gPoseB = 'talkExplain';
+      gU = popU(t, T.t_fact3_gravity, 0.16);
       gFace = 'determined_glare';
-      gWind = 0.5;
+      gWind = 0.4;
     } else if (t < T.t_gary_trigger) {
-      gPoseA = 'spellCastRaise'; gPoseB = 'talkExplain';
+      gX = -2.95; gZ = -0.25; gYaw = 0.28;
+      gPoseA = 'idle'; gPoseB = 'proudHips';
       gU = popU(t, T.t_fact4_purr, 0.18);
       gFace = t >= T.t_briggs_challenge ? 'smug_half_lid' : 'happy_smile';
     } else if (t < T.t_drop_end) {
-      gX = -1.95; gZ = 0.55; gYaw = 0.22;
-      gPoseA = 'talkExplain'; gPoseB = 'proudHips';
+      gX = -2.15; gZ = 0.45; gYaw = 0.16;
+      gPoseA = 'proudHips'; gPoseB = 'talkExplain';
       gU = popU(t, T.t_gary_trigger, 0.16);
       gFace = 'smug_half_lid';
-    } else if (t < T.t_gary_outro) {
-      gPoseA = 'proudHips'; gPoseB = 'armsWideShowoff';
+    } else if (t < T.t_mira_laugh) {
+      gX = -2.75; gZ = 0.05; gYaw = 0.30;
+      gPoseA = 'proudHips'; gPoseB = 'heroVictorySmug';
       gU = popU(t, T.t_twist_reveal + 0.4, 0.18);
       gFace = 'proud_sparkle';
-      gWind = 0.65;
+      gWind = 0.5;
+    } else if (t < T.t_gary_outro) {
+      // During Mira's solo victory laugh, tuck Gary aside cleanly so ZERO sleeve crosses Mira!
+      gX = -2.25; gZ = -0.95; gYaw = 0.20;
+      gPoseA = 'idle'; gPoseB = 'idle'; gU = 1;
+      gFace = 'happy_smile';
     } else {
-      gX = -1.65; gZ = 0.65; gYaw = 0.12;
-      gPoseA = 'armsWideShowoff'; gPoseB = 'heroVictorySmug';
+      gX = -2.45; gZ = 0.35; gYaw = 0.18;
+      gPoseA = 'proudHips'; gPoseB = 'heroVictorySmug';
       gU = popU(t, T.t_gary_outro, 0.18);
       gFace = 'smug_half_lid';
-      gWind = 0.4;
+      gWind = 0.35;
     }
 
     gary.root.position.set(gX, 0, gZ);
@@ -953,8 +977,8 @@ async function init() {
     });
     faceGary.update(gFace, t, { viseme: visGary, lookX: t >= T.t_gary_outro ? 0.0 : 0.12 });
 
-    // 4. MIRA (Left Flank Cat-Biology Expert — X=-4.25 so ZERO overlap in Gary close-ups!)
-    let mX = -4.25, mZ = 0.85, mYaw = 0.36;
+    // 4. MIRA (Wide Left Flank X=-5.15 so Gary NEVER intrudes into Mira's close-ups!)
+    let mX = -5.15, mZ = 0.75, mYaw = 0.32;
     let mPoseA = 'idle', mPoseB = 'idle', mU = 1;
     let mFace = 'happy_smile';
 
@@ -967,26 +991,26 @@ async function init() {
       mU = popU(t, T.t_briggs_stuck + 2.5, 0.16);
       mFace = 'joy_closed_eyes';
     } else if (t < T.t_fact3_gravity) {
-      mX = -3.75; mZ = 0.65; mYaw = 0.24;
-      mPoseA = 'laughLeanBack'; mPoseB = 'talkExplain';
+      mX = -5.05; mZ = 0.75; mYaw = 0.22;
+      mPoseA = 'proudHips'; mPoseB = 'talkExplain';
       mU = popU(t, T.t_fact2_ears, 0.16);
       mFace = 'proud_sparkle';
     } else if (t < T.t_fact4_purr) {
-      mPoseA = 'talkExplain'; mPoseB = 'gaspProtect';
-      mU = popU(t, T.t_fact3_gravity + 3.0, 0.18);
+      mPoseA = 'talkExplain'; mPoseB = 'idle';
+      mU = popU(t, T.t_fact3_gravity + 1.0, 0.18);
       mFace = 'proud_sparkle';
     } else if (t < T.t_fact5_night) {
-      mX = -3.75; mZ = 0.65; mYaw = 0.22;
-      mPoseA = 'gaspProtect'; mPoseB = 'armsWideShowoff';
+      mX = -5.05; mZ = 0.75; mYaw = 0.20;
+      mPoseA = 'idle'; mPoseB = 'talkExplain';
       mU = popU(t, T.t_fact4_purr, 0.16);
       mFace = 'happy_smile';
     } else if (t < T.t_mira_laugh) {
-      mX = -4.25; mZ = 0.85; mYaw = 0.34;
-      mPoseA = 'armsWideShowoff'; mPoseB = 'proudHips';
+      mX = -5.15; mZ = 0.75; mYaw = 0.30;
+      mPoseA = 'talkExplain'; mPoseB = 'proudHips';
       mU = popU(t, T.t_fact5_night, 0.18);
       mFace = t >= T.t_twist_reveal ? 'proud_sparkle' : 'happy_smile';
     } else {
-      mX = -3.75; mZ = 0.75; mYaw = 0.18;
+      mX = -5.05; mZ = 0.75; mYaw = 0.16;
       mPoseA = 'proudHips'; mPoseB = 'armsWideShowoff';
       mU = popU(t, T.t_mira_laugh, 0.16);
       mFace = 'joy_closed_eyes';
@@ -998,20 +1022,22 @@ async function init() {
       talkEnergy: spMira.energy,
       phase: 1.7,
     });
-    faceMira.update(mFace, t, { viseme: visMira, lookX: t >= T.t_mira_laugh ? 0.0 : 0.14 });
+    faceMira.update(mFace, t, { viseme: visMira, lookX: t >= T.t_mira_laugh ? 0.0 : 0.10 });
 
-    // 5. BRIGGS (Right Flank Cocky Knight -> Jammed in Whisker Gate -> Melts w/ Golden Salmon!)
-    let bX = 3.55, bZ = 0.45, bYaw = -0.34;
-    let bPoseA = 'proudHips', bPoseB = 'proudHips', bU = 1;
+    // 5. BRIGGS (Spacious Right Flank X=+4.25 -> Jammed Inside Whisker Gate -> Kneels w/ Golden Salmon!)
+    let bX = 4.25, bZ = 0.35, bYaw = -0.34;
+    let bPoseA = 'idle', bPoseB = 'idle', bU = 1;
     let bFace = 'smug_half_lid';
     let bTremble = 0;
     let bShowFish = false;
 
     if (t < T.t_briggs_scoff) {
-      bPoseA = 'proudHips'; bPoseB = 'proudHips';
+      bX = 3.25; bZ = -0.10; bYaw = -0.30;
+      bPoseA = 'idle'; bPoseB = 'proudHips';
+      bU = popU(t, 1.5, 0.25);
       bFace = 'smug_half_lid';
     } else if (t < T.t_gary_clue1) {
-      bYaw = -0.22;
+      bX = 3.85; bZ = 0.35; bYaw = -0.20;
       const laughT = T.t_briggs_scoff + 2.8;
       if (t < laughT) {
         bPoseA = 'proudHips'; bPoseB = 'laughLeanBack';
@@ -1023,57 +1049,65 @@ async function init() {
         bFace = 'smug_half_lid';
       }
     } else if (t < T.t_briggs_stuck) {
-      bPoseA = 'pointMock'; bPoseB = 'proudHips';
-      bU = popU(t, T.t_gary_clue1, 0.18);
+      // Clear far-right during Marmalade's Liquid Cat gate glide so ZERO purple gauntlet blocks the gate!
+      bX = 4.85; bZ = 0.25; bYaw = -0.38;
+      bPoseA = 'idle'; bPoseB = 'idle'; bU = 1;
       bFace = 'suspicious_squint';
     } else if (t < T.t_fact2_ears) {
-      // HILARIOUS GAG: Briggs lunges toward whisker gate & gets his armored shoulders JAMMED!
+      // HILARIOUS GAG: Briggs lunges & drops low right inside the narrow wooden whisker gate so shoulders jam!
       const lungeU = smoothstep(T.t_briggs_stuck + 0.3, T.t_briggs_stuck + 2.4, t);
-      bX = lerp(3.55, 2.05, lungeU);
-      bZ = lerp(0.45, -0.35, lungeU);
+      bX = lerp(4.15, 2.05, lungeU);
+      bZ = lerp(0.45, -0.58, lungeU);
       bYaw = lerp(-0.34, -0.18, lungeU);
       if (t < T.t_briggs_stuck + 2.35) {
-        bPoseA = 'proudHips'; bPoseB = 'armsWideShowoff';
+        bPoseA = 'proudHips'; bPoseB = 'talkExplain';
         bU = popU(t, T.t_briggs_stuck, 0.16);
         bFace = 'smug_half_lid';
       } else {
-        bPoseA = 'armsWideShowoff'; bPoseB = 'gaspProtect';
+        bPoseA = 'talkExplain'; bPoseB = 'cryingBreakdown';
         bU = popU(t, T.t_briggs_stuck + 2.35, 0.16);
         bFace = t < T.t_briggs_stuck + 4.4 ? 'shock_dot_eyes' : 'strain_x_eyes';
         bTremble = 0.95;
       }
     } else if (t < T.t_briggs_challenge) {
-      // Steps back dusted-off & increasingly stunned by each cat superpower!
-      bX = 3.55; bZ = 0.45; bYaw = -0.34;
-      bPoseA = 'gaspProtect'; bPoseB = 'shockRecoil';
-      bU = t < T.t_fact4_purr ? 0.15 : popU(t, T.t_fact4_purr + 1.2, 0.20);
+      // Kept clear far-right in calm idle during solo Marmalade ear/gravity/purr/night shots!
+      bX = 4.45; bZ = 0.25; bYaw = -0.36;
+      bPoseA = 'idle'; bPoseB = 'idle'; bU = 1;
       bFace = t < T.t_fact3_gravity ? 'awkward_wavy' : (t < T.t_fact4_purr ? 'panic_sweat' : 'shock_dot_eyes');
     } else if (t < T.t_drop_end) {
-      bX = 3.35; bZ = 0.55; bYaw = -0.24;
-      bPoseA = 'shockRecoil'; bPoseB = 'pointMock';
+      bX = 3.75; bZ = 0.45; bYaw = -0.22;
+      bPoseA = 'proudHips'; bPoseB = 'pointMock';
       bU = popU(t, T.t_briggs_challenge, 0.16);
       bFace = t < T.t_gary_trigger ? 'furious_grit' : 'suspicious_squint';
     } else if (t < T.t_briggs_melt) {
       // Mind blown by the twist reveal!
-      bX = 3.25; bZ = 0.55; bYaw = -0.24;
+      bX = 3.55; bZ = 0.45; bYaw = -0.24;
       bPoseA = 'pointMock'; bPoseB = 'shockRecoil';
       bU = popU(t, T.t_twist_reveal + 0.12, 0.16);
       bFace = 'shock_dot_eyes';
       bTremble = 0.72;
     } else {
-      // HILARIOUS PAYOFF: Briggs' knight willpower completely melts, drops to knees & presents Golden Salmon!
+      // HILARIOUS PAYOFF: Briggs kneels & offers gleaming Royal Golden Salmon Feast Platter to Marmalade!
       const walkIn = smoothstep(T.t_briggs_melt, T.t_briggs_melt + 1.8, t);
-      bX = lerp(3.25, 2.35, walkIn);
-      bZ = lerp(0.55, 0.35, walkIn);
-      bYaw = lerp(-0.24, -0.68, walkIn);
+      bX = lerp(3.55, 2.55, walkIn);
+      bZ = lerp(0.45, 0.35, walkIn);
+      bYaw = lerp(-0.24, -0.58, walkIn);
       bPoseA = 'shockRecoil'; bPoseB = 'cryingBreakdown';
       bU = popU(t, T.t_briggs_melt + 0.4, 0.22);
-      bFace = t < T.t_briggs_melt + 4.8 ? 'crying_waterfall' : 'shy_blush';
-      bTremble = t < T.t_briggs_melt + 4.8 ? 0.65 : 0.0;
-      bShowFish = t >= T.t_briggs_melt + 3.6;
+      bFace = t < T.t_briggs_melt + 4.4 ? 'crying_waterfall' : 'shy_blush';
+      bTremble = t < T.t_briggs_melt + 4.4 ? 0.65 : 0.0;
+      bShowFish = t >= T.t_briggs_melt + 3.2;
     }
 
+    // Smooth pop-in & gentle royal float for Golden Salmon Platter right between Briggs & Marmalade!
     fishPlatter.visible = bShowFish;
+    if (bShowFish) {
+      const fPop = snapBack(clamp((t - (T.t_briggs_melt + 3.2)) / 0.28, 0, 1), 1.55);
+      fishPlatter.position.set(1.22, 1.82 + Math.sin(t * 4.2) * 0.05, 0.92);
+      fishPlatter.rotation.set(0.32, -0.35 + Math.sin(t * 1.6) * 0.12, 0.0);
+      fishPlatter.scale.setScalar(0.96 * fPop);
+    }
+
     briggs.root.position.set(bX, 0, bZ);
     briggs.root.rotation.set(0, bYaw, 0);
     applyR6CartoonPose(briggs, bPoseA, bPoseB, bU, t, {
@@ -1082,6 +1116,13 @@ async function init() {
       phase: 2.9,
     });
     faceBriggs.update(bFace, t, { viseme: visBriggs, lookX: t >= T.t_briggs_melt ? -0.18 : -0.10 });
+
+    // Subtle dramatic moonlight dimming during Fact 5 Night-Vision so Marmalade's emerald mirror-eyes POP!
+    const nightDim =
+      smoothstep(T.t_fact5_night + 5.2, T.t_fact5_night + 6.4, t) *
+      (1.0 - smoothstep(T.t_briggs_challenge - 0.5, T.t_briggs_challenge, t));
+    faceFill.intensity = lerp(0.48, 0.22, nightDim);
+    hemiLight.intensity = lerp(0.36, 0.18, nightDim);
 
     // 6. ARCANE & CAT-SCIENCE VFX EVALUATION
     _catCenter.set(cX, cY, cZ);
@@ -1098,32 +1139,32 @@ async function init() {
     const earVis =
       smoothstep(T.t_fact2_ears + 0.8, T.t_fact2_ears + 1.4, t) *
       (1.0 - smoothstep(T.t_fact3_gravity - 0.5, T.t_fact3_gravity, t));
-    earRingL.group.position.set(cX - 0.85, cY + 1.55, cZ + 0.12);
-    earRingR.group.position.set(cX + 0.85, cY + 1.55, cZ + 0.12);
-    earRingL.group.lookAt(camera.position.x, cY + 1.55, camera.position.z);
-    earRingR.group.lookAt(camera.position.x, cY + 1.55, camera.position.z);
-    earRingL.update(t, earVis * 0.94, 0.2 + 0.8 * earVis, 1.5);
-    earRingR.update(t + 0.5, earVis * 0.94, 0.2 + 0.8 * earVis, -1.5);
+    earRingL.group.position.set(cX - 0.92, cY + 1.48, cZ - 0.08);
+    earRingR.group.position.set(cX + 0.92, cY + 1.48, cZ - 0.08);
+    earRingL.group.lookAt(camera.position.x, cY + 1.48, camera.position.z);
+    earRingR.group.lookAt(camera.position.x, cY + 1.48, camera.position.z);
+    earRingL.update(t, earVis * 0.88, 0.2 + 0.8 * earVis, 1.5);
+    earRingR.update(t + 0.5, earVis * 0.88, 0.2 + 0.8 * earVis, -1.5);
 
     // Mid-Air Gravity Flip Ring (Fact 3!)
     const flipVis =
       smoothstep(T.t_fact3_gravity + 0.8, T.t_fact3_gravity + 1.5, t) *
       (1.0 - smoothstep(T.t_fact4_purr - 0.6, T.t_fact4_purr, t));
     flipRing.group.position.set(cX, Math.max(1.35, cY + 0.4), cZ);
-    flipRing.update(t, flipVis * 0.92, 0.3 + 0.7 * flipVis, 1.8);
+    flipRing.update(t, flipVis * 0.90, 0.3 + 0.7 * flipVis, 1.8);
 
-    // Colossal 5-Layer 3D Nested 25-150 Hz Bone-Healing Purr Tunnel (Fact 4 + Twist Reveal!)
+    // Colossal 5-Layer 3D Nested 25-150 Hz Purr Tunnel placed cleanly BEHIND Marmalade (z=-2.25) so his orange face stays 100% sharp!
     const purrAct =
       smoothstep(T.t_fact4_purr + 1.4, T.t_fact4_purr + 2.4, t) *
       (1.0 - smoothstep(T.t_fact5_night - 0.6, T.t_fact5_night, t));
-    const twistAct = smoothstep(T.t_drop_end, T.t_drop_end + 0.45, t) * 0.82;
+    const twistAct = smoothstep(T.t_drop_end, T.t_drop_end + 0.45, t) * 0.78;
     const tunnelVis = Math.max(purrAct, twistAct);
-    purrTunnel.group.position.set(0.0, 2.55, -0.55);
-    purrTunnel.group.rotation.y = Math.sin(t * 0.5) * 0.16;
-    purrTunnel.update(t, tunnelVis * 0.94, 0.25 + 0.75 * smoothstep(0.0, 0.6, tunnelVis), 1.1);
+    purrTunnel.group.position.set(0.0, 2.75, -2.25);
+    purrTunnel.group.rotation.y = Math.sin(t * 0.5) * 0.14;
+    purrTunnel.update(t, tunnelVis * 0.68, 0.25 + 0.75 * smoothstep(0.0, 0.6, tunnelVis), 1.1);
 
     const magicIntensity = Math.max(earVis * 0.6, flipVis * 0.7, purrAct, twistAct);
-    magicLight.intensity = magicIntensity * 3.8 + (t >= T.t_drop_end && t < T.t_drop_end + 0.5 ? 4.5 : 0);
+    magicLight.intensity = magicIntensity * 3.4 + (t >= T.t_drop_end && t < T.t_drop_end + 0.5 ? 4.2 : 0);
     magicLight.position.set(cX, cY + 1.2, cZ + 0.6);
 
     sparkles.update(t, _catCenter, camera, Math.max(0.22, magicIntensity));
@@ -1134,7 +1175,7 @@ async function init() {
     // Golden celebration star-burst right at the post-silence twist reveal!
     twistBurst.update(t - T.t_drop_end, _pedOrigin, 1.15);
 
-    // 7. CINEMATIC 20-BEAT WIDE-TO-CLOSE CAMERA CHOREOGRAPHY (54° FOV, CLEAN HEAD FRAMING!)
+    // 7. CINEMATIC 20-BEAT WIDE-TO-CLOSE CAMERA CHOREOGRAPHY (54° FOV, ZERO OBSTRUCTION!)
     let shakeAmp = 0;
     if (t >= T.t_briggs_stuck + 2.45 && t < T.t_briggs_stuck + 2.85) {
       shakeAmp = (1.0 - (t - (T.t_briggs_stuck + 2.45)) / 0.40) * 0.20;
@@ -1143,120 +1184,121 @@ async function init() {
     }
 
     if (t < T.t_briggs_scoff) {
-      // Shot 1: EPIC WIDE Moonlit Starlight Observatory Push onto Royal Pedestal + Marmalade + All 3 Cast!
+      // Shot 1: EPIC WIDE Moonlit Starlight Observatory Push onto Royal Pedestal + Marmalade + Chalkboard!
       const u = smoothstep(0, T.t_briggs_scoff, t);
-      _camPos.set(lerp(0.25, -0.15, u), lerp(3.75, 3.35, u), lerp(10.85, 7.25, u));
-      _camLook.set(0.0, lerp(3.55, 2.75, u), -0.55);
+      _camPos.set(lerp(0.25, 0.0, u), lerp(3.75, 3.15, u), lerp(10.85, 6.85, u));
+      _camLook.set(0.0, lerp(3.45, 2.55, u), -0.55);
     } else if (t < T.t_gary_clue1) {
-      // Shot 2: Briggs Cocky Mocking Close-Up (clean zero-oval face + bookshelf & chalkboard!)
+      // Shot 2: Briggs Cocky Mocking Close-Up (clean zero-oval face + bookshelf!)
       const u = smoothstep(T.t_briggs_scoff, T.t_gary_clue1, t);
-      _camPos.set(lerp(2.75, 3.05, u), 4.45, lerp(6.45, 5.85, u));
+      _camPos.set(lerp(3.15, 3.35, u), 4.45, lerp(6.35, 5.75, u));
       _camLook.set(bX, 4.25, bZ);
     } else if (t < T.t_fact1_liquid) {
-      // Shot 3: Gary Calm Smug Close-Up -> slight pan toward Marmalade's Slow Blink!
+      // Shot 3: Gary Calm Smug Close-Up -> Unobstructed Marmalade Slow Blink Close-Up!
       const u = smoothstep(T.t_gary_clue1, T.t_fact1_liquid, t);
-      if (u < 0.58) {
-        _camPos.set(lerp(-1.65, -1.85, u / 0.58), 4.35, lerp(6.10, 5.55, u / 0.58));
+      if (u < 0.56) {
+        _camPos.set(lerp(-1.65, -1.85, u / 0.56), 4.35, lerp(5.95, 5.35, u / 0.56));
         _camLook.set(gX, 4.20, gZ);
       } else {
-        const u2 = (u - 0.58) / 0.42;
-        _camPos.set(lerp(-0.35, 0.35, u2), 2.85, lerp(3.45, 2.85, u2));
-        _camLook.set(cX, 2.35, cZ);
+        const u2 = (u - 0.56) / 0.44;
+        _camPos.set(lerp(-0.30, 0.35, u2), 2.75, lerp(3.25, 2.65, u2));
+        _camLook.set(cX, 2.25, cZ);
       }
     } else if (t < T.t_briggs_stuck) {
       // Shot 4: Fact 1 Liquid Cat Gliding Cleanly Through Narrow Wooden Whisker Gate + Readable Chalkboard!
       const u = smoothstep(T.t_fact1_liquid, T.t_briggs_stuck, t);
-      _camPos.set(lerp(0.65, 1.85, u), lerp(3.15, 2.65, u), lerp(7.85, 5.95, u));
-      _camLook.set(lerp(0.85, 2.05, u), lerp(2.05, 1.55, u), -0.45);
+      _camPos.set(lerp(0.65, 1.85, u), lerp(3.05, 2.45, u), lerp(7.65, 5.65, u));
+      _camLook.set(lerp(0.95, 2.05, u), lerp(1.95, 1.35, u), -0.45);
     } else if (t < T.t_fact2_ears) {
-      // Shot 5: Comedy Close-Up on Briggs Wedged Inside Whisker Gate w/ Dust Puff & Shock/X-Eyes!
+      // Shot 5: Clear Wide Comedy Shot on Briggs Wedged Inside Wooden Whisker Gate w/ Dust Puff & X-Eyes!
       const u = smoothstep(T.t_briggs_stuck, T.t_fact2_ears, t);
-      _camPos.set(lerp(2.45, 1.65, u), lerp(3.85, 4.15, u), lerp(6.95, 5.65, u));
-      _camLook.set(bX, 3.85, bZ);
+      _camPos.set(lerp(2.75, 1.85, u), lerp(3.35, 2.85, u), lerp(7.85, 6.25, u));
+      _camLook.set(2.05, 2.65, -0.50);
     } else if (t < T.t_fact3_gravity) {
-      // Shot 6: Fact 2 Mira Explaining + Hero Close-Up on Marmalade's Twin 180° Ultrasonic Ear-Radar Rings!
+      // Shot 6: Fact 2 Mira Explaining (100% solo!) -> Unobstructed Close-Up on Marmalade's Twin Ear-Radar Rings!
       const u = smoothstep(T.t_fact2_ears, T.t_fact3_gravity, t);
-      if (u < 0.42) {
-        _camPos.set(lerp(-3.10, -3.35, u / 0.42), 4.25, lerp(6.20, 5.65, u / 0.42));
+      if (u < 0.40) {
+        _camPos.set(lerp(-4.55, -4.75, u / 0.40), 4.25, lerp(6.35, 5.75, u / 0.40));
         _camLook.set(mX, 4.05, mZ);
       } else {
-        const u2 = (u - 0.42) / 0.58;
-        _camPos.set(lerp(-0.85, 0.95, u2), 3.05, lerp(4.65, 4.25, u2));
-        _camLook.set(0.0, 2.65, -0.55);
+        const u2 = (u - 0.40) / 0.60;
+        _camPos.set(lerp(-0.75, 0.85, u2), 2.95, lerp(4.45, 4.05, u2));
+        _camLook.set(0.0, 2.55, -0.55);
       }
     } else if (t < T.t_fact4_purr) {
-      // Shot 7: Fact 3 Gary Casting + Dramatic Mid-Air 0.3s Spine-Flip Tracking Shot!
+      // Shot 7: Fact 3 Gary Intro -> Unobstructed Dramatic Mid-Air 0.3s Spine-Flip Tracking Shot!
       const u = smoothstep(T.t_fact3_gravity, T.t_fact4_purr, t);
-      if (u < 0.25) {
-        _camPos.set(-1.70, 4.30, 5.95);
+      if (u < 0.24) {
+        _camPos.set(-1.75, 4.30, 5.75);
         _camLook.set(gX, 4.15, gZ);
       } else {
-        const u2 = (u - 0.25) / 0.75;
-        _camPos.set(lerp(0.65, -0.55, u2), lerp(4.35, 3.05, u2), lerp(6.85, 6.25, u2));
-        _camLook.set(0.0, lerp(3.85, 2.45, u2), -0.55);
+        const u2 = (u - 0.24) / 0.76;
+        _camPos.set(lerp(0.60, -0.55, u2), lerp(4.30, 2.95, u2), lerp(6.65, 5.95, u2));
+        _camLook.set(0.0, lerp(3.85, 2.35, u2), -0.55);
       }
     } else if (t < T.t_fact5_night) {
-      // Shot 8: Fact 4 Mira Intro -> EPIC WIDE LOW-ANGLE 5-Layer 3D Nested 25-150 Hz Purr Healing Tunnel!
+      // Shot 8: Fact 4 Mira Intro (100% solo!) -> EPIC WIDE 5-Layer 3D Nested 25-150 Hz Purr Halo Behind Marmalade!
       const u = smoothstep(T.t_fact4_purr, T.t_fact5_night, t);
       if (u < 0.30) {
-        _camPos.set(-3.15, 4.20, 5.95);
+        _camPos.set(-4.55, 4.20, 6.05);
         _camLook.set(mX, 4.05, mZ);
       } else {
         const u2 = (u - 0.30) / 0.70;
-        _camPos.set(lerp(-0.65, 0.55, u2), lerp(2.85, 3.15, u2), lerp(8.10, 10.25, u2));
-        _camLook.set(0.0, 2.85, -0.55);
+        _camPos.set(lerp(-0.55, 0.55, u2), lerp(2.85, 3.15, u2), lerp(7.85, 9.95, u2));
+        _camLook.set(0.0, 2.75, -0.65);
       }
     } else if (t < T.t_briggs_challenge) {
-      // Shot 9: Fact 5 Retractable Claw Museum Display -> Marmalade Emerald Night-Vision Eyes Close-Up!
+      // Shot 9: Fact 5 Unobstructed Hero Close-Up on Retractable Sickle Claw Sculpture -> Emerald Night-Vision Eyes!
       const u = smoothstep(T.t_fact5_night, T.t_briggs_challenge, t);
       if (u < 0.48) {
-        _camPos.set(lerp(-1.45, -1.75, u / 0.48), 2.35, lerp(2.25, 1.45, u / 0.48));
-        _camLook.set(-2.55, 1.25, -1.75);
+        const u1 = u / 0.48;
+        _camPos.set(lerp(-0.95, -1.35, u1), lerp(2.15, 1.95, u1), lerp(4.85, 4.25, u1));
+        _camLook.set(-2.55, 1.15, 2.25);
       } else {
         const u2 = (u - 0.48) / 0.52;
-        _camPos.set(lerp(-0.45, 0.45, u2), 2.75, lerp(3.85, 3.05, u2));
-        _camLook.set(0.0, 2.35, -0.55);
+        _camPos.set(lerp(-0.35, 0.35, u2), 2.55, lerp(3.45, 2.75, u2));
+        _camLook.set(0.0, 2.20, -0.55);
       }
     } else if (t < T.t_gary_trigger) {
       // Shot 10: Briggs Challenging Low-Angle Hero Shot (furious grit -> suspicious squint!)
       const u = smoothstep(T.t_briggs_challenge, T.t_gary_trigger, t);
-      _camPos.set(lerp(2.65, 2.85, u), 3.75, lerp(6.65, 5.85, u));
+      _camPos.set(lerp(3.15, 3.30, u), 3.85, lerp(6.45, 5.75, u));
       _camLook.set(bX, 4.25, bZ);
     } else if (t < T.t_drop_start) {
       // Shot 11: Gary Quiet Smug Setup Close-Up ("Watch closely.")
       const u = smoothstep(T.t_gary_trigger, T.t_drop_start, t);
-      _camPos.set(lerp(-1.35, -1.45, u), 4.35, lerp(5.75, 5.25, u));
+      _camPos.set(lerp(-1.65, -1.75, u), 4.35, lerp(5.75, 5.20, u));
       _camLook.set(gX, 4.20, gZ);
     } else if (t < T.t_drop_end) {
-      // Shot 12: EXACT 0.60s SILENCE DROP — Extreme Dramatic Slow-Zoom onto Marmalade's Royal Gaze!
+      // Shot 12: EXACT 0.60s SILENCE DROP — Unobstructed Slow-Zoom onto Marmalade's Royal Gaze!
       const u = smoothstep(T.t_drop_start, T.t_drop_end, t);
-      _camPos.set(0.0, 2.65, lerp(3.35, 2.55, u));
-      _camLook.set(0.0, 2.38, -0.55);
+      _camPos.set(0.0, 2.55, lerp(3.25, 2.45, u));
+      _camLook.set(0.0, 2.22, -0.55);
     } else if (t < T.t_briggs_melt) {
-      // Shot 13: EPIC WIDE TWIST REVEAL — Emperor Marmalade Blazing Inside 5-Layer Tunnel + "CATS TRAINED US" Chalkboard!
+      // Shot 13: EPIC WIDE TWIST REVEAL — Crisp Emperor Marmalade in front of 5-Layer Tunnel + "CATS TRAINED US" Chalkboard!
       const u = smoothstep(T.t_drop_end, T.t_briggs_melt, t);
       if (u < 0.65) {
-        _camPos.set(lerp(0.25, -0.35, u / 0.65), lerp(3.15, 3.45, u / 0.65), lerp(7.85, 10.45, u / 0.65));
-        _camLook.set(0.25, 3.10, -0.55);
+        _camPos.set(lerp(0.25, -0.25, u / 0.65), lerp(3.15, 3.45, u / 0.65), lerp(7.85, 10.45, u / 0.65));
+        _camLook.set(0.25, 2.95, -0.65);
       } else {
         // Quick reaction whip to Briggs' mind-blown dot-eye shock face!
-        _camPos.set(2.55, 4.45, 5.75);
+        _camPos.set(2.95, 4.45, 5.65);
         _camLook.set(bX, 4.30, bZ);
       }
     } else if (t < T.t_mira_laugh) {
-      // Shot 14: Briggs Dropping to Knees in Waterfall Tears Offering Royal Golden Salmon Platter to Marmalade!
+      // Shot 14: Briggs Kneeling in Tears -> Presenting Gleaming Golden Salmon Platter to Emperor Marmalade!
       const u = smoothstep(T.t_briggs_melt, T.t_mira_laugh, t);
-      _camPos.set(lerp(2.05, 1.55, u), lerp(3.65, 3.15, u), lerp(6.75, 6.15, u));
-      _camLook.set(lerp(bX, 1.25, u), lerp(3.55, 2.85, u), 0.05);
+      _camPos.set(lerp(2.25, 1.45, u), lerp(3.55, 3.15, u), lerp(6.85, 6.25, u));
+      _camLook.set(lerp(bX, 1.35, u), lerp(3.35, 2.45, u), lerp(0.25, 0.35, u));
     } else if (t < T.t_gary_outro) {
-      // Shot 15: Mira Joyful Victory Laugh Medium Shot (^ ^ eyes, clean smile!)
-      _camPos.set(-3.10, 4.20, 6.05);
+      // Shot 15: Mira Joyful Victory Laugh Medium Shot (100% solo, ^ ^ eyes, clean smile!)
+      _camPos.set(-4.55, 4.20, 6.05);
       _camLook.set(mX, 4.05, mZ);
     } else {
-      // Shot 16: Grand Heroic Finale Pull-Back showcasing Gary, Marmalade, Kneeling Briggs + Golden Salmon + Moonlit Window!
+      // Shot 16: Grand Heroic Finale Pull-Back showcasing Gary, Emperor Marmalade, Kneeling Briggs + Golden Salmon + Moonlit Window!
       const u = smoothstep(T.t_gary_outro, dur, t);
-      _camPos.set(lerp(-1.10, 0.10, u), lerp(4.15, 3.65, u), lerp(6.25, 10.65, u));
-      _camLook.set(lerp(gX, 0.0, u), lerp(4.05, 3.25, u), -0.35);
+      _camPos.set(lerp(-1.45, 0.10, u), lerp(4.15, 3.55, u), lerp(6.15, 10.85, u));
+      _camLook.set(lerp(gX, 0.15, u), lerp(4.05, 2.85, u), -0.35);
     }
 
     if (shakeAmp > 0.001) {
@@ -1271,14 +1313,14 @@ async function init() {
     // 8. 2D COMIC OVERLAYS (THOUGHT BUBBLES, SPEED-LINES, IMPACT STARBURST!)
     const comicCues = {};
 
-    // Thought Bubble 1: Cat paw knocking Briggs' golden royal goblet off the table! (during s02_briggs_scoff)
+    // Thought Bubble 1: Cat paw knocking Briggs' golden royal goblet off the table (upper right, clear of Briggs' face!)
     const tb1Start = T.t_briggs_scoff + 3.6;
     const tb1End = T.t_gary_clue1 - 0.15;
     if (t >= tb1Start && t <= tb1End) {
       const tbIn = snapBack(clamp((t - tb1Start) / 0.22, 0, 1), 1.65);
       const tbOut = 1.0 - smoothstep(tb1End - 0.30, tb1End, t);
       comicCues.thoughtBubble = {
-        x: 0.30, y: 0.23, scale: tbIn * tbOut * 1.15, tailDir: 1, icon: 'goblet_knock_cat',
+        x: 0.76, y: 0.19, scale: tbIn * tbOut * 1.12, tailDir: -1, icon: 'goblet_knock_cat',
       };
     }
 
