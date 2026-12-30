@@ -240,6 +240,85 @@ export const R6_POSES = {
     shLX: -0.18, shLZ: -0.48, shRX: -0.92, shRZ: 0.68,
     hipLX: -0.08, hipLZ: -0.08, hipRX: 0.10, hipRZ: 0.08,
   },
+  // === CLASSROOM SEATED & TEACHER POSES (ChairSeatTopY = 1.040, DeskTopY = 2.240!) ===
+  // Seated pelvisY = -0.52 (Pelvis Y=1.48), hipX = -1.5708 (-90 deg) -> thigh bottom = 1.040, top = 1.920 (0.16m under DeskUndersideY=2.08!)
+  sitWritingQuiz: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.14, torsoY: 0.0, torsoZ: 0.0,
+    headX: 0.24, headY: 0.0, headZ: 0.0,
+    shLX: -0.96, shLZ: -0.14, shRX: -0.98, shRZ: 0.12,
+    hipLX: -1.5708, hipLZ: -0.06, hipRX: -1.5708, hipRZ: 0.06,
+  },
+  sitSmugLeanBack: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: -0.06, torsoY: 0.06, torsoZ: 0.0,
+    headX: -0.08, headY: -0.08, headZ: -0.05,
+    shLX: -0.42, shLZ: -0.42, shRX: -0.42, shRZ: 0.42,
+    hipLX: -1.5708, hipLZ: -0.08, hipRX: -1.5708, hipRZ: 0.08,
+  },
+  sitSwapSlideRight: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.10, torsoY: 0.28, torsoZ: 0.04,
+    headX: 0.06, headY: 0.22, headZ: 0.04,
+    shLX: -0.82, shLZ: -0.22, shRX: -1.04, shRZ: 0.46,
+    hipLX: -1.5708, hipLZ: -0.06, hipRX: -1.5708, hipRZ: 0.06,
+  },
+  sitSwapSlideLeft: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.10, torsoY: -0.28, torsoZ: -0.04,
+    headX: 0.06, headY: -0.22, headZ: -0.04,
+    shLX: -1.04, shLZ: -0.46, shRX: -0.82, shRZ: 0.22,
+    hipLX: -1.5708, hipLZ: -0.06, hipRX: -1.5708, hipRZ: 0.06,
+  },
+  sitEraseFrenzy: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.22, torsoY: 0.0, torsoZ: 0.0,
+    headX: 0.18, headY: 0.0, headZ: -0.06,
+    shLX: -0.96, shLZ: -0.18, shRX: -0.96, shRZ: 0.10,
+    hipLX: -1.5708, hipLZ: -0.06, hipRX: -1.5708, hipRZ: 0.06,
+  },
+  sitShockFreeze: {
+    pelvisY: -0.46, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: -0.08, torsoY: 0.0, torsoZ: 0.0,
+    headX: -0.10, headY: 0.0, headZ: -0.05,
+    shLX: -2.18, shLZ: -0.52, shRX: -2.18, shRZ: 0.52,
+    hipLX: -1.5708, hipLZ: -0.10, hipRX: -1.5708, hipRZ: 0.10,
+  },
+  sitPencilSnap: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.08, torsoY: 0.0, torsoZ: 0.0,
+    headX: 0.04, headY: 0.0, headZ: 0.0,
+    shLX: -1.42, shLZ: -0.14, shRX: -1.42, shRZ: 0.14,
+    hipLX: -1.5708, hipLZ: -0.06, hipRX: -1.5708, hipRZ: 0.06,
+  },
+  sitWaveQuizProud: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: -0.04, torsoY: -0.10, torsoZ: 0.03,
+    headX: -0.06, headY: 0.10, headZ: -0.05,
+    shLX: -0.82, shLZ: -0.22, shRX: -2.28, shRZ: 0.42,
+    hipLX: -1.5708, hipLZ: -0.06, hipRX: -1.5708, hipRZ: 0.06,
+  },
+  sitCryingSlump: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.18, torsoY: 0.0, torsoZ: 0.0,
+    headX: -0.04, headY: 0.0, headZ: 0.05,
+    shLX: -0.96, shLZ: -0.32, shRX: -0.96, shRZ: 0.32,
+    hipLX: -1.5708, hipLZ: -0.08, hipRX: -1.5708, hipRZ: 0.08,
+  },
+  sitFrozenBlank: {
+    pelvisY: -0.52, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.14, torsoY: 0.0, torsoZ: 0.0,
+    headX: 0.28, headY: 0.0, headZ: 0.0,
+    shLX: -0.94, shLZ: -0.16, shRX: -1.04, shRZ: 0.14,
+    hipLX: -1.5708, hipLZ: -0.05, hipRX: -1.5708, hipRZ: 0.05,
+  },
+  standTeacherGrade: {
+    pelvisY: 0.0, pelvisX: 0.0, pelvisZ: 0.0,
+    torsoX: 0.03, torsoY: 0.08, torsoZ: 0.0,
+    headX: 0.0, headY: -0.08, headZ: 0.03,
+    shLX: -0.62, shLZ: -0.22, shRX: -1.18, shRZ: 0.32,
+    hipLX: 0.02, hipLZ: -0.04, hipRX: -0.02, hipRZ: 0.04,
+  },
 };
 
 const POSE_KEYS = Object.keys(R6_POSES.idle);
@@ -359,7 +438,9 @@ export function applyR6CartoonPose(rig, poseNameA, poseNameB, uRaw, t, opts = {}
     rig.shL.rotation.set(p.shLX + armSwing - armBounce, 0, p.shLZ - armBounce * 0.35);
   }
   if (rig.shR) {
-    rig.shR.rotation.set(p.shRX - armSwing - armBounce, 0, p.shRZ + armBounce * 0.35);
+    const scribbleX = opts.scribbleAmp ? Math.sin(t * (opts.scribbleFreq ?? 26.0) + phase) * opts.scribbleAmp : 0;
+    const scribbleZ = opts.scribbleAmp ? Math.cos(t * (opts.scribbleFreq ?? 26.0) * 1.15 + phase) * opts.scribbleAmp * 0.85 : 0;
+    rig.shR.rotation.set(p.shRX - armSwing - armBounce + scribbleX, 0, p.shRZ + armBounce * 0.35 + scribbleZ);
   }
   if (rig.hipL) {
     rig.hipL.rotation.set(p.hipLX + legSwing, 0, p.hipLZ);

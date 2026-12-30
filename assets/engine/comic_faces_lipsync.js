@@ -51,6 +51,24 @@ export const COMIC_FACE_STYLES = {
     lashes: false,
     blush: 'rgba(240, 120, 134, 0.28)',
   },
+  mermer: {
+    skin: '#f2c4a0',
+    irisTop: '#7a3a12',
+    irisMid: '#d67e28',
+    irisBot: '#ffcf76',
+    browCol: '#562e18',
+    lashes: false,
+    blush: 'rgba(248, 132, 132, 0.36)',
+  },
+  clara: {
+    skin: '#f8d4b8',
+    irisTop: '#1c5e4c',
+    irisMid: '#36a882',
+    irisBot: '#a4f4d4',
+    browCol: '#742c1a',
+    lashes: true,
+    blush: 'rgba(250, 136, 154, 0.36)',
+  },
 };
 
 /**

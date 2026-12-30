@@ -780,6 +780,37 @@ function drawMiniIllustration(ctx, kind, cx, cy, t) {
     ctx.lineTo(54, -22); ctx.lineTo(64, 0); ctx.lineTo(78, -16);
     ctx.lineTo(74, 22); ctx.closePath();
     ctx.fill(); ctx.stroke();
+  } else if (kind === 'bubble_all_c') {
+    // Classic childhood quiz sheet thought bubble: A B [C!] D with bold red circle!
+    ctx.font = 'bold 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const letters = ['A', 'B', 'C', 'D'];
+    for (let i = 0; i < 4; i++) {
+      const lx = -54 + i * 36;
+      ctx.fillStyle = i === 2 ? '#e52538' : '#3a4052';
+      ctx.fillText(letters[i], lx, 2);
+      if (i === 2) {
+        ctx.strokeStyle = '#e52538';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(lx, 1, 21 + Math.sin(t * 14) * 1.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  } else if (kind === 'bubble_true_false_c') {
+    // Hilarious cartoon thought bubble: TRUE / FALSE with Mermer's crooked hand-drawn "(C)"!
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#3a4052';
+    ctx.fillText('T   F', -34, -4);
+    ctx.strokeStyle = '#e52538';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(46, -2, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#e52538';
+    ctx.font = 'bold 32px sans-serif';
+    ctx.fillText('C!', 46, 0);
   }
   ctx.restore();
 }
@@ -877,7 +908,31 @@ export function drawComicOverlay2D(ctx, W, H, t, cues = {}) {
     ctx.restore();
   }
 
-  // 3. Floating Cartoon Thought Bubble!
+  // 3. Stylized Anime Motion-Arc Smear Streaks (skips sluggish fast travel WITH ART!)
+  if (cues.smearArc && cues.smearArc.alpha > 0.02) {
+    const s = cues.smearArc;
+    ctx.save();
+    ctx.globalAlpha = clamp(s.alpha, 0, 1);
+    ctx.translate(s.x * W, s.y * H);
+    ctx.rotate(s.rot || 0);
+    const col = s.color || '#fff3c4';
+    const ink = s.ink || '#161224';
+    for (let k = -1; k <= 1; k++) {
+      const r = (s.radius || 180) + k * 26;
+      const a0 = s.a0 ?? -0.85;
+      const a1 = s.a1 ?? 0.65;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 18 - Math.abs(k) * 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 0, r, a0, a1); ctx.stroke();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 10 - Math.abs(k) * 2;
+      ctx.beginPath(); ctx.arc(0, 0, r, a0 + 0.04, a1 - 0.04); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 4. Floating Cartoon Thought Bubble!
   if (cues.thoughtBubble && cues.thoughtBubble.scale > 0.02) {
     const tb = cues.thoughtBubble;
     drawThoughtBubble(

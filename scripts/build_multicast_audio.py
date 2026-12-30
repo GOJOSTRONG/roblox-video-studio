@@ -44,7 +44,7 @@ def load_api_key():
 
 
 def call_gemini_tts(api_key, model, voice_name, text, out_raw_path):
-    fallback_models = [model, "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]
+    fallback_models = [model, "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
     models_to_try = []
     for m in fallback_models:
         if m not in models_to_try:
@@ -63,36 +63,40 @@ def call_gemini_tts(api_key, model, voice_name, text, out_raw_path):
     }).encode("utf-8")
 
     last_err = None
-    for mdl in models_to_try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={api_key}"
-        for attempt in range(1, 3):
-            try:
-                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=90) as r:
-                    res = json.loads(r.read().decode("utf-8"))
-                parts = res["candidates"][0]["content"]["parts"]
-                inline = next((pt["inlineData"] for pt in parts if "inlineData" in pt), None)
-                if not inline:
-                    raise RuntimeError(f"No inlineData in response: {str(res)[:200]}")
-                raw = base64.b64decode(inline["data"])
-                mime = inline.get("mimeType", "").lower()
-                if raw[:4] == b"RIFF":
-                    with open(out_raw_path, "wb") as f:
-                        f.write(raw)
-                else:
-                    sr_m = re.search(r"rate=(\d+)", mime)
-                    sr = int(sr_m.group(1)) if sr_m else 24000
-                    with wave.open(out_raw_path, "wb") as wf:
-                        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-                        wf.writeframes(raw)
-                return f"{mdl}:{voice_name}"
-            except Exception as e:
-                last_err = e
-                if "429" in str(e):
-                    print(f"  [quota 429 on {mdl}] trying next Gemini Flash TTS sibling...", flush=True)
-                    break
-                print(f"  [retry {attempt}/2 on {mdl}] {e}", flush=True)
-                time.sleep(2.5)
+    for wave_idx in range(1, 5):
+        for mdl in models_to_try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={api_key}"
+            for attempt in range(1, 3):
+                try:
+                    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+                    with urllib.request.urlopen(req, timeout=90) as r:
+                        res = json.loads(r.read().decode("utf-8"))
+                    parts = res["candidates"][0]["content"]["parts"]
+                    inline = next((pt["inlineData"] for pt in parts if "inlineData" in pt), None)
+                    if not inline:
+                        raise RuntimeError(f"No inlineData in response: {str(res)[:200]}")
+                    raw = base64.b64decode(inline["data"])
+                    mime = inline.get("mimeType", "").lower()
+                    if raw[:4] == b"RIFF":
+                        with open(out_raw_path, "wb") as f:
+                            f.write(raw)
+                    else:
+                        sr_m = re.search(r"rate=(\d+)", mime)
+                        sr = int(sr_m.group(1)) if sr_m else 24000
+                        with wave.open(out_raw_path, "wb") as wf:
+                            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+                            wf.writeframes(raw)
+                    return f"{mdl}:{voice_name}"
+                except Exception as e:
+                    last_err = e
+                    if "429" in str(e):
+                        print(f"  [quota 429 on {mdl}] trying next Gemini Flash TTS sibling...", flush=True)
+                        break
+                    print(f"  [retry {attempt}/2 on {mdl}] {e}", flush=True)
+                    time.sleep(2.5)
+        if wave_idx < 4:
+            print(f"  [RPM cooldown] waiting 24s before retry wave {wave_idx + 1}/4...", flush=True)
+            time.sleep(24.0)
     raise RuntimeError(f"Gemini TTS failed across all sibling models: {last_err}")
 
 

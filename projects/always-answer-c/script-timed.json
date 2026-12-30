@@ -1,0 +1,116 @@
+{
+  "slug": "always-answer-c",
+  "title": "We Always Answered Letter C… Until Growing Up Hit",
+  "engine": "gemini-3.8-flash-tts",
+  "lead_in": 0.25,
+  "tail_pad": 1.10,
+  "cast": {
+    "narrator": { "voice": "Charon", "pitch": 0.968, "tempo": 1.16 },
+    "gary":     { "voice": "Puck",   "pitch": 1.015, "tempo": 1.15 },
+    "mermer":   { "voice": "Orus",   "pitch": 1.060, "tempo": 1.17 },
+    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.15 },
+    "clara":    { "voice": "Aoede",  "pitch": 1.020, "tempo": 1.14 }
+  },
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "narrator",
+      "text": "Ten out of ten — every single answer Letter C! The whole class lost their minds, until growing up showed us what we really lost.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s02_setup",
+      "speaker": "narrator",
+      "text": "Back in fourth grade, whenever Ms. Clara announced a surprise pop quiz, honor student Briggs would sweat bullets over four pages of math while me and my best friend Mermer barely touched our textbooks.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s03_speedrun",
+      "speaker": "gary",
+      "text": "Rule one of fourth grade, Mermer: when you didn't study, always pick C! C, C, C, C, C — boom, finished in five seconds flat!",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s04_clara_swap",
+      "speaker": "clara",
+      "text": "Alright class, pencils down! Now exchange quiz papers with your seatmate so we can grade the answers together!",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s05_shock",
+      "speaker": "narrator",
+      "text": "Two minutes later, Ms. Clara started reading the top scores out loud. Gary, ten out of ten! Mermer, ten out of ten! Every single classmate whipped around staring at us like we were hidden geniuses.",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s06_montage",
+      "speaker": "narrator",
+      "text": "And it didn't stop there. Math quiz — ten out of ten. Science quiz — ten out of ten! History quiz — ten out of ten! Mermer even drew his own little letter C circle on a True or False question and somehow still aced it.",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s07_briggs_cry",
+      "speaker": "briggs",
+      "text": "No way! I studied until two in the morning and only got nine out of ten! How are you two guessing C and beating me?! Wait a second — why is your test covered in pink eraser dust?!",
+      "pause_after": 0.20
+    },
+    {
+      "id": "s08_mermer_joke",
+      "speaker": "mermer",
+      "text": "Relax, Briggs! That's just pure back-row genius dust! Maybe stop memorizing textbooks and trust the legendary Letter C!",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s09_coasting",
+      "speaker": "narrator",
+      "text": "Our classmates cheered, Briggs collapsed onto his desk in tears, and Mermer and I laughed all the way through elementary school thinking we had beaten the entire system without learning a single lesson.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s10_timeskip",
+      "speaker": "narrator",
+      "text": "Then the classroom clock kept spinning faster. Fourth grade became middle school, high school, and suddenly, growing up walked right through the door.",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s11_final_rules",
+      "speaker": "clara",
+      "text": "Desks spaced far apart, everyone. Today there are no seatmates, no swapping papers, and zero multiple-choice letters. Pass every exam straight to my desk.",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s12_blank_panic",
+      "speaker": "narrator",
+      "text": "I stared down at the empty essay lines. My hand actually twitched to circle Letter C, except there was no C. Around me, Briggs and everyone who actually studied wrote smoothly without hesitating. My mind was completely blank.",
+      "pause_after": 0.16
+    },
+    {
+      "id": "drop_silence",
+      "silence": 0.65
+    },
+    {
+      "id": "s13_twist",
+      "speaker": "narrator",
+      "text": "Our classmates always thought Letter C was unstoppable luck. The truth? Whenever the teacher said exchange papers, Mermer and I propped up a giant textbook, scrubbed away each other's C's with pink erasers, and secretly changed every wrong letter to match the board!",
+      "pause_after": 0.22
+    },
+    {
+      "id": "s14_mermer_whisper",
+      "speaker": "mermer",
+      "text": "Psst! Number four is B and number seven is A! Scrub that C faster before Ms. Clara turns around!",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s15_lesson",
+      "speaker": "narrator",
+      "text": "Pulling off fake ten-out-of-tens felt hilarious when we were kids. Until growing up taught me the most brutal rule of all: you cannot cheat your way through real life — unless it's illegal, and trust me, real life does not hand out pink erasers.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s16_outro",
+      "speaker": "gary",
+      "text": "Changing the letter got us through childhood quizzes. Actually learning is the only way through life. Better late than never.",
+      "pause_after": 0.0
+    }
+  ]
+}
