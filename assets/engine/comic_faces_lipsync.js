@@ -54,8 +54,9 @@ export const COMIC_FACE_STYLES = {
 };
 
 /**
- * Evaluate stylized talking mouth viseme for `speakerId` at time `t`.
- * Returns: 'closed' | 'small_o' | 'mid_e' | 'wide_a_tongue' | 'grit_f'
+ * Evaluate zero-oval, zero-sad-curve stylized Roblox-anime talking viseme for `speakerId`.
+ * Returns: 'closed' | 'smile_bar' | 'wide_grin' | 'grit_teeth'
+ * (Strictly ZERO `small_o` or round dark oval mouths!)
  */
 export function evalLipSyncViseme(t, words, speakerId) {
   if (!Array.isArray(words) || words.length === 0) return 'closed';
@@ -65,18 +66,16 @@ export function evalLipSyncViseme(t, words, speakerId) {
     if (t >= w.start - 0.015 && t <= w.end + 0.02) {
       const dur = Math.max(0.06, w.end - w.start);
       const u = clamp((t - w.start) / dur, 0, 1);
-      if (u < 0.06 || u > 0.94) return 'closed';
+      if (u < 0.08 || u > 0.92) return 'closed';
       const txt = (w.word || '').toLowerCase().replace(/[^a-z]/g, '');
-      const segs = Math.max(1, Math.min(3, Math.round(txt.length / 3.2)));
+      const segs = Math.max(1, Math.min(3, Math.round(txt.length / 3.4)));
       const idx = Math.min(segs - 1, Math.floor(u * segs));
       const subU = (u * segs) - idx;
-      if (subU > 0.86) return 'closed';
-      // Pick vowel/consonant-informed anime viseme
+      if (subU > 0.84) return 'closed';
       const ch = txt[Math.min(txt.length - 1, Math.floor((idx / segs) * txt.length))] || 'a';
-      if ('ouqw'.includes(ch)) return 'small_o';
-      if ('a'.includes(ch) || txt.includes('ha') || txt.includes('no') || txt.includes('wa')) return 'wide_a_tongue';
-      if ('fvsz'.includes(ch)) return 'grit_f';
-      return 'mid_e';
+      if ('fvszkxct'.includes(ch)) return 'grit_teeth';
+      if ('ae'.includes(ch) || txt.includes('ha') || txt.includes('wa') || txt.includes('no')) return 'wide_grin';
+      return 'smile_bar';
     }
   }
   return 'closed';
@@ -363,136 +362,100 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
 }
 
 function drawStylizedMouth(ctx, expr, viseme, t) {
-  // Mouth centered around (256, 360) — strictly ZERO ugly plain black ovals AND
-  // ZERO accidental drooping "sad curves" on happy/confident/normal talking lips!
+  // Mouth centered around (256, 362) — STRICT ZERO-OVAL & ZERO-SAD-CURVE LAW!
+  // Uses ONLY classic crisp Roblox-anime mouths:
+  //   - Clean lifted ink lines (smiles, smirks, comic squiggles)
+  //   - Crisp white-filled cartoon grin/teeth bars (zero dark round oval blobs!)
+  //   - Sharp-cornered wide flat-top anime speech/laugh wedge (3:1 ratio, warm pink+white!)
   ctx.save();
-  ctx.translate(256, 360);
+  ctx.translate(256, 362);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  const isSadMood = ['crying_waterfall', 'sad_closed', 'panic_sweat', 'shock_dot_eyes', 'strain_x_eyes'].includes(expr);
+  const isCrying = expr === 'crying_waterfall' || expr === 'sad_closed';
+  const isShock = expr === 'shock_dot_eyes' || expr === 'panic_sweat';
+  const isFierce = expr === 'furious_grit' || expr === 'battle_roar' || expr === 'strain_x_eyes';
   const activeMode = viseme !== 'closed' ? `talk_${viseme}` : expr;
 
-  if (activeMode === 'talk_wide_a_tongue' || activeMode === 'battle_roar' || activeMode === 'crying_waterfall' || activeMode === 'shock_dot_eyes') {
-    const halfW = (expr === 'shock_dot_eyes' || activeMode === 'shock_dot_eyes') ? 38 : 54;
-    const openH = (expr === 'shock_dot_eyes' || activeMode === 'shock_dot_eyes') ? 48 : 54;
-
-    ctx.beginPath();
-    if (isSadMood) {
-      // Intentional comic crying/shock arch ONLY when expression is actually sad/crying/shocked
-      ctx.moveTo(-halfW, 4);
-      ctx.quadraticCurveTo(0, -24, halfW, 4);
-      ctx.bezierCurveTo(halfW * 0.85, openH, halfW * 0.35, openH * 0.82, 0, openH * 0.78);
-      ctx.bezierCurveTo(-halfW * 0.35, openH * 0.82, -halfW * 0.85, openH, -halfW, 4);
-    } else {
-      // Clean confident/cheerful anime open D-mouth: corners LIFTED UP (zero sad droop!)
-      ctx.moveTo(-halfW, -16);
-      ctx.quadraticCurveTo(0, -4, halfW, -16);
-      ctx.bezierCurveTo(halfW * 0.94, openH * 0.72, halfW * 0.46, openH, 0, openH);
-      ctx.bezierCurveTo(-halfW * 0.46, openH, -halfW * 0.94, openH * 0.72, -halfW, -16);
-    }
-    ctx.closePath();
-    ctx.fillStyle = MOUTH_DK;
-    ctx.fill();
-
-    ctx.save();
-    ctx.clip();
-    // Thin crisp upper white teeth strip hugging top lip cleanly (never hides interior!)
-    if (!isSadMood) {
+  // 1. Shocked / Panic Talking or Holding: crisp trembling wide comic wavy line / jagged teeth (ZERO dark oval!)
+  if (isShock) {
+    const j = Math.sin(t * 48) * 3;
+    if (viseme !== 'closed') {
+      // Crisp wide startled white teeth box (rounded rectangle with slight wavy tremble, NOT an oval!)
+      ctx.beginPath();
+      ctx.moveTo(-48, -10 + j);
+      ctx.lineTo(48, -10 - j);
+      ctx.lineTo(44, 22 - j);
+      ctx.lineTo(-44, 22 + j);
+      ctx.closePath();
       ctx.fillStyle = WHITE;
-      ctx.fillRect(-halfW, -20, halfW * 2, 16);
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 8;
+      ctx.stroke();
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-42, 6); ctx.lineTo(42, 6);
+      ctx.stroke();
+    } else {
+      // Classic Roblox/CahBoo trembling shock squiggle!
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(-44, 4 + j);
+      ctx.quadraticCurveTo(-22, -10 - j, 0, 4 + j);
+      ctx.quadraticCurveTo(22, 18 - j, 44, 4 + j);
+      ctx.stroke();
     }
-    // Soft low pink tongue fill hugging lower mouth cleanly (no floating frown arch!)
-    ctx.fillStyle = TONGUE;
-    ctx.beginPath();
-    ctx.ellipse(0, openH - 2, halfW * 0.62, openH * 0.34, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 8;
-    ctx.stroke();
     ctx.restore();
     return;
   }
 
-  if (activeMode === 'talk_mid_e' || activeMode === 'evil_grin' || activeMode === 'proud_sparkle' || activeMode === 'joy_closed_eyes') {
-    // Clean cheerful/confident anime talking D-smile: corners LIFTED UP cleanly!
-    const halfW = 50;
-    const openH = activeMode === 'talk_mid_e' ? 34 : 38;
-    ctx.beginPath();
-    if (isSadMood) {
-      ctx.moveTo(-halfW * 0.85, 4);
-      ctx.quadraticCurveTo(0, -18, halfW * 0.85, 4);
-      ctx.quadraticCurveTo(0, openH * 0.85, -halfW * 0.85, 4);
-    } else {
-      ctx.moveTo(-halfW, -14);
-      ctx.quadraticCurveTo(0, -4, halfW, -14);
-      ctx.bezierCurveTo(halfW * 0.86, openH * 0.76, halfW * 0.42, openH, 0, openH);
-      ctx.bezierCurveTo(-halfW * 0.42, openH, -halfW * 0.86, openH * 0.76, -halfW, -14);
+  // 2. Crying Waterfall (Mira): wide comic wailing teeth bar or crisp crying squiggle (ZERO tiny black oval!)
+  if (isCrying) {
+    if (expr === 'sad_closed' && viseme === 'closed') {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(-36, 12);
+      ctx.quadraticCurveTo(0, -4, 36, 12);
+      ctx.stroke();
+      ctx.restore();
+      return;
     }
-    ctx.closePath();
-    ctx.fillStyle = MOUTH_DK;
-    ctx.fill();
-
-    ctx.save();
-    ctx.clip();
-    if (!isSadMood) {
-      ctx.fillStyle = WHITE;
-      ctx.fillRect(-halfW, -18, halfW * 2, 13);
-    }
-    ctx.fillStyle = TONGUE;
+    // Classic CahBoo comical crying wail box (wide crisp flat-bottom trapezoid w/ white top & bottom teeth!)
+    const h = viseme === 'wide_grin' ? 38 : (viseme === 'closed' ? 24 : 32);
     ctx.beginPath();
-    ctx.ellipse(0, openH - 2, halfW * 0.56, openH * 0.36, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 8;
-    ctx.stroke();
-    ctx.restore();
-    return;
-  }
-
-  if (activeMode === 'talk_small_o') {
-    // Clean smooth rounded anime "o" talking lip (balanced soft rounded contour — ZERO sad droop!)
-    const rw = 24;
-    const rh = 20;
-    ctx.beginPath();
-    ctx.moveTo(-rw, -8);
-    ctx.quadraticCurveTo(0, -10, rw, -8);
-    ctx.bezierCurveTo(rw + 4, rh * 0.75, rw * 0.55, rh + 6, 0, rh + 6);
-    ctx.bezierCurveTo(-rw * 0.55, rh + 6, -rw - 4, rh * 0.75, -rw, -8);
+    ctx.moveTo(-46, 12);
+    ctx.lineTo(-34, -h * 0.55);
+    ctx.lineTo(34, -h * 0.55);
+    ctx.lineTo(46, 12);
+    ctx.lineTo(36, h * 0.55);
+    ctx.lineTo(-36, h * 0.55);
     ctx.closePath();
-    ctx.fillStyle = MOUTH_DK;
+    ctx.fillStyle = '#a8364e';
     ctx.fill();
-
     ctx.save();
     ctx.clip();
     ctx.fillStyle = WHITE;
-    ctx.fillRect(-rw - 4, -14, (rw + 4) * 2, 9);
-    ctx.fillStyle = TONGUE;
-    ctx.beginPath();
-    ctx.ellipse(0, rh + 2, rw * 0.62, 10, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(-48, -h * 0.60, 96, 11);
+    ctx.fillRect(-48, h * 0.55 - 9, 96, 11);
     ctx.restore();
-
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 7.5;
+    ctx.lineWidth = 8;
     ctx.stroke();
     ctx.restore();
     return;
   }
 
-  if (activeMode === 'talk_grit_f' || activeMode === 'furious_grit' || activeMode === 'strain_x_eyes' || activeMode === 'panic_sweat') {
-    // Clean clenched anime teeth bar (corners level/lifted unless sad/panic!)
-    const topMidY = isSadMood ? -14 : -6;
+  // 3. Fierce Clenched White Teeth Bar (CahBoo signature `so one day` / angry talking syllables — ZERO oval!)
+  if (activeMode === 'talk_grit_teeth' || isFierce) {
+    const h = (isFierce && viseme === 'wide_grin') ? 32 : 24;
     ctx.beginPath();
-    ctx.moveTo(-48, -12);
-    ctx.quadraticCurveTo(0, topMidY, 48, -12);
-    ctx.quadraticCurveTo(52, 14, 42, 22);
-    ctx.quadraticCurveTo(0, 26, -42, 22);
-    ctx.quadraticCurveTo(-52, 14, -48, -12);
+    ctx.moveTo(-54, -12);
+    ctx.quadraticCurveTo(0, -4, 54, -12);
+    ctx.lineTo(48, h * 0.65);
+    ctx.quadraticCurveTo(0, h, -48, h * 0.65);
     ctx.closePath();
     ctx.fillStyle = WHITE;
     ctx.fill();
@@ -501,12 +464,73 @@ function drawStylizedMouth(ctx, expr, viseme, t) {
     ctx.stroke();
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(-42, 6);
-    ctx.lineTo(42, 6);
-    for (const tx of [-20, 0, 20]) {
-      ctx.moveTo(tx, -10);
-      ctx.lineTo(tx, 22);
+    ctx.moveTo(-46, h * 0.16);
+    ctx.lineTo(46, h * 0.16);
+    for (const tx of [-22, 0, 22]) {
+      ctx.moveTo(tx, -8);
+      ctx.lineTo(tx, h * 0.78);
     }
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  // 4. Clean Wide White Cartoon Smile Bar (Primary soft talking syllable — replaces old small_o oval!)
+  if (activeMode === 'talk_smile_bar' || activeMode === 'evil_grin' || activeMode === 'proud_sparkle' || activeMode === 'joy_closed_eyes') {
+    const halfW = 52;
+    const botY = 22;
+    ctx.beginPath();
+    ctx.moveTo(-halfW, -12);
+    ctx.quadraticCurveTo(0, -2, halfW, -12);
+    ctx.quadraticCurveTo(halfW * 0.78, botY, 0, botY + 4);
+    ctx.quadraticCurveTo(-halfW * 0.78, botY, -halfW, -12);
+    ctx.closePath();
+    ctx.fillStyle = WHITE;
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    // Crisp lifted smile corner ticks!
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(-halfW - 6, -16); ctx.lineTo(-halfW + 4, -10);
+    ctx.moveTo(halfW + 6, -16);  ctx.lineTo(halfW - 4, -10);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  // 5. Sharp-Cornered Wide Flat-Top Anime Speech/Laugh Wedge (3:1 wide smile — bright warm pink & white, ZERO oval!)
+  if (activeMode === 'talk_wide_grin') {
+    const halfW = 58;
+    const openH = 34;
+    ctx.beginPath();
+    ctx.moveTo(-halfW, -14);
+    ctx.quadraticCurveTo(0, -4, halfW, -14);
+    ctx.lineTo(halfW - 10, openH * 0.62);
+    ctx.quadraticCurveTo(0, openH + 4, -(halfW - 10), openH * 0.62);
+    ctx.closePath();
+    ctx.fillStyle = '#9c2c42';
+    ctx.fill();
+
+    ctx.save();
+    ctx.clip();
+    // Bright upper white teeth strip
+    ctx.fillStyle = WHITE;
+    ctx.fillRect(-halfW, -16, halfW * 2, 16);
+    // Bright warm coral-pink lower tongue fill (stays light & lively, never a black hole!)
+    ctx.fillStyle = '#f57e92';
+    ctx.fillRect(-halfW, 12, halfW * 2, openH);
+    ctx.restore();
+
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    // Crisp lifted corner smile flicks
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(-halfW - 6, -18); ctx.lineTo(-halfW + 2, -13);
+    ctx.moveTo(halfW + 6, -18);  ctx.lineTo(halfW - 2, -13);
     ctx.stroke();
     ctx.restore();
     return;
