@@ -719,6 +719,67 @@ function drawMiniIllustration(ctx, kind, cx, cy, t) {
     ctx.strokeRect(-28, -28, 56, 56);
     ctx.rotate(Math.PI / 4);
     ctx.strokeRect(-28, -28, 56, 56);
+  } else if (kind === 'goblet_knock_cat') {
+    // Hilarious vector cartoon: orange cat paw cheekily tipping a golden royal goblet!
+    const tip = 0.32 + Math.sin(t * 7.5) * 0.24;
+    // Wooden table ledge
+    ctx.fillStyle = '#7a4b2a';
+    ctx.strokeStyle = '#181422';
+    ctx.lineWidth = 5;
+    ctx.fillRect(-74, 24, 96, 16);
+    ctx.strokeRect(-74, 24, 96, 16);
+    // Orange cat paw nudging from left
+    ctx.fillStyle = '#f09438';
+    ctx.beginPath();
+    ctx.roundRect(-72, -10, 48, 28, 12);
+    ctx.fill(); ctx.stroke();
+    // Tipping golden goblet on the edge!
+    ctx.save();
+    ctx.translate(22, 16);
+    ctx.rotate(tip);
+    ctx.fillStyle = '#ffd24a';
+    ctx.beginPath();
+    ctx.moveTo(-18, -46); ctx.lineTo(18, -46);
+    ctx.lineTo(10, -14); ctx.lineTo(-10, -14);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-4, -14, 8, 22); ctx.strokeRect(-4, -14, 8, 22);
+    ctx.fillRect(-16, 6, 32, 8); ctx.strokeRect(-16, 6, 32, 8);
+    ctx.restore();
+    // Tiny comical motion arc lines
+    ctx.strokeStyle = '#ff5a5f';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(38, -20, 18, -1.2, 0.4); ctx.stroke();
+  } else if (kind === 'baby_cry_meow') {
+    // Stylized soundwave icon linking a cat silhouette to a glowing frequency wave + royal crown!
+    const pulse = 1.0 + Math.sin(t * 10) * 0.08;
+    ctx.scale(pulse, pulse);
+    // Orange cat head icon on left
+    ctx.fillStyle = '#f09438';
+    ctx.strokeStyle = '#181422';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-58, -12); ctx.lineTo(-64, -36); ctx.lineTo(-42, -22);
+    ctx.lineTo(-22, -22); ctx.lineTo(-6, -36); ctx.lineTo(-8, -10);
+    ctx.arc(-33, 6, 26, -0.3, Math.PI + 0.3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Tiny bright soundwave arcs!
+    ctx.strokeStyle = '#24b8ff';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(-4, 2, 16 + i * 14, -0.7, 0.7);
+      ctx.stroke();
+    }
+    // Royal golden crown on right (cat rules the castle!)
+    ctx.fillStyle = '#ffd24a';
+    ctx.strokeStyle = '#181422';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(32, 22); ctx.lineTo(28, -16); ctx.lineTo(44, 0);
+    ctx.lineTo(54, -22); ctx.lineTo(64, 0); ctx.lineTo(78, -16);
+    ctx.lineTo(74, 22); ctx.closePath();
+    ctx.fill(); ctx.stroke();
   }
   ctx.restore();
 }

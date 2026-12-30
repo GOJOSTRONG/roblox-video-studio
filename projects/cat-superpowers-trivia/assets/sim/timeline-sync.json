@@ -1,0 +1,20 @@
+{
+  "duration": 133.9112,
+  "t_hook": 0.35,
+  "t_briggs_scoff": 7.4076,
+  "t_gary_clue1": 17.1515,
+  "t_fact1_liquid": 23.4515,
+  "t_briggs_stuck": 34.5178,
+  "t_fact2_ears": 42.272,
+  "t_fact3_gravity": 56.0534,
+  "t_fact4_purr": 66.6536,
+  "t_fact5_night": 77.5534,
+  "t_briggs_challenge": 89.6016,
+  "t_gary_trigger": 97.957,
+  "t_drop_start": 102.3504,
+  "t_drop_end": 102.9504,
+  "t_twist_reveal": 102.9504,
+  "t_briggs_melt": 116.205,
+  "t_mira_laugh": 125.7449,
+  "t_gary_outro": 128.8878
+}

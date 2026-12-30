@@ -2,13 +2,13 @@
   "slug": "cat-superpowers-trivia",
   "title": "Cats Are Secretly Superhuman",
   "engine": "gemini-3.8-flash-tts",
-  "lead_in": 0.40,
-  "tail_pad": 1.25,
+  "lead_in": 0.35,
+  "tail_pad": 1.05,
   "cast": {
-    "narrator": { "voice": "Charon", "pitch": 0.968, "tempo": 1.04 },
-    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.03 },
-    "mira":     { "voice": "Aoede",  "pitch": 1.040, "tempo": 1.05 },
-    "gary":     { "voice": "Puck",   "pitch": 1.015, "tempo": 1.04 }
+    "narrator": { "voice": "Charon", "pitch": 0.968, "tempo": 1.20 },
+    "briggs":   { "voice": "Fenrir", "pitch": 0.945, "tempo": 1.18 },
+    "mira":     { "voice": "Aoede",  "pitch": 1.035, "tempo": 1.20 },
+    "gary":     { "voice": "Puck",   "pitch": 1.015, "tempo": 1.19 }
   },
   "segments": [
     {
