@@ -69,6 +69,24 @@ export const COMIC_FACE_STYLES = {
     lashes: true,
     blush: 'rgba(250, 136, 154, 0.36)',
   },
+  tom: {
+    skin: '#eec29e',
+    irisTop: '#3e281a',
+    irisMid: '#7c563a',
+    irisBot: '#c69e74',
+    browCol: '#4a3a30',
+    lashes: false,
+    blush: 'rgba(236, 128, 124, 0.24)',
+  },
+  pearl: {
+    skin: '#f5d4bc',
+    irisTop: '#4c2c5e',
+    irisMid: '#8a569e',
+    irisBot: '#d6a8e8',
+    browCol: '#563c62',
+    lashes: true,
+    blush: 'rgba(248, 140, 162, 0.34)',
+  },
 };
 
 /**
@@ -196,13 +214,13 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
   ctx.save();
   ctx.translate(cx, cy);
 
-  if (blink || mode === 'sad_closed') {
+  if (blink || mode === 'sad_closed' || mode === 'sleep_closed') {
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 10;
+    ctx.lineWidth = mode === 'sleep_closed' ? 9 : 10;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(-42, 4);
-    ctx.quadraticCurveTo(0, mode === 'sad_closed' ? 18 : 10, 42, 4);
+    ctx.quadraticCurveTo(0, mode === 'sleep_closed' ? 22 : (mode === 'sad_closed' ? 18 : 10), 42, 4);
     ctx.stroke();
     ctx.restore();
     return;
@@ -278,8 +296,8 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
   }
 
   // Standard rich multi-tone illustrated Roblox-anime eye!
-  const rW = mode === 'wide' ? 48 : 44;
-  const rH = mode === 'half_lid' || mode === 'squint' ? 32 : (mode === 'wide' ? 52 : 48);
+  const rW = (mode === 'wide' || mode === 'glisten') ? 47 : 44;
+  const rH = (mode === 'half_lid' || mode === 'squint' || mode === 'tired') ? 34 : ((mode === 'wide' || mode === 'glisten') ? 51 : 48);
 
   // Sclera clip path
   ctx.save();
@@ -291,7 +309,7 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
 
   // Multi-tone iris gradient
   const ix = lookX * 12;
-  const iy = lookY * 8 + (mode === 'half_lid' ? 4 : 2);
+  const iy = lookY * 8 + (mode === 'half_lid' || mode === 'tired' ? 5 : 2);
   const irW = mode === 'glare' ? 28 : 32;
   const irH = mode === 'glare' ? 32 : 36;
   const ig = ctx.createLinearGradient(ix, iy - irH, ix, iy + irH);
@@ -312,18 +330,32 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
   // Crisp glossy anime catchlights (top-left big + lower-right glint)
   ctx.fillStyle = WHITE;
   ctx.beginPath();
-  ctx.arc(ix - 11, iy - 14, 10, 0, Math.PI * 2);
+  ctx.arc(ix - 11, iy - 14, mode === 'wonder' ? 12 : 10, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(ix + 11, iy + 12, 5, 0, Math.PI * 2);
+  ctx.arc(ix + 11, iy + 12, mode === 'wonder' ? 7 : 5, 0, Math.PI * 2);
   ctx.fill();
 
-  if (mode === 'sparkle') {
-    drawFourStar(ctx, ix, iy + 2, 18, 6, '#fff380', t * 3.5);
+  if (mode === 'sparkle' || mode === 'wonder') {
+    drawFourStar(ctx, ix + (mode === 'wonder' ? 10 : 0), iy + (mode === 'wonder' ? -8 : 2), mode === 'wonder' ? 12 : 18, 4, '#fff8c8', t * 2.2);
   }
 
-  // Smug / Deadpan / Glare upper eyelid mask (skin color!)
-  if (mode === 'half_lid' || mode === 'deadpan' || mode === 'glare' || mode === 'squint') {
+  // Translucent glistening lower-lid tear shimmer for heartbroken / quiet_hurt drama!
+  if (mode === 'glisten' || mode === 'quiet_hurt') {
+    const shimmer = 0.65 + 0.35 * Math.sin(t * 4.5 + side);
+    ctx.fillStyle = `rgba(186, 236, 255, ${(mode === 'glisten' ? 0.72 : 0.42) * shimmer})`;
+    ctx.beginPath();
+    ctx.ellipse(0, rH * 0.72, rW * 0.85, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `rgba(255, 255, 255, ${(mode === 'glisten' ? 0.90 : 0.60) * shimmer})`;
+    ctx.beginPath();
+    ctx.arc(-14, rH * 0.60, 5.5, 0, Math.PI * 2);
+    ctx.arc(16, rH * 0.64, 4.0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Smug / Deadpan / Glare / Tired upper eyelid mask (skin color!)
+  if (mode === 'half_lid' || mode === 'deadpan' || mode === 'glare' || mode === 'squint' || mode === 'tired') {
     ctx.fillStyle = st.skin;
     ctx.beginPath();
     ctx.moveTo(-60, -60);
@@ -331,6 +363,9 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
     if (mode === 'glare') {
       ctx.lineTo(60, side < 0 ? -4 : -22);
       ctx.lineTo(-60, side < 0 ? -22 : -4);
+    } else if (mode === 'tired') {
+      ctx.lineTo(60, -11);
+      ctx.lineTo(-60, -11);
     } else if (mode === 'deadpan') {
       ctx.lineTo(60, -10);
       ctx.lineTo(-60, -10);
@@ -342,6 +377,16 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
     ctx.fill();
   }
   ctx.restore();
+
+  // Subtle weary lower-eye shadow on tired_distracted parents
+  if (mode === 'tired') {
+    ctx.strokeStyle = 'rgba(92, 66, 86, 0.34)';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 12, rW * 0.78, Math.PI * 0.16, Math.PI * 0.84);
+    ctx.stroke();
+  }
 
   // Bold upper & lower lash outline
   ctx.strokeStyle = INK;
@@ -362,16 +407,16 @@ function drawAnimeEye(ctx, cx, cy, st, mode, t, side, lookX = 0, lookY = 0, blin
   }
 
   // Sharp eyelid crease for smug / deadpan / glare
-  if (mode === 'half_lid' || mode === 'deadpan' || mode === 'glare' || mode === 'squint') {
+  if (mode === 'half_lid' || mode === 'deadpan' || mode === 'glare' || mode === 'squint' || mode === 'tired') {
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 8;
+    ctx.lineWidth = mode === 'tired' ? 7 : 8;
     ctx.beginPath();
     if (mode === 'glare') {
       ctx.moveTo(-rW, side < 0 ? -22 : -4);
       ctx.lineTo(rW, side < 0 ? -4 : -22);
     } else {
-      ctx.moveTo(-rW, -9);
-      ctx.lineTo(rW, -9);
+      ctx.moveTo(-rW, mode === 'tired' ? -11 : -9);
+      ctx.lineTo(rW, mode === 'tired' ? -11 : -9);
     }
     ctx.stroke();
   }
@@ -390,10 +435,57 @@ function drawStylizedMouth(ctx, expr, viseme, t) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
+  const isTenderSad = expr === 'quiet_hurt' || expr === 'heartbroken_realize' || expr === 'sleep_tear' || expr === 'tired_distracted';
   const isCrying = expr === 'crying_waterfall' || expr === 'sad_closed';
   const isShock = expr === 'shock_dot_eyes' || expr === 'panic_sweat';
   const isFierce = expr === 'furious_grit' || expr === 'battle_roar' || expr === 'strain_x_eyes';
   const activeMode = viseme !== 'closed' ? `talk_${viseme}` : expr;
+
+  // 0. Understated tender dramatic mouth (quiet hurt / heartbroken / tired / sleeping — strictly ZERO oval!)
+  if (isTenderSad) {
+    if (viseme !== 'closed') {
+      // Soft understated narrow white speaking bar (gentle realistic dialogue, never manic wide grin or dark hole!)
+      const halfW = viseme === 'wide_grin' ? 40 : 34;
+      const botY = viseme === 'wide_grin' ? 16 : 12;
+      ctx.beginPath();
+      ctx.moveTo(-halfW, -6);
+      ctx.quadraticCurveTo(0, -1, halfW, -6);
+      ctx.quadraticCurveTo(halfW * 0.80, botY, 0, botY + 2);
+      ctx.quadraticCurveTo(-halfW * 0.80, botY, -halfW, -6);
+      ctx.closePath();
+      ctx.fillStyle = WHITE;
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 7;
+      ctx.stroke();
+    } else if (expr === 'tired_distracted') {
+      // Calm tired flat neutral line
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(-28, 6);
+      ctx.quadraticCurveTo(0, 8, 28, 6);
+      ctx.stroke();
+    } else if (expr === 'sleep_tear') {
+      // Soft quiet sleeping lip line
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 7.5;
+      ctx.beginPath();
+      ctx.moveTo(-22, 10);
+      ctx.quadraticCurveTo(0, 5, 22, 10);
+      ctx.stroke();
+    } else {
+      // Gentle quiet heartbreak line (`quiet_hurt` / `heartbroken_realize`)
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(-30, 12);
+      ctx.quadraticCurveTo(0, 2, 30, 12);
+      ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
 
   // 1. Shocked / Panic Talking or Holding: crisp trembling wide comic wavy line / jagged teeth (ZERO dark oval!)
   if (isShock) {
@@ -494,7 +586,7 @@ function drawStylizedMouth(ctx, expr, viseme, t) {
   }
 
   // 4. Clean Wide White Cartoon Smile Bar (Primary soft talking syllable — replaces old small_o oval!)
-  if (activeMode === 'talk_smile_bar' || activeMode === 'evil_grin' || activeMode === 'proud_sparkle' || activeMode === 'joy_closed_eyes') {
+  if (activeMode === 'talk_smile_bar' || activeMode === 'evil_grin' || activeMode === 'proud_sparkle' || activeMode === 'joy_closed_eyes' || activeMode === 'forced_photo_smile') {
     const halfW = 52;
     const botY = 22;
     ctx.beginPath();
@@ -643,7 +735,19 @@ function drawEyebrows(ctx, expr, st, t) {
     case 'crying_waterfall':
     case 'sad_closed':
     case 'awkward_wavy':
+    case 'quiet_hurt':
+    case 'heartbroken_realize':
+    case 'sleep_tear':
       drawPair(194, 162, -6);
+      break;
+    case 'tired_distracted':
+      drawPair(184, 180, -4);
+      break;
+    case 'forced_photo_smile':
+      drawPair(170, 164, -14);
+      break;
+    case 'hopeful_wonder':
+      drawPair(174, 168, -14);
       break;
     case 'deadpan_bored':
     case 'suspicious_squint':
@@ -692,10 +796,10 @@ export function drawComicFace(ctx, charKey, expr, t, opts = {}) {
     drawWaterfallTears(ctx, 338, 248, t, 1);
   }
 
-  // 4. Deterministic natural periodic blink (disabled on shock/crying/joy/strain/roar)
-  const noBlink = ['shock_dot_eyes', 'panic_sweat', 'crying_waterfall', 'joy_closed_eyes', 'strain_x_eyes', 'dizzy_spiral', 'battle_roar'].includes(expr);
-  const blinkCycle = (t + blinkPhase) % 3.4;
-  const isBlinking = !noBlink && blinkCycle > 3.24 && blinkCycle < 3.36;
+  // 4. Deterministic natural periodic blink (disabled on shock/crying/joy/strain/roar/sleeping)
+  const noBlink = ['shock_dot_eyes', 'panic_sweat', 'crying_waterfall', 'joy_closed_eyes', 'strain_x_eyes', 'dizzy_spiral', 'battle_roar', 'sleep_tear'].includes(expr);
+  const blinkCycle = (t + blinkPhase) % 3.6;
+  const isBlinking = !noBlink && blinkCycle > 3.44 && blinkCycle < 3.56;
 
   // Map expression -> eye drawing mode
   let eyeMode = 'normal';
@@ -703,6 +807,11 @@ export function drawComicFace(ctx, charKey, expr, t, opts = {}) {
   else if (expr === 'crying_waterfall' || expr === 'strain_x_eyes') eyeMode = 'strain_x';
   else if (expr === 'joy_closed_eyes') eyeMode = 'joy_arc';
   else if (expr === 'proud_sparkle') eyeMode = 'sparkle';
+  else if (expr === 'hopeful_wonder') eyeMode = 'wonder';
+  else if (expr === 'heartbroken_realize') eyeMode = 'glisten';
+  else if (expr === 'quiet_hurt') eyeMode = 'quiet_hurt';
+  else if (expr === 'tired_distracted') eyeMode = 'tired';
+  else if (expr === 'sleep_tear') eyeMode = 'sleep_closed';
   else if (expr === 'smug_half_lid' || expr === 'evil_grin') eyeMode = 'half_lid';
   else if (expr === 'deadpan_bored') eyeMode = 'deadpan';
   else if (expr === 'suspicious_squint') eyeMode = 'squint';
@@ -712,6 +821,29 @@ export function drawComicFace(ctx, charKey, expr, t, opts = {}) {
 
   drawAnimeEye(ctx, 174, 252, st, eyeMode, t, -1, lookX, lookY, isBlinking);
   drawAnimeEye(ctx, 338, 252, st, eyeMode, t, 1, lookX, lookY, isBlinking);
+
+  // Delicate single translucent crystal tear on cheek for heartbreaking moonlight sleep & Dad's realization!
+  if (expr === 'sleep_tear' || expr === 'heartbroken_realize') {
+    const tx = expr === 'sleep_tear' ? 352 : 344;
+    const ty = expr === 'sleep_tear' ? 304 : 298 + Math.sin(t * 2.2) * 3;
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.beginPath();
+    ctx.moveTo(0, -16);
+    ctx.bezierCurveTo(11, -1, 11, 13, 0, 15);
+    ctx.bezierCurveTo(-11, 13, -11, -1, 0, -16);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(176, 232, 255, 0.88)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(92, 162, 212, 0.65)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.beginPath();
+    ctx.arc(-3, 2, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 
   // 5. Expressive bold brows (clean classic Roblox-anime face — zero stray nose slash!)
   drawEyebrows(ctx, expr, st, t);

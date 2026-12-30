@@ -1,0 +1,124 @@
+{
+  "slug": "the-quietest-christmas",
+  "title": "The Quietest Christmas — Why Young Gary Didn't Open His Gift",
+  "engine": "gemini-3.8-flash-tts",
+  "lead_in": 0.25,
+  "tail_pad": 2.30,
+  "cast": {
+    "narrator": { "voice": "Charon", "pitch": 1.000, "tempo": 1.28 },
+    "gary":     { "voice": "Puck",   "pitch": 1.080, "tempo": 1.20 },
+    "mira":     { "voice": "Aoede",  "pitch": 0.990, "tempo": 1.24 },
+    "tom":      { "voice": "Fenrir", "pitch": 0.960, "tempo": 1.22 }
+  },
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "narrator",
+      "tempo": 1.46,
+      "text": "Most kids would scream for a brand-new tablet on Christmas morning. When I was seven, I didn't even take off the plastic — until my dad found the green-crayon note hidden behind the tree.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s02_wake_memory",
+      "speaker": "narrator",
+      "tempo": 1.28,
+      "text": "I woke up at six in the morning because I still believed Christmas was supposed to feel like magic. I crept down the hallway in my wool socks, remembering when Grandma Pearl was still here — when the kitchen smelled of cinnamon and pine, and she spent half an hour laughing over a tangled nest of old yellow lights.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s03_silent_room",
+      "speaker": "narrator",
+      "tempo": 1.28,
+      "text": "That year, our sleek white tree turned itself on by a timer at six sharp. Beneath it sat midnight cardboard boxes and one silver bag with a printed receipt. Mom and Dad were already awake — yet the whole room was completely silent.",
+      "pause_after": 0.22
+    },
+    {
+      "id": "s04_mira_photo",
+      "speaker": "mira",
+      "tempo": 1.24,
+      "text": "Merry Christmas, Gary! Come here — open the big one first. Hold it up by the tree and give me a big smile so everyone can see!",
+      "pause_after": 0.20
+    },
+    {
+      "id": "s05_flash_drop",
+      "speaker": "narrator",
+      "tempo": 1.28,
+      "text": "I smiled as wide as I could while her camera clicked three times. The second she lowered her phone, tiny hearts started chiming from people miles away.",
+      "pause_after": 0.22
+    },
+    {
+      "id": "s06_tom_pass",
+      "speaker": "tom",
+      "tempo": 1.22,
+      "text": "You can set it up now, buddy. The Wi-Fi password is on the fridge.",
+      "pause_after": 0.18
+    },
+    {
+      "id": "s07_gary_ok",
+      "speaker": "gary",
+      "tempo": 1.15,
+      "text": "Okay, Dad.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s08_window_snow",
+      "speaker": "narrator",
+      "tempo": 1.26,
+      "text": "I never plugged it in. I sat on the rug beside Marmalade and looked out the frosty window. Every house across the street blinked in perfect rows — yet nobody was outside in the snow. Behind almost every curtain glowed the same cold blue light.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s09_gary_ask",
+      "speaker": "gary",
+      "tempo": 1.18,
+      "text": "Dad... do you want to build this puzzle with me?",
+      "pause_after": 0.18
+    },
+    {
+      "id": "s10_tom_five",
+      "speaker": "tom",
+      "tempo": 1.24,
+      "text": "Give me five minutes, Gary. Just finishing this email so tomorrow isn't a disaster.",
+      "pause_after": 0.24
+    },
+    {
+      "id": "s11_dinner_lie",
+      "speaker": "narrator",
+      "tempo": 1.26,
+      "text": "Five minutes stretched into noon, then dusk. At dinner, I shaped my mashed potatoes into a tiny house, then flattened it with my fork. When Mom glanced up from her phone and asked if everything was okay, I said yes — because at seven years old, I had already learned that grown-ups were tired.",
+      "pause_after": 0.26
+    },
+    {
+      "id": "s12_night_find",
+      "speaker": "narrator",
+      "tempo": 1.24,
+      "text": "By nine o'clock, Mom had fallen asleep on the couch with her phone still glowing in her hand. Dad finally shut his laptop, knelt to clear tissue paper beneath the tree, and noticed a folded school note weighed down by one store-bought cookie.",
+      "pause_after": 0.20
+    },
+    {
+      "id": "drop_silence",
+      "silence": 0.78
+    },
+    {
+      "id": "s13_letter_read",
+      "speaker": "gary",
+      "tempo": 1.16,
+      "text": "Dear Santa... I don't need any presents this year. You can take the tablet back if another kid wants it. Can you please break the Wi-Fi for just one day? I want everyone to look up at the same time. I miss when Christmas was loud. — Gary.",
+      "pause_after": 0.42
+    },
+    {
+      "id": "s14_bedroom_reveal",
+      "speaker": "narrator",
+      "tempo": 1.22,
+      "text": "Dad stood completely still beside the blinking white tree. Then he walked down the dark hallway and gently pushed open my bedroom door. On the floor by the dresser, the shiny new tablet still sat unopened in its silver box.",
+      "pause_after": 0.28
+    },
+    {
+      "id": "s15_ending_lights",
+      "speaker": "narrator",
+      "tempo": 1.18,
+      "text": "In bed, Marmalade rested quietly at my feet, and I was already asleep — my small arms wrapped tightly around Grandma Pearl's old, unplugged string of warm yellow Christmas lights... holding them close as if I could make them glow all by myself.",
+      "pause_after": 0.0
+    }
+  ]
+}

@@ -1,0 +1,4180 @@
+{
+  "engine": "gemini-3.8-flash-tts",
+  "cast": {
+    "narrator": {
+      "voice": "Charon",
+      "pitch": 1.0,
+      "tempo": 1.28
+    },
+    "gary": {
+      "voice": "Puck",
+      "pitch": 1.08,
+      "tempo": 1.2
+    },
+    "mira": {
+      "voice": "Aoede",
+      "pitch": 0.99,
+      "tempo": 1.24
+    },
+    "tom": {
+      "voice": "Fenrir",
+      "pitch": 0.96,
+      "tempo": 1.22
+    }
+  },
+  "duration": 149.3405,
+  "segments": [
+    {
+      "id": "s01_hook",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 0.25,
+      "end": 8.2161,
+      "text": "Most kids would scream for a brand-new tablet on Christmas morning. When I was seven, I didn't even take off the plastic \u2014 until my dad found the green-crayon note hidden behind the tree."
+    },
+    {
+      "id": "s02_wake_memory",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 8.4561,
+      "end": 22.117,
+      "text": "I woke up at six in the morning because I still believed Christmas was supposed to feel like magic. I crept down the hallway in my wool socks, remembering when Grandma Pearl was still here \u2014 when the kitchen smelled of cinnamon and pine, and she spent half an hour laughing over a tangled nest of old yellow lights."
+    },
+    {
+      "id": "s03_silent_room",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 22.357,
+      "end": 34.0065,
+      "text": "That year, our sleek white tree turned itself on by a timer at six sharp. Beneath it sat midnight cardboard boxes and one silver bag with a printed receipt. Mom and Dad were already awake \u2014 yet the whole room was completely silent."
+    },
+    {
+      "id": "s04_mira_photo",
+      "speaker": "mira",
+      "voice": "Aoede",
+      "start": 34.2265,
+      "end": 41.065,
+      "text": "Merry Christmas, Gary! Come here \u2014 open the big one first. Hold it up by the tree and give me a big smile so everyone can see!"
+    },
+    {
+      "id": "s05_flash_drop",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 41.265,
+      "end": 49.008,
+      "text": "I smiled as wide as I could while her camera clicked three times. The second she lowered her phone, tiny hearts started chiming from people miles away."
+    },
+    {
+      "id": "s06_tom_pass",
+      "speaker": "tom",
+      "voice": "Fenrir",
+      "start": 49.228,
+      "end": 51.6874,
+      "text": "You can set it up now, buddy. The Wi-Fi password is on the fridge."
+    },
+    {
+      "id": "s07_gary_ok",
+      "speaker": "gary",
+      "voice": "Puck",
+      "start": 51.8674,
+      "end": 53.0572,
+      "text": "Okay, Dad."
+    },
+    {
+      "id": "s08_window_snow",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 53.3372,
+      "end": 68.9784,
+      "text": "I never plugged it in. I sat on the rug beside Marmalade and looked out the frosty window. Every house across the street blinked in perfect rows \u2014 yet nobody was outside in the snow. Behind almost every curtain glowed the same cold blue light."
+    },
+    {
+      "id": "s09_gary_ask",
+      "speaker": "gary",
+      "voice": "Puck",
+      "start": 69.2184,
+      "end": 71.8423,
+      "text": "Dad... do you want to build this puzzle with me?"
+    },
+    {
+      "id": "s10_tom_five",
+      "speaker": "tom",
+      "voice": "Fenrir",
+      "start": 72.0223,
+      "end": 76.2153,
+      "text": "Give me five minutes, Gary. Just finishing this email so tomorrow isn't a disaster."
+    },
+    {
+      "id": "s11_dinner_lie",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 76.4553,
+      "end": 91.3029,
+      "text": "Five minutes stretched into noon, then dusk. At dinner, I shaped my mashed potatoes into a tiny house, then flattened it with my fork. When Mom glanced up from her phone and asked if everything was okay, I said yes \u2014 because at seven years old, I had already learned that grown-ups were tired."
+    },
+    {
+      "id": "s12_night_find",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 91.5629,
+      "end": 104.424,
+      "text": "By nine o'clock, Mom had fallen asleep on the couch with her phone still glowing in her hand. Dad finally shut his laptop, knelt to clear tissue paper beneath the tree, and noticed a folded school note weighed down by one store-bought cookie."
+    },
+    {
+      "id": "drop_silence",
+      "start": 104.624,
+      "end": 105.404,
+      "silence": true
+    },
+    {
+      "id": "s13_letter_read",
+      "speaker": "gary",
+      "voice": "Puck",
+      "start": 105.404,
+      "end": 121.1974,
+      "text": "Dear Santa... I don't need any presents this year. You can take the tablet back if another kid wants it. Can you please break the Wi-Fi for just one day? I want everyone to look up at the same time. I miss when Christmas was loud. \u2014 Gary."
+    },
+    {
+      "id": "s14_bedroom_reveal",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 121.6174,
+      "end": 133.4645,
+      "text": "Dad stood completely still beside the blinking white tree. Then he walked down the dark hallway and gently pushed open my bedroom door. On the floor by the dresser, the shiny new tablet still sat unopened in its silver box."
+    },
+    {
+      "id": "s15_ending_lights",
+      "speaker": "narrator",
+      "voice": "Charon",
+      "start": 133.7445,
+      "end": 147.0405,
+      "text": "In bed, Marmalade rested quietly at my feet, and I was already asleep \u2014 my small arms wrapped tightly around Grandma Pearl's old, unplugged string of warm yellow Christmas lights... holding them close as if I could make them glow all by myself."
+    }
+  ],
+  "words": [
+    {
+      "word": "Most",
+      "text": "Most",
+      "start": 0.25,
+      "end": 0.41,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "kids",
+      "text": "kids",
+      "start": 0.41,
+      "end": 0.57,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "would",
+      "text": "would",
+      "start": 0.57,
+      "end": 0.75,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "scream",
+      "text": "scream",
+      "start": 0.75,
+      "end": 0.99,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "for",
+      "text": "for",
+      "start": 0.99,
+      "end": 1.09,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 1.09,
+      "end": 1.19,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "brand-new",
+      "text": "brand-new",
+      "start": 1.19,
+      "end": 1.55,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tablet",
+      "text": "tablet",
+      "start": 1.55,
+      "end": 1.75,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "on",
+      "text": "on",
+      "start": 1.75,
+      "end": 1.89,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Christmas",
+      "text": "Christmas",
+      "start": 1.89,
+      "end": 2.25,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "morning.",
+      "text": "morning.",
+      "start": 2.25,
+      "end": 2.59,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "When",
+      "text": "When",
+      "start": 2.59,
+      "end": 3.29,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 3.29,
+      "end": 3.39,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 3.39,
+      "end": 3.49,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "seven,",
+      "text": "seven,",
+      "start": 3.49,
+      "end": 3.69,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 3.69,
+      "end": 4.07,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "didn't",
+      "text": "didn't",
+      "start": 4.07,
+      "end": 4.25,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "even",
+      "text": "even",
+      "start": 4.25,
+      "end": 4.39,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "take",
+      "text": "take",
+      "start": 4.39,
+      "end": 4.53,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "off",
+      "text": "off",
+      "start": 4.53,
+      "end": 4.69,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 4.69,
+      "end": 4.79,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "plastic",
+      "text": "plastic",
+      "start": 4.79,
+      "end": 5.81,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 5.81,
+      "end": 5.93,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "until",
+      "text": "until",
+      "start": 5.93,
+      "end": 6.11,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 6.11,
+      "end": 6.23,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "dad",
+      "text": "dad",
+      "start": 6.23,
+      "end": 6.41,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "found",
+      "text": "found",
+      "start": 6.41,
+      "end": 6.59,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 6.59,
+      "end": 6.73,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "green-crayon",
+      "text": "green-crayon",
+      "start": 6.73,
+      "end": 7.15,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "note",
+      "text": "note",
+      "start": 7.15,
+      "end": 7.29,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hidden",
+      "text": "hidden",
+      "start": 7.29,
+      "end": 7.63,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "behind",
+      "text": "behind",
+      "start": 7.63,
+      "end": 7.85,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 7.85,
+      "end": 7.95,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tree.",
+      "text": "tree.",
+      "start": 7.95,
+      "end": 8.2161,
+      "seg": "s01_hook",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 8.4561,
+      "end": 8.5561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "woke",
+      "text": "woke",
+      "start": 8.5561,
+      "end": 8.7361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 8.7361,
+      "end": 8.9161,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 8.9161,
+      "end": 9.0561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "six",
+      "text": "six",
+      "start": 9.0561,
+      "end": 9.1761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 9.1761,
+      "end": 9.3161,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 9.3161,
+      "end": 9.4361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "morning",
+      "text": "morning",
+      "start": 9.4361,
+      "end": 9.7561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "because",
+      "text": "because",
+      "start": 9.7561,
+      "end": 10.0561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 10.0561,
+      "end": 10.1561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "still",
+      "text": "still",
+      "start": 10.1561,
+      "end": 10.3561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "believed",
+      "text": "believed",
+      "start": 10.3561,
+      "end": 10.6961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Christmas",
+      "text": "Christmas",
+      "start": 10.6961,
+      "end": 11.0961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 11.0961,
+      "end": 11.2361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "supposed",
+      "text": "supposed",
+      "start": 11.2361,
+      "end": 11.6761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "to",
+      "text": "to",
+      "start": 11.6761,
+      "end": 11.8161,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "feel",
+      "text": "feel",
+      "start": 11.8161,
+      "end": 11.9961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "like",
+      "text": "like",
+      "start": 11.9961,
+      "end": 12.1561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "magic.",
+      "text": "magic.",
+      "start": 12.1561,
+      "end": 13.0761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 13.0761,
+      "end": 13.1761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "crept",
+      "text": "crept",
+      "start": 13.1761,
+      "end": 13.3961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "down",
+      "text": "down",
+      "start": 13.3961,
+      "end": 13.5561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 13.5561,
+      "end": 13.6761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hallway",
+      "text": "hallway",
+      "start": 13.6761,
+      "end": 13.9761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 13.9761,
+      "end": 14.0961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 14.0961,
+      "end": 14.2361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "wool",
+      "text": "wool",
+      "start": 14.2361,
+      "end": 14.4161,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "socks,",
+      "text": "socks,",
+      "start": 14.4161,
+      "end": 14.6961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "remembering",
+      "text": "remembering",
+      "start": 14.6961,
+      "end": 15.1961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "when",
+      "text": "when",
+      "start": 15.1961,
+      "end": 15.3561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Grandma",
+      "text": "Grandma",
+      "start": 15.3561,
+      "end": 15.6761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Pearl",
+      "text": "Pearl",
+      "start": 15.6761,
+      "end": 15.8761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 15.8761,
+      "end": 15.9961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "still",
+      "text": "still",
+      "start": 15.9961,
+      "end": 16.1961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "here",
+      "text": "here",
+      "start": 16.1961,
+      "end": 16.6361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 16.6361,
+      "end": 16.9961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "when",
+      "text": "when",
+      "start": 16.9961,
+      "end": 17.1761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 17.1761,
+      "end": 17.2961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "kitchen",
+      "text": "kitchen",
+      "start": 17.2961,
+      "end": 17.5761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "smelled",
+      "text": "smelled",
+      "start": 17.5761,
+      "end": 17.8561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "of",
+      "text": "of",
+      "start": 17.8561,
+      "end": 17.9961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "cinnamon",
+      "text": "cinnamon",
+      "start": 17.9961,
+      "end": 18.4361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 18.4361,
+      "end": 18.5561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "pine,",
+      "text": "pine,",
+      "start": 18.5561,
+      "end": 18.7561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 18.7561,
+      "end": 19.0961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "she",
+      "text": "she",
+      "start": 19.0961,
+      "end": 19.2361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "spent",
+      "text": "spent",
+      "start": 19.2361,
+      "end": 19.4361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "half",
+      "text": "half",
+      "start": 19.4361,
+      "end": 19.6561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "an",
+      "text": "an",
+      "start": 19.6561,
+      "end": 19.7961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hour",
+      "text": "hour",
+      "start": 19.7961,
+      "end": 19.9561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "laughing",
+      "text": "laughing",
+      "start": 19.9561,
+      "end": 20.2961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "over",
+      "text": "over",
+      "start": 20.2961,
+      "end": 20.4561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 20.4561,
+      "end": 20.6161,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tangled",
+      "text": "tangled",
+      "start": 20.6161,
+      "end": 20.8961,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "nest",
+      "text": "nest",
+      "start": 20.8961,
+      "end": 21.0561,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "of",
+      "text": "of",
+      "start": 21.0561,
+      "end": 21.3161,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "old",
+      "text": "old",
+      "start": 21.3161,
+      "end": 21.4361,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "yellow",
+      "text": "yellow",
+      "start": 21.4361,
+      "end": 21.6761,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "lights.",
+      "text": "lights.",
+      "start": 21.6761,
+      "end": 22.117,
+      "seg": "s02_wake_memory",
+      "speaker": "narrator"
+    },
+    {
+      "word": "That",
+      "text": "That",
+      "start": 22.357,
+      "end": 22.537,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "year,",
+      "text": "year,",
+      "start": 22.537,
+      "end": 22.737,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "our",
+      "text": "our",
+      "start": 22.737,
+      "end": 22.917,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sleek",
+      "text": "sleek",
+      "start": 22.917,
+      "end": 23.117,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "white",
+      "text": "white",
+      "start": 23.117,
+      "end": 23.337,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tree",
+      "text": "tree",
+      "start": 23.337,
+      "end": 23.557,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "turned",
+      "text": "turned",
+      "start": 23.557,
+      "end": 23.857,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "itself",
+      "text": "itself",
+      "start": 23.857,
+      "end": 24.137,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "on",
+      "text": "on",
+      "start": 24.137,
+      "end": 24.317,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "by",
+      "text": "by",
+      "start": 24.317,
+      "end": 24.457,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 24.457,
+      "end": 24.557,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "timer",
+      "text": "timer",
+      "start": 24.557,
+      "end": 24.777,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 24.777,
+      "end": 24.917,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "six",
+      "text": "six",
+      "start": 24.917,
+      "end": 25.037,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sharp.",
+      "text": "sharp.",
+      "start": 25.037,
+      "end": 25.357,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Beneath",
+      "text": "Beneath",
+      "start": 25.357,
+      "end": 26.317,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "it",
+      "text": "it",
+      "start": 26.317,
+      "end": 26.457,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sat",
+      "text": "sat",
+      "start": 26.457,
+      "end": 26.577,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "midnight",
+      "text": "midnight",
+      "start": 26.577,
+      "end": 27.197,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "cardboard",
+      "text": "cardboard",
+      "start": 27.197,
+      "end": 27.617,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "boxes",
+      "text": "boxes",
+      "start": 27.617,
+      "end": 27.817,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 27.817,
+      "end": 27.937,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 27.937,
+      "end": 28.097,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "silver",
+      "text": "silver",
+      "start": 28.097,
+      "end": 28.577,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "bag",
+      "text": "bag",
+      "start": 28.577,
+      "end": 28.697,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "with",
+      "text": "with",
+      "start": 28.697,
+      "end": 28.857,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 28.857,
+      "end": 28.957,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "printed",
+      "text": "printed",
+      "start": 28.957,
+      "end": 29.257,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "receipt.",
+      "text": "receipt.",
+      "start": 29.257,
+      "end": 29.777,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Mom",
+      "text": "Mom",
+      "start": 29.777,
+      "end": 29.937,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 29.937,
+      "end": 30.057,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Dad",
+      "text": "Dad",
+      "start": 30.057,
+      "end": 30.997,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "were",
+      "text": "were",
+      "start": 30.997,
+      "end": 31.177,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "already",
+      "text": "already",
+      "start": 31.177,
+      "end": 31.457,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "awake",
+      "text": "awake",
+      "start": 31.457,
+      "end": 31.657,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 31.657,
+      "end": 31.797,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "yet",
+      "text": "yet",
+      "start": 31.797,
+      "end": 32.417,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 32.417,
+      "end": 32.577,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "whole",
+      "text": "whole",
+      "start": 32.577,
+      "end": 32.777,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "room",
+      "text": "room",
+      "start": 32.777,
+      "end": 32.937,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 32.937,
+      "end": 33.057,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "completely",
+      "text": "completely",
+      "start": 33.057,
+      "end": 33.617,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "silent.",
+      "text": "silent.",
+      "start": 33.617,
+      "end": 34.0065,
+      "seg": "s03_silent_room",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Merry",
+      "text": "Merry",
+      "start": 34.2265,
+      "end": 34.4865,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "Christmas,",
+      "text": "Christmas,",
+      "start": 34.4865,
+      "end": 35.0065,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "Gary!",
+      "text": "Gary!",
+      "start": 35.0065,
+      "end": 35.3265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "Come",
+      "text": "Come",
+      "start": 35.3265,
+      "end": 35.6265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "here",
+      "text": "here",
+      "start": 35.6265,
+      "end": 35.9065,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 35.9065,
+      "end": 36.0865,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "open",
+      "text": "open",
+      "start": 36.0865,
+      "end": 36.2865,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 36.2865,
+      "end": 36.6665,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "big",
+      "text": "big",
+      "start": 36.6665,
+      "end": 36.8265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 36.8265,
+      "end": 36.9665,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "first.",
+      "text": "first.",
+      "start": 36.9665,
+      "end": 37.3465,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "Hold",
+      "text": "Hold",
+      "start": 37.3465,
+      "end": 37.8465,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "it",
+      "text": "it",
+      "start": 37.8465,
+      "end": 38.0065,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 38.0065,
+      "end": 38.2265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "by",
+      "text": "by",
+      "start": 38.2265,
+      "end": 38.4265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 38.4265,
+      "end": 38.5865,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "tree",
+      "text": "tree",
+      "start": 38.5865,
+      "end": 38.8465,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 38.8465,
+      "end": 39.0065,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "give",
+      "text": "give",
+      "start": 39.0065,
+      "end": 39.2265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "me",
+      "text": "me",
+      "start": 39.2265,
+      "end": 39.4465,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 39.4465,
+      "end": 39.5665,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "big",
+      "text": "big",
+      "start": 39.5665,
+      "end": 39.7265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "smile",
+      "text": "smile",
+      "start": 39.7265,
+      "end": 39.9865,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "so",
+      "text": "so",
+      "start": 39.9865,
+      "end": 40.1665,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "everyone",
+      "text": "everyone",
+      "start": 40.1665,
+      "end": 40.6665,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "can",
+      "text": "can",
+      "start": 40.6665,
+      "end": 40.8265,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "see!",
+      "text": "see!",
+      "start": 40.8265,
+      "end": 41.065,
+      "seg": "s04_mira_photo",
+      "speaker": "mira"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 41.265,
+      "end": 41.445,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "smiled",
+      "text": "smiled",
+      "start": 41.445,
+      "end": 41.725,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "as",
+      "text": "as",
+      "start": 41.725,
+      "end": 41.885,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "wide",
+      "text": "wide",
+      "start": 41.885,
+      "end": 42.085,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "as",
+      "text": "as",
+      "start": 42.085,
+      "end": 42.245,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 42.245,
+      "end": 42.345,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "could",
+      "text": "could",
+      "start": 42.345,
+      "end": 42.585,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "while",
+      "text": "while",
+      "start": 42.585,
+      "end": 42.865,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "her",
+      "text": "her",
+      "start": 42.865,
+      "end": 43.005,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "camera",
+      "text": "camera",
+      "start": 43.005,
+      "end": 43.325,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "clicked",
+      "text": "clicked",
+      "start": 43.325,
+      "end": 43.765,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "three",
+      "text": "three",
+      "start": 43.765,
+      "end": 44.125,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "times.",
+      "text": "times.",
+      "start": 44.125,
+      "end": 44.485,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "The",
+      "text": "The",
+      "start": 44.485,
+      "end": 44.985,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "second",
+      "text": "second",
+      "start": 44.985,
+      "end": 45.485,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "she",
+      "text": "she",
+      "start": 45.485,
+      "end": 45.625,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "lowered",
+      "text": "lowered",
+      "start": 45.625,
+      "end": 45.945,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "her",
+      "text": "her",
+      "start": 45.945,
+      "end": 46.145,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "phone,",
+      "text": "phone,",
+      "start": 46.145,
+      "end": 46.605,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tiny",
+      "text": "tiny",
+      "start": 46.605,
+      "end": 46.785,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hearts",
+      "text": "hearts",
+      "start": 46.785,
+      "end": 47.125,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "started",
+      "text": "started",
+      "start": 47.125,
+      "end": 47.505,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "chiming",
+      "text": "chiming",
+      "start": 47.505,
+      "end": 47.825,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "from",
+      "text": "from",
+      "start": 47.825,
+      "end": 48.025,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "people",
+      "text": "people",
+      "start": 48.025,
+      "end": 48.345,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "miles",
+      "text": "miles",
+      "start": 48.345,
+      "end": 48.585,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "away.",
+      "text": "away.",
+      "start": 48.585,
+      "end": 49.008,
+      "seg": "s05_flash_drop",
+      "speaker": "narrator"
+    },
+    {
+      "word": "You",
+      "text": "You",
+      "start": 49.228,
+      "end": 49.348,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "can",
+      "text": "can",
+      "start": 49.348,
+      "end": 49.468,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "set",
+      "text": "set",
+      "start": 49.468,
+      "end": 49.568,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "it",
+      "text": "it",
+      "start": 49.568,
+      "end": 49.688,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 49.688,
+      "end": 49.848,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "now,",
+      "text": "now,",
+      "start": 49.848,
+      "end": 49.968,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "buddy.",
+      "text": "buddy.",
+      "start": 49.968,
+      "end": 50.408,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "The",
+      "text": "The",
+      "start": 50.408,
+      "end": 50.508,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "Wi-Fi",
+      "text": "Wi-Fi",
+      "start": 50.508,
+      "end": 50.648,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "password",
+      "text": "password",
+      "start": 50.648,
+      "end": 50.988,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "is",
+      "text": "is",
+      "start": 50.988,
+      "end": 51.108,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "on",
+      "text": "on",
+      "start": 51.108,
+      "end": 51.228,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 51.228,
+      "end": 51.328,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "fridge.",
+      "text": "fridge.",
+      "start": 51.328,
+      "end": 51.6874,
+      "seg": "s06_tom_pass",
+      "speaker": "tom"
+    },
+    {
+      "word": "Okay,",
+      "text": "Okay,",
+      "start": 51.8674,
+      "end": 52.4474,
+      "seg": "s07_gary_ok",
+      "speaker": "gary"
+    },
+    {
+      "word": "Dad.",
+      "text": "Dad.",
+      "start": 52.4474,
+      "end": 53.0572,
+      "seg": "s07_gary_ok",
+      "speaker": "gary"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 53.3372,
+      "end": 53.4772,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "never",
+      "text": "never",
+      "start": 53.4772,
+      "end": 53.7172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "plugged",
+      "text": "plugged",
+      "start": 53.7172,
+      "end": 54.1572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "it",
+      "text": "it",
+      "start": 54.1572,
+      "end": 54.6572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in.",
+      "text": "in.",
+      "start": 54.6572,
+      "end": 55.1972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 55.1972,
+      "end": 55.3172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sat",
+      "text": "sat",
+      "start": 55.3172,
+      "end": 55.4572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "on",
+      "text": "on",
+      "start": 55.4572,
+      "end": 55.6172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 55.6172,
+      "end": 55.7572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "rug",
+      "text": "rug",
+      "start": 55.7572,
+      "end": 55.8972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "beside",
+      "text": "beside",
+      "start": 55.8972,
+      "end": 56.1773,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Marmalade",
+      "text": "Marmalade",
+      "start": 56.1773,
+      "end": 56.5772,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 56.5772,
+      "end": 57.2372,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "looked",
+      "text": "looked",
+      "start": 57.2372,
+      "end": 57.6172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "out",
+      "text": "out",
+      "start": 57.6172,
+      "end": 57.7772,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 57.7772,
+      "end": 57.9372,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "frosty",
+      "text": "frosty",
+      "start": 57.9372,
+      "end": 58.2172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "window.",
+      "text": "window.",
+      "start": 58.2172,
+      "end": 59.3372,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Every",
+      "text": "Every",
+      "start": 59.3372,
+      "end": 59.5772,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "house",
+      "text": "house",
+      "start": 59.5772,
+      "end": 59.8173,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "across",
+      "text": "across",
+      "start": 59.8173,
+      "end": 60.0972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 60.0972,
+      "end": 60.2372,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "street",
+      "text": "street",
+      "start": 60.2372,
+      "end": 60.8772,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "blinked",
+      "text": "blinked",
+      "start": 60.8772,
+      "end": 61.2972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 61.2972,
+      "end": 61.5373,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "perfect",
+      "text": "perfect",
+      "start": 61.5373,
+      "end": 62.0572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "rows",
+      "text": "rows",
+      "start": 62.0572,
+      "end": 63.2572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 63.2572,
+      "end": 63.3972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "yet",
+      "text": "yet",
+      "start": 63.3972,
+      "end": 63.5373,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "nobody",
+      "text": "nobody",
+      "start": 63.5373,
+      "end": 63.8173,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 63.8173,
+      "end": 63.9573,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "outside",
+      "text": "outside",
+      "start": 63.9573,
+      "end": 64.2972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 64.2972,
+      "end": 64.4573,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 64.4573,
+      "end": 64.5973,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "snow.",
+      "text": "snow.",
+      "start": 64.5973,
+      "end": 65.9172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Behind",
+      "text": "Behind",
+      "start": 65.9172,
+      "end": 66.2172,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "almost",
+      "text": "almost",
+      "start": 66.2172,
+      "end": 66.5572,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "every",
+      "text": "every",
+      "start": 66.5572,
+      "end": 66.7772,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "curtain",
+      "text": "curtain",
+      "start": 66.7772,
+      "end": 67.3972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "glowed",
+      "text": "glowed",
+      "start": 67.3972,
+      "end": 67.6773,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 67.6773,
+      "end": 67.8173,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "same",
+      "text": "same",
+      "start": 67.8173,
+      "end": 68.0973,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "cold",
+      "text": "cold",
+      "start": 68.0973,
+      "end": 68.2972,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "blue",
+      "text": "blue",
+      "start": 68.2972,
+      "end": 68.5373,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "light.",
+      "text": "light.",
+      "start": 68.5373,
+      "end": 68.9784,
+      "seg": "s08_window_snow",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Dad...",
+      "text": "Dad...",
+      "start": 69.2184,
+      "end": 69.4584,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "do",
+      "text": "do",
+      "start": 69.4584,
+      "end": 69.5784,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "you",
+      "text": "you",
+      "start": 69.5784,
+      "end": 69.9984,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "want",
+      "text": "want",
+      "start": 69.9984,
+      "end": 70.3784,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "to",
+      "text": "to",
+      "start": 70.3784,
+      "end": 70.5184,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "build",
+      "text": "build",
+      "start": 70.5184,
+      "end": 70.6984,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "this",
+      "text": "this",
+      "start": 70.6984,
+      "end": 71.1184,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "puzzle",
+      "text": "puzzle",
+      "start": 71.1184,
+      "end": 71.3784,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "with",
+      "text": "with",
+      "start": 71.3784,
+      "end": 71.5184,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "me?",
+      "text": "me?",
+      "start": 71.5184,
+      "end": 71.8423,
+      "seg": "s09_gary_ask",
+      "speaker": "gary"
+    },
+    {
+      "word": "Give",
+      "text": "Give",
+      "start": 72.0223,
+      "end": 72.3023,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "me",
+      "text": "me",
+      "start": 72.3023,
+      "end": 72.4623,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "five",
+      "text": "five",
+      "start": 72.4623,
+      "end": 72.6623,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "minutes,",
+      "text": "minutes,",
+      "start": 72.6623,
+      "end": 73.0423,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "Gary.",
+      "text": "Gary.",
+      "start": 73.0423,
+      "end": 73.3623,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "Just",
+      "text": "Just",
+      "start": 73.3623,
+      "end": 73.7023,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "finishing",
+      "text": "finishing",
+      "start": 73.7023,
+      "end": 74.2823,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "this",
+      "text": "this",
+      "start": 74.2823,
+      "end": 74.4823,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "email",
+      "text": "email",
+      "start": 74.4823,
+      "end": 74.7223,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "so",
+      "text": "so",
+      "start": 74.7223,
+      "end": 74.9423,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "tomorrow",
+      "text": "tomorrow",
+      "start": 74.9423,
+      "end": 75.3223,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "isn't",
+      "text": "isn't",
+      "start": 75.3223,
+      "end": 75.5223,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 75.5223,
+      "end": 75.6423,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "disaster.",
+      "text": "disaster.",
+      "start": 75.6423,
+      "end": 76.2153,
+      "seg": "s10_tom_five",
+      "speaker": "tom"
+    },
+    {
+      "word": "Five",
+      "text": "Five",
+      "start": 76.4553,
+      "end": 76.7353,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "minutes",
+      "text": "minutes",
+      "start": 76.7353,
+      "end": 77.0753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "stretched",
+      "text": "stretched",
+      "start": 77.0753,
+      "end": 77.5353,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "into",
+      "text": "into",
+      "start": 77.5353,
+      "end": 77.7153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "noon,",
+      "text": "noon,",
+      "start": 77.7153,
+      "end": 77.9153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "then",
+      "text": "then",
+      "start": 77.9153,
+      "end": 78.0953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "dusk.",
+      "text": "dusk.",
+      "start": 78.0953,
+      "end": 78.4953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "At",
+      "text": "At",
+      "start": 78.4953,
+      "end": 78.6353,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "dinner,",
+      "text": "dinner,",
+      "start": 78.6353,
+      "end": 79.5153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 79.5153,
+      "end": 79.6153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "shaped",
+      "text": "shaped",
+      "start": 79.6153,
+      "end": 79.8753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 79.8753,
+      "end": 80.0153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "mashed",
+      "text": "mashed",
+      "start": 80.0153,
+      "end": 80.3153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "potatoes",
+      "text": "potatoes",
+      "start": 80.3153,
+      "end": 80.6753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "into",
+      "text": "into",
+      "start": 80.6753,
+      "end": 80.8553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 80.8553,
+      "end": 80.9553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tiny",
+      "text": "tiny",
+      "start": 80.9553,
+      "end": 81.1553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "house,",
+      "text": "house,",
+      "start": 81.1553,
+      "end": 81.4153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "then",
+      "text": "then",
+      "start": 81.4153,
+      "end": 81.5953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "flattened",
+      "text": "flattened",
+      "start": 81.5953,
+      "end": 82.2153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "it",
+      "text": "it",
+      "start": 82.2153,
+      "end": 82.4553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "with",
+      "text": "with",
+      "start": 82.4553,
+      "end": 82.6153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 82.6153,
+      "end": 82.7753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "fork.",
+      "text": "fork.",
+      "start": 82.7753,
+      "end": 83.1553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "When",
+      "text": "When",
+      "start": 83.1553,
+      "end": 83.9953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Mom",
+      "text": "Mom",
+      "start": 83.9953,
+      "end": 84.1153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "glanced",
+      "text": "glanced",
+      "start": 84.1153,
+      "end": 84.4153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 84.4153,
+      "end": 84.5753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "from",
+      "text": "from",
+      "start": 84.5753,
+      "end": 84.8553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "her",
+      "text": "her",
+      "start": 84.8553,
+      "end": 85.0553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "phone",
+      "text": "phone",
+      "start": 85.0553,
+      "end": 85.2553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 85.2553,
+      "end": 85.3953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "asked",
+      "text": "asked",
+      "start": 85.3953,
+      "end": 85.7353,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "if",
+      "text": "if",
+      "start": 85.7353,
+      "end": 85.8953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "everything",
+      "text": "everything",
+      "start": 85.8953,
+      "end": 86.3553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 86.3553,
+      "end": 86.4753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "okay,",
+      "text": "okay,",
+      "start": 86.4753,
+      "end": 86.6953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 86.6953,
+      "end": 86.7953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "said",
+      "text": "said",
+      "start": 86.7953,
+      "end": 86.9953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "yes",
+      "text": "yes",
+      "start": 86.9953,
+      "end": 87.1753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 87.1753,
+      "end": 87.8753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "because",
+      "text": "because",
+      "start": 87.8753,
+      "end": 88.1753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 88.1753,
+      "end": 88.3153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "seven",
+      "text": "seven",
+      "start": 88.3153,
+      "end": 88.5353,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "years",
+      "text": "years",
+      "start": 88.5353,
+      "end": 88.7353,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "old,",
+      "text": "old,",
+      "start": 88.7353,
+      "end": 89.0553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 89.0553,
+      "end": 89.1553,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "had",
+      "text": "had",
+      "start": 89.1553,
+      "end": 89.2953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "already",
+      "text": "already",
+      "start": 89.2953,
+      "end": 89.5953,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "learned",
+      "text": "learned",
+      "start": 89.5953,
+      "end": 89.8753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "that",
+      "text": "that",
+      "start": 89.8753,
+      "end": 90.1753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "grown-ups",
+      "text": "grown-ups",
+      "start": 90.1753,
+      "end": 90.5753,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "were",
+      "text": "were",
+      "start": 90.5753,
+      "end": 90.9153,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tired.",
+      "text": "tired.",
+      "start": 90.9153,
+      "end": 91.3029,
+      "seg": "s11_dinner_lie",
+      "speaker": "narrator"
+    },
+    {
+      "word": "By",
+      "text": "By",
+      "start": 91.5629,
+      "end": 91.7229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "nine",
+      "text": "nine",
+      "start": 91.7229,
+      "end": 91.9429,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "o'clock,",
+      "text": "o'clock,",
+      "start": 91.9429,
+      "end": 92.4829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Mom",
+      "text": "Mom",
+      "start": 92.4829,
+      "end": 92.6229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "had",
+      "text": "had",
+      "start": 92.6229,
+      "end": 92.7629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "fallen",
+      "text": "fallen",
+      "start": 92.7629,
+      "end": 93.1229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "asleep",
+      "text": "asleep",
+      "start": 93.1229,
+      "end": 93.4629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "on",
+      "text": "on",
+      "start": 93.4629,
+      "end": 93.6429,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 93.6429,
+      "end": 93.7829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "couch",
+      "text": "couch",
+      "start": 93.7829,
+      "end": 94.1629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "with",
+      "text": "with",
+      "start": 94.1629,
+      "end": 94.3629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "her",
+      "text": "her",
+      "start": 94.3629,
+      "end": 94.5229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "phone",
+      "text": "phone",
+      "start": 94.5229,
+      "end": 94.7629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "still",
+      "text": "still",
+      "start": 94.7629,
+      "end": 95.0229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "glowing",
+      "text": "glowing",
+      "start": 95.0229,
+      "end": 95.3629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 95.3629,
+      "end": 95.5229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "her",
+      "text": "her",
+      "start": 95.5229,
+      "end": 95.6629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hand.",
+      "text": "hand.",
+      "start": 95.6629,
+      "end": 96.5429,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Dad",
+      "text": "Dad",
+      "start": 96.5429,
+      "end": 96.6629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "finally",
+      "text": "finally",
+      "start": 96.6629,
+      "end": 97.1029,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "shut",
+      "text": "shut",
+      "start": 97.1029,
+      "end": 97.2829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "his",
+      "text": "his",
+      "start": 97.2829,
+      "end": 97.4229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "laptop,",
+      "text": "laptop,",
+      "start": 97.4229,
+      "end": 97.8229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "knelt",
+      "text": "knelt",
+      "start": 97.8229,
+      "end": 98.4829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "to",
+      "text": "to",
+      "start": 98.4829,
+      "end": 98.6829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "clear",
+      "text": "clear",
+      "start": 98.6829,
+      "end": 99.0429,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tissue",
+      "text": "tissue",
+      "start": 99.0429,
+      "end": 99.3829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "paper",
+      "text": "paper",
+      "start": 99.3829,
+      "end": 99.7229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "beneath",
+      "text": "beneath",
+      "start": 99.7229,
+      "end": 100.1029,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 100.1029,
+      "end": 100.2629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tree,",
+      "text": "tree,",
+      "start": 100.2629,
+      "end": 100.9029,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 100.9029,
+      "end": 101.0629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "noticed",
+      "text": "noticed",
+      "start": 101.0629,
+      "end": 101.3829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "a",
+      "text": "a",
+      "start": 101.3829,
+      "end": 101.6429,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "folded",
+      "text": "folded",
+      "start": 101.6429,
+      "end": 101.9029,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "school",
+      "text": "school",
+      "start": 101.9029,
+      "end": 102.2229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "note",
+      "text": "note",
+      "start": 102.2229,
+      "end": 102.5629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "weighed",
+      "text": "weighed",
+      "start": 102.5629,
+      "end": 102.8829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "down",
+      "text": "down",
+      "start": 102.8829,
+      "end": 103.0629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "by",
+      "text": "by",
+      "start": 103.0629,
+      "end": 103.2229,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 103.2229,
+      "end": 103.3629,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "store-bought",
+      "text": "store-bought",
+      "start": 103.3629,
+      "end": 103.8829,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "cookie.",
+      "text": "cookie.",
+      "start": 103.8829,
+      "end": 104.424,
+      "seg": "s12_night_find",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Dear",
+      "text": "Dear",
+      "start": 105.404,
+      "end": 105.664,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "Santa...",
+      "text": "Santa...",
+      "start": 105.664,
+      "end": 106.024,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 106.024,
+      "end": 106.144,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "don't",
+      "text": "don't",
+      "start": 106.144,
+      "end": 106.844,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "need",
+      "text": "need",
+      "start": 106.844,
+      "end": 107.044,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "any",
+      "text": "any",
+      "start": 107.044,
+      "end": 107.204,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "presents",
+      "text": "presents",
+      "start": 107.204,
+      "end": 107.764,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "this",
+      "text": "this",
+      "start": 107.764,
+      "end": 107.984,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "year.",
+      "text": "year.",
+      "start": 107.984,
+      "end": 108.344,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "You",
+      "text": "You",
+      "start": 108.344,
+      "end": 109.084,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "can",
+      "text": "can",
+      "start": 109.084,
+      "end": 109.264,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "take",
+      "text": "take",
+      "start": 109.264,
+      "end": 109.544,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 109.544,
+      "end": 109.704,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "tablet",
+      "text": "tablet",
+      "start": 109.704,
+      "end": 110.064,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "back",
+      "text": "back",
+      "start": 110.064,
+      "end": 110.324,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "if",
+      "text": "if",
+      "start": 110.324,
+      "end": 110.504,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "another",
+      "text": "another",
+      "start": 110.504,
+      "end": 110.904,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "kid",
+      "text": "kid",
+      "start": 110.904,
+      "end": 111.084,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "wants",
+      "text": "wants",
+      "start": 111.084,
+      "end": 112.024,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "it.",
+      "text": "it.",
+      "start": 112.024,
+      "end": 112.384,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "Can",
+      "text": "Can",
+      "start": 112.384,
+      "end": 112.544,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "you",
+      "text": "you",
+      "start": 112.544,
+      "end": 112.804,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "please",
+      "text": "please",
+      "start": 112.804,
+      "end": 113.184,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "break",
+      "text": "break",
+      "start": 113.184,
+      "end": 113.464,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 113.464,
+      "end": 113.624,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "Wi-Fi",
+      "text": "Wi-Fi",
+      "start": 113.624,
+      "end": 113.924,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "for",
+      "text": "for",
+      "start": 113.924,
+      "end": 114.104,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "just",
+      "text": "just",
+      "start": 114.104,
+      "end": 114.324,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "one",
+      "text": "one",
+      "start": 114.324,
+      "end": 114.484,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "day?",
+      "text": "day?",
+      "start": 114.484,
+      "end": 114.724,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 114.724,
+      "end": 115.404,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "want",
+      "text": "want",
+      "start": 115.404,
+      "end": 115.604,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "everyone",
+      "text": "everyone",
+      "start": 115.604,
+      "end": 116.124,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "to",
+      "text": "to",
+      "start": 116.124,
+      "end": 116.304,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "look",
+      "text": "look",
+      "start": 116.304,
+      "end": 116.504,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "up",
+      "text": "up",
+      "start": 116.504,
+      "end": 116.784,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 116.784,
+      "end": 117.044,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 117.044,
+      "end": 117.204,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "same",
+      "text": "same",
+      "start": 117.204,
+      "end": 117.404,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "time.",
+      "text": "time.",
+      "start": 117.404,
+      "end": 117.724,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 117.724,
+      "end": 117.844,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "miss",
+      "text": "miss",
+      "start": 117.844,
+      "end": 118.704,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "when",
+      "text": "when",
+      "start": 118.704,
+      "end": 118.924,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "Christmas",
+      "text": "Christmas",
+      "start": 118.924,
+      "end": 119.404,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 119.404,
+      "end": 119.564,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "loud.",
+      "text": "loud.",
+      "start": 119.564,
+      "end": 119.884,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 119.884,
+      "end": 120.064,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "Gary.",
+      "text": "Gary.",
+      "start": 120.064,
+      "end": 121.1974,
+      "seg": "s13_letter_read",
+      "speaker": "gary"
+    },
+    {
+      "word": "Dad",
+      "text": "Dad",
+      "start": 121.6174,
+      "end": 121.7574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "stood",
+      "text": "stood",
+      "start": 121.7574,
+      "end": 121.9774,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "completely",
+      "text": "completely",
+      "start": 121.9774,
+      "end": 122.5574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "still",
+      "text": "still",
+      "start": 122.5574,
+      "end": 122.8174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "beside",
+      "text": "beside",
+      "start": 122.8174,
+      "end": 123.1174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 123.1174,
+      "end": 123.2574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "blinking",
+      "text": "blinking",
+      "start": 123.2574,
+      "end": 123.6174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "white",
+      "text": "white",
+      "start": 123.6174,
+      "end": 123.8374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tree.",
+      "text": "tree.",
+      "start": 123.8374,
+      "end": 124.0974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Then",
+      "text": "Then",
+      "start": 124.0974,
+      "end": 124.2774,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "he",
+      "text": "he",
+      "start": 124.2774,
+      "end": 125.0974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "walked",
+      "text": "walked",
+      "start": 125.0974,
+      "end": 125.3774,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "down",
+      "text": "down",
+      "start": 125.3774,
+      "end": 125.6174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 125.6174,
+      "end": 125.7374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "dark",
+      "text": "dark",
+      "start": 125.7374,
+      "end": 125.9374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "hallway",
+      "text": "hallway",
+      "start": 125.9374,
+      "end": 126.2574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 126.2574,
+      "end": 126.6574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "gently",
+      "text": "gently",
+      "start": 126.6574,
+      "end": 126.9174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "pushed",
+      "text": "pushed",
+      "start": 126.9174,
+      "end": 127.2574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "open",
+      "text": "open",
+      "start": 127.2574,
+      "end": 127.4574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 127.4574,
+      "end": 127.6174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "bedroom",
+      "text": "bedroom",
+      "start": 127.6174,
+      "end": 127.9374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "door.",
+      "text": "door.",
+      "start": 127.9374,
+      "end": 129.2374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "On",
+      "text": "On",
+      "start": 129.2374,
+      "end": 129.4574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 129.4574,
+      "end": 129.5974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "floor",
+      "text": "floor",
+      "start": 129.5974,
+      "end": 129.8174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "by",
+      "text": "by",
+      "start": 129.8174,
+      "end": 129.9774,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 129.9774,
+      "end": 130.0974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "dresser,",
+      "text": "dresser,",
+      "start": 130.0974,
+      "end": 130.7974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "the",
+      "text": "the",
+      "start": 130.7974,
+      "end": 130.9374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "shiny",
+      "text": "shiny",
+      "start": 130.9374,
+      "end": 131.1974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "new",
+      "text": "new",
+      "start": 131.1974,
+      "end": 131.3374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tablet",
+      "text": "tablet",
+      "start": 131.3374,
+      "end": 131.6574,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "still",
+      "text": "still",
+      "start": 131.6574,
+      "end": 131.8774,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "sat",
+      "text": "sat",
+      "start": 131.8774,
+      "end": 132.0974,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "unopened",
+      "text": "unopened",
+      "start": 132.0974,
+      "end": 132.4774,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "in",
+      "text": "in",
+      "start": 132.4774,
+      "end": 132.6374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "its",
+      "text": "its",
+      "start": 132.6374,
+      "end": 132.8374,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "silver",
+      "text": "silver",
+      "start": 132.8374,
+      "end": 133.1174,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "box.",
+      "text": "box.",
+      "start": 133.1174,
+      "end": 133.4645,
+      "seg": "s14_bedroom_reveal",
+      "speaker": "narrator"
+    },
+    {
+      "word": "In",
+      "text": "In",
+      "start": 133.7445,
+      "end": 133.9245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "bed,",
+      "text": "bed,",
+      "start": 133.9245,
+      "end": 134.1045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Marmalade",
+      "text": "Marmalade",
+      "start": 134.1045,
+      "end": 134.7245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "rested",
+      "text": "rested",
+      "start": 134.7245,
+      "end": 135.0045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "quietly",
+      "text": "quietly",
+      "start": 135.0045,
+      "end": 135.3645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "at",
+      "text": "at",
+      "start": 135.3645,
+      "end": 135.6245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 135.6245,
+      "end": 135.7845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "feet,",
+      "text": "feet,",
+      "start": 135.7845,
+      "end": 136.0245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "and",
+      "text": "and",
+      "start": 136.0245,
+      "end": 136.2045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 136.2045,
+      "end": 137.0045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "was",
+      "text": "was",
+      "start": 137.0045,
+      "end": 137.1445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "already",
+      "text": "already",
+      "start": 137.1445,
+      "end": 137.4845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "asleep",
+      "text": "asleep",
+      "start": 137.4845,
+      "end": 137.7645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "\u2014",
+      "text": "\u2014",
+      "start": 137.7645,
+      "end": 138.3645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "my",
+      "text": "my",
+      "start": 138.3645,
+      "end": 138.5245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "small",
+      "text": "small",
+      "start": 138.5245,
+      "end": 138.7645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "arms",
+      "text": "arms",
+      "start": 138.7645,
+      "end": 138.9445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "wrapped",
+      "text": "wrapped",
+      "start": 138.9445,
+      "end": 139.2845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "tightly",
+      "text": "tightly",
+      "start": 139.2845,
+      "end": 139.7445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "around",
+      "text": "around",
+      "start": 139.7445,
+      "end": 140.0445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Grandma",
+      "text": "Grandma",
+      "start": 140.0445,
+      "end": 140.3645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Pearl's",
+      "text": "Pearl's",
+      "start": 140.3645,
+      "end": 140.6845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "old,",
+      "text": "old,",
+      "start": 140.6845,
+      "end": 140.9045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "unplugged",
+      "text": "unplugged",
+      "start": 140.9045,
+      "end": 141.3645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "string",
+      "text": "string",
+      "start": 141.3645,
+      "end": 141.7045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "of",
+      "text": "of",
+      "start": 141.7045,
+      "end": 141.9045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "warm",
+      "text": "warm",
+      "start": 141.9045,
+      "end": 142.0845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "yellow",
+      "text": "yellow",
+      "start": 142.0845,
+      "end": 142.3845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "Christmas",
+      "text": "Christmas",
+      "start": 142.3845,
+      "end": 142.8045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "lights...",
+      "text": "lights...",
+      "start": 142.8045,
+      "end": 143.2045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "holding",
+      "text": "holding",
+      "start": 143.2045,
+      "end": 144.1845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "them",
+      "text": "them",
+      "start": 144.1845,
+      "end": 144.4445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "close",
+      "text": "close",
+      "start": 144.4445,
+      "end": 144.7045,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "as",
+      "text": "as",
+      "start": 144.7045,
+      "end": 144.8645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "if",
+      "text": "if",
+      "start": 144.8645,
+      "end": 145.0245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "I",
+      "text": "I",
+      "start": 145.0245,
+      "end": 145.1445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "could",
+      "text": "could",
+      "start": 145.1445,
+      "end": 145.4845,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "make",
+      "text": "make",
+      "start": 145.4845,
+      "end": 145.7445,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "them",
+      "text": "them",
+      "start": 145.7445,
+      "end": 145.9245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "glow",
+      "text": "glow",
+      "start": 145.9245,
+      "end": 146.1245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "all",
+      "text": "all",
+      "start": 146.1245,
+      "end": 146.2645,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "by",
+      "text": "by",
+      "start": 146.2645,
+      "end": 146.4245,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    },
+    {
+      "word": "myself.",
+      "text": "myself.",
+      "start": 146.4245,
+      "end": 147.0405,
+      "seg": "s15_ending_lights",
+      "speaker": "narrator"
+    }
+  ]
+}

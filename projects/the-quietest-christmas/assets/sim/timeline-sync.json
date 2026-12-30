@@ -1,0 +1,21 @@
+{
+  "duration": 149.3405,
+  "t_hook": 0.25,
+  "t_wake_memory": 8.4561,
+  "t_silent_room": 22.357,
+  "t_mira_photo": 34.2265,
+  "t_flash_drop": 41.265,
+  "t_tom_pass": 49.228,
+  "t_gary_ok": 51.8674,
+  "t_window_snow": 53.3372,
+  "t_gary_ask": 69.2184,
+  "t_tom_five": 72.0223,
+  "t_dinner_lie": 76.4553,
+  "t_night_find": 91.5629,
+  "t_drop_start": 104.624,
+  "t_drop_end": 105.404,
+  "t_letter_read": 105.404,
+  "t_bedroom_reveal": 121.6174,
+  "t_ending_lights": 133.7445,
+  "t_ending_end": 147.0405
+}
