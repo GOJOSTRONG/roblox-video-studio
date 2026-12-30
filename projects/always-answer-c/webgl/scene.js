@@ -1183,12 +1183,14 @@ async function init() {
         mFace = t >= T.t_mermer_whisper ? 'panic_sweat' : 'evil_grin'; mScrib = 0.22;
       }
       mermer.root.position.set(mermerX, 0, mermerZ);
-      mermer.root.rotation.set(0, 0, 0);
+      const mermerTurnToGary = inFlashback && t >= T.t_mermer_whisper;
+      mermer.root.rotation.set(0, mermerTurnToGary ? -0.18 : 0, 0);
       applyR6CartoonPose(mermer, mPoseA, mPoseB, mU, t, {
         talkEnergy: spMermer.energy,
         scribbleAmp: mScrib,
         scribbleFreq: 40.0,
         trembleAmp: inFlashback ? 0.42 : 0.0,
+        lookYaw: mermerTurnToGary ? -0.58 : 0.0,
         enforceFloor: false,
         phase: 1.4,
       });
@@ -1523,8 +1525,9 @@ async function init() {
         _camPos.set(garyX + 0.12, lerp(3.98, 3.38, duckU * 0.55), garyZ + 0.42);
         _camLook.set(0.45, 4.05, 9.30);
       } else if (u < 0.66) {
-        _camPos.set(0.0, 4.15, 7.75);
-        _camLook.set(0.0, 3.45, 2.55);
+        // SNAP TO B: Shocked front-row Briggs & classmates recoiling in disbelief!
+        _camPos.set(-2.25, 4.05, 8.15);
+        _camLook.set(-3.75, 3.55, 2.55);
       } else {
         _camPos.set(0.0, 4.20, 7.85);
         _camLook.set(0.0, 3.65, garyZ + 0.20);
@@ -1587,10 +1590,10 @@ async function init() {
         _camPos.set(garyX - 0.04, 3.92, paperZ - 0.88);
         _camLook.set(garyX + 0.04, PAPER_Y, paperZ + 0.04);
       } else if (u < 0.52) {
-        // POV glances right (+X) toward where Mermer's desk used to be — COMPLETELY EMPTY FLOOR!
+        // POV glances right (+X) across Gary's desk edge toward where Mermer's desk used to be — COMPLETELY EMPTY SPACE!
         const pU = smoothstep(0.30, 0.44, u);
-        _camPos.set(garyX, 4.02, garyZ + 0.35);
-        _camLook.set(lerp(0.5, 4.4, pU), 2.55, lerp(0.2, -1.6, pU));
+        _camPos.set(garyX - 0.15, 4.05, garyZ + 0.10);
+        _camLook.set(lerp(0.6, 3.3, pU), 2.10, lerp(0.5, -1.9, pU));
       } else if (u < 0.72) {
         // Cut to Briggs writing smoothly in the dusk light!
         isGaryPOV = false;
@@ -1628,16 +1631,18 @@ async function init() {
       const u = smoothstep(T.t_mermer_whisper, T.t_lesson, t);
       isGaryPOV = true;
       if (u < 0.11) {
-        _camPos.set(garyX + 0.35, 3.92, garyZ + 0.35);
-        _camLook.set(mermerX, 3.55, mermerZ + 0.15);
+        // Gary's POV leans around his propped textbook looking straight into Mermer's panicked whispering face!
+        _camPos.set(garyX + 1.55, 3.88, garyZ + 2.55);
+        _camLook.set(mermerX, 3.60, mermerZ + 0.05);
       } else if (u < 0.58) {
         const duckPhase = clamp((u - 0.11) / 0.35, 0, 1);
         const duckHold = smoothstep(0.06, 0.28, duckPhase) * (1 - smoothstep(0.84, 1.0, duckPhase));
         _camPos.set(garyX + 0.10, lerp(3.98, 2.94, duckHold), garyZ + 0.38);
         _camLook.set(0.42, lerp(4.10, 3.30, duckHold), 9.30);
       } else {
-        _camPos.set(garyX + 0.35, 3.92, garyZ + 0.35);
-        _camLook.set(mermerX, 3.55, mermerZ + 0.15);
+        // Pops back out & glances right at Mermer whispering "Number two is A and number four is B! Scrub that C faster!"
+        _camPos.set(garyX + 1.55, 3.88, garyZ + 2.55);
+        _camLook.set(mermerX, 3.60, mermerZ + 0.05);
       }
     } else if (t < T.t_outro) {
       // Shot 19 (Growing-Up Lesson): Gary reflective -> determined ("Real life does not hand out pink erasers!")
