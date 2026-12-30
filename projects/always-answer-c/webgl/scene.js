@@ -377,41 +377,95 @@ function buildClassroomArchitecture() {
     return m;
   };
 
-  // Back Chalkboard Wall (Z = -6.50, inner face at Z = -6.28), Ceiling & Front Wall (Z = +11.6)
-  addBox(16.0, 9.2, 0.44, 0.0, 4.6, -6.50, wallMat);
-  addBox(16.0, 9.2, 0.44, 0.0, 4.6,  11.60, wallMat);
-  addBox(16.0, 0.5, 18.6, 0.0, 9.2,  2.55, ceilingMat);
+  // Back Wall (BEHIND Back-Row Seatmates, Z = -5.60), Front Chalkboard Wall (Z = +10.50), Ceiling
+  addBox(16.0, 9.2, 0.44, 0.0, 4.6, -5.60, wallMat);
+  addBox(16.0, 9.2, 0.44, 0.0, 4.6, 10.50, wallMat);
+  addBox(16.0, 0.5, 16.6, 0.0, 9.2,  2.45, ceilingMat);
 
-  // Left Wall with TWO Tall Sunlit Schoolyard Window Cutouts (open Z in [-4.5..-1.0] & [+0.4..+3.9], Y in [2.2..7.0]!)
-  addBox(0.44, 9.2, 2.2, -7.2, 4.6, -5.6, wallMat);
-  addBox(0.44, 9.2, 1.4, -7.2, 4.6, -0.3, wallMat);
-  addBox(0.44, 9.2, 7.8, -7.2, 4.6,  7.8, wallMat);
-  addBox(0.44, 2.2, 9.0, -7.2, 1.1, -0.3, wallMat);
-  addBox(0.44, 2.4, 9.0, -7.2, 8.2, -0.3, wallMat);
+  // Left Wall with TWO Tall Sunlit Schoolyard Window Cutouts (Z in [-4.0..-0.5] & [+1.0..+4.5], Y in [2.2..7.0]!)
+  addBox(0.44, 9.2, 1.8, -7.2, 4.6, -4.9, wallMat);
+  addBox(0.44, 9.2, 1.5, -7.2, 4.6,  0.25, wallMat);
+  addBox(0.44, 9.2, 6.2, -7.2, 4.6,  7.6, wallMat);
+  addBox(0.44, 2.2, 9.2, -7.2, 1.1,  0.25, wallMat);
+  addBox(0.44, 2.4, 9.2, -7.2, 8.2,  0.25, wallMat);
   // Crisp white classroom window mullions framing the daylight!
   const mullMat = new THREE.MeshStandardMaterial({ color: '#ece7da', roughness: 0.55 });
-  for (const wz of [-2.75, 2.15]) {
+  for (const wz of [-2.25, 2.75]) {
     addBox(0.18, 4.9, 0.14, -7.02, 4.6, wz, mullMat);
     addBox(0.18, 0.14, 3.6, -7.02, 4.6, wz, mullMat);
     addBox(0.32, 0.18, 3.7, -7.00, 2.2, wz, trimWood);
   }
-  // Right Solid Classroom Wall (bulletin board + shelves)
-  addBox(0.44, 9.2, 18.6, 7.2, 4.6, 2.55, wallMat);
+  // Right Solid Classroom Wall
+  addBox(0.44, 9.2, 16.6, 7.2, 4.6, 2.45, wallMat);
+
+  // Warm Wooden Cubby Lockers & Colorful Cork Bulletin Board on Back Wall (Z = -5.36, behind Gary & Mermer!)
+  const cubbyWood = new THREE.MeshStandardMaterial({ color: '#6b4528', roughness: 0.56 });
+  for (const lx of [-5.2, 5.2]) {
+    addBox(2.4, 3.0, 0.55, lx, 1.5, -5.10, cubbyWood);
+    addBox(2.5, 0.12, 0.62, lx, 3.04, -5.08, trimWood);
+  }
+  // Cork Bulletin Board Canvas (pure diegetic school art/calendar — ZERO meta text!)
+  const corkC = document.createElement('canvas');
+  corkC.width = 1024; corkC.height = 512;
+  const cCtx = corkC.getContext('2d');
+  cCtx.fillStyle = '#b9834c';
+  cCtx.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 420; i++) {
+    cCtx.fillStyle = i % 2 ? 'rgba(92,54,22,0.18)' : 'rgba(235,198,145,0.16)';
+    cCtx.fillRect((i * 73) % 1024, (i * 131) % 512, 6, 4);
+  }
+  const pins = [
+    { x: 65, y: 55, w: 260, h: 330, bg: '#faf6e8', hdr: '#d83846', ttl: 'CLASS 4B' },
+    { x: 375, y: 45, w: 274, h: 370, bg: '#f5fbff', hdr: '#2c6ec4', ttl: 'STAR CHART' },
+    { x: 695, y: 65, w: 260, h: 320, bg: '#fffaf0', hdr: '#2d8a52', ttl: 'OCTOBER' },
+  ];
+  for (const p of pins) {
+    cCtx.fillStyle = 'rgba(0,0,0,0.18)';
+    cCtx.fillRect(p.x + 8, p.y + 8, p.w, p.h);
+    cCtx.fillStyle = p.bg;
+    cCtx.fillRect(p.x, p.y, p.w, p.h);
+    cCtx.fillStyle = p.hdr;
+    cCtx.fillRect(p.x, p.y, p.w, 56);
+    cCtx.fillStyle = '#ffffff';
+    cCtx.font = 'bold 30px sans-serif';
+    cCtx.textAlign = 'center';
+    cCtx.fillText(p.ttl, p.x + p.w * 0.5, p.y + 38);
+    cCtx.fillStyle = '#e8b62a';
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        cCtx.beginPath();
+        cCtx.arc(p.x + 42 + c * 58, p.y + 102 + r * 58, 13, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+    }
+    cCtx.fillStyle = '#e02838';
+    cCtx.beginPath(); cCtx.arc(p.x + p.w * 0.5, p.y + 14, 10, 0, Math.PI * 2); cCtx.fill();
+  }
+  const corkTex = new THREE.CanvasTexture(corkC);
+  corkTex.colorSpace = THREE.SRGBColorSpace;
+  addBox(6.6, 3.2, 0.14, 0.0, 4.95, -5.32, trimWood);
+  const corkBoard = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.3, 2.9),
+    new THREE.MeshStandardMaterial({ map: corkTex, roughness: 0.85 })
+  );
+  corkBoard.position.set(0.0, 4.95, -5.24);
+  grp.add(corkBoard);
 
   // Outside Sky + Schoolyard Trees Plane right outside left windows (morphs golden -> cool dusk -> sunrise!)
   const skyMat = new THREE.MeshBasicMaterial({ map: makeSchoolSkyTexture(), color: '#ffffff', fog: false });
   const skyPlane = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), skyMat);
-  skyPlane.position.set(-14.5, 4.8, 0.0);
+  skyPlane.position.set(-14.5, 4.8, 1.5);
   skyPlane.rotation.y = Math.PI * 0.5;
   grp.add(skyPlane);
 
-  // GIANT FRONT CLASSROOM CHALKBOARD mounted flush on BackWallZ = -6.26!
-  addBox(8.8, 3.6, 0.16, 0.5, 4.55, -6.26, trimWood);
-  addBox(9.0, 0.18, 0.34, 0.5, 2.74, -6.16, trimWood); // Chalk tray ledge!
+  // GIANT FRONT CLASSROOM CHALKBOARD mounted flush on Front Wall (Z = +10.26, facing -Z toward ALL students!)
+  addBox(8.8, 3.6, 0.16, 0.5, 4.60, 10.26, trimWood);
+  addBox(9.0, 0.18, 0.34, 0.5, 2.79, 10.16, trimWood); // Chalk tray ledge!
 
-  // CLASSIC ROUND WALL CLOCK mounted flush on BackWallZ = -6.24 (above left side of chalkboard!)
+  // CLASSIC ROUND WALL CLOCK mounted flush on Front Wall (Z = +10.24, facing -Z toward students!)
   const clockGrp = new THREE.Group();
-  clockGrp.position.set(-4.85, 6.45, -6.24);
+  clockGrp.position.set(-4.85, 6.50, 10.24);
+  clockGrp.rotation.y = Math.PI;
   const clockRim = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.08, 12, 32), trimWood);
   const clockFace = new THREE.Mesh(
     new THREE.CircleGeometry(0.68, 32),
@@ -759,7 +813,7 @@ async function init() {
     loadGLB('/assets/characters/clara_school_r6pro.glb'),
   ]);
 
-  // Live-Swapping Giant Classroom Chalkboard (flush on BackWallZ = -6.17!)
+  // Live-Swapping Giant Classroom Chalkboard (flush on Front Wall Z = +10.17, facing -Z toward all students!)
   const chalkSlides = {
     pop:     makeChalkboardSlide('POP QUIZ — 4TH GRADE', ['1. 7 × 8 = ?   A) 54  B) 58  C) 56  D) 62', '2. Capital of France?   A) Rome  B) Berlin  C) Paris', '3. Water boils at?      A) 80°   B) 90°     C) 100°']),
     swap:    makeChalkboardSlide('EXCHANGE PAPERS!', ['SWAP WITH YOUR SEATMATE TO GRADE', 'ANSWER KEY:  1. C   2. A   3. D   4. B   5. C', 'CHECK EVERY LETTER CAREFULLY!'], '#78f2a8'),
@@ -770,18 +824,19 @@ async function init() {
   };
   const chalkMat = new THREE.MeshStandardMaterial({ map: chalkSlides.pop, roughness: 0.86 });
   const chalkMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 3.2), chalkMat);
-  chalkMesh.position.set(0.5, 4.55, -6.17);
+  chalkMesh.position.set(0.5, 4.60, 10.17);
+  chalkMesh.rotation.y = Math.PI;
   scene.add(chalkMesh);
 
-  // Teacher Podium + Globe + Red Apple grounded at FloorY = 0.0000!
+  // Teacher Podium + Globe + Red Apple grounded at FloorY = 0.0000 at Front of Classroom facing -Z!
   const podium = cloneProp(gPodium.scene, true);
-  podium.position.set(-3.35, FLOOR_Y, -5.05);
+  podium.position.set(-3.15, FLOOR_Y, 8.85);
+  podium.rotation.y = Math.PI;
   scene.add(podium);
 
   // ============================================================================
-  // EXACT SEATED STUDENT DESK/CHAIR RIGS (ZERO OVERLAP, ZERO FLOAT!)
+  // EXACT SEATED STUDENT DESK/CHAIR RIGS (ALL FACING +Z TOWARD MS. CLARA & CHALKBOARD!)
   // ============================================================================
-  // Helper builds a matched Desk + Chair + Floor Backpack unit whose coordinates are guaranteed collision-free!
   function spawnDeskStation(sx, sz, withBag = true, bagSide = -1) {
     const grp = new THREE.Group();
     const chair = cloneProp(gChair.scene, true);
@@ -792,30 +847,30 @@ async function init() {
     let bag = null;
     if (withBag) {
       bag = cloneProp(gBag.scene, true);
-      // Placed 0.56m outside desk leg (desk outer edge = ±1.55; bag half-width = 0.49 -> center at ±2.10 => ZERO clip!)
-      bag.position.set(sx + bagSide * 2.08, FLOOR_Y, sz + DESK_Z_OFFSET);
-      bag.rotation.y = bagSide * 0.25;
+      // Placed 2.44m from desk center -> clears desk edge (±1.55) + brass side hook (-1.60) + rotated bag width with >=0.28m air gap!
+      bag.position.set(sx + bagSide * 2.44, FLOOR_Y, sz + DESK_Z_OFFSET);
+      bag.rotation.y = bagSide * 0.22;
       grp.add(bag);
     }
     scene.add(grp);
     return { grp, chair, desk, bag, baseX: sx, baseZ: sz };
   }
 
-  // Spacious 2-Row Classroom Layout (minimum 1.00m side aisles & 0.23m front-back clearance!)
-  const stGary   = spawnDeskStation(-2.05,  0.60, true, -1); // Desk X: [-3.60..-0.50], Bag X: -4.13
-  const stMermer = spawnDeskStation( 2.05,  0.60, true,  1); // Desk X: [+0.50..+3.60], Bag X: +4.13
-  const stBriggs = spawnDeskStation(-4.55, -2.55, false);    // Desk X: [-6.10..-3.00], Z: [-1.91..-0.35]
-  const stMateC  = spawnDeskStation( 0.00, -2.55, false);    // Desk X: [-1.55..+1.55]
-  const stMateR  = spawnDeskStation( 4.55, -2.55, false);    // Desk X: [+3.00..+6.10]
+  // Authentic Two-Row Classroom Layout Facing Front (+Z):
+  //   - Back Row (Seatmates Gary & Mermer, 0.26m gap between desks -> close seatmates, ZERO collision, fits 9:16 two-shot!)
+  //   - Front Row (Briggs Left, Classmate R Right — open center aisle gives unobstructed sightlines to Gary & Mermer!)
+  const stGary   = spawnDeskStation(-1.68, -2.65, true, -1); // Desk X: [-3.23..-0.13], Z: [-2.01..-0.45], Bag X: -4.12
+  const stMermer = spawnDeskStation( 1.68, -2.65, true,  1); // Desk X: [+0.13..+3.23], Z: [-2.01..-0.45], Bag X: +4.12
+  const stBriggs = spawnDeskStation(-3.95,  2.55, false);    // Desk X: [-5.50..-2.40], Z: [+3.19..+4.75]
+  const stMateR  = spawnDeskStation( 3.95,  2.55, false);    // Desk X: [+2.40..+5.50], Z: [+3.19..+4.75]
 
-  // Bind 4 Hero School-Uniform R6-Pro Characters + 2 Shocked Classmates (reusing Gary/Mermer school rigs w/ distinct tint!)
+  // Bind 4 Hero School-Uniform R6-Pro Characters + 1 Front-Right Classmate
   const gary   = bindR6ProRig(gGary.scene, 'Gary');
   const mermer = bindR6ProRig(gMermer.scene, 'Mermer');
   const briggs = bindR6ProRig(gBriggs.scene, 'Briggs');
   const clara  = bindR6ProRig(gClara.scene, 'Clara');
-  const mateC  = bindR6ProRig(gMermer.scene.clone(true), 'ClassmateC');
   const mateR  = bindR6ProRig(gGary.scene.clone(true), 'ClassmateR');
-  scene.add(gary.root, mermer.root, briggs.root, clara.root, mateC.root, mateR.root);
+  scene.add(gary.root, mermer.root, briggs.root, clara.root, mateR.root);
 
   applyAnimeRimLight(gary.root,   { color: '#ffeec4', intensity: 0.32, power: 2.8 });
   applyAnimeRimLight(mermer.root, { color: '#ffd8b0', intensity: 0.32, power: 2.8 });
@@ -826,15 +881,14 @@ async function init() {
   const faceMermer = attachComicFaceController(mermer, 'mermer', 1.1);
   const faceBriggs = attachComicFaceController(briggs, 'briggs', 2.0);
   const faceClara  = attachComicFaceController(clara,  'clara',  0.7);
-  const faceMateC  = attachComicFaceController(mateC,  'mermer', 2.5);
   const faceMateR  = attachComicFaceController(mateR,  'gary',   3.1);
 
   // ============================================================================
-  // DESKTOP & HAND-HELD PHYSICAL PROPS (ALL LOCKED TO DeskTopY=2.240 OR HandSocket!)
+  // DESKTOP & HAND-HELD PHYSICAL PROPS (STRICT NON-OVERLAPPING X/Z LANES ON DeskTopY=2.240!)
   // ============================================================================
 
-  // Live Swappable Quiz Paper Planes resting flat at PAPER_Y = 2.246!
-  const paperGeo = new THREE.PlaneGeometry(1.06, 1.32);
+  // Live Swappable Quiz Paper Planes resting flat at PAPER_Y = 2.246 (0.96x1.12 -> clears upright shieldBook & finaleBook!)
+  const paperGeo = new THREE.PlaneGeometry(0.96, 1.12);
   paperGeo.rotateX(-Math.PI * 0.5);
 
   const liveGaryPaper = createLiveQuizSheet();
@@ -849,7 +903,7 @@ async function init() {
 
   const liveBriggsPaper = createLiveQuizSheet();
   const briggsPaperMesh = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: liveBriggsPaper.tex, roughness: 0.88 }));
-  briggsPaperMesh.position.set(-4.55, PAPER_Y, -2.55 + DESK_Z_OFFSET);
+  briggsPaperMesh.position.set(-3.95, PAPER_Y, 2.55 + DESK_Z_OFFSET - 0.06);
   briggsPaperMesh.receiveShadow = true;
   scene.add(briggsPaperMesh);
 
@@ -1001,21 +1055,21 @@ async function init() {
       chalkMat.needsUpdate = true;
     }
 
-    // 5. Dynamic Desk Positions (Childhood seatmates Gary -2.05 / Mermer +2.05 -> Adult Exam Gary centered alone at X=0.0!)
-    const garyX = lerp(-2.05, 0.0, adultBlend);
-    const garyZ = 0.60;
+    // 5. Dynamic Desk Positions (Back-Row Seatmates Gary -1.68 / Mermer +1.68 @ Z=-2.65 -> Adult Exam Gary alone at X=0.0!)
+    const garyX = lerp(-1.68, 0.0, adultBlend);
+    const garyZ = -2.65;
     stGary.grp.position.set(garyX - stGary.baseX, 0, 0);
 
     // Mermer & Mermer's desk hide cleanly during Adult Exam Hall (leaving Gary sitting truly alone!)
     const showMermer = adultBlend < 0.5;
     stMermer.grp.visible = showMermer;
+    stMermer.desk.visible = showMermer;
+    if (stMermer.bag) stMermer.bag.visible = showMermer;
     mermer.root.visible = showMermer;
-    const mermerX = 2.05;
-    const mermerZ = 0.60;
+    const mermerX = 1.68;
+    const mermerZ = -2.65;
 
-    // Front classmates hide in Adult Exam Hall (keeping Briggs calmly writing far back-left!)
-    stMateC.grp.visible = showMermer;
-    mateC.root.visible = showMermer;
+    // Front-Right classmate hides in Adult Exam Hall (keeping Briggs calmly writing far front-left!)
     stMateR.grp.visible = showMermer;
     mateR.root.visible = showMermer;
 
@@ -1148,7 +1202,7 @@ async function init() {
       bPoseA = 'sitWritingQuiz'; bPoseB = 'sitWritingQuiz'; bFace = 'happy_smile'; bScrib = 0.08; bShowPencil = true;
     }
 
-    briggs.root.position.set(-4.55, 0, -2.55);
+    briggs.root.position.set(-3.95, 0, 2.55);
     briggs.root.rotation.set(0, 0, 0);
     applyR6CartoonPose(briggs, bPoseA, bPoseB, bU, t, {
       talkEnergy: spBriggs.energy,
@@ -1161,26 +1215,24 @@ async function init() {
     briggsHandPencil.visible = bShowPencil;
 
     // Ballistic snapped yellow pencil halves obeying real gravity & resting flat on Briggs' desk!
-    _snapOrg.set(-4.55, 2.96, -2.55 + 1.05);
+    _snapOrg.set(-3.95, 2.96, 2.55 + 1.05);
     const snapAge = hookSnap ? (t - 1.48) : (t >= T.t_briggs_cry + 0.42 && t < T.t_briggs_cry + 4.2 ? (t - (T.t_briggs_cry + 0.42)) : -1);
     snappedPencil.update(snapAge, _snapOrg);
 
-    // --- SHOCKED CLASSMATES (Synchronized shock recoil on 10/10!) ---
+    // --- FRONT-RIGHT SHOCKED CLASSMATE (Synchronized shock recoil on 10/10!) ---
     const classShock = (t >= 1.2 && t < 2.6) || (t >= T.t_shock + 3.6 && t < T.t_montage) || (t >= T.t_montage + 2.0 && t < T.t_briggs_cry);
     if (showMermer) {
-      for (const [rigM, faceM, mx, ph] of [[mateC, faceMateC, 0.0, 0.8], [mateR, faceMateR, 4.55, 1.9]]) {
-        rigM.root.position.set(mx, 0, -2.55);
-        rigM.root.rotation.set(0, classShock ? 0.12 : 0.0, 0);
-        applyR6CartoonPose(rigM, classShock ? 'sitShockFreeze' : 'sitWritingQuiz', classShock ? 'sitShockFreeze' : 'sitWritingQuiz', 1, t, {
-          enforceFloor: false, phase: ph, scribbleAmp: classShock ? 0 : 0.06,
-        });
-        faceM.update(classShock ? 'shock_dot_eyes' : 'happy_smile', t, { viseme: 'closed' });
-      }
+      mateR.root.position.set(3.95, 0, 2.55);
+      mateR.root.rotation.set(0, classShock ? -0.14 : 0.0, 0);
+      applyR6CartoonPose(mateR, classShock ? 'sitShockFreeze' : 'sitWritingQuiz', classShock ? 'sitShockFreeze' : 'sitWritingQuiz', 1, t, {
+        enforceFloor: false, phase: 1.9, scribbleAmp: classShock ? 0 : 0.06,
+      });
+      faceMateR.update(classShock ? 'shock_dot_eyes' : 'happy_smile', t, { viseme: 'closed' });
     }
 
-    // --- MS. CLARA (STANDING TEACHER GROUNDED AT FloorY = 0.0000!) ---
-    clara.root.position.set(-0.95, FLOOR_Y, -5.15);
-    clara.root.rotation.set(0, 0.10, 0);
+    // --- MS. CLARA (STANDING AT FRONT OF CLASSROOM FACING -Z TOWARD ALL STUDENTS, GROUNDED AT FloorY = 0.0000!) ---
+    clara.root.position.set(-0.85, FLOOR_Y, 8.95);
+    clara.root.rotation.set(0, Math.PI - 0.10, 0);
     applyR6CartoonPose(clara, 'standTeacherGrade', 'standTeacherGrade', 1, t, {
       talkEnergy: spClara.energy, phase: 0.9,
     });
@@ -1190,16 +1242,17 @@ async function init() {
     // 7. EXACT ZERO-FLOAT DESKTOP PROPS, LIVE WRITING & FLASHBACK ERASER PHYSICS
     // ============================================================================
 
-    // Paper slide progress during Clue 1 ("Exchange papers!")
+    // Paper slide progress during Clue 1 ("Exchange papers!") — stays 100% supported on wooden desktop (ZERO overhang!)
     const swapSlideU = (t >= T.t_clara_swap + 2.3 && t < T.t_shock)
       ? smoothstep(T.t_clara_swap + 2.3, T.t_clara_swap + 2.9, t)
       : 0;
-    const gPaperX = lerp(garyX, garyX + 1.15, swapSlideU);
-    const mPaperX = lerp(mermerX, mermerX - 1.15, swapSlideU);
+    const gPaperX = lerp(garyX + 0.08, garyX + 0.94, swapSlideU);
+    const mPaperX = lerp(mermerX - 0.08, mermerX - 0.94, swapSlideU);
+    const paperZ = garyZ + DESK_Z_OFFSET - 0.08; // Z in [deskZ-0.64 .. deskZ+0.48] -> 0.06m clear of upright shieldBook!
 
-    garyPaperMesh.position.set(gPaperX, PAPER_Y, garyZ + DESK_Z_OFFSET);
+    garyPaperMesh.position.set(gPaperX, PAPER_Y, paperZ);
     garyPaperMesh.visible = !gWave;
-    mermerPaperMesh.position.set(mPaperX, PAPER_Y, mermerZ + DESK_Z_OFFSET);
+    mermerPaperMesh.position.set(mPaperX, PAPER_Y, paperZ);
     mermerPaperMesh.visible = showMermer && !mWave;
 
     // Live Canvas2D quiz sheet state (traces live graphite C's, pink smudges & honest adult writing!)
@@ -1235,7 +1288,7 @@ async function init() {
     if (t < 1.20) {
       redPen.visible = true;
       const slamU = snapBack(clamp(t / 0.35, 0, 1), 1.45);
-      redPen.position.set(garyX + 0.28, lerp(2.88, PAPER_Y, slamU), garyZ + DESK_Z_OFFSET - 0.32);
+      redPen.position.set(garyX + 0.34, lerp(2.88, PAPER_Y, slamU), paperZ - 0.28);
       redPen.rotation.set(0.28, 0.0, -0.25);
     } else {
       redPen.visible = false;
@@ -1250,69 +1303,69 @@ async function init() {
       const row = Math.min(4, Math.floor(wU * 5));
       const ang = (wU * 5 - row) * Math.PI * 2;
       closePencil.position.set(
-        garyX + 0.14 + Math.cos(ang) * 0.055,
+        garyX + 0.20 + Math.cos(ang) * 0.05,
         PAPER_Y,
-        garyZ + DESK_Z_OFFSET - 0.42 + row * 0.19 + Math.sin(ang) * 0.055
+        paperZ - 0.34 + row * 0.16 + Math.sin(ang) * 0.05
       );
       closePencil.rotation.set(0.32, 0.0, -0.22);
     } else if (liveWriteHonest) {
       closePencil.visible = true;
       const hU = clamp((t - (T.t_outro + 0.5)) / Math.max(1.0, dur - (T.t_outro + 1.2)), 0, 1);
       const lineIdx = Math.min(2, Math.floor(hU * 3));
-      const lx = ((hU * 3) - lineIdx) * 0.72 - 0.34;
+      const lx = ((hU * 3) - lineIdx) * 0.64 - 0.26;
       closePencil.position.set(
         garyX + lx,
         PAPER_Y,
-        garyZ + DESK_Z_OFFSET - 0.28 + lineIdx * 0.22 + Math.sin(t * 28) * 0.015
+        paperZ - 0.22 + lineIdx * 0.18 + Math.sin(t * 28) * 0.014
       );
       closePencil.rotation.set(0.30, 0.0, -0.24);
     } else {
       closePencil.visible = false;
     }
 
-    // Chunky Pink Block Erasers (rest solidly on DeskTopY = 2.240; scrub on PAPER_Y in flashback!)
+    // Chunky Pink Block Erasers (rest solidly on DeskTopY = 2.240 in right lane +1.06; scrub on PAPER_Y in flashback!)
     const scrubActive = inFlashback && t >= T.t_twist + 1.6;
     if (scrubActive) {
-      garyEraserDesk.position.set(garyX + 0.12 + Math.sin(t * 36) * 0.12, PAPER_Y, garyZ + DESK_Z_OFFSET - 0.12 + Math.cos(t * 32) * 0.08);
+      garyEraserDesk.position.set(garyX + 0.14 + Math.sin(t * 36) * 0.12, PAPER_Y, paperZ - 0.06 + Math.cos(t * 32) * 0.08);
       garyEraserDesk.rotation.set(0.0, 0.35 + Math.sin(t * 24) * 0.2, 0.0);
-      mermerEraserDesk.position.set(mermerX + 0.12 + Math.cos(t * 38) * 0.12, PAPER_Y, mermerZ + DESK_Z_OFFSET - 0.12 + Math.sin(t * 30) * 0.08);
+      mermerEraserDesk.position.set(mermerX - 0.14 + Math.cos(t * 38) * 0.12, PAPER_Y, paperZ - 0.06 + Math.sin(t * 30) * 0.08);
       mermerEraserDesk.rotation.set(0.0, -0.35, 0.0);
     } else {
-      // Resting squarely flat on DeskTopY = 2.240 (right side of desk, ZERO float!)
-      garyEraserDesk.position.set(garyX + 0.92, DESK_TOP_Y, garyZ + DESK_Z_OFFSET + 0.32);
+      // Resting squarely flat on DeskTopY = 2.240 in dedicated non-overlapping lane (ZERO float, ZERO paper clip!)
+      garyEraserDesk.position.set(garyX + 1.06, DESK_TOP_Y, garyZ + DESK_Z_OFFSET + 0.26);
       garyEraserDesk.rotation.set(0, 0.22, 0);
-      mermerEraserDesk.position.set(mermerX - 0.92, DESK_TOP_Y, mermerZ + DESK_Z_OFFSET + 0.32);
+      mermerEraserDesk.position.set(mermerX - 1.06, DESK_TOP_Y, mermerZ + DESK_Z_OFFSET + 0.26);
       mermerEraserDesk.rotation.set(0, -0.28, 0);
     }
     mermerEraserDesk.visible = showMermer;
 
     // Ballistic Pink Eraser Crumbs scattering & clamping solidly onto PAPER_Y!
-    _crumbOrgG.set(garyX + 0.12, PAPER_Y, garyZ + DESK_Z_OFFSET - 0.12);
-    _crumbOrgM.set(mermerX + 0.12, PAPER_Y, mermerZ + DESK_Z_OFFSET - 0.12);
+    _crumbOrgG.set(garyX + 0.14, PAPER_Y, paperZ - 0.06);
+    _crumbOrgM.set(mermerX - 0.14, PAPER_Y, paperZ - 0.06);
     const crumbAge = scrubActive ? (t - (T.t_twist + 1.8)) : -1;
     pinkCrumbsGary.update(crumbAge, _crumbOrgG);
     pinkCrumbsMermer.update(crumbAge, _crumbOrgM);
 
-    // Propped Hardcover Textbook Shield standing upright solidly on DeskTopY = 2.240 during Clue 1 & Twist Flashback!
+    // Propped Hardcover Textbook Shield standing upright on FRONT (+Z) edge of desk (blocking Ms. Clara's sightline!)
     const propShieldUp = (t >= T.t_clara_swap + 3.4 && t < T.t_shock) || inFlashback;
     shieldBookGary.visible = propShieldUp;
     shieldBookMermer.visible = propShieldUp && showMermer;
     if (propShieldUp) {
-      // Stand upright (rotate X +90° -> local Z ±0.54 becomes Y ±0.54, base flush at exact DESK_TOP_Y = 2.240!)
-      shieldBookGary.position.set(garyX + 0.12, DESK_TOP_Y + 0.54, garyZ + DESK_Z_OFFSET - 0.62);
+      // Stand upright on front edge Z = deskZ + 0.64 (Z in [deskZ+0.54..deskZ+0.74] -> clears paper at Z<=deskZ+0.48!)
+      shieldBookGary.position.set(garyX + 0.10, DESK_TOP_Y + 0.54, garyZ + DESK_Z_OFFSET + 0.64);
       shieldBookGary.rotation.set(Math.PI * 0.5, 0.0, 0.0);
-      shieldBookMermer.position.set(mermerX - 0.12, DESK_TOP_Y + 0.54, mermerZ + DESK_Z_OFFSET - 0.62);
+      shieldBookMermer.position.set(mermerX - 0.10, DESK_TOP_Y + 0.54, mermerZ + DESK_Z_OFFSET + 0.64);
       shieldBookMermer.rotation.set(Math.PI * 0.5, 0.0, 0.0);
     }
 
-    // Hinged Textbook resting flat on Gary's DeskTopY = 2.240 -> slides & opens in Finale!
+    // Hinged Textbook resting flat on left lane of Gary's DeskTopY = 2.240 -> slides & opens in Finale!
     finaleBook.grp.visible = !propShieldUp && t >= T.t_setup;
     const openU = smoothstep(T.t_lesson + 6.5, T.t_outro + 0.4, t);
-    finaleBook.grp.position.set(lerp(garyX - 1.18, garyX - 1.12, openU), DESK_TOP_Y, garyZ + DESK_Z_OFFSET - 0.05);
+    finaleBook.grp.position.set(lerp(garyX - 1.48, garyX - 1.42, openU), DESK_TOP_Y, garyZ + DESK_Z_OFFSET - 0.08);
     finaleBook.topPivot.rotation.z = lerp(0.0, Math.PI * 0.88, openU);
 
     // ============================================================================
-    // 8. SNAPPY CINEMATIC CAMERA CHOREOGRAPHY (54° FOV, 5-SECOND 4-CUT COLD OPEN!)
+    // 8. SNAPPY CINEMATIC CAMERA CHOREOGRAPHY (54° FOV, REAL CLASSROOM REVERSE SHOTS!)
     // ============================================================================
 
     let shakeAmp = 0;
@@ -1320,162 +1373,168 @@ async function init() {
       shakeAmp = 0.14;
     }
 
+    const gDeskZ = garyZ + DESK_Z_OFFSET; // -1.23
+
     if (t < T.t_setup) {
       // === 5-SECOND 4-CUT COLD OPEN HOOK ===
       const hu = t / hookDur;
       if (hu < 0.25) {
         // Cut 1: Tight Overhead 10/10 Red Stamp Slam onto All-C Paper!
-        _camPos.set(garyX + 0.10, 4.15, garyZ + DESK_Z_OFFSET + 0.95);
-        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+        _camPos.set(garyX + 0.14, 4.05, paperZ + 0.95);
+        _camLook.set(garyX + 0.08, PAPER_Y, paperZ);
       } else if (hu < 0.50) {
-        // Cut 2: Shocked Classmates + Briggs Snapping Pencil!
-        _camPos.set(-3.35, 3.85, 2.45);
-        _camLook.set(-4.55, 3.45, -2.25);
+        // Cut 2: Shocked Front-Row Briggs Snapping Yellow Pencil!
+        _camPos.set(-3.10, 3.90, 7.60);
+        _camLook.set(-3.95, 3.45, 2.55);
       } else if (hu < 0.76) {
-        // Cut 3: Gary & Mermer Back-Row Smug Two-Shot!
-        _camPos.set(0.0, 3.95, 7.65);
-        _camLook.set(0.0, 3.45, 0.80);
+        // Cut 3: Gary & Mermer Back-Row Smug Two-Shot (Full Heads & Desks inside 9:16!)
+        _camPos.set(0.0, 4.05, 6.25);
+        _camLook.set(0.0, 3.35, garyZ + 0.25);
       } else {
         // Cut 4: Cool Dusk Exam Hall Flash-Forward!
-        _camPos.set(0.45, 3.75, 5.45);
-        _camLook.set(0.0, 2.85, 1.45);
+        _camPos.set(0.45, 3.85, 2.45);
+        _camLook.set(0.0, 2.85, gDeskZ);
       }
     } else if (t < T.t_speedrun) {
-      // Shot 5: Wide Sunlit 4th-Grade Classroom Establish -> Briggs Sweating!
+      // Shot 5: Wide Sunlit 4th-Grade Classroom Establish (Front-Row Shoulders -> Gary & Mermer!) -> Briggs Sweating!
       const u = smoothstep(T.t_setup, T.t_speedrun, t);
       if (u < 0.52) {
-        _camPos.set(lerp(0.35, -0.25, u / 0.52), 4.15, lerp(10.85, 8.65, u / 0.52));
-        _camLook.set(0.0, 3.45, -0.65);
+        _camPos.set(lerp(0.35, -0.25, u / 0.52), 4.25, lerp(8.45, 6.65, u / 0.52));
+        _camLook.set(0.0, 3.35, -1.55);
       } else {
-        _camPos.set(-3.65, 3.95, 2.15);
-        _camLook.set(-4.55, 3.55, -2.35);
+        _camPos.set(-3.15, 3.95, 7.45);
+        _camLook.set(-3.95, 3.50, 2.55);
       }
     } else if (t < T.t_clara_swap) {
       // Shot 6: Gary & Mermer "Always Pick C!" -> Tight Live Graphite Writing Close-Up!
       const u = smoothstep(T.t_speedrun, T.t_clara_swap, t);
       if (u < 0.25) {
-        _camPos.set(-1.35, 4.05, 6.25);
-        _camLook.set(garyX, 3.75, garyZ);
+        _camPos.set(-1.15, 4.05, 2.95);
+        _camLook.set(garyX, 3.65, garyZ);
       } else if (u < 0.68) {
         // LIVE PIXEL-BY-PIXEL GRAPHITE C WRITING ON DESK PAPER!
-        _camPos.set(garyX + 0.35, 3.95, garyZ + DESK_Z_OFFSET + 1.05);
-        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+        _camPos.set(garyX + 0.35, 3.95, paperZ + 1.05);
+        _camLook.set(garyX + 0.08, PAPER_Y, paperZ);
       } else {
-        _camPos.set(0.0, 3.95, 7.85);
-        _camLook.set(0.0, 3.55, 0.75);
+        _camPos.set(0.0, 4.05, 6.55);
+        _camLook.set(0.0, 3.45, garyZ + 0.25);
       }
     } else if (t < T.t_shock) {
-      // Shot 7: Ms. Clara "Exchange papers!" -> CLUE 1 Sideways Paper Slide + Propped Textbook!
+      // Shot 7: Ms. Clara at Front Chalkboard "Exchange papers!" -> CLUE 1 Propped Textbooks & Sideways Paper Slide!
       const u = smoothstep(T.t_clara_swap, T.t_shock, t);
       if (u < 0.48) {
-        _camPos.set(-0.35, 4.35, 0.55);
-        _camLook.set(-0.95, 4.15, -5.15);
+        _camPos.set(-0.25, 4.45, 1.85);
+        _camLook.set(-0.45, 4.30, 9.25);
       } else {
-        _camPos.set(0.0, 3.65, 6.65);
-        _camLook.set(0.0, 2.95, 1.85);
+        _camPos.set(0.0, 3.55, 5.45);
+        _camLook.set(0.0, 3.05, gDeskZ);
       }
     } else if (t < T.t_montage) {
-      // Shot 8: Wide Shocked Classroom -> Gary & Mermer Proudly Waving 10/10!
+      // Shot 8: Wide Front-Row Shocked Classmates -> Gary & Mermer Proudly Waving 10/10!
       const u = smoothstep(T.t_shock, T.t_montage, t);
       if (u < 0.52) {
-        _camPos.set(0.25, 4.10, 4.45);
-        _camLook.set(0.0, 3.45, -2.45);
+        _camPos.set(0.15, 4.15, 8.65);
+        _camLook.set(0.0, 3.45, 2.55);
       } else {
-        _camPos.set(0.0, 4.05, 8.25);
-        _camLook.set(0.0, 3.65, 0.70);
+        _camPos.set(0.0, 4.15, 6.85);
+        _camLook.set(0.0, 3.55, garyZ + 0.20);
       }
     } else if (t < T.t_briggs_cry) {
-      // Shot 9: 3-Beat Quiz Streak Montage (Math -> Science -> Mermer's Hand-Drawn "(C)" on T/F!)
+      // Shot 9: 3-Beat Quiz Streak Montage (Chalkboard Scores -> Back-Row Streak -> Mermer's Hand-Drawn "(C)"!)
       const u = smoothstep(T.t_montage, T.t_briggs_cry, t);
-      if (u < 0.52) {
-        _camPos.set(lerp(-1.25, 1.25, u / 0.52), 4.05, 8.65);
-        _camLook.set(0.0, 3.65, -0.50);
+      if (u < 0.28) {
+        _camPos.set(0.0, 4.45, 1.65);
+        _camLook.set(0.25, 4.45, 10.17);
+      } else if (u < 0.58) {
+        _camPos.set(lerp(-0.95, 0.95, (u - 0.28) / 0.30), 4.10, 6.85);
+        _camLook.set(0.0, 3.50, garyZ);
       } else {
-        _camPos.set(mermerX - 0.55, 3.95, 6.25);
-        _camLook.set(mermerX, 3.65, mermerZ);
+        _camPos.set(mermerX - 0.50, 3.95, 3.05);
+        _camLook.set(mermerX, 3.60, mermerZ);
       }
     } else if (t < T.t_mermer_joke) {
       // Shot 10: Briggs Snapping Pencil & Waterfall Tears -> CLUE 2 Pink Eraser Dust Close-Up!
       const u = smoothstep(T.t_briggs_cry, T.t_mermer_joke, t);
       if (u < 0.65) {
-        _camPos.set(-3.45, 3.95, 2.25);
-        _camLook.set(-4.55, 3.55, -2.35);
+        _camPos.set(-3.15, 3.95, 7.45);
+        _camLook.set(-3.95, 3.50, 2.55);
       } else {
-        _camPos.set(garyX + 0.15, 3.85, garyZ + DESK_Z_OFFSET + 0.95);
-        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+        _camPos.set(garyX + 0.18, 3.85, paperZ + 0.95);
+        _camLook.set(garyX + 0.08, PAPER_Y, paperZ);
       }
     } else if (t < T.t_coasting) {
       // Shot 11: Mermer Smug Back-Row Comedy Defense ("Pure back-row genius dust!")
-      _camPos.set(mermerX - 0.45, 3.95, 6.15);
-      _camLook.set(mermerX, 3.70, mermerZ);
+      _camPos.set(mermerX - 0.45, 3.95, 2.95);
+      _camLook.set(mermerX, 3.65, mermerZ);
     } else if (t < T.t_timeskip) {
       // Shot 12: Warm Golden Nostalgic Wide Shot of Gary & Mermer Laughing Through Elementary School!
       const u = smoothstep(T.t_coasting, T.t_timeskip, t);
-      _camPos.set(lerp(-0.45, 0.45, u), 4.10, lerp(7.85, 9.85, u));
-      _camLook.set(0.0, 3.45, 0.50);
+      _camPos.set(lerp(-0.45, 0.45, u), 4.15, lerp(6.25, 8.25, u));
+      _camLook.set(0.0, 3.40, garyZ + 0.25);
     } else if (t < T.t_final_rules) {
-      // Shot 13: Spinning Classroom Wall Clock Time-Skip -> Pulling Back as Desks Separate Into Cool Dusk!
+      // Shot 13: Spinning Front-Wall Clock Time-Skip -> Pulling Back as Desks Separate Into Cool Dusk!
       const u = smoothstep(T.t_timeskip, T.t_final_rules, t);
       if (u < 0.45) {
-        _camPos.set(-4.45, 6.35, -1.85);
-        _camLook.set(-4.85, 6.45, -6.24);
+        _camPos.set(-4.65, 6.45, 6.25);
+        _camLook.set(-4.85, 6.50, 10.24);
       } else {
         const u2 = (u - 0.45) / 0.55;
-        _camPos.set(0.0, 4.15, lerp(9.85, 7.65, u2));
-        _camLook.set(0.0, 3.45, 0.25);
+        _camPos.set(0.0, 4.15, lerp(7.25, 4.45, u2));
+        _camLook.set(0.0, 3.35, garyZ + 0.35);
       }
     } else if (t < T.t_blank_panic) {
-      // Shot 14: Ms. Clara / Proctor Announcing Final Written Exam Rules ("No swapping papers!")
-      _camPos.set(-0.35, 4.35, 0.65);
-      _camLook.set(-0.95, 4.15, -5.15);
+      // Shot 14: Ms. Clara at Front Chalkboard Announcing Final Written Exam Rules ("No swapping papers!")
+      _camPos.set(-0.25, 4.45, 1.85);
+      _camLook.set(-0.35, 4.35, 9.45);
     } else if (t < T.t_drop_start) {
-      // Shot 15: Older Gary Sitting Alone in Cool Dusk -> Blank Essay Paper -> Briggs Writing Calmly!
+      // Shot 15: Older Gary Sitting Alone in Cool Dusk -> Briggs Writing Calmly -> Gary's Blank Panic!
       const u = smoothstep(T.t_blank_panic, T.t_drop_start, t);
       if (u < 0.45) {
-        _camPos.set(0.35, 3.85, 5.25);
-        _camLook.set(0.0, 3.15, 1.35);
+        _camPos.set(0.35, 3.85, 2.35);
+        _camLook.set(0.0, 3.15, gDeskZ);
       } else if (u < 0.72) {
-        _camPos.set(-3.55, 3.95, 2.25);
-        _camLook.set(-4.55, 3.55, -2.35);
+        _camPos.set(-3.15, 3.95, 7.45);
+        _camLook.set(-3.95, 3.50, 2.55);
       } else {
-        _camPos.set(0.20, 3.75, 4.95);
-        _camLook.set(0.0, 3.55, 0.75);
+        _camPos.set(0.20, 3.80, 1.95);
+        _camLook.set(0.0, 3.55, garyZ);
       }
     } else if (t < T.t_drop_end) {
       // Shot 16: EXACT 0.65s DEAD SILENCE DROP — Tight Slow-Zoom onto Gary's Blank Stare!
       const u = smoothstep(T.t_drop_start, T.t_drop_end, t);
-      _camPos.set(0.0, 3.80, lerp(5.15, 4.45, u));
-      _camLook.set(0.0, 3.75, 0.60);
+      _camPos.set(0.0, 3.80, lerp(2.05, 1.35, u));
+      _camLook.set(0.0, 3.70, garyZ);
     } else if (t < T.t_mermer_whisper) {
-      // Shot 17: THE TWIST FLASHBACK REVEAL — Behind the Propped Textbooks Seeing Pink Erasers & Flying Crumbs!
+      // Shot 17: THE TWIST FLASHBACK REVEAL — Camera Swings BEHIND the Propped Textbooks Seeing Pink Erasers & Crumbs!
       const u = smoothstep(T.t_twist, T.t_mermer_whisper, t);
       if (u < 0.45) {
-        _camPos.set(0.0, 3.95, 6.45);
-        _camLook.set(0.0, 2.85, 1.85);
+        // High angled behind-the-books two-shot peering right over the upright shields onto BOTH desks!
+        _camPos.set(0.0, 5.15, 4.45);
+        _camLook.set(0.0, 2.85, gDeskZ);
       } else {
-        // Tight close-up on Gary's desk showing pink eraser scrubbing away C + pink crumbs!
-        _camPos.set(garyX + 0.30, 3.75, garyZ + DESK_Z_OFFSET + 1.05);
-        _camLook.set(garyX + 0.05, PAPER_Y, garyZ + DESK_Z_OFFSET);
+        // Tight behind-the-textbook close-up on Gary's desk: pink eraser scrubbing away C + flying pink crumbs!
+        _camPos.set(garyX + 1.35, 4.15, paperZ - 0.65);
+        _camLook.set(garyX + 0.10, PAPER_Y + 0.05, paperZ + 0.10);
       }
     } else if (t < T.t_lesson) {
-      // Shot 18: Mermer Frantically Whispering Behind Textbook ("Psst! Number four is B!")
-      _camPos.set(mermerX - 0.55, 3.75, 5.65);
+      // Shot 18: Mermer Frantically Whispering Behind Propped Textbook ("Psst! Number four is B!")
+      _camPos.set(mermerX - 1.05, 4.05, 2.55);
       _camLook.set(mermerX, 3.45, mermerZ + 0.35);
     } else if (t < T.t_outro) {
       // Shot 19: Growing-Up Lesson Learned ("Can't cheat in real life unless it's illegal...")
       const u = smoothstep(T.t_lesson, T.t_outro, t);
-      _camPos.set(lerp(0.65, 0.25, u), 3.85, lerp(5.65, 5.05, u));
-      _camLook.set(0.0, 3.50, 0.85);
+      _camPos.set(lerp(0.65, 0.25, u), 3.85, lerp(2.55, 1.95, u));
+      _camLook.set(0.0, 3.50, garyZ + 0.25);
     } else {
       // Shot 20: Uplifting Sunrise Finale — Opened Textbook Flat on Desk + Honest Live Writing + Warm Pull-Back!
       const u = smoothstep(T.t_outro, dur, t);
       if (u < 0.42) {
-        _camPos.set(0.35, 3.85, garyZ + DESK_Z_OFFSET + 1.15);
-        _camLook.set(-0.15, PAPER_Y + 0.05, garyZ + DESK_Z_OFFSET);
+        _camPos.set(0.35, 3.85, paperZ + 1.15);
+        _camLook.set(-0.20, PAPER_Y + 0.05, paperZ);
       } else {
         const u2 = (u - 0.42) / 0.58;
-        _camPos.set(lerp(0.35, 0.0, u2), lerp(3.85, 4.15, u2), lerp(5.85, 9.65, u2));
-        _camLook.set(0.0, 3.45, 0.65);
+        _camPos.set(lerp(0.35, 0.0, u2), lerp(3.85, 4.15, u2), lerp(2.65, 6.45, u2));
+        _camLook.set(0.0, 3.40, garyZ + 0.25);
       }
     }
 
@@ -1547,8 +1606,16 @@ async function init() {
   const _bi = new THREE.Box3();
   const _sz = new THREE.Vector3();
 
+  function isVisibleWorld(obj) {
+    if (!obj) return false;
+    for (let p = obj; p; p = p.parent) {
+      if (!p.visible) return false;
+    }
+    return true;
+  }
+
   function overlapDepth(objA, objB) {
-    if (!objA.visible || !objB.visible) return 0;
+    if (!isVisibleWorld(objA) || !isVisibleWorld(objB)) return 0;
     _b1.setFromObject(objA);
     _b2.setFromObject(objB);
     if (!_b1.intersectsBox(_b2)) return 0;
@@ -1562,13 +1629,18 @@ async function init() {
     scene.updateMatrixWorld(true);
     const issues = [];
 
-    // 1. Camera inside classroom bounds
-    if (Math.abs(camera.position.x) >= 6.9 || camera.position.z <= -6.0 || camera.position.z >= 11.4) {
+    // 1. Camera inside classroom bounds (X in (-6.9..+6.9), Z in (-5.2..+10.0))
+    if (Math.abs(camera.position.x) >= 6.9 || camera.position.z <= -5.2 || camera.position.z >= 10.0) {
       issues.push(`camOutOfBounds(${camera.position.x.toFixed(1)},${camera.position.z.toFixed(1)})`);
     }
-    // 2. Floor grounding check (Ms. Clara, Desks, Backpacks, Podium)
-    for (const [nm, obj] of [['Clara', clara.root], ['Podium', podium], ['GaryDesk', stGary.desk], ['GaryBag', stGary.bag]]) {
-      if (!obj || !obj.visible) continue;
+    // 2. Floor grounding check (Ms. Clara, Podium, ALL active Desks, Chairs & Backpacks!)
+    for (const [nm, obj] of [
+      ['Clara', clara.root], ['Podium', podium],
+      ['GaryDesk', stGary.desk], ['GaryChair', stGary.chair], ['GaryBag', stGary.bag],
+      ['MermerDesk', stMermer.desk], ['MermerBag', stMermer.bag],
+      ['BriggsDesk', stBriggs.desk],
+    ]) {
+      if (!isVisibleWorld(obj)) continue;
       _b1.setFromObject(obj);
       if (Math.abs(_b1.min.y - FLOOR_Y) > 0.03) {
         issues.push(`${nm}_floorFloat(minY=${_b1.min.y.toFixed(3)})`);
@@ -1577,27 +1649,32 @@ async function init() {
     // 3. Desktop grounding check (ZERO hovering quiz sheets, erasers, textbooks!)
     for (const [nm, obj] of [
       ['GaryPaper', garyPaperMesh],
+      ['MermerPaper', mermerPaperMesh],
       ['GaryEraser', garyEraserDesk],
+      ['MermerEraser', mermerEraserDesk],
       ['FinaleBook', finaleBook.grp],
       ['ShieldBookG', shieldBookGary],
+      ['ShieldBookM', shieldBookMermer],
     ]) {
-      if (!obj || !obj.visible) continue;
+      if (!isVisibleWorld(obj)) continue;
       _b1.setFromObject(obj);
       if (_b1.min.y < DESK_TOP_Y - 0.025 || _b1.min.y > DESK_TOP_Y + 0.035) {
         issues.push(`${nm}_deskFloat(minY=${_b1.min.y.toFixed(3)} vs ${DESK_TOP_Y})`);
       }
     }
-    // 4. Zero solid desk-vs-desk & backpack-vs-desk collisions!
+    // 4. Zero solid desk-vs-desk, backpack-vs-desk, & desktop prop-vs-prop collisions!
     const pairs = [
       ['GaryDesk-MermerDesk', stGary.desk, stMermer.desk],
       ['GaryDesk-BriggsDesk', stGary.desk, stBriggs.desk],
       ['GaryBag-GaryDesk', stGary.bag, stGary.desk],
       ['MermerBag-MermerDesk', stMermer.bag, stMermer.desk],
+      ['ShieldG-GaryPaper', shieldBookGary, garyPaperMesh],
+      ['FinaleBook-GaryPaper', finaleBook.grp, garyPaperMesh],
     ];
     for (const [pName, a, b] of pairs) {
       if (!a || !b) continue;
       const d = overlapDepth(a, b);
-      if (d > 0.03) issues.push(`COLLISION_${pName}(${d.toFixed(3)}m)`);
+      if (d > 0.025) issues.push(`COLLISION_${pName}(${d.toFixed(3)}m)`);
     }
 
     return { clear: issues.length === 0, reason: issues.length ? issues.join('; ') : 'OK' };
