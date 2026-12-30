@@ -857,10 +857,10 @@ async function init() {
   }
 
   // Authentic Two-Row Classroom Layout Facing Front (+Z):
-  //   - Back Row (Seatmates Gary -1.92 & Mermer +1.92 -> 0.74m elbow aisle = ZERO arm overlap, fits 9:16 two-shot!)
+  //   - Back Row (Seatmates Gary -2.35 & Mermer +2.35 -> 0.98m sleeve-to-sleeve air gap = ZERO arm overlap!)
   //   - Front Row (Briggs Left, Classmate R Right — open center aisle gives unobstructed sightlines to Gary & Mermer!)
-  const stGary   = spawnDeskStation(-1.92, -2.65, true, -1); // Desk X: [-3.47..-0.37], Z: [-2.01..-0.45], Bag X: -4.36
-  const stMermer = spawnDeskStation( 1.92, -2.65, true,  1); // Desk X: [+0.37..+3.47], Z: [-2.01..-0.45], Bag X: +4.36
+  const stGary   = spawnDeskStation(-2.35, -2.65, true, -1); // Desk X: [-3.90..-0.80], Z: [-2.01..-0.45], Bag X: -4.79
+  const stMermer = spawnDeskStation( 2.35, -2.65, true,  1); // Desk X: [+0.80..+3.90], Z: [-2.01..-0.45], Bag X: +4.79
   const stBriggs = spawnDeskStation(-3.95,  2.55, false);    // Desk X: [-5.50..-2.40], Z: [+3.19..+4.75]
   const stMateR  = spawnDeskStation( 3.95,  2.55, false);    // Desk X: [+2.40..+5.50], Z: [+3.19..+4.75]
 
@@ -907,14 +907,14 @@ async function init() {
   briggsPaperMesh.receiveShadow = true;
   scene.add(briggsPaperMesh);
 
-  // Waved 10/10 Quiz Sheet rigidly parented to OUTER raised hands (Gary hsR on left, Mermer hsL on right — ZERO center overlap!)
+  // Waved 10/10 Quiz Sheet rigidly parented to OUTER raised hands (Gary hsL on screen-left, Mermer hsR on screen-right — ZERO center overlap!)
   const wavePaperGeo = new THREE.PlaneGeometry(0.95, 1.18);
   const garyWavePaper = new THREE.Mesh(wavePaperGeo, new THREE.MeshStandardMaterial({ map: liveGaryPaper.tex, side: THREE.DoubleSide, roughness: 0.85 }));
-  attachPropToHand(garyWavePaper, gary.hsR, [0.0, -0.58, 0.16], [0.0, 0.0, 0.08], 1.0);
+  attachPropToHand(garyWavePaper, gary.hsL, [0.0, -0.58, 0.16], [0.0, 0.0, -0.08], 1.0);
   garyWavePaper.visible = false;
 
   const mermerWavePaper = new THREE.Mesh(wavePaperGeo, new THREE.MeshStandardMaterial({ map: liveMermerPaper.tex, side: THREE.DoubleSide, roughness: 0.85 }));
-  attachPropToHand(mermerWavePaper, mermer.hsL, [0.0, -0.58, 0.16], [0.0, 0.0, -0.08], 1.0);
+  attachPropToHand(mermerWavePaper, mermer.hsR, [0.0, -0.58, 0.16], [0.0, 0.0, 0.08], 1.0);
   mermerWavePaper.visible = false;
 
   // Yellow #2 Pencils: hand-held in HandSocket_R + dedicated close-up live writing pencil!
@@ -1055,14 +1055,14 @@ async function init() {
       chalkMat.needsUpdate = true;
     }
 
-    // 5. Dynamic Desk Positions (Back-Row Seatmates Gary -1.92 / Mermer +1.92 @ Z=-2.65 -> Adult Exam Gary alone at X=0.0!)
-    const garyX = lerp(-1.92, 0.0, adultBlend);
+    // 5. Dynamic Desk Positions (Back-Row Seatmates Gary -2.35 / Mermer +2.35 @ Z=-2.65 -> Adult Exam Gary alone at X=0.0!)
+    const garyX = lerp(-2.35, 0.0, adultBlend);
     const garyZ = -2.65;
     stGary.grp.position.set(garyX - stGary.baseX, 0, 0);
 
     // Mermer & Mermer's desk drift outward cleanly during time-skip (widening gap = ZERO collision!) before hiding in Adult Exam Hall!
     const showMermer = adultBlend < 0.45;
-    const mermerX = lerp(1.92, 4.00, clamp(adultBlend * 2.0, 0, 1));
+    const mermerX = lerp(2.35, 4.40, clamp(adultBlend * 2.0, 0, 1));
     const mermerZ = -2.65;
     stMermer.grp.position.set(mermerX - stMermer.baseX, 0, 0);
     stMermer.grp.visible = showMermer;
@@ -1099,10 +1099,10 @@ async function init() {
       gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitSwapSlideRight'; gU = popFast(t, T.t_clara_swap + 2.2, 0.12);
       gFace = 'suspicious_squint'; gHoldPen = false;
     } else if (t < T.t_montage) {
-      gPoseA = 'sitSwapSlideRight'; gPoseB = 'sitWaveQuizProud'; gU = popFast(t, T.t_shock + 3.4, 0.12);
+      gPoseA = 'sitSwapSlideRight'; gPoseB = 'sitWaveQuizProudLeft'; gU = popFast(t, T.t_shock + 3.4, 0.12);
       gFace = 'proud_sparkle'; gWave = t >= T.t_shock + 3.5; gHoldPen = false;
     } else if (t < T.t_briggs_cry) {
-      gPoseA = 'sitWaveQuizProud'; gPoseB = 'sitSmugLeanBack'; gU = popFast(t, T.t_montage + 1.0);
+      gPoseA = 'sitWaveQuizProudLeft'; gPoseB = 'sitSmugLeanBack'; gU = popFast(t, T.t_montage + 1.0);
       gFace = 'smug_half_lid'; gWave = t < T.t_montage + 4.5; gHoldPen = false;
     } else if (t < T.t_timeskip) {
       gPoseA = 'sitSmugLeanBack'; gPoseB = 'sitSmugLeanBack'; gFace = 'joy_closed_eyes'; gHoldPen = false;
@@ -1153,10 +1153,10 @@ async function init() {
         mPoseA = 'sitSmugLeanBack'; mPoseB = 'sitSwapSlideLeft'; mU = popFast(t, T.t_clara_swap + 2.2, 0.12);
         mFace = 'evil_grin';
       } else if (t < T.t_montage) {
-        mPoseA = 'sitSwapSlideLeft'; mPoseB = 'sitWaveQuizProudLeft'; mU = popFast(t, T.t_shock + 3.4, 0.12);
+        mPoseA = 'sitSwapSlideLeft'; mPoseB = 'sitWaveQuizProud'; mU = popFast(t, T.t_shock + 3.4, 0.12);
         mFace = 'joy_closed_eyes'; mWave = t >= T.t_shock + 3.5;
       } else if (t < T.t_mermer_joke) {
-        mPoseA = 'sitWaveQuizProudLeft'; mPoseB = 'sitSmugLeanBack'; mU = popFast(t, T.t_montage + 5.0);
+        mPoseA = 'sitWaveQuizProud'; mPoseB = 'sitSmugLeanBack'; mU = popFast(t, T.t_montage + 5.0);
         mFace = 'proud_sparkle'; mWave = t < T.t_montage + 5.0;
       } else if (t < T.t_timeskip) {
         mPoseA = 'sitSmugLeanBack'; mPoseB = 'sitSmugLeanBack'; mFace = 'smug_half_lid';
@@ -1391,7 +1391,7 @@ async function init() {
         _camLook.set(-3.95, 3.45, 2.55);
       } else if (hu < 0.76) {
         // Cut 3: Gary & Mermer Back-Row Smug Two-Shot (Full Heads & Desks inside 9:16!)
-        _camPos.set(0.0, 4.10, 7.25);
+        _camPos.set(0.0, 4.15, 8.65);
         _camLook.set(0.0, 3.35, garyZ + 0.25);
       } else {
         // Cut 4: Cool Dusk Exam Hall Flash-Forward!
@@ -1402,7 +1402,7 @@ async function init() {
       // Shot 5: Wide Sunlit 4th-Grade Classroom Establish (Front-Row Shoulders -> Gary & Mermer!) -> Briggs Sweating!
       const u = smoothstep(T.t_setup, T.t_speedrun, t);
       if (u < 0.52) {
-        _camPos.set(lerp(0.35, -0.25, u / 0.52), 4.25, lerp(8.85, 7.35, u / 0.52));
+        _camPos.set(lerp(0.35, -0.25, u / 0.52), 4.25, lerp(9.45, 8.45, u / 0.52));
         _camLook.set(0.0, 3.35, -1.55);
       } else {
         _camPos.set(-3.15, 3.95, 7.45);
@@ -1412,14 +1412,14 @@ async function init() {
       // Shot 6: Gary & Mermer "Always Pick C!" -> Tight Live Graphite Writing Close-Up!
       const u = smoothstep(T.t_speedrun, T.t_clara_swap, t);
       if (u < 0.25) {
-        _camPos.set(-1.35, 4.05, 2.95);
+        _camPos.set(garyX + 0.55, 4.05, 2.95);
         _camLook.set(garyX, 3.65, garyZ);
       } else if (u < 0.68) {
         // LIVE PIXEL-BY-PIXEL GRAPHITE C WRITING ON DESK PAPER!
         _camPos.set(garyX + 0.35, 3.95, paperZ + 1.05);
         _camLook.set(garyX + 0.08, PAPER_Y, paperZ);
       } else {
-        _camPos.set(0.0, 4.10, 7.35);
+        _camPos.set(0.0, 4.15, 8.75);
         _camLook.set(0.0, 3.45, garyZ + 0.25);
       }
     } else if (t < T.t_shock) {
@@ -1429,7 +1429,7 @@ async function init() {
         _camPos.set(0.0, 4.45, -0.15);
         _camLook.set(0.0, 4.45, 10.17);
       } else {
-        _camPos.set(0.0, 3.65, 6.85);
+        _camPos.set(0.0, 3.70, 8.25);
         _camLook.set(0.0, 3.05, gDeskZ);
       }
     } else if (t < T.t_montage) {
@@ -1439,7 +1439,7 @@ async function init() {
         _camPos.set(0.15, 4.15, 8.65);
         _camLook.set(0.0, 3.45, 2.55);
       } else {
-        _camPos.set(0.0, 4.20, 7.65);
+        _camPos.set(0.0, 4.25, 8.95);
         _camLook.set(0.0, 3.65, garyZ + 0.20);
       }
     } else if (t < T.t_briggs_cry) {
@@ -1449,7 +1449,7 @@ async function init() {
         _camPos.set(0.0, 4.45, -0.15);
         _camLook.set(0.0, 4.45, 10.17);
       } else if (u < 0.58) {
-        _camPos.set(lerp(-0.95, 0.95, (u - 0.28) / 0.30), 4.15, 7.55);
+        _camPos.set(lerp(-0.95, 0.95, (u - 0.28) / 0.30), 4.20, 8.85);
         _camLook.set(0.0, 3.50, garyZ);
       } else {
         _camPos.set(mermerX - 0.45, 3.95, 3.05);
@@ -1472,7 +1472,7 @@ async function init() {
     } else if (t < T.t_timeskip) {
       // Shot 12: Warm Golden Nostalgic Wide Shot of Gary & Mermer Laughing Through Elementary School!
       const u = smoothstep(T.t_coasting, T.t_timeskip, t);
-      _camPos.set(lerp(-0.45, 0.45, u), 4.15, lerp(7.25, 8.65, u));
+      _camPos.set(lerp(-0.45, 0.45, u), 4.20, lerp(8.45, 9.45, u));
       _camLook.set(0.0, 3.40, garyZ + 0.25);
     } else if (t < T.t_final_rules) {
       // Shot 13: Spinning Front-Wall Clock Time-Skip -> Pulling Back as Desks Separate Into Cool Dusk!
@@ -1511,7 +1511,7 @@ async function init() {
       // Shot 17: THE TWIST FLASHBACK REVEAL — Behind the Propped Textbooks Seeing Pink Erasers & Crumbs (ZERO HEAD BLOCK!)
       const u = smoothstep(T.t_twist, T.t_mermer_whisper, t);
       if (u < 0.42) {
-        _camPos.set(0.0, 4.95, 6.65);
+        _camPos.set(0.0, 5.05, 8.25);
         _camLook.set(0.0, 2.95, gDeskZ);
       } else {
         // Clean unobstructed steep overhead view behind the upright textbook right onto Gary's scrubbing pink eraser & flying crumbs!
@@ -1616,11 +1616,24 @@ async function init() {
     return true;
   }
 
+  const _tb = new THREE.Box3();
+  function setBoxFromVisible(box, root) {
+    box.makeEmpty();
+    root.traverseVisible((o) => {
+      if (o.isMesh && o.geometry) {
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        _tb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+        box.union(_tb);
+      }
+    });
+    return box;
+  }
+
   function overlapDepth(objA, objB) {
     if (!isVisibleWorld(objA) || !isVisibleWorld(objB)) return 0;
-    _b1.setFromObject(objA);
-    _b2.setFromObject(objB);
-    if (!_b1.intersectsBox(_b2)) return 0;
+    setBoxFromVisible(_b1, objA);
+    setBoxFromVisible(_b2, objB);
+    if (_b1.isEmpty() || _b2.isEmpty() || !_b1.intersectsBox(_b2)) return 0;
     _bi.copy(_b1).intersect(_b2);
     _bi.getSize(_sz);
     return Math.min(_sz.x, _sz.y, _sz.z);
