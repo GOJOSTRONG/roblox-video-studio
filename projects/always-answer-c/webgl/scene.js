@@ -1060,14 +1060,15 @@ async function init() {
     const garyZ = -2.65;
     stGary.grp.position.set(garyX - stGary.baseX, 0, 0);
 
-    // Mermer & Mermer's desk hide cleanly during Adult Exam Hall (leaving Gary sitting truly alone!)
-    const showMermer = adultBlend < 0.5;
+    // Mermer & Mermer's desk drift outward cleanly during time-skip (widening gap = ZERO collision!) before hiding in Adult Exam Hall!
+    const showMermer = adultBlend < 0.45;
+    const mermerX = lerp(1.68, 3.80, clamp(adultBlend * 2.0, 0, 1));
+    const mermerZ = -2.65;
+    stMermer.grp.position.set(mermerX - stMermer.baseX, 0, 0);
     stMermer.grp.visible = showMermer;
     stMermer.desk.visible = showMermer;
     if (stMermer.bag) stMermer.bag.visible = showMermer;
     mermer.root.visible = showMermer;
-    const mermerX = 1.68;
-    const mermerZ = -2.65;
 
     // Front-Right classmate hides in Adult Exam Hall (keeping Briggs calmly writing far front-left!)
     stMateR.grp.visible = showMermer;
@@ -1230,11 +1231,11 @@ async function init() {
       faceMateR.update(classShock ? 'shock_dot_eyes' : 'happy_smile', t, { viseme: 'closed' });
     }
 
-    // --- MS. CLARA (STANDING AT FRONT OF CLASSROOM FACING -Z TOWARD ALL STUDENTS, GROUNDED AT FloorY = 0.0000!) ---
+    // --- MS. CLARA (STANDING AT FRONT OF CLASSROOM FACING -Z TOWARD ALL STUDENTS, SOLES LOCKED TO FloorY = 0.0000!) ---
     clara.root.position.set(-0.85, FLOOR_Y, 8.95);
     clara.root.rotation.set(0, Math.PI - 0.10, 0);
     applyR6CartoonPose(clara, 'standTeacherGrade', 'standTeacherGrade', 1, t, {
-      talkEnergy: spClara.energy, phase: 0.9,
+      talkEnergy: spClara.energy, phase: 0.9, lockFeetToFloor: true,
     });
     faceClara.update(adultBlend > 0.5 ? 'determined_glare' : 'happy_smile', t, { viseme: visClara });
 

@@ -472,7 +472,7 @@ export function applyR6CartoonPose(rig, poseNameA, poseNameB, uRaw, t, opts = {}
   const sxz = 1.0 / Math.sqrt(Math.max(0.5, sy));
   rig.root.scale.set(sxz, rig.baseScaleY * sy, sxz);
 
-  // 8. Ground-Zero Floor Guard (prevents soles from sinking into wood floor!)
+  // 8. Ground-Zero Floor Guard (prevents soles from sinking into wood floor — or locks soles flat if lockFeetToFloor!)
   if (!allowFloorSprawl && opts.enforceFloor !== false) {
     rig.root.updateMatrixWorld(true);
     let minY = Infinity;
@@ -481,7 +481,7 @@ export function applyR6CartoonPose(rig, poseNameA, poseNameB, uRaw, t, opts = {}
       const box = new THREE.Box3().setFromObject(sNode);
       if (isFinite(box.min.y)) minY = Math.min(minY, box.min.y);
     }
-    if (isFinite(minY) && minY < floorY - 0.002) {
+    if (isFinite(minY) && (opts.lockFeetToFloor || minY < floorY - 0.002)) {
       rig.root.position.y += (floorY - minY);
     }
   }
