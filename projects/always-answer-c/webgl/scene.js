@@ -828,9 +828,9 @@ async function init() {
   chalkMesh.rotation.y = Math.PI;
   scene.add(chalkMesh);
 
-  // Teacher Podium + Globe + Red Apple grounded at FloorY = 0.0000 at Front of Classroom facing -Z!
+  // Teacher Podium + Globe + Red Apple grounded at FloorY = 0.0000 at Front of Classroom facing -Z (Z = +9.25 -> behind reverse cameras!)
   const podium = cloneProp(gPodium.scene, true);
-  podium.position.set(-2.35, FLOOR_Y, 8.85);
+  podium.position.set(-2.35, FLOOR_Y, 9.25);
   podium.rotation.y = Math.PI;
   scene.add(podium);
 
@@ -857,10 +857,10 @@ async function init() {
   }
 
   // Authentic Two-Row Classroom Layout Facing Front (+Z):
-  //   - Back Row (Seatmates Gary -2.35 & Mermer +2.35 -> 0.98m sleeve-to-sleeve air gap = ZERO arm overlap!)
+  //   - Back Row (Seatmates Gary -2.18 & Mermer +2.18 -> 0.64m sleeve-to-sleeve gap = ZERO arm overlap + comfortable 9:16 margins!)
   //   - Front Row (Briggs Left, Classmate R Right — open center aisle gives unobstructed sightlines to Gary & Mermer!)
-  const stGary   = spawnDeskStation(-2.35, -2.65, true, -1); // Desk X: [-3.90..-0.80], Z: [-2.01..-0.45], Bag X: -4.79
-  const stMermer = spawnDeskStation( 2.35, -2.65, true,  1); // Desk X: [+0.80..+3.90], Z: [-2.01..-0.45], Bag X: +4.79
+  const stGary   = spawnDeskStation(-2.18, -2.65, true, -1); // Desk X: [-3.73..-0.63], Z: [-2.01..-0.45], Bag X: -4.62
+  const stMermer = spawnDeskStation( 2.18, -2.65, true,  1); // Desk X: [+0.63..+3.73], Z: [-2.01..-0.45], Bag X: +4.62
   const stBriggs = spawnDeskStation(-3.95,  2.55, false);    // Desk X: [-5.50..-2.40], Z: [+3.19..+4.75]
   const stMateR  = spawnDeskStation( 3.95,  2.55, false);    // Desk X: [+2.40..+5.50], Z: [+3.19..+4.75]
 
@@ -1055,14 +1055,14 @@ async function init() {
       chalkMat.needsUpdate = true;
     }
 
-    // 5. Dynamic Desk Positions (Back-Row Seatmates Gary -2.35 / Mermer +2.35 @ Z=-2.65 -> Adult Exam Gary alone at X=0.0!)
-    const garyX = lerp(-2.35, 0.0, adultBlend);
+    // 5. Dynamic Desk Positions (Back-Row Seatmates Gary -2.18 / Mermer +2.18 @ Z=-2.65 -> Adult Exam Gary alone at X=0.0!)
+    const garyX = lerp(-2.18, 0.0, adultBlend);
     const garyZ = -2.65;
     stGary.grp.position.set(garyX - stGary.baseX, 0, 0);
 
     // Mermer & Mermer's desk drift outward cleanly during time-skip (widening gap = ZERO collision!) before hiding in Adult Exam Hall!
     const showMermer = adultBlend < 0.45;
-    const mermerX = lerp(2.35, 4.40, clamp(adultBlend * 2.0, 0, 1));
+    const mermerX = lerp(2.18, 4.30, clamp(adultBlend * 2.0, 0, 1));
     const mermerZ = -2.65;
     stMermer.grp.position.set(mermerX - stMermer.baseX, 0, 0);
     stMermer.grp.visible = showMermer;
@@ -1235,8 +1235,8 @@ async function init() {
       faceMateR.update(classShock ? 'shock_dot_eyes' : 'happy_smile', t, { viseme: 'closed' });
     }
 
-    // --- MS. CLARA (STANDING AT FRONT OF CLASSROOM FACING -Z TOWARD ALL STUDENTS, SOLES LOCKED TO FloorY = 0.0000!) ---
-    clara.root.position.set(0.45, FLOOR_Y, 8.75);
+    // --- MS. CLARA (STANDING AT FRONT OF CLASSROOM Z=+9.30 FACING -Z -> ALWAYS BEHIND ALL REVERSE CAMERAS AT Z<=7.90!) ---
+    clara.root.position.set(0.45, FLOOR_Y, 9.30);
     clara.root.rotation.set(0, Math.PI + 0.08, 0);
     applyR6CartoonPose(clara, 'standTeacherGrade', 'standTeacherGrade', 1, t, {
       talkEnergy: spClara.energy, phase: 0.9, lockFeetToFloor: true,
@@ -1390,8 +1390,8 @@ async function init() {
         _camPos.set(-3.10, 3.90, 7.60);
         _camLook.set(-3.95, 3.45, 2.55);
       } else if (hu < 0.76) {
-        // Cut 3: Gary & Mermer Back-Row Smug Two-Shot (Full Heads & Desks inside 9:16!)
-        _camPos.set(0.0, 4.15, 8.65);
+        // Cut 3: Gary & Mermer Back-Row Smug Two-Shot (Z=+7.75 -> 1.55m IN FRONT of Ms. Clara, ZERO photobomb!)
+        _camPos.set(0.0, 4.10, 7.75);
         _camLook.set(0.0, 3.35, garyZ + 0.25);
       } else {
         // Cut 4: Cool Dusk Exam Hall Flash-Forward!
@@ -1399,10 +1399,10 @@ async function init() {
         _camLook.set(0.0, 2.85, gDeskZ);
       }
     } else if (t < T.t_speedrun) {
-      // Shot 5: Wide Sunlit 4th-Grade Classroom Establish (Front-Row Shoulders -> Gary & Mermer!) -> Briggs Sweating!
+      // Shot 5: Wide Sunlit 4th-Grade Classroom Establish (Z=+7.85..+7.25 -> strictly clear of Ms. Clara at Z=+9.30!) -> Briggs Sweating!
       const u = smoothstep(T.t_setup, T.t_speedrun, t);
       if (u < 0.52) {
-        _camPos.set(lerp(0.35, -0.25, u / 0.52), 4.25, lerp(9.45, 8.45, u / 0.52));
+        _camPos.set(lerp(0.30, -0.20, u / 0.52), 4.20, lerp(7.85, 7.25, u / 0.52));
         _camLook.set(0.0, 3.35, -1.55);
       } else {
         _camPos.set(-3.15, 3.95, 7.45);
@@ -1419,7 +1419,7 @@ async function init() {
         _camPos.set(garyX + 0.35, 3.95, paperZ + 1.05);
         _camLook.set(garyX + 0.08, PAPER_Y, paperZ);
       } else {
-        _camPos.set(0.0, 4.15, 8.75);
+        _camPos.set(0.0, 4.10, 7.75);
         _camLook.set(0.0, 3.45, garyZ + 0.25);
       }
     } else if (t < T.t_shock) {
@@ -1429,17 +1429,17 @@ async function init() {
         _camPos.set(0.0, 4.45, -0.15);
         _camLook.set(0.0, 4.45, 10.17);
       } else {
-        _camPos.set(0.0, 3.70, 8.25);
+        _camPos.set(0.0, 3.70, 7.45);
         _camLook.set(0.0, 3.05, gDeskZ);
       }
     } else if (t < T.t_montage) {
-      // Shot 8: Wide Front-Row Shocked Classmates -> Gary & Mermer Proudly Waving 10/10!
+      // Shot 8: Wide Front-Row Shocked Classmates -> Gary & Mermer Proudly Waving 10/10 (ZERO Clara photobomb!)
       const u = smoothstep(T.t_shock, T.t_montage, t);
       if (u < 0.52) {
-        _camPos.set(0.15, 4.15, 8.65);
+        _camPos.set(0.0, 4.15, 7.75);
         _camLook.set(0.0, 3.45, 2.55);
       } else {
-        _camPos.set(0.0, 4.25, 8.95);
+        _camPos.set(0.0, 4.20, 7.85);
         _camLook.set(0.0, 3.65, garyZ + 0.20);
       }
     } else if (t < T.t_briggs_cry) {
@@ -1449,7 +1449,7 @@ async function init() {
         _camPos.set(0.0, 4.45, -0.15);
         _camLook.set(0.0, 4.45, 10.17);
       } else if (u < 0.58) {
-        _camPos.set(lerp(-0.95, 0.95, (u - 0.28) / 0.30), 4.20, 8.85);
+        _camPos.set(lerp(-0.75, 0.75, (u - 0.28) / 0.30), 4.15, 7.80);
         _camLook.set(0.0, 3.50, garyZ);
       } else {
         _camPos.set(mermerX - 0.45, 3.95, 3.05);
@@ -1470,9 +1470,9 @@ async function init() {
       _camPos.set(mermerX - 0.45, 3.95, 2.95);
       _camLook.set(mermerX, 3.65, mermerZ);
     } else if (t < T.t_timeskip) {
-      // Shot 12: Warm Golden Nostalgic Wide Shot of Gary & Mermer Laughing Through Elementary School!
+      // Shot 12: Warm Golden Nostalgic Wide Shot of Gary & Mermer Laughing (Z=+7.25..+7.85 -> 100% clear of Ms. Clara!)
       const u = smoothstep(T.t_coasting, T.t_timeskip, t);
-      _camPos.set(lerp(-0.45, 0.45, u), 4.20, lerp(8.45, 9.45, u));
+      _camPos.set(lerp(-0.35, 0.35, u), 4.15, lerp(7.25, 7.85, u));
       _camLook.set(0.0, 3.40, garyZ + 0.25);
     } else if (t < T.t_final_rules) {
       // Shot 13: Spinning Front-Wall Clock Time-Skip -> Pulling Back as Desks Separate Into Cool Dusk!
@@ -1508,10 +1508,10 @@ async function init() {
       _camPos.set(0.0, 3.80, lerp(2.05, 1.35, u));
       _camLook.set(0.0, 3.70, garyZ);
     } else if (t < T.t_mermer_whisper) {
-      // Shot 17: THE TWIST FLASHBACK REVEAL — Behind the Propped Textbooks Seeing Pink Erasers & Crumbs (ZERO HEAD BLOCK!)
+      // Shot 17: THE TWIST FLASHBACK REVEAL — Behind the Propped Textbooks Seeing Pink Erasers & Crumbs (ZERO CLARA PHOTOBOMB!)
       const u = smoothstep(T.t_twist, T.t_mermer_whisper, t);
       if (u < 0.42) {
-        _camPos.set(0.0, 5.05, 8.25);
+        _camPos.set(0.0, 4.95, 7.45);
         _camLook.set(0.0, 2.95, gDeskZ);
       } else {
         // Clean unobstructed steep overhead view behind the upright textbook right onto Gary's scrubbing pink eraser & flying crumbs!
@@ -1644,9 +1644,12 @@ async function init() {
     scene.updateMatrixWorld(true);
     const issues = [];
 
-    // 1. Camera inside classroom bounds (X in (-6.9..+6.9), Z in (-5.2..+10.0))
+    // 1. Camera inside classroom bounds & ZERO Clara foreground lens-blocking on reverse shots!
     if (Math.abs(camera.position.x) >= 6.9 || camera.position.z <= -5.2 || camera.position.z >= 10.0) {
       issues.push(`camOutOfBounds(${camera.position.x.toFixed(1)},${camera.position.z.toFixed(1)})`);
+    }
+    if (_camLook.z < camera.position.z && camera.position.z > clara.root.position.z - 1.1) {
+      issues.push(`claraPhotobombLens(camZ=${camera.position.z.toFixed(2)},claraZ=${clara.root.position.z.toFixed(2)})`);
     }
     // 2. Floor grounding check (Ms. Clara, Podium, ALL active Desks, Chairs & Backpacks!)
     for (const [nm, obj] of [

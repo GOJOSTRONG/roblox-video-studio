@@ -233,9 +233,9 @@ def export_briggs_school():
     gb.add_node(f"{name}_SpecR", parent=head, mesh_idx=rim_g, translation=( 0.27, 0.66, 0.68), rotation_euler=(math.pi * 0.5, 0.0, 0.0))
     gb.add_node(f"{name}_SpecBridge", parent=head, mesh_idx=gb.add_mesh(f"{name}_Brdg", make_beveled_box(0.18, 0.04, 0.04, 0.01, 1), m_gold), translation=(0.0, 0.67, 0.68))
 
-    # Neat dark side-part anime hair w/ full box-contoured liner & zero forehead corner gaps!
+    # Neat dark side-part anime hair w/ clean contoured scalp liner tucked seamlessly under ribbons!
     hair = gb.add_node(f"{name}_Hair", parent=head)
-    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_CapG", make_box_contoured_hair_liner(hx=0.755, hy_top=0.72, hz=0.725), m_liner), translation=(0.0, 0.58, 0.00))
+    gb.add_node(f"{name}_ScalpCap", parent=hair, mesh_idx=gb.add_mesh(f"{name}_CapG", make_box_contoured_hair_liner(hx=0.745, hy_top=0.68, hz=0.695), m_liner), translation=(0.0, 0.68, -0.04))
     part = (0.14, 1.46, 0.08)
     for lname, pts, tw, ws in [
         ("L1", [(*part, 1.74), (-0.22, 1.47, 0.26, 1.88), (-0.62, 1.28, 0.34, 1.62), (-0.78, 0.88, 0.30, 0.92), (-0.74, 0.48, 0.22, 0.14)], 0.16, 1.58),
