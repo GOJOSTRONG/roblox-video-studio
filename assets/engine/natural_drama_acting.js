@@ -162,13 +162,13 @@ export const DRAMA_POSES = {
     shLX: -1.02, shLZ: -0.22, shRX: -0.96, shRZ: 0.22,
     hipLX: 0.02, hipLZ: -0.04, hipRX: -0.02, hipRZ: 0.04,
   },
-  // Young Gary curled sleeping peacefully on his side in bed clutching Grandma's unplugged bulbs!
+  // Young Gary curled sleeping peacefully in bed clutching Grandma's unplugged bulbs!
   childSleepCurled: {
     pelvisY: 0.0, pelvisX: 0.0, pelvisZ: 0.0,
-    torsoX: 0.14, torsoY: 0.0, torsoZ: 0.04,
-    headX: 0.10, headY: 0.12, headZ: 0.16,
-    shLX: -0.92, shLZ: -0.12, shRX: -1.02, shRZ: 0.10,
-    hipLX: -0.52, hipLZ: -0.06, hipRX: -0.38, hipRZ: 0.06,
+    torsoX: 0.06, torsoY: 0.0, torsoZ: 0.0,
+    headX: 0.04, headY: 0.26, headZ: -0.12,
+    shLX: -1.10, shLZ: 0.24, shRX: -1.14, shRZ: -0.24,
+    hipLX: -0.18, hipLZ: -0.04, hipRX: -0.12, hipRZ: 0.04,
   },
 };
 
