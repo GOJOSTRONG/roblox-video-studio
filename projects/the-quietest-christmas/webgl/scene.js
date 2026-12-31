@@ -1825,11 +1825,11 @@ async function init() {
       _camPos.set(lerp(0.25, -0.25, u), lerp(3.95, 3.70, u), lerp(7.85, 7.05, u));
       _camLook.set(-0.20, 3.15, -1.45);
     } else if (t < tMem0) {
-      // Act 1 Opening: Front-3/4 child-level glide watching 7-year-old Gary tiptoe eagerly in wool socks!
+      // Act 1 Opening: Front-3/4 child-level glide watching 7-year-old Gary tiptoe eagerly (cleanly left of white tree!)
       const u = smoothstep(T.t_wake_memory, tMem0, t);
       camFov = 48;
-      _camPos.set(lerp(2.65, 3.05, u), 2.85, lerp(-3.45, -4.25, u));
-      _camLook.set(gary.root.position.x, 2.80, gary.root.position.z);
+      _camPos.set(lerp(-1.25, -0.85, u), 2.75, lerp(-2.45, -3.45, u));
+      _camLook.set(gary.root.position.x, 2.75, gary.root.position.z);
     } else if (t < T.t_mira_photo) {
       // Act 1 Present: Towering cold automated white tree + midnight boxes -> full silent living room!
       const u = smoothstep(T.t_silent_room, T.t_mira_photo, t);
