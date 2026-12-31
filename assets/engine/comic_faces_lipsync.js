@@ -796,8 +796,8 @@ export function drawComicFace(ctx, charKey, expr, t, opts = {}) {
     drawWaterfallTears(ctx, 338, 248, t, 1);
   }
 
-  // 4. Deterministic natural periodic blink (disabled on shock/crying/joy/strain/roar/sleeping)
-  const noBlink = ['shock_dot_eyes', 'panic_sweat', 'crying_waterfall', 'joy_closed_eyes', 'strain_x_eyes', 'dizzy_spiral', 'battle_roar', 'sleep_tear'].includes(expr);
+  // 4. Deterministic natural periodic blink (disabled on shock/crying/joy/strain/roar/sleeping/forced photo smile)
+  const noBlink = ['shock_dot_eyes', 'panic_sweat', 'crying_waterfall', 'joy_closed_eyes', 'strain_x_eyes', 'dizzy_spiral', 'battle_roar', 'sleep_tear', 'forced_photo_smile'].includes(expr);
   const blinkCycle = (t + blinkPhase) % 3.6;
   const isBlinking = !noBlink && blinkCycle > 3.44 && blinkCycle < 3.56;
 

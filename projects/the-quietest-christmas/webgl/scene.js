@@ -872,16 +872,16 @@ async function init() {
   });
   roomModern.add(snowSwarm.mesh);
 
-  // Aura-Reel Rule #21: Subtle floating air dust motes indoors in EVERY shot (makes slow-mo visible!)
+  // Aura-Reel Rule #21: Subtle delicate floating air dust motes indoors in EVERY shot (makes slow-mo visible!)
   const indoorDust = createInstancedParticleField({
     count: 95,
     style: 'dustMotes',
     color: '#cbe2ff',
     area: [11.0, 5.5, 11.0],
     origin: [0.0, 2.8, -0.8],
-    size: 0.068,
+    size: 0.042,
     speed: 0.34,
-    opacity: 0.58,
+    opacity: 0.50,
   });
   roomModern.add(indoorDust.mesh);
 
@@ -957,7 +957,7 @@ async function init() {
   laptopScreen.position.set(-3.30, TABLE_TOP_Y + 0.38, 2.72 - 0.422);
   laptopScreen.rotation.x = 0.30;
   roomModern.add(laptopScreen);
-  laptopGlowLight.position.set(-3.30, TABLE_TOP_Y + 0.65, 3.12);
+  laptopGlowLight.position.set(-3.30, TABLE_TOP_Y + 1.15, 3.05);
 
   // Cold Coffee Mug beside Laptop + Takeout Dinner Container w/ Organically Sculpted Mashed-Potato House!
   const coffeeMug = new THREE.Mesh(
@@ -1272,9 +1272,9 @@ async function init() {
     color: '#b8d8ff',
     area: [7.5, 4.5, 7.5],
     origin: [-0.2, 2.4, -1.6],
-    size: 0.065,
+    size: 0.042,
     speed: 0.22,
-    opacity: 0.55,
+    opacity: 0.48,
   });
   roomBedroom.add(bedroomDust.mesh);
 
@@ -1480,12 +1480,12 @@ async function init() {
       snowSwarm.update(worldTime);
       indoorDust.update(worldTime);
 
-      // Practical cold blue screen lights! (Off at 6:00 AM before anyone else wakes up!)
+      // Practical cold blue screen lights! (Restrained intensity so white shirts & lapels stay crisp without blowout!)
       const isSixAmAlone = t >= T.t_wake_memory && t < tMem0;
-      const lapOn = !isSixAmAlone && !(t >= T.t_night_find + 4.8);
-      laptopGlowLight.intensity = lapOn ? (3.5 + Math.sin(worldTime * 6.0) * 0.24) : 0.0;
-      phoneGlowLight.intensity = isSixAmAlone ? 0.0 : (3.0 + Math.sin(worldTime * 4.5) * 0.20);
-      phoneGlowLight.position.set(4.10, 2.35, 2.35);
+      const lapOn = !isSixAmAlone && !(t >= T.t_night_find + 7.6);
+      laptopGlowLight.intensity = lapOn ? (1.45 + Math.sin(worldTime * 6.0) * 0.14) : 0.0;
+      phoneGlowLight.intensity = isSixAmAlone ? 0.0 : (1.25 + Math.sin(worldTime * 4.5) * 0.12);
+      phoneGlowLight.position.set(3.85, 3.65, 2.35);
     }
 
     // 3-Click Camera Flash Optical Wash & Bloom Pulse (Aura-Reel pulse style!)
@@ -1580,14 +1580,15 @@ async function init() {
       const huHook = clamp(t / Math.max(1e-4, T.t_wake_memory), 0, 1);
 
       // --- DAD TOM AT WALNUT DINING TABLE (or kneeling / frozen reading note!) ---
-      const tomKneel = (t >= T.t_night_find + 5.8 && t < T.t_drop_start) || (inHook && huHook >= 0.76);
+      const nightLinU = clamp((t - T.t_night_find) / Math.max(1e-4, T.t_drop_start - T.t_night_find), 0, 1);
+      const tomKneel = (t >= T.t_night_find && t < T.t_drop_start && nightLinU >= 0.62) || (inHook && huHook >= 0.76);
       const tomRead = t >= T.t_drop_start && t < T.t_bedroom_reveal + 2.8;
 
       if (tomKneel) {
         // Kneeling cleanly left of tree skirt reaching RIGHT toward cookie & folded green-crayon note!
-        tom.root.position.set(0.35, FLOOR_Y, -4.65);
-        tom.root.rotation.set(0, 1.50, 0);
-        const kneelU = inHook ? 1.0 : smoothstep(T.t_night_find + 5.8, T.t_night_find + 6.9, t);
+        tom.root.position.set(-0.20, FLOOR_Y, -4.55);
+        tom.root.rotation.set(0, 1.38, 0);
+        const kneelU = inHook ? 1.0 : smoothstep(0.62, 0.74, nightLinU);
         applyNaturalDramaPose(tom, 'standCalm', 'kneelPickNote', kneelU, t, {
           baseScale: 1.0, lockFeetToFloor: false, enforceFloor: true,
         });
@@ -1612,13 +1613,13 @@ async function init() {
         // Seated at Dining Table typing urgent holiday emails (exact 0.17m chest clearance at Z=4.02!)
         tom.root.position.set(-3.30, FLOOR_Y, 4.02);
         tom.root.rotation.set(0, Math.PI, 0);
-        const rubEyes = t >= T.t_night_find + 2.6 && t < T.t_night_find + 5.8;
-        const typing = !rubEyes && !(t >= T.t_night_find + 4.8);
+        const rubEyes = t >= T.t_night_find && nightLinU >= 0.34 && nightLinU < 0.62;
+        const typing = !rubEyes && !(t >= T.t_night_find + 7.6);
         applyNaturalDramaPose(
           tom,
           rubEyes ? 'sitTableTyping' : 'sitTableTyping',
           rubEyes ? 'sitTableRubEyes' : 'sitTableTyping',
-          rubEyes ? smoothstep(T.t_night_find + 2.6, T.t_night_find + 3.4, t) : 1,
+          rubEyes ? smoothstep(0.34, 0.44, nightLinU) : 1,
           t,
           {
             baseScale: 1.0,
@@ -1685,13 +1686,13 @@ async function init() {
           faceGary.update(dropped ? 'quiet_hurt' : 'forced_photo_smile', t, { lookY: dropped ? 0.35 : 0.0 });
           tabletBoxHeld.visible = true;
           tabletBoxHeld.scale.setScalar(0.72);
-          tabletBoxHeld.position.set(1.06, lerp(2.05, 1.42, dropped ? dU : 0.0), -1.42);
+          tabletBoxHeld.position.set(1.12, lerp(2.26, 1.58, dropped ? dU : 0.0), -1.16);
           tabletBoxHeld.rotation.set(0, 0.28, 0);
         } else {
           // Hook Clips 3-4: Tiny Gary sitting by frosted window beside Marmalade + Dad picking up note
           tabletBoxFloor.visible = true;
           gary.root.position.set(-4.65, FLOOR_Y, -1.35);
-          gary.root.rotation.set(0, -1.48, 0);
+          gary.root.rotation.set(0, -1.12, 0);
           applyNaturalDramaPose(gary, 'childSitRugWindow', 'childSitRugWindow', 1, t, {
             baseScale: GARY_CHILD_SCALE, enforceFloor: false,
           });
@@ -1733,7 +1734,7 @@ async function init() {
         if (dropU < 0.85) {
           tabletBoxHeld.visible = true;
           tabletBoxHeld.scale.setScalar(0.72);
-          tabletBoxHeld.position.set(1.06, lerp(2.05, 1.42, dropU), -1.42);
+          tabletBoxHeld.position.set(1.12, lerp(2.26, 1.58, dropU), -1.16);
           tabletBoxHeld.rotation.set(0, 0.28, 0);
         } else {
           tabletBoxFloor.visible = true;
@@ -1742,7 +1743,7 @@ async function init() {
         // Sitting quietly on rug beside Marmalade looking out frosty snowy window (+ Clue 2 keepsake box!)
         tabletBoxFloor.visible = true;
         gary.root.position.set(-4.65, FLOOR_Y, -1.35);
-        gary.root.rotation.set(0, -1.48, 0);
+        gary.root.rotation.set(0, -1.12, 0);
         applyNaturalDramaPose(gary, 'childSitRugWindow', 'childSitRugWindow', 1, t, {
           baseScale: GARY_CHILD_SCALE, enforceFloor: false,
         });
@@ -1811,11 +1812,11 @@ async function init() {
         _camPos.set(lerp(-0.2, 0.5, u), 4.15, lerp(7.6, 6.8, u));
         _camLook.set(0.2, 2.75, -1.5);
       } else {
-        // Clip 4: Unobstructed side-profile tease — Dad Tom kneeling reaching for cookie & folded note!
+        // Clip 4: Wide unobstructed side-profile tease — Dad Tom kneeling left + cookie & folded note on white tree skirt!
         const u = (hu - 0.76) / 0.24;
-        camFov = 46;
-        _camPos.set(lerp(1.45, 1.65, u), lerp(2.45, 1.95, u), lerp(-0.85, -1.45, u));
-        _camLook.set(1.55, 0.75, -4.65);
+        camFov = 50;
+        _camPos.set(lerp(-0.65, -0.15, u), lerp(3.15, 2.75, u), lerp(1.25, 0.35, u));
+        _camLook.set(1.55, 1.35, -4.55);
       }
     } else if (inGrandmaMem) {
       // Grandma Pearl's Warm Golden Kitchen Flashback (BOTH Grandma Pearl & Young Gary + glowing bulbs 100% in frame!)
@@ -1883,27 +1884,27 @@ async function init() {
       _camPos.set(lerp(1.95, 1.65, u), 3.45, lerp(2.45, 1.85, u));
       _camLook.set(0.88, 3.25, -2.15);
     } else if (t < T.t_gary_ask) {
-      // Frosted Snowy Window: 3/4 side-profile of Gary & Marmalade + falling 3D snow -> Clue 2 keepsake box!
-      const u = smoothstep(T.t_window_snow, T.t_gary_ask, t);
+      // Frosted Snowy Window: Clean unobstructed 3/4 profile of Gary & Marmalade + snow -> Clue 2 keepsake box!
+      const u = clamp((t - T.t_window_snow) / Math.max(1e-4, T.t_gary_ask - T.t_window_snow), 0, 1);
       if (u < 0.58) {
         const u1 = u / 0.58;
-        camFov = 50;
-        _camPos.set(lerp(-0.35, -0.95, u1), lerp(3.05, 2.85, u1), lerp(3.65, 2.95, u1));
+        camFov = 52;
+        _camPos.set(lerp(-0.45, -1.15, u1), lerp(3.15, 2.95, u1), lerp(0.45, -0.05, u1));
         _camLook.set(-5.15, 2.35, -1.65);
       } else {
         const u2 = (u - 0.58) / 0.42;
-        camFov = 44;
-        _camPos.set(lerp(-2.25, -2.85, u2), 2.35, lerp(-0.35, -0.95, u2));
-        _camLook.set(-5.25, 0.55, -3.10);
+        camFov = 46;
+        _camPos.set(lerp(-2.05, -2.65, u2), 2.65, lerp(-2.55, -2.85, u2));
+        _camLook.set(-5.25, 0.55, -3.15);
       }
     } else if (t < T.t_dinner_lie) {
-      // Emotional two-shot: Gary shyly holding blue puzzle box + Dad Tom typing -> Dad portrait "Give me five minutes"
-      const u = smoothstep(T.t_gary_ask, T.t_dinner_lie, t);
+      // Full emotional two-shot: Gary shyly holding blue puzzle box + Dad Tom typing -> Dad portrait "Give me five minutes"
+      const u = clamp((t - T.t_gary_ask) / Math.max(1e-4, T.t_dinner_lie - T.t_gary_ask), 0, 1);
       if (u < 0.46) {
         const u1 = u / 0.46;
-        camFov = 52;
-        _camPos.set(lerp(-0.85, -1.15, u1), 3.85, lerp(-3.65, -2.85, u1));
-        _camLook.set(-1.15, 3.35, 3.75);
+        camFov = 54;
+        _camPos.set(lerp(-1.15, -1.35, u1), 3.95, lerp(-5.85, -5.05, u1));
+        _camLook.set(-1.25, 3.35, 3.80);
       } else {
         const u2 = (u - 0.46) / 0.54;
         camFov = 44;
@@ -1912,7 +1913,7 @@ async function init() {
       }
     } else if (t < T.t_night_find) {
       // Dusk Dinner Beat: Unobstructed left-side macro insert of mashed-potato house -> tender portrait of Gary nodding yes!
-      const u = smoothstep(T.t_dinner_lie, T.t_night_find, t);
+      const u = clamp((t - T.t_dinner_lie) / Math.max(1e-4, T.t_night_find - T.t_dinner_lie), 0, 1);
       if (u < 0.65) {
         const u1 = u / 0.65;
         camFov = 42;
@@ -1925,8 +1926,8 @@ async function init() {
         _camLook.set(-4.65, 3.30, 0.15);
       }
     } else if (t < T.t_drop_start) {
-      // 9:00 PM Exhaustion: Sleeping Mom Mira -> Weary Dad Tom rubbing eyes -> Unobstructed Clue 3 note discovery!
-      const u = smoothstep(T.t_night_find, T.t_drop_start, t);
+      // 9:00 PM Exhaustion: Sleeping Mom Mira -> Weary Dad Tom rubbing eyes -> Wide unobstructed Clue 3 note discovery!
+      const u = clamp((t - T.t_night_find) / Math.max(1e-4, T.t_drop_start - T.t_night_find), 0, 1);
       if (u < 0.34) {
         const u1 = u / 0.34;
         camFov = 46;
@@ -1939,9 +1940,9 @@ async function init() {
         _camLook.set(-3.30, 3.85, 3.95);
       } else {
         const u3 = (u - 0.62) / 0.38;
-        camFov = 46;
-        _camPos.set(lerp(1.45, 1.65, u3), lerp(2.45, 1.95, u3), lerp(-0.75, -1.45, u3));
-        _camLook.set(1.55, 0.85, -4.65);
+        camFov = 50;
+        _camPos.set(lerp(-0.65, -0.15, u3), lerp(3.15, 2.75, u3), lerp(1.25, 0.35, u3));
+        _camLook.set(1.55, 1.35, -4.55);
       }
     } else if (t < T.t_drop_end) {
       // EXACT 0.78s DEAD SILENCE VACUUM: Slow-mo float push onto Dad Tom unfolding double-ply green-crayon note!
@@ -1984,18 +1985,19 @@ async function init() {
         _camLook.set(-2.35, 0.22, 1.55);
       }
     } else {
-      // HEARTBREAKING CLOSING MOONLIGHT HOLD: Tender portrait of sleeping Gary on pillow hugging dark bulbs -> Poetic Crane Hold!
-      const u = smoothstep(T.t_ending_lights, dur, t);
+      // HEARTBREAKING CLOSING MOONLIGHT HOLD: Tender portrait of sleeping Gary + dark bulbs -> Unobstructed Left-Front Crane Hold!
+      const u = clamp((t - T.t_ending_lights) / Math.max(1e-4, dur - T.t_ending_lights), 0, 1);
       if (u < 0.52) {
         const u1 = u / 0.52;
-        camFov = 44;
-        _camPos.set(lerp(2.45, 1.85, u1), lerp(4.45, 3.85, u1), lerp(-1.65, -2.25, u1));
-        _camLook.set(0.0, 1.55, -2.80);
+        camFov = 46;
+        _camPos.set(lerp(2.65, 2.25, u1), lerp(4.65, 4.35, u1), lerp(-0.85, -1.45, u1));
+        _camLook.set(0.0, 1.55, -2.55);
       } else {
+        // Pull smoothly up & left-front (completely clear of Dad Tom in the right doorway!)
         const u2 = (u - 0.52) / 0.48;
-        camFov = lerp(44, 48, u2);
-        _camPos.set(lerp(1.85, 3.45, u2), lerp(3.85, 5.15, u2), lerp(-2.25, 2.55, u2));
-        _camLook.set(0.0, 1.55, -1.95);
+        camFov = lerp(46, 50, u2);
+        _camPos.set(lerp(-2.15, -2.85, u2), lerp(4.65, 5.25, u2), lerp(1.65, 2.75, u2));
+        _camLook.set(0.25, 1.65, -1.85);
       }
     }
 
@@ -2174,8 +2176,8 @@ async function init() {
       ['22_potato_house_squished', T.t_dinner_lie + 6.8],
       ['23_gary_quiet_dinner', T.t_dinner_lie + 11.5],
       ['24_mira_asleep_phone', T.t_night_find + 2.0],
-      ['25_tom_rubs_tired_eyes', T.t_night_find + 4.5],
-      ['26_clue3_note_cookie_find', T.t_night_find + 9.8],
+      ['25_tom_rubs_tired_eyes', T.t_night_find + 6.3],
+      ['26_clue3_note_cookie_find', T.t_night_find + 10.5],
       ['27_silence_unfold_note', T.t_drop_start + 0.40],
     ],
     act4: [
