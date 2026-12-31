@@ -367,8 +367,8 @@ def bake_fireplace_mantel(bake_res, bake_samples, out_dir, qc_dir):
     clear_scene()
     parts = []
 
-    m_slate = make_stone_marble_mat("FP_DarkSlate", (46, 52, 64), (24, 28, 36), roughness=0.54)
-    m_hearth = make_stone_marble_mat("FP_Hearth", (62, 68, 82), (34, 38, 48), roughness=0.46)
+    m_slate = make_stone_marble_mat("FP_DarkSlate", (46, 52, 64), roughness=0.54)
+    m_hearth = make_stone_marble_mat("FP_Hearth", (62, 68, 82), roughness=0.46)
     m_walnut = make_wood_mat("FP_WalnutShelf", (88, 56, 34), roughness=0.38)
     m_inside = make_procedural_pbr_mat("FP_DarkBox", (16, 18, 22), (8, 10, 12), (32, 34, 40), roughness=0.90)
     m_sock_r = make_fabric_mat("FP_SockRed", (178, 44, 52), roughness=0.88)
