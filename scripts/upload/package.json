@@ -1,0 +1,10 @@
+{
+  "name": "purrfect-squad-uploaders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secret-free YouTube Data API v3 & Meta Graph API v22.0 uploaders for GitHub Actions",
+  "dependencies": {
+    "googleapis": "^191.0.0"
+  }
+}

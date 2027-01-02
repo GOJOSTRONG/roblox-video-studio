@@ -1,0 +1,286 @@
+name: Publish Social (YT / FB / IG)
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Video / Reel title (max 100 chars for YouTube)"
+        required: true
+        type: string
+      description:
+        description: "Description / caption (defaults to title if empty)"
+        required: false
+        type: string
+        default: ""
+      ig_caption:
+        description: "Optional Instagram caption override (defaults to description or title)"
+        required: false
+        type: string
+        default: ""
+      tags:
+        description: "Comma-separated YouTube tags (e.g. roblox,shorts,fyp)"
+        required: false
+        type: string
+        default: "roblox,shorts,fyp"
+      comment:
+        description: "Optional single trivia creator comment (posted to FB & IG)"
+        required: false
+        type: string
+        default: ""
+      platforms:
+        description: "Platforms to publish: all, or comma-separated subset (yt,fb,ig)"
+        required: false
+        type: string
+        default: "all"
+      yt_privacy:
+        description: "YouTube privacy status"
+        required: false
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+        default: "private"
+      source_run_id:
+        description: "GitHub Actions run ID containing the rendered MP4 artifact"
+        required: false
+        type: string
+        default: ""
+      artifact_name:
+        description: "Artifact name inside source_run_id (optional; auto-picks MP4 if blank)"
+        required: false
+        type: string
+        default: ""
+      video_url:
+        description: "Alternative: direct HTTPS MP4 URL"
+        required: false
+        type: string
+        default: ""
+      repo_video_path:
+        description: "Alternative: path to an MP4 inside this repo"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: publish-social
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_STAGE_REPO: ${{ github.repository }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install uploader dependency & ensure ffmpeg
+        run: |
+          npm --prefix scripts/upload install --no-audit --no-fund
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Resolve video file
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          ARTIFACT_NAME: ${{ inputs.artifact_name }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          REPO_VIDEO_PATH: ${{ inputs.repo_video_path }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/publish && mkdir -p /tmp/publish/dl
+
+          if [ -n "$REPO_VIDEO_PATH" ]; then
+            if [ ! -f "$REPO_VIDEO_PATH" ]; then
+              echo "::error::repo_video_path not found: $REPO_VIDEO_PATH"
+              exit 1
+            fi
+            cp "$REPO_VIDEO_PATH" /tmp/publish/master.mp4
+          elif [ -n "$VIDEO_URL" ]; then
+            curl -fSL --http1.1 -o /tmp/publish/master.mp4 "$VIDEO_URL"
+          elif [ -n "$SOURCE_RUN_ID" ]; then
+            if [ -n "$ARTIFACT_NAME" ]; then
+              gh run download "$SOURCE_RUN_ID" -R "$GITHUB_REPOSITORY" -n "$ARTIFACT_NAME" -D /tmp/publish/dl
+            else
+              gh run download "$SOURCE_RUN_ID" -R "$GITHUB_REPOSITORY" -D /tmp/publish/dl
+            fi
+            FOUND="$(find /tmp/publish/dl -type f -name '*.mp4' -printf '%s %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+            if [ -z "$FOUND" ] || [ ! -f "$FOUND" ]; then
+              echo "::error::No .mp4 found in downloaded artifact(s) from run $SOURCE_RUN_ID"
+              exit 1
+            fi
+            echo "Selected MP4: $FOUND"
+            cp "$FOUND" /tmp/publish/master.mp4
+          else
+            echo "::error::Provide one of: source_run_id, video_url, or repo_video_path"
+            exit 1
+          fi
+
+          SIZE_BYTES="$(stat -c%s /tmp/publish/master.mp4)"
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 /tmp/publish/master.mp4)"
+          RES="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 /tmp/publish/master.mp4)"
+          echo "Master ready: ${RES}, ${DUR}s, ${SIZE_BYTES} bytes"
+          echo "MASTER_MP4=/tmp/publish/master.mp4" >> "$GITHUB_ENV"
+
+      - name: Restore OAuth credentials from encrypted secrets
+        env:
+          PLATFORMS: ${{ inputs.platforms }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          FB_APP_CONFIG_JSON: ${{ secrets.FB_APP_CONFIG_JSON }}
+          FB_TOKEN_JSON: ${{ secrets.FB_TOKEN_JSON }}
+        run: |
+          set -euo pipefail
+          NORM=",$(echo "$PLATFORMS" | tr '[:upper:]' '[:lower:]' | tr -d ' '),"
+          WANT_YT=0; WANT_FB=0; WANT_IG=0
+          if [[ "$NORM" == *",all,"* ]]; then WANT_YT=1; WANT_FB=1; WANT_IG=1; fi
+          if [[ "$NORM" == *",yt,"* || "$NORM" == *",youtube,"* ]]; then WANT_YT=1; fi
+          if [[ "$NORM" == *",fb,"* || "$NORM" == *",facebook,"* ]]; then WANT_FB=1; fi
+          if [[ "$NORM" == *",ig,"* || "$NORM" == *",instagram,"* ]]; then WANT_IG=1; fi
+          echo "WANT_YT=$WANT_YT" >> "$GITHUB_ENV"
+          echo "WANT_FB=$WANT_FB" >> "$GITHUB_ENV"
+          echo "WANT_IG=$WANT_IG" >> "$GITHUB_ENV"
+
+          if [ "$WANT_YT" -eq 1 ]; then
+            if [ -z "$YT_CLIENT_SECRET_JSON" ] || [ -z "$YT_TOKEN_JSON" ]; then
+              echo "::error::Missing YT_CLIENT_SECRET_JSON or YT_TOKEN_JSON secret"
+              exit 1
+            fi
+            mkdir -p ~/.gemini/config/youtube-oauth
+            chmod 700 ~/.gemini/config/youtube-oauth
+            printf '%s' "$YT_CLIENT_SECRET_JSON" > ~/.gemini/config/youtube-oauth/client_secret.json
+            printf '%s' "$YT_TOKEN_JSON" > ~/.gemini/config/youtube-oauth/token.json
+            chmod 600 ~/.gemini/config/youtube-oauth/*.json
+          fi
+
+          if [ "$WANT_FB" -eq 1 ] || [ "$WANT_IG" -eq 1 ]; then
+            if [ -z "$FB_APP_CONFIG_JSON" ] || [ -z "$FB_TOKEN_JSON" ]; then
+              echo "::error::Missing FB_APP_CONFIG_JSON or FB_TOKEN_JSON secret"
+              exit 1
+            fi
+            mkdir -p ~/.gemini/config/facebook-oauth
+            chmod 700 ~/.gemini/config/facebook-oauth
+            printf '%s' "$FB_APP_CONFIG_JSON" > ~/.gemini/config/facebook-oauth/app_config.json
+            printf '%s' "$FB_TOKEN_JSON" > ~/.gemini/config/facebook-oauth/token.json
+            chmod 600 ~/.gemini/config/facebook-oauth/*.json
+          fi
+
+      - name: Publish 1/3 - YouTube Shorts (full master, zero .srt, synthetic=false)
+        if: env.WANT_YT == '1'
+        env:
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          TAGS: ${{ inputs.tags }}
+          YT_PRIVACY: ${{ inputs.yt_privacy }}
+        run: |
+          set -euo pipefail
+          DESC="${DESCRIPTION:-$TITLE}"
+          printf '%s' "$DESC" > /tmp/publish/yt_desc.txt
+          node scripts/upload/yt_upload.mjs \
+            --file "$MASTER_MP4" \
+            --title "$TITLE" \
+            --description-file /tmp/publish/yt_desc.txt \
+            --tags "$TAGS" \
+            --privacy "$YT_PRIVACY" \
+            --made-for-kids false \
+            --synthetic-media false | tee /tmp/publish/yt_out.log
+          {
+            echo "### YouTube Shorts"
+            echo '```'
+            tail -n 30 /tmp/publish/yt_out.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish 2/3 - Facebook Reels / Page Video (full master, zero .srt)
+        if: env.WANT_FB == '1'
+        env:
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          COMMENT: ${{ inputs.comment }}
+        run: |
+          set -euo pipefail
+          DESC="${DESCRIPTION:-$TITLE}"
+          printf '%s' "$DESC" > /tmp/publish/fb_desc.txt
+          ARGS=(
+            --file "$MASTER_MP4"
+            --title "$TITLE"
+            --description-file /tmp/publish/fb_desc.txt
+            --mode auto
+            --privacy published
+          )
+          if [ -n "$COMMENT" ]; then
+            ARGS+=(--comment "$COMMENT")
+          fi
+          node scripts/upload/fb_upload.mjs "${ARGS[@]}" | tee /tmp/publish/fb_out.log
+          {
+            echo "### Facebook"
+            echo '```'
+            tail -n 30 /tmp/publish/fb_out.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish 3/3 - Instagram Reels (<=14 Mbps / <300 MB HD copy, zero .srt)
+        if: env.WANT_IG == '1'
+        env:
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          IG_CAPTION: ${{ inputs.ig_caption }}
+          COMMENT: ${{ inputs.comment }}
+        run: |
+          set -euo pipefail
+          CAP="${IG_CAPTION:-${DESCRIPTION:-$TITLE}}"
+          printf '%s' "$CAP" > /tmp/publish/ig_cap.txt
+
+          SIZE_BYTES="$(stat -c%s "$MASTER_MP4")"
+          BITRATE="$(ffprobe -v error -select_streams v:0 -show_entries stream=bit_rate -of default=nw=1:nk=1 "$MASTER_MP4" || echo 0)"
+          DUR="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$MASTER_MP4")"
+          IG_FILE="$MASTER_MP4"
+          # Re-encode only if >= 290 MB or video bitrate > 14 Mbps
+          if [ "$SIZE_BYTES" -ge 304087040 ] || { [ "$BITRATE" != "N/A" ] && [ -n "$BITRATE" ] && [ "$BITRATE" -gt 14000000 ] 2>/dev/null; }; then
+            TARGET_V_BPS="$(python3 -c "d=max(1.0,float('$DUR')); max_bps=int((280*8*1024*1024)/d)-192000; print(max(1000000,min(13000000,max_bps)))")"
+            MAXRATE_BPS="$(( TARGET_V_BPS * 108 / 100 ))"
+            BUFSIZE_BPS="$(( MAXRATE_BPS * 2 ))"
+            echo "Encoding IG HD copy: target=${TARGET_V_BPS} bps"
+            ffmpeg -y -v error -i "$MASTER_MP4" \
+              -c:v libx264 -preset medium -pix_fmt yuv420p \
+              -b:v "$TARGET_V_BPS" -maxrate "$MAXRATE_BPS" -bufsize "$BUFSIZE_BPS" \
+              -c:a aac -b:a 160k -ar 48000 -ac 2 \
+              -movflags +faststart /tmp/publish/ig_hd.mp4
+            IG_FILE="/tmp/publish/ig_hd.mp4"
+          fi
+
+          ARGS=(
+            --file "$IG_FILE"
+            --caption-file /tmp/publish/ig_cap.txt
+            --share-to-feed true
+          )
+          if [ -n "$COMMENT" ]; then
+            ARGS+=(--comment "$COMMENT")
+          fi
+          node scripts/upload/ig_upload.mjs "${ARGS[@]}" | tee /tmp/publish/ig_out.log
+          {
+            echo "### Instagram Reels"
+            echo '```'
+            tail -n 30 /tmp/publish/ig_out.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Cleanup credentials and temp files
+        if: always()
+        run: |
+          rm -rf ~/.gemini/config/youtube-oauth ~/.gemini/config/facebook-oauth /tmp/publish
